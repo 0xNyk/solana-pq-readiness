@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+"""
+Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
+Clones 30 verified public Solana GitHub repos at their live HEAD,
+runs 5 objective static checks on real production source code, and writes:
+  - /workspace/solana-pq-scoreboard/data/scoreboard.json
+  - /workspace/solana-pq-scoreboard/AUDIT_SUMMARY.md
+"""
+
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE_DIR = Path("/workspace/solana-pq-scoreboard")
+DATA_DIR = BASE_DIR / "data"
+CLONE_DIR = Path("/tmp/pq-audit-repos")
+BT = chr(96)
+
+# Tuple: (category, repo_slug, display_name, branch_override_or_None)
+REPOS = [
+    # 1. Core SDKs & Frameworks
+    ("Core SDKs & Frameworks", "anza-xyz/kit", "Anza Kit (@solana/kit)", None),
+    ("Core SDKs & Frameworks", "solana-foundation/solana-web3.js", "Solana Web3.js", None),
+    ("Core SDKs & Frameworks", "solana-program/token", "SPL Token", None),
+    ("Core SDKs & Frameworks", "solana-program/token-2022", "SPL Token-2022", None),
+    ("Core SDKs & Frameworks", "otter-sec/anchor", "Anchor Framework", None),
+    ("Core SDKs & Frameworks", "anza-xyz/wallet-adapter", "Solana Wallet Adapter", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/umi", "Metaplex Umi", None),
+    # 2. DEXs & Aggregators
+    ("DEXs & Aggregators", "jup-ag/jupiter-quote-api-node", "Jupiter Quote API SDK", None),
+    ("DEXs & Aggregators", "raydium-io/raydium-sdk-V2", "Raydium SDK V2", None),
+    ("DEXs & Aggregators", "orca-so/whirlpools", "Orca Whirlpools", None),
+    ("DEXs & Aggregators", "MeteoraAg/dlmm-sdk", "Meteora DLMM SDK", None),
+    ("DEXs & Aggregators", "Ellipsis-Labs/phoenix-sdk", "Phoenix SDK", None),
+    # 3. Perps, Lending & Staking
+    ("Perps, Lending & Staking", "Kamino-Finance/klend-sdk", "Kamino Lend SDK", None),
+    ("Perps, Lending & Staking", "mrgnlabs/mrgn-ts", "marginfi TS SDK", None),
+    ("Perps, Lending & Staking", "jito-labs/jito-ts", "Jito TS SDK", None),
+    ("Perps, Lending & Staking", "jito-foundation/stakenet", "Jito StakeNet", None),
+    ("Perps, Lending & Staking", "marinade-finance/marinade-ts-sdk", "Marinade TS SDK", None),
+    # 4. Multisigs, Oracles & Bridges
+    ("Multisigs, Oracles & Bridges", "Squads-Protocol/v4", "Squads v4", None),
+    ("Multisigs, Oracles & Bridges", "pyth-network/pyth-crosschain", "Pyth Crosschain", None),
+    ("Multisigs, Oracles & Bridges", "switchboard-xyz/solana-sdk", "Switchboard Solana SDK", None),
+    ("Multisigs, Oracles & Bridges", "wormhole-foundation/wormhole-sdk-ts", "Wormhole TS SDK", None),
+    # 5. Wallets, Infra & Core Baseline
+    ("Wallets, Infra & Core Baseline", "anza-xyz/wallet-standard", "Solana Wallet Standard", None),
+    ("Wallets, Infra & Core Baseline", "solana-mobile/mobile-wallet-adapter", "Solana Mobile Wallet Adapter", None),
+    ("Wallets, Infra & Core Baseline", "helius-labs/helius-sdk", "Helius SDK", None),
+    ("Wallets, Infra & Core Baseline", "Lightprotocol/light-protocol", "Light Protocol", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-grpc", "Yellowstone gRPC", None),
+    ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/pay", "Solana Pay", None),
+    ("Wallets, Infra & Core Baseline", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
+    ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
+]
+
+SKIP_DIRS = {
+    ".git", "node_modules", "dist", "build", "target", "out", "coverage",
+    ".next", ".turbo", "vendor", "fixtures", "mocks", "__mocks__",
+    "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
+    "doc", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
+    "target_test", ".github", "migrations", "idl"
+}
+
+CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs"}
+
+def sanitize_dashes(s: str) -> str:
+    return s.replace("\u2014", "-").replace("\u2013", "-")
+
+def clean_snippet(line: str, limit: int = 96) -> str:
+    s = sanitize_dashes(re.sub(r"\s+", " ", line.strip()))
+    if len(s) > limit:
+        s = s[: limit - 3] + "..."
+    return s
+
+def is_source_file(rel_path: str) -> bool:
+    parts = Path(rel_path).parts
+    if not parts:
+        return False
+    ext = Path(rel_path).suffix.lower()
+    if ext not in CODE_EXTS:
+        return False
+    fname = parts[-1].lower()
+    if fname in ("tests.rs", "test.rs", "mod_test.rs"):
+        return False
+    if any(tok in fname for tok in (".test.", ".spec.", ".d.ts", ".min.", "mock", "fixture", "_test.rs", "_tests.rs")):
+        return False
+    for p in parts[:-1]:
+        pl = p.lower()
+        if pl in SKIP_DIRS or pl.startswith("."):
+            return False
+    return True
+
+def gh_meta(slug: str, branch_override: str | None) -> dict:
+    p = subprocess.run(["gh", "api", f"repos/{slug}"], capture_output=True, text=True, check=True)
+    d = json.loads(p.stdout)
+    branch = branch_override or d["default_branch"]
+    return {
+        "full_name": d["full_name"],
+        "stars": int(d["stargazers_count"]),
+        "default_branch": branch,
+        "pushed_at": d.get("pushed_at", "")[:10],
+        "language": d.get("language") or "Multi",
+        "html_url": d["html_url"],
+    }
+
+def clone_or_update(full_name: str, branch: str, branch_override: str | None) -> tuple[Path, str]:
+    suffix = f"__{branch}" if branch_override else ""
+    dest = CLONE_DIR / (full_name.replace("/", "__") + suffix)
+    if not (dest / ".git").exists():
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", branch, "--quiet",
+             f"https://github.com/{full_name}.git", str(dest)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    sha = subprocess.run(
+        ["git", "-C", str(dest), "rev-parse", "HEAD"],
+        check=True, capture_output=True, text=True
+    ).stdout.strip()
+    return dest, sha
+
+def walk_source_files(repo_dir: Path) -> list[tuple[str, Path]]:
+    out = []
+    for root, dirs, files in os.walk(repo_dir):
+        dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+        rel_root = os.path.relpath(root, repo_dir)
+        for f in files:
+            rel = f if rel_root == "." else os.path.join(rel_root, f)
+            if is_source_file(rel):
+                full = Path(root) / f
+                try:
+                    if full.stat().st_size <= 512_000:
+                        out.append((rel.replace("\\", "/"), full))
+                except OSError:
+                    pass
+    return out
+
+def make_evidence(full_name: str, sha: str, rel_file: str, line_no: int, snippet: str) -> dict:
+    return {
+        "file": rel_file,
+        "line": line_no,
+        "url": f"https://github.com/{full_name}/blob/{sha}/{rel_file}#L{line_no}",
+        "snippet": clean_snippet(snippet),
+    }
+
+def count_top_level_args(call_str: str) -> list[str]:
+    start = call_str.find("(")
+    if start == -1:
+        return []
+    depth = 0
+    args = []
+    cur = []
+    in_str = None
+    esc = False
+    for ch in call_str[start + 1:]:
+        if esc:
+            cur.append(ch)
+            esc = False
+            continue
+        if in_str:
+            cur.append(ch)
+            if ch == "\\":
+                esc = True
+            elif ch == in_str:
+                in_str = None
+            continue
+        if ch in ("'", '"', BT):
+            in_str = ch
+            cur.append(ch)
+        elif ch in ("(", "[", "{"):
+            depth += 1
+            cur.append(ch)
+        elif ch in (")", "]", "}"):
+            if depth == 0 and ch == ")":
+                arg = "".join(cur).strip()
+                if arg:
+                    args.append(arg)
+                return args
+            depth = max(0, depth - 1)
+            cur.append(ch)
+        elif ch == "," and depth == 0:
+            args.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    return args
+
+def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
+    category, slug, display_name, branch_override = item
+    meta = gh_meta(slug, branch_override)
+    full_name = meta["full_name"]
+    repo_dir, sha = clone_or_update(full_name, meta["default_branch"], branch_override)
+    src_files = walk_source_files(repo_dir)
+
+    ata_unsafe = []
+    ata_safe = []
+    on_curve_rejects = []
+
+    wire_hardcaps = []
+    wire_txv2_support = []
+
+    crypto_hard_ed25519 = []
+    crypto_abstracted = []
+    crypto_pq_support = []
+
+    cb_direct = []
+    cb_optional = []
+    txv2_header_cfg = []
+
+    v1_breaking_calls = []
+    has_web3_v1_dep = False
+    has_kit_or_v2_dep = False
+    has_mldsa_dep = False
+    has_rust_manifest = False
+    has_js_manifest = False
+    manifest_v1_evidence = None
+    cargo_manifest_evidence = None
+
+    for root, dirs, files in os.walk(repo_dir):
+        dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+        rel_root = os.path.relpath(root, repo_dir)
+        for fname in files:
+            if fname == "package.json":
+                has_js_manifest = True
+                p = Path(root) / fname
+                rel = fname if rel_root == "." else os.path.join(rel_root, fname)
+                try:
+                    raw = p.read_text(encoding="utf-8", errors="ignore")
+                    pkg = json.loads(raw)
+                    if pkg.get("name") == "@solana/web3.js" and str(pkg.get("version", "")).startswith("1."):
+                        has_web3_v1_dep = True
+                    if pkg.get("name") == "@solana/kit":
+                        has_kit_or_v2_dep = True
+                    deps = {}
+                    for k in ("dependencies", "peerDependencies", "devDependencies"):
+                        if isinstance(pkg.get(k), dict):
+                            deps.update(pkg[k])
+                    if "@solana/kit" in deps:
+                        has_kit_or_v2_dep = True
+                    w3 = deps.get("@solana/web3.js", "")
+                    if isinstance(w3, str) and w3:
+                        if re.search(r"(^|[^\d])(2|3|4)\.", w3) or "experimental" in w3:
+                            has_kit_or_v2_dep = True
+                        elif re.search(r"(^|[^\d])1\.", w3) or w3 in ("*", "latest"):
+                            has_web3_v1_dep = True
+                            if manifest_v1_evidence is None:
+                                for idx, l in enumerate(raw.splitlines(), 1):
+                                    if "@solana/web3.js" in l:
+                                        manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
+                                        break
+                    for dn in deps:
+                        if "mldsa" in dn.lower() or "ml-dsa" in dn.lower() or "fips204" in dn.lower():
+                            has_mldsa_dep = True
+                except Exception:
+                    pass
+            elif fname == "Cargo.toml":
+                has_rust_manifest = True
+                p = Path(root) / fname
+                rel = fname if rel_root == "." else os.path.join(rel_root, fname)
+                try:
+                    raw = p.read_text(encoding="utf-8", errors="ignore")
+                    if cargo_manifest_evidence is None:
+                        for idx, l in enumerate(raw.splitlines(), 1):
+                            if "solana-" in l or "[package]" in l or "[workspace]" in l:
+                                cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
+                                break
+                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx|post[-_]?quantum)", raw, re.I):
+                        has_mldsa_dep = True
+                except Exception:
+                    pass
+
+    re_ata_call = re.compile(r"\bgetAssociatedTokenAddress(?:Sync)?\s*\(")
+    # Match ONLY rejecting off-curve owners (not createProgramAddress or BN254 curve checks)
+    re_neg_on_curve = re.compile(
+        r"!\s*(?:PublicKey\.)?isOnCurve\s*\(|(?:PublicKey\.)?isOnCurve\s*\([^)]*\)\s*===?\s*false|\bTokenOwnerOffCurveError\b"
+    )
+
+    re_wire_1232 = re.compile(
+        r"\b(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|MAX_TX_SIZE|maxTxSize|maxTransactionSize|TX_SIZE_LIMIT|TRANSACTION_SIZE_LIMIT)\b[^\n]{0,40}\b(?:1232|1280)\b"
+        r"|(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)[^\n]{0,40}\b1232\b"
+        r"|\b1232\b[^\n]{0,40}(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)",
+        re.I,
+    )
+    re_wire_txv2 = re.compile(
+        r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b",
+        re.I,
+    )
+
+    re_crypto_hard = re.compile(
+        r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519"
+        r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
+        r"|(?:signature|sig)\.length\s*(?:!==|===|!=|==|<|>)\s*64\b"
+        r"|\b\[u8;\s*64\]\b[^\n]{0,30}(?:sig|signature)"
+        r"|(?:sig|signature)[^\n]{0,30}\b\[u8;\s*64\]\b",
+        re.I,
+    )
+    re_crypto_abstract = re.compile(
+        r"\b(?:TransactionSigner|KeypairSigner|MessageSigner|WalletAdapter|Signer)\b"
+    )
+    re_crypto_pq = re.compile(
+        r"\b(?:ml_dsa|mldsa|ML_DSA|MLDSA|MlDsa|fips204|post_quantum|PostQuantum|SignatureScheme::MlDsa|pq_tx)\b"
+    )
+
+    re_cb_call = re.compile(
+        r"\bComputeBudgetProgram\.(?:setComputeUnitPrice|setComputeUnitLimit)\s*\("
+        r"|\bComputeBudgetInstruction::(?:set_compute_unit_price|set_compute_unit_limit)\s*\("
+    )
+    re_txv2_cfg = re.compile(
+        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
+    )
+
+    re_v1_breaking = re.compile(
+        r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)"
+    )
+
+    for rel, full_path in src_files:
+        try:
+            text = full_path.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        lines = text.splitlines()
+        is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
+        is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
+
+        for i, line in enumerate(lines):
+            lno = i + 1
+            stripped = line.strip()
+            if not stripped or stripped.startswith("//") or stripped.startswith("*") or stripped.startswith("/*"):
+                continue
+
+            if re_ata_call.search(line):
+                if not re.match(r"^(?:export\s+)?(?:async\s+)?function\s+getAssociatedTokenAddress", stripped):
+                    chunk = " ".join(lines[i : min(len(lines), i + 6)])
+                    idx_call = re_ata_call.search(chunk)
+                    args = count_top_level_args(chunk[idx_call.start():]) if idx_call else []
+                    if len(args) >= 3 and re.search(r"\btrue\b|allowOwnerOffCurve", args[2]):
+                        if len(ata_safe) < 3:
+                            ata_safe.append(make_evidence(full_name, sha, rel, lno, line))
+                    else:
+                        if len(ata_unsafe) < 5:
+                            ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
+            if not is_bn and re_neg_on_curve.search(line) and len(on_curve_rejects) < 5:
+                window = " ".join(lines[i : min(len(lines), i + 4)])
+                if re.search(r"\b(?:throw|TokenOwnerOffCurveError|Err\(|return\s+false|OffCurve)\b", window):
+                    on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, line))
+
+            if re_wire_1232.search(line) and len(wire_hardcaps) < 5:
+                wire_hardcaps.append(make_evidence(full_name, sha, rel, lno, line))
+            if re_wire_txv2.search(line) and len(wire_txv2_support) < 3:
+                wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
+
+            if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
+                crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
+            if re_crypto_hard.search(line) and len(crypto_hard_ed25519) < 5:
+                crypto_hard_ed25519.append(make_evidence(full_name, sha, rel, lno, line))
+            if re_crypto_abstract.search(line) and len(crypto_abstracted) < 2:
+                crypto_abstracted.append(make_evidence(full_name, sha, rel, lno, line))
+
+            if re_txv2_cfg.search(line) and len(txv2_header_cfg) < 3:
+                txv2_header_cfg.append(make_evidence(full_name, sha, rel, lno, line))
+            if re_cb_call.search(line):
+                window_prev = " ".join(lines[max(0, i - 3) : min(len(lines), i + 2)])
+                if re.search(r"\bif\s*\(|\bSome\(|priorityFee|computeUnitPrice|microLamports", window_prev):
+                    if len(cb_optional) < 5:
+                        cb_optional.append(make_evidence(full_name, sha, rel, lno, line))
+                if len(cb_direct) < 5:
+                    cb_direct.append(make_evidence(full_name, sha, rel, lno, line))
+
+            if is_js and re_v1_breaking.search(line) and len(v1_breaking_calls) < 5:
+                v1_breaking_calls.append(make_evidence(full_name, sha, rel, lno, line))
+
+    checks = {}
+
+    # Check 1: off_curve
+    if on_curve_rejects or ata_unsafe:
+        ev = (ata_unsafe + on_curve_rejects)[:3]
+        if ata_safe and not on_curve_rejects:
+            checks["off_curve"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": f"Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in {len(ata_unsafe)}+ call site(s).",
+                "fix": "Pass allowOwnerOffCurve = true on every getAssociatedTokenAddress / Sync call so off-curve ML-DSA-44 PDAs do not throw.",
+                "evidence": ev,
+            }
+        else:
+            reason = (
+                "Explicitly rejects off-curve owners via !isOnCurve / TokenOwnerOffCurveError."
+                if on_curve_rejects and not ata_unsafe
+                else "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys)."
+            )
+            checks["off_curve"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": reason,
+                "fix": "Remove on-curve owner gates and pass allowOwnerOffCurve = true on all ATA derivations to support ML-DSA-44 PDAs.",
+                "evidence": ev,
+            }
+    else:
+        checks["off_curve"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+            "fix": "",
+            "evidence": ata_safe[:1],
+        }
+
+    # Check 2: wire_limit
+    if wire_txv2_support and not wire_hardcaps:
+        checks["wire_limit"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "Supports TxV2 8,192-byte transaction wire sizing.",
+            "fix": "",
+            "evidence": wire_txv2_support[:1],
+        }
+    elif wire_hardcaps:
+        if wire_txv2_support:
+            checks["wire_limit"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": "Supports TxV2 8,192-byte wire sizing alongside legacy 1,232-byte v0/legacy packet constants.",
+                "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
+                "evidence": wire_hardcaps[:3],
+            }
+        else:
+            checks["wire_limit"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+                "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+                "evidence": wire_hardcaps[:3],
+            }
+    else:
+        checks["wire_limit"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+            "fix": "",
+            "evidence": [],
+        }
+
+    # Check 3: crypto_assumptions
+    if crypto_pq_support or has_mldsa_dep:
+        checks["crypto_assumptions"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
+            "fix": "",
+            "evidence": crypto_pq_support[:1],
+        }
+    elif crypto_hard_ed25519:
+        if crypto_abstracted and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
+            checks["crypto_assumptions"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+                "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+                "evidence": crypto_hard_ed25519[:3],
+            }
+        else:
+            checks["crypto_assumptions"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
+                "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+                "evidence": crypto_hard_ed25519[:3],
+            }
+    else:
+        checks["crypto_assumptions"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+            "fix": "",
+            "evidence": [],
+        }
+
+    # Check 4: txv2_config
+    if txv2_header_cfg:
+        checks["txv2_config"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "Supports TxV2 header configuration for priority fees and compute limits.",
+            "fix": "",
+            "evidence": txv2_header_cfg[:1],
+        }
+    elif cb_direct:
+        if len(cb_optional) == len(cb_direct) and len(cb_direct) <= 2:
+            checks["txv2_config"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": "Optionally injects legacy ComputeBudgetProgram instructions (which silently pay 0 priority fee inside TxV2).",
+                "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+                "evidence": cb_direct[:3],
+            }
+        else:
+            checks["txv2_config"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+                "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+                "evidence": cb_direct[:3],
+            }
+    else:
+        checks["txv2_config"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+            "fix": "",
+            "evidence": [],
+        }
+
+    # Check 5: sdk_readiness
+    if (has_kit_or_v2_dep and not v1_breaking_calls) or ((has_mldsa_dep or crypto_pq_support) and not v1_breaking_calls):
+        checks["sdk_readiness"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+            "fix": "",
+            "evidence": [],
+        }
+    elif v1_breaking_calls and (has_web3_v1_dep or has_js_manifest):
+        if has_kit_or_v2_dep:
+            checks["sdk_readiness"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+                "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+                "evidence": v1_breaking_calls[:3],
+            }
+        else:
+            checks["sdk_readiness"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+                "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+                "evidence": v1_breaking_calls[:3],
+            }
+    elif has_web3_v1_dep:
+        checks["sdk_readiness"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
+            "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js v4 for native TxV2 and ML-DSA support.",
+            "evidence": [manifest_v1_evidence] if manifest_v1_evidence else [],
+        }
+    elif has_rust_manifest:
+        checks["sdk_readiness"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+            "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+            "evidence": [cargo_manifest_evidence] if cargo_manifest_evidence else [],
+        }
+    else:
+        checks["sdk_readiness"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "No @solana/kit or ML-DSA dependency detected yet.",
+            "fix": "Adopt @solana/kit or web3.js v4 with TxV2 support.",
+            "evidence": [],
+        }
+
+    score = sum(c["points"] for c in checks.values())
+    if score >= 80:
+        grade = "READY"
+    elif score >= 50:
+        grade = "PARTIAL"
+    elif score >= 25:
+        grade = "AT RISK"
+    else:
+        grade = "BROKEN"
+
+    return {
+        "name": sanitize_dashes(display_name),
+        "repo": full_name,
+        "url": meta["html_url"],
+        "category": category,
+        "stars": meta["stars"],
+        "language": meta["language"],
+        "default_branch": meta["default_branch"],
+        "head_sha": sha,
+        "short_sha": sha[:8],
+        "pushed_at": meta["pushed_at"],
+        "files_scanned": len(src_files),
+        "score": score,
+        "grade": grade,
+        "checks": checks,
+    }
+
+def main():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    CLONE_DIR.mkdir(parents=True, exist_ok=True)
+
+    results = []
+    errors = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        fut_map = {ex.submit(audit_repo, item): item for item in REPOS}
+        for fut in concurrent.futures.as_completed(fut_map):
+            item = fut_map[fut]
+            try:
+                res = fut.result()
+                results.append(res)
+                print(f"[OK] {res['repo']:40s} score={res['score']:3d} ({res['grade']:7s}) files={res['files_scanned']}", flush=True)
+            except Exception as e:
+                errors.append((item[1], str(e)))
+                print(f"[ERR] {item[1]}: {e}", file=sys.stderr, flush=True)
+
+    results.sort(key=lambda r: (-r["score"], -r["stars"], r["repo"].lower()))
+
+    total = len(results)
+    avg_score = round(sum(r["score"] for r in results) / total, 1) if total else 0.0
+
+    check_keys = ["off_curve", "wire_limit", "crypto_assumptions", "txv2_config", "sdk_readiness"]
+    check_stats = {}
+    for k in check_keys:
+        fails = sum(1 for r in results if r["checks"][k]["status"] == "FAIL")
+        partials = sum(1 for r in results if r["checks"][k]["status"] == "PARTIAL")
+        passes = sum(1 for r in results if r["checks"][k]["status"] == "PASS")
+        check_stats[k] = {
+            "fail_count": fails,
+            "partial_count": partials,
+            "pass_count": passes,
+            "fail_pct": round(100.0 * fails / total, 1) if total else 0.0,
+            "non_pass_pct": round(100.0 * (fails + partials) / total, 1) if total else 0.0,
+        }
+
+    grade_counts = {
+        g: sum(1 for r in results if r["grade"] == g)
+        for g in ("READY", "PARTIAL", "AT RISK", "BROKEN")
+    }
+
+    payload = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "audit_date": "Dec 19, 2026",
+        "edgenet_version": "5.0.0-alpha.2",
+        "total_repos": total,
+        "avg_score": avg_score,
+        "grade_counts": grade_counts,
+        "check_stats": check_stats,
+        "repos": results,
+    }
+
+    json_text = sanitize_dashes(json.dumps(payload, indent=2))
+    assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
+    (DATA_DIR / "scoreboard.json").write_text(json_text + "\n", encoding="utf-8")
+
+    lines = [
+        "# Solana Post-Quantum Readiness Audit Summary",
+        "",
+        f"- **Audit Date:** Dec 19, 2026 (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
+        f"- **Repositories Audited:** {total}",
+        f"- **Average Score:** {avg_score} / 100",
+        f"- **Grades:** READY ({grade_counts['READY']}), PARTIAL ({grade_counts['PARTIAL']}), AT RISK ({grade_counts['AT RISK']}), BROKEN ({grade_counts['BROKEN']})",
+        "",
+        "## Failure Rates Across the 5 Checks",
+        "",
+        "| Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    labels = {
+        "off_curve": "Off-Curve ML-DSA-44 ATA/PDA",
+        "wire_limit": "TxV2 8 KB Wire Cap (vs 1,232 B)",
+        "crypto_assumptions": "Ed25519 vs PQ Crypto Coupling",
+        "txv2_config": "ComputeBudget vs TxV2 Header Config",
+        "sdk_readiness": "Web3.js v4 / Kit / ML-DSA Readiness",
+    }
+    for k in check_keys:
+        st = check_stats[k]
+        lines.append(
+            f"| {labels[k]} | {st['fail_count']} | {st['partial_count']} | {st['pass_count']} | {st['fail_pct']}% | {st['non_pass_pct']}% |"
+        )
+
+    lines += [
+        "",
+        "## Full Scoreboard",
+        "",
+        "| Protocol | Repo | Category | Stars | Score | Grade | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "|---|---|---|---:|---:|---|---|---|---|---|---|",
+    ]
+    for r in results:
+        c = r["checks"]
+        lines.append(
+            f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}** | {r['grade']} | "
+            f"{c['off_curve']['status']} | {c['wire_limit']['status']} | {c['crypto_assumptions']['status']} | "
+            f"{c['txv2_config']['status']} | {c['sdk_readiness']['status']} |"
+        )
+
+    md_text = sanitize_dashes("\n".join(lines) + "\n")
+    (BASE_DIR / "AUDIT_SUMMARY.md").write_text(md_text, encoding="utf-8")
+
+    print("\n=== SUMMARY ===")
+    print(f"Audited: {total} repos | Errors: {len(errors)} | Avg score: {avg_score}/100")
+    print("Grades:", grade_counts)
+    for k in check_keys:
+        print(f"  {k:20s}: FAIL={check_stats[k]['fail_count']:2d} ({check_stats[k]['fail_pct']:5.1f}%) | PARTIAL={check_stats[k]['partial_count']:2d} | PASS={check_stats[k]['pass_count']:2d}")
+
+if __name__ == "__main__":
+    main()

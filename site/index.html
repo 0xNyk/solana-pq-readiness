@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit</title>
+  <meta name="description" content="Automated, line-referenced post-quantum (ML-DSA-44 / TxV2) readiness index auditing 30 top Solana protocols, wallets, and SDKs against Solana Edgenet (5.0.0-alpha.2)." />
+  <link rel="canonical" href="https://pq.vardek.xyz/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="theme-color" content="#0B0F17" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solana PQ Readiness Index" />
+  <meta property="og:url" content="https://pq.vardek.xyz/" />
+  <meta property="og:title" content="Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit" />
+  <meta property="og:description" content="Automated static audit of 30 top Solana protocols, wallets, and SDKs against Solana Edgenet ML-DSA-44 off-curve PDAs, 8,192 B TxV2 wire caps, and TxV2 priority fees. Ecosystem average: 63.3 / 100." />
+  <meta property="og:image" content="https://pq.vardek.xyz/og.png" />
+  <meta property="og:image:width" content="3200" />
+  <meta property="og:image:height" content="2120" />
+  <meta property="og:image:alt" content="Solana Post-Quantum Readiness Scoreboard across 30 top Solana protocols, wallets, and SDKs" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@nykdotdev" />
+  <meta name="twitter:creator" content="@nykdotdev" />
+  <meta name="twitter:url" content="https://pq.vardek.xyz/" />
+  <meta name="twitter:title" content="Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit" />
+  <meta name="twitter:description" content="30 top Solana protocols, wallets, and SDKs audited for ML-DSA-44 and TxV2 readiness. Ecosystem average: 63.3 / 100. Every red and amber check links to the exact commit and line." />
+  <meta name="twitter:image" content="https://pq.vardek.xyz/og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <div class="logo-mark">PQ</div>
+          <h1>Solana PQ Readiness Index</h1>
+        </div>
+        <p class="subtitle">
+          Automated, line-referenced static readiness audit of 30 top Solana protocols, wallets, and SDKs against Solana Edgenet (ML-DSA-44 off-curve PDAs, 8,192 B TxV2 wire caps, and TxV2 header priority fees). Click any row to inspect verified GitHub permalinks and fixes. Built by <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a>.
+        </p>
+      </div>
+      <div class="header-actions">
+        <span class="meta-pill"><span class="dot"></span><span id="edgenet-pill">Edgenet 5.0.0-alpha.2</span></span>
+        <span class="meta-pill" id="audit-date-pill">Audited Dec 19, 2026</span>
+        <a class="cta-btn" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="controls-bar">
+      <div class="filter-pills" id="filter-pills"></div>
+      <div class="right-controls">
+        <input id="search-input" class="search-input" type="search" placeholder="Filter protocol or repo..." />
+        <select id="sort-select" class="sort-select" aria-label="Sort repositories">
+          <option value="score_asc">Sort: Most At Risk First</option>
+          <option value="score_desc">Sort: Highest Score First</option>
+          <option value="stars_desc">Sort: GitHub Stars</option>
+          <option value="name_asc">Sort: Name (A-Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center">#</th>
+            <th>Protocol / Repository</th>
+            <th class="center">Off-Curve ATA</th>
+            <th class="center">8 KB Wire Cap</th>
+            <th class="center">PQ Crypto</th>
+            <th class="center">TxV2 Config</th>
+            <th class="center">SDK / Kit</th>
+            <th>Readiness Score</th>
+          </tr>
+        </thead>
+        <tbody id="scoreboard-body"></tbody>
+      </table>
+    </section>
+
+    <section class="footer-grid">
+      <div class="info-panel">
+        <h2>Audit Methodology (5 Objective Checks x 20 Points)</h2>
+        <ul>
+          <li><strong>Off-Curve ATA:</strong> Flags <code>getAssociatedTokenAddress</code> calls omitting <code>allowOwnerOffCurve = true</code> and explicit <code>!isOnCurve</code> / <code>TokenOwnerOffCurveError</code> rejections. 100/100 ML-DSA-44 addresses are off-curve PDAs.</li>
+          <li><strong>8 KB Wire Cap:</strong> Flags hardcoded legacy <code>1,232</code>-byte packet/transaction size limits. Single-signer ML-DSA-44 SPL transfers measure 3,962 B; dual-PQ DeFi bundles hit 7,898 B out of TxV2's 8,192 B cap.</li>
+          <li><strong>PQ Crypto:</strong> Flags hardcoded 64-byte Ed25519 signature checks, direct <code>tweetnacl</code> / <code>ed25519_dalek</code> coupling, and <code>Ed25519Program</code> assumptions without ML-DSA-44 (2,420 B sig) abstraction.</li>
+          <li><strong>TxV2 Config:</strong> Flags legacy <code>ComputeBudgetProgram.setComputeUnitPrice</code> instructions without TxV2 header config. Live Edgenet Wave 14 tests proved ComputeBudget instructions inside TxV2 silently pay 0 priority fee.</li>
+          <li><strong>SDK / Kit:</strong> Flags legacy <code>@solana/web3.js</code> v1 calls (<code>.toBuffer()</code>, <code>findProgramAddressSync()</code>) that crash on <code>@solana/web3.js</code> v4 experimental vs modern <code>@solana/kit</code> / ML-DSA readiness.</li>
+        </ul>
+      </div>
+
+      <div class="info-panel">
+        <h2>Live Solana Edgenet (5.0.0-alpha.2) Proofs</h2>
+        <ul class="proof-links">
+          <li>
+            <strong>Wave 17 #1: On-Chain ML-DSA-44 Verifier in SBPF v3 (Double PQ Tx)</strong>
+            <a href="https://explorer.solana.com/tx/a385035fdd65d6d2981056f0cade6871b21f075075347a4394362c1381e21b76?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 917289 · 665,169 CU · 7,707 B · 5,000 lamports</a>
+          </li>
+          <li>
+            <strong>Wave 17 #2: ML-DSA-44 Token-2022 TransferCheckedWithFee (1%)</strong>
+            <a href="https://explorer.solana.com/tx/7de43c84b93c755af797cb0a09b3966bca5a9d33b1f42d6bc1912e0e02b54f98?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 911550 · 3,971 B · 3,680 CU</a>
+          </li>
+          <li>
+            <strong>Wave 17 #2: Dual-PQ DeFi Bundle (CreateATA + Transfer + Memo)</strong>
+            <a href="https://explorer.solana.com/tx/24b3a282cdf4baa65a7dc24f63cebddab1d517b5f39cee4b40b9e12dff5a1987?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 911553 · 7,898 B / 8,192 B (294 B headroom)</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="attribution">
+      <div>
+        <strong>Built by <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a></strong>
+        · <a href="https://x.com/nykdotdev" target="_blank" rel="noopener noreferrer">@nykdotdev</a>
+        · <a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">GitHub</a>
+        · Reproducible static audit via <code>audit.py</code>
+      </div>
+      <div>Every FAIL / PARTIAL badge links directly to the verified commit SHA, file path, and line number on GitHub.</div>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
