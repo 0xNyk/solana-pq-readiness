@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
-Clones 50 verified public Solana GitHub repos at their live HEAD,
+Clones 75 verified public Solana GitHub repos at their live HEAD,
 runs 5 objective static checks on real production source code, and writes:
   - /workspace/solana-pq-scoreboard/data/scoreboard.json
   - /workspace/solana-pq-scoreboard/AUDIT_SUMMARY.md
@@ -78,6 +78,32 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "firedancer-io/firedancer", "Firedancer Validator", None),
     ("Wallets, Infra & Core Baseline", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
     ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
+    # Expanded 25 verified active Solana ecosystem repos (total: 75)
+    ("Core SDKs & Frameworks", "codama-idl/codama", "Codama IDL", None),
+    ("Core SDKs & Frameworks", "gillsdk/gill", "Gill SDK", None),
+    ("Core SDKs & Frameworks", "regolith-labs/steel", "Steel Framework", None),
+    ("Core SDKs & Frameworks", "solana-program/associated-token-account", "SPL Associated Token Account", None),
+    ("Core SDKs & Frameworks", "solana-program/stake", "SPL Stake Program", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-token-metadata", "Metaplex Token Metadata", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-bubblegum", "Metaplex Bubblegum (cNFTs)", None),
+    ("DEXs & Aggregators", "Bonasa-Tech/manifest", "Manifest CLOB", None),
+    ("DEXs & Aggregators", "Ellipsis-Labs/phoenix-v1", "Phoenix v1 CLOB", None),
+    ("DEXs & Aggregators", "raydium-io/raydium-clmm", "Raydium CLMM", None),
+    ("DEXs & Aggregators", "raydium-io/raydium-cp-swap", "Raydium CP Swap", None),
+    ("DEXs & Aggregators", "MeteoraAg/damm-v2-sdk", "Meteora DAMM v2 SDK", None),
+    ("Perps, Lending & Staking", "0dotxyz/marginfi-v2", "marginfi v2 Program", None),
+    ("Perps, Lending & Staking", "blockworks-foundation/mango-v4", "Mango v4", None),
+    ("Perps, Lending & Staking", "jito-foundation/restaking", "Jito Restaking", None),
+    ("Perps, Lending & Staking", "regolith-labs/ore", "ORE Protocol", None),
+    ("Perps, Lending & Staking", "streamflow-finance/js-sdk", "Streamflow SDK", None),
+    ("Perps, Lending & Staking", "solayer-labs/solayer-cli", "Solayer CLI & SDK", None),
+    ("Multisigs, Oracles & Bridges", "mayan-finance/swap-sdk", "Mayan Swap SDK", None),
+    ("Multisigs, Oracles & Bridges", "solana-foundation/solana-attestation-service", "Solana Attestation Service", None),
+    ("Wallets, Infra & Core Baseline", "jito-foundation/jito-solana", "Jito-Solana Validator", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/kora", "Kora Relayer", None),
+    ("Wallets, Infra & Core Baseline", "helium/helium-program-library", "Helium Program Library", None),
+    ("Wallets, Infra & Core Baseline", "helius-labs/laserstream-sdk", "Helius LaserStream SDK", None),
+    ("Wallets, Infra & Core Baseline", "solflare-wallet/solflare-sdk", "Solflare Wallet SDK", None),
 ]
 
 SKIP_DIRS = {
@@ -659,7 +685,7 @@ def main():
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "audit_date": "Dec 19, 2026",
+        "audit_date": "Dec 20, 2026",
         "edgenet_version": "5.0.0-alpha.2",
         "total_repos": total,
         "avg_score": avg_score,
@@ -672,11 +698,12 @@ def main():
     assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
     (DATA_DIR / "scoreboard.json").write_text(json_text + "\n", encoding="utf-8")
     (BASE_DIR / "site" / "data.js").write_text("window.SCOREBOARD_DATA = " + json_text + ";\n", encoding="utf-8")
+    (BASE_DIR / "site" / "data.json").write_text(json_text + "\n", encoding="utf-8")
 
     lines = [
         "# Solana Post-Quantum Readiness Audit Summary",
         "",
-        f"- **Audit Date:** Dec 19, 2026 (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
+        f"- **Audit Date:** Dec 20, 2026 (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
         f"- **Average Score:** {avg_score} / 100",
         f"- **Grades:** READY ({grade_counts['READY']}), PARTIAL ({grade_counts['PARTIAL']}), AT RISK ({grade_counts['AT RISK']}), BROKEN ({grade_counts['BROKEN']})",

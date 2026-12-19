@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-19T22:33:33Z",
-  "audit_date": "Dec 19, 2026",
+  "generated_at": "2026-12-19T23:36:53Z",
+  "audit_date": "Dec 20, 2026",
   "edgenet_version": "5.0.0-alpha.2",
-  "total_repos": 50,
-  "avg_score": 68.2,
+  "total_repos": 75,
+  "avg_score": 70.7,
   "grade_counts": {
-    "READY": 20,
-    "PARTIAL": 22,
-    "AT RISK": 6,
-    "BROKEN": 2
+    "READY": 35,
+    "PARTIAL": 28,
+    "AT RISK": 9,
+    "BROKEN": 3
   },
   "check_stats": {
     "off_curve": {
-      "fail_count": 6,
-      "partial_count": 7,
-      "pass_count": 37,
+      "fail_count": 9,
+      "partial_count": 9,
+      "pass_count": 57,
       "fail_pct": 12.0,
-      "non_pass_pct": 26.0
+      "non_pass_pct": 24.0
     },
     "wire_limit": {
-      "fail_count": 14,
+      "fail_count": 18,
       "partial_count": 0,
-      "pass_count": 36,
-      "fail_pct": 28.0,
-      "non_pass_pct": 28.0
+      "pass_count": 57,
+      "fail_pct": 24.0,
+      "non_pass_pct": 24.0
     },
     "crypto_assumptions": {
-      "fail_count": 10,
-      "partial_count": 10,
-      "pass_count": 30,
-      "fail_pct": 20.0,
-      "non_pass_pct": 40.0
+      "fail_count": 11,
+      "partial_count": 11,
+      "pass_count": 53,
+      "fail_pct": 14.7,
+      "non_pass_pct": 29.3
     },
     "txv2_config": {
-      "fail_count": 15,
-      "partial_count": 2,
-      "pass_count": 33,
-      "fail_pct": 30.0,
-      "non_pass_pct": 34.0
+      "fail_count": 25,
+      "partial_count": 3,
+      "pass_count": 47,
+      "fail_pct": 33.3,
+      "non_pass_pct": 37.3
     },
     "sdk_readiness": {
-      "fail_count": 11,
-      "partial_count": 28,
-      "pass_count": 11,
-      "fail_pct": 22.0,
-      "non_pass_pct": 78.0
+      "fail_count": 16,
+      "partial_count": 39,
+      "pass_count": 20,
+      "fail_pct": 21.3,
+      "non_pass_pct": 73.3
     }
   },
   "repos": [
@@ -60,6 +60,110 @@
       "short_sha": "3caa7675",
       "pushed_at": "2026-12-14",
       "files_scanned": 72,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Codama IDL",
+      "repo": "codama-idl/codama",
+      "url": "https://github.com/codama-idl/codama",
+      "category": "Core SDKs & Frameworks",
+      "stars": 475,
+      "language": "TypeScript",
+      "default_branch": "1.x",
+      "head_sha": "fd0c47e464493dcd6ad7a85fd8b2292d330c7491",
+      "short_sha": "fd0c47e4",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 837,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Gill SDK",
+      "repo": "gillsdk/gill",
+      "url": "https://github.com/gillsdk/gill",
+      "category": "Core SDKs & Frameworks",
+      "stars": 414,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+      "short_sha": "b17bcf58",
+      "pushed_at": "2026-12-11",
+      "files_scanned": 194,
       "score": 100,
       "grade": "READY",
       "checks": {
@@ -153,6 +257,58 @@
       }
     },
     {
+      "name": "Metaplex Token Metadata",
+      "repo": "metaplex-foundation/mpl-token-metadata",
+      "url": "https://github.com/metaplex-foundation/mpl-token-metadata",
+      "category": "Core SDKs & Frameworks",
+      "stars": 256,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
+      "short_sha": "99fe7d18",
+      "pushed_at": "2026-12-19",
+      "files_scanned": 770,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
       "name": "SPL Token",
       "repo": "solana-program/token",
       "url": "https://github.com/solana-program/token",
@@ -164,6 +320,162 @@
       "short_sha": "a33cf713",
       "pushed_at": "2026-12-15",
       "files_scanned": 126,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Solana Attestation Service",
+      "repo": "solana-foundation/solana-attestation-service",
+      "url": "https://github.com/solana-foundation/solana-attestation-service",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 76,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "5adf17b8d4797710893e933a2b197e7f23b49c3c",
+      "short_sha": "5adf17b8",
+      "pushed_at": "2026-12-17",
+      "files_scanned": 38,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "SPL Stake Program",
+      "repo": "solana-program/stake",
+      "url": "https://github.com/solana-program/stake",
+      "category": "Core SDKs & Frameworks",
+      "stars": 67,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "e8cde28274c8292cfaaa645fe78da5efbaa65c4f",
+      "short_sha": "e8cde282",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 99,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Solflare Wallet SDK",
+      "repo": "solflare-wallet/solflare-sdk",
+      "url": "https://github.com/solflare-wallet/solflare-sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 10,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "69a82c5d064f9e1c06bc4ea7848ae3d09021c3d3",
+      "short_sha": "69a82c5d",
+      "pushed_at": "2026-09-17",
+      "files_scanned": 9,
       "score": 100,
       "grade": "READY",
       "checks": {
@@ -512,6 +824,183 @@
       }
     },
     {
+      "name": "Phoenix v1 CLOB",
+      "repo": "Ellipsis-Labs/phoenix-v1",
+      "url": "https://github.com/Ellipsis-Labs/phoenix-v1",
+      "category": "DEXs & Aggregators",
+      "stars": 284,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c",
+      "short_sha": "6ae54af5",
+      "pushed_at": "2026-10-09",
+      "files_scanned": 44,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/Ellipsis-Labs/phoenix-v1/blob/6ae54af5f07f4d0ae8430b08cbe81d10432cd34c/Cargo.toml#L1",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Steel Framework",
+      "repo": "regolith-labs/steel",
+      "url": "https://github.com/regolith-labs/steel",
+      "category": "Core SDKs & Frameworks",
+      "stars": 264,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "5391d5e9707f4e8abb303a9ec27eb2b9f9d07619",
+      "short_sha": "5391d5e9",
+      "pushed_at": "2026-12-15",
+      "files_scanned": 24,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/regolith-labs/steel/blob/5391d5e9707f4e8abb303a9ec27eb2b9f9d07619/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raydium CP Swap",
+      "repo": "raydium-io/raydium-cp-swap",
+      "url": "https://github.com/raydium-io/raydium-cp-swap",
+      "category": "DEXs & Aggregators",
+      "stars": 254,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "3d69122790e97cd6aff24e8ba95940793773f58c",
+      "short_sha": "3d691227",
+      "pushed_at": "2026-12-09",
+      "files_scanned": 48,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Jupiter Quote API SDK",
       "repo": "jup-ag/jupiter-quote-api-node",
       "url": "https://github.com/jup-ag/jupiter-quote-api-node",
@@ -630,6 +1119,84 @@
       }
     },
     {
+      "name": "Manifest CLOB",
+      "repo": "Bonasa-Tech/manifest",
+      "url": "https://github.com/Bonasa-Tech/manifest",
+      "category": "DEXs & Aggregators",
+      "stars": 161,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "b6d725c05e12c8f8ed54387067af0732e62b5791",
+      "short_sha": "b6d725c0",
+      "pushed_at": "2026-12-16",
+      "files_scanned": 272,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "client/ts/src/client.ts",
+              "line": 979,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/client.ts#L979",
+              "snippet": "const traderTokenAccount: PublicKey = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 190,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L190",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 193,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L193",
+              "snippet": "owner.toBuffer(),"
+            },
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 194,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L194",
+              "snippet": "market.toBuffer(),"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Metaplex Core",
       "repo": "metaplex-foundation/mpl-core",
       "url": "https://github.com/metaplex-foundation/mpl-core",
@@ -682,6 +1249,65 @@
               "file": "clients/js/package.json",
               "line": 38,
               "url": "https://github.com/metaplex-foundation/mpl-core/blob/c85a8f2749db92dba69111b79916df1cf523fded/clients/js/package.json#L38",
+              "snippet": "\"@solana/web3.js\": \"^1.98.2\","
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Helius LaserStream SDK",
+      "repo": "helius-labs/laserstream-sdk",
+      "url": "https://github.com/helius-labs/laserstream-sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 60,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+      "short_sha": "2a6d58da",
+      "pushed_at": "2026-12-08",
+      "files_scanned": 17,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
+          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js v4 for native TxV2 and ML-DSA support.",
+          "evidence": [
+            {
+              "file": "javascript/package.json",
+              "line": 117,
+              "url": "https://github.com/helius-labs/laserstream-sdk/blob/2a6d58da22f173fd82a63a97c77baaca3b41e015/javascript/package.json#L117",
               "snippet": "\"@solana/web3.js\": \"^1.98.2\","
             }
           ]
@@ -800,6 +1426,65 @@
               "file": "Cargo.toml",
               "line": 1,
               "url": "https://github.com/igneous-labs/S/blob/66de438b9e049aacc193b5795d26ac055d86d770/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SPL Associated Token Account",
+      "repo": "solana-program/associated-token-account",
+      "url": "https://github.com/solana-program/associated-token-account",
+      "category": "Core SDKs & Frameworks",
+      "stars": 37,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "efac70a21530802adc55b61259469d8c309b5d09",
+      "short_sha": "efac70a2",
+      "pushed_at": "2026-12-15",
+      "files_scanned": 24,
+      "score": 90,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/solana-program/associated-token-account/blob/efac70a21530802adc55b61259469d8c309b5d09/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -1153,6 +1838,214 @@
       }
     },
     {
+      "name": "marginfi v2 Program",
+      "repo": "0dotxyz/marginfi-v2",
+      "url": "https://github.com/0dotxyz/marginfi-v2",
+      "category": "Perps, Lending & Staking",
+      "stars": 312,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "ab1b0db381f66011db8e984b2a3774787d590517",
+      "short_sha": "ab1b0db3",
+      "pushed_at": "2026-12-19",
+      "files_scanned": 252,
+      "score": 80,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "p0-cli/src/utils.rs",
+              "line": 187,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/ab1b0db381f66011db8e984b2a3774787d590517/p0-cli/src/utils.rs#L187",
+              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_price(cu_price));"
+            },
+            {
+              "file": "p0-cli/src/utils.rs",
+              "line": 190,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/ab1b0db381f66011db8e984b2a3774787d590517/p0-cli/src/utils.rs#L190",
+              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_limit(cu_limit));"
+            },
+            {
+              "file": "test-utils/src/marginfi_account.rs",
+              "line": 671,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/ab1b0db381f66011db8e984b2a3774787d590517/test-utils/src/marginfi_account.rs#L671",
+              "snippet": "let compute_budget_ix = ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Kora Relayer",
+      "repo": "solana-foundation/kora",
+      "url": "https://github.com/solana-foundation/kora",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 206,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "2f2c2676d1cb85a40c2809866f068c08b6d60b1c",
+      "short_sha": "2f2c2676",
+      "pushed_at": "2026-12-19",
+      "files_scanned": 152,
+      "score": 80,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "crates/lib/src/constant.rs",
+              "line": 7,
+              "url": "https://github.com/solana-foundation/kora/blob/2f2c2676d1cb85a40c2809866f068c08b6d60b1c/crates/lib/src/constant.rs#L7",
+              "snippet": "pub const MAX_TRANSACTION_SIZE: usize = 1232;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Supports TxV2 header configuration for priority fees and compute limits.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "crates/lib/src/fee/fee.rs",
+              "line": 3156,
+              "url": "https://github.com/solana-foundation/kora/blob/2f2c2676d1cb85a40c2809866f068c08b6d60b1c/crates/lib/src/fee/fee.rs#L3156",
+              "snippet": "v1::TransactionConfig::empty().with_priority_fee(1_234).with_compute_unit_limit(200),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Metaplex Bubblegum (cNFTs)",
+      "repo": "metaplex-foundation/mpl-bubblegum",
+      "url": "https://github.com/metaplex-foundation/mpl-bubblegum",
+      "category": "Core SDKs & Frameworks",
+      "stars": 129,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0",
+      "short_sha": "5f9a9476",
+      "pushed_at": "2026-12-16",
+      "files_scanned": 303,
+      "score": 80,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "clients/js-solita/src/mpl-bubblegum.ts",
+              "line": 10,
+              "url": "https://github.com/metaplex-foundation/mpl-bubblegum/blob/5f9a94763eb2aab88d7cfdbbad326f9a24968ba0/clients/js-solita/src/mpl-bubblegum.ts#L10",
+              "snippet": "[Buffer.from('asset', 'utf8'), tree.toBuffer(), Uint8Array.from(leafIndex.toArray('le', 8))],"
+            },
+            {
+              "file": "clients/js-solita/src/mpl-bubblegum.ts",
+              "line": 29,
+              "url": "https://github.com/metaplex-foundation/mpl-bubblegum/blob/5f9a94763eb2aab88d7cfdbbad326f9a24968ba0/clients/js-solita/src/mpl-bubblegum.ts#L29",
+              "snippet": "creator.address.toBuffer(),"
+            },
+            {
+              "file": "clients/js-solita/src/mpl-bubblegum.ts",
+              "line": 47,
+              "url": "https://github.com/metaplex-foundation/mpl-bubblegum/blob/5f9a94763eb2aab88d7cfdbbad326f9a24968ba0/clients/js-solita/src/mpl-bubblegum.ts#L47",
+              "snippet": "assetId.toBuffer(),"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Turnkey SDK",
       "repo": "tkhq/sdk",
       "url": "https://github.com/tkhq/sdk",
@@ -1289,6 +2182,162 @@
               "line": 124,
               "url": "https://github.com/marinade-finance/marinade-ts-sdk/blob/2efdde6bc558789d73844eedd43ed8755cb786c9/src/marinade-state/marinade-state.ts#L124",
               "snippet": "marinadeStateAddress.toBuffer(),"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ORE Protocol",
+      "repo": "regolith-labs/ore",
+      "url": "https://github.com/regolith-labs/ore",
+      "category": "Perps, Lending & Staking",
+      "stars": 834,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+      "short_sha": "0dcb5c73",
+      "pushed_at": "2026-12-11",
+      "files_scanned": 29,
+      "score": 70,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "cli/src/main.rs",
+              "line": 1376,
+              "url": "https://github.com/regolith-labs/ore/blob/0dcb5c73efff8aecffccbcdfbc04d59faafb671c/cli/src/main.rs#L1376",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(1_400_000),"
+            },
+            {
+              "file": "cli/src/main.rs",
+              "line": 1377,
+              "url": "https://github.com/regolith-labs/ore/blob/0dcb5c73efff8aecffccbcdfbc04d59faafb671c/cli/src/main.rs#L1377",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(1_000_000),"
+            },
+            {
+              "file": "cli/src/main.rs",
+              "line": 1406,
+              "url": "https://github.com/regolith-labs/ore/blob/0dcb5c73efff8aecffccbcdfbc04d59faafb671c/cli/src/main.rs#L1406",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(1_400_000),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/regolith-labs/ore/blob/0dcb5c73efff8aecffccbcdfbc04d59faafb671c/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raydium CLMM",
+      "repo": "raydium-io/raydium-clmm",
+      "url": "https://github.com/raydium-io/raydium-clmm",
+      "category": "DEXs & Aggregators",
+      "stars": 420,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+      "short_sha": "6d7a0f82",
+      "pushed_at": "2026-12-09",
+      "files_scanned": 77,
+      "score": 70,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "client/src/main.rs",
+              "line": 1198,
+              "url": "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/client/src/main.rs#L1198",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(1400_000u32);"
+            },
+            {
+              "file": "client/src/main.rs",
+              "line": 1713,
+              "url": "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/client/src/main.rs#L1713",
+              "snippet": "let request_inits_instr = ComputeBudgetInstruction::set_compute_unit_limit(1400_000u32);"
+            },
+            {
+              "file": "client/src/main.rs",
+              "line": 1889,
+              "url": "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/client/src/main.rs#L1889",
+              "snippet": "let request_inits_instr = ComputeBudgetInstruction::set_compute_unit_limit(1400_000u32);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/Cargo.toml#L1",
+              "snippet": "[workspace]"
             }
           ]
         }
@@ -1914,6 +2963,97 @@
       }
     },
     {
+      "name": "Meteora DAMM v2 SDK",
+      "repo": "MeteoraAg/damm-v2-sdk",
+      "url": "https://github.com/MeteoraAg/damm-v2-sdk",
+      "category": "DEXs & Aggregators",
+      "stars": 54,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "d61099ffc15433749ae059fcb55c7e807ed214e3",
+      "short_sha": "d61099ff",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 36,
+      "score": 70,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "src/helpers/token.ts",
+              "line": 60,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/helpers/token.ts#L60",
+              "snippet": "const ataPubkey = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "src/helpers/computeUnits.ts",
+              "line": 33,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/helpers/computeUnits.ts#L33",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),"
+            },
+            {
+              "file": "src/helpers/computeUnits.ts",
+              "line": 132,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/helpers/computeUnits.ts#L132",
+              "snippet": "return ComputeBudgetProgram.setComputeUnitLimit({ units });"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "src/pda.ts",
+              "line": 7,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/pda.ts#L7",
+              "snippet": "const buf1 = key1.toBuffer();"
+            },
+            {
+              "file": "src/pda.ts",
+              "line": 8,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/pda.ts#L8",
+              "snippet": "const buf2 = key2.toBuffer();"
+            },
+            {
+              "file": "src/pda.ts",
+              "line": 17,
+              "url": "https://github.com/MeteoraAg/damm-v2-sdk/blob/d61099ffc15433749ae059fcb55c7e807ed214e3/src/pda.ts#L17",
+              "snippet": "const buf1 = key1.toBuffer();"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Ledger Solana App",
       "repo": "LedgerHQ/app-solana",
       "url": "https://github.com/LedgerHQ/app-solana",
@@ -2510,6 +3650,97 @@
       }
     },
     {
+      "name": "Streamflow SDK",
+      "repo": "streamflow-finance/js-sdk",
+      "url": "https://github.com/streamflow-finance/js-sdk",
+      "category": "Perps, Lending & Staking",
+      "stars": 168,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+      "short_sha": "52898b21",
+      "pushed_at": "2026-12-16",
+      "files_scanned": 94,
+      "score": 60,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
+          "fix": "Pass allowOwnerOffCurve = true on every getAssociatedTokenAddress / Sync call so off-curve ML-DSA-44 PDAs do not throw.",
+          "evidence": [
+            {
+              "file": "packages/launchpad/solana/client.ts",
+              "line": 202,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/launchpad/solana/client.ts#L202",
+              "snippet": "receiver = receiver ?? getAssociatedTokenAddressSync(quoteMintKey, authority);"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Optionally injects legacy ComputeBudgetProgram instructions (which silently pay 0 priority fee inside TxV2).",
+          "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+          "evidence": [
+            {
+              "file": "packages/common/solana/utils.ts",
+              "line": 579,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/common/solana/utils.ts#L579",
+              "snippet": "ixs.push(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: computePrice }));"
+            },
+            {
+              "file": "packages/common/solana/utils.ts",
+              "line": 582,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/common/solana/utils.ts#L582",
+              "snippet": "ixs.push(ComputeBudgetProgram.setComputeUnitLimit({ units: computeLimit }));"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "packages/distributor/solana/utils.ts",
+              "line": 20,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/distributor/solana/utils.ts#L20",
+              "snippet": "return PublicKey.findProgramAddressSync([ALIGNED_DISTRIBUTOR_PREFIX, distributor.toBuffer()],..."
+            },
+            {
+              "file": "packages/distributor/solana/utils.ts",
+              "line": 24,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/distributor/solana/utils.ts#L24",
+              "snippet": "return PublicKey.findProgramAddressSync([TEST_ORACLE_PREFIX, mint.toBuffer(), creator.toBuffe..."
+            },
+            {
+              "file": "packages/distributor/solana/utils.ts",
+              "line": 31,
+              "url": "https://github.com/streamflow-finance/js-sdk/blob/52898b218059dd4ff6435a1ab8c3d2f5b081487a/packages/distributor/solana/utils.ts#L31",
+              "snippet": "mint.toBuffer(),"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Switchboard Solana SDK",
       "repo": "switchboard-xyz/solana-sdk",
       "url": "https://github.com/switchboard-xyz/solana-sdk",
@@ -2700,6 +3931,78 @@
               "snippet": "[workspace]"
             }
           ]
+        }
+      }
+    },
+    {
+      "name": "Jito Restaking",
+      "repo": "jito-foundation/restaking",
+      "url": "https://github.com/jito-foundation/restaking",
+      "category": "Perps, Lending & Staking",
+      "stars": 85,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "3ca67182bc6294edf996dc13508555a80bc1fbe1",
+      "short_sha": "3ca67182",
+      "pushed_at": "2026-12-01",
+      "files_scanned": 431,
+      "score": 60,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "crankers/src/vault_handler.rs",
+              "line": 560,
+              "url": "https://github.com/jito-foundation/restaking/blob/3ca67182bc6294edf996dc13508555a80bc1fbe1/crankers/src/vault_handler.rs#L560",
+              "snippet": ".split_instructions_by_size(&instructions, payer, 1232)"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "crankers/src/vault_handler.rs",
+              "line": 129,
+              "url": "https://github.com/jito-foundation/restaking/blob/3ca67182bc6294edf996dc13508555a80bc1fbe1/crankers/src/vault_handler.rs#L129",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(self.priority_fees),"
+            },
+            {
+              "file": "crankers/src/vault_handler.rs",
+              "line": 188,
+              "url": "https://github.com/jito-foundation/restaking/blob/3ca67182bc6294edf996dc13508555a80bc1fbe1/crankers/src/vault_handler.rs#L188",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(self.priority_fees);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
         }
       }
     },
@@ -3116,6 +4419,103 @@
       }
     },
     {
+      "name": "Solayer CLI & SDK",
+      "repo": "solayer-labs/solayer-cli",
+      "url": "https://github.com/solayer-labs/solayer-cli",
+      "category": "Perps, Lending & Staking",
+      "stars": 45,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+      "short_sha": "3ddf68db",
+      "pushed_at": "2025-04-26",
+      "files_scanned": 31,
+      "score": 50,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
+          "fix": "Pass allowOwnerOffCurve = true on every getAssociatedTokenAddress / Sync call so off-curve ML-DSA-44 PDAs do not throw.",
+          "evidence": [
+            {
+              "file": "restaking/actions/unrestake_ssol.ts",
+              "line": 65,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/restaking/actions/unrestake_ssol.ts#L65",
+              "snippet": "const lstAta = getAssociatedTokenAddressSync(STAKE_POOL_MINT, provider.publicKey);"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "susd/actions/deposit.ts",
+              "line": 93,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L93",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            },
+            {
+              "file": "susd/actions/deposit.ts",
+              "line": 96,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L96",
+              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({"
+            },
+            {
+              "file": "susd/actions/withdraw.ts",
+              "line": 98,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/withdraw.ts#L98",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "susd/actions/deposit.ts",
+              "line": 53,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L53",
+              "snippet": "const [pool] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "susd/actions/deposit.ts",
+              "line": 56,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L56",
+              "snippet": "USDC_MINT.toBuffer(),"
+            },
+            {
+              "file": "susd/actions/deposit.ts",
+              "line": 57,
+              "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L57",
+              "snippet": "SUSD_MINT.toBuffer(),"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "MagicBlock Ephemeral Rollups",
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk",
@@ -3328,6 +4728,116 @@
               "file": "Cargo.toml",
               "line": 1,
               "url": "https://github.com/anza-xyz/agave/blob/a2d903634284021235b00e57da3e26633c6046ad/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Jito-Solana Validator",
+      "repo": "jito-foundation/jito-solana",
+      "url": "https://github.com/jito-foundation/jito-solana",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 769,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "4e8603638f03cc80ffb2ffbc56d44a75e9149d8e",
+      "short_sha": "4e860363",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 1196,
+      "score": 40,
+      "grade": "AT RISK",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "runtime-transaction/src/transaction_limits.rs",
+              "line": 18,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/runtime-transaction/src/transaction_limits.rs#L18",
+              "snippet": "const MAX_LEGACY_AND_V0_TRANSACTION_SIZE: usize = 1232;"
+            },
+            {
+              "file": "rpc/src/rpc.rs",
+              "line": 3878,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/rpc/src/rpc.rs#L3878",
+              "snippet": "const MAX_BASE64_LEGACY_SIZE: usize = 1644; // ceil(1232 / 3) * 4"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 1156,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/program-runtime/src/invoke_context.rs#L1156",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2621,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/program-runtime/src/invoke_context.rs#L2621",
+              "snippet": "(ed25519_program::id(), ed25519_account),"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2654,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/program-runtime/src/invoke_context.rs#L2654",
+              "snippet": "|| program_id == &ed25519_program::id()"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "runtime/src/prioritization_fee_cache.rs",
+              "line": 479,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/runtime/src/prioritization_fee_cache.rs#L479",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2639,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/svm/src/transaction_processor.rs#L2639",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(2000u32),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2640,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/svm/src/transaction_processor.rs#L2640",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(1_000_000_000),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/4e8603638f03cc80ffb2ffbc56d44a75e9149d8e/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -3781,6 +5291,115 @@
       }
     },
     {
+      "name": "Mango v4",
+      "repo": "blockworks-foundation/mango-v4",
+      "url": "https://github.com/blockworks-foundation/mango-v4",
+      "category": "Perps, Lending & Staking",
+      "stars": 113,
+      "language": "Rust",
+      "default_branch": "dev",
+      "head_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "short_sha": "ee671d24",
+      "pushed_at": "2025-04-01",
+      "files_scanned": 305,
+      "score": 40,
+      "grade": "AT RISK",
+      "checks": {
+        "off_curve": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
+          "fix": "Remove on-curve owner gates and pass allowOwnerOffCurve = true on all ATA derivations to support ML-DSA-44 PDAs.",
+          "evidence": [
+            {
+              "file": "ts/client/src/utils.ts",
+              "line": 173,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/utils.ts#L173",
+              "snippet": "const account = await getAssociatedTokenAddress(mint, owner);"
+            },
+            {
+              "file": "ts/client/src/client.ts",
+              "line": 780,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/client.ts#L780",
+              "snippet": "const dustVaultPk = await getAssociatedTokenAddress(bank.mint, adminPk);"
+            },
+            {
+              "file": "ts/client/src/utils.ts",
+              "line": 157,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/utils.ts#L157",
+              "snippet": "if (!allowOwnerOffCurve && !PublicKey.isOnCurve(owner.toBuffer()))"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "ts/client/src/client.ts",
+              "line": 3512,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/client.ts#L3512",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            },
+            {
+              "file": "ts/client/src/client.ts",
+              "line": 3537,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/client.ts#L3537",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            },
+            {
+              "file": "ts/client/src/client.ts",
+              "line": 3564,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/client.ts#L3564",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "ts/client/src/utils.ts",
+              "line": 157,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/utils.ts#L157",
+              "snippet": "if (!allowOwnerOffCurve && !PublicKey.isOnCurve(owner.toBuffer()))"
+            },
+            {
+              "file": "ts/client/src/utils.ts",
+              "line": 161,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/utils.ts#L161",
+              "snippet": "[owner.toBuffer(), programId.toBuffer(), mint.toBuffer()],"
+            },
+            {
+              "file": "ts/client/src/client.ts",
+              "line": 1845,
+              "url": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/ts/client/src/client.ts#L1845",
+              "snippet": ".sort((a, b) => a.toBuffer().swap64().compare(new Uint8Array(b.toBuffer().swap64())));"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Wormhole TS SDK",
       "repo": "wormhole-foundation/wormhole-sdk-ts",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts",
@@ -3885,6 +5504,115 @@
               "line": 22,
               "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/blob/74fd69af7ced3d6a43770ee60a3e60c6c078117a/platforms/solana/src/utils/utils/account.ts#L22",
               "snippet": "return PublicKey.findProgramAddressSync("
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mayan Swap SDK",
+      "repo": "mayan-finance/swap-sdk",
+      "url": "https://github.com/mayan-finance/swap-sdk",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 84,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+      "short_sha": "175c518a",
+      "pushed_at": "2026-12-03",
+      "files_scanned": 48,
+      "score": 40,
+      "grade": "AT RISK",
+      "checks": {
+        "off_curve": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
+          "fix": "Remove on-curve owner gates and pass allowOwnerOffCurve = true on all ATA derivations to support ML-DSA-44 PDAs.",
+          "evidence": [
+            {
+              "file": "src/solana/utils.ts",
+              "line": 339,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/utils.ts#L339",
+              "snippet": "const toAccount = getAssociatedTokenAddress(solMint, owner, false);"
+            },
+            {
+              "file": "src/solana/utils.ts",
+              "line": 385,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/utils.ts#L385",
+              "snippet": "const fromAccount = getAssociatedTokenAddress(solMint, owner, false);"
+            },
+            {
+              "file": "src/solana/utils.ts",
+              "line": 398,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/utils.ts#L398",
+              "snippet": "const toAccount = getAssociatedTokenAddress("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "src/solana/solanaSwift.ts",
+              "line": 438,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaSwift.ts#L438",
+              "snippet": "instructions.push(ComputeBudgetProgram.setComputeUnitPrice({"
+            },
+            {
+              "file": "src/solana/solanaSwap.ts",
+              "line": 147,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaSwap.ts#L147",
+              "snippet": "instructions.push(ComputeBudgetProgram.setComputeUnitPrice({"
+            },
+            {
+              "file": "src/solana/solanaFastMctp.ts",
+              "line": 523,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L523",
+              "snippet": "instructions.push(ComputeBudgetProgram.setComputeUnitPrice({"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "src/utils.ts",
+              "line": 66,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/utils.ts#L66",
+              "snippet": "if (!allowOwnerOffCurve && !PublicKey.isOnCurve(owner.toBuffer())) {"
+            },
+            {
+              "file": "src/utils.ts",
+              "line": 70,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/utils.ts#L70",
+              "snippet": "const [address] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "src/utils.ts",
+              "line": 71,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/utils.ts#L71",
+              "snippet": "[owner.toBuffer(), programId.toBuffer(), mint.toBuffer()],"
             }
           ]
         }
@@ -4020,6 +5748,147 @@
               "line": 2133,
               "url": "https://github.com/velocity-exchange/protocol-v2/blob/13e8e9b8d614f3b62e3a65a8c372c819e6529aeb/sdk/src/driftClient.ts#L2133",
               "snippet": "bytes: bs58.encode(delegate.toBuffer()),"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Helium Program Library",
+      "repo": "helium/helium-program-library",
+      "url": "https://github.com/helium/helium-program-library",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 163,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "abf491d032c769bc94779b41d17cd9923527c479",
+      "short_sha": "abf491d0",
+      "pushed_at": "2026-12-17",
+      "files_scanned": 1048,
+      "score": 10,
+      "grade": "BROKEN",
+      "checks": {
+        "off_curve": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
+          "fix": "Remove on-curve owner gates and pass allowOwnerOffCurve = true on all ATA derivations to support ML-DSA-44 PDAs.",
+          "evidence": [
+            {
+              "file": "packages/helium-admin-cli/src/utils.ts",
+              "line": 443,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/helium-admin-cli/src/utils.ts#L443",
+              "snippet": "const acct = await getAssociatedTokenAddress(votingMint!, wallet.publicKey);"
+            },
+            {
+              "file": "packages/helium-admin-cli/src/utils.ts",
+              "line": 687,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/helium-admin-cli/src/utils.ts#L687",
+              "snippet": "await getAssociatedTokenAddress(votingMint!, wallet.publicKey),"
+            },
+            {
+              "file": "packages/helium-admin-cli/src/swap-maker-stake.ts",
+              "line": 63,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/helium-admin-cli/src/swap-maker-stake.ts#L63",
+              "snippet": "newStakeSource: getAssociatedTokenAddressSync(HNT_MINT, authority),"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "packages/tokens-to-rent-service/src/build.ts",
+              "line": 23,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/tokens-to-rent-service/src/build.ts#L23",
+              "snippet": "const TRANSACTION_SIZE_LIMIT = 1232;"
+            },
+            {
+              "file": "utils/hpl-utils/src/lib.rs",
+              "line": 224,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/utils/hpl-utils/src/lib.rs#L224",
+              "snippet": "const MAX_TX_LEN: usize = 1232;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "programs/lazy-distributor/src/ed25519.rs",
+              "line": 3,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/programs/lazy-distributor/src/ed25519.rs#L3",
+              "snippet": "solana_program::{ed25519_program::ID as ED25519_ID, instruction::Instruction},"
+            },
+            {
+              "file": "packages/welcome-pack-sdk/src/index.ts",
+              "line": 5,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/welcome-pack-sdk/src/index.ts#L5",
+              "snippet": "import { sign } from \"tweetnacl\";"
+            },
+            {
+              "file": "packages/tuktuk-pyth-service/src/writeRoute.ts",
+              "line": 19,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/tuktuk-pyth-service/src/writeRoute.ts#L19",
+              "snippet": "import { sign } from \"tweetnacl\";"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "packages/blockchain-api/src/server/api/routers/governance/procedures/helpers/build-batched-transactions.ts",
+              "line": 65,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/blockchain-api/src/server/api/routers/governance/procedures/helpers/build-batched-transactions.ts#L65",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }),"
+            },
+            {
+              "file": "packages/blockchain-api/src/server/api/routers/governance/procedures/helpers/build-batched-transactions.ts",
+              "line": 66,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/blockchain-api/src/server/api/routers/governance/procedures/helpers/build-batched-transactions.ts#L66",
+              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1 }),"
+            },
+            {
+              "file": "packages/blockchain-api/src/server/api/routers/hotspots/procedures/issueDataOnlyHotspot.ts",
+              "line": 121,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/blockchain-api/src/server/api/routers/hotspots/procedures/issueDataOnlyHotspot.ts#L121",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 500000 }),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "packages/rewards-oracle-sdk/src/pdas.ts",
+              "line": 6,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/rewards-oracle-sdk/src/pdas.ts#L6",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "packages/welcome-pack-sdk/src/pdas.ts",
+              "line": 11,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/welcome-pack-sdk/src/pdas.ts#L11",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "packages/welcome-pack-sdk/src/pdas.ts",
+              "line": 12,
+              "url": "https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/welcome-pack-sdk/src/pdas.ts#L12",
+              "snippet": "[Buffer.from(\"welcome_pack\", \"utf-8\"), authority.toBuffer(), idBuffer],"
             }
           ]
         }

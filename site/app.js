@@ -206,7 +206,32 @@
       "Squads-Protocol/v4": "squads",
       "wormhole-foundation/wormhole-sdk-ts": "wormhole",
       "velocity-exchange/protocol-v2": "drift",
-      "mrgnlabs/mrgn-ts": "marginfi"
+      "mrgnlabs/mrgn-ts": "marginfi",
+      "codama-idl/codama": "codama",
+      "gillsdk/gill": "gill",
+      "regolith-labs/steel": "regolith",
+      "solana-program/associated-token-account": "solana-program",
+      "solana-program/stake": "solana-program",
+      "metaplex-foundation/mpl-token-metadata": "metaplex",
+      "metaplex-foundation/mpl-bubblegum": "metaplex",
+      "Bonasa-Tech/manifest": "manifest",
+      "Ellipsis-Labs/phoenix-v1": "ellipsis",
+      "raydium-io/raydium-clmm": "raydium",
+      "raydium-io/raydium-cp-swap": "raydium",
+      "MeteoraAg/damm-v2-sdk": "meteora",
+      "0dotxyz/marginfi-v2": "marginfi",
+      "blockworks-foundation/mango-v4": "mango",
+      "jito-foundation/restaking": "jito",
+      "regolith-labs/ore": "regolith",
+      "streamflow-finance/js-sdk": "streamflow",
+      "solayer-labs/solayer-cli": "solayer",
+      "mayan-finance/swap-sdk": "mayan",
+      "solana-foundation/solana-attestation-service": "solana-foundation",
+      "jito-foundation/jito-solana": "jito",
+      "solana-foundation/kora": "solana-foundation",
+      "helium/helium-program-library": "helium",
+      "helius-labs/laserstream-sdk": "helius",
+      "solflare-wallet/solflare-sdk": "solflare"
   };
 
   function getLogoFile(r) {
@@ -214,7 +239,7 @@
     return slug ? "logos/" + slug + ".png" : null;
   }
 
-  // Monogram/symbol fallback logos for all 50 repos
+  // Monogram/symbol fallback logos for all 75 repos
   const LOGOS = {
     "mrgnlabs/mrgn-ts": ["[m]", "#eee", "#171717"],
     "anza-xyz/agave": ["A", "#202d29", MINT],
