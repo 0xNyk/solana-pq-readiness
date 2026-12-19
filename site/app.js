@@ -1,245 +1,503 @@
-(function () {
-  var CHECK_META = [
-    { key: "off_curve", short: "Off-Curve ATA", title: "1. Off-Curve ML-DSA-44 PDA / ATA Readiness" },
-    { key: "wire_limit", short: "8 KB Wire Cap", title: "2. TxV2 8 KB Wire Cap Readiness" },
-    { key: "crypto_assumptions", short: "PQ Crypto", title: "3. Ed25519 vs Post-Quantum Crypto Coupling" },
-    { key: "txv2_config", short: "TxV2 Config", title: "4. ComputeBudget vs TxV2 Header Config" },
-    { key: "sdk_readiness", short: "SDK / Kit", title: "5. Web3.js v4 / Kit / ML-DSA Readiness" }
-  ];
+(() => {
+  const DATA = window.SCOREBOARD_DATA;
+  if (!DATA || !Array.isArray(DATA.repos)) return;
 
-  var state = {
-    data: null,
-    category: "ALL",
-    search: "",
-    sort: "score_asc",
-    expanded: new Set(["mrgnlabs/mrgn-ts"])
-  };
+  const $ = (s) => document.querySelector(s);
+  const MINT = "#66efbf";
+  const GOLD = "#efbc63";
+  const ORANGE = "#ff986a";
+  const RED = "#ff7979";
 
   function esc(str) {
-    return String(str || "")
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function gradeColor(grade) {
-    if (grade === "READY") return "#14F195";
-    if (grade === "PARTIAL") return "#F59E0B";
-    if (grade === "AT RISK") return "#FB923C";
-    return "#FF6B4A";
+  function icon(d, n = 17) {
+    return (
+      '<svg aria-hidden="true" width="' +
+      n +
+      '" height="' +
+      n +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      d +
+      '"/></svg>'
+    );
   }
 
-  function gradeClass(grade) {
-    return "grade-" + grade.replace(/\s+/g, "-");
+  // Hydrate header/hero metadata
+  $("#edgenet-tag").textContent = "Edgenet " + DATA.edgenet_version;
+  $("#date").innerHTML =
+    icon("M4 5h16v16H4zM8 3v4m8-4v4M4 10h16", 16) +
+    "<span>Audited " +
+    esc(DATA.audit_date) +
+    "</span>";
+  $("#footer-meta").textContent =
+    "Solana Edgenet " +
+    DATA.edgenet_version +
+    " · Static audit snapshot · " +
+    DATA.audit_date;
+
+  // Toolbar icons
+  $(".search-box").insertAdjacentHTML(
+    "afterbegin",
+    icon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6", 16)
+  );
+  $("#export").insertAdjacentHTML(
+    "afterbegin",
+    icon("M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5", 16)
+  );
+
+  // Methodology dialog
+  const CHECK_META = [
+    { key: "off_curve", label: "Off-curve ML-DSA-44 PDA / ATA support" },
+    { key: "wire_limit", label: "TxV2 8 KB wire cap (no hardcoded 1,232 B limit)" },
+    { key: "crypto_assumptions", label: "Post-quantum signature abstraction" },
+    { key: "txv2_config", label: "TxV2 header priority fee and CU config" },
+    { key: "sdk_readiness", label: "Web3.js v4 / @solana/kit compatibility" },
+  ];
+
+  const dialog = $("#info");
+  $("#methodology-list").innerHTML = CHECK_META.map(
+    (c) => "<li>" + esc(c.label) + "</li>"
+  ).join("");
+  $("#methodology-btn").addEventListener("click", () => dialog.showModal());
+  $("#close-info").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // KPI strip
+  const total = DATA.total_repos || DATA.repos.length;
+  const gc = DATA.grade_counts || {};
+  const readyCount = gc.READY || 0;
+  const partialCount = gc.PARTIAL || 0;
+  const atRiskCount = gc["AT RISK"] || 0;
+  const brokenCount = gc.BROKEN || 0;
+  const cs = DATA.check_stats || {};
+
+  const bar = (v, c) => '<i style="width:' + v + "%;--c:" + c + '"></i>';
+  const fmtPct = (v) => (Number.isInteger(v) ? String(v) : String(v)) + "%";
+
+  const metrics = [
+    {
+      label: "Repositories audited",
+      value: String(total),
+      sub:
+        readyCount +
+        " ready · " +
+        partialCount +
+        " partial · " +
+        (atRiskCount + brokenCount) +
+        " at risk or broken",
+      bars:
+        bar((readyCount / total) * 100, MINT) +
+        bar((partialCount / total) * 100, GOLD) +
+        bar((atRiskCount / total) * 100, ORANGE) +
+        bar((brokenCount / total) * 100, RED),
+      icon: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
+    },
+    {
+      label: "Average score",
+      value: DATA.avg_score + "<span> / 100</span>",
+      sub: "5 checks x 20 points",
+      bars: bar(DATA.avg_score, MINT),
+      icon: "M3 18a10 10 0 1 1 18 0M12 14l5-6",
+    },
+    {
+      label: "Off-curve ATA",
+      value: fmtPct(cs.off_curve?.non_pass_pct ?? 33.3),
+      sub:
+        (cs.off_curve?.fail_count ?? 4) +
+        " failed · " +
+        (cs.off_curve?.partial_count ?? 6) +
+        " partial",
+      bars: bar(cs.off_curve?.non_pass_pct ?? 33.3, RED),
+      icon: "M8 5a5 5 0 1 0 0 10M16 9a5 5 0 1 1 0 10M8 12h8",
+    },
+    {
+      label: "1,232 B size cap",
+      value: fmtPct(cs.wire_limit?.fail_pct ?? 30),
+      sub: (cs.wire_limit?.fail_count ?? 9) + " hardcoded limits",
+      bars: bar(cs.wire_limit?.fail_pct ?? 30, ORANGE),
+      icon: "M3 6h18v12H3zM7 6v5m5-5v3m5-3v5",
+    },
+    {
+      label: "Legacy CU budget",
+      value: fmtPct(cs.txv2_config?.non_pass_pct ?? 46.7),
+      sub:
+        (cs.txv2_config?.fail_count ?? 13) +
+        " failed · " +
+        (cs.txv2_config?.partial_count ?? 1) +
+        " partial",
+      bars: bar(cs.txv2_config?.non_pass_pct ?? 46.7, GOLD),
+      icon: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+    },
+  ];
+
+  $("#kpi-strip").innerHTML = metrics
+    .map(
+      (m) =>
+        '<article><div class="flex">' +
+        icon(m.icon, 16) +
+        esc(m.label) +
+        "</div><b>" +
+        m.value +
+        '</b><div class="bar ticks">' +
+        m.bars +
+        "</div><small>" +
+        esc(m.sub) +
+        "</small></article>"
+    )
+    .join("");
+
+  // Monogram/symbol logos for all 30 repos
+  const LOGOS = {
+    "mrgnlabs/mrgn-ts": ["[m]", "#eee", "#171717"],
+    "anza-xyz/agave": ["A", "#202d29", MINT],
+    "apfitzge/agave": ["PQ", "#163029", MINT],
+    "orca-so/whirlpools": ["O", "#ffdf69", "#121212"],
+    "Lightprotocol/light-protocol": ["*", "#eee", "#151515"],
+    "pyth-network/pyth-crosschain": ["P", "#302841", "#dcc3ff"],
+    "Squads-Protocol/v4": ["S", "#292929", "#ffffff"],
+    "wormhole-foundation/wormhole-sdk-ts": ["W", "#eee", "#111111"],
+    "MeteoraAg/dlmm-sdk": ["M", "#452530", "#ff9485"],
+    "solana-program/token-2022": ["22", "#212121", MINT],
+    "solana-program/token": ["T", "#1a2b25", MINT],
+    "magicblock-labs/ephemeral-rollups-sdk": ["MB", "#372450", "#dabaff"],
+    "otter-sec/anchor": ["An", "#203041", "#99caff"],
+    "solana-foundation/solana-web3.js": ["W3", "#212121", MINT],
+    "anza-xyz/kit": ["K", "#1b2c27", MINT],
+    "helius-labs/helius-sdk": ["H", "#3c2119", "#ff8a5b"],
+    "solana-foundation/pay": ["$", "#1c2c26", MINT],
+    "rpcpool/yellowstone-grpc": ["YS", "#352e16", "#f3d26b"],
+    "jup-ag/jupiter-quote-api-node": ["J", "#182f2a", "#7bf0c7"],
+    "jito-labs/jito-ts": ["Ji", "#1e2e29", MINT],
+    "jito-foundation/stakenet": ["SN", "#1e2e29", "#9ff4d6"],
+    "anza-xyz/wallet-adapter": ["WA", "#24242c", "#d8d8e6"],
+    "solana-mobile/mobile-wallet-adapter": ["SM", "#1e2c2a", MINT],
+    "marinade-finance/marinade-ts-sdk": ["Ma", "#172d33", "#7cd4ec"],
+    "raydium-io/raydium-sdk-V2": ["R", "#252145", "#b8a6ff"],
+    "metaplex-foundation/umi": ["U", "#2b2135", "#e2b8ff"],
+    "anza-xyz/wallet-standard": ["WS", "#232328", "#d4d4dc"],
+    "Ellipsis-Labs/phoenix-sdk": ["Ph", "#3c231a", "#ff9e75"],
+    "Kamino-Finance/klend-sdk": ["K", "#1b2b3d", "#8cc5ff"],
+    "switchboard-xyz/solana-sdk": ["SB", "#202e3a", "#8fd3ff"],
+  };
+
+  function getLogo(r) {
+    if (LOGOS[r.repo]) return LOGOS[r.repo];
+    const initials = r.name
+      .split(/s+/)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase();
+    return [initials || "?", "#242424", "#eeeeee"];
   }
 
-  function renderKpis(data) {
-    var cs = data.check_stats;
-    var el = document.getElementById("kpi-grid");
-    var atRiskTotal = data.grade_counts["AT RISK"] + data.grade_counts.BROKEN;
-    var cards = [
-      {
-        label: "Repos Audited",
-        value: String(data.total_repos),
-        cls: "",
-        sub: data.grade_counts.READY + " READY · " + data.grade_counts.PARTIAL + " PARTIAL · " + atRiskTotal + " AT RISK/BROKEN"
-      },
-      {
-        label: "Ecosystem Avg Score",
-        value: data.avg_score + "/100",
-        cls: data.avg_score >= 80 ? "pass" : data.avg_score >= 50 ? "partial" : "fail",
-        sub: "5 objective checks x 20 pts each"
-      },
-      {
-        label: "Off-Curve ATA Issues",
-        value: cs.off_curve.non_pass_pct + "%",
-        cls: cs.off_curve.non_pass_pct > 25 ? "fail" : "partial",
-        sub: cs.off_curve.fail_count + " FAIL + " + cs.off_curve.partial_count + " PARTIAL of " + data.total_repos
-      },
-      {
-        label: "Hardcode 1,232 B Cap",
-        value: cs.wire_limit.fail_pct + "%",
-        cls: "fail",
-        sub: cs.wire_limit.fail_count + " repos cap tx size at 1,232 B"
-      },
-      {
-        label: "Legacy ComputeBudget",
-        value: cs.txv2_config.non_pass_pct + "%",
-        cls: "fail",
-        sub: cs.txv2_config.fail_count + " FAIL + " + cs.txv2_config.partial_count + " PARTIAL (0 fee on TxV2)"
-      }
-    ];
-    el.innerHTML = cards.map(function (c) {
-      return '<div class="kpi-card">' +
-        '<div class="kpi-label">' + esc(c.label) + '</div>' +
-        '<div class="kpi-value ' + c.cls + '">' + esc(c.value) + '</div>' +
-        '<div class="kpi-sub">' + esc(c.sub) + '</div>' +
-        '</div>';
+  // States and badges
+  const STATES = {
+    PASS: { label: "Pass", color: MINT, path: "M5 12l5 5 9-10" },
+    PARTIAL: { label: "Partial", color: GOLD, path: "M5 12h14" },
+    FAIL: { label: "Fail", color: RED, path: "M6 6l12 12M6 18 18 6" },
+  };
+
+  function badge(status) {
+    const st = STATES[status] || STATES.FAIL;
+    return (
+      '<span class="state" role="img" aria-label="' +
+      st.label +
+      '" title="' +
+      st.label +
+      '" style="--c:' +
+      st.color +
+      '">' +
+      icon(st.path, 15) +
+      "</span>"
+    );
+  }
+
+  // Legend badges
+  const legend = $("#legend");
+  ["PASS", "PARTIAL", "FAIL"].forEach((k) => {
+    legend.insertAdjacentHTML(
+      "beforeend",
+      '<div class="flex">' + badge(k) + STATES[k].label + "</div>"
+    );
+  });
+
+  // Categories
+  const categorySelect = $("#category");
+  const categories = [...new Set(DATA.repos.map((r) => r.category))];
+  categories.forEach((c) => categorySelect.add(new Option(c, c)));
+
+  function scoreInfo(score) {
+    if (score === 0) return { label: "Broken", color: RED };
+    if (score < 50) return { label: "At risk", color: ORANGE };
+    if (score < 80) return { label: "Partial", color: GOLD };
+    return { label: "Ready", color: MINT };
+  }
+
+  let visible = [];
+
+  function renderDetails(r) {
+    const commitUrl = r.url + "/commit/" + r.head_sha;
+    const stars = typeof r.stars === "number" ? r.stars.toLocaleString("en-US") : "0";
+    const files = typeof r.files_scanned === "number" ? r.files_scanned.toLocaleString("en-US") : "0";
+
+    const checksHtml = CHECK_META.map((cm) => {
+      const c = r.checks[cm.key];
+      const evHtml =
+        c.evidence && c.evidence.length
+          ? '<div class="evidence-list">' +
+            c.evidence
+              .map(
+                (ev) =>
+                  '<div class="evidence-item"><a class="evidence-link" href="' +
+                  esc(ev.url) +
+                  '" target="_blank" rel="noopener noreferrer">' +
+                  esc(ev.file) +
+                  ":" +
+                  esc(ev.line) +
+                  "</a>" +
+                  (ev.snippet
+                    ? '<pre class="evidence-snippet">' + esc(ev.snippet) + "</pre>"
+                    : "") +
+                  "</div>"
+              )
+              .join("") +
+            "</div>"
+          : "";
+
+      const fixHtml =
+        c.fix && c.status !== "PASS"
+          ? '<div class="check-fix"><strong>Fix:</strong> ' + esc(c.fix) + "</div>"
+          : "";
+
+      return (
+        '<div class="check">' +
+        '<div class="flex check-head">' +
+        badge(c.status) +
+        "<span>" +
+        esc(cm.label) +
+        "</span>" +
+        '<span class="check-pts">' +
+        c.points +
+        "/20</span>" +
+        "</div>" +
+        '<div class="check-summary">' +
+        esc(c.summary) +
+        "</div>" +
+        fixHtml +
+        evHtml +
+        "</div>"
+      );
     }).join("");
+
+    return (
+      '<div class="details">' +
+      '<div class="flex details-meta">' +
+      "<span>" +
+      esc(r.category) +
+      "</span>" +
+      "<span>·</span>" +
+      "<span>" +
+      esc(r.language) +
+      "</span>" +
+      "<span>·</span>" +
+      "<span>" +
+      stars +
+      " stars</span>" +
+      "<span>·</span>" +
+      "<span>" +
+      files +
+      " files scanned</span>" +
+      '<a class="mono" href="' +
+      esc(commitUrl) +
+      '" target="_blank" rel="noopener noreferrer">@' +
+      esc(r.short_sha) +
+      "</a>" +
+      '<div class="meta-actions">' +
+      '<a href="' +
+      esc(r.url) +
+      '" target="_blank" rel="noopener noreferrer">View on GitHub</a>' +
+      '<a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix</a>' +
+      "</div>" +
+      "</div>" +
+      checksHtml +
+      "</div>"
+    );
   }
 
-  function renderCategories(data) {
-    var seen = {};
-    var cats = ["ALL"];
-    data.repos.forEach(function (r) {
-      if (!seen[r.category]) {
-        seen[r.category] = true;
-        cats.push(r.category);
-      }
-    });
-    var el = document.getElementById("filter-pills");
-    el.innerHTML = cats.map(function (c) {
-      var count = c === "ALL" ? data.repos.length : data.repos.filter(function (r) { return r.category === c; }).length;
-      var active = state.category === c ? "active" : "";
-      var label = c === "ALL" ? "All Categories" : c;
-      return '<button class="pill-btn ' + active + '" data-cat="' + esc(c) + '">' + esc(label) + ' (' + count + ')</button>';
-    }).join("");
-    el.querySelectorAll("button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.category = btn.getAttribute("data-cat");
-        renderCategories(state.data);
-        renderTable();
+  function render() {
+    const q = $("#search-input").value.trim().toLowerCase();
+    const cat = categorySelect.value;
+    const sortVal = $("#sort").value;
+
+    visible = DATA.repos
+      .filter((r) => {
+        if (cat && r.category !== cat) return false;
+        if (!q) return true;
+        return (
+          r.name.toLowerCase().includes(q) ||
+          r.repo.toLowerCase().includes(q) ||
+          r.category.toLowerCase().includes(q) ||
+          r.language.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => {
+        if (sortVal === "name") return a.name.localeCompare(b.name);
+        if (sortVal === "high") return b.score - a.score || a.name.localeCompare(b.name);
+        return a.score - b.score || a.name.localeCompare(b.name);
       });
-    });
-  }
 
-  function getFilteredRepos() {
-    var list = state.data.repos.slice();
-    if (state.category !== "ALL") {
-      list = list.filter(function (r) { return r.category === state.category; });
-    }
-    if (state.search.trim()) {
-      var q = state.search.trim().toLowerCase();
-      list = list.filter(function (r) {
-        return r.name.toLowerCase().indexOf(q) !== -1 ||
-          r.repo.toLowerCase().indexOf(q) !== -1 ||
-          r.category.toLowerCase().indexOf(q) !== -1;
-      });
-    }
-    list.sort(function (a, b) {
-      if (state.sort === "score_asc") return (a.score - b.score) || (b.stars - a.stars);
-      if (state.sort === "score_desc") return (b.score - a.score) || (b.stars - a.stars);
-      if (state.sort === "stars_desc") return (b.stars - a.stars) || (b.score - a.score);
-      return a.name.localeCompare(b.name);
-    });
-    return list;
-  }
+    $("#repo-count").textContent = String(visible.length);
+    $("#legend-summary").textContent =
+      "Showing " + visible.length + " of " + total + " audited repositories";
 
-  function renderDetailHtml(repo) {
-    var cards = CHECK_META.map(function (cm) {
-      var chk = repo.checks[cm.key];
-      var evHtml;
-      if (chk.evidence && chk.evidence.length) {
-        evHtml = '<div class="evidence-list">' + chk.evidence.map(function (ev) {
-          return '<div class="evidence-item">' +
-            '<a class="evidence-link" href="' + esc(ev.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.file) + ':' + ev.line + '</a>' +
-            '<div class="evidence-code">' + esc(ev.snippet) + '</div>' +
-            '</div>';
-        }).join("") + '</div>';
-      } else {
-        evHtml = '<div class="kpi-sub">No blocking pattern detected in ' + repo.files_scanned + ' scanned source files.</div>';
-      }
-      var fixHtml = chk.fix ? '<div class="detail-fix"><strong>Fix:</strong> ' + esc(chk.fix) + '</div>' : "";
-      return '<div class="detail-card">' +
-        '<div class="detail-card-head">' +
-          '<span class="detail-check-title">' + esc(cm.title) + '</span>' +
-          '<span class="status-pill status-' + chk.status + '">' + chk.status + ' (' + chk.points + '/20)</span>' +
-        '</div>' +
-        '<div class="detail-summary">' + esc(chk.summary) + '</div>' +
-        fixHtml + evHtml +
-        '</div>';
-    }).join("");
-    return '<div class="detail-grid">' + cards + '</div>';
-  }
-
-  function renderTable() {
-    var tbody = document.getElementById("scoreboard-body");
-    var repos = getFilteredRepos();
-    if (!repos.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:#9CA3AF;">No matching repositories found.</td></tr>';
+    if (!visible.length) {
+      $("#rows").innerHTML =
+        '<div class="details">No matching repositories. Try a different name or category.</div>';
       return;
     }
 
-    var rows = [];
-    repos.forEach(function (r, idx) {
-      var isExp = state.expanded.has(r.repo);
-      var checkCells = CHECK_META.map(function (cm) {
-        var st = r.checks[cm.key].status;
-        return '<td class="check-cell"><span class="status-pill status-' + st + '">' + st + '</span></td>';
-      }).join("");
+    $("#rows").innerHTML = visible
+      .map((r, i) => {
+        const [glyph, bg, fg] = getLogo(r);
+        const si = scoreInfo(r.score);
+        const checksCells = CHECK_META.map((cm) => badge(r.checks[cm.key].status)).join("");
+        return (
+          '<button type="button" class="grid row" data-idx="' +
+          i +
+          '" aria-expanded="false">' +
+          '<span class="identity">' +
+          '<span class="logo" style="--bg:' +
+          bg +
+          ";--fg:" +
+          fg +
+          '">' +
+          esc(glyph) +
+          "</span>" +
+          "<span>" +
+          esc(r.name) +
+          "<small>" +
+          esc(r.repo) +
+          "</small></span>" +
+          "</span>" +
+          checksCells +
+          "<span>" +
+          '<span class="score" style="--c:' +
+          si.color +
+          '"><em>' +
+          r.score +
+          "<span>/100</span></em>" +
+          si.label +
+          "</span>" +
+          '<span class="bar track">' +
+          bar(r.score, si.color) +
+          "</span>" +
+          "</span>" +
+          '<span class="chev">' +
+          icon("M6 9l6 6 6-6", 16) +
+          "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+  }
 
-      rows.push(
-        '<tr class="repo-row ' + (isExp ? "expanded" : "") + '" data-repo="' + esc(r.repo) + '">' +
-          '<td class="rank-cell">' + (idx + 1) + '</td>' +
-          '<td>' +
-            '<div class="proto-name">' +
-              '<span class="expand-caret">&#9654;</span>' +
-              '<span>' + esc(r.name) + '</span>' +
-            '</div>' +
-            '<div class="proto-meta">' +
-              '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">' + esc(r.repo) + '</a>' +
-              '<span>@' + esc(r.short_sha) + '</span>' +
-              '<span>&#9733; ' + r.stars.toLocaleString() + '</span>' +
-              '<span class="cat-tag">' + esc(r.category) + '</span>' +
-            '</div>' +
-          '</td>' +
-          checkCells +
-          '<td class="score-cell">' +
-            '<div class="score-top">' +
-              '<span class="score-num">' + r.score + '<span style="color:#6B7280;font-weight:500;font-size:12px">/100</span></span>' +
-              '<span class="grade-badge ' + gradeClass(r.grade) + '">' + esc(r.grade) + '</span>' +
-            '</div>' +
-            '<div class="score-bar">' +
-              '<div class="score-bar-fill" style="width:' + Math.max(4, r.score) + '%;background:' + gradeColor(r.grade) + '"></div>' +
-            '</div>' +
-          '</td>' +
-        '</tr>'
-      );
-
-      if (isExp) {
-        rows.push('<tr class="detail-row"><td colspan="8">' + renderDetailHtml(r) + '</td></tr>');
+  $("#rows").addEventListener("click", (e) => {
+    const btn = e.target.closest("button.row");
+    if (!btn) return;
+    const isOpen = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    if (isOpen) {
+      if (btn.nextElementSibling && btn.nextElementSibling.classList.contains("details")) {
+        btn.nextElementSibling.remove();
       }
-    });
+      return;
+    }
+    const idx = Number(btn.getAttribute("data-idx"));
+    const repo = visible[idx];
+    if (!repo) return;
+    btn.insertAdjacentHTML("afterend", renderDetails(repo));
+  });
 
-    tbody.innerHTML = rows.join("");
-    tbody.querySelectorAll("tr.repo-row").forEach(function (tr) {
-      tr.addEventListener("click", function () {
-        var repo = tr.getAttribute("data-repo");
-        if (state.expanded.has(repo)) state.expanded.delete(repo);
-        else state.expanded.add(repo);
-        renderTable();
-      });
-    });
+  $("#search-input").addEventListener("input", render);
+  categorySelect.addEventListener("change", render);
+  $("#sort").addEventListener("change", render);
+
+  // CSV export
+  $("#export").addEventListener("click", () => {
+    const header = [
+      "Protocol",
+      "Repository",
+      "Category",
+      "Commit SHA",
+      ...CHECK_META.map((c) => c.label),
+      "Score",
+      "Grade",
+    ];
+    const csvRows = [
+      header,
+      ...visible.map((r) => [
+        r.name,
+        r.repo,
+        r.category,
+        r.head_sha,
+        ...CHECK_META.map((c) => r.checks[c.key].status),
+        r.score,
+        r.grade,
+      ]),
+    ]
+      .map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(","))
+      .join("\n");
+
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csvRows], { type: "text/csv;charset=utf-8" }));
+    a.download = "solana-pq-readiness.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // Hero mint-dot parametric wave
+  function drawWave() {
+    const el = $("#hero-wave");
+    if (!el) return;
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    if (!w || !h) return;
+    el.width = w * 2;
+    el.height = h * 2;
+    const ctx = el.getContext("2d");
+    ctx.scale(2, 2);
+    ctx.fillStyle = MINT;
+    for (let j = 0; j < 35; j++) {
+      for (let x = 0; x < w; x += 5) {
+        const t = x / w;
+        const u = j / 34;
+        const y =
+          h *
+          (0.55 +
+            0.18 * Math.sin(t * 7 - 1 + u * 2.7) +
+            0.33 * (u - 0.5) +
+            0.095 * Math.cos(t * 13 + 2 * u));
+        ctx.globalAlpha =
+          Math.max(0, Math.min(1, (t - 0.09) * 2.1, (1 - t) * 9)) *
+          (0.15 + 0.8 * Math.pow(Math.sin(j * 0.13 + 2 * t), 2));
+        ctx.beginPath();
+        ctx.arc(x, y, 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
   }
 
-  function init(data) {
-    state.data = data;
-    document.getElementById("audit-date-pill").textContent = "Audited " + data.audit_date;
-    document.getElementById("edgenet-pill").textContent = "Edgenet " + data.edgenet_version;
-    renderKpis(data);
-    renderCategories(data);
-    renderTable();
-
-    document.getElementById("search-input").addEventListener("input", function (e) {
-      state.search = e.target.value;
-      renderTable();
-    });
-    document.getElementById("sort-select").addEventListener("change", function (e) {
-      state.sort = e.target.value;
-      renderTable();
-    });
-  }
-
-  if (window.SCOREBOARD_DATA) {
-    init(window.SCOREBOARD_DATA);
-  } else {
-    fetch("../data/scoreboard.json")
-      .then(function (r) { return r.json(); })
-      .then(init)
-      .catch(function (err) {
-        document.getElementById("scoreboard-body").innerHTML =
-          '<tr><td colspan="8" style="padding:24px;color:#FF6B4A;">Failed to load scoreboard data: ' + esc(err) + '</td></tr>';
-      });
-  }
+  window.addEventListener("resize", drawWave);
+  render();
+  drawWave();
 })();

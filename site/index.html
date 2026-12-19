@@ -7,7 +7,7 @@
   <meta name="description" content="Automated, line-referenced post-quantum (ML-DSA-44 / TxV2) readiness index auditing 30 top Solana protocols, wallets, and SDKs against Solana Edgenet (5.0.0-alpha.2)." />
   <link rel="canonical" href="https://pq.vardek.xyz/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#030303" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Solana PQ Readiness Index" />
@@ -27,104 +27,89 @@
   <meta name="twitter:description" content="30 top Solana protocols, wallets, and SDKs audited for ML-DSA-44 and TxV2 readiness. Ecosystem average: 63.3 / 100. Every red and amber check links to the exact commit and line." />
   <meta name="twitter:image" content="https://pq.vardek.xyz/og.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div>
-        <div class="brand-row">
-          <div class="logo-mark">PQ</div>
-          <h1>Solana PQ Readiness Index</h1>
-        </div>
-        <p class="subtitle">
-          Automated, line-referenced static readiness audit of 30 top Solana protocols, wallets, and SDKs against Solana Edgenet (ML-DSA-44 off-curve PDAs, 8,192 B TxV2 wire caps, and TxV2 header priority fees). Click any row to inspect verified GitHub permalinks and fixes. Built by <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a>.
-        </p>
-      </div>
-      <div class="header-actions">
-        <span class="meta-pill"><span class="dot"></span><span id="edgenet-pill">Edgenet 5.0.0-alpha.2</span></span>
-        <span class="meta-pill" id="audit-date-pill">Audited Dec 19, 2026</span>
-        <a class="cta-btn" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
-      </div>
-    </header>
+  <header>
+    <nav>
+      <a class="brand" href="./" aria-label="Solana PQ Readiness Index">
+        <svg width="29" height="26" viewBox="0 0 30 26" fill="#66efbf" aria-hidden="true">
+          <path d="M5 1h25l-5 5H0zM0 10h25l5 5H5zM5 19h25l-5 5H0z" />
+        </svg>
+        <strong>Solana PQ</strong>
+      </a>
+      <span class="version-tag" id="edgenet-tag">Edgenet 5.0.0-alpha.2</span>
+      <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
+      <a class="nav-ghost nav-pr" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
+      <button type="button" id="export" aria-label="Export CSV"><span>Export CSV</span></button>
+    </nav>
+  </header>
 
-    <section class="kpi-grid" id="kpi-grid"></section>
+  <main>
+    <div class="hero">
+      <canvas id="hero-wave" aria-hidden="true"></canvas>
+      <h1>Solana PQ Readiness Index</h1>
+      <p>Post-quantum readiness across 30 Solana protocols, wallets, and SDKs.</p>
+      <div class="flex meta" id="date">Audited Dec 19, 2026</div>
+    </div>
 
-    <section class="controls-bar">
-      <div class="filter-pills" id="filter-pills"></div>
-      <div class="right-controls">
-        <input id="search-input" class="search-input" type="search" placeholder="Filter protocol or repo..." />
-        <select id="sort-select" class="sort-select" aria-label="Sort repositories">
-          <option value="score_asc">Sort: Most At Risk First</option>
-          <option value="score_desc">Sort: Highest Score First</option>
-          <option value="stars_desc">Sort: GitHub Stars</option>
-          <option value="name_asc">Sort: Name (A-Z)</option>
-        </select>
+    <section id="kpi-strip" aria-label="Audit summary metrics"></section>
+
+    <div class="flex toolbar">
+      <h2>Repositories <span class="count" id="repo-count">30</span></h2>
+      <label class="search-box">
+        <input id="search-input" type="search" placeholder="Search repositories" aria-label="Search repositories" autocomplete="off" />
+      </label>
+      <select id="category" aria-label="Category">
+        <option value="">All categories</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="risk">Most at risk</option>
+        <option value="high">Highest score</option>
+        <option value="name">Name A-Z</option>
+      </select>
+    </div>
+
+    <div class="legend flex" id="legend">
+      <span id="legend-summary">Showing 30 of 30 audited repositories</span>
+    </div>
+
+    <div class="table" role="region" aria-label="Audited repositories table">
+      <div class="grid head">
+        <span>Protocol / Repository</span>
+        <span>Off-curve ATA</span>
+        <span>8 KB wire cap</span>
+        <span>PQ crypto</span>
+        <span>TxV2 config</span>
+        <span>SDK / Kit</span>
+        <span>Readiness score</span>
+        <span></span>
       </div>
-    </section>
+      <div id="rows"></div>
+    </div>
 
-    <section class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="center">#</th>
-            <th>Protocol / Repository</th>
-            <th class="center">Off-Curve ATA</th>
-            <th class="center">8 KB Wire Cap</th>
-            <th class="center">PQ Crypto</th>
-            <th class="center">TxV2 Config</th>
-            <th class="center">SDK / Kit</th>
-            <th>Readiness Score</th>
-          </tr>
-        </thead>
-        <tbody id="scoreboard-body"></tbody>
-      </table>
-    </section>
-
-    <section class="footer-grid">
-      <div class="info-panel">
-        <h2>Audit Methodology (5 Objective Checks x 20 Points)</h2>
-        <ul>
-          <li><strong>Off-Curve ATA:</strong> Flags <code>getAssociatedTokenAddress</code> calls omitting <code>allowOwnerOffCurve = true</code> and explicit <code>!isOnCurve</code> / <code>TokenOwnerOffCurveError</code> rejections. 100/100 ML-DSA-44 addresses are off-curve PDAs.</li>
-          <li><strong>8 KB Wire Cap:</strong> Flags hardcoded legacy <code>1,232</code>-byte packet/transaction size limits. Single-signer ML-DSA-44 SPL transfers measure 3,962 B; dual-PQ DeFi bundles hit 7,898 B out of TxV2's 8,192 B cap.</li>
-          <li><strong>PQ Crypto:</strong> Flags hardcoded 64-byte Ed25519 signature checks, direct <code>tweetnacl</code> / <code>ed25519_dalek</code> coupling, and <code>Ed25519Program</code> assumptions without ML-DSA-44 (2,420 B sig) abstraction.</li>
-          <li><strong>TxV2 Config:</strong> Flags legacy <code>ComputeBudgetProgram.setComputeUnitPrice</code> instructions without TxV2 header config. Live Edgenet Wave 14 tests proved ComputeBudget instructions inside TxV2 silently pay 0 priority fee.</li>
-          <li><strong>SDK / Kit:</strong> Flags legacy <code>@solana/web3.js</code> v1 calls (<code>.toBuffer()</code>, <code>findProgramAddressSync()</code>) that crash on <code>@solana/web3.js</code> v4 experimental vs modern <code>@solana/kit</code> / ML-DSA readiness.</li>
-        </ul>
+    <footer class="flex">
+      <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 19, 2026</span>
+      <div class="flex footer-links">
+        <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://x.com/nykdotdev" target="_blank" rel="noopener noreferrer">@nykdotdev</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
       </div>
-
-      <div class="info-panel">
-        <h2>Live Solana Edgenet (5.0.0-alpha.2) Proofs</h2>
-        <ul class="proof-links">
-          <li>
-            <strong>Wave 17 #1: On-Chain ML-DSA-44 Verifier in SBPF v3 (Double PQ Tx)</strong>
-            <a href="https://explorer.solana.com/tx/a385035fdd65d6d2981056f0cade6871b21f075075347a4394362c1381e21b76?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 917289 · 665,169 CU · 7,707 B · 5,000 lamports</a>
-          </li>
-          <li>
-            <strong>Wave 17 #2: ML-DSA-44 Token-2022 TransferCheckedWithFee (1%)</strong>
-            <a href="https://explorer.solana.com/tx/7de43c84b93c755af797cb0a09b3966bca5a9d33b1f42d6bc1912e0e02b54f98?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 911550 · 3,971 B · 3,680 CU</a>
-          </li>
-          <li>
-            <strong>Wave 17 #2: Dual-PQ DeFi Bundle (CreateATA + Transfer + Memo)</strong>
-            <a href="https://explorer.solana.com/tx/24b3a282cdf4baa65a7dc24f63cebddab1d517b5f39cee4b40b9e12dff5a1987?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" target="_blank" rel="noopener noreferrer">Slot 911553 · 7,898 B / 8,192 B (294 B headroom)</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <footer class="attribution">
-      <div>
-        <strong>Built by <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a></strong>
-        · <a href="https://x.com/nykdotdev" target="_blank" rel="noopener noreferrer">@nykdotdev</a>
-        · <a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">GitHub</a>
-        · Reproducible static audit via <code>audit.py</code>
-      </div>
-      <div>Every FAIL / PARTIAL badge links directly to the verified commit SHA, file path, and line number on GitHub.</div>
     </footer>
-  </div>
+  </main>
+
+  <dialog id="info">
+    <div class="flex dialog-head">
+      <h2>Audit methodology</h2>
+      <button type="button" id="close-info">Close</button>
+    </div>
+    <p>Each repository is cloned at its default branch HEAD and statically scored on five checks against Solana Edgenet 5.0.0-alpha.2 (ML-DSA-44 and Transaction V2).</p>
+    <ol id="methodology-list"></ol>
+    <p>Each pass earns 20 points, a partial earns 10, and a failure earns 0. The total score is out of 100. Every non-passing check links directly to the exact pinned commit SHA, file path, and line number on GitHub.</p>
+    <small>Want to dispute a finding or submit a fix? Open a PR on <a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">0xNyk/solana-pq-readiness</a>.</small>
+  </dialog>
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>
