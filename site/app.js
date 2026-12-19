@@ -155,7 +155,66 @@
     )
     .join("");
 
-  // Monogram/symbol logos for all 50 repos
+  // Self-hosted protocol/org logos in site/logos/<slug>.png
+  const LOGO_FILES = {
+      "LiteSVM/litesvm": "litesvm",
+      "helius-labs/helius-sdk": "helius",
+      "solana-program/token": "solana-program",
+      "solana-program/token-2022": "solana-program",
+      "solana-foundation/pay": "solana-foundation",
+      "solana-foundation/surfpool": "solana-foundation",
+      "solana-foundation/solana-web3.js": "solana-foundation",
+      "rpcpool/yellowstone-grpc": "rpcpool",
+      "solana-rpc/shipstern": "rpcpool",
+      "anza-xyz/pinocchio": "anza",
+      "anza-xyz/wallet-adapter": "anza",
+      "anza-xyz/mollusk": "anza",
+      "anza-xyz/wallet-standard": "anza",
+      "anza-xyz/kit": "anza",
+      "anza-xyz/solana-sdk": "anza",
+      "anza-xyz/agave": "anza",
+      "apfitzge/agave": "anza",
+      "LayerZero-Labs/LayerZero-v2": "layerzero",
+      "sevenlabs-hq/carbon": "sevenlabs",
+      "jup-ag/jupiter-quote-api-node": "jupiter",
+      "jito-labs/jito-ts": "jito",
+      "jito-foundation/stakenet": "jito",
+      "metaplex-foundation/mpl-core": "metaplex",
+      "metaplex-foundation/umi": "metaplex",
+      "circlefin/solana-cctp-contracts": "circle",
+      "igneous-labs/S": "sanctum",
+      "tensor-foundation/marketplace": "tensor",
+      "debridge-finance/debridge-solana-sdk": "debridge",
+      "solana-mobile/mobile-wallet-adapter": "solana-mobile",
+      "tkhq/sdk": "turnkey",
+      "marinade-finance/marinade-ts-sdk": "marinade",
+      "raydium-io/raydium-sdk-V2": "raydium",
+      "solendprotocol/solana-program-library": "solend",
+      "Ellipsis-Labs/phoenix-sdk": "ellipsis",
+      "Kamino-Finance/klend-sdk": "kamino",
+      "Kamino-Finance/kliquidity-sdk": "kamino",
+      "LedgerHQ/app-solana": "ledger",
+      "otter-sec/anchor": "anchor",
+      "firedancer-io/firedancer": "firedancer",
+      "switchboard-xyz/solana-sdk": "switchboard",
+      "MeteoraAg/dlmm-sdk": "meteora",
+      "openbook-dex/openbook-v2": "openbook",
+      "magicblock-labs/ephemeral-rollups-sdk": "magicblock",
+      "orca-so/whirlpools": "orca",
+      "Lightprotocol/light-protocol": "light-protocol",
+      "pyth-network/pyth-crosschain": "pyth",
+      "Squads-Protocol/v4": "squads",
+      "wormhole-foundation/wormhole-sdk-ts": "wormhole",
+      "velocity-exchange/protocol-v2": "drift",
+      "mrgnlabs/mrgn-ts": "marginfi"
+  };
+
+  function getLogoFile(r) {
+    const slug = LOGO_FILES[r.repo];
+    return slug ? "logos/" + slug + ".png" : null;
+  }
+
+  // Monogram/symbol fallback logos for all 50 repos
   const LOGOS = {
     "mrgnlabs/mrgn-ts": ["[m]", "#eee", "#171717"],
     "anza-xyz/agave": ["A", "#202d29", MINT],
@@ -389,20 +448,34 @@
     $("#rows").innerHTML = visible
       .map((r, i) => {
         const [glyph, bg, fg] = getLogo(r);
+        const logoSrc = getLogoFile(r);
         const si = scoreInfo(r.score);
         const checksCells = CHECK_META.map((cm) => badge(r.checks[cm.key].status)).join("");
+        const logoHtml = logoSrc
+          ? '<span class="logo has-img" style="--bg:' +
+            bg +
+            ";--fg:" +
+            fg +
+            '"><img src="' +
+            esc(logoSrc) +
+            '" alt="' +
+            esc(r.name) +
+            ' logo" width="30" height="30" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove(\'has-img\');this.remove();" /><span class="logo-fallback" aria-hidden="true">' +
+            esc(glyph) +
+            "</span></span>"
+          : '<span class="logo" style="--bg:' +
+            bg +
+            ";--fg:" +
+            fg +
+            '">' +
+            esc(glyph) +
+            "</span>";
         return (
           '<button type="button" class="grid row" data-idx="' +
           i +
           '" aria-expanded="false">' +
           '<span class="identity">' +
-          '<span class="logo" style="--bg:' +
-          bg +
-          ";--fg:" +
-          fg +
-          '">' +
-          esc(glyph) +
-          "</span>" +
+          logoHtml +
           "<span>" +
           esc(r.name) +
           "<small>" +
