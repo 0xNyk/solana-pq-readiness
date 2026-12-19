@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -117,8 +121,13 @@ label:focus-within {
   color: #fff;
 }
 
-#methodology-btn {
+.nav-sim {
   margin-left: auto;
+  color: var(--mint);
+}
+
+.nav-sim:hover {
+  color: #8af5d0;
 }
 
 .hero {
@@ -788,5 +797,547 @@ dialog small a:hover {
   .check-fix,
   .evidence-list {
     margin-left: 0;
+  }
+}
+
+
+/* PQ TxV2 Size & Breakage Simulator */
+.sim-section {
+  margin-top: 44px;
+  scroll-margin-top: 24px;
+  background: #0b0b0b;
+  border: 1px solid #202020;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.sim-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.sim-eyebrow {
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.sim-head h2 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+}
+
+.sim-sub {
+  margin: 0;
+  font-size: 14px;
+  color: #a1a1a5;
+  max-width: 620px;
+}
+
+.sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-preset {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #2c2c2c;
+  background: #060606;
+  color: #c8c8cc;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sim-preset:hover {
+  background: #141414;
+  border-color: #444;
+  color: #fff;
+}
+
+.sim-preset.is-active {
+  background: rgba(102, 239, 191, 0.12);
+  border-color: rgba(102, 239, 191, 0.55);
+  color: var(--mint);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sim-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: #060606;
+  border: 1px solid #202020;
+  border-radius: 10px;
+}
+
+.sim-mode-label {
+  font-size: 13px;
+  color: #c6c6ca;
+}
+
+.sim-seg {
+  display: inline-flex;
+  background: #0f0f0f;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.sim-seg-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: #9e9ea4;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sim-seg-btn:hover {
+  background: #191919;
+  color: #fff;
+}
+
+.sim-seg-btn.is-active {
+  background: #1d1d1d;
+  color: var(--mint);
+}
+
+.sim-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sim-field-top label {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+
+.sim-field-top label:hover {
+  background: none;
+  border-color: transparent;
+}
+
+.sim-unit {
+  color: #84848a;
+  font-size: 12px;
+}
+
+.sim-field-top output {
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+
+input.sim-range {
+  width: 100%;
+  height: 6px;
+  margin: 2px 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #232323;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid #030303;
+  box-shadow: 0 0 0 1px rgba(102, 239, 191, 0.5);
+  cursor: pointer;
+}
+
+input.sim-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid #030303;
+  cursor: pointer;
+}
+
+.sim-config-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.sim-num-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-num-field label {
+  display: block;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 12px;
+  color: #9e9ea4;
+}
+
+.sim-num-field label:hover {
+  background: none;
+}
+
+input.sim-num {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #2b2b2b;
+  background: #060606;
+  color: #f6f6f6;
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+input.sim-num:focus {
+  border-color: var(--mint);
+}
+
+.sim-output {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.sim-readout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sim-readout-label {
+  font-size: 12px;
+  color: #9e9ea4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.sim-bytes-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sim-bytes-row strong {
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-cap-note {
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #8b8b91;
+}
+
+.sim-status-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.sim-status-pill.is-mint {
+  color: var(--mint);
+  background: rgba(102, 239, 191, 0.1);
+}
+
+.sim-status-pill.is-gold {
+  color: var(--gold);
+  background: rgba(239, 188, 99, 0.1);
+}
+
+.sim-status-pill.is-orange {
+  color: var(--orange);
+  background: rgba(255, 152, 106, 0.12);
+}
+
+.sim-status-pill.is-red {
+  color: var(--red);
+  background: rgba(255, 121, 121, 0.12);
+}
+
+.sim-gauge-wrap {
+  background: #060606;
+  border: 1px solid #202020;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.sim-gauge-track {
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  background: #1b1b1b;
+  overflow: visible;
+  margin-bottom: 14px;
+}
+
+.sim-gauge-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mint);
+  transition: width 0.14s ease, background 0.14s ease;
+  -webkit-mask: repeating-linear-gradient(90deg, black 0 calc(2.5% - 2px), transparent calc(2.5% - 2px) 2.5%);
+  mask: repeating-linear-gradient(90deg, black 0 calc(2.5% - 2px), transparent calc(2.5% - 2px) 2.5%);
+}
+
+.sim-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #555;
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.sim-marker.is-end {
+  background: #66efbf;
+  opacity: 0.7;
+}
+
+.sim-thresholds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sim-th {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0d0d0d;
+  border: 1px solid #1f1f1f;
+}
+
+.sim-th b {
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e6e6e9;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-th span {
+  font-size: 11px;
+  color: #8b8b91;
+}
+
+.sim-th.is-exceeded {
+  border-color: rgba(255, 121, 121, 0.35);
+  background: rgba(255, 121, 121, 0.06);
+}
+
+.sim-th.is-exceeded b {
+  color: var(--red);
+}
+
+.sim-th.is-warn {
+  border-color: rgba(239, 188, 99, 0.38);
+  background: rgba(239, 188, 99, 0.06);
+}
+
+.sim-th.is-warn b {
+  color: var(--gold);
+}
+
+.sim-th.is-ok {
+  border-color: rgba(102, 239, 191, 0.3);
+}
+
+.sim-th.is-ok b {
+  color: var(--mint);
+}
+
+.sim-impact {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #060606;
+  border: 1px solid #202020;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d2d2d6;
+}
+
+.sim-impact strong {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.sim-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-chip {
+  background: #060606;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-chip span {
+  font-size: 11px;
+  color: #8b8b91;
+}
+
+.sim-chip b {
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #ececef;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-code-card {
+  background: #050505;
+  border: 1px solid #202020;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sim-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-bottom: 1px solid #1c1c1c;
+  background: #090909;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #a1a1a5;
+}
+
+.sim-copy-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #2e2e2e;
+  background: #111;
+  color: #e6e6e9;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sim-copy-btn:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.sim-copy-btn.is-copied {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: rgba(102, 239, 191, 0.1);
+}
+
+.sim-code-card pre {
+  margin: 0;
+  padding: 13px 14px;
+  overflow-x: auto;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #d6f5ea;
+}
+
+@media (max-width: 980px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .sim-section {
+    padding: 18px 14px;
+    margin-top: 28px;
+  }
+  .sim-head h2 {
+    font-size: 20px;
+  }
+  .sim-bytes-row strong {
+    font-size: 30px;
+  }
+  .sim-config-inputs {
+    grid-template-columns: 1fr;
+  }
+  .sim-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-thresholds {
+    grid-template-columns: 1fr;
+  }
+  .nav-sim {
+    padding: 0 8px;
+    font-size: 13px;
   }
 }

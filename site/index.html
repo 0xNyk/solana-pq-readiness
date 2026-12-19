@@ -39,6 +39,7 @@
         <strong>Solana PQ</strong>
       </a>
       <span class="version-tag" id="edgenet-tag">Edgenet 5.0.0-alpha.2</span>
+      <a class="nav-ghost nav-sim" href="#simulator">TxV2 Simulator</a>
       <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
       <a class="nav-ghost nav-pr" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
       <button type="button" id="export" aria-label="Export CSV"><span>Export CSV</span></button>
@@ -87,6 +88,144 @@
       </div>
       <div id="rows"></div>
     </div>
+
+
+    <section id="simulator" class="sim-section" aria-labelledby="sim-heading">
+      <div class="sim-head">
+        <div>
+          <div class="sim-eyebrow">Edgenet 5.0.0-alpha.2 · SIMD-0759 Wire Math</div>
+          <h2 id="sim-heading">PQ TxV2 Size &amp; Breakage Simulator</h2>
+          <p class="sim-sub">Model ML-DSA-44 post-quantum signatures, account keys, and LUTs against the 1,232 B legacy cap, Firedancer's 4,096 B MTU, and Edgenet's 8,192 B TxV2 ceiling.</p>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Transaction presets">
+          <button type="button" class="sim-preset is-active" data-preset="transfer">Simple Transfer</button>
+          <button type="button" class="sim-preset" data-preset="jupiter">Jupiter Swap</button>
+          <button type="button" class="sim-preset" data-preset="multisig">2-of-3 PQ Multisig</button>
+          <button type="button" class="sim-preset" data-preset="hybrid">Hybrid Ed25519 + PQ</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <div class="sim-mode-row">
+            <span class="sim-mode-label">ML-DSA-44 key encoding</span>
+            <div class="sim-seg" role="group" aria-label="ML-DSA-44 public key encoding">
+              <button type="button" class="sim-seg-btn is-active" data-pk-mode="hash">32 B Address</button>
+              <button type="button" class="sim-seg-btn" data-pk-mode="inline">1,312 B Inline Key</button>
+            </div>
+          </div>
+
+          <div class="sim-sliders">
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-pq-signers">ML-DSA-44 Signers <span class="sim-unit">(2,420 B sig each)</span></label>
+                <output id="val-pq-signers">1</output>
+              </div>
+              <input id="sim-pq-signers" class="sim-range" type="range" min="0" max="3" step="1" value="1" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-ed-signers">Ed25519 Signers <span class="sim-unit">(64 B sig each)</span></label>
+                <output id="val-ed-signers">0</output>
+              </div>
+              <input id="sim-ed-signers" class="sim-range" type="range" min="0" max="4" step="1" value="0" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-accounts">Static Accounts <span class="sim-unit">(32 B each)</span></label>
+                <output id="val-accounts">2</output>
+              </div>
+              <input id="sim-accounts" class="sim-range" type="range" min="1" max="32" step="1" value="2" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-luts">Address Lookup Tables <span class="sim-unit">(~38 B / LUT)</span></label>
+                <output id="val-luts">0</output>
+              </div>
+              <input id="sim-luts" class="sim-range" type="range" min="0" max="4" step="1" value="0" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-ix">Instructions <span class="sim-unit">(4 B header each)</span></label>
+                <output id="val-ix">1</output>
+              </div>
+              <input id="sim-ix" class="sim-range" type="range" min="1" max="10" step="1" value="1" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-top">
+                <label for="sim-data">Instruction Data <span class="sim-unit">(bytes)</span></label>
+                <output id="val-data">12 B</output>
+              </div>
+              <input id="sim-data" class="sim-range" type="range" min="0" max="1024" step="4" value="12" />
+            </div>
+          </div>
+
+          <div class="sim-config-inputs">
+            <div class="sim-num-field">
+              <label for="sim-cu">Compute Unit Limit</label>
+              <input id="sim-cu" class="sim-num" type="number" min="10000" max="1400000" step="10000" value="200000" />
+            </div>
+            <div class="sim-num-field">
+              <label for="sim-fee">Priority Fee (micro-lamports)</label>
+              <input id="sim-fee" class="sim-num" type="number" min="0" max="1000000" step="1000" value="5000" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-output">
+          <div class="sim-readout">
+            <div>
+              <div class="sim-readout-label">Estimated Wire Size</div>
+              <div class="sim-bytes-row">
+                <strong id="sim-total-bytes">2,580 B</strong>
+                <span class="sim-cap-note">/ 8,192 B TxV2 cap</span>
+              </div>
+            </div>
+            <span id="sim-status-pill" class="sim-status-pill">Exceeds 1,232 B Legacy Cap</span>
+          </div>
+
+          <div class="sim-gauge-wrap">
+            <div class="sim-gauge-track" aria-hidden="true">
+              <div id="sim-gauge-fill" class="sim-gauge-fill"></div>
+              <span class="sim-marker" style="left: 15.04%"></span>
+              <span class="sim-marker" style="left: 50%"></span>
+              <span class="sim-marker is-end" style="left: 100%"></span>
+            </div>
+            <div class="sim-thresholds">
+              <div class="sim-th" id="th-legacy">
+                <b>1,232 B</b>
+                <span>Legacy Cap</span>
+              </div>
+              <div class="sim-th" id="th-fd">
+                <b>4,096 B</b>
+                <span>Firedancer MTU</span>
+              </div>
+              <div class="sim-th" id="th-txv2">
+                <b>8,192 B</b>
+                <span>Edgenet TxV2</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-impact" class="sim-impact"></div>
+
+          <div id="sim-breakdown" class="sim-breakdown"></div>
+
+          <div class="sim-code-card">
+            <div class="sim-code-head">
+              <span>TxV2 Header Config (@solana/kit)</span>
+              <button type="button" id="sim-copy-btn" class="sim-copy-btn">Copy</button>
+            </div>
+            <pre><code id="sim-snippet"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer class="flex">
       <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 19, 2026</span>

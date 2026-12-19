@@ -590,6 +590,333 @@
     }
   }
 
+
+  // PQ TxV2 Size & Breakage Simulator
+  (function initSimulator() {
+    const root = $("#simulator");
+    if (!root) return;
+
+    const PRESETS = {
+      transfer: {
+        pqSigners: 1,
+        edSigners: 0,
+        accounts: 2,
+        luts: 0,
+        ix: 1,
+        data: 12,
+        cu: 200000,
+        fee: 5000,
+        pkMode: "hash",
+      },
+      jupiter: {
+        pqSigners: 1,
+        edSigners: 0,
+        accounts: 14,
+        luts: 2,
+        ix: 4,
+        data: 260,
+        cu: 400000,
+        fee: 25000,
+        pkMode: "hash",
+      },
+      multisig: {
+        pqSigners: 2,
+        edSigners: 0,
+        accounts: 6,
+        luts: 1,
+        ix: 2,
+        data: 180,
+        cu: 300000,
+        fee: 10000,
+        pkMode: "hash",
+      },
+      hybrid: {
+        pqSigners: 1,
+        edSigners: 1,
+        accounts: 8,
+        luts: 1,
+        ix: 3,
+        data: 160,
+        cu: 250000,
+        fee: 15000,
+        pkMode: "hash",
+      },
+    };
+
+    const LEGACY_CAP = 1232;
+    const FD_MTU = 4096;
+    const TXV2_CAP = 8192;
+
+    const wireFailRepos = DATA.repos.filter(
+      (r) => r.checks && r.checks.wire_limit && r.checks.wire_limit.status === "FAIL"
+    );
+    const wireFailNames = wireFailRepos
+      .slice()
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 4)
+      .map((r) => r.name);
+
+    const els = {
+      pqSigners: $("#sim-pq-signers"),
+      edSigners: $("#sim-ed-signers"),
+      accounts: $("#sim-accounts"),
+      luts: $("#sim-luts"),
+      ix: $("#sim-ix"),
+      data: $("#sim-data"),
+      cu: $("#sim-cu"),
+      fee: $("#sim-fee"),
+      valPq: $("#val-pq-signers"),
+      valEd: $("#val-ed-signers"),
+      valAccts: $("#val-accounts"),
+      valLuts: $("#val-luts"),
+      valIx: $("#val-ix"),
+      valData: $("#val-data"),
+      totalBytes: $("#sim-total-bytes"),
+      statusPill: $("#sim-status-pill"),
+      gaugeFill: $("#sim-gauge-fill"),
+      thLegacy: $("#th-legacy"),
+      thFd: $("#th-fd"),
+      thTxv2: $("#th-txv2"),
+      impact: $("#sim-impact"),
+      breakdown: $("#sim-breakdown"),
+      snippet: $("#sim-snippet"),
+      copyBtn: $("#sim-copy-btn"),
+    };
+
+    let pkMode = "hash";
+    const presetBtns = Array.from(root.querySelectorAll(".sim-preset"));
+    const segBtns = Array.from(root.querySelectorAll(".sim-seg-btn"));
+
+    function fmt(n) {
+      return Number(n).toLocaleString("en-US");
+    }
+
+    function clearPresetHighlight() {
+      presetBtns.forEach((b) => b.classList.remove("is-active"));
+    }
+
+    function setPkMode(mode) {
+      pkMode = mode === "inline" ? "inline" : "hash";
+      segBtns.forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.pkMode === pkMode);
+      });
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      els.pqSigners.value = String(p.pqSigners);
+      els.edSigners.value = String(p.edSigners);
+      els.accounts.value = String(p.accounts);
+      els.luts.value = String(p.luts);
+      els.ix.value = String(p.ix);
+      els.data.value = String(p.data);
+      els.cu.value = String(p.cu);
+      els.fee.value = String(p.fee);
+      setPkMode(p.pkMode);
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.preset === key));
+      update();
+    }
+
+    function update() {
+      const pqSigners = parseInt(els.pqSigners.value, 10) || 0;
+      const edSigners = parseInt(els.edSigners.value, 10) || 0;
+      const accounts = parseInt(els.accounts.value, 10) || 1;
+      const luts = parseInt(els.luts.value, 10) || 0;
+      const ix = parseInt(els.ix.value, 10) || 1;
+      const data = parseInt(els.data.value, 10) || 0;
+      const cu = Math.max(0, parseInt(els.cu.value, 10) || 200000);
+      const fee = Math.max(0, parseInt(els.fee.value, 10) || 0);
+
+      els.valPq.textContent = String(pqSigners);
+      els.valEd.textContent = String(edSigners);
+      els.valAccts.textContent = String(accounts);
+      els.valLuts.textContent = String(luts);
+      els.valIx.textContent = String(ix);
+      els.valData.textContent = fmt(data) + " B";
+
+      // Wire byte math (Edgenet 5.0.0-alpha.2 / SIMD-0759)
+      const headerBytes = 48 + 32; // TxV2 header + config mask (48 B) + recent blockhash (32 B)
+      const pqSigBytes = pqSigners * 2420;
+      const pqKeyBytes = pkMode === "inline" ? pqSigners * 1312 : 0;
+      const edSigBytes = edSigners * 64;
+      const accountBytes = accounts * 32;
+      const lutBytes = luts * 38; // ~34 B LUT header + 4 indexed account bytes
+      const ixBytes = ix * 4 + data;
+
+      const totalBytes =
+        headerBytes + pqSigBytes + pqKeyBytes + edSigBytes + accountBytes + lutBytes + ixBytes;
+
+      els.totalBytes.textContent = fmt(totalBytes) + " B";
+
+      // Gauge & thresholds
+      const pct = Math.min(100, (totalBytes / TXV2_CAP) * 100);
+      let pillText = "Fits Legacy + TxV2";
+      let pillClass = "is-mint";
+      let fillColor = MINT;
+
+      if (totalBytes > TXV2_CAP) {
+        pillText = "Exceeds 8,192 B TxV2 Cap";
+        pillClass = "is-red";
+        fillColor = RED;
+      } else if (totalBytes > FD_MTU) {
+        pillText = "Exceeds Firedancer 4 KB MTU";
+        pillClass = "is-orange";
+        fillColor = ORANGE;
+      } else if (totalBytes > LEGACY_CAP) {
+        pillText = "Exceeds 1,232 B Legacy Cap";
+        pillClass = "is-gold";
+        fillColor = GOLD;
+      }
+
+      els.statusPill.textContent = pillText;
+      els.statusPill.className = "sim-status-pill " + pillClass;
+      els.gaugeFill.style.width = pct.toFixed(2) + "%";
+      els.gaugeFill.style.background = fillColor;
+
+      els.thLegacy.className =
+        "sim-th " + (totalBytes > LEGACY_CAP ? "is-exceeded" : "is-ok");
+      els.thFd.className =
+        "sim-th " +
+        (totalBytes > FD_MTU ? "is-exceeded" : totalBytes > LEGACY_CAP ? "is-warn" : "is-ok");
+      els.thTxv2.className =
+        "sim-th " + (totalBytes > TXV2_CAP ? "is-exceeded" : "is-ok");
+
+      // Dynamic impact note using live SCOREBOARD_DATA counts
+      const failCount = wireFailRepos.length;
+      const sampleList = wireFailNames.join(", ");
+      let impactHtml = "";
+      if (totalBytes <= LEGACY_CAP) {
+        impactHtml =
+          "<strong>0 of " +
+          total +
+          " audited repos</strong> reject this wire size. All " +
+          failCount +
+          " repos with hardcoded 1,232 B checks still pass when payloads stay under 1,232 B.";
+      } else if (totalBytes <= FD_MTU) {
+        impactHtml =
+          "<strong>Breaks " +
+          failCount +
+          " of " +
+          total +
+          " audited repos</strong> that hardcode the 1,232 B packet cap (including " +
+          esc(sampleList) +
+          "). Fits Firedancer's 4,096 B FD_TXN_MTU and Edgenet TxV2.";
+      } else if (totalBytes <= TXV2_CAP) {
+        impactHtml =
+          "<strong>Breaks " +
+          failCount +
+          " of " +
+          total +
+          " audited repos</strong> with hardcoded 1,232 B caps and exceeds Firedancer's current 4,096 B FD_TXN_MTU. Requires Edgenet TxV2 8 KB transport.";
+      } else {
+        impactHtml =
+          "<strong>Exceeds Edgenet 5.0.0-alpha.2's 8,192 B TxV2 ceiling</strong> by " +
+          fmt(totalBytes - TXV2_CAP) +
+          " B. Reduce ML-DSA-44 signers, use 32 B address hashes, move accounts into LUTs, or split the flow.";
+      }
+      els.impact.innerHTML = impactHtml;
+
+      // Wire breakdown chips
+      const parts = [
+        { label: "Header + blockhash", val: fmt(headerBytes) + " B" },
+        {
+          label: pkMode === "inline" ? "ML-DSA-44 sigs + keys" : "ML-DSA-44 sigs",
+          val: fmt(pqSigBytes + pqKeyBytes) + " B",
+        },
+        { label: "Ed25519 sigs", val: fmt(edSigBytes) + " B" },
+        { label: "Static accounts", val: fmt(accountBytes) + " B" },
+        { label: "LUT lookups", val: fmt(lutBytes) + " B" },
+        { label: "Ix headers + data", val: fmt(ixBytes) + " B" },
+      ];
+      els.breakdown.innerHTML = parts
+        .map(
+          (p) =>
+            '<div class="sim-chip"><span>' +
+            esc(p.label) +
+            "</span><b>" +
+            esc(p.val) +
+            "</b></div>"
+        )
+        .join("");
+
+      // Copy-paste TxV2 header config snippet
+      const snippetText = [
+        "// Wire: " + fmt(totalBytes) + " B / 8,192 B TxV2 (" + pqSigners + " ML-DSA-44, " + edSigners + " Ed25519)",
+        "// TxV2 header config mask (replaces ComputeBudgetProgram ix)",
+        "import {",
+        "  createTransactionMessage,",
+        "  pipe,",
+        "  setTransactionMessageFeePayer,",
+        '} from "@solana/kit";',
+        "",
+        "const txV2Message = pipe(",
+        "  createTransactionMessage({ version: 2 }),",
+        "  (m) => setTransactionMessageFeePayer(feePayerAddress, m),",
+        "  (m) => ({",
+        "    ...m,",
+        "    configMask: {",
+        "      computeUnitLimit: " + cu + ",",
+        "      priorityFeeMicroLamports: " + fee + "n,",
+        "      maxWireBytes: 8192,",
+        "    },",
+        "  })",
+        ");",
+      ].join("\n");
+      els.snippet.textContent = snippetText;
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    segBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearPresetHighlight();
+        setPkMode(btn.dataset.pkMode);
+        update();
+      });
+    });
+
+    [
+      els.pqSigners,
+      els.edSigners,
+      els.accounts,
+      els.luts,
+      els.ix,
+      els.data,
+      els.cu,
+      els.fee,
+    ].forEach((input) => {
+      input.addEventListener("input", () => {
+        clearPresetHighlight();
+        update();
+      });
+    });
+
+    els.copyBtn.addEventListener("click", async () => {
+      const text = els.snippet.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      els.copyBtn.textContent = "Copied";
+      els.copyBtn.classList.add("is-copied");
+      setTimeout(() => {
+        els.copyBtn.textContent = "Copy";
+        els.copyBtn.classList.remove("is-copied");
+      }, 1600);
+    });
+
+    applyPreset("transfer");
+  })();
+
   window.addEventListener("resize", drawWave);
   render();
   drawWave();
