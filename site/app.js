@@ -121,9 +121,9 @@
     },
     {
       label: "1,232 B size cap",
-      value: fmtPct(cs.wire_limit?.fail_pct ?? 30),
+      value: fmtPct(cs.wire_limit?.fail_pct ?? 28),
       sub: (cs.wire_limit?.fail_count ?? 9) + " hardcoded limits",
-      bars: bar(cs.wire_limit?.fail_pct ?? 30, ORANGE),
+      bars: bar(cs.wire_limit?.fail_pct ?? 28, ORANGE),
       icon: "M3 6h18v12H3zM7 6v5m5-5v3m5-3v5",
     },
     {
@@ -155,7 +155,7 @@
     )
     .join("");
 
-  // Monogram/symbol logos for all 30 repos
+  // Monogram/symbol logos for all 50 repos
   const LOGOS = {
     "mrgnlabs/mrgn-ts": ["[m]", "#eee", "#171717"],
     "anza-xyz/agave": ["A", "#202d29", MINT],
@@ -187,6 +187,26 @@
     "Ellipsis-Labs/phoenix-sdk": ["Ph", "#3c231a", "#ff9e75"],
     "Kamino-Finance/klend-sdk": ["K", "#1b2b3d", "#8cc5ff"],
     "switchboard-xyz/solana-sdk": ["SB", "#202e3a", "#8fd3ff"],
+    "firedancer-io/firedancer": ["FD", "#3d1e19", "#ff8466"],
+    "anza-xyz/pinocchio": ["Pi", "#1e2e29", MINT],
+    "anza-xyz/solana-sdk": ["SD", "#1d2c27", "#8cf5d0"],
+    "LiteSVM/litesvm": ["LS", "#1a3028", MINT],
+    "anza-xyz/mollusk": ["Mo", "#29223b", "#d1b3ff"],
+    "solana-rpc/shipstern": ["VX", "#352e16", "#f3d26b"],
+    "LedgerHQ/app-solana": ["Lg", "#27272c", "#f2f2f5"],
+    "tkhq/sdk": ["TK", "#222536", "#a8c0ff"],
+    "solana-foundation/surfpool": ["SP", "#162d33", "#73e0f5"],
+    "velocity-exchange/protocol-v2": ["Dr", "#3b1c26", "#ff8ca8"],
+    "openbook-dex/openbook-v2": ["OB", "#1e2a38", "#8bc4ff"],
+    "Kamino-Finance/kliquidity-sdk": ["KL", "#1b2b3d", "#8cc5ff"],
+    "tensor-foundation/marketplace": ["Tn", "#28282c", "#ffffff"],
+    "igneous-labs/S": ["Sa", "#1a2d27", "#7ef2c8"],
+    "solendprotocol/solana-program-library": ["Sv", "#232a36", "#9ec5ff"],
+    "LayerZero-Labs/LayerZero-v2": ["LZ", "#262626", "#f0f0f0"],
+    "circlefin/solana-cctp-contracts": ["CC", "#162f2b", "#7bf0c7"],
+    "debridge-finance/debridge-solana-sdk": ["dB", "#2b2240", "#c9b3ff"],
+    "metaplex-foundation/mpl-core": ["MC", "#2b2135", "#e2b8ff"],
+    "sevenlabs-hq/carbon": ["Cb", "#252528", "#dcdce2"],
   };
 
   function getLogo(r) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
-Clones 30 verified public Solana GitHub repos at their live HEAD,
+Clones 50 verified public Solana GitHub repos at their live HEAD,
 runs 5 objective static checks on real production source code, and writes:
   - /workspace/solana-pq-scoreboard/data/scoreboard.json
   - /workspace/solana-pq-scoreboard/AUDIT_SUMMARY.md
@@ -31,44 +31,64 @@ REPOS = [
     ("Core SDKs & Frameworks", "otter-sec/anchor", "Anchor Framework", None),
     ("Core SDKs & Frameworks", "anza-xyz/wallet-adapter", "Solana Wallet Adapter", None),
     ("Core SDKs & Frameworks", "metaplex-foundation/umi", "Metaplex Umi", None),
+    ("Core SDKs & Frameworks", "anza-xyz/pinocchio", "Pinocchio", None),
+    ("Core SDKs & Frameworks", "anza-xyz/solana-sdk", "Anza Solana SDK", None),
+    ("Core SDKs & Frameworks", "LiteSVM/litesvm", "LiteSVM", None),
+    ("Core SDKs & Frameworks", "anza-xyz/mollusk", "Mollusk SVM", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-core", "Metaplex Core", None),
+    ("Core SDKs & Frameworks", "solana-foundation/surfpool", "Surfpool", None),
     # 2. DEXs & Aggregators
     ("DEXs & Aggregators", "jup-ag/jupiter-quote-api-node", "Jupiter Quote API SDK", None),
     ("DEXs & Aggregators", "raydium-io/raydium-sdk-V2", "Raydium SDK V2", None),
     ("DEXs & Aggregators", "orca-so/whirlpools", "Orca Whirlpools", None),
     ("DEXs & Aggregators", "MeteoraAg/dlmm-sdk", "Meteora DLMM SDK", None),
     ("DEXs & Aggregators", "Ellipsis-Labs/phoenix-sdk", "Phoenix SDK", None),
+    ("DEXs & Aggregators", "openbook-dex/openbook-v2", "OpenBook v2", None),
+    ("DEXs & Aggregators", "tensor-foundation/marketplace", "Tensor Marketplace", None),
     # 3. Perps, Lending & Staking
     ("Perps, Lending & Staking", "Kamino-Finance/klend-sdk", "Kamino Lend SDK", None),
+    ("Perps, Lending & Staking", "Kamino-Finance/kliquidity-sdk", "Kamino Liquidity SDK", None),
     ("Perps, Lending & Staking", "mrgnlabs/mrgn-ts", "marginfi TS SDK", None),
+    ("Perps, Lending & Staking", "velocity-exchange/protocol-v2", "Drift Protocol v2", None),
     ("Perps, Lending & Staking", "jito-labs/jito-ts", "Jito TS SDK", None),
     ("Perps, Lending & Staking", "jito-foundation/stakenet", "Jito StakeNet", None),
     ("Perps, Lending & Staking", "marinade-finance/marinade-ts-sdk", "Marinade TS SDK", None),
+    ("Perps, Lending & Staking", "igneous-labs/S", "Sanctum Infinity (S)", None),
+    ("Perps, Lending & Staking", "solendprotocol/solana-program-library", "Save / Solend Program", None),
     # 4. Multisigs, Oracles & Bridges
     ("Multisigs, Oracles & Bridges", "Squads-Protocol/v4", "Squads v4", None),
     ("Multisigs, Oracles & Bridges", "pyth-network/pyth-crosschain", "Pyth Crosschain", None),
     ("Multisigs, Oracles & Bridges", "switchboard-xyz/solana-sdk", "Switchboard Solana SDK", None),
     ("Multisigs, Oracles & Bridges", "wormhole-foundation/wormhole-sdk-ts", "Wormhole TS SDK", None),
+    ("Multisigs, Oracles & Bridges", "LayerZero-Labs/LayerZero-v2", "LayerZero v2", None),
+    ("Multisigs, Oracles & Bridges", "circlefin/solana-cctp-contracts", "Circle CCTP Solana", None),
+    ("Multisigs, Oracles & Bridges", "debridge-finance/debridge-solana-sdk", "deBridge Solana SDK", None),
     # 5. Wallets, Infra & Core Baseline
     ("Wallets, Infra & Core Baseline", "anza-xyz/wallet-standard", "Solana Wallet Standard", None),
     ("Wallets, Infra & Core Baseline", "solana-mobile/mobile-wallet-adapter", "Solana Mobile Wallet Adapter", None),
+    ("Wallets, Infra & Core Baseline", "LedgerHQ/app-solana", "Ledger Solana App", None),
+    ("Wallets, Infra & Core Baseline", "tkhq/sdk", "Turnkey SDK", None),
     ("Wallets, Infra & Core Baseline", "helius-labs/helius-sdk", "Helius SDK", None),
     ("Wallets, Infra & Core Baseline", "Lightprotocol/light-protocol", "Light Protocol", None),
     ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-grpc", "Yellowstone gRPC", None),
+    ("Wallets, Infra & Core Baseline", "solana-rpc/shipstern", "Yellowstone Vixen (Shipstern)", None),
+    ("Wallets, Infra & Core Baseline", "sevenlabs-hq/carbon", "Carbon Indexer", None),
     ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
     ("Wallets, Infra & Core Baseline", "solana-foundation/pay", "Solana Pay", None),
+    ("Wallets, Infra & Core Baseline", "firedancer-io/firedancer", "Firedancer Validator", None),
     ("Wallets, Infra & Core Baseline", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
     ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
 ]
 
 SKIP_DIRS = {
     ".git", "node_modules", "dist", "build", "target", "out", "coverage",
-    ".next", ".turbo", "vendor", "fixtures", "mocks", "__mocks__",
+    ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "mocks", "__mocks__",
     "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
     "target_test", ".github", "migrations", "idl"
 }
 
-CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs"}
+CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
 
 def sanitize_dashes(s: str) -> str:
     return s.replace("\u2014", "-").replace("\u2013", "-")
@@ -87,7 +107,7 @@ def is_source_file(rel_path: str) -> bool:
     if ext not in CODE_EXTS:
         return False
     fname = parts[-1].lower()
-    if fname in ("tests.rs", "test.rs", "mod_test.rs"):
+    if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
         return False
     if any(tok in fname for tok in (".test.", ".spec.", ".d.ts", ".min.", "mock", "fixture", "_test.rs", "_tests.rs")):
         return False
@@ -272,7 +292,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                             if "solana-" in l or "[package]" in l or "[workspace]" in l:
                                 cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
                                 break
-                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx|post[-_]?quantum)", raw, re.I):
+                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", raw, re.I):
                         has_mldsa_dep = True
                 except Exception:
                     pass
@@ -284,7 +304,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     )
 
     re_wire_1232 = re.compile(
-        r"\b(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|MAX_TX_SIZE|maxTxSize|maxTransactionSize|TX_SIZE_LIMIT|TRANSACTION_SIZE_LIMIT)\b[^\n]{0,40}\b(?:1232|1280)\b"
+        r"\b(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|MAX_TX_SIZE|maxTxSize|maxTransactionSize|TX_SIZE_LIMIT|TRANSACTION_SIZE_LIMIT|FD_TXN_MTU|MAX_RAW_TX)\b[^\n]{0,40}\b(?:1232|1280)\b"
         r"|(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)[^\n]{0,40}\b1232\b"
         r"|\b1232\b[^\n]{0,40}(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)",
         re.I,
@@ -295,7 +315,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     )
 
     re_crypto_hard = re.compile(
-        r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519"
+        r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519|\bfd_ed25519_verify\b|\bCX_CURVE_Ed25519\b|\bFD_TXN_SIGNATURE_SZ\b|\bSIGNATURE_LENGTH\s+64\b"
         r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
         r"|(?:signature|sig)\.length\s*(?:!==|===|!=|==|<|>)\s*64\b"
         r"|\b\[u8;\s*64\]\b[^\n]{0,30}(?:sig|signature)"
@@ -651,6 +671,7 @@ def main():
     json_text = sanitize_dashes(json.dumps(payload, indent=2))
     assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
     (DATA_DIR / "scoreboard.json").write_text(json_text + "\n", encoding="utf-8")
+    (BASE_DIR / "site" / "data.js").write_text("window.SCOREBOARD_DATA = " + json_text + ";\n", encoding="utf-8")
 
     lines = [
         "# Solana Post-Quantum Readiness Audit Summary",
