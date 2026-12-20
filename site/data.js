@@ -6208,6 +6208,16 @@ window.SCOREBOARD_DATA = {
   "open_prs_updated_at": "Dec 20, 2026",
   "open_prs": [
     {
+      "repo": "pyth-network/pyth-crosschain",
+      "number": 4120,
+      "title": "feat(solana-utils): add optional maxTransactionSize to TransactionBuilder for 8,192-byte TxV1/TxV2 batching (#4119)",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/pyth-network/pyth-crosschain/pull/4120"
+    },
+    {
       "repo": "anza-xyz/agave-block-production",
       "number": 105,
       "title": "feat(sigverify): discard oversized transactions before verifying signatures",
