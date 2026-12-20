@@ -8,6 +8,15 @@ This is a review packet, not a change to the index score, site, or methodology. 
 | Bunker Mode | [Vault and wallet boundaries](https://github.com/Solizardking/bunker-mode/blob/323067a54389c5009a6b0805c9bc0228d0184648/README.md#L3-L26) | Unaudited vault prototype, separate from wallet signing integration. The vault uses Ed25519 attesters and may check FN-DSA when configured. Not evidence of ML-DSA or SLH-DSA enforcement on-chain. |
 | Bunker Mode EdgeNet demo | [Co-signing demo](https://github.com/Solizardking/bunker-mode/blob/323067a54389c5009a6b0805c9bc0228d0184648/README.md#L32-L36) · [Run notes](https://github.com/Solizardking/bunker-mode/blob/323067a54389c5009a6b0805c9bc0228d0184648/docs/EDGENET-COSIGN.md) | Separate two-party ML-DSA-44 TxV2 demo. Reported 4,145-byte partial and 7,814-byte co-signed payload; the cited result is simulation evidence only. Not a confirmed transaction or vault execution. |
 
+## Supporting public artifacts (not additional ranked entries)
+
+| Artifact | Evidence it adds | Boundary |
+|---|---|---|
+| [pQ-verifier at 08485b23](https://github.com/Solizardking/pQ-verifier/blob/08485b230877802ffb9aeb24fe2c9c500627ac24/README.md) | Standalone RustCrypto-backed ML-DSA-44 intent verification and a documented synthetic test suite. | Off-chain, experimental and unaudited. The caller authenticates registry state and supplies replay context. Does not implement native TxV2 or establish on-chain verification. |
+| [PqRegistry Lean package at 52837688](https://github.com/Solizardking/PqRegistry-Lean-package/blob/52837688b05a93330b0faf17d1b4c1293e816e9b/README.md) | Dependency-free Lean 4 model of registry transitions and encodings. | Model only. No executable equivalence, PQ signature verification, custody, or deployment claim. |
+
+These are companions to the proposed entries, not separate proofs of readiness. This packet uses only public evidence and does not quote private source, test logs, or deployment notes.
+
 ## What the five checks can say
 
 - **Off-curve ATA/PDA:** no app-wide compatibility claim from the registry or the co-signing demo. Require evidence for the exact account-derivation or token-account path being scored.
