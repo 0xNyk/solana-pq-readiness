@@ -40,6 +40,7 @@
       </a>
       <span class="version-tag" id="edgenet-tag">Edgenet 5.0.0-alpha.2</span>
       <a class="nav-ghost nav-sim" href="#simulator">TxV2 Simulator</a>
+      <a class="nav-ghost nav-replay" href="#replay">Mainnet Replay</a>
       <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
       <a class="nav-ghost nav-pr" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
       <button type="button" id="export" aria-label="Export CSV"><span>Export CSV</span></button>
@@ -224,6 +225,232 @@
             <pre><code id="sim-snippet"></code></pre>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="replay" class="replay-section" aria-labelledby="replay-heading">
+      <div class="replay-head">
+        <div>
+          <div class="sim-eyebrow">Mainnet DeFi Replay · Edgenet 5.0.0-alpha.2</div>
+          <h2 id="replay-heading">1,000-Tx Mainnet DeFi Replay Under TxV2 + ML-DSA-44</h2>
+          <p class="sim-sub">200 real confirmed mainnet transactions per protocol (slots 482,543,699 to 483,604,170), decoded from raw binary wire bytes across legacy, v0, and v1, then replayed through the exact Edgenet TxV2 + ML-DSA-44 wire serializer (verified to 0-byte error against live Edgenet proof txs).</p>
+        </div>
+        <a class="replay-repo-btn" href="https://github.com/0xNyk/solana-pq-readiness/tree/main/replay" target="_blank" rel="noopener noreferrer">Reproducible Script &amp; Dataset</a>
+      </div>
+
+      <div class="replay-kpis">
+        <div class="replay-kpi">
+          <span class="replay-kpi-label">Sampled Mainnet Txs</span>
+          <strong class="replay-kpi-val">1,000</strong>
+          <small>200 per protocol · slots 482,543,699 to 483,604,170</small>
+        </div>
+        <div class="replay-kpi">
+          <span class="replay-kpi-label">Single-PQ Breakage @ 8 KB</span>
+          <strong class="replay-kpi-val is-mint">0.0%</strong>
+          <small>p50 4,994 B · max 6,870 B · 91.4% break 4 KB MTU</small>
+        </div>
+        <div class="replay-kpi">
+          <span class="replay-kpi-label">Multi-Signer Breakage @ 8 KB</span>
+          <strong class="replay-kpi-val is-red">10.4%</strong>
+          <small>104 / 1,000 fail · 26.0% Raydium · 25.5% Jupiter</small>
+        </div>
+        <div class="replay-kpi">
+          <span class="replay-kpi-label">Multi-Signer Breakage @ 12 KB</span>
+          <strong class="replay-kpi-val is-mint">0.1%</strong>
+          <small>1 / 1,000 fails (-99.0% vs 8 KB) · 0.0% @ 16 KB</small>
+        </div>
+      </div>
+
+      <figure class="replay-chart-card">
+        <img src="./pq_mainnet_replay_chart.png" alt="1,000-transaction Solana Mainnet DeFi replay chart under Edgenet TxV2 and ML-DSA-44 showing wire sizes and breakage across 4 KB, 8 KB, 12 KB, and 16 KB caps" loading="lazy" />
+        <figcaption>Scenario A: 1 ML-DSA-44 fee payer + ALTs stripped. Scenario B: all signers ML-DSA-44 + ALTs stripped (two ML-DSA-44 signatures alone take 7,468 B, leaving 724 B under an 8,192 B cap). 0 / 1,000 transactions exceed TxV2's 64-account limit even after ALT stripping.</figcaption>
+      </figure>
+
+      <div class="replay-block">
+        <div class="replay-block-head">
+          <h3>Protocol-by-Protocol Breakdown</h3>
+          <span class="replay-meta-note">n = 200 per protocol · 44.0% already on TxV1</span>
+        </div>
+        <div class="replay-table-wrap">
+          <table class="replay-table">
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th class="num">n</th>
+                <th class="center">Leg / v0 / v1</th>
+                <th class="num">Uses ALT</th>
+                <th class="num">Multi-Signer</th>
+                <th class="num">Orig p50 / max</th>
+                <th class="num">Scen A p50 / max</th>
+                <th class="num">Scen A &gt;4K / &gt;8K</th>
+                <th class="num">Scen B p50 / max</th>
+                <th class="num">Scen B &gt;8K / &gt;12K</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jupiter v6</strong></td>
+                <td class="num">200</td>
+                <td class="center">0 / 80 / 120</td>
+                <td class="num">38.5%</td>
+                <td class="num">25.5% (max 3)</td>
+                <td class="num">1,110 / 3,200 B</td>
+                <td class="num">4,946 / 6,870 B</td>
+                <td class="num">100.0% / <span class="tag-mint">0.0%</span></td>
+                <td class="num">5,022 / 12,793 B</td>
+                <td class="num"><span class="tag-red">25.5%</span> / <span class="tag-gold">0.5%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Kamino Lending</strong></td>
+                <td class="num">200</td>
+                <td class="center">0 / 12 / 188</td>
+                <td class="num">5.5%</td>
+                <td class="num">0.0% (max 1)</td>
+                <td class="num">2,407 / 2,737 B</td>
+                <td class="num">6,077 / 6,407 B</td>
+                <td class="num">100.0% / <span class="tag-mint">0.0%</span></td>
+                <td class="num">6,077 / 6,407 B</td>
+                <td class="num"><span class="tag-mint">0.0%</span> / <span class="tag-mint">0.0%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Drift v2</strong></td>
+                <td class="num">200</td>
+                <td class="center">0 / 200 / 0</td>
+                <td class="num">92.0%</td>
+                <td class="num">8.0% (max 2)</td>
+                <td class="num">793 / 1,191 B</td>
+                <td class="num">4,985 / 5,969 B</td>
+                <td class="num">100.0% / <span class="tag-mint">0.0%</span></td>
+                <td class="num">4,985 / 7,816 B</td>
+                <td class="num"><span class="tag-mint">0.0%</span> / <span class="tag-mint">0.0%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Raydium AMM/CLMM</strong></td>
+                <td class="num">200</td>
+                <td class="center">15 / 53 / 132</td>
+                <td class="num">13.5%</td>
+                <td class="num">26.0% (max 2)</td>
+                <td class="num">1,461 / 2,737 B</td>
+                <td class="num">5,131 / 6,407 B</td>
+                <td class="num">100.0% / <span class="tag-mint">0.0%</span></td>
+                <td class="num">5,134 / 9,888 B</td>
+                <td class="num"><span class="tag-red">26.0%</span> / <span class="tag-mint">0.0%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Squads v4</strong></td>
+                <td class="num">200</td>
+                <td class="center">6 / 194 / 0</td>
+                <td class="num">10.0%</td>
+                <td class="num">8.5% (max 3)</td>
+                <td class="num">477 / 1,097 B</td>
+                <td class="num">4,158 / 4,864 B</td>
+                <td class="num">57.0% / <span class="tag-mint">0.0%</span></td>
+                <td class="num">4,158 / 12,202 B</td>
+                <td class="num"><span class="tag-gold">0.5%</span> / <span class="tag-mint">0.0%</span></td>
+              </tr>
+              <tr class="is-total">
+                <td><strong>Overall</strong></td>
+                <td class="num"><strong>1,000</strong></td>
+                <td class="center"><strong>21 / 539 / 440</strong></td>
+                <td class="num"><strong>31.9%</strong></td>
+                <td class="num"><strong>13.6% (max 3)</strong></td>
+                <td class="num"><strong>966 / 3,200 B</strong></td>
+                <td class="num"><strong>4,994 / 6,870 B</strong></td>
+                <td class="num"><strong>91.4% / <span class="tag-mint">0.0%</span></strong></td>
+                <td class="num"><strong>5,131 / 12,793 B</strong></td>
+                <td class="num"><strong><span class="tag-red">10.4%</span> / <span class="tag-gold">0.1%</span></strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="replay-block">
+        <div class="replay-block-head">
+          <h3>Top 5 Largest Real Mainnet Transactions (Scenario B: All-Signers ML-DSA-44)</h3>
+          <span class="replay-meta-note">Verified on mainnet-beta</span>
+        </div>
+        <div class="replay-table-wrap">
+          <table class="replay-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Protocol</th>
+                <th class="num">Slot</th>
+                <th class="center">Ver</th>
+                <th class="num">Signers</th>
+                <th class="center">Accounts (Static + ALT)</th>
+                <th class="num">Orig Wire</th>
+                <th class="num">Scen A</th>
+                <th class="num">Scen B</th>
+                <th>Explorer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td><strong>Jupiter v6</strong></td>
+                <td class="num">483603990</td>
+                <td class="center">v1</td>
+                <td class="num">3</td>
+                <td class="center">42 + 0 = 42</td>
+                <td class="num">1,783 B</td>
+                <td class="num">5,455 B</td>
+                <td class="num"><span class="tag-red">12,793 B</span></td>
+                <td class="tx-links"><a href="https://solscan.io/tx/4Cuf3qS1syL6eAMUzsAzBstgKiDKfCTBtSswVhYdJm1Y84Hanwd6pHt8pjEthZMLJtYEBZZxtuZHZuBPXBLVMD1K" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/4Cuf3qS1syL6eAMUzsAzBstgKiDKfCTBtSswVhYdJm1Y84Hanwd6pHt8pjEthZMLJtYEBZZxtuZHZuBPXBLVMD1K" target="_blank" rel="noopener noreferrer">Explorer</a></td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td><strong>Squads v4</strong></td>
+                <td class="num">483601729</td>
+                <td class="center">v0</td>
+                <td class="num">3</td>
+                <td class="center">14 + 4 = 18</td>
+                <td class="num">1,086 B</td>
+                <td class="num">4,864 B</td>
+                <td class="num"><span class="tag-gold">12,202 B</span></td>
+                <td class="tx-links"><a href="https://solscan.io/tx/UryGWdLniDSwTSbdjqawFjztAAGm569WKPd9Y9kUcKqJLnUDczwDSST6ojQ9EoEEpM6JKV68HGGo7MNGpCkH8D5" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/UryGWdLniDSwTSbdjqawFjztAAGm569WKPd9Y9kUcKqJLnUDczwDSST6ojQ9EoEEpM6JKV68HGGo7MNGpCkH8D5" target="_blank" rel="noopener noreferrer">Explorer</a></td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td><strong>Raydium AMM/CLMM</strong></td>
+                <td class="num">483604148</td>
+                <td class="center">v0</td>
+                <td class="num">2</td>
+                <td class="center">12 + 52 = 63</td>
+                <td class="num">1,171 B</td>
+                <td class="num">6,219 B</td>
+                <td class="num"><span class="tag-red">9,888 B</span></td>
+                <td class="tx-links"><a href="https://solscan.io/tx/56Q8gD7G6mGfFUJFD2NEgZ5soDiQPnEkGDKiGGVd9VY7tx1ZTVS6vgAj48E77uo66RFoMZuntCkaDWaDKeyPGGge" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/56Q8gD7G6mGfFUJFD2NEgZ5soDiQPnEkGDKiGGVd9VY7tx1ZTVS6vgAj48E77uo66RFoMZuntCkaDWaDKeyPGGge" target="_blank" rel="noopener noreferrer">Explorer</a></td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td><strong>Raydium AMM/CLMM</strong></td>
+                <td class="num">483604138</td>
+                <td class="center">v1</td>
+                <td class="num">2</td>
+                <td class="center">63 + 0 = 63</td>
+                <td class="num">2,493 B</td>
+                <td class="num">6,164 B</td>
+                <td class="num"><span class="tag-red">9,833 B</span></td>
+                <td class="tx-links"><a href="https://solscan.io/tx/4kfqTSGoorHzmX2M4kX5vqX4ZtofvndCwoYXE5wBEVybjdnmQr5bjshozyYvCQqaX6rpiqKRjyrDndwrPiLF4hJN" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/4kfqTSGoorHzmX2M4kX5vqX4ZtofvndCwoYXE5wBEVybjdnmQr5bjshozyYvCQqaX6rpiqKRjyrDndwrPiLF4hJN" target="_blank" rel="noopener noreferrer">Explorer</a></td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td><strong>Raydium AMM/CLMM</strong></td>
+                <td class="num">483604161</td>
+                <td class="center">v1</td>
+                <td class="num">2</td>
+                <td class="center">61 + 0 = 61</td>
+                <td class="num">2,472 B</td>
+                <td class="num">6,143 B</td>
+                <td class="num"><span class="tag-red">9,812 B</span></td>
+                <td class="tx-links"><a href="https://solscan.io/tx/3RHcnqYYgpBgzBVuJEXTyeace6AZxqhy7Vi9S35jVCMN78jkTyMgm2UXrWXXNS5VT9icW2LKiJfKqJZ2sGaoETTp" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/3RHcnqYYgpBgzBVuJEXTyeace6AZxqhy7Vi9S35jVCMN78jkTyMgm2UXrWXXNS5VT9icW2LKiJfKqJZ2sGaoETTp" target="_blank" rel="noopener noreferrer">Explorer</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="replay-footnote">Largest single-signer mainnet tx (Scenario A): <strong>Jupiter v6</strong> (slot <code>483603982</code>, v1, 1 signer, 64 static accounts) goes from <code>3,200 B</code> to <code>6,870 B</code> (<a href="https://solscan.io/tx/65Qg6BkeqyiYYNUzESkh8FgjBqmTwUodEUmMPSP9creQWYjdikKoFYThtLuCbWpBztFWhPAZ6s21NoLUTrroHFSY" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/65Qg6BkeqyiYYNUzESkh8FgjBqmTwUodEUmMPSP9creQWYjdikKoFYThtLuCbWpBztFWhPAZ6s21NoLUTrroHFSY" target="_blank" rel="noopener noreferrer">Explorer</a>). Full artifacts (<a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/replay.py" target="_blank" rel="noopener noreferrer">replay.py</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/summary.csv" target="_blank" rel="noopener noreferrer">summary.csv</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/results.json" target="_blank" rel="noopener noreferrer">results.json</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/report.md" target="_blank" rel="noopener noreferrer">report.md</a>) are published on GitHub.</p>
       </div>
     </section>
 
