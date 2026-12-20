@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T16:30:33Z",
+  "generated_at": "2026-12-20T17:05:37Z",
   "audit_date": "Dec 20, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
-  "avg_score": 70.6,
+  "avg_score": 71,
   "grade_counts": {
     "READY": 36,
-    "PARTIAL": 28,
-    "AT RISK": 10,
+    "PARTIAL": 29,
+    "AT RISK": 9,
     "BROKEN": 3
   },
   "check_stats": {
@@ -19,11 +19,11 @@
       "non_pass_pct": 23.4
     },
     "wire_limit": {
-      "fail_count": 19,
+      "fail_count": 18,
       "partial_count": 0,
-      "pass_count": 58,
-      "fail_pct": 24.7,
-      "non_pass_pct": 24.7
+      "pass_count": 59,
+      "fail_pct": 23.4,
+      "non_pass_pct": 23.4
     },
     "crypto_assumptions": {
       "fail_count": 11,
@@ -33,10 +33,10 @@
       "non_pass_pct": 29.9
     },
     "txv2_config": {
-      "fail_count": 26,
-      "partial_count": 3,
+      "fail_count": 25,
+      "partial_count": 4,
       "pass_count": 48,
-      "fail_pct": 33.8,
+      "fail_pct": 32.5,
       "non_pass_pct": 37.7
     },
     "sdk_readiness": {
@@ -3275,6 +3275,116 @@
       }
     },
     {
+      "name": "Agave Block Production",
+      "repo": "anza-xyz/agave-block-production",
+      "url": "https://github.com/anza-xyz/agave-block-production",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+      "short_sha": "cfa33f36",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 1150,
+      "score": 70,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Version-aware RPC wire sizing (MAX_BASE64_SIZE + solana_message::v1::MAX_TRANSACTION_SIZE) with MAX_BASE64_LEGACY_SIZE = 1644 scoped strictly to legacy/v0 backwards compatibility; 8 KiB TxV1 (#103, #104, #130) merged on SIMD_0742_transaction_8kib_limit, TPU QUIC 8 KiB (#106) open.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "runtime/src/bank.rs",
+              "line": 5705,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/runtime/src/bank.rs#L5705",
+              "snippet": "TransactionVersion::V1 => solana_message::v1::MAX_TRANSACTION_SIZE,"
+            },
+            {
+              "file": "core/src/validator.rs",
+              "line": 649,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/validator.rs#L649",
+              "snippet": "stream_receive_window_size: solana_message::v1::MAX_TRANSACTION_SIZE as u32,"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; PQ signature pre-sigverify (#105), TPU QUIC 8 KiB (#106), and TxV2 (#131) are in active open PRs.",
+          "fix": "Merge active PQ/TxV2 PRs (#105 pre-sigverify, #106 TPU QUIC 8 KiB, #131 feat(txv2)) while keeping ed25519_program::id() scoped to legacy/v0 execution.",
+          "evidence": [
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 1155,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L1155",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2569,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2569",
+              "snippet": "(ed25519_program::id(), ed25519_account),"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2602,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2602",
+              "snippet": "|| program_id == &ed25519_program::id()"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains ComputeBudgetInstruction handling for legacy/v0 backwards compatibility; native TxV2 header config is in active open PR #131 (feat(txv2) on postquantum_transactions).",
+          "fix": "Merge open PR #131 (feat(txv2)) to activate native TxV2 header priority-fee and CU config alongside legacy/v0 ComputeBudgetInstruction compatibility.",
+          "evidence": [
+            {
+              "file": "runtime/src/prioritization_fee_cache.rs",
+              "line": 480,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/runtime/src/prioritization_fee_cache.rs#L480",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2480,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2480",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(2000u32),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2481,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2481",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(1_000_000_000),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Anchor Framework",
       "repo": "otter-sec/anchor",
       "url": "https://github.com/otter-sec/anchor",
@@ -5672,110 +5782,6 @@
               "line": 71,
               "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/utils.ts#L71",
               "snippet": "[owner.toBuffer(), programId.toBuffer(), mint.toBuffer()],"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Agave Block Production",
-      "repo": "anza-xyz/agave-block-production",
-      "url": "https://github.com/anza-xyz/agave-block-production",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 2,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
-      "short_sha": "cfa33f36",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 1150,
-      "score": 40,
-      "grade": "AT RISK",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "rpc/src/rpc.rs",
-              "line": 4466,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/rpc/src/rpc.rs#L4466",
-              "snippet": "const MAX_BASE64_LEGACY_SIZE: usize = 1644; // ceil(1232 / 3) * 4"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "program-runtime/src/invoke_context.rs",
-              "line": 1155,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L1155",
-              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},"
-            },
-            {
-              "file": "program-runtime/src/invoke_context.rs",
-              "line": 2569,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2569",
-              "snippet": "(ed25519_program::id(), ed25519_account),"
-            },
-            {
-              "file": "program-runtime/src/invoke_context.rs",
-              "line": 2602,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2602",
-              "snippet": "|| program_id == &ed25519_program::id()"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "runtime/src/prioritization_fee_cache.rs",
-              "line": 480,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/runtime/src/prioritization_fee_cache.rs#L480",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
-            },
-            {
-              "file": "svm/src/transaction_processor.rs",
-              "line": 2480,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2480",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(2000u32),"
-            },
-            {
-              "file": "svm/src/transaction_processor.rs",
-              "line": 2481,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2481",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(1_000_000_000),"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/Cargo.toml#L1",
-              "snippet": "[workspace]"
             }
           ]
         }

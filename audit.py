@@ -16,7 +16,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE_DIR = Path("/workspace/solana-pq-scoreboard")
+BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 CLONE_DIR = Path("/tmp/pq-audit-repos")
 BT = chr(96)
@@ -117,6 +117,40 @@ SKIP_DIRS = {
 }
 
 CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
+
+VALIDATOR_RUNTIME_REPOS = {
+    "anza-xyz/agave-block-production",
+    "anza-xyz/agave",
+    "apfitzge/agave",
+    "firedancer-io/firedancer",
+    "jito-foundation/jito-solana",
+}
+
+VALIDATOR_RUNTIME_NOTES = {
+    "anza-xyz/agave-block-production": {
+        "wire_limit": (
+            "Version-aware RPC wire sizing (MAX_BASE64_SIZE + solana_message::v1::MAX_TRANSACTION_SIZE) "
+            "with MAX_BASE64_LEGACY_SIZE = 1644 scoped strictly to legacy/v0 backwards compatibility; "
+            "8 KiB TxV1 (#103, #104, #130) merged on SIMD_0742_transaction_8kib_limit, TPU QUIC 8 KiB (#106) open."
+        ),
+        "crypto_assumptions": (
+            "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; "
+            "PQ signature pre-sigverify (#105), TPU QUIC 8 KiB (#106), and TxV2 (#131) are in active open PRs."
+        ),
+        "crypto_fix": (
+            "Merge active PQ/TxV2 PRs (#105 pre-sigverify, #106 TPU QUIC 8 KiB, #131 feat(txv2)) "
+            "while keeping ed25519_program::id() scoped to legacy/v0 execution."
+        ),
+        "txv2_config": (
+            "Validator runtime retains ComputeBudgetInstruction handling for legacy/v0 backwards compatibility; "
+            "native TxV2 header config is in active open PR #131 (feat(txv2) on postquantum_transactions)."
+        ),
+        "txv2_fix": (
+            "Merge open PR #131 (feat(txv2)) to activate native TxV2 header priority-fee and CU config "
+            "alongside legacy/v0 ComputeBudgetInstruction compatibility."
+        ),
+    },
+}
 
 def sanitize_dashes(s: str) -> str:
     return s.replace("\u2014", "-").replace("\u2013", "-")
@@ -245,6 +279,8 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     category, slug, display_name, branch_override = item
     meta = gh_meta(slug, branch_override)
     full_name = meta["full_name"]
+    is_validator_runtime = full_name in VALIDATOR_RUNTIME_REPOS
+    vr_notes = VALIDATOR_RUNTIME_NOTES.get(full_name, {})
     repo_dir, sha = clone_or_update(full_name, meta["default_branch"], branch_override)
     src_files = walk_source_files(repo_dir)
 
@@ -338,7 +374,9 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         re.I,
     )
     re_wire_txv2 = re.compile(
-        r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b",
+        r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b"
+        r"|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b"
+        r"|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b|\benable_tx_v[12]\b",
         re.I,
     )
 
@@ -362,7 +400,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         r"|\bComputeBudgetInstruction::(?:set_compute_unit_price|set_compute_unit_limit)\s*\("
     )
     re_txv2_cfg = re.compile(
-        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
+        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b|\benable_tx_v2\b"
     )
 
     re_v1_breaking = re.compile(
@@ -401,7 +439,8 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                     on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, line))
 
             if re_wire_1232.search(line) and len(wire_hardcaps) < 5:
-                wire_hardcaps.append(make_evidence(full_name, sha, rel, lno, line))
+                if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
+                    wire_hardcaps.append(make_evidence(full_name, sha, rel, lno, line))
             if re_wire_txv2.search(line) and len(wire_txv2_support) < 3:
                 wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
 
@@ -461,7 +500,18 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         }
 
     # Check 2: wire_limit
-    if wire_txv2_support and not wire_hardcaps:
+    if is_validator_runtime and wire_txv2_support:
+        checks["wire_limit"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": vr_notes.get(
+                "wire_limit",
+                "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
+            ),
+            "fix": "",
+            "evidence": wire_txv2_support[:2],
+        }
+    elif wire_txv2_support and not wire_hardcaps:
         checks["wire_limit"] = {
             "status": "PASS",
             "points": 20,
@@ -505,7 +555,21 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
             "evidence": crypto_pq_support[:1],
         }
     elif crypto_hard_ed25519:
-        if crypto_abstracted and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
+        if is_validator_runtime and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
+            checks["crypto_assumptions"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": vr_notes.get(
+                    "crypto_assumptions",
+                    "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+                ),
+                "fix": vr_notes.get(
+                    "crypto_fix",
+                    "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+                ),
+                "evidence": crypto_hard_ed25519[:3],
+            }
+        elif crypto_abstracted and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
             checks["crypto_assumptions"] = {
                 "status": "PARTIAL",
                 "points": 10,
@@ -540,7 +604,21 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
             "evidence": txv2_header_cfg[:1],
         }
     elif cb_direct:
-        if len(cb_optional) == len(cb_direct) and len(cb_direct) <= 2:
+        if is_validator_runtime:
+            checks["txv2_config"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": vr_notes.get(
+                    "txv2_config",
+                    "Validator runtime retains legacy ComputeBudgetInstruction handling for legacy/v0 backwards compatibility; TxV2 header config not yet merged on default branch.",
+                ),
+                "fix": vr_notes.get(
+                    "txv2_fix",
+                    "Add native TxV2 header priority-fee and compute-limit parsing while keeping legacy/v0 ComputeBudgetInstruction compatibility.",
+                ),
+                "evidence": cb_direct[:3],
+            }
+        elif len(cb_optional) == len(cb_direct) and len(cb_direct) <= 2:
             checks["txv2_config"] = {
                 "status": "PARTIAL",
                 "points": 10,
@@ -685,6 +763,17 @@ def main():
         for g in ("READY", "PARTIAL", "AT RISK", "BROKEN")
     }
 
+    existing_site_json = BASE_DIR / "site" / "data.json"
+    preserved_open_prs = None
+    preserved_open_prs_updated_at = None
+    if existing_site_json.exists():
+        try:
+            prev = json.loads(existing_site_json.read_text(encoding="utf-8"))
+            preserved_open_prs = prev.get("open_prs")
+            preserved_open_prs_updated_at = prev.get("open_prs_updated_at")
+        except Exception:
+            pass
+
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "audit_date": "Dec 20, 2026",
@@ -695,6 +784,10 @@ def main():
         "check_stats": check_stats,
         "repos": results,
     }
+    if preserved_open_prs_updated_at is not None:
+        payload["open_prs_updated_at"] = preserved_open_prs_updated_at
+    if preserved_open_prs is not None:
+        payload["open_prs"] = preserved_open_prs
 
     json_text = sanitize_dashes(json.dumps(payload, indent=2))
     assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
