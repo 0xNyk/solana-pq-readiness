@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-19T23:36:53Z",
+  "generated_at": "2026-12-20T16:30:33Z",
   "audit_date": "Dec 20, 2026",
   "edgenet_version": "5.0.0-alpha.2",
-  "total_repos": 75,
-  "avg_score": 70.7,
+  "total_repos": 77,
+  "avg_score": 70.6,
   "grade_counts": {
-    "READY": 35,
+    "READY": 36,
     "PARTIAL": 28,
-    "AT RISK": 9,
+    "AT RISK": 10,
     "BROKEN": 3
   },
   "check_stats": {
     "off_curve": {
       "fail_count": 9,
       "partial_count": 9,
-      "pass_count": 57,
-      "fail_pct": 12.0,
-      "non_pass_pct": 24.0
+      "pass_count": 59,
+      "fail_pct": 11.7,
+      "non_pass_pct": 23.4
     },
     "wire_limit": {
-      "fail_count": 18,
+      "fail_count": 19,
       "partial_count": 0,
-      "pass_count": 57,
-      "fail_pct": 24.0,
-      "non_pass_pct": 24.0
+      "pass_count": 58,
+      "fail_pct": 24.7,
+      "non_pass_pct": 24.7
     },
     "crypto_assumptions": {
       "fail_count": 11,
-      "partial_count": 11,
-      "pass_count": 53,
-      "fail_pct": 14.7,
-      "non_pass_pct": 29.3
+      "partial_count": 12,
+      "pass_count": 54,
+      "fail_pct": 14.3,
+      "non_pass_pct": 29.9
     },
     "txv2_config": {
-      "fail_count": 25,
+      "fail_count": 26,
       "partial_count": 3,
-      "pass_count": 47,
-      "fail_pct": 33.3,
-      "non_pass_pct": 37.3
+      "pass_count": 48,
+      "fail_pct": 33.8,
+      "non_pass_pct": 37.7
     },
     "sdk_readiness": {
       "fail_count": 16,
-      "partial_count": 39,
-      "pass_count": 20,
-      "fail_pct": 21.3,
-      "non_pass_pct": 73.3
+      "partial_count": 40,
+      "pass_count": 21,
+      "fail_pct": 20.8,
+      "non_pass_pct": 72.7
     }
   },
   "repos": [
@@ -499,6 +499,65 @@
           "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
           "fix": "",
           "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
+      "name": "PQ Key Registry Program",
+      "repo": "solana-program/pq-key-registry",
+      "url": "https://github.com/solana-program/pq-key-registry",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+      "short_sha": "a1fb25a3",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 28,
+      "score": 100,
+      "grade": "READY",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "clients/keys/src/backend.rs",
+              "line": 64,
+              "url": "https://github.com/solana-program/pq-key-registry/blob/a1fb25a305e828acde95acdd8f8425756772489f/clients/keys/src/backend.rs#L64",
+              "snippet": "core::marker::PhantomData as P, falcon::Falcon, mldsa::MlDsa, slh_dsa::*, slhdsa::SlhDsa,"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -5619,6 +5678,110 @@
       }
     },
     {
+      "name": "Agave Block Production",
+      "repo": "anza-xyz/agave-block-production",
+      "url": "https://github.com/anza-xyz/agave-block-production",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+      "short_sha": "cfa33f36",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 1150,
+      "score": 40,
+      "grade": "AT RISK",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "rpc/src/rpc.rs",
+              "line": 4466,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/rpc/src/rpc.rs#L4466",
+              "snippet": "const MAX_BASE64_LEGACY_SIZE: usize = 1644; // ceil(1232 / 3) * 4"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 1155,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L1155",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, system_program},"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2569,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2569",
+              "snippet": "(ed25519_program::id(), ed25519_account),"
+            },
+            {
+              "file": "program-runtime/src/invoke_context.rs",
+              "line": 2602,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/program-runtime/src/invoke_context.rs#L2602",
+              "snippet": "|| program_id == &ed25519_program::id()"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "runtime/src/prioritization_fee_cache.rs",
+              "line": 480,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/runtime/src/prioritization_fee_cache.rs#L480",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2480,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2480",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(2000u32),"
+            },
+            {
+              "file": "svm/src/transaction_processor.rs",
+              "line": 2481,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/svm/src/transaction_processor.rs#L2481",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(1_000_000_000),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "Drift Protocol v2",
       "repo": "velocity-exchange/protocol-v2",
       "url": "https://github.com/velocity-exchange/protocol-v2",
@@ -6034,6 +6197,219 @@
           ]
         }
       }
+    }
+  ],
+  "open_prs_updated_at": "Dec 20, 2026",
+  "open_prs": [
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 105,
+      "title": "feat(sigverify): discard oversized transactions before verifying signatures",
+      "author": "DSharifi",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/105"
+    },
+    {
+      "repo": "apfitzge/agave",
+      "number": 23,
+      "title": "feat(pq): implement Q-Day cutover feature gates and two-stage recovery sigverify",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/apfitzge/agave/pull/23"
+    },
+    {
+      "repo": "apfitzge/agave",
+      "number": 22,
+      "title": "feat(pq): add witness-byte cost accounting, byte-weighted fees, and prunable witness plane",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/apfitzge/agave/pull/22"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 67,
+      "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
+      "author": "zz-sol",
+      "status": "DRAFT",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/67"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 65,
+      "title": "registry-cli: Run the CLI tests on solana-test-validator",
+      "author": "ktsourdi",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/65"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 782,
+      "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 781,
+      "title": "SIMD-0781: PQ Witness Separation and Byte-Weighted Fees",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781"
+    },
+    {
+      "repo": "otter-sec/anchor",
+      "number": 5453,
+      "title": "ts: add SIMD-0759 TxV2 serialization utilities and off-curve PQ ATA helper",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/otter-sec/anchor/pull/5453"
+    },
+    {
+      "repo": "solana-program/token-2022",
+      "number": 1710,
+      "title": "fix(js-legacy): accept allowOwnerOffCurve in createAccount, createWrappedNativeAccount, and recoverNested",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-program/token-2022/pull/1710"
+    },
+    {
+      "repo": "orca-so/whirlpools",
+      "number": 1453,
+      "title": "fix(common): forward allowPDAOwnerAddress to WSOL ATA derivation",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/orca-so/whirlpools/pull/1453"
+    },
+    {
+      "repo": "anza-xyz/wallet-standard",
+      "number": 103,
+      "title": "feat(features): add SIMD-0759 TxV2, solana:signTypedTransaction, and ML-DSA-44 types",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/anza-xyz/wallet-standard/pull/103"
+    },
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 131,
+      "title": "feat(txv2)",
+      "author": "apfitzge",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/131"
+    },
+    {
+      "repo": "apfitzge/agave",
+      "number": 21,
+      "title": "perf(sigverify): cache pre-expanded ML-DSA-44 verifying keys in sharded LRU",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/apfitzge/agave/pull/21"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 69,
+      "title": "formal verification",
+      "author": "zz-sol",
+      "status": "DRAFT",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/69"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 772,
+      "title": "SIMD 0772: Post Quantum Consensus Safety",
+      "author": "AshwinSekar",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+    },
+    {
+      "repo": "Lightprotocol/light-protocol",
+      "number": 2399,
+      "title": "fix(compressed-token): allow off-curve owners in v3 account interface and load-ata helpers",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/Lightprotocol/light-protocol/pull/2399"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2303,
+      "title": "fix(transactions): treat zeroed ML-DSA-44 typed signatures as unsigned",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/anza-xyz/kit/pull/2303"
+    },
+    {
+      "repo": "wormhole-foundation/wormhole-sdk-ts",
+      "number": 1059,
+      "title": "fix(solana): allow off-curve owners in SPL ATA derivations",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1059"
+    },
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 106,
+      "title": "feat(tpu): accept 8 KiB v1 transactions on TPU and TPU-forward",
+      "author": "DSharifi",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-18",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/106"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 68,
+      "title": "remove key index",
+      "author": "zz-sol",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-18",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/68"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 50,
+      "title": "Add end-to-end protocol test vectors for other clients",
+      "author": "sponomarev",
+      "status": "DRAFT",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-18",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/50"
     }
   ]
 }

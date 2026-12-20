@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
-Clones 75 verified public Solana GitHub repos at their live HEAD,
+Clones 77 verified public Solana GitHub repos at their live HEAD,
 runs 5 objective static checks on real production source code, and writes:
   - /workspace/solana-pq-scoreboard/data/scoreboard.json
   - /workspace/solana-pq-scoreboard/AUDIT_SUMMARY.md
@@ -78,7 +78,9 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "firedancer-io/firedancer", "Firedancer Validator", None),
     ("Wallets, Infra & Core Baseline", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
     ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
-    # Expanded 25 verified active Solana ecosystem repos (total: 75)
+    ("Wallets, Infra & Core Baseline", "anza-xyz/agave-block-production", "Agave Block Production", None),
+    ("Wallets, Infra & Core Baseline", "solana-program/pq-key-registry", "PQ Key Registry Program", None),
+    # Expanded 25 verified active Solana ecosystem repos (total: 77)
     ("Core SDKs & Frameworks", "codama-idl/codama", "Codama IDL", None),
     ("Core SDKs & Frameworks", "gillsdk/gill", "Gill SDK", None),
     ("Core SDKs & Frameworks", "regolith-labs/steel", "Steel Framework", None),

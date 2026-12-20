@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit</title>
-  <meta name="description" content="Automated, line-referenced post-quantum (ML-DSA-44 / TxV2) readiness index auditing 75 top Solana protocols, wallets, and SDKs against Solana Edgenet (5.0.0-alpha.2)." />
+  <meta name="description" content="Automated, line-referenced post-quantum (ML-DSA-44 / TxV2) readiness index auditing 77 top Solana protocols, wallets, and SDKs against Solana Edgenet (5.0.0-alpha.2)." />
   <link rel="canonical" href="https://pq.vardek.xyz/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="theme-color" content="#030303" />
@@ -13,18 +13,18 @@
   <meta property="og:site_name" content="Solana PQ Readiness Index" />
   <meta property="og:url" content="https://pq.vardek.xyz/" />
   <meta property="og:title" content="Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit" />
-  <meta property="og:description" content="Automated static audit of 75 top Solana protocols, wallets, and SDKs against Solana Edgenet ML-DSA-44 off-curve PDAs, 8,192 B TxV2 wire caps, and TxV2 priority fees. Ecosystem average: 70.7 / 100." />
+  <meta property="og:description" content="Automated static audit of 77 top Solana protocols, wallets, and SDKs against Solana Edgenet ML-DSA-44 off-curve PDAs, 8,192 B TxV2 wire caps, and TxV2 priority fees. Ecosystem average: 70.6 / 100." />
   <meta property="og:image" content="https://pq.vardek.xyz/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Solana Post-Quantum Readiness Scoreboard across 75 top Solana protocols, wallets, and SDKs" />
+  <meta property="og:image:alt" content="Solana Post-Quantum Readiness Scoreboard across 77 top Solana protocols, wallets, and SDKs" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@nykdotdev" />
   <meta name="twitter:creator" content="@nykdotdev" />
   <meta name="twitter:url" content="https://pq.vardek.xyz/" />
   <meta name="twitter:title" content="Solana PQ Readiness Index | Live Post-Quantum Ecosystem Audit" />
-  <meta name="twitter:description" content="75 top Solana protocols, wallets, and SDKs audited for ML-DSA-44 and TxV2 readiness. Ecosystem average: 70.7 / 100. Every red and amber check links to the exact commit and line." />
+  <meta name="twitter:description" content="77 top Solana protocols, wallets, and SDKs audited for ML-DSA-44 and TxV2 readiness. Ecosystem average: 70.7 / 100. Every red and amber check links to the exact commit and line." />
   <meta name="twitter:image" content="https://pq.vardek.xyz/og.png" />
 
   <link rel="stylesheet" href="./styles.css" />
@@ -39,7 +39,8 @@
         <strong>Solana PQ</strong>
       </a>
       <span class="version-tag" id="edgenet-tag">Edgenet 5.0.0-alpha.2</span>
-      <a class="nav-ghost nav-sim" href="#simulator">TxV2 Simulator</a>
+      <a class="nav-ghost nav-sim" href="#open-prs">Open PRs</a>
+      <a class="nav-ghost" href="#simulator">TxV2 Simulator</a>
       <a class="nav-ghost nav-replay" href="#replay">Mainnet Replay</a>
       <a class="nav-ghost nav-demo" href="/demo/">PQ Wallet Demo</a>
       <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
@@ -52,8 +53,8 @@
     <div class="hero">
       <canvas id="hero-wave" aria-hidden="true"></canvas>
       <h1>Solana PQ Readiness Index</h1>
-      <p>Post-quantum readiness across 75 Solana protocols, wallets, and SDKs.</p>
-      <div class="flex meta" id="date">Audited Dec 19, 2026</div>
+      <p>Post-quantum readiness across 77 Solana protocols, wallets, SDKs, and core PQ repositories.</p>
+      <div class="flex meta" id="date">Audited Dec 20, 2026</div>
     </div>
 
     <section id="kpi-strip" aria-label="Audit summary metrics"></section>
@@ -87,7 +88,7 @@
     </section>
 
     <div class="flex toolbar">
-      <h2>Repositories <span class="count" id="repo-count">75</span></h2>
+      <h2>Repositories <span class="count" id="repo-count">77</span></h2>
       <label class="search-box">
         <input id="search-input" type="search" placeholder="Search repositories" aria-label="Search repositories" autocomplete="off" />
       </label>
@@ -102,7 +103,7 @@
     </div>
 
     <div class="legend flex" id="legend">
-      <span id="legend-summary">Showing 75 of 75 audited repositories</span>
+      <span id="legend-summary">Showing 77 of 77 audited repositories</span>
     </div>
 
     <div class="table" role="region" aria-label="Audited repositories table">
@@ -119,6 +120,31 @@
       <div id="rows"></div>
     </div>
 
+
+
+    <section id="open-prs" class="pr-feed-section" aria-labelledby="open-prs-heading">
+      <div class="pr-feed-card">
+        <div class="pr-feed-head">
+          <div>
+            <div class="sim-eyebrow">Live GitHub Snapshot · Verified Open State</div>
+            <h2 id="open-prs-heading">Open Ecosystem PQ PRs <span class="count" id="pr-count">21</span></h2>
+            <p class="pr-feed-sub">Active pull requests advancing Solana post-quantum readiness across core validator clients, the PQ key registry program, SIMDs, and ecosystem SDKs and DeFi protocols.</p>
+          </div>
+          <div class="pr-feed-filters" id="pr-scope-filters" role="group" aria-label="Filter open PQ pull requests by scope">
+            <button type="button" class="sim-preset is-active" data-pr-scope="all">All</button>
+            <button type="button" class="sim-preset" data-pr-scope="Core Client">Core Client</button>
+            <button type="button" class="sim-preset" data-pr-scope="Core PQ Program">Core PQ Program</button>
+            <button type="button" class="sim-preset" data-pr-scope="SIMDs">SIMDs</button>
+            <button type="button" class="sim-preset" data-pr-scope="Ecosystem SDKs & DeFi">Ecosystem SDKs &amp; DeFi</button>
+          </div>
+        </div>
+        <div class="pr-feed-meta">
+          <span id="pr-summary">Showing 21 open pull requests</span>
+          <span id="pr-updated">Verified Dec 20, 2026 via GitHub API</span>
+        </div>
+        <div class="pr-feed-list" id="pr-feed-list" role="region" aria-label="Open post-quantum pull requests"></div>
+      </div>
+    </section>
 
     <section id="simulator" class="sim-section" aria-labelledby="sim-heading">
       <div class="sim-head">
@@ -484,7 +510,7 @@
     </section>
 
     <footer class="flex">
-      <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 19, 2026</span>
+      <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 20, 2026</span>
       <div class="flex footer-links">
         <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a>
         <span class="sep" aria-hidden="true">·</span>

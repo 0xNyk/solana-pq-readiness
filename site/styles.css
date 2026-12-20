@@ -1613,3 +1613,177 @@ input.sim-num:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   Open Ecosystem PQ PRs Feed
+   ========================================================================= */
+.pr-feed-section {
+  margin: 44px 0 18px;
+}
+
+.pr-feed-card {
+  border: 1px solid #222;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0b0b0b 0%, #070707 100%);
+  padding: 26px 28px;
+}
+
+.pr-feed-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pr-feed-head h2 {
+  margin: 4px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pr-feed-sub {
+  margin: 0;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pr-feed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.pr-feed-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1d1d1d;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #8f8f96;
+}
+
+.pr-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid #1f1f1f;
+  background: #0a0a0a;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.pr-row:hover {
+  background: #121212;
+  border-color: #363636;
+}
+
+.pr-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.pr-row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.pr-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+}
+
+.pr-status.is-open {
+  background: rgba(102, 239, 191, 0.12);
+  color: var(--mint);
+  border: 1px solid rgba(102, 239, 191, 0.35);
+}
+
+.pr-status.is-draft {
+  background: rgba(239, 188, 99, 0.12);
+  color: var(--gold);
+  border: 1px solid rgba(239, 188, 99, 0.35);
+}
+
+.pr-repo {
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #d4d4d8;
+}
+
+.pr-scope {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #8f8f96;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #141414;
+  border: 1px solid #242424;
+}
+
+.pr-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f4f4f5;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.pr-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #9e9ea6;
+}
+
+.pr-author {
+  color: #c8c8d0;
+}
+
+.pr-date {
+  color: #7c7c84;
+}
+
+@media (max-width: 720px) {
+  .pr-feed-card {
+    padding: 20px 18px;
+  }
+
+  .pr-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pr-row-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+}

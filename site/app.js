@@ -174,6 +174,8 @@
       "anza-xyz/solana-sdk": "anza",
       "anza-xyz/agave": "anza",
       "apfitzge/agave": "anza",
+      "anza-xyz/agave-block-production": "anza",
+      "solana-program/pq-key-registry": "solana-program",
       "LayerZero-Labs/LayerZero-v2": "layerzero",
       "sevenlabs-hq/carbon": "sevenlabs",
       "jup-ag/jupiter-quote-api-node": "jupiter",
@@ -239,7 +241,7 @@
     return slug ? "logos/" + slug + ".png" : null;
   }
 
-  // Monogram/symbol fallback logos for all 75 repos
+  // Monogram/symbol fallback logos for all 77 repos
   const LOGOS = {
     "mrgnlabs/mrgn-ts": ["[m]", "#eee", "#171717"],
     "anza-xyz/agave": ["A", "#202d29", MINT],
@@ -945,4 +947,102 @@
   window.addEventListener("resize", drawWave);
   render();
   drawWave();
+
+  // =========================================================================
+  // Open Ecosystem PQ PRs Feed
+  // =========================================================================
+  (function initOpenPrsFeed() {
+    const listEl = $("#pr-feed-list");
+    const countEl = $("#pr-count");
+    const summaryEl = $("#pr-summary");
+    const updatedEl = $("#pr-updated");
+    const filtersEl = $("#pr-scope-filters");
+    if (!listEl) return;
+
+    const allPrs = Array.isArray(DATA.open_prs) ? DATA.open_prs : [];
+    let activeScope = "all";
+
+    if (updatedEl && DATA.open_prs_updated_at) {
+      updatedEl.textContent = "Verified " + DATA.open_prs_updated_at + " via GitHub API";
+    }
+
+    function renderPrs() {
+      const filtered =
+        activeScope === "all"
+          ? allPrs
+          : allPrs.filter((p) => p.scope === activeScope);
+
+      if (countEl) countEl.textContent = String(filtered.length);
+      if (summaryEl) {
+        summaryEl.textContent =
+          "Showing " +
+          filtered.length +
+          " of " +
+          allPrs.length +
+          " open pull requests" +
+          (activeScope === "all" ? "" : " in " + activeScope);
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">No open pull requests in this category.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((p) => {
+          const isDraft = p.status === "DRAFT";
+          const statusCls = isDraft ? "pr-status is-draft" : "pr-status is-open";
+          const statusLabel = isDraft ? "DRAFT" : "OPEN";
+          return (
+            '<a class="pr-row" href="' +
+            esc(p.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            '<div class="pr-row-main">' +
+            '<div class="pr-row-top">' +
+            '<span class="' +
+            statusCls +
+            '">' +
+            statusLabel +
+            "</span>" +
+            '<span class="pr-repo">' +
+            esc(p.repo) +
+            "#" +
+            esc(String(p.number)) +
+            "</span>" +
+            '<span class="pr-scope">' +
+            esc(p.scope) +
+            "</span>" +
+            "</div>" +
+            '<div class="pr-title">' +
+            esc(p.title) +
+            "</div>" +
+            "</div>" +
+            '<div class="pr-row-meta">' +
+            '<span class="pr-author">@' +
+            esc(p.author) +
+            "</span>" +
+            '<span class="pr-date">' +
+            esc(p.updated_at) +
+            "</span>" +
+            "</div>" +
+            "</a>"
+          );
+        })
+        .join("");
+    }
+
+    if (filtersEl) {
+      filtersEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-pr-scope]");
+        if (!btn) return;
+        activeScope = btn.getAttribute("data-pr-scope") || "all";
+        filtersEl.querySelectorAll("button[data-pr-scope]").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderPrs();
+      });
+    }
+
+    renderPrs();
+  })();
 })();
