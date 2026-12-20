@@ -1498,126 +1498,118 @@ input.sim-num:focus {
   background: #060606;
   border: 1px solid #222;
   border-radius: 10px;
-}
 
-.replay-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  min-width: 780px;
-}
-
-.replay-table th,
-.replay-table td {
-  padding: 11px 13px;
-  border-bottom: 1px solid #1b1b1b;
-  text-align: left;
-  white-space: nowrap;
-}
-
-.replay-table th {
-  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: #8e8e94;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: #0a0a0a;
-}
-
-.replay-table td {
-  color: #d4d4d8;
-  font-variant-numeric: tabular-nums;
-}
-
-.replay-table td strong {
-  font-size: 13px;
-  letter-spacing: 0;
-  color: #f6f6f6;
-}
-
-.replay-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.replay-table tbody tr.is-total td {
-  background: #0e0e0e;
-  border-top: 1px solid #2a2a2a;
-}
-
-.replay-table th.num,
-.replay-table td.num {
-  text-align: right;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.replay-table th.center,
-.replay-table td.center {
-  text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.tag-mint {
+/* PQ Wallet Demo nav + Research Suite Banner */
+.nav-demo {
   color: var(--mint);
-  font-weight: 600;
+  border: 1px solid rgba(102, 239, 191, 0.35);
+  background: rgba(102, 239, 191, 0.08);
 }
 
-.tag-gold {
-  color: var(--gold);
-  font-weight: 600;
+.nav-demo:hover {
+  background: rgba(102, 239, 191, 0.16);
+  border-color: rgba(102, 239, 191, 0.6);
+  color: #fff;
 }
 
-.tag-red {
-  color: var(--red);
-  font-weight: 600;
-}
-
-.tx-links a {
-  color: var(--mint);
-  text-decoration: none;
-}
-
-.tx-links a:hover {
-  text-decoration: underline;
-}
-
-.replay-footnote {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: #9a9aa0;
-  line-height: 1.55;
-}
-
-.replay-footnote a {
-  color: var(--mint);
-  text-decoration: none;
-}
-
-.replay-footnote a:hover {
-  text-decoration: underline;
-}
-
-.replay-footnote code {
-  font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: #d8d8dc;
-  background: #141414;
+.pq-suite-banner {
+  margin: 22px 0 28px;
+  padding: 22px 24px;
   border: 1px solid #262626;
-  border-radius: 4px;
-  padding: 1px 5px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(102, 239, 191, 0.07), rgba(13, 13, 13, 0.96) 45%);
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 22px;
+  align-items: center;
 }
 
-@media (max-width: 960px) {
-  .replay-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.pq-suite-eyebrow {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mint);
+  margin-bottom: 8px;
 }
 
-@media (max-width: 650px) {
-  .replay-section {
-    padding: 18px;
-  }
-  .replay-kpis {
+.pq-suite-main h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.pq-suite-main p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pq-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: #030303;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.pq-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.pq-suite-repos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pq-repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1px solid #262626;
+  background: #0b0b0b;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.pq-repo-card:hover {
+  border-color: rgba(102, 239, 191, 0.5);
+  background: #121212;
+}
+
+.pq-repo-tag {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--mint);
+}
+
+.pq-repo-card strong {
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  word-break: break-word;
+}
+
+.pq-repo-card span:last-child {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .pq-suite-banner {
     grid-template-columns: 1fr;
   }
-  .nav-replay {
-    display: none;
+  .pq-suite-repos {
+    grid-template-columns: 1fr;
   }
 }

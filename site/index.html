@@ -41,6 +41,7 @@
       <span class="version-tag" id="edgenet-tag">Edgenet 5.0.0-alpha.2</span>
       <a class="nav-ghost nav-sim" href="#simulator">TxV2 Simulator</a>
       <a class="nav-ghost nav-replay" href="#replay">Mainnet Replay</a>
+      <a class="nav-ghost nav-demo" href="/demo/">PQ Wallet Demo</a>
       <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
       <a class="nav-ghost nav-pr" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
       <button type="button" id="export" aria-label="Export CSV"><span>Export CSV</span></button>
@@ -56,6 +57,34 @@
     </div>
 
     <section id="kpi-strip" aria-label="Audit summary metrics"></section>
+
+    <section class="pq-suite-banner" aria-label="Live PQ Workbench and Open-Source Research Suite">
+      <div class="pq-suite-main">
+        <div class="pq-suite-eyebrow">Live Browser Workbench + Open-Source Engineering Suite</div>
+        <h2>Try FIPS 204 ML-DSA-44 &amp; SIMD-0759 TxV2 Live in Your Browser</h2>
+        <p>Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs, verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire payloads with zero backend, or dive into the three Agave v5.0 and SDK research repositories.</p>
+        <div class="pq-suite-actions">
+          <a class="pq-btn-primary" href="/demo/">Launch PQ Wallet Demo &rarr;</a>
+        </div>
+      </div>
+      <div class="pq-suite-repos">
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-witness-dos" target="_blank" rel="noopener noreferrer">
+          <span class="pq-repo-tag">Track 2 · Agave v5.0 + SIMD</span>
+          <strong>0xNyk/solana-pq-witness-dos</strong>
+          <span>ML-DSA-44 shred starvation benchmark (13.1% CU saturation), witness separation patch, and byte-weighted fee SIMD.</span>
+        </a>
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-sdk-stack" target="_blank" rel="noopener noreferrer">
+          <span class="pq-repo-tag">Track 3 · TypeScript SDKs</span>
+          <strong>0xNyk/solana-pq-sdk-stack</strong>
+          <span>@solana/wallet-standard-pq, @solana/siws-pq, @solana/anchor-pq (TxV2 + off-curve ATAs), and the /demo/ browser bundle.</span>
+        </a>
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-qday-simulator" target="_blank" rel="noopener noreferrer">
+          <span class="pq-repo-tag">Track 1 · Q-Day Cutover</span>
+          <strong>0xNyk/solana-qday-simulator</strong>
+          <span>Live Agave v5.0 Q-Day simulator, two-stage DoS-safe recovery engine, pq-key-registry v2 fixes, and recovery SIMD.</span>
+        </a>
+      </div>
+    </section>
 
     <div class="flex toolbar">
       <h2>Repositories <span class="count" id="repo-count">75</span></h2>
