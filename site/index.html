@@ -61,6 +61,8 @@
         <a class="quick-pill" href="#open-prs">Open PQ PRs <span class="quick-pill-count" id="quick-pr-count">23</span></a>
         <a class="quick-pill" href="#simulator">TxV2 Simulator</a>
         <a class="quick-pill" href="#replay">Mainnet Replay</a>
+        <a class="quick-pill" href="#qday-velocity">Q-Day Velocity</a>
+        <a class="quick-pill" href="#pq-storage">PQ Storage</a>
       </div>
     </div>
 
@@ -553,6 +555,90 @@
           </table>
         </div>
         <p class="replay-footnote">Largest single-signer mainnet tx (Scenario A): <strong>Jupiter v6</strong> (slot <code>483603982</code>, v1, 1 signer, 64 static accounts) goes from <code>3,200 B</code> to <code>6,870 B</code> (<a href="https://solscan.io/tx/65Qg6BkeqyiYYNUzESkh8FgjBqmTwUodEUmMPSP9creQWYjdikKoFYThtLuCbWpBztFWhPAZ6s21NoLUTrroHFSY" target="_blank" rel="noopener noreferrer">Solscan</a> · <a href="https://explorer.solana.com/tx/65Qg6BkeqyiYYNUzESkh8FgjBqmTwUodEUmMPSP9creQWYjdikKoFYThtLuCbWpBztFWhPAZ6s21NoLUTrroHFSY" target="_blank" rel="noopener noreferrer">Explorer</a>). Full artifacts (<a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/replay.py" target="_blank" rel="noopener noreferrer">replay.py</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/summary.csv" target="_blank" rel="noopener noreferrer">summary.csv</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/results.json" target="_blank" rel="noopener noreferrer">results.json</a>, <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/replay/report.md" target="_blank" rel="noopener noreferrer">report.md</a>) are published on GitHub.</p>
+      </div>
+    </section>
+
+    <section id="qday-velocity" class="replay-section qd-section" aria-labelledby="qday-heading">
+      <div class="replay-head">
+        <div>
+          <div class="sim-eyebrow">Q-Day Threat Model · arXiv:2612.13694 + arXiv:2603.28846</div>
+          <h2 id="qday-heading">Q-Day Attack Velocity vs Solana Cutover</h2>
+          <p class="sim-sub">Google Quantum AI + KTH (Dec 8, 2026) split Shor's ECDLP into a curve-only priming phase and a reusable target phase of 1 windowed point addition (~21 s per key). That opens mempool races on slower chains. Solana's 200ms Alpenglow slots (5 slots/sec, 105x faster than 21 s) block standard on-spend races, but Solana's real exposure is at rest: raw Ed25519 pubkeys and PDA upgrade authorities are visible from creation.</p>
+        </div>
+        <a class="replay-repo-btn" href="https://arxiv.org/abs/2612.13694" target="_blank" rel="noopener noreferrer">Read arXiv:2612.13694</a>
+      </div>
+      <div class="replay-kpis">
+        <div class="replay-kpi"><span class="replay-kpi-label">Post-Key Latency (Fleet)</span><strong class="replay-kpi-val is-red">~21 s</strong><small>1 windowed point addition · 1,457 logical qubits/machine</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">Solana Slot (Alpenglow)</span><strong class="replay-kpi-val is-mint">200ms</strong><small>5 slots/sec · 105x faster than 21 s</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">At-Rest Ed25519 Harvest</span><strong class="replay-kpi-val is-red">~4,114/day</strong><small>n=37 classical fleet · zero quantum networking</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">Cutover Window</span><strong class="replay-kpi-val ">Hours</strong><small>SIMD-0782 emergency cutover must assume reusable fleets</small></div>
+      </div>
+      <div class="qd-grid">
+        <div class="qd-card">
+          <h3>On-spend attack success at 21 s (Table 1)</h3>
+          <p class="qd-note">Single primed machine (~272-292 s) vs 21 s fleet.<span class="qd-legend"><i class="is-old"></i>before<i class="is-new"></i>21 s fleet</span></p>
+          <div class="qd-bar-row"><span class="qd-bar-label">BTC / BCH</span><div class="qd-bar-track"><span class="qd-bar is-new" style="width:96.6%"></span><span class="qd-bar is-old" style="width:61.4%"></span></div><span class="qd-bar-val">61.4% -&gt; <strong>96.6%</strong></span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">LTC</span><div class="qd-bar-track"><span class="qd-bar is-new" style="width:87%"></span><span class="qd-bar is-old" style="width:14.2%"></span></div><span class="qd-bar-val">14.2% -&gt; <strong>87.0%</strong></span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">ZEC</span><div class="qd-bar-track"><span class="qd-bar is-new" style="width:75.7%"></span><span class="qd-bar is-old" style="width:2%"></span></div><span class="qd-bar-val">2.0% -&gt; <strong>75.7%</strong></span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">DOGE</span><div class="qd-bar-track"><span class="qd-bar is-new" style="width:70.6%"></span><span class="qd-bar is-old" style="width:0.8%"></span></div><span class="qd-bar-val">0.8% -&gt; <strong>70.6%</strong></span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">ETH</span><div class="qd-bar-track"><span class="qd-bar is-new" style="width:9.8%"></span><span class="qd-bar is-old" style="width:0%"></span></div><span class="qd-bar-val">0.0% -&gt; <strong>9.8%</strong></span></div>
+          <div class="qd-bar-row is-sol"><span class="qd-bar-label">SOL</span><div class="qd-bar-track"></div><span class="qd-bar-val">Mempool race blocked (200ms slots)</span></div>
+          <p class="qd-note">Solana's risk is not the mempool. It is at-rest harvesting of EOAs, PDA upgrade authorities, multisig signers, and bridge or stablecoin admin keys. arXiv:2612.13694 explicitly generalizes the method to Curve25519 and Ed25519.</p>
+        </div>
+        <div class="qd-card">
+          <h3>Fleet comparison: keys harvested per day</h3>
+          <div class="replay-table-wrap"><table class="qd-table">
+            <thead><tr><th>Preset</th><th>Setup</th><th>Per key</th><th>Keys/day</th></tr></thead>
+            <tbody>
+              <tr><td><strong>n=37 classical</strong><br><small>2612.13694</small></td><td>37 classically networked machines (Ekerå multi-run + 38D lattice CVP), zero quantum networking</td><td>~21 s</td><td class="is-red"><strong>~4,114</strong></td></tr>
+              <tr><td><strong>n=13 quantum</strong><br><small>2612.13694</small></td><td>13 machines entangled pre-key, no quantum link needed once the key appears</td><td>~21 s</td><td class="is-red"><strong>~4,114</strong></td></tr>
+              <tr><td><strong>Babbush2026</strong><br><small>2603.28846</small></td><td>Single primed machine, 1,450 logical qubits, 70M Toffolis, &lt;500k physical qubits</td><td>~9 min</td><td class="is-orange"><strong>160</strong></td></tr>
+              <tr><td><strong>100x slow-clock</strong><br><small>2612.13694</small></td><td>Neutral-atom or ion-trap fleet</td><td>~2,100 s</td><td class="is-gold"><strong>~41</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p class="qd-note">Keys/day = 86,400 s / per-key latency, with the primed state reused across target keys.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pq-storage" class="replay-section qd-section" aria-labelledby="storage-heading">
+      <div class="replay-head">
+        <div>
+          <div class="sim-eyebrow">PQ Signature Cost · arXiv:2611.34229 (Newcastle University, Nov 25, 2026)</div>
+          <h2 id="storage-heading">Solana PQ Storage &amp; Slot Payload</h2>
+          <p class="sim-sub">CPU verify is not the bottleneck: Falcon-512 verifies faster than ECDSA. The migration cost is bytes: signature storage, ledger growth, and transaction size (Tables 6, 9, 13 and Section 5).</p>
+        </div>
+        <a class="replay-repo-btn" href="https://arxiv.org/abs/2611.34229" target="_blank" rel="noopener noreferrer">Read arXiv:2611.34229</a>
+      </div>
+      <div class="qd-grid">
+        <div class="qd-card">
+          <h3>Median verify time (us)</h3>
+          <div class="qd-bar-row"><span class="qd-bar-label">Falcon-512</span><div class="qd-bar-track"><span class="qd-bar is-mint" style="width:10%"></span></div><span class="qd-bar-val"><strong>30.06</strong></span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">ECDSA</span><div class="qd-bar-track"><span class="qd-bar is-muted" style="width:10.9%"></span></div><span class="qd-bar-val">32.77</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">ML-DSA-44</span><div class="qd-bar-track"><span class="qd-bar is-gold" style="width:15.4%"></span></div><span class="qd-bar-val">46.18</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">SLH-DSA-128s</span><div class="qd-bar-track"><span class="qd-bar is-red" style="width:100%"></span></div><span class="qd-bar-val">300.08</span></div>
+          <p class="qd-note">Benchmark caveats: single-threaded Python on Windows, ML-DSA without AVX2, 1 sig/tx.</p>
+        </div>
+        <div class="qd-card">
+          <h3>Solana annual signature storage</h3>
+          <p class="qd-note">Counterfactual at 283.89M daily txs on a ~400 TB baseline ledger.</p>
+          <div class="replay-table-wrap"><table class="qd-table">
+            <thead><tr><th>Scheme</th><th>Sigs/yr</th><th>Ledger growth</th><th>Sig payload/slot</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Falcon-512</strong></td><td>67.88 TB</td><td class="is-gold"><strong>+79.37%</strong> (717.5 TB)</td><td>0.880 MB</td></tr>
+              <tr><td><strong>ML-DSA-44</strong></td><td>250.76 TB</td><td class="is-red"><strong>+316.36%</strong> (1,665.4 TB)</td><td>3.252 MB</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="qd-card qd-wide">
+          <h3>Tx-size cliff (one signer, pk + sig)</h3>
+          <div class="qd-bar-row"><span class="qd-bar-label">Legacy / v0 limit</span><div class="qd-bar-track"><span class="qd-bar is-muted" style="width:10%"></span></div><span class="qd-bar-val">1,232 B</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">Falcon-512</span><div class="qd-bar-track"><span class="qd-bar is-gold" style="width:12.6%"></span></div><span class="qd-bar-val">1,552 B (does not fit legacy/v0)</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">ML-DSA-44</span><div class="qd-bar-track"><span class="qd-bar is-red" style="width:30.4%"></span></div><span class="qd-bar-val">3,732 B (does not fit legacy/v0)</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">TxV1 limit</span><div class="qd-bar-track"><span class="qd-bar is-orange" style="width:33.3%"></span></div><span class="qd-bar-val">4,096 B: <strong>364 B</strong> left after one ML-DSA-44 signer</span></div>
+          <div class="qd-bar-row"><span class="qd-bar-label">SIMD-0784 limit</span><div class="qd-bar-track"><span class="qd-bar is-mint" style="width:100%"></span></div><span class="qd-bar-val">12 KiB (12,288 B)</span></div>
+          <p class="qd-note">Proposed fixes: <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/781" target="_blank" rel="noopener noreferrer">SIMD-0781</a> (witness separation &amp; byte-weighted fees) and <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/784" target="_blank" rel="noopener noreferrer">SIMD-0784</a> (12 KiB transaction limit).</p>
+        </div>
       </div>
     </section>
 

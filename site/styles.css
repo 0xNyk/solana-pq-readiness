@@ -1986,3 +1986,57 @@ input.sim-num:focus {
     gap: 12px;
   }
 }
+
+/* Q-Day velocity + PQ storage widgets */
+.qd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.qd-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: rgba(255, 255, 255, 0.02); min-width: 0; }
+.qd-card.qd-wide { grid-column: 1 / -1; }
+.qd-card h3 { margin: 0 0 10px; font-size: 15px; }
+.qd-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 8px 0; }
+.qd-note a { color: var(--mint); }
+.qd-bar-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+.qd-bar-label { color: var(--muted); }
+.qd-bar-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qd-bar-track { position: relative; height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.qd-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.qd-bar.is-new, .qd-bar.is-red { background: var(--red); }
+.qd-bar.is-old, .qd-bar.is-gold { background: var(--gold); }
+.qd-bar.is-mint { background: var(--mint); }
+.qd-bar.is-orange { background: var(--orange); }
+.qd-bar.is-muted { background: var(--muted); }
+.qd-bar-row.is-sol .qd-bar-val { color: var(--mint); }
+.qd-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: middle; }
+.qd-legend i.is-old { background: var(--gold); }
+.qd-legend i.is-new { background: var(--red); }
+.qd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.qd-table th, .qd-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.qd-table th { color: var(--muted); font-weight: 500; }
+.qd-table small { color: var(--muted); }
+.qd-table .is-red { color: var(--red); }
+.qd-table .is-gold { color: var(--gold); }
+.qd-table .is-orange { color: var(--orange); }
+@media (max-width: 760px) {
+  .qd-grid { grid-template-columns: 1fr; }
+  .qd-bar-row { grid-template-columns: 100px minmax(0, 1fr); }
+  .qd-bar-val { grid-column: 1 / -1; white-space: normal; }
+}
+
+.qd-bar-row { grid-template-columns: 130px minmax(0, 1fr) 260px; }
+.qd-bar-val { text-align: right; }
+.qd-bar-val strong, .qd-table strong { font-size: inherit; }
+.qd-table td strong { font-size: 14px; }
+@media (max-width: 760px) {
+  .qd-bar-row { grid-template-columns: 100px minmax(0, 1fr); }
+  .qd-bar-val { text-align: left; }
+  .qd-section .replay-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qd-section .replay-kpi-val { font-size: 22px; overflow-wrap: anywhere; }
+}
+
+
+.qd-bar-row { grid-template-columns: 130px minmax(0, 1fr) 150px; }
+.qd-card.qd-wide .qd-bar-row { grid-template-columns: 130px minmax(0, 1fr) 340px; }
+.qd-bar-val { white-space: normal; }
+@media (max-width: 760px) {
+  .qd-bar-row, .qd-card.qd-wide .qd-bar-row { grid-template-columns: 100px minmax(0, 1fr); }
+}
+
