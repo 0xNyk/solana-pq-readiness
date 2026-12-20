@@ -1645,17 +1645,9 @@ input.sim-num:focus {
 
 .pq-suite-repos {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
-}
-
-.pq-suite-repos .pq-repo-card:nth-child(-n+3) {
-  grid-column: span 2;
-}
-
-.pq-suite-repos .pq-repo-card:nth-child(n+4) {
-  grid-column: span 3;
 }
 
 .pq-repo-card {
@@ -1726,10 +1718,6 @@ input.sim-num:focus {
 @media (max-width: 980px) {
   .pq-suite-repos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pq-suite-repos .pq-repo-card:nth-child(-n+3),
-  .pq-suite-repos .pq-repo-card:nth-child(n+4) {
-    grid-column: auto;
   }
 }
 
