@@ -6253,6 +6253,16 @@ window.SCOREBOARD_DATA = {
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
+      "number": 784,
+      "title": "SIMD-0784: Increase TxV1/TxV2 Size Limit to 12288 Bytes",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/784",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-20"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
       "number": 782,
       "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
       "author": "0xNyk",

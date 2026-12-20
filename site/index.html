@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="77 top Solana protocols, wallets, and SDKs audited for ML-DSA-44 and TxV2 readiness. Ecosystem average: 70.7 / 100. Every red and amber check links to the exact commit and line." />
   <meta name="twitter:image" content="https://pq.vardek.xyz/og.png" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261220b" />
 </head>
 <body>
   <header>
@@ -55,39 +55,78 @@
       <h1>Solana PQ Readiness Index</h1>
       <p>Post-quantum readiness across 77 Solana protocols, wallets, SDKs, and core PQ repositories.</p>
       <div class="flex meta" id="date">Audited Dec 20, 2026</div>
+      <div class="quick-jump-bar" role="navigation" aria-label="Jump to section">
+        <a class="quick-pill" href="#repositories">Index <span class="quick-pill-count">77</span></a>
+        <a class="quick-pill" href="#engineering-suite">Engineering Suite <span class="quick-pill-count">5</span></a>
+        <a class="quick-pill" href="#open-prs">Open PQ PRs <span class="quick-pill-count" id="quick-pr-count">22</span></a>
+        <a class="quick-pill" href="#simulator">TxV2 Simulator</a>
+        <a class="quick-pill" href="#replay">Mainnet Replay</a>
+      </div>
     </div>
 
     <section id="kpi-strip" aria-label="Audit summary metrics"></section>
 
-    <section class="pq-suite-banner" aria-label="Live PQ Workbench and Open-Source Research Suite">
-      <div class="pq-suite-main">
-        <div class="pq-suite-eyebrow">Live Browser Workbench + Open-Source Engineering Suite</div>
-        <h2>Try FIPS 204 ML-DSA-44 &amp; SIMD-0759 TxV2 Live in Your Browser</h2>
-        <p>Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs, verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire payloads with zero backend, or dive into the three Agave v5.0 and SDK research repositories.</p>
+    <section id="engineering-suite" class="pq-suite-banner" aria-label="Live PQ Workbench and Open-Source Engineering Suite">
+      <div class="pq-suite-header">
+        <div class="pq-suite-main">
+          <div class="pq-suite-eyebrow">Live Browser Workbench + Open-Source Engineering Suite</div>
+          <h2>Try FIPS 204 ML-DSA-44 &amp; SIMD-0759 TxV2 Live in Your Browser</h2>
+          <p>Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs, verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire payloads with zero backend, or dive into the five open-source Agave v5.0, benchmark, and SDK repositories.</p>
+        </div>
         <div class="pq-suite-actions">
-          <a class="pq-btn-primary" href="/demo/">Launch PQ Wallet Demo &rarr;</a>
+          <a class="pq-btn-primary" href="/demo/">
+            <span>Launch PQ Wallet Demo</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
         </div>
       </div>
       <div class="pq-suite-repos">
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-qday-simulator" target="_blank" rel="noopener noreferrer">
+          <div class="pq-repo-top">
+            <span class="pq-repo-tag">Track 1 · Q-Day Cutover</span>
+            <span class="pq-repo-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+          <strong class="pq-repo-name">0xNyk/solana-qday-simulator</strong>
+          <span class="pq-repo-desc">Live Agave v5.0 Q-Day cutover simulator, two-stage DoS-safe recovery SigVerify, and SIMD-0782.</span>
+        </a>
         <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-witness-dos" target="_blank" rel="noopener noreferrer">
-          <span class="pq-repo-tag">Track 2 · Agave v5.0 + SIMD</span>
-          <strong>0xNyk/solana-pq-witness-dos</strong>
-          <span>ML-DSA-44 shred starvation benchmark (13.1% CU saturation), witness separation patch, and byte-weighted fee SIMD.</span>
+          <div class="pq-repo-top">
+            <span class="pq-repo-tag">Track 2 · Witness Separation</span>
+            <span class="pq-repo-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+          <strong class="pq-repo-name">0xNyk/solana-pq-witness-dos</strong>
+          <span class="pq-repo-desc">ML-DSA-44 shred starvation benchmark (13.1% CU saturation), witness separation patch, and SIMD-0781.</span>
         </a>
         <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-sdk-stack" target="_blank" rel="noopener noreferrer">
-          <span class="pq-repo-tag">Track 3 · TypeScript SDKs</span>
-          <strong>0xNyk/solana-pq-sdk-stack</strong>
-          <span>@solana/wallet-standard-pq, @solana/siws-pq, @solana/anchor-pq (TxV2 + off-curve ATAs), and the /demo/ browser bundle.</span>
+          <div class="pq-repo-top">
+            <span class="pq-repo-tag">Track 3 · TypeScript SDKs</span>
+            <span class="pq-repo-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+          <strong class="pq-repo-name">0xNyk/solana-pq-sdk-stack</strong>
+          <span class="pq-repo-desc">@solana/wallet-standard-pq, @solana/siws-pq, @solana/anchor-pq (TxV2 + off-curve ATAs), and /demo/.</span>
         </a>
-        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-qday-simulator" target="_blank" rel="noopener noreferrer">
-          <span class="pq-repo-tag">Track 1 · Q-Day Cutover</span>
-          <strong>0xNyk/solana-qday-simulator</strong>
-          <span>Live Agave v5.0 Q-Day simulator, two-stage DoS-safe recovery engine, pq-key-registry v2 fixes, and recovery SIMD.</span>
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-pubkey-dedup" target="_blank" rel="noopener noreferrer">
+          <div class="pq-repo-top">
+            <span class="pq-repo-tag">Track 4 · Pubkey Dedup</span>
+            <span class="pq-repo-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+          <strong class="pq-repo-name">0xNyk/solana-pq-pubkey-dedup</strong>
+          <span class="pq-repo-desc">Slot-scoped PQ pubkey dedup crate: 48.8% repeat signers, 55.9% Turbine bandwidth drop on 28 mainnet slots.</span>
+        </a>
+        <a class="pq-repo-card" href="https://github.com/0xNyk/solana-pq-benchmarks" target="_blank" rel="noopener noreferrer">
+          <div class="pq-repo-top">
+            <span class="pq-repo-tag">Track 5 · Mainnet Benchmarks</span>
+            <span class="pq-repo-arrow" aria-hidden="true">&#8599;</span>
+          </div>
+          <strong class="pq-repo-name">0xNyk/solana-pq-benchmarks</strong>
+          <span class="pq-repo-desc">Mainnet 200ms slot and Turbine FEC PQ benchmark suite, FN-DSA-512 SigVerify, and 1,000-tx DeFi replay.</span>
         </a>
       </div>
     </section>
 
-    <div class="flex toolbar">
+    <div id="repositories" class="flex toolbar">
       <h2>Repositories <span class="count" id="repo-count">77</span></h2>
       <label class="search-box">
         <input id="search-input" type="search" placeholder="Search repositories" aria-label="Search repositories" autocomplete="off" />
@@ -127,19 +166,19 @@
         <div class="pr-feed-head">
           <div>
             <div class="sim-eyebrow">Live GitHub Snapshot · Verified Open State</div>
-            <h2 id="open-prs-heading">Open Ecosystem PQ PRs <span class="count" id="pr-count">21</span></h2>
+            <h2 id="open-prs-heading">Open Ecosystem PQ PRs <span class="count" id="pr-count">22</span></h2>
             <p class="pr-feed-sub">Active pull requests advancing Solana post-quantum readiness across core validator clients, the PQ key registry program, SIMDs, and ecosystem SDKs and DeFi protocols.</p>
           </div>
-          <div class="pr-feed-filters" id="pr-scope-filters" role="group" aria-label="Filter open PQ pull requests by scope">
-            <button type="button" class="sim-preset is-active" data-pr-scope="all">All</button>
-            <button type="button" class="sim-preset" data-pr-scope="Core Client">Core Client</button>
-            <button type="button" class="sim-preset" data-pr-scope="Core PQ Program">Core PQ Program</button>
-            <button type="button" class="sim-preset" data-pr-scope="SIMDs">SIMDs</button>
-            <button type="button" class="sim-preset" data-pr-scope="Ecosystem SDKs & DeFi">Ecosystem SDKs &amp; DeFi</button>
-          </div>
+        </div>
+        <div class="pr-feed-filters" id="pr-scope-filters" role="group" aria-label="Filter open PQ pull requests by scope">
+          <button type="button" class="pr-filter-pill is-active" data-pr-scope="all">All <span class="pr-pill-count" data-count-for="all">22</span></button>
+          <button type="button" class="pr-filter-pill" data-pr-scope="Core Client">Core Client <span class="pr-pill-count" data-count-for="Core Client">6</span></button>
+          <button type="button" class="pr-filter-pill" data-pr-scope="Core PQ Program">Core PQ Program <span class="pr-pill-count" data-count-for="Core PQ Program">5</span></button>
+          <button type="button" class="pr-filter-pill" data-pr-scope="SIMDs">SIMDs <span class="pr-pill-count" data-count-for="SIMDs">4</span></button>
+          <button type="button" class="pr-filter-pill" data-pr-scope="Ecosystem SDKs & DeFi">Ecosystem SDKs &amp; DeFi <span class="pr-pill-count" data-count-for="Ecosystem SDKs & DeFi">7</span></button>
         </div>
         <div class="pr-feed-meta">
-          <span id="pr-summary">Showing 21 open pull requests</span>
+          <span id="pr-summary">Showing 22 of 22 open pull requests</span>
           <span id="pr-updated">Verified Dec 20, 2026 via GitHub API</span>
         </div>
         <div class="pr-feed-list" id="pr-feed-list" role="region" aria-label="Open post-quantum pull requests"></div>
@@ -532,7 +571,7 @@
     <small>Want to dispute a finding or submit a fix? Open a PR on <a href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">0xNyk/solana-pq-readiness</a>.</small>
   </dialog>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=20261220b"></script>
+  <script src="./app.js?v=20261220b"></script>
 </body>
 </html>

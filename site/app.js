@@ -954,6 +954,7 @@
   (function initOpenPrsFeed() {
     const listEl = $("#pr-feed-list");
     const countEl = $("#pr-count");
+    const quickCountEl = $("#quick-pr-count");
     const summaryEl = $("#pr-summary");
     const updatedEl = $("#pr-updated");
     const filtersEl = $("#pr-scope-filters");
@@ -962,8 +963,20 @@
     const allPrs = Array.isArray(DATA.open_prs) ? DATA.open_prs : [];
     let activeScope = "all";
 
+    if (quickCountEl) quickCountEl.textContent = String(allPrs.length);
     if (updatedEl && DATA.open_prs_updated_at) {
       updatedEl.textContent = "Verified " + DATA.open_prs_updated_at + " via GitHub API";
+    }
+
+    if (filtersEl) {
+      const scopeCounts = {};
+      allPrs.forEach((p) => {
+        scopeCounts[p.scope] = (scopeCounts[p.scope] || 0) + 1;
+      });
+      filtersEl.querySelectorAll("[data-count-for]").forEach((badge) => {
+        const key = badge.getAttribute("data-count-for");
+        badge.textContent = String(key === "all" ? allPrs.length : (scopeCounts[key] || 0));
+      });
     }
 
     function renderPrs() {
@@ -1017,6 +1030,7 @@
             esc(p.title) +
             "</div>" +
             "</div>" +
+            '<div class="pr-row-right">' +
             '<div class="pr-row-meta">' +
             '<span class="pr-author">@' +
             esc(p.author) +
@@ -1024,6 +1038,8 @@
             '<span class="pr-date">' +
             esc(p.updated_at) +
             "</span>" +
+            "</div>" +
+            '<span class="pr-ext-arrow" aria-hidden="true">&#8599;</span>' +
             "</div>" +
             "</a>"
           );
