@@ -37,7 +37,7 @@ The test command runs the offline audit checks, builds the site and runs Chromiu
 
 The [December 21 refresh](REFRESH.md) separates upstream changes from scanner corrections and compares pending SDK patches with the scanned commits.
 
-- [data/scoreboard.json](data/scoreboard.json) supplies the index, PR feed and public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details.
+- [data/scoreboard.json](data/scoreboard.json) supplies the index, PR feed and public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
 - [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/](replay/) contains the separate Python replay study and its results. [public/mainnet-exposure.json](public/mainnet-exposure.json) supplies the program table. The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 
@@ -55,7 +55,7 @@ To collect a new sample, run the replay command without `--check`. The collector
 
 The demo creates temporary keys in the tab and uses the current host for its sign-in message. It signs and verifies locally with a random transaction blockhash and never broadcasts. Keep funds out of demo addresses.
 
-The TypeScript modules in [lib/sdk/](lib/sdk/) come from the original demo source map, with local imports and the missing [wallet type declarations](https://github.com/0xNyk/solana-pq-sdk-stack/blob/aa0e180b6f0dfa5d4057e4b7b74f4ce47fab1940/packages/wallet-standard-pq/src/types.ts) from the upstream SDK. Only the demo imports the signing libraries.
+The TypeScript modules in [lib/sdk/](lib/sdk/) come from the original demo source map, with local imports and the missing [wallet type declarations](https://github.com/0xNyk/solana-pq-sdk-stack/blob/aa0e180b6f0dfa5d4057e4b7b74f4ce47fab1940/packages/wallet-standard-pq/src/types.ts) from the upstream SDK. The demo loads its signing libraries when you first generate a wallet.
 
 ## Search and analytics
 

@@ -47,7 +47,10 @@ label,
 }
 
 nav {
-  height: 70px;
+  flex-wrap: wrap;
+  min-height: 70px;
+  padding-block: 12px;
+  gap: 6px;
 }
 
 .brand {
@@ -358,7 +361,9 @@ option {
 }
 
 .row {
-  height: 73px;
+  min-height: 73px;
+  height: auto;
+  padding-block: 10px;
   width: 100%;
   border: 0;
   border-top: 1px solid #202020;
@@ -384,6 +389,7 @@ option {
 
 .identity > span:last-child {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .identity small {
@@ -519,6 +525,13 @@ option {
 
 .details a:hover {
   text-decoration: underline;
+}
+
+.evidence-error {
+  flex-wrap: wrap;
+}
+.evidence-error button {
+  min-height: 44px;
 }
 
 .details-meta {
@@ -768,8 +781,17 @@ dialog small a:hover {
   .grid {
     grid-template-columns: 1fr 130px 18px;
   }
-  .grid > :nth-child(n + 2):nth-child(-n + 6) {
+  .head > :nth-child(n + 2):nth-child(-n + 6) {
     display: none;
+  }
+  /* Keep the five named status badges in the accessible name on mobile. */
+  .row > .state,
+  .score em span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   .legend > .flex {
     display: none;
@@ -789,14 +811,9 @@ dialog small a:hover {
 }
 
 @media (max-width: 650px) {
-  .version-tag,
   #export span,
   article svg {
     display: none;
-  }
-  nav {
-    gap: 7px;
-    height: 60px;
   }
   nav button {
     padding: 0 9px;
@@ -856,9 +873,6 @@ dialog small a:hover {
   .grid {
     grid-template-columns: 1fr 82px 15px;
     padding: 0 10px;
-  }
-  .score em span {
-    display: none;
   }
   .score {
     font-size: 12px;
@@ -3450,15 +3464,6 @@ input.sim-num:focus {
   outline-offset: -3px;
 }
 
-nav {
-  flex-wrap: wrap;
-  height: auto;
-  padding-block: 12px;
-  gap: 6px;
-}
-nav {
-  min-height: 70px;
-}
 nav a,
 nav button,
 select,
@@ -3482,6 +3487,11 @@ nav button {
   }
   nav .nav-demo {
     margin-left: auto;
+  }
+}
+@media (max-width: 810px) {
+  .version-tag {
+    display: none;
   }
 }
 @media (max-width: 650px) {
@@ -3526,6 +3536,17 @@ input.sim-num {
   .quick-pill {
     flex-shrink: 0;
   }
+}
+#skip-repos {
+  position: absolute;
+  clip-path: inset(50%);
+  color: var(--mint);
+}
+#skip-repos:focus {
+  position: static;
+  clip-path: none;
+  display: inline-block;
+  padding: 12px;
 }
 .repo-line {
   display: flex;
@@ -3581,9 +3602,6 @@ input.sim-num {
 @media (max-width: 650px) {
   .repo-line .row {
     grid-template-columns: minmax(0, 1fr) 80px 14px;
-  }
-  .repo-line .identity {
-    overflow-wrap: anywhere;
   }
   .audit-report .details {
     padding: 16px;

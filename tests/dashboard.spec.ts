@@ -142,9 +142,97 @@ test.describe("readiness dashboard", () => {
     await expect(page.locator("#search-input")).toBeVisible();
     await expect(page.locator("#rows button.row").first()).toBeVisible();
   });
+
+  test("keeps checks accessible on mobile and supports skipping the results", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(page.locator("#rows .row").first()).toHaveAccessibleName(
+      /Off-curve.*TxV2.*kit compatibility.*\/100/,
+    );
+    await page.locator("#sort").focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#skip-repos")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#open-prs")).toBeFocused();
+  });
+
+  test("keeps repository identities inside their rows at tablet width", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 930, height: 900 });
+    await page.reload();
+    const overflow = await page.locator("#rows .identity").evaluateAll(
+      (nodes) =>
+        nodes.filter((node) => {
+          const row = node.closest("button");
+          return row !== null && node.scrollHeight > row.clientHeight;
+        }).length,
+    );
+    expect(overflow).toBe(0);
+  });
+
+  test("retries malformed evidence and caches the successful result", async ({
+    page,
+  }) => {
+    const repo = snapshot.repos[0];
+    await page.locator("#search-input").fill(repo.repo);
+    const row = page.locator("#rows button.row").filter({ hasText: repo.repo });
+    let requests = 0;
+    await page.route(`**/evidence/${repo.head_sha}.json`, async (route) => {
+      requests += 1;
+      if (requests === 1) {
+        await route.fulfill({
+          contentType: "application/json",
+          body: JSON.stringify({ repo: repo.repo, head_sha: repo.head_sha }),
+        });
+        return;
+      }
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify(repo),
+      });
+    });
+    await row.click();
+    await expect(page.getByRole("button", { name: /retry/i })).toBeVisible();
+    await page.getByRole("button", { name: /retry/i }).click();
+    await expect(page.locator("#rows .check")).toHaveCount(5);
+    expect(requests).toBe(2);
+
+    await row.click();
+    await row.click();
+    await expect(page.locator("#rows .check")).toHaveCount(5);
+    expect(requests).toBe(2);
+  });
 });
 
 test.describe("post-quantum workbench", () => {
+  test("defers wallet code until the first Generate click", async ({
+    page,
+  }) => {
+    await page.goto("/demo/", { waitUntil: "networkidle" });
+    const scriptUrls = () =>
+      page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .map((entry) => entry.name)
+          .filter((name) => /\.js(?:$|\?)/.test(name)),
+      );
+    const initialScripts = await scriptUrls();
+    const address = page.locator("#pq-address");
+    await page.locator("#btn-keygen").click();
+    await expect(address).not.toHaveText("(click Generate)", {
+      timeout: 30_000,
+    });
+    const afterFirstClick = await scriptUrls();
+    expect(afterFirstClick.length).toBeGreaterThan(initialScripts.length);
+
+    const previous = await address.innerText();
+    await page.locator("#btn-keygen").click();
+    await expect(address).not.toHaveText(previous);
+    expect(await scriptUrls()).toEqual(afterFirstClick);
+  });
+
   test("generates a wallet and verifies a SIWS-PQ signature", async ({
     page,
   }) => {

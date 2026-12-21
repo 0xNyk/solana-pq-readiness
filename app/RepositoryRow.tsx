@@ -1,5 +1,5 @@
 "use client";
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { checks, type Repository, type Summary } from "../lib/audit";
 import { Badge, Evidence } from "./Evidence";
 import { reportPath } from "../lib/site";
@@ -11,10 +11,48 @@ const grades: Record<string, [string, string]> = {
   "AT RISK": ["At risk", "orange"],
   BROKEN: ["Broken", "red"],
 };
-function Details({ row }: { row: Summary }) {
-  const [repo, setRepo] = useState<Repository>();
+// Only retain verified responses for the lifetime of this dashboard snapshot.
+const evidence = new WeakMap<Summary, Repository>();
+
+function matchesRow(data: Repository, row: Summary) {
+  return (
+    data?.repo === row.repo &&
+    data.head_sha === row.head_sha &&
+    data.short_sha === row.head_sha.slice(0, 8) &&
+    data.name === row.name &&
+    data.category === row.category &&
+    data.language === row.language &&
+    data.score === row.score &&
+    typeof data.stars === "number" &&
+    typeof data.files_scanned === "number" &&
+    data.url === "https://github.com/" + row.repo &&
+    checks.every(({ key }, index) => {
+      const item = data.checks?.[key];
+      return (
+        item?.status === row.statuses[index] &&
+        typeof item.summary === "string" &&
+        typeof item.fix === "string" &&
+        typeof item.points === "number" &&
+        Array.isArray(item.evidence) &&
+        item.evidence.every(
+          (source) =>
+            typeof source?.url === "string" &&
+            source.url.startsWith(data.url + "/blob/" + row.head_sha + "/") &&
+            typeof source.file === "string" &&
+            typeof source.line === "number" &&
+            typeof source.snippet === "string",
+        )
+      );
+    })
+  );
+}
+
+function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
+  const [repo, setRepo] = useState(() => evidence.get(row));
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState(false);
   useEffect(() => {
+    if (repo) return;
     const controller = new AbortController();
     async function load() {
       const response = await fetch("/evidence/" + row.head_sha + ".json", {
@@ -22,34 +60,52 @@ function Details({ row }: { row: Summary }) {
       });
       if (!response.ok) throw Error();
       const data: Repository = await response.json();
-      if (data.repo !== row.repo || data.head_sha !== row.head_sha)
-        throw Error();
+      if (!matchesRow(data, row)) throw Error();
+      if (controller.signal.aborted) return;
+      evidence.set(row, data);
       setRepo(data);
     }
     load().catch(() => {
       if (!controller.signal.aborted) setError(true);
     });
     return () => controller.abort();
-  }, [row]);
+  }, [row, repo, attempt]);
   if (!repo)
     return (
-      <div role="status" className="details">
-        {error
-          ? "Evidence unavailable. Reopen this row to retry."
-          : "Loading evidence…"}
+      <div className="details flex evidence-error">
+        <span role="status">
+          {error
+            ? "Evidence unavailable. Reopen this row or try again."
+            : "Loading evidence…"}
+        </span>
+        {error && (
+          <button
+            type="button"
+            onClick={() => {
+              onRetry();
+              setError(false);
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Retry
+          </button>
+        )}
       </div>
     );
   return <Evidence repo={repo} />;
 }
 export default memo(function RepositoryRow({ row }: { row: Summary }) {
+  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const [grade, color] = grades[row.grade];
   const logo = logos[row.repo];
   return (
-    <>
+    <div role="listitem">
       <div className="repo-line">
         <button
+          type="button"
+          ref={trigger}
           className="grid row"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -58,7 +114,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span className="logo" aria-hidden="true">
               {logo && !failed ? (
                 <img
-                  src={"/logos/" + logo + ".png"}
+                  src={"/logos/" + logo + ".webp"}
                   alt=""
                   width="30"
                   height="30"
@@ -108,7 +164,12 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
           ↗
         </a>
       </div>
-      {open && <Details row={row} />}
-    </>
+      {open && (
+        <Details
+          row={row}
+          onRetry={() => trigger.current?.focus({ preventScroll: true })}
+        />
+      )}
+    </div>
   );
 });

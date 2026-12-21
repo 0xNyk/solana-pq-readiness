@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { MAX_TX_V2_SIZE } from "../../lib/sdk/constants";
-import { generate, inspect, signIn, testLegacy } from "./operations";
+import type { generate, inspect, signIn } from "./operations";
 type Result<T extends (...args: never[]) => unknown> = Awaited<ReturnType<T>>;
 function Status({
   id,
@@ -23,7 +23,9 @@ function Status({
   );
 }
 export default function Workbench() {
-  const [session, setSession] = useState<Result<typeof generate>>();
+  const [session, setSession] = useState<
+    Result<typeof generate> & { operations: typeof import("./operations") }
+  >();
   const [signin, setSignin] = useState<Result<typeof signIn>>();
   const [tamper, setTamper] =
     useState<ReturnType<Result<typeof signIn>["testTamper"]>>();
@@ -47,7 +49,8 @@ export default function Workbench() {
   }
   function create() {
     run(async () => {
-      setSession(await generate());
+      const operations = await import("./operations");
+      setSession({ ...(await operations.generate()), operations });
       setSignin(undefined);
       setTamper(undefined);
       setTransaction(undefined);
@@ -57,7 +60,7 @@ export default function Workbench() {
   function legacyCheck() {
     if (!session) return;
     try {
-      testLegacy(session);
+      session.operations.testLegacy(session);
       setLegacy("Unexpected success");
     } catch (e) {
       setLegacy(e instanceof Error ? e.message : "Legacy derivation rejected");
@@ -75,7 +78,9 @@ export default function Workbench() {
         </h2>
         <div className="actions">
           <button id="btn-keygen" disabled={busy} onClick={create}>
-            Generate ML-DSA-44 Wallet
+            {busy && !session
+              ? "Generating wallet…"
+              : "Generate ML-DSA-44 Wallet"}
           </button>
         </div>
         <div className="kv">
@@ -156,7 +161,7 @@ export default function Workbench() {
               session &&
               run(async () => {
                 setTamper(undefined);
-                setSignin(await signIn(session));
+                setSignin(await session.operations.signIn(session));
               })
             }
           >
@@ -202,7 +207,11 @@ export default function Workbench() {
             disabled={disabled}
             onClick={() =>
               session &&
-              run(async () => setTransaction(await inspect(session, includeEd)))
+              run(async () =>
+                setTransaction(
+                  await session.operations.inspect(session, includeEd),
+                ),
+              )
             }
           >
             Build, Sign &amp; Inspect TxV2
