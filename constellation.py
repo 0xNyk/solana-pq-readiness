@@ -96,7 +96,7 @@ def signals(text, rust=False):
         return []
     code = TOKEN.sub(mask_token, text)
     if rust:
-        code = mask_test_blocks(code)
+        code = audit.mask_rust_test_blocks(code)
     scopes = {}
     stack = [-1]
     cursor = 0
@@ -153,27 +153,6 @@ def signals(text, rust=False):
         if match[0].startswith("simulate_and_update_compute_unit_limit"):
             hits.setdefault("adjusted_limit", line)
     return list(scopes.values())
-
-
-def mask_test_blocks(code):
-    result = []
-    end = 0
-    for item in re.finditer(r"#\[cfg\(test\)\]\s*(?:pub\s+)?mod\s+\w+\s*\{", code):
-        if item.start() < end:
-            continue
-        depth = 1
-        for brace in re.compile(r"[{}]").finditer(code, item.end()):
-            depth += 1 if brace[0] == "{" else -1
-            if depth == 0:
-                result.extend(
-                    [
-                        code[end : item.start()],
-                        "\n" * code.count("\n", item.start(), brace.end()),
-                    ]
-                )
-                end = brace.end()
-                break
-    return "".join(result) + code[end:]
 
 
 def candidates(hits):

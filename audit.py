@@ -367,6 +367,64 @@ def off_curve_rejections(text: str):
             yield code.count("\n", 0, branch.start()) + 1
 
 
+_RUST_TEST_BLOCK = re.compile(
+    r"#\[\s*(?:cfg\s*\(\s*test\s*\)|test)\s*\]\s*(?:#\[[^\]]+\]\s*)*"
+    r"(?:pub(?:\([^)]*\))?\s+)?(?:mod\s+\w+|(?:async\s+)?fn\s+\w+[^;{}]*|impl\b[^;{}]*)\s*\{"
+)
+
+
+def mask_rust_test_blocks(code):
+    result = []
+    end = 0
+    for item in _RUST_TEST_BLOCK.finditer(code):
+        if item.start() < end:
+            continue
+        depth = 1
+        for brace in re.compile(r"[{}]").finditer(code, item.end()):
+            depth += 1 if brace[0] == "{" else -1
+            if depth == 0:
+                result.extend(
+                    [
+                        code[end : item.start()],
+                        "\n" * code.count("\n", item.start(), brace.end()),
+                    ]
+                )
+                end = brace.end()
+                break
+    return "".join(result) + code[end:]
+
+
+# Only exempt a legacy declaration if the crate uses it exclusively as the
+# fallback in a version switch. Other uses may still reject large transactions.
+_RUST_LEGACY_LIMIT = re.compile(r"\bconst\s+MAX_TRANSACTION_SIZE\s*:\s*usize\s*=\s*1232\s*;")
+_RUST_SIZE_SWITCH = re.compile(
+    r"\bmatch\s+[^{};]+\{\s*(?P<version>VersionedMessage::V1)\s*\(\s*_\s*\)\s*=>\s*"
+    r"(?:solana_message::)?v1::MAX_TRANSACTION_SIZE\s*,\s*"
+    r"_\s*=>\s*MAX_TRANSACTION_SIZE\s*,?\s*\}"
+)
+
+
+def rust_source_root(rel):
+    path = Path(rel)
+    return next((p for p in path.parents if p.name == "src"), path.parent)
+
+
+def has_other_size_use(code):
+    """Treat unknown uses anywhere in the workspace as potential enforcement."""
+    remaining = _RUST_SIZE_SWITCH.sub("", _RUST_LEGACY_LIMIT.sub("", code))
+    # An aliased import can hide a use under a different name.
+    if re.search(r"\bMAX_TRANSACTION_SIZE\s+as\s+\w+", remaining):
+        return True
+    remaining = re.sub(r"\buse\s+[^;]+;|\bv1::MAX_TRANSACTION_SIZE\b", "", remaining)
+    return bool(re.search(r"\bMAX_TRANSACTION_SIZE\b", remaining))
+
+
+def rust_wire_code(text):
+    """Mask non-executable wire evidence without changing source line numbers."""
+    code = NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
+    return mask_rust_test_blocks(code)
+
+
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
     sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir)
@@ -386,6 +444,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     on_curve_rejects = []
 
     wire_hardcaps = []
+    size_switches = {}
+    other_size_use = False
     wire_txv2_support = []
 
     crypto_hard_ed25519 = []
@@ -507,7 +567,20 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             text = full_path.read_text(encoding="utf-8", errors="ignore")
         except Exception:
             continue
-        lines = text.splitlines()
+        lines = text.split("\n")
+        wire_lines = lines
+        if full_path.suffix == ".rs" and (
+            "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
+        ):
+            code = rust_wire_code(text)
+            wire_lines = code.split("\n")
+            if "MAX_TRANSACTION_SIZE" in code:
+                crate = rust_source_root(rel)
+                switch = _RUST_SIZE_SWITCH.search(code)
+                if switch:
+                    lno = code.count("\n", 0, switch.start("version")) + 1
+                    size_switches[crate] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
+                other_size_use = other_size_use or has_other_size_use(code)
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
 
@@ -539,10 +612,15 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_wire_1232.search(line) and len(wire_hardcaps) < 5:
+            wire_line = wire_lines[i]
+            if re_wire_1232.search(wire_line):
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
-                    wire_hardcaps.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_wire_txv2.search(line) and len(wire_txv2_support) < 3:
+                    fallback = None
+                    if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
+                        if not re_wire_1232.search(_RUST_LEGACY_LIMIT.sub("", wire_line)):
+                            fallback = rust_source_root(rel)
+                    wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
+            if re_wire_txv2.search(wire_line) and len(wire_txv2_support) < 3:
                 wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
 
             if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
@@ -608,6 +686,11 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         }
 
     # Check 2: wire_limit
+    wire_hardcaps = [
+        evidence for crate, evidence in wire_hardcaps
+        if other_size_use or crate not in size_switches
+    ]
+    wire_txv2_support = list(size_switches.values()) + wire_txv2_support
     if is_validator_runtime and wire_txv2_support:
         checks["wire_limit"] = {
             "status": "PASS",
@@ -623,7 +706,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         checks["wire_limit"] = {
             "status": "PASS",
             "points": 20,
-            "summary": "Supports TxV2 8,192-byte transaction wire sizing.",
+            "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
             "fix": "",
             "evidence": wire_txv2_support[:1],
         }
@@ -632,7 +715,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["wire_limit"] = {
                 "status": "PARTIAL",
                 "points": 10,
-                "summary": "Supports TxV2 8,192-byte wire sizing alongside legacy 1,232-byte v0/legacy packet constants.",
+                "summary": "Found wire sizing support alongside a possible unconditional legacy size cap.",
                 "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
                 "evidence": wire_hardcaps[:3],
             }

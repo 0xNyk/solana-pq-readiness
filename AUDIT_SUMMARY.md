@@ -2,15 +2,15 @@
 
 - **Audit Date:** Dec 21, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 77
-- **Average Score:** 74.2 / 100
-- **Grades:** READY (39), PARTIAL (30), AT RISK (5), BROKEN (3)
+- **Average Score:** 74.8 / 100
+- **Grades:** READY (40), PARTIAL (29), AT RISK (5), BROKEN (3)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 12 | 62 | 3.9% | 19.5% |
-| TxV2 8 KB Wire Cap (vs 1,232 B) | 14 | 1 | 62 | 18.2% | 19.5% |
+| TxV2 8 KB Wire Cap (vs 1,232 B) | 12 | 0 | 65 | 15.6% | 15.6% |
 | Ed25519 vs PQ Crypto Coupling | 11 | 12 | 54 | 14.3% | 29.9% |
 | ComputeBudget vs TxV2 Header Config | 21 | 7 | 49 | 27.3% | 36.4% |
 | Web3.js v4 / Kit / ML-DSA Readiness | 15 | 39 | 23 | 19.5% | 70.1% |
@@ -20,11 +20,13 @@
 | Protocol | Repo | Category | Stars | Score | Grade | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |
 |---|---|---|---:|---:|---|---|---|---|---|---|
 | LiteSVM | `LiteSVM/litesvm` (`4d8a6cf9`) | Core SDKs & Frameworks | 653 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| Surfpool | `solana-foundation/surfpool` (`5064a403`) | Core SDKs & Frameworks | 631 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Codama IDL | `codama-idl/codama` (`94d5fe69`) | Core SDKs & Frameworks | 476 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 302 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Metaplex Token Metadata | `metaplex-foundation/mpl-token-metadata` (`99fe7d18`) | Core SDKs & Frameworks | 256 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | SPL Token | `solana-program/token` (`a33cf713`) | Core SDKs & Frameworks | 219 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| Kora Relayer | `solana-foundation/kora` (`d2ab5a78`) | Wallets, Infra & Core Baseline | 206 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Solana Attestation Service | `solana-foundation/solana-attestation-service` (`8efeac74`) | Multisigs, Oracles & Bridges | 76 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | SPL Stake Program | `solana-program/stake` (`978129b4`) | Core SDKs & Frameworks | 67 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Meteora DAMM v2 SDK | `MeteoraAg/damm-v2-sdk` (`8a4fd4f6`) | DEXs & Aggregators | 54 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
@@ -35,8 +37,8 @@
 | Pinocchio | `anza-xyz/pinocchio` (`545b17ef`) | Core SDKs & Frameworks | 983 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | LayerZero v2 | `LayerZero-Labs/LayerZero-v2` (`9c741e7f`) | Multisigs, Oracles & Bridges | 808 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
-| Surfpool | `solana-foundation/surfpool` (`5064a403`) | Core SDKs & Frameworks | 631 | **90** | READY | PASS | PARTIAL | PASS | PASS | PASS |
 | Phoenix v1 CLOB | `Ellipsis-Labs/phoenix-v1` (`6ae54af5`) | DEXs & Aggregators | 284 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
+| Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Steel Framework | `regolith-labs/steel` (`03159e54`) | Core SDKs & Frameworks | 264 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Raydium CP Swap | `raydium-io/raydium-cp-swap` (`3d691227`) | DEXs & Aggregators | 254 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Jupiter Quote API SDK | `jup-ag/jupiter-quote-api-node` (`6dbd33ab`) | DEXs & Aggregators | 249 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
@@ -54,7 +56,6 @@
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 328 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`08b89df3`) | DEXs & Aggregators | 316 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 312 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
-| Kora Relayer | `solana-foundation/kora` (`d2ab5a78`) | Wallets, Infra & Core Baseline | 206 | **80** | READY | PASS | FAIL | PASS | PASS | PASS |
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
 | Turnkey SDK | `tkhq/sdk` (`2b124645`) | Wallets, Infra & Core Baseline | 104 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
@@ -64,7 +65,6 @@
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **70** | PARTIAL | PASS | PASS | PASS | PARTIAL | FAIL |
 | Mollusk SVM | `anza-xyz/mollusk` (`ca125d91`) | Core SDKs & Frameworks | 313 | **70** | PARTIAL | PASS | PASS | FAIL | PASS | PARTIAL |
-| Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **70** | PARTIAL | PASS | FAIL | PASS | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **70** | PARTIAL | PASS | PASS | PASS | PARTIAL | FAIL |
 | Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **70** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PASS |
 | Solana Wallet Standard | `anza-xyz/wallet-standard` (`c4d06f9f`) | Wallets, Infra & Core Baseline | 138 | **70** | PARTIAL | PASS | PASS | FAIL | PASS | PARTIAL |

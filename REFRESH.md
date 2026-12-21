@@ -1,10 +1,26 @@
 # Readiness refresh, December 21, 2026
 
-At 20:46 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.2 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `4f9b5c51`, Firedancer to `1c603e59` and Manifest to `10054177`. All three kept their previous scores on both indexes.
+At 21:09 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same commits as the 20:46 UTC scan. [PQ readiness](data/scoreboard.json) rose from 74.2 to 74.8. [Constellation readiness](data/constellation.json) held at 15.3. The scanner corrections account for the entire increase.
+
+| Repository | PQ score | Why the wire check changed |
+| --- | ---: | --- |
+| [Kora](https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/transaction/transaction.rs#L111-L116) | 80 → 100 | Kora selects the V1 limit before falling back to 1,232 bytes for legacy and v0 transactions. |
+| [Shipstern](https://github.com/solana-rpc/shipstern/blob/8646ee67f5132172edd02e4427e207f2fa1152d4/crates/jetstreamer-source/src/lib.rs#L2465-L2473) | 70 → 90 | A regression test requires fixtures larger than 1,232 bytes. |
+| [Surfpool](https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/rpc/utils.rs#L149-L158) | 90 → 100 | Tests check legacy and v0 error messages. Production code selects the limit by version. |
+
+The wire check ignores Rust test blocks and quoted text. It still flags legacy limits used outside the version switch, including references from another crate. Passing this check alone does not establish support for 8,192-byte TxV2 transactions.
 
 Both scans used 76 verified branch tips, including the Agave Edgenet branch. GitHub returned 404 for Switchboard, so the scanners used a local copy of its last verified commit `2121341f`. Both exports flag this exception with `source_note`.
 
 ## Contribution history
+
+We checked 98 PQ pull requests (83 active, 15 resolved) and 25 Constellation pull requests (21 active, 4 resolved). [Solend #228](https://github.com/solendprotocol/solana-program-library/pull/228) joins the [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs). It checks the original signature after an uncertain RPC submission and lets the operator limit rebroadcasts.
+
+GitHub’s proposed merge scores 40 against Solend’s current 20. The projection still uses [#227](https://github.com/solendprotocol/solana-program-library/pull/227), which scores 50, because it takes the largest gain per repository. Open PRs add zero points to the published averages.
+
+### Earlier refresh at 20:46 UTC
+
+At 20:46 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.2 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `4f9b5c51`, Firedancer to `1c603e59` and Manifest to `10054177`. All three kept their previous scores on both indexes.
 
 We checked 98 PQ pull requests (83 active, 15 resolved) and 24 Constellation pull requests (20 active, 4 resolved). Four open PRs joined the feeds. Each row compares the scanned repository with GitHub’s proposed merge. Open PRs add zero points to the published averages.
 
@@ -36,13 +52,14 @@ Both Anza proposals are drafts. Turnkey targets `landon/api-sync`, the head bran
 | Snapshot | Total points | Average out of 100 |
 | --- | ---: | ---: |
 | Previous results | 5,470 | 71.0 |
-| Previous commits scored with the current scanner | 5,610 | 72.9 |
+| Previous commits scored with the 08:27 scanner | 5,610 | 72.9 |
 | December 21 at 08:27 UTC | 5,640 | 73.2 |
 | December 21 at 11:41 UTC | 5,670 | 73.6 |
 | December 21 at 15:22 UTC | 5,670 | 73.6 |
 | December 21 at 19:19 UTC | 5,710 | 74.2 |
 | December 21 at 20:20 UTC | 5,710 | 74.2 |
 | December 21 at 20:46 UTC | 5,710 | 74.2 |
+| December 21 at 21:09 UTC | 5,760 | 74.8 |
 
 ### Earlier refresh at 19:19 UTC
 
