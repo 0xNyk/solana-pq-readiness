@@ -1,6 +1,6 @@
 # Readiness refresh, December 21, 2026
 
-The [77-repository scan](AUDIT_SUMMARY.md) completed at 08:27 UTC. It found 38 Ready, 30 Partial, 6 At risk and 3 Broken. Each [source record](data/scoreboard.json) includes the commit used for the five static checks. The grading thresholds stayed the same.
+The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 11:41 UTC. It found 39 Ready, 29 Partial, 6 At risk and 3 Broken. Each [source record](data/scoreboard.json) includes the commit used for the five static checks. The grading thresholds stayed the same.
 
 ## What moved the average
 
@@ -8,7 +8,12 @@ The [77-repository scan](AUDIT_SUMMARY.md) completed at 08:27 UTC. It found 38 R
 | --- | ---: | ---: |
 | Previous results | 5,470 | 71.0 |
 | Previous commits scored with the current scanner | 5,610 | 72.9 |
-| Current commits scored with the current scanner | 5,640 | 73.2 |
+| December 21 at 08:27 UTC | 5,640 | 73.2 |
+| December 21 at 11:41 UTC | 5,670 | 73.6 |
+
+The latest refresh checked all 77 tracked branches. We rescanned the five that changed and reused the results for 72 identical commits. [Meteora DLMM #337](https://github.com/MeteoraAg/dlmm-sdk/pull/337) moved the SDK to Solana Kit. Its score rose from 50 to 80 as the SDK and off-curve checks improved. The other four updates left scores unchanged.
+
+### Earlier refresh at 08:27 UTC
 
 Nine repositories changed commits. We fetched their previous revisions and scored them again, reusing the current results for the 68 identical revisions. Only [Meteora DAMM v2](https://github.com/MeteoraAg/damm-v2-sdk/compare/d61099ffc15433749ae059fcb55c7e807ed214e3...8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0) changed score under the same rules. Its move to Solana Kit took it from 70 to 100 on the static checks.
 
@@ -16,15 +21,20 @@ The other 140 points reflect differences between the earlier snapshot and the cu
 
 ## Proposed SDK changes
 
-These are local comparisons against the scanned commits. The index excludes all pending changes.
+These examples compare the scanned commits with proposed patches. The index excludes pending changes.
 
 | Pull request | Scanned | Patched | Regression covered |
 | --- | ---: | ---: | --- |
 | [Phoenix #184](https://github.com/Ellipsis-Labs/phoenix-sdk/pull/184) | 70 | 80 | Create a trader token account or prepare a devnet airdrop for a PDA. |
 | [Streamflow #391](https://github.com/streamflow-finance/js-sdk/pull/391) | 60 | 70 | Derive the default receiver using the selected token program for wallets and PDAs. |
 | [MagicBlock #376](https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/376) | 50 | 50 | Send a public SPL transfer to a PDA while keeping source validation. Other paths still trigger the check. |
+| [Token-2022 #1712](https://github.com/solana-program/token-2022/pull/1712) | 50 | 70 | Build, simulate and send V1 token transactions with explicit limits and priority fees. |
+| [Switchboard #190](https://github.com/switchboard-xyz/solana-sdk/pull/190) | 60 | 80 | Build V1 messages and sign with the existing SDK 2 signers. |
+| [Raydium CLMM #206](https://github.com/raydium-io/raydium-clmm/pull/206) | 70 | 90 | Support V1 swaps and position creation while preserving legacy messages. |
 
-Together those patches would score 5,660 points, or 73.5 on average, if all other code stayed fixed. [Phoenix #183](https://github.com/Ellipsis-Labs/phoenix-sdk/pull/183) separately fixes the test fixture that prevented the existing TypeScript suite from compiling. The dashboard tracks the three compatibility PRs and excludes the fixture-only change.
+The scanner credits V1 message configuration under `txv2_config`. These three changes support Solana V1 transactions with a 4,096-byte limit. This check alone cannot establish compatibility with post-quantum V2 transactions.
+
+[Phoenix #183](https://github.com/Ellipsis-Labs/phoenix-sdk/pull/183) separately fixes the test fixture that prevented the existing TypeScript suite from compiling. The dashboard excludes that fixture-only change.
 
 ## Other checks
 
