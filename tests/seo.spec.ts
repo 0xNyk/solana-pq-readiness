@@ -153,7 +153,11 @@ test("serves tab and home-screen icons on every page type", async ({
   expect(svg.headers()["content-type"]).toContain("image/svg+xml");
   const touch = await (await request.get("/apple-touch-icon.png")).body();
   expect([touch.readUInt32BE(16), touch.readUInt32BE(20)]).toEqual([180, 180]);
-  const ico = await (await request.get("/favicon.ico")).body();
+  const icon = await request.get("/favicon.ico");
+  expect(icon.headers()["content-type"]).toMatch(
+    /^image\/(x-icon|vnd\.microsoft\.icon)/,
+  );
+  const ico = await icon.body();
   const sizes = Array.from(
     { length: ico.readUInt16LE(4) },
     (_, i) => ico[6 + i * 16],

@@ -42,6 +42,7 @@ export default function Programs({ children }: { children: React.ReactNode }) {
         >
           {Object.entries(labels).map(([key, label]) => (
             <button
+              type="button"
               key={key}
               className={"exp-filter-btn" + (scope === key ? " is-active" : "")}
               aria-pressed={scope === key}

@@ -16,6 +16,7 @@ export default function PullRequests({
   return (
     <section
       id="open-prs"
+      tabIndex={-1}
       className="pr-feed-section"
       aria-labelledby="open-prs-heading"
     >
@@ -44,6 +45,7 @@ export default function PullRequests({
         >
           {scopes.map((s) => (
             <button
+              type="button"
               key={s}
               onClick={() => setScope(s)}
               aria-pressed={scope === s}

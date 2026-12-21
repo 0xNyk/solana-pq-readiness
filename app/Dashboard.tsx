@@ -162,12 +162,11 @@ export default function Dashboard({
             </div>
           ))}
         </div>
-        <div
-          className="table"
-          role="region"
-          aria-label="Audited repositories table"
-        >
-          <div className="grid head">
+        <a id="skip-repos" href="#open-prs">
+          Skip repository results
+        </a>
+        <div className="table" role="region" aria-label="Audited repositories">
+          <div className="grid head" aria-hidden="true">
             <span>Protocol / Repository</span>
             <span>Off-curve ATA</span>
             <span>8 KB wire cap</span>
@@ -177,7 +176,7 @@ export default function Dashboard({
             <span>Readiness score</span>
             <span></span>
           </div>
-          <div id="rows">
+          <div id="rows" role={visible.length ? "list" : undefined}>
             {visible.length ? (
               visible.map((row) => <RepositoryRow key={row.repo} row={row} />)
             ) : (
@@ -208,9 +207,9 @@ export default function Dashboard({
           </button>
         </div>
         <p>
-          Each repository is cloned at its default branch HEAD and statically
-          scored on five checks against Solana Edgenet {version} (ML-DSA-44 and
-          Transaction V2).
+          Each repository is cloned at the tip of its configured branch and
+          scored using static analysis on five checks against Solana Edgenet{" "}
+          {version} (ML-DSA-44 and Transaction V2).
         </p>
         <ol id="methodology-list">
           {checks.map((c) => (
