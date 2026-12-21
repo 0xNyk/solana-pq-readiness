@@ -1,5 +1,15 @@
 # Readiness refresh, December 21, 2026
 
+At 21:47 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `b2b6b066` and Firedancer to `3194c6c7`. Neither changed score. We verified 76 branch tips and used Switchboard’s last verified commit `2121341f` because GitHub returned 404.
+
+We checked 98 PQ pull requests (83 active, 15 resolved) and 26 Constellation pull requests (22 active, 4 resolved). The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now tracks [marginfi #799](https://github.com/0dotxyz/marginfi-v2/pull/799). It preserves the transaction signature when an RPC call fails and lets users limit rebroadcasts.
+
+GitHub’s proposed merge raises marginfi’s Constellation score from 30 to 50. Its separate [V1 proposal, #798](https://github.com/0dotxyz/marginfi-v2/pull/798), raises its projected PQ score from 80 to 100. Both PRs are open and contribute zero points to the published averages.
+
+## Previous scans
+
+### Earlier refresh at 21:09 UTC
+
 At 21:09 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same commits as the 20:46 UTC scan. [PQ readiness](data/scoreboard.json) rose from 74.2 to 74.8. [Constellation readiness](data/constellation.json) held at 15.3. The scanner corrections account for the entire increase.
 
 | Repository | PQ score | Why the wire check changed |
@@ -11,8 +21,6 @@ At 21:09 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same commit
 The wire check ignores Rust test blocks and quoted text. It still flags legacy limits used outside the version switch, including references from another crate. Passing this check alone does not establish support for 8,192-byte TxV2 transactions.
 
 Both scans used 76 verified branch tips, including the Agave Edgenet branch. GitHub returned 404 for Switchboard, so the scanners used a local copy of its last verified commit `2121341f`. Both exports flag this exception with `source_note`.
-
-## Contribution history
 
 We checked 98 PQ pull requests (83 active, 15 resolved) and 25 Constellation pull requests (21 active, 4 resolved). [Solend #228](https://github.com/solendprotocol/solana-program-library/pull/228) joins the [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs). It checks the original signature after an uncertain RPC submission and lets the operator limit rebroadcasts.
 
