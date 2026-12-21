@@ -23,7 +23,7 @@
 | Surfpool | `solana-foundation/surfpool` (`5064a403`) | Core SDKs & Frameworks | 631 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Codama IDL | `codama-idl/codama` (`94d5fe69`) | Core SDKs & Frameworks | 476 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
-| Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 302 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 303 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Metaplex Token Metadata | `metaplex-foundation/mpl-token-metadata` (`99fe7d18`) | Core SDKs & Frameworks | 256 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | SPL Token | `solana-program/token` (`a33cf713`) | Core SDKs & Frameworks | 219 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Kora Relayer | `solana-foundation/kora` (`d2ab5a78`) | Wallets, Infra & Core Baseline | 206 | **100** | READY | PASS | PASS | PASS | PASS | PASS |

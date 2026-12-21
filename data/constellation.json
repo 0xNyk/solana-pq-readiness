@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:13:01Z",
+  "generated_at": "2026-12-21T22:34:05Z",
   "audit_date": "Dec 21, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -661,7 +661,7 @@
       "repo": "helius-labs/helius-sdk",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/helius-labs/helius-sdk",
-      "stars": 302,
+      "stars": 303,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "4163583530e913ed39f9063823bf50978cce12a2",
@@ -5568,6 +5568,42 @@
         "result_sha": "d4df543caaeea43a6c6bc0e537235a98616e009f",
         "before": 10,
         "after": 30
+      }
+    },
+    {
+      "repo": "anza-xyz/wallet-standard",
+      "number": 106,
+      "title": "fix(wallet-adapter): reject failed transaction confirmations",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "head_sha": "b7d91a799ba4d2eb9ea623205c628f6c690f9689",
+      "merge_sha": "3527e2a4bddf981e5f127634ca56e63e19e10857",
+      "scope": "Confirmation",
+      "created_at": "2026-12-21T22:32:04Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/wallet-standard/pull/106",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+        "result_sha": "3527e2a4bddf981e5f127634ca56e63e19e10857",
+        "before": 0,
+        "after": 0
       }
     }
   ],
