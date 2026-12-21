@@ -17,3 +17,17 @@ venv/
 # OS & Deploy
 .DS_Store
 .vercel/
+
+# Next.js and Playwright
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Local configuration and tooling
+.env*
+!.env.example
+.devgod/

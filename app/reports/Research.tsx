@@ -1,0 +1,435 @@
+export default function Research() {
+  return (
+    <>
+      {" "}
+      <section
+        id="qday-velocity"
+        className="replay-section qd-section"
+        aria-labelledby="qday-heading"
+      >
+        <div className="replay-head">
+          <div>
+            <div className="sim-eyebrow">
+              Q-Day Threat Model · arXiv:2612.13694 + arXiv:2603.28846
+            </div>
+            <h2 id="qday-heading">Q-Day Attack Velocity vs Solana Cutover</h2>
+            <p className="sim-sub">
+              Google Quantum AI + KTH (Dec 8, 2026) split Shor's ECDLP into a
+              curve-only priming phase and a reusable target phase of 1 windowed
+              point addition (~21 s per key). That opens mempool races on slower
+              chains. Solana's 200ms Alpenglow slots (5 slots/sec, 105x faster
+              than 21 s) block standard on-spend races, but Solana's real
+              exposure is at rest: raw Ed25519 pubkeys and PDA upgrade
+              authorities are visible from creation.
+            </p>
+          </div>
+          <a
+            className="replay-repo-btn"
+            href="https://arxiv.org/abs/2612.13694"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read arXiv:2612.13694
+          </a>
+        </div>
+        <div className="replay-kpis">
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Post-Key Latency (Fleet)</span>
+            <strong className="replay-kpi-val is-red">~21 s</strong>
+            <small>
+              1 windowed point addition · 1,457 logical qubits/machine
+            </small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Solana Slot (Alpenglow)</span>
+            <strong className="replay-kpi-val is-mint">200ms</strong>
+            <small>5 slots/sec · 105x faster than 21 s</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">At-Rest Ed25519 Harvest</span>
+            <strong className="replay-kpi-val is-red">~4,114/day</strong>
+            <small>n=37 classical fleet · zero quantum networking</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Cutover Window</span>
+            <strong className="replay-kpi-val ">Hours</strong>
+            <small>
+              SIMD-0782 emergency cutover must assume reusable fleets
+            </small>
+          </div>
+        </div>
+        <div className="qd-grid">
+          <div className="qd-card">
+            <h3>On-spend attack success at 21 s (Table 1)</h3>
+            <p className="qd-note">
+              Single primed machine (~272-292 s) vs 21 s fleet.
+              <span className="qd-legend">
+                <i className="is-old"></i>before<i className="is-new"></i>21 s
+                fleet
+              </span>
+            </p>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">BTC / BCH</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-new"
+                  style={{ width: "96.6%" }}
+                ></span>
+                <span
+                  className="qd-bar is-old"
+                  style={{ width: "61.4%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                61.4% -&gt; <strong>96.6%</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">LTC</span>
+              <div className="qd-bar-track">
+                <span className="qd-bar is-new" style={{ width: "87%" }}></span>
+                <span
+                  className="qd-bar is-old"
+                  style={{ width: "14.2%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                14.2% -&gt; <strong>87.0%</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">ZEC</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-new"
+                  style={{ width: "75.7%" }}
+                ></span>
+                <span className="qd-bar is-old" style={{ width: "2%" }}></span>
+              </div>
+              <span className="qd-bar-val">
+                2.0% -&gt; <strong>75.7%</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">DOGE</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-new"
+                  style={{ width: "70.6%" }}
+                ></span>
+                <span
+                  className="qd-bar is-old"
+                  style={{ width: "0.8%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                0.8% -&gt; <strong>70.6%</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">ETH</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-new"
+                  style={{ width: "9.8%" }}
+                ></span>
+                <span className="qd-bar is-old" style={{ width: "0%" }}></span>
+              </div>
+              <span className="qd-bar-val">
+                0.0% -&gt; <strong>9.8%</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row is-sol">
+              <span className="qd-bar-label">SOL</span>
+              <div className="qd-bar-track"></div>
+              <span className="qd-bar-val">
+                Mempool race blocked (200ms slots)
+              </span>
+            </div>
+            <p className="qd-note">
+              Solana's risk is not the mempool. It is at-rest harvesting of
+              EOAs, PDA upgrade authorities, multisig signers, and bridge or
+              stablecoin admin keys. arXiv:2612.13694 explicitly generalizes the
+              method to Curve25519 and Ed25519.
+            </p>
+          </div>
+          <div className="qd-card">
+            <h3>Fleet comparison: keys harvested per day</h3>
+            <div className="replay-table-wrap">
+              <table className="qd-table">
+                <thead>
+                  <tr>
+                    <th>Preset</th>
+                    <th>Setup</th>
+                    <th>Per key</th>
+                    <th>Keys/day</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>n=37 classical</strong>
+                      <br />
+                      <small>2612.13694</small>
+                    </td>
+                    <td>
+                      37 classically networked machines (Ekerå multi-run + 38D
+                      lattice CVP), zero quantum networking
+                    </td>
+                    <td>~21 s</td>
+                    <td className="is-red">
+                      <strong>~4,114</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>n=13 quantum</strong>
+                      <br />
+                      <small>2612.13694</small>
+                    </td>
+                    <td>
+                      13 machines entangled pre-key, no quantum link needed once
+                      the key appears
+                    </td>
+                    <td>~21 s</td>
+                    <td className="is-red">
+                      <strong>~4,114</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Babbush2026</strong>
+                      <br />
+                      <small>2603.28846</small>
+                    </td>
+                    <td>
+                      Single primed machine, 1,450 logical qubits, 70M Toffolis,
+                      &lt;500k physical qubits
+                    </td>
+                    <td>~9 min</td>
+                    <td className="is-orange">
+                      <strong>160</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>100x slow-clock</strong>
+                      <br />
+                      <small>2612.13694</small>
+                    </td>
+                    <td>Neutral-atom or ion-trap fleet</td>
+                    <td>~2,100 s</td>
+                    <td className="is-gold">
+                      <strong>~41</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="qd-note">
+              Keys/day = 86,400 s / per-key latency, with the primed state
+              reused across target keys.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="pq-storage"
+        className="replay-section qd-section"
+        aria-labelledby="storage-heading"
+      >
+        <div className="replay-head">
+          <div>
+            <div className="sim-eyebrow">
+              PQ Signature Cost · arXiv:2611.34229 (Newcastle University, Nov
+              25, 2026)
+            </div>
+            <h2 id="storage-heading">Solana PQ Storage &amp; Slot Payload</h2>
+            <p className="sim-sub">
+              CPU verify is not the bottleneck: Falcon-512 verifies faster than
+              ECDSA. The migration cost is bytes: signature storage, ledger
+              growth, and transaction size (Tables 6, 9, 13 and Section 5).
+            </p>
+          </div>
+          <a
+            className="replay-repo-btn"
+            href="https://arxiv.org/abs/2611.34229"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read arXiv:2611.34229
+          </a>
+        </div>
+        <div className="qd-grid">
+          <div className="qd-card">
+            <h3>Median verify time (us)</h3>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">Falcon-512</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-mint"
+                  style={{ width: "10%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                <strong>30.06</strong>
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">ECDSA</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-muted"
+                  style={{ width: "10.9%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">32.77</span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">ML-DSA-44</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-gold"
+                  style={{ width: "15.4%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">46.18</span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">SLH-DSA-128s</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-red"
+                  style={{ width: "100%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">300.08</span>
+            </div>
+            <p className="qd-note">
+              Benchmark caveats: single-threaded Python on Windows, ML-DSA
+              without AVX2, 1 sig/tx.
+            </p>
+          </div>
+          <div className="qd-card">
+            <h3>Solana annual signature storage</h3>
+            <p className="qd-note">
+              Counterfactual at 283.89M daily txs on a ~400 TB baseline ledger.
+            </p>
+            <div className="replay-table-wrap">
+              <table className="qd-table">
+                <thead>
+                  <tr>
+                    <th>Scheme</th>
+                    <th>Sigs/yr</th>
+                    <th>Ledger growth</th>
+                    <th>Sig payload/slot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Falcon-512</strong>
+                    </td>
+                    <td>67.88 TB</td>
+                    <td className="is-gold">
+                      <strong>+79.37%</strong> (717.5 TB)
+                    </td>
+                    <td>0.880 MB</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>ML-DSA-44</strong>
+                    </td>
+                    <td>250.76 TB</td>
+                    <td className="is-red">
+                      <strong>+316.36%</strong> (1,665.4 TB)
+                    </td>
+                    <td>3.252 MB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="qd-card qd-wide">
+            <h3>Tx-size cliff (one signer, pk + sig)</h3>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">Legacy / v0 limit</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-muted"
+                  style={{ width: "10%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">1,232 B</span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">Falcon-512</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-gold"
+                  style={{ width: "12.6%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                1,552 B (does not fit legacy/v0)
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">ML-DSA-44</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-red"
+                  style={{ width: "30.4%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                3,732 B (does not fit legacy/v0)
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">TxV1 limit</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-orange"
+                  style={{ width: "33.3%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">
+                4,096 B: <strong>364 B</strong> left after one ML-DSA-44 signer
+              </span>
+            </div>
+            <div className="qd-bar-row">
+              <span className="qd-bar-label">SIMD-0784 limit</span>
+              <div className="qd-bar-track">
+                <span
+                  className="qd-bar is-mint"
+                  style={{ width: "100%" }}
+                ></span>
+              </div>
+              <span className="qd-bar-val">12 KiB (12,288 B)</span>
+            </div>
+            <p className="qd-note">
+              Proposed fixes:{" "}
+              <a
+                href="https://github.com/solana-foundation/solana-improvement-documents/pull/781"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SIMD-0781
+              </a>{" "}
+              (witness separation &amp; byte-weighted fees) and{" "}
+              <a
+                href="https://github.com/solana-foundation/solana-improvement-documents/pull/784"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SIMD-0784
+              </a>{" "}
+              (12 KiB transaction limit).
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

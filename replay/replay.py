@@ -10,17 +10,19 @@ across 5 top DeFi/multisig protocols:
   4. Raydium AMM / CLMM
   5. Squads v4
 
-Decodes exact raw wire bytes across all live mainnet versions (legacy, v0, v1)
-and computes exact byte-level TxV2 + ML-DSA-44 wire sizes matching Edgenet
-5.0.0-alpha.2 (@solana/web3.js@4.0.0-experimental) to 0 bytes of error.
+Decodes raw legacy, v0 and v1 transactions and models their wire sizes under
+the Edgenet 5.0.0-alpha.2 TxV2 assumptions. No transactions are submitted.
 """
 
+import argparse
 import base64
 import csv
 import json
-import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import struct
 import time
+from threading import Lock
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
@@ -456,7 +458,7 @@ def self_test_txv2_formula() -> None:
     assert base_msg + MLDSA44_TYPED_SIG_BYTES == 3898
     dual_msg = TXV2_FIXED_HEADER_BYTES + 32 * 4 + 8 + 2 * (TXV2_IX_HEADER_BYTES + 2 + 12)
     assert dual_msg + 2 * MLDSA44_TYPED_SIG_BYTES == 7682
-    print("[self-test] TxV2 wire formula verified to 0-byte error against live Edgenet proofs (229B, 3898B, 7682B).", flush=True)
+    print("[self-test] TxV2 size model matches the three reference sizes (229B, 3898B, 7682B).", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -466,86 +468,56 @@ SESSION = requests.Session()
 SESSION.headers.update({"Content-Type": "application/json"})
 
 
-def rpc_call(method: str, params: list, max_retries: int = 5) -> Any:
+_archive_lock = Lock()
+_next_archive_request = 0.0
+
+
+def rpc_request(url: str, payload: dict) -> requests.Response:
+    """Pace the shared fallback across workers, including RPC retry windows."""
+    global _next_archive_request
+    if url != RPC_URLS[1]:
+        return SESSION.post(url, json=payload, timeout=15)
+    with _archive_lock:
+        time.sleep(max(0, _next_archive_request - time.monotonic()))
+        response = SESSION.post(url, json=payload, timeout=15)
+        delay = 0.5
+        if response.status_code == 429:
+            delay = max(delay, float(response.headers.get("Retry-After", "10")))
+        _next_archive_request = time.monotonic() + delay
+        return response
+
+
+def rpc_call(method: str, params: list, *, archive: bool = False) -> Any:
+    payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
     last_err = None
-    for attempt in range(max_retries):
-        url = RPC_URLS[0] if attempt < 4 else RPC_URLS[attempt % len(RPC_URLS)]
+    for attempt in range(5):
+        url = RPC_URLS[1] if archive or attempt >= 3 else RPC_URLS[0]
         try:
-            r = SESSION.post(
-                url,
-                json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
-                timeout=12,
-            )
-            if r.status_code == 429:
-                time.sleep(0.4 * (1.6 ** attempt))
-                continue
-            if r.status_code != 200:
-                last_err = f"HTTP {r.status_code}"
-                time.sleep(0.3 * (1.5 ** attempt))
-                continue
-            j = r.json()
-            if "error" in j:
-                last_err = str(j["error"])
-                time.sleep(0.3 * (1.5 ** attempt))
-                continue
-            return j.get("result")
-        except Exception as e:
-            last_err = str(e)
-            time.sleep(0.3 * (1.5 ** attempt))
-    raise RuntimeError(f"RPC {method} failed after {max_retries} retries: {last_err}")
+            response = rpc_request(url, payload)
+            response.raise_for_status()
+            body = response.json()
+            if "result" in body:
+                return body["result"]
+            last_err = body.get("error", {}).get("code", "missing result")
+        except (requests.RequestException, ValueError) as exc:
+            last_err = type(exc).__name__
+        time.sleep(0.5 * (1.6 ** attempt))
+    raise RuntimeError(f"RPC {method} failed after retries: {last_err}")
 
 
 def fetch_signatures(address: str, limit: int = 350, before: Optional[str] = None, prefer_archive: bool = False) -> List[Dict[str, Any]]:
     params_obj: Dict[str, Any] = {"limit": limit, "commitment": "confirmed"}
     if before:
         params_obj["before"] = before
-    if prefer_archive:
-        for attempt in range(5):
-            try:
-                r = SESSION.post(
-                    RPC_URLS[1],
-                    json={"jsonrpc": "2.0", "id": 1, "method": "getSignaturesForAddress", "params": [address, params_obj]},
-                    timeout=15,
-                )
-                if r.status_code == 200 and "result" in r.json():
-                    return r.json()["result"] or []
-            except Exception:
-                pass
-            time.sleep(0.5 * (1.5 ** attempt))
-    res = rpc_call("getSignaturesForAddress", [address, params_obj])
-    return res or []
+    return rpc_call("getSignaturesForAddress", [address, params_obj], archive=prefer_archive) or []
 
 
 def fetch_transaction(sig: str, try_archive_fallback: bool = False) -> Optional[Dict[str, Any]]:
-    params = [
-        sig,
-        {
-            "encoding": "base64",
-            "maxSupportedTransactionVersion": 1,
-            "commitment": "confirmed",
-        },
-    ]
+    params = [sig, {"encoding": "base64", "maxSupportedTransactionVersion": 1, "commitment": "confirmed"}]
     res = rpc_call("getTransaction", params)
-    if res is not None or not try_archive_fallback:
-        return res
-    for attempt in range(4):
-        try:
-            r = SESSION.post(
-                RPC_URLS[1],
-                json={"jsonrpc": "2.0", "id": 1, "method": "getTransaction", "params": params},
-                timeout=15,
-            )
-            if r.status_code == 429:
-                time.sleep(0.8 * (1.6 ** attempt))
-                continue
-            if r.status_code == 200:
-                j = r.json()
-                if "result" in j and j["result"] is not None:
-                    return j["result"]
-        except Exception:
-            pass
-        time.sleep(0.5 * (1.5 ** attempt))
-    return None
+    if res is None and try_archive_fallback:
+        return rpc_call("getTransaction", params, archive=True)
+    return res
 
 
 def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str, Any]]:
@@ -584,7 +556,7 @@ def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str
                 interleaved.append(a1[i])
         candidate_sigs = interleaved
 
-    print(f"[{proto['name']}] Fetched {len(candidate_sigs)} unique succeeded candidate sigs; downloading...", flush=True)
+    print(f"[{proto['name']}] Fetched {len(candidate_sigs)} unique candidate signatures; downloading...", flush=True)
 
     collected: List[Dict[str, Any]] = []
     batch_size = 20
@@ -699,7 +671,7 @@ def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str
                             "total_ix_data_bytes": dec["total_ix_data_bytes"],
                             "compute_units_consumed": meta.get("computeUnitsConsumed"),
                             "fee_lamports": meta.get("fee"),
-                        "succeeded": meta.get("err") is None,
+                            "succeeded": meta.get("err") is None,
                             **m,
                         }
                     )
@@ -770,9 +742,8 @@ def summarize_group(name: str, rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
-def main() -> None:
+def collect_sample() -> Dict[str, Any]:
     t0 = time.time()
-    self_test_txv2_formula()
 
     all_rows: List[Dict[str, Any]] = []
     seen_sigs = set()
@@ -781,18 +752,7 @@ def main() -> None:
         rows = collect_protocol_txs(proto, seen_sigs)
         all_rows.extend(rows)
 
-    assert len(all_rows) == 1000, f"Expected 1000 txs, got {len(all_rows)}"
-    assert len(seen_sigs) == 1000, f"Expected 1000 distinct signatures, got {len(seen_sigs)}"
-
-    summaries = []
-    for proto in PROTOCOLS:
-        grp = [r for r in all_rows if r["protocol_key"] == proto["key"]]
-        summaries.append(summarize_group(proto["name"], grp))
-    overall = summarize_group("Overall (1,000 txs)", all_rows)
-    summaries.append(overall)
-
-    out_dir = "/workspace/solana-pq-replay"
-    results_payload = {
+    return {
         "metadata": {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "edgenet_version": "Agave 5.0.0-alpha.2 TxV2 + ML-DSA-44",
@@ -813,13 +773,33 @@ def main() -> None:
             },
             "elapsed_seconds": round(time.time() - t0, 1),
         },
-        "summary": summaries,
         "transactions": all_rows,
     }
 
-    with open(os.path.join(out_dir, "results.json"), "w") as f:
-        json.dump(results_payload, f, indent=2)
 
+
+def summarize_sample(sample: Dict[str, Any]) -> List[Dict[str, Any]]:
+    rows = sample["transactions"]
+    metadata = sample["metadata"]
+    target = sum(proto["target"] for proto in PROTOCOLS)
+    if len(rows) != target or len({r["signature"] for r in rows}) != target:
+        raise ValueError(f"Expected {target} distinct confirmed transactions")
+    if metadata["total_transactions"] != target or metadata["distinct_signatures"] != target:
+        raise ValueError("Inconsistent transaction counts")
+    slots = [r["slot"] for r in rows]
+    if metadata["slot_range"] != [min(slots), max(slots)]:
+        raise ValueError("Inconsistent slot range")
+    summaries = []
+    for proto in PROTOCOLS:
+        group = [r for r in rows if r["protocol_key"] == proto["key"]]
+        if len(group) != proto["target"] or any(r["program_address"] not in proto["addresses"] for r in group):
+            raise ValueError(f"Invalid sample for {proto['name']}")
+        summaries.append(summarize_group(proto["name"], group))
+    summaries.append(summarize_group(f"Overall ({target:,} txs)", rows))
+    return summaries
+
+
+def write_csv(path: Path, summaries: List[Dict[str, Any]]) -> None:
     csv_fields = [
         "protocol",
         "count",
@@ -856,8 +836,8 @@ def main() -> None:
         "scenC_break_8KB_pct",
         "scenC_break_12KB_pct",
     ]
-    with open(os.path.join(out_dir, "summary.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=csv_fields)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=csv_fields, lineterminator="\n")
         w.writeheader()
         for s in summaries:
             w.writerow(
@@ -899,18 +879,135 @@ def main() -> None:
                 }
             )
 
-    print(f"\nDone in {time.time() - t0:.1f}s. Saved results.json and summary.csv.", flush=True)
+def render_report(sample: Dict[str, Any]) -> str:
+    metadata = sample["metadata"]
+    rows = sample["transactions"]
+    summaries = sample["summary"]
+    overall = summaries[-1]
+    first, last = metadata["slot_range"]
+    a8 = overall["wire_a_breaks"]["8192"]
+    b8 = overall["wire_b_breaks"]["8192"]
+    b12 = overall["wire_b_breaks"]["12288"]
+    ok = sum(r["succeeded"] for r in rows)
+    lines = [
+        "# Solana mainnet replay under TxV2 and ML-DSA-44",
+        "",
+        f"Collected {metadata['generated_at_utc'][:10]} UTC from slots {first:,} through {last:,}. "
+        f"The sample contains {len(rows):,} distinct confirmed transactions, including {ok:,} successful "
+        f"and {len(rows) - ok:,} failed transactions. The model uses {metadata['edgenet_version']}.",
+        "",
+        f"At 8,192 bytes, {a8['count']:,} transactions ({a8['pct']:.1f}%) exceed the limit when only "
+        f"the fee payer uses ML-DSA-44. Converting every signer puts {b8['count']:,} "
+        f"({b8['pct']:.1f}%) over that limit. At 12,288 bytes the latter count falls to "
+        f"{b12['count']:,} ({b12['pct']:.1f}%).",
+        "",
+        "These estimates measure wire size. They do not predict execution success, validator acceptance "
+        "or the share of all network traffic affected. The sample weights the five protocols equally.",
+        "",
+        *(f"All {s['count']:,} sampled {s['group']} transactions failed on-chain. "
+          "Their bytes are included in the size estimates.\n"
+          for s in summaries[:-1] if not any(r["succeeded"] for r in rows if r["protocol"] == s["group"])),
+        "## Protocols",
+        "",
+        "| Protocol | Confirmed | Successful | Legacy / v0 / v1 | Uses ALTs | Multiple signers | A median / max (B) | B median / max (B) | B over 8 KiB | B over 12 KiB |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
     for s in summaries:
-        print(
-            f"{s['group']:20s} | n={s['count']:4d} | leg/v0/v1={s['legacy_count']}/{s['v0_count']}/{s['v1_count']} | "
-            f"ALT={s['uses_alt_pct']:5.1f}% | multiSig={s['multi_signer_pct']:5.1f}% (max {s['max_signers']}) | "
-            f">64acct={s['exceeds_64_accts_pct']:5.1f}% | "
-            f"ScenA p50/p95/max={s['wire_a']['p50']}/{s['wire_a']['p95']}/{s['wire_a']['max']}B "
-            f"8K={s['wire_a_breaks']['8192']['pct']:5.1f}% 12K={s['wire_a_breaks']['12288']['pct']:5.1f}% | "
-            f"ScenB 8K={s['wire_b_breaks']['8192']['pct']:5.1f}% 12K={s['wire_b_breaks']['12288']['pct']:5.1f}% | "
-            f"ScenC 8K={s['wire_c_breaks']['8192']['pct']:5.1f}%",
-            flush=True,
+        successes = ok if s is overall else sum(r["succeeded"] for r in rows if r["protocol"] == s["group"])
+        lines.append(
+            f"| {s['group']} | {s['count']} | {successes} | {s['legacy_count']} / {s['v0_count']} / {s['v1_count']} | "
+            f"{s['uses_alt_pct']:.1f}% | {s['multi_signer_pct']:.1f}% | "
+            f"{s['wire_a']['p50']:,} / {s['wire_a']['max']:,} | {s['wire_b']['p50']:,} / {s['wire_b']['max']:,} | "
+            f"{s['wire_b_breaks']['8192']['pct']:.1f}% | {s['wire_b_breaks']['12288']['pct']:.1f}% |"
         )
+    lines.extend([
+        "",
+        "## Wire limits",
+        "",
+        "Scenario A uses ML-DSA-44 for the fee payer and Ed25519 for other signers. "
+        "Scenario B uses ML-DSA-44 for every signer. Both inline addresses from address lookup tables (ALTs). "
+        "Scenario C estimates the size of A if TxV2 retained the original ALT section.",
+        "",
+        "| Limit (B) | A over limit | B over limit | C over limit |",
+        "|---:|---:|---:|---:|",
+    ])
+    for cap in CAPS:
+        metrics = [overall[f"wire_{key}_breaks"][str(cap)] for key in "abc"]
+        counts = " | ".join(f"{m['count']:,} ({m['pct']:.1f}%)" for m in metrics)
+        lines.append(f"| {cap:,} | {counts} |")
+    lines.extend([
+        "",
+        f"After inlining addresses and migrating compute budget instructions, {overall['exceeds_64_accts_count']} "
+        f"transactions exceed 64 accounts and {overall['exceeds_64_ixs_count']} exceed 64 instructions. "
+        "These are separate checks from the byte limits.",
+        "",
+        "## Five largest modeled transactions in scenario B",
+        "",
+        "| Protocol | Slot | Signers | Original bytes | A bytes | B bytes | Source |",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ])
+    for row in sorted(rows, key=lambda r: -r["wire_b"])[:5]:
+        lines.append(
+            f"| {row['protocol']} | {row['slot']:,} | {row['num_signers']} | {row['original_wire_bytes']:,} | "
+            f"{row['wire_a']:,} | {row['wire_b']:,} | [Explorer](https://explorer.solana.com/tx/{row['signature']}) |"
+        )
+    lines.extend([
+        "",
+        "## Method and reproduction",
+        "",
+        "The collector reads mainnet transaction bytes from public Solana RPCs. It prefers successful signatures "
+        "and uses confirmed transactions regardless of execution status when the available successful sample is too small. "
+        "A transaction mentioning a program can include other programs. Each signature is counted only once.",
+        "",
+        "The model uses a 42-byte fixed header, 32 bytes per static key, a 4-byte header per instruction, "
+        "one byte per instruction account index and the original instruction data. It moves recognized compute budget "
+        "settings into the header config and drops the program key if unused. The config reserves 8 bytes for "
+        "compute unit and loaded account data limits plus optional priority fee and heap fields. Typed signature "
+        "slots cost 65 bytes for Ed25519 or 3,734 bytes for ML-DSA-44 including the inline key. "
+        "The three reference size checks are 229, 3,898 and 7,682 bytes.",
+        "",
+        "Run from the repository root with [uv](https://docs.astral.sh/uv/). The first command verifies the "
+        "saved summaries offline after dependency installation. The second downloads a fresh sample and replaces "
+        "the report only after all five groups pass validation.",
+        "",
+        "```sh",
+        "uv run --with numpy --with requests replay/replay.py --check",
+        "uv run --with numpy --with requests replay/replay.py",
+        "```",
+        "",
+        "[Transaction metrics](results.json) · [CSV summary](summary.csv) · [Replay script](replay.py)",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def write_sample(sample: Dict[str, Any], directory: Path, *, check: bool = False) -> None:
+    summaries = summarize_sample(sample)
+    if check and summaries != sample["summary"]:
+        raise ValueError("Saved summary differs from transaction data")
+    payload = {"metadata": sample["metadata"], "summary": summaries, "transactions": sample["transactions"]}
+    with TemporaryDirectory(dir=directory) as tmp:
+        staged = Path(tmp)
+        (staged / "results.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        write_csv(staged / "summary.csv", summaries)
+        (staged / "report.md").write_text(render_report(payload), encoding="utf-8")
+        for name in ("summary.csv", "report.md", "results.json"):
+            if check:
+                if (directory / name).read_bytes() != (staged / name).read_bytes():
+                    raise ValueError(f"{name} is out of sync")
+            else:
+                (staged / name).replace(directory / name)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify saved metrics and reports without RPC calls")
+    args = parser.parse_args()
+    directory = Path(__file__).resolve().parent
+    self_test_txv2_formula()
+    sample = json.loads((directory / "results.json").read_text(encoding="utf-8")) if args.check else collect_sample()
+    write_sample(sample, directory, check=args.check)
+    print("Verified saved reports." if args.check else "Updated results.json, summary.csv and report.md.")
 
 
 if __name__ == "__main__":

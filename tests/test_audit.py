@@ -1,0 +1,139 @@
+import io
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import patch
+
+import audit
+
+
+class ReportsTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        self.snapshot = root / "scoreboard.json"
+        self.summary = root / "AUDIT_SUMMARY.md"
+        self.snapshot.write_bytes((audit.DATA_DIR / self.snapshot.name).read_bytes())
+        self.original = json.loads(self.snapshot.read_text())
+        self.expected_summary = (audit.BASE_DIR / self.summary.name).read_text()
+        self.enterContext(patch.multiple(audit, DATA_DIR=root, BASE_DIR=root))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.enterContext(redirect_stderr(io.StringIO()))
+
+    def test_round_trip(self):
+        timestamp = datetime.fromisoformat(self.original["generated_at"])
+        audit.write_reports(self.original["repos"], timestamp)
+        self.assertEqual(json.loads(self.snapshot.read_text()), self.original)
+        self.assertEqual(self.summary.read_text(), self.expected_summary)
+
+    def test_summary_write_failure_keeps_previous_snapshot(self):
+        write = Path.write_text
+
+        def fail_summary(path, *args, **kwargs):
+            if path.name == self.summary.name:
+                raise OSError("disk full")
+            return write(path, *args, **kwargs)
+
+        with patch.object(Path, "write_text", fail_summary), self.assertRaises(OSError):
+            audit.write_reports(self.original["repos"], datetime(2025, 1, 1))
+        self.assertEqual(json.loads(self.snapshot.read_text()), self.original)
+
+    def test_partial_refresh_preserves_both_files(self):
+        self.summary.write_text("unchanged")
+        with patch.object(audit, "REPOS", audit.REPOS[:2]), patch.object(
+            audit, "audit_repo", side_effect=[self.original["repos"][0], TimeoutError()]
+        ), self.assertRaises(SystemExit):
+            audit.main()
+        self.assertEqual(json.loads(self.snapshot.read_text()), self.original)
+        self.assertEqual(self.summary.read_text(), "unchanged")
+
+
+class ScannerRegressionTest(unittest.TestCase):
+    """Keep the source scanner's narrow matches stable as rules evolve."""
+
+    def score_fixture(self, files: dict[str, str], *, full_name="example/repo"):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        for relative, contents in files.items():
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding="utf-8")
+
+        meta = {
+            "full_name": full_name,
+            "stars": 1,
+            "default_branch": "main",
+            "pushed_at": "2026-12-21",
+            "language": "TypeScript",
+            "html_url": f"https://github.com/{full_name}",
+        }
+        item = ("Core SDKs & Frameworks", full_name, "Fixture", None)
+        with patch.object(audit, "gh_meta", return_value=meta), patch.object(
+            audit, "clone_snapshot", return_value="0123456789abcdef"
+        ):
+            return audit.score_checkout(item, root)
+
+    def test_local_optional_ata_default_is_followed_through_a_barrel(self):
+        result = self.score_fixture(
+            {
+                "src/helper.ts": (
+                    "export function getAssociatedTokenAddress(mint, owner, "
+                    "allowOwnerOffCurve: boolean = true) { return owner; }\n"
+                ),
+                "src/index.ts": 'export * from "./helper";\n',
+                "src/consumer.ts": (
+                    'import { getAssociatedTokenAddress } from "./index";\n'
+                    "getAssociatedTokenAddress(mint, owner);\n"
+                ),
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "PASS")
+
+    def test_external_ata_default_without_opt_in_stays_unsafe(self):
+        result = self.score_fixture(
+            {
+                "src/consumer.ts": (
+                    'import { getAssociatedTokenAddress } from "@solana/spl-token";\n'
+                    "getAssociatedTokenAddress(mint, owner);\n"
+                )
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "FAIL")
+
+    def test_explicit_false_ata_opt_in_stays_unsafe(self):
+        result = self.score_fixture(
+            {"src/consumer.ts": "getAssociatedTokenAddress(mint, owner, false);\n"}
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "FAIL")
+
+    def test_source_walk_ignores_symlinked_code(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        (root / "real.ts").write_text("const source = true;\n", encoding="utf-8")
+        (root / "linked.ts").symlink_to(root / "real.ts")
+        self.assertEqual([relative for relative, _ in audit.walk_source_files(root)], ["real.ts"])
+
+    def test_bare_transaction_version_flags_are_not_evidence(self):
+        result = self.score_fixture(
+            {
+                "src/config.ts": (
+                    "export const enable_tx_v1 = true;\n"
+                    "export const enable_tx_v2 = true;\n"
+                )
+            }
+        )
+        self.assertEqual(result["checks"]["wire_limit"]["evidence"], [])
+        self.assertEqual(result["checks"]["txv2_config"]["evidence"], [])
+
+    def test_signature_match_ignores_unrelated_numbers_but_checks_late_evidence(self):
+        source = "const signer: Signer = getSigner();\n" + "Ed25519Program.verify(data64, 64);\n" * 6
+        before = self.score_fixture({"src/sign.ts": source})
+        after = self.score_fixture({"src/sign.ts": source + "if (sig.length !== 64) throw Error();\n"})
+        self.assertEqual(before["checks"]["crypto_assumptions"]["status"], "PARTIAL")
+        self.assertEqual(after["checks"]["crypto_assumptions"]["status"], "FAIL")

@@ -1,0 +1,445 @@
+{
+  "module": "mainnet_pq_exposure",
+  "generated_at_utc": "2026-12-21T07:43:34Z",
+  "generated_at_cet": "2026-12-21 08:43:34 CET (UTC+1)",
+  "mainnet_slot": 484121804,
+  "slot_time_ms": 200,
+  "summary": {
+    "total_programs_audited": 30,
+    "immutable_count": 5,
+    "immutable_pct": 16.7,
+    "pda_or_multisig_count": 24,
+    "pda_or_multisig_pct": 80,
+    "eoa_on_curve_count": 1,
+    "eoa_on_curve_pct": 3.3,
+    "mutable_total_count": 25,
+    "mutable_total_pct": 83.3,
+    "oracles_with_mainnet_pq": 0,
+    "oracles_tracked_global": 17,
+    "oracles_source": "pqtracker.xyz/oracles/ (Dec 21, 2026)"
+  },
+  "programs": [
+    {
+      "name": "SPL Token",
+      "category": "Token & Infra",
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "3gvYRKWyXRR9xKWe1ZjPhLY5ZJRN7KDB4rFZFGoJfFk2",
+      "last_deployed_slot": 419472000,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE"
+    },
+    {
+      "name": "SPL Token-2022",
+      "category": "Token & Infra",
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "DoU57AYuPFu2QU514RktNPG22QhApEjnKxnBcu4BHDTY",
+      "last_deployed_slot": 460497271,
+      "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Associated Token Account",
+      "category": "Token & Infra",
+      "program_id": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "loader": "BPF Loader 2",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE"
+    },
+    {
+      "name": "Metaplex Token Metadata",
+      "category": "Token & Infra",
+      "program_id": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "PwDiXFxQsGra4sFFTT8r1QWRMd4vfumiWC1jfWNfdYT",
+      "last_deployed_slot": 380725176,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE"
+    },
+    {
+      "name": "Squads Multisig v3",
+      "category": "Multisig & Gov",
+      "program_id": "SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Q1xCTDDfdfB4jk2Wicw1HdutFVdRik5LMKYMcZdT2rU",
+      "last_deployed_slot": 178977035,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE"
+    },
+    {
+      "name": "Squads Multisig v4",
+      "category": "Multisig & Gov",
+      "program_id": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Fy3YMJCvwbAXUgUM5b91ucUVA3jYzwWLHL3MwBqKsh8n",
+      "last_deployed_slot": 302582236,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE"
+    },
+    {
+      "name": "SPL Governance",
+      "category": "Multisig & Gov",
+      "program_id": "GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "BZYjZ2ZbtAawP9WPt5yXszcoMWTvNFFX4AMbnDojtSGL",
+      "last_deployed_slot": 468575556,
+      "upgrade_authority": "HF7gCq7BMB6cFfhharTGGm31sqDdpmvLTgF4WEoW8y9n",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Jupiter v6 Aggregator",
+      "category": "DEX & AMM",
+      "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT",
+      "last_deployed_slot": 482328545,
+      "upgrade_authority": "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Raydium AMM v4",
+      "category": "DEX & AMM",
+      "program_id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "A7ZG7ByDi8DpzT9Ab7CiXhvgYTJQmaDPJkMDoPitaCQV",
+      "last_deployed_slot": 445763204,
+      "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Raydium CLMM",
+      "category": "DEX & AMM",
+      "program_id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HzD2cCXXT3UQNjMMY6kDv9w6gZ9qquSdfoGXrLL3LXx",
+      "last_deployed_slot": 459932378,
+      "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Raydium CPMM",
+      "category": "DEX & AMM",
+      "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "DMawCQzbgNTmbzaESc7o6pvL1KAeetY8zA7jNpzntHhU",
+      "last_deployed_slot": 463522946,
+      "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Orca Whirlpools",
+      "category": "DEX & AMM",
+      "program_id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CtXfPzz36dH5Ws4UYKZvrQ1Xqzn42ecDW6y8NKuiN8nD",
+      "last_deployed_slot": 457152296,
+      "upgrade_authority": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Meteora DLMM",
+      "category": "DEX & AMM",
+      "program_id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HZcJwcJ2njPDxZtpPoKnF8v2w9QAx2rS7TdJPSRkbEhu",
+      "last_deployed_slot": 423977638,
+      "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Phoenix DEX",
+      "category": "DEX & AMM",
+      "program_id": "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "2myyNegEA6pjAHmmEsJC6JdYhW51gwxQW7ZCTWvwaKTk",
+      "last_deployed_slot": 231433470,
+      "upgrade_authority": "8mv7G3fJq5a5ej7E14vgcSGeQKH79emjU9fVfuhyitEq",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Pump.fun",
+      "category": "DEX & AMM",
+      "program_id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "B5MvUwXdiW1NMM6QFFD3ssPKBujD4zMohncbM73Z2BQu",
+      "last_deployed_slot": 477469970,
+      "upgrade_authority": "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Drift v2",
+      "category": "Perps & Lending",
+      "program_id": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "7dLgmtcTavcguNoynVimF9ZNVb13FvhXVRfj2HyrDGaP",
+      "last_deployed_slot": 429731225,
+      "upgrade_authority": "8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Kamino Lending",
+      "category": "Perps & Lending",
+      "program_id": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9uSbGW1y9H5Av6H5TKxQ1wnFApSq2t3oEpfF2YfjDQGA",
+      "last_deployed_slot": 478596751,
+      "upgrade_authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Marginfi v2",
+      "category": "Perps & Lending",
+      "program_id": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4Q8u2ny8YYgytJEncwZQfVWbd5axZtfgDxYKHehvPQR7",
+      "last_deployed_slot": 483802343,
+      "upgrade_authority": "J3oBkTkDXU3TcAggJEa3YeBZE5om5yNAdTtLVNXFD47",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Jupiter Perpetuals",
+      "category": "Perps & Lending",
+      "program_id": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "C258LjtN8Q928yz2nJe5kwQycckGfWBSrhZBP2mTpLQt",
+      "last_deployed_slot": 477642367,
+      "upgrade_authority": "5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Save (Solend)",
+      "category": "Perps & Lending",
+      "program_id": "So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "DMCvGv1fS5rMcAvEDPDDBawPqbDRSzJh2Bo6qXCmgJkR",
+      "last_deployed_slot": 350614570,
+      "upgrade_authority": "RY93CZYe5g6drtG7W9PmHRPzaBLZ1uwihTzayQTmJfh",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE"
+    },
+    {
+      "name": "Marinade Finance",
+      "category": "LST & MEV",
+      "program_id": "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4PQH9YmfuKrVyZaibkLYpJZPv2FPaybhq2GAuBcWMSBf",
+      "last_deployed_slot": 433290841,
+      "upgrade_authority": "551FBXSXdhcRDDkdcb3ThDRg84Mwe5Zs6YjJ1EEoyzBp",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "SPL Stake Pool (Jito/Blaze)",
+      "category": "LST & MEV",
+      "program_id": "SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "EmiU8AQkB2sswTxVB6aCmsAJftoowZGGDXuytm6X65R3",
+      "last_deployed_slot": 469669929,
+      "upgrade_authority": "dPpFfahSWhm5M2RB3nVaHsXfnh9ooz5bWtR3WeUguDH",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Jito Tip Distribution",
+      "category": "LST & MEV",
+      "program_id": "4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "2Ph7k7bbrQXf1nm9g5CV73D26HFFemRHJnGYzVmSmVoS",
+      "last_deployed_slot": 482298596,
+      "upgrade_authority": "4ivLcnNLhe4cKdpV9b4jyEmxgbYWFgktHcTyyBvYavsD",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Sanctum Infinity",
+      "category": "LST & MEV",
+      "program_id": "5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "ALmAxhSP7TDWGMHWBLjD9qS71YjqxjN1ba6JLRdzdVy",
+      "last_deployed_slot": 411884877,
+      "upgrade_authority": "47SND7bGKvNXrqfP1bjsLCbwTgZhFBzAgmZ42QSkRScz",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Wormhole Core Bridge",
+      "category": "Bridge & Oracle",
+      "program_id": "worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "DUw5YjHpxeTVP5UZu39eoScMWDN5QnNnSrrBj68pFLHt",
+      "last_deployed_slot": 425583168,
+      "upgrade_authority": "2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Wormhole Token Bridge",
+      "category": "Bridge & Oracle",
+      "program_id": "wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "7ek4EpFaoForoFzzx8wBVQzN9oYP5reNK9JkYHMnTxo9",
+      "last_deployed_slot": 377952237,
+      "upgrade_authority": "DHyAcRbFpRWTkcsAsfwQpbABXvtjs6bQ1dq5ScNhRDoQ",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Pyth Solana Receiver",
+      "category": "Bridge & Oracle",
+      "program_id": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "96QrNCjmh32H9quY9DX4NEH81nECVsbkATBDZeoVbvLV",
+      "last_deployed_slot": 327047637,
+      "upgrade_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Switchboard On-Demand",
+      "category": "Bridge & Oracle",
+      "program_id": "SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "EW3AZYxoQrYWBvTmrCmiDpm6oBCNpAqN2kekDjuYFmsB",
+      "last_deployed_slot": 420822344,
+      "upgrade_authority": "DREcTwxxuehtUVgnGwDpTcKT9zTK5uDmdLbnRY7cijEx",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "deBridge DLN Source",
+      "category": "Bridge & Oracle",
+      "program_id": "src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "J9z47KakfntxFcmmrhD3B7njSark47woAp8p9wcooXKs",
+      "last_deployed_slot": 482607415,
+      "upgrade_authority": "6EhmrJSgwCwRrF6aBAQ3ZJV3fWcJJbZLwQwyk96azAhj",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "LayerZero Endpoint v2",
+      "category": "Bridge & Oracle",
+      "program_id": "76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9RJbAS28AVA4WamkGMHBA3eymx4AsoPWAbJkN28CqJCz",
+      "last_deployed_slot": 268607546,
+      "upgrade_authority": "4QMpxbFQpupw6QzteuYnjgnfaP6BGZx4fW3PZTfBzTuY",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    }
+  ],
+  "oracle_bridge_audit": [
+    {
+      "name": "Wormhole Core & Token Bridge",
+      "programs": [
+        "worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth",
+        "wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb"
+      ],
+      "signature_scheme": "13-of-19 Guardian secp256k1 ECDSA (VAA)",
+      "pq_mainnet_status": "Classical only (no PQ mainnet deployment)",
+      "quantum_vector": "Shor attack on 13 Guardian secp256k1 keys forges arbitrary cross-chain VAAs and mints or unlocks bridged assets on Solana."
+    },
+    {
+      "name": "Pyth Network (Solana Receiver)",
+      "programs": [
+        "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+      ],
+      "signature_scheme": "3-of-5 Wormhole/Pythnet secp256k1 ECDSA attestations",
+      "pq_mainnet_status": "Classical only (joined Base PQWG Dec 17, 2026; no scheme or date announced)",
+      "quantum_vector": "Forged price-update VAAs trigger mass bad-debt liquidations across Solana lending and perp venues even if user wallets are PQ."
+    },
+    {
+      "name": "Switchboard On-Demand",
+      "programs": [
+        "SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv"
+      ],
+      "signature_scheme": "Ed25519 + secp256k1 oracle quote signatures (TEE-attested)",
+      "pq_mainnet_status": "Classical only (no published PQ migration plan)",
+      "quantum_vector": "Exposed oracle Ed25519 and secp256k1 keys allow forged quote payloads once Shor breaks discrete log."
+    },
+    {
+      "name": "deBridge DLN",
+      "programs": [
+        "src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4"
+      ],
+      "signature_scheme": "Validator threshold secp256k1 ECDSA signatures",
+      "pq_mainnet_status": "Classical only (no PQ mainnet deployment)",
+      "quantum_vector": "Forged validator threshold signatures authorize arbitrary cross-chain order fulfillment or unlocks."
+    },
+    {
+      "name": "LayerZero Endpoint v2",
+      "programs": [
+        "76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6"
+      ],
+      "signature_scheme": "Configurable DVN attestations (predominantly secp256k1 / Ed25519)",
+      "pq_mainnet_status": "Classical only by default (DVN-dependent; zero PQ DVNs live on mainnet)",
+      "quantum_vector": "Compromising configured DVN signing keys forges cross-chain packet verification on Solana."
+    }
+  ],
+  "recovery_comparison": [
+    {
+      "dimension": "Primary Source",
+      "pq_key_registry": "solana-program/pq-key-registry PRs #67 and #68 (open Dec 2026)",
+      "starkraft": "blueshift-gg/starkraft (config 33 key proofs, experimental)"
+    },
+    {
+      "dimension": "Timing Window",
+      "pq_key_registry": "Proactive (must register BEFORE Q-Day while Ed25519 is uncompromised)",
+      "starkraft": "Reactive post-Q-Day (works even AFTER Shor breaks Ed25519)"
+    },
+    {
+      "dimension": "Cryptographic Basis",
+      "pq_key_registry": "Merkle root (height 5, 32 leaves, 1 key/scheme per #68) + ML-DSA-44 leaf-0 auth for Update/Close (#67)",
+      "starkraft": "Plonky3 BabyBear SHA-256 Merkle FRI STARK proving 32 B Ed25519 seed -> SHA-512 -> clamp -> A = a*B (100-bit proven soundness, BCHKS25)"
+    },
+    {
+      "dimension": "Why Shor Cannot Forge",
+      "pq_key_registry": "Update/Close requires 3,736 B ML-DSA-44 Authorization (PK + sig + u32 slot expiry) + compact Merkle proof; forged Ed25519 alone fails",
+      "starkraft": "Shor recovers scalar a from A = a*B, NOT the 32 B SHA-512 preimage seed; registry accepts only a verified STARK receipt, never an Ed25519 sig"
+    },
+    {
+      "dimension": "On-Chain Footprint & Tx Count",
+      "pq_key_registry": "1 registration tx; 82 B registry PDA (down from 114 B in #67); default 3-scheme key set is 7 B (#68)",
+      "starkraft": "~109 KB proof split across ~30 v1 (4 KiB) txs (<820k CU each), or ~4x more (~120) legacy 1,232 B txs; one-time final entry per key"
+    },
+    {
+      "dimension": "Proving / Client Cost",
+      "pq_key_registry": "Milliseconds (standard ML-DSA-44 keygen + Merkle root)",
+      "starkraft": "~5-15 s proving time, ~0.8-1 GB RAM per wallet"
+    },
+    {
+      "dimension": "200ms Slot & Adversarial DoS",
+      "pq_key_registry": "Single-slot finality (200ms slot); u32 expiry (created_slot + expiry) + sequence counter stops replay of abandoned Update/Close txs",
+      "starkraft": "Streaming/buffered chunk hash commitments make chunk submission permissionless so attackers cannot corrupt or stall a session; mass post-Q-Day panic (~30 txs/wallet) still contends for 200ms block space"
+    },
+    {
+      "dimension": "Operational Coverage",
+      "pq_key_registry": "Only protects wallets that actively opt in before Q-Day",
+      "starkraft": "Rescues dormant, cold, or unmigrated Ed25519 wallets that kept their 32 B seed (does NOT rescue raw scalar-only keys without a seed)"
+    }
+  ],
+  "programs_verified_at_utc": "2026-12-21T08:27:15Z",
+  "programs_verified_slot": 484133892
+}

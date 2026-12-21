@@ -1,0 +1,221 @@
+import { expect, test } from "@playwright/test";
+import type { PullRequest } from "../lib/audit";
+import snapshot from "../data/scoreboard.json";
+import { transactions } from "../replay/results.json";
+import { programs_verified_slot } from "../public/mainnet-exposure.json";
+import { readFile } from "node:fs/promises";
+
+test.describe("readiness dashboard", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+  });
+
+  test("renders the canonical snapshot and corrects low-score grade labels", async ({
+    page,
+  }) => {
+    await expect(
+      page.getByRole("heading", { name: "Solana PQ Readiness Index" }),
+    ).toBeVisible();
+    await expect(page.locator("#repo-count")).toHaveText(
+      String(snapshot.repos.length),
+    );
+
+    await page.locator("#search-input").fill("Drift Protocol v2");
+    const row = page.locator("#rows button.row").first();
+    await expect(row).toContainText("Drift Protocol v2");
+    await expect(row).toContainText("Broken");
+  });
+
+  test("filters, sorts, and expands repository evidence", async ({ page }) => {
+    await page.locator("#search-input").fill("marginfi TS SDK");
+    await expect(page.locator("#repo-count")).toHaveText("1");
+
+    const row = page.locator("#rows button.row").first();
+    await row.click();
+    await expect(page.locator("#rows .details")).toContainText(
+      "marginfi TS SDK",
+    );
+    await expect(page.locator("#rows .details")).toContainText(
+      "@solana/kit compatibility",
+    );
+
+    await page.locator("#search-input").fill("");
+    await page
+      .locator("#category")
+      .selectOption({ label: "Core SDKs & Frameworks" });
+    await expect(page.locator("#repo-count")).not.toHaveText("0");
+    await page.locator("#sort").selectOption("high");
+    await expect(page.locator("#rows .score").first()).toContainText("100/100");
+    await expect(page.locator("#rows button.row").first()).toBeVisible();
+  });
+
+  test("exports the currently filtered repositories as CSV", async ({
+    page,
+  }) => {
+    await page.locator("#search-input").fill("marginfi TS SDK");
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("#export").click();
+    const download = await downloadPromise;
+    const path = await download.path();
+    expect(path).toBeTruthy();
+    const csv = await readFile(path!, "utf8");
+    expect(csv).toContain("Protocol");
+    expect(csv).toContain("marginfi TS SDK");
+    expect(csv).not.toContain("LiteSVM");
+  });
+
+  test("shows the recorded mainnet verification and replay sample", async ({
+    page,
+  }) => {
+    await expect(page.locator("#mainnet-exposure")).toContainText(
+      programs_verified_slot.toLocaleString("en-US"),
+    );
+    const overLimit = transactions.filter((tx) => tx.wire_b > 8192).length;
+    const replay = page.locator("#replay");
+    await expect(replay).toContainText(
+      `${overLimit} of ${transactions.length.toLocaleString("en-US")} above 8,192 B`,
+    );
+    for (const protocol of new Set(transactions.map((tx) => tx.protocol))) {
+      const group = transactions.filter((tx) => tx.protocol === protocol);
+      if (group.every((tx) => !tx.succeeded)) {
+        await expect(replay).toContainText(
+          `All ${group.length} sampled ${protocol} transactions failed on-chain.`,
+        );
+      }
+    }
+  });
+
+  test("filters open PRs and mainnet exposure rows", async ({ page }) => {
+    const prFilter = page.locator(
+      '#pr-scope-filters button[data-pr-scope="Core Client"]',
+    );
+    await prFilter.click();
+    await expect(page.locator("#pr-summary")).toContainText("Core Client");
+    await expect(page.locator("#pr-feed-list .pr-row")).toHaveCount(
+      (snapshot.open_prs as PullRequest[]).filter(
+        (p) => p.scope === "Core Client",
+      ).length,
+    );
+
+    const exposureRows = page.locator("#exposure-programs-table tbody tr");
+    const allCount = await exposureRows.count();
+    await page
+      .locator('#exposure-filters button[data-exp-filter="EOA_ON_CURVE"]')
+      .click();
+    await expect(
+      page.locator("#exposure-programs-table tbody tr:not([hidden])"),
+    ).toHaveCount(1);
+    expect(allCount).toBeGreaterThan(1);
+  });
+
+  test("updates the TxV2 simulator and opens methodology", async ({ page }) => {
+    await page.locator("#sim-pq-signers").press("End");
+    await expect(page.locator("#val-pq-signers")).toHaveText("3");
+    await expect(page.locator("#sim-total-bytes")).toContainText("7,420");
+    await expect(page.locator("#sim-status-pill")).toContainText("4 KB");
+
+    await page.locator('[data-pk-mode="inline"]').click();
+    await expect(page.locator("#sim-status-pill")).toContainText("8,192 B");
+    await page.locator('[data-preset="transfer"]').click();
+    await expect(page.locator("#sim-total-bytes")).toHaveText("2,580 B");
+    await page.locator("#sim-fee").fill("9999999");
+    await page.locator("#sim-fee").blur();
+    await expect(page.locator("#sim-snippet")).toContainText(
+      "priorityFeeMicroLamports: 1000000n",
+    );
+    await page.locator("#methodology-btn").click();
+    await expect(page.locator("#info")).toBeVisible();
+    await expect(page.locator("#methodology-list li")).toHaveCount(5);
+    await page.locator("#close-info").click();
+    await expect(page.locator("#info")).not.toBeVisible();
+  });
+
+  test("keeps the dashboard usable on a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.reload();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(375);
+    await expect(
+      page.getByRole("heading", { name: "Solana PQ Readiness Index" }),
+    ).toBeVisible();
+    await expect(page.locator("#search-input")).toBeVisible();
+    await expect(page.locator("#rows button.row").first()).toBeVisible();
+  });
+});
+
+test.describe("post-quantum workbench", () => {
+  test("generates a wallet and verifies a SIWS-PQ signature", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/demo/");
+    await page.locator("#btn-keygen").click();
+    await expect(page.locator("#pq-address")).not.toHaveText(
+      "(click Generate)",
+      { timeout: 30_000 },
+    );
+    await expect(page.locator("#pq-offcurve")).toContainText(/yes/i);
+
+    const signIn = page.locator("#btn-siws");
+    await expect(signIn).toBeEnabled();
+    await signIn.click();
+    await expect(page.locator("#siws-status")).toContainText(
+      /verified|success/i,
+      { timeout: 30_000 },
+    );
+    await expect(page.locator("#siws-message")).not.toBeEmpty();
+
+    await page.locator("#btn-siws-tamper").click();
+    await expect(page.locator("#siws-status")).toContainText(
+      "TAMPER REJECTED: FIPS 204 ML-DSA-44 signature verification failed",
+    );
+    await page.locator("#btn-txv2").click();
+    await expect(page.locator("#tx-status")).toContainText("VERIFIED TxV2: 1");
+    await page.locator("#chk-ed-cosigner").check();
+    await page.locator("#btn-txv2").click();
+    await expect(page.locator("#tx-status")).toContainText("VERIFIED TxV2: 2");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(375);
+    await page.locator("#btn-keygen").click();
+    await expect(page.locator("#siws-message")).toBeEmpty();
+    await expect(page.locator("#tx-table-body")).toBeEmpty();
+    await expect(page.locator("#btn-siws-tamper")).toBeDisabled();
+  });
+});
+
+test("exports one consistent snapshot and all pinned evidence", async ({
+  request,
+}) => {
+  const response = await request.get("/data.json");
+  expect(await response.json()).toEqual(snapshot);
+  for (const repo of snapshot.repos) {
+    const evidence = await request.get("/evidence/" + repo.head_sha + ".json");
+    expect(await evidence.json()).toEqual(repo);
+  }
+});
+test("serves the repository list without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/");
+  await expect(page.locator("#rows .row")).toHaveCount(snapshot.repos.length);
+  await page.close();
+});
+
+test("shows retry guidance on failed evidence loads and recovers", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.route("**/evidence/*.json", (route) => route.abort(), {
+    times: 1,
+  });
+  const row = page.locator("#rows .row").first();
+  await row.click();
+  await expect(page.locator("#rows .details")).toContainText("Reopen");
+  await row.click();
+  await row.click();
+  await expect(page.locator("#rows .check")).toHaveCount(5);
+  await page.locator("#search-input").fill("no-such-repository-xyz");
+  await expect(page.locator("#rows")).toContainText("No matching repositories");
+});

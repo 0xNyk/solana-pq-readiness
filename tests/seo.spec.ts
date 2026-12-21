@@ -1,0 +1,162 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import snapshot from "../data/scoreboard.json";
+
+const siteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pq.vardek.xyz",
+).origin;
+
+function reportPath(repo: string): string {
+  const [owner, name] = repo.split("/");
+  return `/repositories/${owner.toLowerCase()}/${name.toLowerCase()}/`;
+}
+
+type JsonLdEntry = {
+  "@type"?: string;
+  name?: string;
+  about?: { name?: string };
+  variableMeasured?: unknown;
+};
+
+function jsonLd(page: Page): Locator {
+  return page.locator('script[type="application/ld+json"]');
+}
+
+test.describe("technical SEO", () => {
+  test("publishes robots and a complete sitemap", async ({ request }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBeTruthy();
+    expect(await robots.text()).toContain(
+      "Sitemap: " + siteUrl + "/sitemap.xml",
+    );
+
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    const body = await sitemap.text();
+    const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (match) => match[1],
+    );
+    expect(urls).toHaveLength(snapshot.repos.length + 2);
+    expect(urls).toContain(`${siteUrl}/`);
+    expect(urls).toContain(`${siteUrl}/demo/`);
+    for (const repo of snapshot.repos) {
+      expect(urls).toContain(`${siteUrl}${reportPath(repo.repo)}`);
+    }
+  });
+
+  test("has canonical metadata and dataset structured data on the index", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${siteUrl}/`,
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /index/,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      /Solana Post-Quantum Readiness/,
+    );
+    const graph = await jsonLd(page).evaluateAll((scripts) =>
+      scripts.map(
+        (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,
+      ),
+    );
+    expect(graph.some((entry) => entry["@type"] === "WebSite")).toBeTruthy();
+    const dataset = graph.find((entry) => entry["@type"] === "Dataset");
+    expect(dataset).toBeTruthy();
+    if (!dataset) throw new Error("Dataset JSON-LD is missing");
+    expect(dataset.name).toContain("Solana");
+    expect(dataset.variableMeasured).toEqual(
+      expect.arrayContaining([expect.stringMatching(/TxV2|ML-DSA/i)]),
+    );
+
+    await page.goto("/demo/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${siteUrl}/demo/`,
+    );
+  });
+
+  test("exposes a canonical report and Report structured data for every repository", async ({
+    page,
+  }) => {
+    const repo = snapshot.repos[0];
+    await page.goto(reportPath(repo.repo));
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${siteUrl}${reportPath(repo.repo)}`,
+    );
+    await expect(
+      page.getByRole("heading", { name: new RegExp(repo.name, "i") }),
+    ).toBeVisible();
+    await expect(page.locator(".check")).toHaveCount(5);
+    const graph = await jsonLd(page).evaluateAll((scripts) =>
+      scripts.map(
+        (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,
+      ),
+    );
+    const report = graph.find((entry) => entry["@type"] === "Report");
+    expect(report).toBeTruthy();
+    if (!report) throw new Error("Report JSON-LD is missing");
+    expect(report.about?.name ?? report.name).toContain(repo.name);
+  });
+
+  test("keeps report links in the initial HTML without JavaScript", async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    await page.goto("/");
+    const links = page.locator(`a[href^="/repositories/"]`);
+    await expect(links).toHaveCount(snapshot.repos.length);
+    const paths = await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("href")),
+    );
+    expect(paths.sort()).toEqual(
+      snapshot.repos.map((r) => reportPath(r.repo)).sort(),
+    );
+    await page.close();
+  });
+
+  test("does not load analytics on a local preview", async ({ page }) => {
+    const analyticsRequests: string[] = [];
+    page.on("request", (request) => {
+      if (/vercel|va\.vercel-scripts|analytics/i.test(request.url()))
+        analyticsRequests.push(request.url());
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    expect(analyticsRequests).toEqual([]);
+  });
+});
+
+test("serves tab and home-screen icons on every page type", async ({
+  page,
+  request,
+}) => {
+  for (const path of ["/", "/demo/", reportPath(snapshot.repos[0].repo)]) {
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="icon"][type="image/svg+xml"]'),
+    ).toHaveAttribute("href", /^\/favicon\.svg(\?.*)?$/);
+    await expect(
+      page.locator('link[rel="icon"][href="/favicon.ico"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      "href",
+      "/apple-touch-icon.png",
+    );
+  }
+  const svg = await request.get("/favicon.svg");
+  expect(svg.headers()["content-type"]).toContain("image/svg+xml");
+  const touch = await (await request.get("/apple-touch-icon.png")).body();
+  expect([touch.readUInt32BE(16), touch.readUInt32BE(20)]).toEqual([180, 180]);
+  const ico = await (await request.get("/favicon.ico")).body();
+  const sizes = Array.from(
+    { length: ico.readUInt16LE(4) },
+    (_, i) => ico[6 + i * 16],
+  );
+  expect(sizes).toEqual([16, 32, 48, 64]);
+});

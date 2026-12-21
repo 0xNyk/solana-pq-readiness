@@ -1,0 +1,113 @@
+"use client";
+import { useState } from "react";
+import { programs } from "../public/mainnet-exposure.json";
+const labels: Record<string, string> = {
+  ALL: "All",
+  EOA_ON_CURVE: "On-Curve EOA",
+  PDA_OR_MULTISIG: "PDA / Multisig",
+  IMMUTABLE: "Immutable",
+};
+const tags: Record<string, string> = {
+  EOA_ON_CURVE: "tag-red",
+  PDA_OR_MULTISIG: "tag-gold",
+  IMMUTABLE: "tag-mint",
+};
+function Address({ value }: { value: string | null }) {
+  return value ? (
+    <a
+      href={"https://explorer.solana.com/address/" + value}
+      target="_blank"
+      rel="noreferrer"
+      title={value}
+    >
+      <code>
+        {value.slice(0, 6)}…{value.slice(-6)}
+      </code>
+    </a>
+  ) : (
+    "None"
+  );
+}
+export default function Programs({ children }: { children: React.ReactNode }) {
+  const [scope, setScope] = useState("ALL");
+  return (
+    <>
+      <div className="exposure-subhead-row">
+        {children}
+        <div
+          className="exposure-filters"
+          id="exposure-filters"
+          role="group"
+          aria-label="Filter mainnet programs by authority type"
+        >
+          {Object.entries(labels).map(([key, label]) => (
+            <button
+              key={key}
+              className={"exp-filter-btn" + (scope === key ? " is-active" : "")}
+              aria-pressed={scope === key}
+              data-exp-filter={key}
+              onClick={() => setScope(key)}
+            >
+              {label} (
+              {
+                programs.filter(
+                  (p) => key === "ALL" || p.classification === key,
+                ).length
+              }
+              )
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="replay-table-wrap">
+        <table
+          className="replay-table exposure-table"
+          id="exposure-programs-table"
+        >
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Category</th>
+              <th>Classification</th>
+              <th>Program ID</th>
+              <th>Upgrade Authority</th>
+              <th>Loader</th>
+              <th className="num">Last Deployed Slot</th>
+            </tr>
+          </thead>
+          <tbody>
+            {programs.map((p) => (
+              <tr
+                key={p.program_id}
+                data-exp-class={p.classification}
+                hidden={scope !== "ALL" && scope !== p.classification}
+              >
+                <td>
+                  <strong>{p.name}</strong>
+                </td>
+                <td>{p.category}</td>
+                <td>
+                  <span className={tags[p.classification]}>
+                    {labels[p.classification].toUpperCase()}
+                  </span>
+                </td>
+                <td className="tx-links">
+                  <Address value={p.program_id} />
+                </td>
+                <td className="tx-links">
+                  <Address value={p.upgrade_authority} />
+                </td>
+                <td>{p.loader}</td>
+                <td className="num">
+                  <code>
+                    {p.last_deployed_slot?.toLocaleString("en-US") ?? "Unknown"}
+                  </code>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}

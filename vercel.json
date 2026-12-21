@@ -1,6 +1,5 @@
 {
-  "buildCommand": "",
-  "outputDirectory": "site",
-  "framework": null,
-  "cleanUrls": true
+  "framework": "nextjs",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "out"
 }

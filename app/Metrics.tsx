@@ -1,0 +1,93 @@
+import snapshot from "../data/scoreboard.json";
+import Icon from "./Icon";
+const {
+  grade_counts: g,
+  check_stats: s,
+  avg_score: average,
+  total_repos: total,
+} = snapshot;
+function counts(stat: typeof s.off_curve) {
+  return stat.fail_count + " failed · " + stat.partial_count + " partial";
+}
+const metrics = [
+  {
+    title: "Repositories audited",
+    value: total,
+    sub:
+      g.READY +
+      " ready · " +
+      g.PARTIAL +
+      " partial · " +
+      (g["AT RISK"] + g.BROKEN) +
+      " at risk or broken",
+    bars: {
+      mint: (g.READY / total) * 100,
+      gold: (g.PARTIAL / total) * 100,
+      orange: (g["AT RISK"] / total) * 100,
+      red: (g.BROKEN / total) * 100,
+    },
+    path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
+  },
+  {
+    title: "Average score",
+    value: (
+      <>
+        {average}
+        <span> / 100</span>
+      </>
+    ),
+    sub: "5 checks × 20 points",
+    bars: { mint: average },
+    path: "M3 18a10 10 0 1 1 18 0M12 14l5-6",
+  },
+  {
+    title: "Off-curve ATA",
+    value: s.off_curve.non_pass_pct + "%",
+    sub: counts(s.off_curve),
+    bars: { red: s.off_curve.non_pass_pct },
+    path: "M8 5a5 5 0 1 0 0 10M16 9a5 5 0 1 1 0 10M8 12h8",
+  },
+  {
+    title: "1,232 B size cap",
+    value: s.wire_limit.fail_pct + "%",
+    sub: s.wire_limit.fail_count + " hardcoded limits",
+    bars: { orange: s.wire_limit.fail_pct },
+    path: "M3 6h18v12H3zM7 6v5m5-5v3m5-3v5",
+  },
+  {
+    title: "Legacy CU budget",
+    value: s.txv2_config.non_pass_pct + "%",
+    sub: counts(s.txv2_config),
+    bars: { gold: s.txv2_config.non_pass_pct },
+    path: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+  },
+];
+export default function Metrics() {
+  return (
+    <section id="kpi-strip" aria-label="Audit summary metrics">
+      {metrics.map((m) => (
+        <article key={m.title}>
+          <div className="flex">
+            <Icon path={m.path} />
+            {m.title}
+          </div>
+          <b>{m.value}</b>
+          <div className="bar ticks">
+            {Object.entries(m.bars).map(([color, width]) => (
+              <i
+                key={color}
+                style={
+                  {
+                    width: width + "%",
+                    "--c": "var(--" + color + ")",
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+          <small>{m.sub}</small>
+        </article>
+      ))}
+    </section>
+  );
+}

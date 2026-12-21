@@ -1,0 +1,88 @@
+import { checks, type Repository } from "../lib/audit";
+const states: Record<string, [string, string]> = {
+  PASS: ["Pass", "✓"],
+  PARTIAL: ["Partial", "−"],
+  FAIL: ["Fail", "×"],
+};
+export function Badge({ status, label }: { status: string; label?: string }) {
+  const [title, symbol] = states[status];
+  return (
+    <span
+      className={"state " + status}
+      role="img"
+      aria-label={label ? label + ": " + title : title}
+      title={title}
+    >
+      {symbol}
+    </span>
+  );
+}
+
+export function Evidence({ repo }: { repo: Repository }) {
+  return (
+    <div className="details">
+      <div className="flex details-meta">
+        <b>{repo.name}</b> · {repo.category} · {repo.language} ·{" "}
+        {repo.stars.toLocaleString("en-US")} stars ·{" "}
+        {repo.files_scanned.toLocaleString("en-US")} files scanned
+        <a
+          className="mono"
+          target="_blank"
+          rel="noreferrer"
+          href={repo.url + "/commit/" + repo.head_sha}
+        >
+          @{repo.short_sha}
+        </a>
+        <div className="meta-actions">
+          <a target="_blank" rel="noreferrer" href={repo.url}>
+            View on GitHub
+          </a>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/0xNyk/solana-pq-readiness"
+          >
+            Submit Fix
+          </a>
+        </div>
+      </div>
+      {checks.map(({ key, label }) => {
+        const c = repo.checks[key];
+        return (
+          <div className="check" key={key}>
+            <div className="flex check-head">
+              <Badge status={c.status} />
+              <span>{label}</span>
+              <span className="check-pts">{c.points}/20</span>
+            </div>
+            <div className="check-summary">{c.summary}</div>
+            {c.fix && c.status !== "PASS" && (
+              <div className="check-fix">
+                <strong>Fix:</strong> {c.fix}
+              </div>
+            )}
+            {!!c.evidence.length && (
+              <div className="evidence-list">
+                {c.evidence.map((ev, i) => (
+                  <div className="evidence-item" key={i}>
+                    <a
+                      className="evidence-link"
+                      href={ev.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {ev.file}:{ev.line}
+                    </a>
+                    {ev.snippet && (
+                      <pre className="evidence-snippet">{ev.snippet}</pre>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

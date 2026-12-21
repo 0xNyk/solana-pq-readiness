@@ -3,8 +3,8 @@
 Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
 Clones 77 verified public Solana GitHub repos at their live HEAD,
 runs 5 objective static checks on real production source code, and writes:
-  - /workspace/solana-pq-scoreboard/data/scoreboard.json
-  - /workspace/solana-pq-scoreboard/AUDIT_SUMMARY.md
+  - data/scoreboard.json
+  - AUDIT_SUMMARY.md
 """
 
 import concurrent.futures
@@ -13,12 +13,12 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-CLONE_DIR = Path("/tmp/pq-audit-repos")
 BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
@@ -180,7 +180,7 @@ def is_source_file(rel_path: str) -> bool:
     return True
 
 def gh_meta(slug: str, branch_override: str | None) -> dict:
-    p = subprocess.run(["gh", "api", f"repos/{slug}"], capture_output=True, text=True, check=True)
+    p = subprocess.run(["gh", "api", f"repos/{slug}"], capture_output=True, text=True, check=True, timeout=30)
     d = json.loads(p.stdout)
     branch = branch_override or d["default_branch"]
     return {
@@ -192,38 +192,32 @@ def gh_meta(slug: str, branch_override: str | None) -> dict:
         "html_url": d["html_url"],
     }
 
-def clone_or_update(full_name: str, branch: str, branch_override: str | None) -> tuple[Path, str]:
-    suffix = f"__{branch}" if branch_override else ""
-    dest = CLONE_DIR / (full_name.replace("/", "__") + suffix)
-    if not (dest / ".git").exists():
-        subprocess.run(
-            ["git", "clone", "--depth", "1", "--branch", branch, "--quiet",
-             f"https://github.com/{full_name}.git", str(dest)],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    sha = subprocess.run(
+def clone_snapshot(full_name: str, branch: str, dest: Path) -> str:
+    subprocess.run(
+        ["git", "clone", "--depth", "1", "--branch", branch, "--quiet",
+         f"https://github.com/{full_name}.git", str(dest)],
+        check=True, capture_output=True, text=True, timeout=300,
+    )
+    return subprocess.run(
         ["git", "-C", str(dest), "rev-parse", "HEAD"],
-        check=True, capture_output=True, text=True
+        check=True, capture_output=True, text=True, timeout=15,
     ).stdout.strip()
-    return dest, sha
 
 def walk_source_files(repo_dir: Path) -> list[tuple[str, Path]]:
     out = []
     for root, dirs, files in os.walk(repo_dir):
-        dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+        dirs[:] = sorted(d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith("."))
         rel_root = os.path.relpath(root, repo_dir)
         for f in files:
             rel = f if rel_root == "." else os.path.join(rel_root, f)
             if is_source_file(rel):
                 full = Path(root) / f
                 try:
-                    if full.stat().st_size <= 512_000:
+                    if not full.is_symlink() and full.stat().st_size <= 512_000:
                         out.append((rel.replace("\\", "/"), full))
                 except OSError:
                     pass
-    return out
+    return sorted(out)
 
 def make_evidence(full_name: str, sha: str, rel_file: str, line_no: int, snippet: str) -> dict:
     return {
@@ -275,15 +269,58 @@ def count_top_level_args(call_str: str) -> list[str]:
             cur.append(ch)
     return args
 
+def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
+    """Resolve explicit opt-in defaults in local helpers and relative imports.
+
+    SPL itself defaults to false. Only follow named imports of a matching
+    local declaration, including a single barrel re-export.
+    """
+    sources = {rel: path for rel, path in src_files if path.suffix in {".ts", ".tsx", ".js"}}
+    helpers, imports, exports = set(), {}, {}
+    declaration = re.compile(
+        r"\bfunction\s+getAssociatedTokenAddress\s*\([^,]*,[^,]*,"
+        r"\s*allowOwnerOffCurve\s*(?::\s*boolean\s*)?=\s*true\b"
+    )
+    named = re.compile(r"""import\s*\{[^}]*\bgetAssociatedTokenAddress\s*(?:,[^}]*)?\}\s*from\s*["'](\.[^"']+)["']""")
+    barrel = re.compile(r"""export\s*\*\s*from\s*["'](\.[^"']+)["']""")
+
+    def resolve(rel, spec):
+        base = os.path.normpath(os.path.join(os.path.dirname(rel), spec))
+        for candidate in (base, base + ".ts", base + ".js", base + "/index.ts", base + "/index.js"):
+            if candidate in sources:
+                return candidate
+        return None
+
+    for rel, path in sources.items():
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if "getAssociatedTokenAddress" in text:
+            if declaration.search(text):
+                helpers.add(rel)
+            if match := named.search(text):
+                imports[rel] = resolve(rel, match[1])
+        if "export" in text:
+            exports[rel] = {resolve(rel, spec) for spec in barrel.findall(text)}
+    return helpers | {
+        rel for rel, target in imports.items()
+        if target in helpers or helpers.intersection(exports.get(target, set()))
+    }
+
+
 def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
+    # Each worker gets a clean checkout that is discarded after scoring.
+    with tempfile.TemporaryDirectory(prefix="pq-audit-") as directory:
+        return score_checkout(item, Path(directory))
+
+def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     category, slug, display_name, branch_override = item
     meta = gh_meta(slug, branch_override)
     full_name = meta["full_name"]
     is_validator_runtime = full_name in VALIDATOR_RUNTIME_REPOS
     vr_notes = VALIDATOR_RUNTIME_NOTES.get(full_name, {})
-    repo_dir, sha = clone_or_update(full_name, meta["default_branch"], branch_override)
+    sha = clone_snapshot(full_name, meta["default_branch"], repo_dir)
     src_files = walk_source_files(repo_dir)
 
+    local_defaults = local_ata_defaults(src_files)
     ata_unsafe = []
     ata_safe = []
     on_curve_rejects = []
@@ -292,6 +329,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     wire_txv2_support = []
 
     crypto_hard_ed25519 = []
+    fixed_signature = None
     crypto_abstracted = []
     crypto_pq_support = []
 
@@ -309,9 +347,11 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     cargo_manifest_evidence = None
 
     for root, dirs, files in os.walk(repo_dir):
-        dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+        dirs[:] = sorted(d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith("."))
         rel_root = os.path.relpath(root, repo_dir)
-        for fname in files:
+        for fname in sorted(files):
+            if fname not in {"package.json", "Cargo.toml"} or (Path(root) / fname).is_symlink():
+                continue
             if fname == "package.json":
                 has_js_manifest = True
                 p = Path(root) / fname
@@ -376,7 +416,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     re_wire_txv2 = re.compile(
         r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b"
         r"|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b"
-        r"|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b|\benable_tx_v[12]\b",
+        r"|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b",
         re.I,
     )
 
@@ -400,7 +440,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         r"|\bComputeBudgetInstruction::(?:set_compute_unit_price|set_compute_unit_limit)\s*\("
     )
     re_txv2_cfg = re.compile(
-        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b|\benable_tx_v2\b"
+        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
     )
 
     re_v1_breaking = re.compile(
@@ -427,7 +467,12 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                     chunk = " ".join(lines[i : min(len(lines), i + 6)])
                     idx_call = re_ata_call.search(chunk)
                     args = count_top_level_args(chunk[idx_call.start():]) if idx_call else []
-                    if len(args) >= 3 and re.search(r"\btrue\b|allowOwnerOffCurve", args[2]):
+                    local_default = (
+                        rel in local_defaults and len(args) == 2
+                        and idx_call and idx_call.group().startswith("getAssociatedTokenAddress(")
+                        and not chunk[:idx_call.start()].rstrip().endswith(".")
+                    )
+                    if local_default or (len(args) >= 3 and re.search(r"\btrue\b|allowOwnerOffCurve", args[2])):
                         if len(ata_safe) < 3:
                             ata_safe.append(make_evidence(full_name, sha, rel, lno, line))
                     else:
@@ -435,7 +480,8 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
             if not is_bn and re_neg_on_curve.search(line) and len(on_curve_rejects) < 5:
                 window = " ".join(lines[i : min(len(lines), i + 4)])
-                if re.search(r"\b(?:throw|TokenOwnerOffCurveError|Err\(|return\s+false|OffCurve)\b", window):
+                optional_guard = rel in local_defaults and re.search(r"!allowOwnerOffCurve\s*&&", line)
+                if not optional_guard and re.search(r"\b(?:throw|TokenOwnerOffCurveError|Err\(|return\s+false|OffCurve)\b", window):
                     on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, line))
 
             if re_wire_1232.search(line) and len(wire_hardcaps) < 5:
@@ -446,8 +492,13 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
 
             if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_crypto_hard.search(line) and len(crypto_hard_ed25519) < 5:
-                crypto_hard_ed25519.append(make_evidence(full_name, sha, rel, lno, line))
+            if match := re_crypto_hard.search(line):
+                # Scoring must not depend on the first few displayed examples,
+                # unrelated numbers in a line, or snippet truncation.
+                if fixed_signature is None and re.search(r"\b64\b|nacl", match[0], re.I):
+                    fixed_signature = make_evidence(full_name, sha, rel, lno, line)
+                elif len(crypto_hard_ed25519) < 3:
+                    crypto_hard_ed25519.append(make_evidence(full_name, sha, rel, lno, line))
             if re_crypto_abstract.search(line) and len(crypto_abstracted) < 2:
                 crypto_abstracted.append(make_evidence(full_name, sha, rel, lno, line))
 
@@ -464,6 +515,8 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
             if is_js and re_v1_breaking.search(line) and len(v1_breaking_calls) < 5:
                 v1_breaking_calls.append(make_evidence(full_name, sha, rel, lno, line))
 
+    if fixed_signature:
+        crypto_hard_ed25519.insert(0, fixed_signature)
     checks = {}
 
     # Check 1: off_curve
@@ -474,7 +527,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                 "status": "PARTIAL",
                 "points": 10,
                 "summary": f"Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in {len(ata_unsafe)}+ call site(s).",
-                "fix": "Pass allowOwnerOffCurve = true on every getAssociatedTokenAddress / Sync call so off-curve ML-DSA-44 PDAs do not throw.",
+                "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
                 "evidence": ev,
             }
         else:
@@ -487,7 +540,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                 "status": "FAIL",
                 "points": 0,
                 "summary": reason,
-                "fix": "Remove on-curve owner gates and pass allowOwnerOffCurve = true on all ATA derivations to support ML-DSA-44 PDAs.",
+                "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
                 "evidence": ev,
             }
     else:
@@ -555,7 +608,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
             "evidence": crypto_pq_support[:1],
         }
     elif crypto_hard_ed25519:
-        if is_validator_runtime and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
+        if is_validator_runtime and fixed_signature is None:
             checks["crypto_assumptions"] = {
                 "status": "PARTIAL",
                 "points": 10,
@@ -569,7 +622,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
                 ),
                 "evidence": crypto_hard_ed25519[:3],
             }
-        elif crypto_abstracted and not any("64" in e["snippet"] or "nacl" in e["snippet"].lower() for e in crypto_hard_ed25519):
+        elif crypto_abstracted and fixed_signature is None:
             checks["crypto_assumptions"] = {
                 "status": "PARTIAL",
                 "points": 10,
@@ -723,7 +776,6 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
 
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    CLONE_DIR.mkdir(parents=True, exist_ok=True)
 
     results = []
     errors = []
@@ -739,6 +791,12 @@ def main():
                 errors.append((item[1], str(e)))
                 print(f"[ERR] {item[1]}: {e}", file=sys.stderr, flush=True)
 
+    if errors or not results:
+        raise SystemExit(f"Audit incomplete ({len(errors)} errors). Previous snapshot retained.")
+    write_reports(results, datetime.now(timezone.utc))
+
+def write_reports(results: list[dict], generated_at: datetime) -> None:
+    audit_date = f"{generated_at:%b} {generated_at.day}, {generated_at.year}"
     results.sort(key=lambda r: (-r["score"], -r["stars"], r["repo"].lower()))
 
     total = len(results)
@@ -763,20 +821,12 @@ def main():
         for g in ("READY", "PARTIAL", "AT RISK", "BROKEN")
     }
 
-    existing_site_json = BASE_DIR / "site" / "data.json"
-    preserved_open_prs = None
-    preserved_open_prs_updated_at = None
-    if existing_site_json.exists():
-        try:
-            prev = json.loads(existing_site_json.read_text(encoding="utf-8"))
-            preserved_open_prs = prev.get("open_prs")
-            preserved_open_prs_updated_at = prev.get("open_prs_updated_at")
-        except Exception:
-            pass
+    snapshot = DATA_DIR / "scoreboard.json"
+    previous = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot.exists() else {}
 
     payload = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "audit_date": "Dec 20, 2026",
+        "generated_at": generated_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "audit_date": audit_date,
         "edgenet_version": "5.0.0-alpha.2",
         "total_repos": total,
         "avg_score": avg_score,
@@ -784,21 +834,16 @@ def main():
         "check_stats": check_stats,
         "repos": results,
     }
-    if preserved_open_prs_updated_at is not None:
-        payload["open_prs_updated_at"] = preserved_open_prs_updated_at
-    if preserved_open_prs is not None:
-        payload["open_prs"] = preserved_open_prs
+    # PRs are curated separately. A repository refresh does not reverify them.
+    payload["open_prs"] = previous.get("open_prs", [])
+    payload["open_prs_updated_at"] = previous.get("open_prs_updated_at", "")
 
     json_text = sanitize_dashes(json.dumps(payload, indent=2))
     assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
-    (DATA_DIR / "scoreboard.json").write_text(json_text + "\n", encoding="utf-8")
-    (BASE_DIR / "site" / "data.js").write_text("window.SCOREBOARD_DATA = " + json_text + ";\n", encoding="utf-8")
-    (BASE_DIR / "site" / "data.json").write_text(json_text + "\n", encoding="utf-8")
-
     lines = [
         "# Solana Post-Quantum Readiness Audit Summary",
         "",
-        f"- **Audit Date:** Dec 20, 2026 (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
+        f"- **Audit Date:** {audit_date} (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
         f"- **Average Score:** {avg_score} / 100",
         f"- **Grades:** READY ({grade_counts['READY']}), PARTIAL ({grade_counts['PARTIAL']}), AT RISK ({grade_counts['AT RISK']}), BROKEN ({grade_counts['BROKEN']})",
@@ -837,10 +882,18 @@ def main():
         )
 
     md_text = sanitize_dashes("\n".join(lines) + "\n")
-    (BASE_DIR / "AUDIT_SUMMARY.md").write_text(md_text, encoding="utf-8")
+    # Finish both writes before publishing either report. The temporary
+    # directories keep each replacement on its destination filesystem.
+    with tempfile.TemporaryDirectory(dir=DATA_DIR) as data, tempfile.TemporaryDirectory(dir=BASE_DIR) as docs:
+        staged_snapshot = Path(data) / snapshot.name
+        staged_summary = Path(docs) / "AUDIT_SUMMARY.md"
+        staged_snapshot.write_text(json_text + "\n", encoding="utf-8")
+        staged_summary.write_text(md_text, encoding="utf-8")
+        staged_snapshot.replace(snapshot)
+        staged_summary.replace(BASE_DIR / staged_summary.name)
 
     print("\n=== SUMMARY ===")
-    print(f"Audited: {total} repos | Errors: {len(errors)} | Avg score: {avg_score}/100")
+    print(f"Audited: {total} repos | Errors: 0 | Avg score: {avg_score}/100")
     print("Grades:", grade_counts)
     for k in check_keys:
         print(f"  {k:20s}: FAIL={check_stats[k]['fail_count']:2d} ({check_stats[k]['fail_pct']:5.1f}%) | PARTIAL={check_stats[k]['partial_count']:2d} | PASS={check_stats[k]['pass_count']:2d}")

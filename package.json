@@ -1,0 +1,29 @@
+{
+  "name": "solana-pq-readiness",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "python3 -m unittest discover -s tests && pnpm build && playwright test",
+    "format": "prettier --write app lib tests/*.ts next.config.ts playwright.config.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.2",
+    "@noble/post-quantum": "0.4.1",
+    "@vercel/analytics": "2.0.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "prettier": "3.10.3",
+    "typescript": "5"
+  }
+}
