@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:34:05Z",
+  "generated_at": "2026-12-21T23:03:03Z",
   "audit_date": "Dec 21, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -2548,8 +2548,8 @@
       "stars": 1585,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "4ffe3ebf73a2e45d3507e454adcf3096a07752d5",
-      "short_sha": "4ffe3ebf",
+      "head_sha": "7574d6a92b62c2deddde08979e94bc536bbde68a",
+      "short_sha": "7574d6a9",
       "score": 10,
       "grade": "LIMITED",
       "files_scanned": 1452,
@@ -2577,7 +2577,7 @@
             {
               "file": "src/discof/rpc/fd_rpc_tile.c",
               "line": 2963,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/discof/rpc/fd_rpc_tile.c#L2963",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/discof/rpc/fd_rpc_tile.c#L2963",
               "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
             }
           ]
@@ -3220,7 +3220,7 @@
       "repo": "anza-xyz/wallet-adapter",
       "category": "Core SDKs & Frameworks",
       "url": "https://github.com/anza-xyz/wallet-adapter",
-      "stars": 2035,
+      "stars": 2036,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "3663416165b9a1af734c451e588b40cacd7091c1",
@@ -4291,7 +4291,7 @@
       "repo": "solana-mobile/mobile-wallet-adapter",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
-      "stars": 328,
+      "stars": 329,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
@@ -4393,7 +4393,7 @@
       "repo": "solana-program/pq-key-registry",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/solana-program/pq-key-registry",
-      "stars": 2,
+      "stars": 3,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",

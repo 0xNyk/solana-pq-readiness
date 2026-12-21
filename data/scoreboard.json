@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T22:34:05Z",
+  "generated_at": "2026-12-21T23:03:03Z",
   "audit_date": "Dec 21, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
-  "avg_score": 74.8,
+  "avg_score": 75.1,
   "grade_counts": {
     "READY": 40,
-    "PARTIAL": 29,
-    "AT RISK": 5,
+    "PARTIAL": 30,
+    "AT RISK": 4,
     "BROKEN": 3
   },
   "check_stats": {
@@ -19,11 +19,11 @@
       "non_pass_pct": 19.5
     },
     "wire_limit": {
-      "fail_count": 12,
+      "fail_count": 11,
       "partial_count": 0,
-      "pass_count": 65,
-      "fail_pct": 15.6,
-      "non_pass_pct": 15.6
+      "pass_count": 66,
+      "fail_pct": 14.3,
+      "non_pass_pct": 14.3
     },
     "crypto_assumptions": {
       "fail_count": 11,
@@ -705,7 +705,7 @@
       "repo": "solana-program/pq-key-registry",
       "url": "https://github.com/solana-program/pq-key-registry",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 2,
+      "stars": 3,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
@@ -769,7 +769,7 @@
       "default_branch": "main",
       "head_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
       "short_sha": "e5782b1c",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 399,
       "score": 90,
       "grade": "READY",
@@ -2033,7 +2033,7 @@
       "repo": "anza-xyz/wallet-adapter",
       "url": "https://github.com/anza-xyz/wallet-adapter",
       "category": "Core SDKs & Frameworks",
-      "stars": 2035,
+      "stars": 2036,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "3663416165b9a1af734c451e588b40cacd7091c1",
@@ -2099,7 +2099,7 @@
       "repo": "solana-mobile/mobile-wallet-adapter",
       "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 328,
+      "stars": 329,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
@@ -3988,8 +3988,8 @@
       "stars": 1585,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "4ffe3ebf73a2e45d3507e454adcf3096a07752d5",
-      "short_sha": "4ffe3ebf",
+      "head_sha": "7574d6a92b62c2deddde08979e94bc536bbde68a",
+      "short_sha": "7574d6a9",
       "pushed_at": "2026-12-21",
       "files_scanned": 1558,
       "score": 60,
@@ -4011,19 +4011,19 @@
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 43,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L43",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/txn/fd_txn.h#L43",
               "snippet": "only transaction format that supports an MTU greater than 1232"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 65,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L65",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/txn/fd_txn.h#L65",
               "snippet": "For V0 transactions, which have an MTU of 1232 B, the maximum signatures"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 97,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L97",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/txn/fd_txn.h#L97",
               "snippet": "the 1232-byte V0 MTU and the requirement that each lookup reference at"
             }
           ]
@@ -4037,19 +4037,19 @@
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 176,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
               "snippet": "Returns exactly what fd_ed25519_verify returns for the same msg, sig and public_key. */"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 207,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
               "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_crc.h",
               "line": 13,
-              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
+              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
               "snippet": "- results[i] of a batch is exactly fd_ed25519_verify's code for item i, error precedence"
             }
           ]
@@ -4145,6 +4145,115 @@
           "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
           "fix": "",
           "evidence": []
+        }
+      }
+    },
+    {
+      "name": "Orca Whirlpools",
+      "repo": "orca-so/whirlpools",
+      "url": "https://github.com/orca-so/whirlpools",
+      "category": "DEXs & Aggregators",
+      "stars": 576,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "short_sha": "044d0828",
+      "pushed_at": "2026-12-15",
+      "files_scanned": 725,
+      "score": 60,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "legacy-sdk/common/src/web3/ata-util.ts",
+              "line": 120,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/ata-util.ts#L120",
+              "snippet": "getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "legacy-sdk/common/src/web3/token-util.ts",
+              "line": 147,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L147",
+              "snippet": "const sourceTokenAccount = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "legacy-sdk/common/src/web3/token-util.ts",
+              "line": 193,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L193",
+              "snippet": "const tempAccount = getAssociatedTokenAddressSync(NATIVE_MINT, owner);"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "legacy-sdk/cli/src/utils/merge_transaction.ts",
+              "line": 20,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/merge_transaction.ts#L20",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 0 }), // dummy ix"
+            },
+            {
+              "file": "legacy-sdk/cli/src/utils/merge_transaction.ts",
+              "line": 21,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/merge_transaction.ts#L21",
+              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 0 }), // dummy ix"
+            },
+            {
+              "file": "legacy-sdk/cli/src/utils/transaction_sender.ts",
+              "line": 106,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/transaction_sender.ts#L106",
+              "snippet": "const setComputeUnitPriceIx = ComputeBudgetProgram.setComputeUnitPrice({"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "legacy-sdk/common/src/web3/address-util.ts",
+              "line": 37,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/address-util.ts#L37",
+              "snippet": "const [publicKey, bump] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "legacy-sdk/common/src/web3/token-util.ts",
+              "line": 286,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L286",
+              "snippet": "fromPublicKey.toBuffer(),"
+            },
+            {
+              "file": "legacy-sdk/common/src/web3/token-util.ts",
+              "line": 288,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L288",
+              "snippet": "programId.toBuffer(),"
+            }
+          ]
         }
       }
     },
@@ -5120,122 +5229,6 @@
               "line": 53,
               "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L53",
               "snippet": "const [pool] = PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Orca Whirlpools",
-      "repo": "orca-so/whirlpools",
-      "url": "https://github.com/orca-so/whirlpools",
-      "category": "DEXs & Aggregators",
-      "stars": 576,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
-      "short_sha": "044d0828",
-      "pushed_at": "2026-12-15",
-      "files_scanned": 725,
-      "score": 40,
-      "grade": "AT RISK",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "legacy-sdk/common/src/web3/ata-util.ts",
-              "line": 120,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/ata-util.ts#L120",
-              "snippet": "getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "legacy-sdk/common/src/web3/token-util.ts",
-              "line": 147,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L147",
-              "snippet": "const sourceTokenAccount = getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "legacy-sdk/common/src/web3/token-util.ts",
-              "line": 193,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L193",
-              "snippet": "const tempAccount = getAssociatedTokenAddressSync(NATIVE_MINT, owner);"
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "legacy-sdk/common/src/web3/transactions/constants.ts",
-              "line": 4,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/transactions/constants.ts#L4",
-              "snippet": "export const TX_SIZE_LIMIT = PACKET_DATA_SIZE; // 1232"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "legacy-sdk/cli/src/utils/merge_transaction.ts",
-              "line": 20,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/merge_transaction.ts#L20",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 0 }), // dummy ix"
-            },
-            {
-              "file": "legacy-sdk/cli/src/utils/merge_transaction.ts",
-              "line": 21,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/merge_transaction.ts#L21",
-              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 0 }), // dummy ix"
-            },
-            {
-              "file": "legacy-sdk/cli/src/utils/transaction_sender.ts",
-              "line": 106,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/cli/src/utils/transaction_sender.ts#L106",
-              "snippet": "const setComputeUnitPriceIx = ComputeBudgetProgram.setComputeUnitPrice({"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
-          "evidence": [
-            {
-              "file": "legacy-sdk/common/src/web3/address-util.ts",
-              "line": 37,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/address-util.ts#L37",
-              "snippet": "const [publicKey, bump] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "legacy-sdk/common/src/web3/token-util.ts",
-              "line": 286,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L286",
-              "snippet": "fromPublicKey.toBuffer(),"
-            },
-            {
-              "file": "legacy-sdk/common/src/web3/token-util.ts",
-              "line": 288,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/token-util.ts#L288",
-              "snippet": "programId.toBuffer(),"
             }
           ]
         }
@@ -7301,8 +7294,8 @@
       "impact": {
         "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
         "result_sha": "23480bc77a3804d007bad0b8ac8167d9c4504b6c",
-        "before": 40,
-        "after": 60
+        "before": 60,
+        "after": 80
       }
     },
     {
@@ -8496,8 +8489,8 @@
       "impact": {
         "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
         "result_sha": "afb23ee950c13417a812d375f5eea4bce5549802",
-        "before": 40,
-        "after": 40
+        "before": 60,
+        "after": 60
       }
     },
     {

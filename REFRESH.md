@@ -1,12 +1,20 @@
 # Readiness refresh, December 21, 2026
 
+The PQ scanner counted [Orca’s inline comment](https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/transactions/constants.ts#L4) as a hardcoded transaction size. The code imports `PACKET_DATA_SIZE` from web3.js. Only the comment says `1232`. The wire check now ignores comments and quoted text in JavaScript and TypeScript.
+
+Orca’s PQ score rose from 40 to 60 at the same commit. This correction accounts for the entire increase in [PQ readiness](data/scoreboard.json) from 74.8 to 75.1. It does not establish that Orca supports larger transactions. [Constellation readiness](data/constellation.json) held at 15.3.
+
+At 23:03 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) and checked 98 PQ and 28 Constellation pull requests. We verified 76 branch tips. Firedancer advanced to `7574d6a9` with both scores unchanged. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
+
+## Previous scans
+
+### Earlier refresh at 22:34 UTC
+
 The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now lists [Wallet Standard #106](https://github.com/anza-xyz/wallet-standard/pull/106) under Confirmation. The fix makes the wallet adapter reject a transaction when confirmation reports an execution error. The scanner gives Wallet Standard 0 points on both `master` and the proposed merge. This change adds no points to the projection.
 
 At 22:34 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same revisions as the previous scan. [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. We verified 76 branch tips. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
 
 The refresh covers 98 PQ pull requests (83 active, 15 resolved) and 28 Constellation pull requests (24 active, 4 resolved). Active counts include drafts.
-
-## Previous scans
 
 ### Earlier refresh at 22:13 UTC
 
