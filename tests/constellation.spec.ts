@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import type { Repository } from "../lib/audit";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 import { readFile } from "node:fs/promises";
@@ -140,4 +141,28 @@ test.describe("Constellation readiness dashboard", () => {
       ).toHaveAttribute("href", new RegExp(`/blob/${repo.head_sha}/`));
     }
   });
+});
+
+test("both dashboards disclose any unavailable upstream revisions", async ({
+  page,
+}) => {
+  for (const [url, snapshot] of [
+    ["/", pq],
+    ["/constellation/", constellation],
+  ] as const) {
+    await page.goto(url);
+    const repositories: Repository[] = snapshot.repos;
+    const notes = repositories.filter((row) => row.source_note);
+    await expect(page.locator(".source-note")).toHaveCount(notes.length);
+    for (const row of notes) {
+      await expect(
+        page.locator(".source-note").filter({ hasText: row.name }),
+      ).toContainText(row.source_note!);
+      await page.locator("#search-input").fill(row.repo);
+      await page.locator("#rows button.row").first().click();
+      await expect(page.locator("#rows .details")).toContainText(
+        row.source_note!,
+      );
+    }
+  }
 });

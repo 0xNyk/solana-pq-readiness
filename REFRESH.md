@@ -1,6 +1,14 @@
 # Readiness refresh, December 21, 2026
 
-The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 15:22 UTC. It found 39 Ready, 29 Partial, 6 At risk and 3 Broken. Each [source record](data/scoreboard.json) includes the commit used for the five static checks. The grading thresholds stayed the same.
+The 19:19 UTC scan used the same commit for each of the [77 repositories](AUDIT_SUMMARY.md) across both indexes. [PQ readiness](data/scoreboard.json) rose from 73.6 to 74.2. [Constellation readiness](data/constellation.json) stayed at 15.3. The PQ grades are 39 Ready, 30 Partial, 5 At risk and 3 Broken.
+
+Both scans used 76 verified branch tips, including the Agave Edgenet branch. GitHub returned 404 for Switchboard, so the scanners used a local copy of its last verified commit `2121341f`. Both exports flag this exception with `source_note`.
+
+## Why the PQ score changed
+
+Token-2022, MagicBlock, Mayan and marginfi TS each gained 10 points at unchanged commits. The scanner previously counted error declarations and imports, quoted names and optional guards as evidence of owner rejection. It now checks for a negative curve test and a rejection in that branch. Each of these four repositories still has a mix of ATA calls with and without explicit support for off-curve owners.
+
+Seven PQ branch tips and five Constellation branch tips changed since their previous scans. None of those changes moved the scores. The dashboard tracks 94 verified PQ and 21 verified Constellation pull requests. The published averages exclude pending changes.
 
 ## What moved the average
 
@@ -11,6 +19,9 @@ The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 15:22 UTC. It found 
 | December 21 at 08:27 UTC | 5,640 | 73.2 |
 | December 21 at 11:41 UTC | 5,670 | 73.6 |
 | December 21 at 15:22 UTC | 5,670 | 73.6 |
+| December 21 at 19:19 UTC | 5,710 | 74.2 |
+
+### Earlier refresh at 15:22 UTC
 
 Seven branches changed since 11:41 UTC. We rescanned those revisions and reused the results for 70 identical commits. All scores stayed the same. We also verified 44 tracked PRs. [PQ Key Registry #68](https://github.com/solana-program/pq-key-registry/pull/68) merged, leaving 43 open, including [#67](https://github.com/solana-program/pq-key-registry/pull/67), which moved out of draft.
 
@@ -32,12 +43,11 @@ These examples compare the scanned commits with proposed patches. The index excl
 | --- | ---: | ---: | --- |
 | [Phoenix #184](https://github.com/Ellipsis-Labs/phoenix-sdk/pull/184) | 70 | 80 | Create a trader token account or prepare a devnet airdrop for a PDA. |
 | [Streamflow #391](https://github.com/streamflow-finance/js-sdk/pull/391) | 60 | 70 | Derive the default receiver using the selected token program for wallets and PDAs. |
-| [MagicBlock #376](https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/376) | 50 | 50 | Send a public SPL transfer to a PDA while keeping source validation. Other paths still trigger the check. |
-| [Token-2022 #1712](https://github.com/solana-program/token-2022/pull/1712) | 50 | 70 | Build, simulate and send V1 token transactions with explicit limits and priority fees. |
-| [Switchboard #190](https://github.com/switchboard-xyz/solana-sdk/pull/190) | 60 | 80 | Build V1 messages and sign with the existing SDK 2 signers. |
+| [MagicBlock #376](https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/376) | 60 | 60 | Send a public SPL transfer to a PDA while keeping source validation. Other paths still trigger the check. |
+| [Token-2022 #1712](https://github.com/solana-program/token-2022/pull/1712) | 60 | 80 | Build, simulate and send V1 token transactions with explicit limits and priority fees. |
 | [Raydium CLMM #206](https://github.com/raydium-io/raydium-clmm/pull/206) | 70 | 90 | Support V1 swaps and position creation while preserving legacy messages. |
 
-The scanner credits V1 message configuration under `txv2_config`. These three changes support Solana V1 transactions with a 4,096-byte limit. This check alone cannot establish compatibility with post-quantum V2 transactions.
+The scanner credits V1 message configuration under `txv2_config`. Token-2022 #1712 and Raydium CLMM #206 support Solana V1 transactions with a 4,096-byte limit. This check alone cannot establish compatibility with post-quantum V2 transactions.
 
 [Phoenix #183](https://github.com/Ellipsis-Labs/phoenix-sdk/pull/183) separately fixes the test fixture that prevented the existing TypeScript suite from compiling. The dashboard excludes that fixture-only change.
 

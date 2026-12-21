@@ -46,14 +46,11 @@ RULES = {
 }
 # Strip comments and quoted text, preserving line numbers. Retain only quoted
 # RPC method names in method fields or explicit request calls.
-NON_CODE = re.compile(
-    r"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"""
-)
 RPC_METHOD = re.compile(
     r"""(?:["']?method["']?\s*:\s*|\b_?request\(\s*)["'](get(?:Inflight)?BundleStatuses|simulateBundle|getSignatureStatuses)["']"""
 )
 # Preserve RPC calls in the same lexical pass that masks strings and comments.
-TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{NON_CODE.pattern}")
+TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{audit.NON_CODE.pattern}")
 SIGNALS = {
     "price": r"\b(?:set(?:TransactionMessage)?(?:ComputeUnitPrice|PriorityFeeLamports)|set_compute_unit_price|getSetComputeUnitPriceInstruction)\s*\(",
     "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
@@ -93,16 +90,6 @@ RETRY_OPTION = re.compile(
 BRACE = re.compile(r"[{}]")
 
 
-def closing_paren(code, start):
-    """Bound lookahead for malformed input and very long calls."""
-    depth = 1
-    end = start
-    while end < len(code) and depth and end - start < 2048:
-        depth += (code[end] == "(") - (code[end] == ")")
-        end += 1
-    return end
-
-
 def signals(text, rust=False):
     """Group matches by enclosing braces, including a separate top-level scope."""
     if not CANDIDATE.search(text):
@@ -136,7 +123,7 @@ def signals(text, rust=False):
                 prefix,
             )
         ):
-            end = closing_paren(code, match.end())
+            end = audit.closing_delimiter(code, match.end())
             if re.match(r"\s*[:{]", code[end : end + 80]):
                 continue
         if key in ("price", "limit") and ZERO_SETTING.match(code, match.end()):
@@ -146,7 +133,7 @@ def signals(text, rust=False):
         hits = scopes.setdefault(stack[-1], {})
         if key == "send":
             # Require retry options inside this call, not an unrelated config.
-            end = closing_paren(code, match.end())
+            end = audit.closing_delimiter(code, match.end())
             option = RETRY_OPTION.search(code, match.end(), end)
             if option and option[1] not in {
                 "0",
@@ -313,8 +300,11 @@ def refresh(rows, output, checkouts=None):
         raise ValueError("Expected a non-empty list of unique repositories")
     with concurrent.futures.ProcessPoolExecutor(max_workers=5) as pool:
         results = list(pool.map(scan_repo, rows, repeat(checkouts)))
+    write_report(results, output, datetime.now(timezone.utc))
+
+
+def write_report(results, output, now):
     results.sort(key=lambda r: (-r["score"], r["repo"].lower()))
-    now = datetime.now(timezone.utc)
     snapshot = {
         "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "audit_date": f"{now:%b} {now.day}, {now.year}",

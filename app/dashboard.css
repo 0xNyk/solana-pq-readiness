@@ -654,6 +654,15 @@ option {
   line-height: 1.45;
 }
 
+.source-note {
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+  color: #c4c4ca;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .legend {
   margin: 0 0 14px;
   gap: 17px;
