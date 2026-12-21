@@ -401,7 +401,7 @@
   "recovery_comparison": [
     {
       "dimension": "Primary Source",
-      "pq_key_registry": "solana-program/pq-key-registry PRs #67 and #68 (open Dec 2026)",
+      "pq_key_registry": "solana-program/pq-key-registry PR #68 (merged Dec 21, 2026, 2230e07d) and PR #67 (open Dec 2026)",
       "starkraft": "blueshift-gg/starkraft (config 33 key proofs, experimental)"
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "dimension": "On-Chain Footprint & Tx Count",
-      "pq_key_registry": "1 registration tx; 82 B registry PDA (down from 114 B in #67); default 3-scheme key set is 7 B (#68)",
+      "pq_key_registry": "1 registration tx; 82 B registry PDA (down from 114 B in #67); default 3-scheme key set is 7 B (#68); Update is 4,056 B / 4,096 B v1 tx (~1,337k CU, max 7 schemes)",
       "starkraft": "~109 KB proof split across ~30 v1 (4 KiB) txs (<820k CU each), or ~4x more (~120) legacy 1,232 B txs; one-time final entry per key"
     },
     {
@@ -431,7 +431,7 @@
     },
     {
       "dimension": "200ms Slot & Adversarial DoS",
-      "pq_key_registry": "Single-slot finality (200ms slot); u32 expiry (created_slot + expiry) + sequence counter stops replay of abandoned Update/Close txs",
+      "pq_key_registry": "Single-slot finality (200ms slot); u32 expiry (updated_slot + expiry, ~27 yr horizon) + sequence counter + Close UpdatedThisSlot check stops replay of abandoned or recreated-account Update/Close txs",
       "starkraft": "Streaming/buffered chunk hash commitments make chunk submission permissionless so attackers cannot corrupt or stall a session; mass post-Q-Day panic (~30 txs/wallet) still contends for 200ms block space"
     },
     {

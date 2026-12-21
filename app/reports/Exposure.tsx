@@ -304,14 +304,14 @@ export default function Exposure() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    #68 · Key index removed
+                    #68 (merged) · Key index removed
                   </a>{" "}
                   <a
                     href="https://github.com/solana-program/pq-key-registry/pull/67"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    #67 · Proposed update and close rules
+                    #67 (open) · Proposed ML-DSA-44 update and close auth
                   </a>
                 </td>
                 <td>
@@ -365,7 +365,8 @@ export default function Exposure() {
                 </td>
                 <td>
                   1 registration tx; 82 B registry PDA (down from 114 B in #67);
-                  default 3-scheme key set is 7 B (#68)
+                  default 3-scheme key set is 7 B (#68); Update is 4,056 B /
+                  4,096 B v1 tx (~1,337k CU, max 7 schemes)
                 </td>
                 <td>
                   ~109 KB proof split across ~30 v1 (4 KiB) txs (&lt;820k CU
@@ -385,9 +386,10 @@ export default function Exposure() {
                   <strong>200ms Slot &amp; Adversarial DoS</strong>
                 </td>
                 <td>
-                  Single-slot finality (200ms slot); u32 expiry (created_slot +
-                  expiry) + sequence counter stops replay of abandoned
-                  Update/Close txs
+                  Single-slot finality (200ms slot); u32 expiry (updated_slot +
+                  expiry, ~27 yr horizon) + sequence counter + Close
+                  UpdatedThisSlot check stops replay of abandoned or
+                  recreated-account Update/Close txs
                 </td>
                 <td>
                   Streaming/buffered chunk hash commitments make chunk
