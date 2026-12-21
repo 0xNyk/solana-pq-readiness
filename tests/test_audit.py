@@ -296,6 +296,36 @@ fn log() { println!("old 1232-byte cap"); }
         self.assertEqual(check["points"], 0)
         self.assertEqual(check["evidence"][0]["line"], 9)
 
+    def test_typescript_wire_limit_ignores_inline_comments(self):
+        for suffix in ("", " // 1232", " /* 1232 */"):
+            with self.subTest(suffix=suffix):
+                source = "export const TX_SIZE_LIMIT = PACKET_DATA_SIZE;" + suffix
+                check = self.score_fixture({"src/constants.ts": source})["checks"]["wire_limit"]
+                self.assertEqual(check["points"], 20)
+                self.assertEqual(check["evidence"], [])
+
+    def test_javascript_wire_limit_ignores_comments_and_string_literals(self):
+        source = """
+const example = "MAX_TRANSACTION_SIZE 1232";
+const note = `transaction size 1232`;
+/*
+const PACKET_DATA_SIZE = 1232;
+*/
+"""
+        check = self.score_fixture({"src/limits.js": source})["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 20)
+        self.assertEqual(check["evidence"], [])
+
+    def test_executable_wire_limit_keeps_line_number_and_ignores_fake_support(self):
+        source = """const note = 'TransactionV2';
+/* sizes
+ */ const TX_SIZE_LIMIT = 1232; // MAX_V2_TRANSACTION_SIZE
+"""
+        check = self.score_fixture({"src/limits.ts": source})["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 0)
+        self.assertEqual(check["evidence"][0]["line"], 3)
+        self.assertIn("TX_SIZE_LIMIT = 1232", check["evidence"][0]["snippet"])
+
     def test_signature_match_ignores_unrelated_numbers_but_checks_late_evidence(self):
         source = "const signer: Signer = getSigner();\n" + "Ed25519Program.verify(data64, 64);\n" * 6
         before = self.score_fixture({"src/sign.ts": source})

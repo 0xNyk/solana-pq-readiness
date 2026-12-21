@@ -348,11 +348,16 @@ def rejects_directly(body: str) -> bool:
     return False
 
 
+def mask_non_code(text: str) -> str:
+    """Replace comments and quoted text with whitespace, keeping evidence line numbers."""
+    return NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
+
+
 def off_curve_rejections(text: str):
     """Require a negative curve test and a rejection in its own branch."""
     if "isOnCurve" not in text:
         return
-    code = NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
+    code = mask_non_code(text)
     for branch in re.finditer(r"\bif\s*\(", code):
         end = closing_delimiter(code, branch.end())
         condition = code[branch.end():end - 1]
@@ -417,12 +422,6 @@ def has_other_size_use(code):
         return True
     remaining = re.sub(r"\buse\s+[^;]+;|\bv1::MAX_TRANSACTION_SIZE\b", "", remaining)
     return bool(re.search(r"\bMAX_TRANSACTION_SIZE\b", remaining))
-
-
-def rust_wire_code(text):
-    """Mask non-executable wire evidence without changing source line numbers."""
-    code = NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
-    return mask_rust_test_blocks(code)
 
 
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
@@ -568,11 +567,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         except Exception:
             continue
         lines = text.split("\n")
+        is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         wire_lines = lines
-        if full_path.suffix == ".rs" and (
+        if is_js:
+            wire_lines = mask_non_code(text).split("\n")
+        elif full_path.suffix == ".rs" and (
             "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
         ):
-            code = rust_wire_code(text)
+            code = mask_rust_test_blocks(mask_non_code(text))
             wire_lines = code.split("\n")
             if "MAX_TRANSACTION_SIZE" in code:
                 crate = rust_source_root(rel)
@@ -581,7 +583,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     lno = code.count("\n", 0, switch.start("version")) + 1
                     size_switches[crate] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
                 other_size_use = other_size_use or has_other_size_use(code)
-        is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
 
         if not is_bn and len(on_curve_rejects) < 5:
@@ -593,7 +594,22 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         for i, line in enumerate(lines):
             lno = i + 1
             stripped = line.strip()
-            if not stripped or stripped.startswith("//") or stripped.startswith("*") or stripped.startswith("/*"):
+            skip_line = not stripped or stripped.startswith(("//", "*", "/*"))
+            if skip_line and not is_js:
+                continue
+
+            wire_line = wire_lines[i]
+            if re_wire_1232.search(wire_line):
+                if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
+                    fallback = None
+                    if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
+                        if not re_wire_1232.search(_RUST_LEGACY_LIMIT.sub("", wire_line)):
+                            fallback = rust_source_root(rel)
+                    wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
+            if len(wire_txv2_support) < 3 and re_wire_txv2.search(wire_line):
+                wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
+
+            if skip_line:
                 continue
 
             if re_ata_call.search(line):
@@ -612,17 +628,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            wire_line = wire_lines[i]
-            if re_wire_1232.search(wire_line):
-                if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
-                    fallback = None
-                    if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
-                        if not re_wire_1232.search(_RUST_LEGACY_LIMIT.sub("", wire_line)):
-                            fallback = rust_source_root(rel)
-                    wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
-            if re_wire_txv2.search(wire_line) and len(wire_txv2_support) < 3:
-                wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
-
             if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             if match := re_crypto_hard.search(line):

@@ -2,15 +2,15 @@
 
 - **Audit Date:** Dec 21, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 77
-- **Average Score:** 74.8 / 100
-- **Grades:** READY (40), PARTIAL (29), AT RISK (5), BROKEN (3)
+- **Average Score:** 75.1 / 100
+- **Grades:** READY (40), PARTIAL (30), AT RISK (4), BROKEN (3)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 12 | 62 | 3.9% | 19.5% |
-| TxV2 8 KB Wire Cap (vs 1,232 B) | 12 | 0 | 65 | 15.6% | 15.6% |
+| TxV2 8 KB Wire Cap (vs 1,232 B) | 11 | 0 | 66 | 14.3% | 14.3% |
 | Ed25519 vs PQ Crypto Coupling | 11 | 12 | 54 | 14.3% | 29.9% |
 | ComputeBudget vs TxV2 Header Config | 21 | 7 | 49 | 27.3% | 36.4% |
 | Web3.js v4 / Kit / ML-DSA Readiness | 15 | 39 | 23 | 19.5% | 70.1% |
@@ -31,7 +31,7 @@
 | SPL Stake Program | `solana-program/stake` (`978129b4`) | Core SDKs & Frameworks | 67 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Meteora DAMM v2 SDK | `MeteoraAg/damm-v2-sdk` (`8a4fd4f6`) | DEXs & Aggregators | 54 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Solflare Wallet SDK | `solflare-wallet/solflare-sdk` (`69a82c5d`) | Wallets, Infra & Core Baseline | 10 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
-| PQ Key Registry Program | `solana-program/pq-key-registry` (`2230e07d`) | Wallets, Infra & Core Baseline | 2 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| PQ Key Registry Program | `solana-program/pq-key-registry` (`2230e07d`) | Wallets, Infra & Core Baseline | 3 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Solana Pay | `solana-foundation/pay` (`e5782b1c`) | Wallets, Infra & Core Baseline | 1,816 | **90** | READY | PASS | PASS | PARTIAL | PASS | PASS |
 | Yellowstone gRPC | `rpcpool/yellowstone-grpc` (`1d86633e`) | Wallets, Infra & Core Baseline | 1,032 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Pinocchio | `anza-xyz/pinocchio` (`545b17ef`) | Core SDKs & Frameworks | 983 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
@@ -52,8 +52,8 @@
 | Tensor Marketplace | `tensor-foundation/marketplace` (`8be7f2c3`) | DEXs & Aggregators | 29 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | deBridge Solana SDK | `debridge-finance/debridge-solana-sdk` (`e442dd77`) | Multisigs, Oracles & Bridges | 8 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Agave Edgenet (PQ Baseline) | `apfitzge/agave` (`6f54b247`) | Wallets, Infra & Core Baseline | 4 | **90** | READY | PASS | PASS | PASS | PARTIAL | PASS |
-| Solana Wallet Adapter | `anza-xyz/wallet-adapter` (`36634161`) | Core SDKs & Frameworks | 2,035 | **80** | READY | PASS | PASS | PARTIAL | PASS | PARTIAL |
-| Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 328 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
+| Solana Wallet Adapter | `anza-xyz/wallet-adapter` (`36634161`) | Core SDKs & Frameworks | 2,036 | **80** | READY | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`08b89df3`) | DEXs & Aggregators | 316 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 312 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
@@ -76,8 +76,9 @@
 | Agave Block Production | `anza-xyz/agave-block-production` (`cfa33f36`) | Wallets, Infra & Core Baseline | 2 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | Anchor Framework | `otter-sec/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,175 | **60** | PARTIAL | PASS | PASS | PASS | FAIL | FAIL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`7adb7d47`) | Core SDKs & Frameworks | 2,780 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
-| Firedancer Validator | `firedancer-io/firedancer` (`4ffe3ebf`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
+| Firedancer Validator | `firedancer-io/firedancer` (`7574d6a9`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`f905808a`) | Core SDKs & Frameworks | 707 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
+| Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **60** | PARTIAL | PARTIAL | PASS | PASS | FAIL | PARTIAL |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 269 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 230 | **60** | PARTIAL | PARTIAL | PASS | PASS | FAIL | PARTIAL |
 | Streamflow SDK | `streamflow-finance/js-sdk` (`52898b21`) | Perps, Lending & Staking | 168 | **60** | PARTIAL | PARTIAL | PASS | PASS | PARTIAL | FAIL |
@@ -88,7 +89,6 @@
 | MagicBlock Ephemeral Rollups | `magicblock-labs/ephemeral-rollups-sdk` (`52a650b3`) | Wallets, Infra & Core Baseline | 24 | **60** | PARTIAL | PARTIAL | PASS | FAIL | PASS | PARTIAL |
 | Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **50** | PARTIAL | PARTIAL | PASS | PASS | FAIL | FAIL |
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **50** | PARTIAL | PARTIAL | PASS | PASS | FAIL | FAIL |
-| Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **40** | AT RISK | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **40** | AT RISK | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **40** | AT RISK | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Squads v4 | `Squads-Protocol/v4` (`8c41b259`) | Multisigs, Oracles & Bridges | 208 | **40** | AT RISK | PASS | FAIL | PASS | FAIL | FAIL |
