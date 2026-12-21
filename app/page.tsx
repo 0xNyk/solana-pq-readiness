@@ -92,6 +92,9 @@ function Intro() {
           <a className="quick-pill" href="#pq-storage">
             PQ Storage
           </a>
+          <a className="quick-pill" href="#tpu-operator-reqs">
+            TPU Operator Reqs
+          </a>
           <a className="quick-pill" href="#falcon512-bench">
             Falcon-512 vs ML-DSA-44
           </a>

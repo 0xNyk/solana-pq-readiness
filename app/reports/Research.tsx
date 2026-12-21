@@ -430,6 +430,152 @@ export default function Research() {
           </div>
         </div>
       </section>
+      <section
+        id="tpu-operator-reqs"
+        className="replay-section qd-section"
+        aria-labelledby="tpu-operator-heading"
+      >
+        <div className="replay-head">
+          <div>
+            <div className="sim-eyebrow">
+              Validator Operator Advisory · SIMD-0742 · agave-block-production #106
+            </div>
+            <h2 id="tpu-operator-heading">
+              8 KiB TPU Validator Operator Requirements
+            </h2>
+            <p className="sim-sub">
+              Raising TPU and TPU-forward QUIC stream caps from 4,096 B to 8,192 B
+              (SIMD-0742, PR #106) doubles validator receive-buffer and bandwidth
+              envelopes. Core review on Dec 21, 2026 confirmed the diff is
+              functionally ready to merge with{" "}
+              <code>MAX_EXPECTED_TRANSACTION_CHUNKS = 8</code> unchanged, with
+              three deployment requirements for operators ahead of feature
+              activation.
+            </p>
+          </div>
+          <a
+            className="replay-repo-btn"
+            href="https://github.com/anza-xyz/agave-block-production/pull/106#pullrequestreview-6438152023"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PR #106 review
+          </a>
+        </div>
+        <div className="replay-kpis">
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Allowable TPU Bandwidth</span>
+            <strong className="replay-kpi-val is-gold">~2x</strong>
+            <small>Doubled ingress ceiling once 8 KiB v1 txs activate</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Free RAM (Non-Leader)</span>
+            <strong className="replay-kpi-val is-red">~20 GB</strong>
+            <small>Up from ~10 GB (~2x TPU receive-buffer peak memory)</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">BAM / Relay Rollout</span>
+            <strong className="replay-kpi-val is-gold">Pre-FG</strong>
+            <small>Deploy before activation or large-tx streams drop</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">QUIC Chunk Prealloc</span>
+            <strong className="replay-kpi-val is-mint">8 chunks</strong>
+            <small>Merge as-is; trivial backport if bumped to 10-12</small>
+          </div>
+        </div>
+        <div className="qd-grid">
+          <div className="qd-card">
+            <h3>Pre-activation operator checklist</h3>
+            <div className="replay-table-wrap">
+              <table className="qd-table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>TPU bandwidth (~2x)</strong>
+                    </td>
+                    <td>
+                      8 KiB streams effectively double allowable TPU bandwidth.
+                      Validator docs and CHANGELOG updates are queued in a
+                      follow-up PR.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Spare RAM (~20 GB)</strong>
+                    </td>
+                    <td>
+                      TPU peak memory roughly doubles (~2x) because QUIC
+                      connections legitimately hold larger receive buffers. Keep
+                      ~20 GB of free RAM available at all times when not leader
+                      (up from ~10 GB).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>BAM / Jito nodes</strong>
+                    </td>
+                    <td>
+                      Deploy the 8 KiB stream-cap update on BAM nodes before the
+                      SIMD-0742 feature gate activates, or those nodes will kill
+                      connections sending large transactions.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="qd-card">
+            <h3>Chunk preallocation &amp; review receipts</h3>
+            <p className="qd-note">
+              In his Dec 21, 2026 review of{" "}
+              <a
+                href="https://github.com/anza-xyz/agave-block-production/pull/106#pullrequestreview-6438152023"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                anza-xyz/agave-block-production#106
+              </a>
+              , <code>alexpyattaev</code> noted that valid 8 KiB senders should
+              fit in the 8 preallocated chunks and later recommended{" "}
+              <a
+                href="https://github.com/anza-xyz/agave-block-production/pull/106#issuecomment-7913695834"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                merging into master as-is
+              </a>{" "}
+              with <code>MAX_EXPECTED_TRANSACTION_CHUNKS = 8</code>, observing
+              in production, and backporting a constant bump to 10 or 12 only if
+              needed.
+            </p>
+            <p className="qd-note">
+              Primary sources:{" "}
+              <a
+                href="https://github.com/anza-xyz/agave-block-production/pull/106#pullrequestreview-6438152023"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PR #106 review (Dec 21, 2026)
+              </a>{" "}
+              ·{" "}
+              <a
+                href="https://github.com/anza-xyz/agave-block-production/pull/106#issuecomment-7913695834"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                merge as-is comment (Dec 21, 2026)
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
