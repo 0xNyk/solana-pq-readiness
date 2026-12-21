@@ -6118,21 +6118,30 @@
       "title": "SIMD-0788: SHAKE256 Syscall",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "4197d41dd8c1b208cdcedf227f5db884e097d567",
+      "head_sha": "00cd731f11c38f6c364b41f2e838de805fc2190b",
+      "merge_sha": "4045eb3e6782f1eded376e28da350e90fd018013",
       "scope": "SIMDs",
       "created_at": "2026-12-21T08:03:20Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/788",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
@@ -6140,21 +6149,35 @@
       "title": "fix(web3js): allow PDA destinations for public SPL transfers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+      "head_sha": "7d714529ecbf29c6f09816b1cd6b69b97956e7c5",
+      "merge_sha": "a8fbb4d678f62eef817eb51fb90852120338baab",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T08:31:27Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/376",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+        "result_sha": "a8fbb4d678f62eef817eb51fb90852120338baab",
+        "before": 50,
+        "after": 50
+      }
     },
     {
       "repo": "Ellipsis-Labs/phoenix-sdk",
@@ -6162,21 +6185,35 @@
       "title": "fix: allow PDA owners in TypeScript trader token account helpers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+      "head_sha": "f8d7619a3162a61c4bc6c088433e04875944b635",
+      "merge_sha": "dc10da50044a7b6dd8ddb451189a2fd77b498cca",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T08:31:52Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Ellipsis-Labs/phoenix-sdk/pull/184",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+        "result_sha": "dc10da50044a7b6dd8ddb451189a2fd77b498cca",
+        "before": 70,
+        "after": 80
+      }
     },
     {
       "repo": "streamflow-finance/js-sdk",
@@ -6184,21 +6221,35 @@
       "title": "fix(launchpad): derive the default receiver with the selected token program",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+      "head_sha": "7ae6a3ea7a0c3ad4f64cd5c4046b13a3f0d8f071",
+      "merge_sha": "61c633e894e42b36f590692578a6b053a900af7e",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T08:31:06Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/streamflow-finance/js-sdk/pull/391",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+        "result_sha": "61c633e894e42b36f590692578a6b053a900af7e",
+        "before": 60,
+        "after": 70
+      }
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -6206,21 +6257,30 @@
       "title": "feat(sigverify): discard oversized transactions before verifying signatures",
       "author": "DSharifi",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "SIMD_0742_transaction_8kib_limit",
+      "base_sha": "173e07343e6df1c98834a8988b197fcd7ba7b4a0",
+      "head_sha": "1275077d7295a5d2ea1648c65313513d973a089c",
+      "merge_sha": "e83bbcecf6993462ba6e3f9d68956aae5d8d2daf",
       "scope": "Core Client",
       "created_at": "2026-12-02T23:53:04Z",
       "maintainers": {
         "reviewed": true,
+        "first_response_at": "2026-12-20T14:07:21Z",
         "last_response_at": "2026-12-21T15:25:59Z",
         "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-16T15:14:54Z",
         "last_response_at": "2026-12-21T15:25:59Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/105",
-      "days_open": 19
+      "days_open": 19,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -6228,21 +6288,30 @@
       "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "f529aa30dc96f338bf8ba5451e1cefaa339bdab0",
+      "merge_sha": "d7d0649d49949d6935df3b9159ccffc18e22b176",
       "scope": "SIMDs",
       "created_at": "2026-12-20T04:06:41Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -6250,21 +6319,30 @@
       "title": "SIMD 0772: Post Quantum Consensus Safety",
       "author": "AshwinSekar",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "57104715aeb8cccb499fe70890acb5722bf25614",
+      "head_sha": "2d40958ce17c733d52a230d374ba1961734c3844",
+      "merge_sha": "1b335577b0f8bc9c6c08db4b431bc32bfaa9e57c",
       "scope": "SIMDs",
       "created_at": "2026-12-16T22:08:09Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-16T22:29:09Z",
         "last_response_at": "2026-12-21T08:35:36Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
-      "days_open": 5
+      "days_open": 5,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "raydium-io/raydium-sdk-V2",
@@ -6272,21 +6350,35 @@
       "title": "fix(tx): migrate inline compute budgets to V1 message config",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "head_sha": "fc483db0d8c9272b2769648dc5c94e8edd0c5527",
+      "merge_sha": "4a3e4d17652db9491383e371833989e57f27582f",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:34:38Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-sdk-V2/pull/246",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+        "result_sha": "4a3e4d17652db9491383e371833989e57f27582f",
+        "before": 70,
+        "after": 70
+      }
     },
     {
       "repo": "pyth-network/pyth-crosschain",
@@ -6294,21 +6386,35 @@
       "title": "feat(xc-admin-cli): opt in to PDA recipients for token transfer proposals",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "head_sha": "0fff0d0751ab3df60262a0af07c78f2685be89a3",
+      "merge_sha": "2cfb61924a4cefc70fb25870ea7f5504e94a465e",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:05:48Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/pyth-network/pyth-crosschain/pull/4122",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+        "result_sha": "2cfb61924a4cefc70fb25870ea7f5504e94a465e",
+        "before": 40,
+        "after": 50
+      }
     },
     {
       "repo": "wormhole-foundation/wormhole-sdk-ts",
@@ -6316,21 +6422,35 @@
       "title": "fix: preserve Solana message versions and lookup tables when adding priority fees",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+      "head_sha": "b82a423966562966b5c81f7dab875e6293c5fe72",
+      "merge_sha": "b404446a1db6fcc711d11d3773dbc6df2f253620",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:38:26Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1060",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+        "result_sha": "b404446a1db6fcc711d11d3773dbc6df2f253620",
+        "before": 40,
+        "after": 50
+      }
     },
     {
       "repo": "Kamino-Finance/kliquidity-sdk",
@@ -6338,21 +6458,35 @@
       "title": "refactor: derive Raydium protocol positions with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+      "head_sha": "780bc2fbf48c64a2a0ae6119f3b318c2645bfe23",
+      "merge_sha": "72ed0d4744546fa465eb952c99c9db8c3595c171",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:26:29Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Kamino-Finance/kliquidity-sdk/pull/91",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+        "result_sha": "72ed0d4744546fa465eb952c99c9db8c3595c171",
+        "before": 70,
+        "after": 80
+      }
     },
     {
       "repo": "jup-ag/jupiter-quote-api-node",
@@ -6360,21 +6494,35 @@
       "title": "docs: add a tested Solana Kit adapter for Jupiter swap instructions",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+      "head_sha": "4c11993052ad6273061f37db3a30a30f182b2f2b",
+      "merge_sha": "107b92b06fb5478d8336ab0e3f1dfa8190595907",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:24:28Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/jup-ag/jupiter-quote-api-node/pull/101",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+        "result_sha": "107b92b06fb5478d8336ab0e3f1dfa8190595907",
+        "before": 90,
+        "after": 100
+      }
     },
     {
       "repo": "mrgnlabs/mrgn-ts",
@@ -6382,21 +6530,35 @@
       "title": "fix(mrgn-common): measure serialized transactions without double-counting signatures",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+      "head_sha": "358e62baeff07607385ace6b00700de9a19bd1ea",
+      "merge_sha": "16b591efd3eed3acac72ca0eca05f06b499577a0",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:12:37Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/mrgnlabs/mrgn-ts/pull/1142",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+        "result_sha": "16b591efd3eed3acac72ca0eca05f06b499577a0",
+        "before": 0,
+        "after": 20
+      }
     },
     {
       "repo": "Squads-Protocol/v4",
@@ -6404,21 +6566,35 @@
       "title": "fix(sdk): clamp remaining memo capacity at zero",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
+      "head_sha": "fad8f3af15a9c221940b7366a8594a167d7ab22d",
+      "merge_sha": "7a6199869ce0c2b1ca1d10845cf4fc7515a52d25",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:05:44Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Squads-Protocol/v4/pull/212",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
+        "result_sha": "7a6199869ce0c2b1ca1d10845cf4fc7515a52d25",
+        "before": 40,
+        "after": 60
+      }
     },
     {
       "repo": "Lightprotocol/light-protocol",
@@ -6426,21 +6602,35 @@
       "title": "fix(sdk): include the fee payer in batch size checks",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "head_sha": "cb3104db255bd096cc2b967f92324384900b3bbe",
+      "merge_sha": "4740473273d6d120fa41b1a9e581101149f864c6",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:15:19Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Lightprotocol/light-protocol/pull/2400",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+        "result_sha": "4740473273d6d120fa41b1a9e581101149f864c6",
+        "before": 40,
+        "after": 60
+      }
     },
     {
       "repo": "blueshift-gg/solana-falcon512",
@@ -6448,21 +6638,30 @@
       "title": "docs,tests,ci: clarify Falcon v1.2 vs FN-DSA, add SBF CU length sweep, pin CI actions",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "0ee114f669c08bbaa37a607eb596db0214bd762f",
+      "head_sha": "7cc5036db035449d3a23bb5066885fffdb7dac0c",
+      "merge_sha": "5414693aee24aecface8654a87411f2054cf1f96",
       "scope": "Core PQ Program",
       "created_at": "2026-12-21T07:39:18Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blueshift-gg/solana-falcon512/pull/12",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "anza-xyz/kit",
@@ -6470,21 +6669,30 @@
       "title": "feat(rpc-types,rpc-api): add TxV2 transactionId, block ids mode, and structured signatures",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "7307b8118663994a4933a048247e7e7fd4a6ea80",
+      "merge_sha": "0b218beef20f6ebdb5192cfbc7736ea5a1b5aeb8",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T13:46:05Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2298",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -6492,21 +6700,30 @@
       "title": "fix(transaction-confirmation): accept TransactionId alongside Signature in confirmation strategies and waiters",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "8f16a2ecc4c43e2ffcf46b247b1d003cbcc38eb5",
+      "merge_sha": "dcdff15a3311b3126b40785a62b3ddd94ba0d5e8",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T14:16:36Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2299",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -6514,21 +6731,30 @@
       "title": "feat(tpu): accept 8 KiB v1 transactions on TPU and TPU-forward",
       "author": "DSharifi",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "SIMD_0742_transaction_8kib_limit",
+      "base_sha": "1b1f641744f6b42e8195c5f10f3bdf1e3daaa18c",
+      "head_sha": "e7afe9bdd312675c2b277a1534695117c989aa35",
+      "merge_sha": "0d6ffb233eb4a11e700d630d300f2342cb28a815",
       "scope": "Core Client",
       "created_at": "2026-12-02T23:53:17Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-03T18:04:08Z",
         "last_response_at": "2026-12-21T14:23:27Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/106",
-      "days_open": 19
+      "days_open": 19,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "raydium-io/raydium-clmm",
@@ -6536,21 +6762,35 @@
       "title": "feat(client): support V1 transactions for swaps and opening positions",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+      "head_sha": "481312ad8e87a170645839be575f8a998de7d690",
+      "merge_sha": "a0964d439a6b6f59a5d4d30c5754b0c172de0252",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T11:45:08Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-clmm/pull/206",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+        "result_sha": "a0964d439a6b6f59a5d4d30c5754b0c172de0252",
+        "before": 70,
+        "after": 90
+      }
     },
     {
       "repo": "solana-program/token-2022",
@@ -6558,21 +6798,35 @@
       "title": "feat(rust-legacy): support opt-in V1 token transactions",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+      "head_sha": "771d666acd612353dd6b6de3fa18f33245338b10",
+      "merge_sha": "28564ff70f580eb804c8daf9e3106d86523d6bbf",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T11:31:47Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-program/token-2022/pull/1712",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+        "result_sha": "28564ff70f580eb804c8daf9e3106d86523d6bbf",
+        "before": 50,
+        "after": 70
+      }
     },
     {
       "repo": "blueshift-gg/vector-falcon512",
@@ -6580,21 +6834,30 @@
       "title": "test: enforce Verify + Advance CU ceiling regression check",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "88cf2cae6bd0d7dd2c577fda9eb3a4e1cfc86547",
+      "head_sha": "8225cc36c1e041d685d8356c0e0c8641a7eabd68",
+      "merge_sha": "083c4978219917f6511ebb028ee93b2672313765",
       "scope": "Core PQ Program",
       "created_at": "2026-12-21T13:13:20Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blueshift-gg/vector-falcon512/pull/7",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "blueshift-gg/vector-mayo2",
@@ -6602,21 +6865,30 @@
       "title": "test: enforce Verify + Advance and registration CU ceilings",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "60b262badd17905ee96c667e835c3247210a6c4a",
+      "head_sha": "9b54fbc12c2b7ed8c63dd72ef4ced2ed4b8de214",
+      "merge_sha": "1d6b21912f305421757ef796f464a4e921139522",
       "scope": "Core PQ Program",
       "created_at": "2026-12-21T13:13:53Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blueshift-gg/vector-mayo2/pull/7",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "anza-xyz/kit",
@@ -6624,21 +6896,30 @@
       "title": "Validate typed signer public key length and signature bump range",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "4b1221d4a5d3482a7a73fd4258b3bd88a291bf62",
+      "merge_sha": "b253aff749261236af1dd35c0ac378a25aae42e0",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T11:33:49Z",
       "maintainers": {
         "reviewed": true,
+        "first_response_at": "2026-12-21T11:22:27Z",
         "last_response_at": "2026-12-21T11:23:34Z",
         "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-21T11:22:27Z",
         "last_response_at": "2026-12-21T11:25:08Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2295",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "pyth-network/pyth-crosschain",
@@ -6646,21 +6927,35 @@
       "title": "feat(solana-utils): make TransactionBuilder maxTransactionSize configurable",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "head_sha": "b461e1f9b5f1e28b2970485ae707b158cba14e96",
+      "merge_sha": "e7a0d92ab29cef76157085ee272232994a223419",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T17:45:47Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/pyth-network/pyth-crosschain/pull/4120",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+        "result_sha": "e7a0d92ab29cef76157085ee272232994a223419",
+        "before": 40,
+        "after": 40
+      }
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -6668,21 +6963,35 @@
       "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
       "author": "zz-sol",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+      "head_sha": "e0ca47d40f2e3b7ad45c3087a50cc4f2e4b47fea",
+      "merge_sha": "3924e7aca85e5db8db87d07531e6fab914157b4a",
       "scope": "Core PQ Program",
       "created_at": "2026-12-18T20:16:16Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": "2026-12-19T21:53:30Z",
         "last_response_at": "2026-12-20T11:40:24Z",
         "days_since_response": 1
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-program/pq-key-registry/pull/67",
-      "days_open": 3
+      "days_open": 3,
+      "impact": {
+        "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+        "result_sha": "3924e7aca85e5db8db87d07531e6fab914157b4a",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -6690,21 +6999,30 @@
       "title": "registry-cli: Run the CLI tests on solana-test-validator",
       "author": "ktsourdi",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+      "head_sha": "5ea60bcb3278f0613d4b0011b5fcc72538e8b55a",
+      "merge_sha": null,
       "scope": "Core PQ Program",
       "created_at": "2026-12-16T16:21:01Z",
       "maintainers": {
-        "reviewed": false,
-        "last_response_at": "2026-12-20T15:22:08Z",
-        "days_since_response": 1
+        "reviewed": true,
+        "first_response_at": "2026-12-20T15:22:08Z",
+        "last_response_at": "2026-12-21T17:59:30Z",
+        "days_since_response": 0
       },
       "all_respondents": {
-        "reviewed": false,
-        "last_response_at": "2026-12-20T15:22:08Z",
-        "days_since_response": 1
+        "reviewed": true,
+        "first_response_at": "2026-12-20T15:22:08Z",
+        "last_response_at": "2026-12-21T17:59:30Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-program/pq-key-registry/pull/65",
-      "days_open": 5
+      "days_open": 5,
+      "impact_reason": "No merge commit available"
     },
     {
       "repo": "anza-xyz/kit",
@@ -6712,21 +7030,30 @@
       "title": "fix(transactions): treat zeroed ML-DSA-44 typed signatures as unsigned",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "aeb407de6cd121e2d40b444ec8cc6441d0776afe",
+      "merge_sha": "291ffe4f7a85212571f9f067afc70875c14bafdd",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T17:42:49Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2303",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "otter-sec/anchor",
@@ -6734,21 +7061,35 @@
       "title": "ts: add SIMD-0759 TxV2 serialization utilities and off-curve PQ ATA helper",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "head_sha": "42e85f8060fadda880ed3c5ff28fa39626928702",
+      "merge_sha": "64121cd73e1d60abc0d1bd62f1be6946f6fbedd1",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T04:11:21Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/otter-sec/anchor/pull/5453",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+        "result_sha": "64121cd73e1d60abc0d1bd62f1be6946f6fbedd1",
+        "before": 60,
+        "after": 80
+      }
     },
     {
       "repo": "marinade-finance/marinade-ts-sdk",
@@ -6756,21 +7097,35 @@
       "title": "feat!: derive Marinade state addresses asynchronously with Solana Kit",
       "author": "0xNyk",
       "status": "DRAFT",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+      "head_sha": "0411cc21f67d63105527454444248f5e54ed112e",
+      "merge_sha": "da76f62633a8a991c06bd5934708ad663a60baee",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T17:23:43Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/marinade-finance/marinade-ts-sdk/pull/121",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+        "result_sha": "da76f62633a8a991c06bd5934708ad663a60baee",
+        "before": 80,
+        "after": 100
+      }
     },
     {
       "repo": "anza-xyz/wallet-standard",
@@ -6778,21 +7133,35 @@
       "title": "feat(util): derive canonical wallet account fields for ML-DSA-44",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "head_sha": "2229a72ff50126090f954439632bef535e09f3e8",
+      "merge_sha": "8873cc1fe1e1cf1e6d5993115cc4dcb8c2655db3",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T15:49:45Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/wallet-standard/pull/105",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+        "result_sha": "8873cc1fe1e1cf1e6d5993115cc4dcb8c2655db3",
+        "before": 70,
+        "after": 100
+      }
     },
     {
       "repo": "raydium-io/raydium-sdk-V2",
@@ -6800,21 +7169,35 @@
       "title": "fix(tx): validate and encode compute budgets with the Solana Kit client",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "head_sha": "5cdbdc1e7cd5b6df7eddc5d328153fcdc37f7a64",
+      "merge_sha": "4b489a2821420256f3ec1435ea8bb98dc8023481",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T14:48:30Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-sdk-V2/pull/247",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+        "result_sha": "4b489a2821420256f3ec1435ea8bb98dc8023481",
+        "before": 70,
+        "after": 90
+      }
     },
     {
       "repo": "anza-xyz/wallet-adapter",
@@ -6822,21 +7205,35 @@
       "title": "refactor(unsafe-burner): sign messages and transactions with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "3663416165b9a1af734c451e588b40cacd7091c1",
+      "head_sha": "a2745f46b462adeb3d38766d44ff07957fb33734",
+      "merge_sha": "e71a3aa16ce2ed25aecf79389afe1b211fd6be34",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T14:38:01Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/wallet-adapter/pull/1169",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "3663416165b9a1af734c451e588b40cacd7091c1",
+        "result_sha": "e71a3aa16ce2ed25aecf79389afe1b211fd6be34",
+        "before": 80,
+        "after": 100
+      }
     },
     {
       "repo": "mrgnlabs/mrgn-ts",
@@ -6844,21 +7241,35 @@
       "title": "refactor(mrgn-utils): verify wallet messages with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+      "head_sha": "29884fca8ef21cfc0b533fac1c2f63257c317083",
+      "merge_sha": "0cf6c10d5b48479729a6d491cc4cf6e675426d53",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T14:36:26Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/mrgnlabs/mrgn-ts/pull/1145",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+        "result_sha": "0cf6c10d5b48479729a6d491cc4cf6e675426d53",
+        "before": 0,
+        "after": 20
+      }
     },
     {
       "repo": "blockworks-foundation/mango-v4",
@@ -6866,21 +7277,35 @@
       "title": "feat(client)!: build unsigned V1 messages with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "dev",
+      "base_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "head_sha": "5e606784acb798f55edc539f695852b2ae59ab06",
+      "merge_sha": "80425831097d9c19dfc3bd2e39f1109629eca7f1",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T14:13:17Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blockworks-foundation/mango-v4/pull/1021",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+        "result_sha": "80425831097d9c19dfc3bd2e39f1109629eca7f1",
+        "before": 60,
+        "after": 90
+      }
     },
     {
       "repo": "Lightprotocol/light-protocol",
@@ -6888,21 +7313,35 @@
       "title": "feat(sdk): build unsigned Solana V1 messages in stateless.js",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "head_sha": "d404e0ca01279f5c7f64657e2a3c270a4c1f1e3b",
+      "merge_sha": "3e146a135740a548a5840dc806f300716016ffaf",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T14:12:52Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Lightprotocol/light-protocol/pull/2401",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+        "result_sha": "3e146a135740a548a5840dc806f300716016ffaf",
+        "before": 40,
+        "after": 60
+      }
     },
     {
       "repo": "orca-so/whirlpools",
@@ -6910,21 +7349,35 @@
       "title": "feat(common): append legacy builder instructions to native Kit V1 messages",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "head_sha": "27d19fd74814d173a60a65e83d9aaa88f8e46739",
+      "merge_sha": "23480bc77a3804d007bad0b8ac8167d9c4504b6c",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:18:16Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/orca-so/whirlpools/pull/1456",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+        "result_sha": "23480bc77a3804d007bad0b8ac8167d9c4504b6c",
+        "before": 40,
+        "after": 60
+      }
     },
     {
       "repo": "Squads-Protocol/v4",
@@ -6932,21 +7385,35 @@
       "title": "feat(sdk): support native V1 vault execution through an optional Kit entry",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
+      "head_sha": "0ab982855db7a868ddda8fe06c5d4c7ef3a68181",
+      "merge_sha": "6d671d005154e1df87c088cbaa1a757a26a36464",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:16:29Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Squads-Protocol/v4/pull/213",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
+        "result_sha": "6d671d005154e1df87c088cbaa1a757a26a36464",
+        "before": 40,
+        "after": 70
+      }
     },
     {
       "repo": "blockworks-foundation/mango-v4",
@@ -6954,21 +7421,35 @@
       "title": "refactor(client)!: derive Serum and token addresses with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "dev",
+      "base_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "head_sha": "a16e1489872895cbdee4503c6bc7a72e076b7509",
+      "merge_sha": "c47100b61ea85344b45808d247ddfe7a7028fdb2",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:12:59Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blockworks-foundation/mango-v4/pull/1020",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+        "result_sha": "c47100b61ea85344b45808d247ddfe7a7028fdb2",
+        "before": 60,
+        "after": 80
+      }
     },
     {
       "repo": "pyth-network/pyth-crosschain",
@@ -6976,21 +7457,35 @@
       "title": "feat(solana-utils): build unsigned V1 messages with native priority fees",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "head_sha": "2dee997f8d27547995f418ed3790769c4628a11c",
+      "merge_sha": "a1a98571f925c612a96c7bd0a26f10833d12ebbc",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:11:20Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/pyth-network/pyth-crosschain/pull/4123",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+        "result_sha": "a1a98571f925c612a96c7bd0a26f10833d12ebbc",
+        "before": 40,
+        "after": 70
+      }
     },
     {
       "repo": "wormhole-foundation/wormhole-sdk-ts",
@@ -6998,21 +7493,35 @@
       "title": "feat(solana): prepare unsigned Wormhole steps as Kit V1 messages",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+      "head_sha": "5f25a1857af349b7c7f77537b97076ec2a61f4f8",
+      "merge_sha": "2664d270492c4c5150a925bc0909355de4e1e356",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:03:17Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1062",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+        "result_sha": "2664d270492c4c5150a925bc0909355de4e1e356",
+        "before": 40,
+        "after": 70
+      }
     },
     {
       "repo": "openbook-dex/openbook-v2",
@@ -7020,21 +7529,35 @@
       "title": "feat(ts-client)!: derive market and order addresses with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "f3e17421e675b083b584867594bf3cf4f675d156",
+      "head_sha": "9c156ec6dbb12b904e6d6f46f0731c168cdef709",
+      "merge_sha": "4a88aa4e4abb85277e63f6284762b47f8281c9ef",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:02:37Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/openbook-dex/openbook-v2/pull/299",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "f3e17421e675b083b584867594bf3cf4f675d156",
+        "result_sha": "4a88aa4e4abb85277e63f6284762b47f8281c9ef",
+        "before": 70,
+        "after": 90
+      }
     },
     {
       "repo": "solayer-labs/solayer-cli",
@@ -7042,21 +7565,35 @@
       "title": "feat(cli): support V1 transactions for sUSD withdrawal and endoAVS creation",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+      "head_sha": "087da9245900ac3288490d9e52246c60cb95803c",
+      "merge_sha": "a9f15928ed8c8f919d1217979c0f9ece99a59deb",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:01:45Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solayer-labs/solayer-cli/pull/17",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+        "result_sha": "a9f15928ed8c8f919d1217979c0f9ece99a59deb",
+        "before": 50,
+        "after": 80
+      }
     },
     {
       "repo": "mrgnlabs/mrgn-ts",
@@ -7064,21 +7601,35 @@
       "title": "feat(mrgn-common): convert unsigned marginfi transactions to Kit V1 messages",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+      "head_sha": "1e367738424f54a3bfa078b4b6ae478b6125f5d2",
+      "merge_sha": "6504d35491680851276e52ca7a50632077d9e1dc",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:58:34Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/mrgnlabs/mrgn-ts/pull/1144",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+        "result_sha": "6504d35491680851276e52ca7a50632077d9e1dc",
+        "before": 0,
+        "after": 30
+      }
     },
     {
       "repo": "mayan-finance/swap-sdk",
@@ -7086,21 +7637,35 @@
       "title": "feat(solana): build unsigned V1 swap messages with a priority fee cap",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+      "head_sha": "1bee2f6d3ed8981edc5a3b2a28e4aa116ab15c37",
+      "merge_sha": "9cce4d877322463fd0c56ea1b7f452875343bec0",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:58:22Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/mayan-finance/swap-sdk/pull/85",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+        "result_sha": "9cce4d877322463fd0c56ea1b7f452875343bec0",
+        "before": 40,
+        "after": 70
+      }
     },
     {
       "repo": "streamflow-finance/js-sdk",
@@ -7108,21 +7673,35 @@
       "title": "feat(common): build unsigned Kit V1 messages from prepared instructions",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+      "head_sha": "689f56694f0fe38b8e2dede9e2b8f9d76411d64e",
+      "merge_sha": "63b4674a21d1d829428478088b96ad0a9f525c50",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:44:11Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/streamflow-finance/js-sdk/pull/392",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+        "result_sha": "63b4674a21d1d829428478088b96ad0a9f525c50",
+        "before": 60,
+        "after": 80
+      }
     },
     {
       "repo": "solendprotocol/solana-program-library",
@@ -7130,21 +7709,35 @@
       "title": "feat(cli): support opt-in V1 transactions for liquidation and reserve updates",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "mainnet",
+      "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+      "head_sha": "f24c6d88f5d7ec9b2dcf03dfc08890fec5c917a5",
+      "merge_sha": "7035e64382bb126686634607efce0eaed7a79e41",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:38:35Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solendprotocol/solana-program-library/pull/226",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+        "result_sha": "7035e64382bb126686634607efce0eaed7a79e41",
+        "before": 70,
+        "after": 90
+      }
     },
     {
       "repo": "0dotxyz/marginfi-v2",
@@ -7152,21 +7745,35 @@
       "title": "feat(p0): support opt-in V1 transaction limits and priority fees",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
+      "head_sha": "8421ea3e8d48f22a72efffdddb0aeb677f395ad8",
+      "merge_sha": "16bf66fc40a155983c098e7c5d6857f4dc2817e1",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:24:55Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/0dotxyz/marginfi-v2/pull/798",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
+        "result_sha": "16bf66fc40a155983c098e7c5d6857f4dc2817e1",
+        "before": 80,
+        "after": 100
+      }
     },
     {
       "repo": "solayer-labs/solayer-cli",
@@ -7174,21 +7781,35 @@
       "title": "refactor: derive sUSD and endoAVS addresses with Solana Kit",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+      "head_sha": "50a18f265119c6fe0d80852bc8dd9c3067fab829",
+      "merge_sha": "a9a4043b255c32bae04dd2072929ddad3da59fe0",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T12:10:26Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solayer-labs/solayer-cli/pull/16",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+        "result_sha": "a9a4043b255c32bae04dd2072929ddad3da59fe0",
+        "before": 50,
+        "after": 70
+      }
     },
     {
       "repo": "marinade-finance/marinade-ts-sdk",
@@ -7196,21 +7817,35 @@
       "title": "feat: accept base58 addresses in canonical stake helpers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+      "head_sha": "b5f5faaff9880b22ae2eabd6d323b5c07e08baa0",
+      "merge_sha": "49eee6fcd76f3d550f3668b1c1cbfc3b130df934",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T10:34:32Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/marinade-finance/marinade-ts-sdk/pull/120",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+        "result_sha": "49eee6fcd76f3d550f3668b1c1cbfc3b130df934",
+        "before": 80,
+        "after": 80
+      }
     },
     {
       "repo": "anza-xyz/kit",
@@ -7218,21 +7853,30 @@
       "title": "fix(transaction-messages): omit priorityFeeLamports 0n from v1/v2 config mask and values",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "7bf23e05a54811a286b32b1b9d203d4347af092f",
+      "merge_sha": "c8af628170ab0afa3997a766cf36376ee0cb1eb8",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T18:22:53Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2304",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7240,21 +7884,30 @@
       "title": "feat(transactions): fix encodeTypedSignature FIPS 204 context JSDoc and add signer-address binding check",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "a0193185438b43bc4e34b949198b9c55a09c2132",
+      "merge_sha": "10cdfd8fd54bbc261b46795417840cf6191fdfe5",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T17:40:51Z",
       "maintainers": {
         "reviewed": true,
+        "first_response_at": "2026-12-21T11:35:53Z",
         "last_response_at": "2026-12-21T11:40:43Z",
         "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-21T11:35:53Z",
         "last_response_at": "2026-12-21T11:40:43Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2302",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7262,21 +7915,30 @@
       "title": "fix(transaction-messages): reject ComputeBudgetProgram instructions on v1 and v2 messages",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "cbbb81697339f8dbaab8d45ffa069ba8664503c0",
+      "merge_sha": "598446b6c6d09317de9b33c96f6eef9fe71506db",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T16:08:40Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2301",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7284,21 +7946,30 @@
       "title": "Validate priorityFeeLamports and loadedAccountsDataSizeLimit in transaction message helpers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "59244451327c732974dbd16e7d13ed7349579273",
+      "merge_sha": "bd1cd03a33761686e6698f31aa1c9e03733042d9",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T15:46:06Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2300",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7306,21 +7977,30 @@
       "title": "fix(transactions): reject non-64-byte signatures in legacy, v0 and v1 signature encoders",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "337e5d33f24c424ac5ce55efb74080a98ca7b1a0",
+      "merge_sha": "30dbaea555ac708423da5e391d1405c1edd9ad70",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T12:16:11Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": "2026-12-21T10:58:10Z",
         "last_response_at": "2026-12-21T10:58:35Z",
         "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": true,
+        "first_response_at": "2026-12-21T10:58:10Z",
         "last_response_at": "2026-12-21T10:59:46Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2297",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7328,21 +8008,30 @@
       "title": "Reject unknown bits in v1 and v2 transaction config masks",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "fd6e477eac639bb45e2341f8262bd684d73e954f",
+      "merge_sha": "475a94ff1d2286d4d9adf424878c7b69ce880c09",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T12:07:29Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2296",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -7350,21 +8039,174 @@
       "title": "Throw on unsupported v1/v2 messages in compute unit price helpers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "3883a49a13b49f961ab1e5a7486ca5d8d9dc764c",
+      "merge_sha": "e7398852d65e3d4898bc35f46fa0fe15e7806d36",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T10:25:37Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/kit/pull/2292",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Targets a different branch"
+    },
+    {
+      "repo": "magicblock-labs/ephemeral-rollups-sdk",
+      "number": 378,
+      "title": "feat(web3js): support PDA token authorities for CPI",
+      "author": "0xNyk",
+      "status": "DRAFT",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+      "head_sha": "3c46eb17f7758744fe8d621e97fb410cb7e109b7",
+      "merge_sha": "6c3792228125f1278ba878790181292fa168e335",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-21T17:48:52Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/378",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+        "result_sha": "6c3792228125f1278ba878790181292fa168e335",
+        "before": 50,
+        "after": 70
+      }
+    },
+    {
+      "repo": "mayan-finance/swap-sdk",
+      "number": 84,
+      "title": "feat(solana): build extra instruction quote hints from Kit instructions",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+      "head_sha": "765a81eb107488a197d0e8a9685a0ee7c4346f29",
+      "merge_sha": "c8e664cdad21a77eae8fd7e2619aa74d02f7504c",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-21T11:18:49Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/mayan-finance/swap-sdk/pull/84",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+        "result_sha": "c8e664cdad21a77eae8fd7e2619aa74d02f7504c",
+        "before": 40,
+        "after": 50
+      }
+    },
+    {
+      "repo": "rpcpool/yellowstone-grpc",
+      "number": 969,
+      "title": "feat(nodejs): convert full account updates for Solana Kit decoders",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "head_sha": "baeee21cd937b15ba0d1bf26e24462795900d7e9",
+      "merge_sha": "a2fa2d6a20e4e5261660e0a0a1942c9579af0cc9",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-21T11:16:11Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/rpcpool/yellowstone-grpc/pull/969",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+        "result_sha": "a2fa2d6a20e4e5261660e0a0a1942c9579af0cc9",
+        "before": 90,
+        "after": 100
+      }
+    },
+    {
+      "repo": "Kamino-Finance/klend-sdk",
+      "number": 17,
+      "title": "fix: derive user lookup table accounts with the reserve token program",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+      "head_sha": "13303048f033865915b0c01edf38f0db574b172f",
+      "merge_sha": "dff0f0ddb49e7e0f6061728cc6fb2747ebad882e",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-21T14:22:33Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Kamino-Finance/klend-sdk/pull/17",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+        "result_sha": "dff0f0ddb49e7e0f6061728cc6fb2747ebad882e",
+        "before": 70,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7372,21 +8214,35 @@
       "title": "feat(pq): implement Q-Day cutover feature gates and two-stage recovery sigverify",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "67f27510dd6f08ab08d072f39ae27d48f16e57ab",
+      "merge_sha": "da5c4c711d21e47f30c31f500a83117c2e2c4da9",
       "scope": "Core Client",
       "created_at": "2026-12-20T04:07:37Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/apfitzge/agave/pull/23",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "da5c4c711d21e47f30c31f500a83117c2e2c4da9",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7394,21 +8250,35 @@
       "title": "feat(pq): add witness-byte cost accounting, byte-weighted fees, and prunable witness plane",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "bb49249413375707a7c8d1a55e782296b3a28905",
+      "merge_sha": "bf8a7dfe809a53899837875ca14215980c618910",
       "scope": "Core Client",
       "created_at": "2026-12-20T04:07:32Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/apfitzge/agave/pull/22",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "bf8a7dfe809a53899837875ca14215980c618910",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -7416,21 +8286,30 @@
       "title": "SIMD-0784: Increase TxV1/TxV2 Size Limit to 12288 Bytes",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "10cc08de631b77509563b59044bed2d4aee43403",
+      "merge_sha": "d184ea843d067d24a89aeec76851fa2f66230b0a",
       "scope": "SIMDs",
       "created_at": "2026-12-20T16:35:25Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/784",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -7438,21 +8317,30 @@
       "title": "SIMD-0781: PQ Witness Separation and Byte-Weighted Fees",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "a581f283cb9593aca26ec1dc51bb6d53e6206ea3",
+      "merge_sha": "2cfaf5dced5448dc1c1c590e0e62b9d2f047c51b",
       "scope": "SIMDs",
       "created_at": "2026-12-20T04:06:13Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "solana-program/token-2022",
@@ -7460,21 +8348,35 @@
       "title": "fix(js-legacy): accept allowOwnerOffCurve in createAccount, createWrappedNativeAccount, and recoverNested",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+      "head_sha": "c263e9d139db111dd9c744d8895d95828abec2a5",
+      "merge_sha": "94b40a9e5bd14dcbf57908d17ca6b8606260f100",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T00:24:18Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/solana-program/token-2022/pull/1710",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+        "result_sha": "94b40a9e5bd14dcbf57908d17ca6b8606260f100",
+        "before": 50,
+        "after": 50
+      }
     },
     {
       "repo": "orca-so/whirlpools",
@@ -7482,21 +8384,35 @@
       "title": "fix(common): forward allowPDAOwnerAddress to WSOL ATA derivation",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "head_sha": "a87923f08a4c9f6af8f80c9c92f63b4ae751b74c",
+      "merge_sha": "afb23ee950c13417a812d375f5eea4bce5549802",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T00:24:13Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/orca-so/whirlpools/pull/1453",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+        "result_sha": "afb23ee950c13417a812d375f5eea4bce5549802",
+        "before": 40,
+        "after": 40
+      }
     },
     {
       "repo": "anza-xyz/wallet-standard",
@@ -7504,21 +8420,35 @@
       "title": "feat(features): add SIMD-0759 TxV2, solana:signTypedTransaction, and ML-DSA-44 types",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "head_sha": "2f08614d6ec4279a6e1a94714892d1c45a160872",
+      "merge_sha": "865e5949eab54ab7f9d92734d2765f11ba508613",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T04:10:04Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-20",
       "url": "https://github.com/anza-xyz/wallet-standard/pull/103",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+        "result_sha": "865e5949eab54ab7f9d92734d2765f11ba508613",
+        "before": 70,
+        "after": 70
+      }
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -7526,21 +8456,30 @@
       "title": "feat(txv2)",
       "author": "apfitzge",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "postquantum_transactions",
+      "base_sha": "429b5d6c2b82fb8678fc6f225f0887796b385377",
+      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "merge_sha": "7dce458ef32edefe80db5f41d8965656fa0cb1ca",
       "scope": "Core Client",
       "created_at": "2026-12-16T21:55:48Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": "2026-12-18T08:50:33Z",
         "last_response_at": "2026-12-18T08:50:33Z",
         "days_since_response": 3
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": "2026-12-18T08:50:33Z",
         "last_response_at": "2026-12-19T11:47:52Z",
         "days_since_response": 2
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/131",
-      "days_open": 5
+      "days_open": 5,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "apfitzge/agave",
@@ -7548,21 +8487,35 @@
       "title": "perf(sigverify): cache pre-expanded ML-DSA-44 verifying keys in sharded LRU",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "bc36e3aac02ef5ee8033f07605f17175ad13fbde",
+      "merge_sha": "ceaee07a595156933d2dc95e0b3aa34029f61637",
       "scope": "Core Client",
       "created_at": "2026-12-19T19:52:35Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/21",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "ceaee07a595156933d2dc95e0b3aa34029f61637",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -7570,21 +8523,30 @@
       "title": "formal verification",
       "author": "zz-sol",
       "status": "DRAFT",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+      "head_sha": "5c6ebfc3334043b87e6f7daed30d5ea457318088",
+      "merge_sha": null,
       "scope": "Core PQ Program",
       "created_at": "2026-12-19T15:34:35Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/solana-program/pq-key-registry/pull/69",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "No merge commit available"
     },
     {
       "repo": "Lightprotocol/light-protocol",
@@ -7592,21 +8554,35 @@
       "title": "fix(compressed-token): allow off-curve owners in v3 account interface and load-ata helpers",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "head_sha": "3db5c654a56d20d2f9f497308b174ef0ac5c4212",
+      "merge_sha": "cfe8e721918e1c3964781199881f88de993d6a03",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T22:58:04Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/Lightprotocol/light-protocol/pull/2399",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+        "result_sha": "cfe8e721918e1c3964781199881f88de993d6a03",
+        "before": 40,
+        "after": 40
+      }
     },
     {
       "repo": "wormhole-foundation/wormhole-sdk-ts",
@@ -7614,21 +8590,35 @@
       "title": "fix(solana): allow off-curve owners in SPL ATA derivations",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+      "head_sha": "b9d300fb96ddc5728db7fee98d146785fae8fa0b",
+      "merge_sha": "34f0aceba2d199e78766e0cd519c65e34dfa01e1",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T22:58:11Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1059",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+        "result_sha": "34f0aceba2d199e78766e0cd519c65e34dfa01e1",
+        "before": 40,
+        "after": 50
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7636,21 +8626,35 @@
       "title": "fix(transaction-status): emit V2 hex txid instead of raw signatures in accounts mode",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "1c9e15f9093d2d4f9dbc0d45ef7ca74e37500daf",
+      "merge_sha": "725416a57e61d12c23601ce5189e6029bcbc3aea",
       "scope": "Core Client",
       "created_at": "2026-12-19T16:08:38Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/19",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "725416a57e61d12c23601ce5189e6029bcbc3aea",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7658,21 +8662,35 @@
       "title": "fix(transaction-status): show v2 transaction IDs in getBlock signatures mode",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "20596eba44ae39ce3aadfdb71b208577b254dada",
+      "merge_sha": "0a4ed51034b6f38b1dc509505333823ef3384a29",
       "scope": "Core Client",
       "created_at": "2026-12-19T15:46:14Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/18",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "0a4ed51034b6f38b1dc509505333823ef3384a29",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7680,21 +8698,35 @@
       "title": "fix(cli): parse hex V2 transaction IDs in confirm and transaction-history",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "d89a5cc611fdb4787040aa50975a0ba07241cdc8",
+      "merge_sha": "766690bfa1ee237d739928dc9938632804087e01",
       "scope": "Core Client",
       "created_at": "2026-12-19T14:16:41Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/17",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "766690bfa1ee237d739928dc9938632804087e01",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7702,21 +8734,35 @@
       "title": "fix(rpc): enforce bank transaction version and size limits in getFeeForMessage",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "572760912b3c4fc212961ca0a67a9f4c76b67d17",
+      "merge_sha": "4b5cb2c96d6ee58399251dc0be8d118b04472e34",
       "scope": "Core Client",
       "created_at": "2026-12-19T13:36:05Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/16",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "4b5cb2c96d6ee58399251dc0be8d118b04472e34",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7724,21 +8770,35 @@
       "title": "fix(rpc-client,pubsub-client): parse hex txids in request_airdrop and format outgoing V2 index keys",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "c1c250c19c61aa68bd57c4999104a5641fbb6327",
+      "merge_sha": "074397a2a028fdd7e6fd29339c75555eec20d15f",
       "scope": "Core Client",
       "created_at": "2026-12-19T13:36:02Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/15",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "074397a2a028fdd7e6fd29339c75555eec20d15f",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7746,21 +8806,35 @@
       "title": "fix(rpc): add decode_transaction_id and reject padded v2 hex keys",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "17715c481b53be67547855dedf6e84eeaa151dcd",
+      "merge_sha": "cf94982499e870900e713be44f00aec551bcf03c",
       "scope": "Core Client",
       "created_at": "2026-12-19T12:07:13Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/13",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "cf94982499e870900e713be44f00aec551bcf03c",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7768,21 +8842,35 @@
       "title": "fix(rpc): populate transactionId in build_json_accounts responses",
       "author": "0xNyk",
       "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "pq_tx_sdk_integration",
+      "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "head_sha": "c90631acec34be0f0acb665b808bcc9cba263c33",
+      "merge_sha": "4d48aeb89670ae1818a509decf0f847e871ea1ef",
       "scope": "Core Client",
       "created_at": "2026-12-19T11:47:31Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": null,
         "last_response_at": null,
         "days_since_response": null
       },
       "updated_at": "2026-12-19",
       "url": "https://github.com/apfitzge/agave/pull/9",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "4d48aeb89670ae1818a509decf0f847e871ea1ef",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -7790,22 +8878,451 @@
       "title": "Add end-to-end protocol test vectors for other clients",
       "author": "sponomarev",
       "status": "DRAFT",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "359cd0b287ec8c6407c0c5d64109d40a0a21b041",
+      "head_sha": "8402f56438bb38feb7bef6fdf0470223dc312a69",
+      "merge_sha": "fff1009f50a5da471abcaca4719793eb9c68ca29",
       "scope": "Core PQ Program",
       "created_at": "2026-12-14T09:59:20Z",
       "maintainers": {
         "reviewed": false,
+        "first_response_at": "2026-12-16T15:35:17Z",
         "last_response_at": "2026-12-16T15:35:17Z",
         "days_since_response": 5
       },
       "all_respondents": {
         "reviewed": false,
+        "first_response_at": "2026-12-16T15:35:17Z",
         "last_response_at": "2026-12-18T21:22:59Z",
         "days_since_response": 3
       },
       "updated_at": "2026-12-18",
       "url": "https://github.com/solana-program/pq-key-registry/pull/50",
-      "days_open": 7
+      "days_open": 7,
+      "impact_reason": "Base differs from the scan"
     }
   ],
-  "open_prs_updated_at": "Dec 21, 2026"
+  "open_prs_updated_at": "Dec 21, 2026",
+  "closed_prs": [
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 68,
+      "title": "remove key index",
+      "author": "zz-sol",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T14:07:42Z",
+      "merged_at": "2026-12-21T14:07:42Z",
+      "base_branch": "main",
+      "base_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+      "head_sha": "c429df57aa5c642cdc1965af600d71fa0b31af35",
+      "merge_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-18T23:21:39Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T07:25:48Z",
+        "last_response_at": "2026-12-21T14:07:35Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/68",
+      "days_open": 3,
+      "impact": {
+        "base_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+        "result_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+        "before": 100,
+        "after": 100
+      }
+    },
+    {
+      "repo": "JoeStrangeQ/ratum-verify",
+      "number": 2,
+      "title": "feat(arena): add Solana PQ Recovery Vault and PQ Oracle Quorum (5/5 PQC-NATIVE)",
+      "author": "0xNyk",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T12:59:02Z",
+      "merged_at": "2026-12-21T12:59:02Z",
+      "base_branch": "main",
+      "base_sha": "f1d656c90bed55d532e8b7b6fc1a50a40a5494e4",
+      "head_sha": "5a90f030b2d25c2d9cdbe415f8aa64a73878e241",
+      "merge_sha": "321c3b9f3716a8d864e9fb3a4cb840c9678f5869",
+      "scope": "Community tools",
+      "created_at": "2026-12-21T12:55:58Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-21T12:58:58Z",
+        "last_response_at": "2026-12-21T12:58:58Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-21T12:58:58Z",
+        "last_response_at": "2026-12-21T12:58:58Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/JoeStrangeQ/ratum-verify/pull/2",
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
+    },
+    {
+      "repo": "MeteoraAg/dlmm-sdk",
+      "number": 337,
+      "title": "[feat]: move the SDK to @solana/kit",
+      "author": "dannxbt",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T10:08:19Z",
+      "merged_at": "2026-12-21T10:08:19Z",
+      "base_branch": "main",
+      "base_sha": "d495a3238c740ad40cee668d126efde19a769b8c",
+      "head_sha": "5b501c9ca2365181cd3d91f77a98f81ed5e25616",
+      "merge_sha": "08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-17T10:51:47Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-18T14:06:01Z",
+        "last_response_at": "2026-12-21T09:17:24Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/MeteoraAg/dlmm-sdk/pull/337",
+      "days_open": 4,
+      "impact": {
+        "base_sha": "d495a3238c740ad40cee668d126efde19a769b8c",
+        "result_sha": "08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7",
+        "before": 50,
+        "after": 80
+      }
+    },
+    {
+      "repo": "MeteoraAg/damm-v2-sdk",
+      "number": 124,
+      "title": "[feat]: move the SDK to @solana/kit",
+      "author": "dannxbt",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T06:44:49Z",
+      "merged_at": "2026-12-21T06:44:48Z",
+      "base_branch": "main",
+      "base_sha": "d61099ffc15433749ae059fcb55c7e807ed214e3",
+      "head_sha": "5243f3fdf18e26176d0692f6e473e3514c7d85cd",
+      "merge_sha": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-15T16:55:23Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T06:35:58Z",
+        "last_response_at": "2026-12-21T06:35:58Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/MeteoraAg/damm-v2-sdk/pull/124",
+      "days_open": 6,
+      "impact": {
+        "base_sha": "d61099ffc15433749ae059fcb55c7e807ed214e3",
+        "result_sha": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+        "before": 70,
+        "after": 100
+      }
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 71,
+      "title": "feat(v2): add payload-bound commit-reveal timelocks, wire-budget tiers, and PDA authority proofs",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-20T13:24:24Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
+      "head_sha": "98ea015bfb87b83071f9224247452a5acca5a631",
+      "merge_sha": null,
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-20T04:07:49Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-20T13:24:22Z",
+        "last_response_at": "2026-12-20T13:24:22Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-20T13:24:22Z",
+        "last_response_at": "2026-12-20T13:24:22Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-20",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/71",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4155,
+      "title": "fix(experimental): validate transaction config values in setConfig",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:08:44Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "f17fc3890fa8d4e4b8880a7ac02a8514f95d0ff4",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T11:03:00Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4155",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4156,
+      "title": "fix(experimental): avoid mutating feePayer when sign() fails",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:08:29Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "d4b14396a7112dfdc10bc88e73a783cd04691b57",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T11:14:23Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4156",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4157,
+      "title": "fix(experimental): enforce SIMD-0385 compile limits and validate ML-DSA-44 signer address inputs",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:08:19Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "a56cbb904c56320e4727ff13adefcc4f113e6ae4",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T11:33:54Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4157",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4159,
+      "title": "feat(experimental): support TransactionV2 in Connection sendTransaction, simulateTransaction, and getFeeForMessage",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:08:10Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "bafd2544b99b607c2be8d7504fe9aca3713130fa",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T13:46:11Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4159",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4160,
+      "title": "fix(experimental): support transaction version 2 in kit response adapter and subscription specs",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:07:59Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "74f67d000a9729a7ac50d26a608d2fb718b5b68b",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T14:16:30Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4160",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4161,
+      "title": "fix(experimental): reject ComputeBudgetProgram instructions and point callers to setConfig",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:07:48Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "84c8a420d6245437a18ac68ffa70fae0f93ddd42",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T15:46:10Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4161",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4162,
+      "title": "fix(experimental): validate heapSize and loadedAccountsDataSizeLimit runtime bounds in setConfig",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T19:07:19Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "218145634c76bbae91a4031f5a3dac25cd9de7fb",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T17:00:17Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4162",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-web3.js",
+      "number": 4158,
+      "title": "fix(transaction-v2): reject unknown configMask bits and keep sign() feePayer atomic",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-19T15:46:02Z",
+      "merged_at": null,
+      "base_branch": "experimental/pq",
+      "base_sha": "35e98eae8411fa612c177d0a70d6a4e1e34e043a",
+      "head_sha": "c91a58485e49a26c5e0301b369c76555b67f33b2",
+      "merge_sha": null,
+      "scope": "Core Client",
+      "created_at": "2026-12-19T12:07:35Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-19",
+      "url": "https://github.com/solana-foundation/solana-web3.js/pull/4158",
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
+    }
+  ]
 }

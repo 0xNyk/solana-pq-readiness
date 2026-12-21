@@ -42,7 +42,9 @@ function Intro() {
         </p>
         <div className="flex meta">
           <a href={snapshot.paper}>New Constellation v1.0 ↗</a>
-          <a href="#open-prs">{snapshot.open_prs.length} open PRs ↓</a>
+          <a href="#open-prs">
+            PR history · {snapshot.open_prs.length} active ↓
+          </a>
           <span>Scanned {snapshot.audit_date}</span>
         </div>
       </div>
@@ -131,7 +133,9 @@ export default function Constellation() {
       <PullRequests
         kind="constellation"
         prs={snapshot.open_prs}
+        history={snapshot.closed_prs}
         date={snapshot.open_prs_updated_at}
+        scores={repos.map((repo) => repo.score)}
       />
       <footer className="flex">
         <a href="/">← Post-quantum index</a>

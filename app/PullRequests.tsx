@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { IndexKind, PullRequest, ReviewActivity } from "../lib/audit";
 
 const responses = {
@@ -8,18 +8,10 @@ const responses = {
   commented: "Comments only",
   silent: "No response",
 };
+const states = ["active", "open", "draft", "merged", "closed", "all"] as const;
 type ResponseFilter = keyof typeof responses;
-
+type StateFilter = (typeof states)[number];
 type FeedRow = PullRequest & { activity: ReviewActivity };
-
-function response(pr: FeedRow) {
-  if (pr.activity.reviewed) return "reviewed";
-  return pr.activity.last_response_at ? "commented" : "silent";
-}
-
-function age(pr: FeedRow) {
-  return pr.activity.days_since_response ?? pr.days_open;
-}
 
 const ranges = [
   { label: "All ages", min: 0, max: Infinity },
@@ -30,35 +22,81 @@ const ranges = [
   { label: "90+ days", min: 90, max: Infinity },
 ];
 
+function response(pr: FeedRow) {
+  if (pr.activity.reviewed) return "reviewed";
+  return pr.activity.last_response_at ? "commented" : "silent";
+}
+
+function age(pr: FeedRow) {
+  return pr.status === "MERGED" || pr.status === "CLOSED"
+    ? pr.days_open
+    : (pr.activity.days_since_response ?? pr.days_open);
+}
+
 function timing(pr: FeedRow) {
   const days = age(pr);
+  if (pr.status === "MERGED")
+    return `Merged in ${days} ${days === 1 ? "day" : "days"}`;
+  if (pr.status === "CLOSED")
+    return `Closed after ${days} ${days === 1 ? "day" : "days"}`;
   return `${days} ${days === 1 ? "day" : "days"} ${pr.activity.last_response_at ? "since response" : "open"}`;
+}
+
+function formatHours(hours: number) {
+  if (hours < 1) return "<1h";
+  return hours < 48
+    ? `${Math.round(hours)}h`
+    : `${Math.round(hours / 24)} days`;
+}
+
+function median(values: number[]) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function impactDelta(pr: PullRequest) {
+  return pr.impact ? pr.impact.after - pr.impact.before : null;
+}
+
+function stateMatches(pr: PullRequest, state: StateFilter) {
+  if (state === "all") return true;
+  if (state === "active") return pr.status === "OPEN" || pr.status === "DRAFT";
+  return pr.status === state.toUpperCase();
 }
 
 export default function PullRequests({
   prs,
+  history = [],
   date,
   kind = "pq",
+  scores = [],
 }: {
   kind?: IndexKind;
   prs: PullRequest[];
+  history?: PullRequest[];
   date: string;
+  scores?: number[];
 }) {
   const [scope, setScope] = useState("all");
   const [activity, setActivity] = useState<ResponseFilter>("all");
   const [range, setRange] = useState(0);
   const [hideDrafts, setHideDrafts] = useState(false);
   const [everyone, setEveryone] = useState(false);
+  const [state, setState] = useState<StateFilter>("active");
   const index = kind === "pq" ? "PQ" : "Constellation";
-  const scopes = ["all", ...new Set(prs.map((p) => p.scope))];
-  const eligible = prs
+  const allPrs = useMemo(() => [...prs, ...history], [prs, history]);
+  const statePrs = allPrs.filter((p) => stateMatches(p, state));
+  const eligible = statePrs
     .filter((p) => !hideDrafts || p.status !== "DRAFT")
     .map((p) => ({
       ...p,
       activity: everyone ? p.all_respondents : p.maintainers,
     }));
-  const byScope = (s: string) =>
-    s === "all" ? eligible : eligible.filter((p) => p.scope === s);
+  const scopes = ["all", ...new Set(statePrs.map((p) => p.scope))];
+  const byScope = (value: string) =>
+    value === "all" ? eligible : eligible.filter((p) => p.scope === value);
   const scoped = byScope(scope);
   const byResponse = (key: ResponseFilter) =>
     key === "all" ? scoped : scoped.filter((p) => response(p) === key);
@@ -67,11 +105,84 @@ export default function PullRequests({
     matched.filter((p) => age(p) >= ranges[i].min && age(p) < ranges[i].max);
   const visible = byAge(range).sort((a, b) => age(b) - age(a));
   const ageLabel =
-    activity === "silent"
-      ? "Days open"
-      : activity === "all"
-        ? "Days since response or opening"
-        : "Days since last response";
+    state === "merged" || state === "closed"
+      ? "Days from opening to outcome"
+      : state === "all"
+        ? "Days waiting or time to closure"
+        : activity === "silent"
+          ? "Days open"
+          : activity === "all"
+            ? "Days since response or opening"
+            : "Days since last response";
+  const resolved = history.filter(
+    (p) => p.status === "MERGED" || p.status === "CLOSED",
+  );
+  const merged = history.filter((p) => p.status === "MERGED");
+  const mergedHours = merged
+    .filter((p) => p.merged_at)
+    .map(
+      (p) => (Date.parse(p.merged_at!) - Date.parse(p.created_at)) / 3_600_000,
+    );
+  const mergedImpacts = new Map<string, number>();
+  for (const p of merged) {
+    const delta = impactDelta(p);
+    if (delta !== null)
+      mergedImpacts.set(`${p.repo}:${p.impact?.result_sha}`, delta);
+  }
+  const mergedPoints = [...mergedImpacts.values()].reduce(
+    (sum, value) => sum + value,
+    0,
+  );
+  const pendingByRepo = new Map<string, number>();
+  for (const p of prs) {
+    const delta = impactDelta(p);
+    if (delta !== null && delta > 0)
+      pendingByRepo.set(
+        p.repo,
+        Math.max(pendingByRepo.get(p.repo) ?? 0, delta),
+      );
+  }
+  const pendingPoints = [...pendingByRepo.values()].reduce(
+    (sum, value) => sum + value,
+    0,
+  );
+  const measuredMerged = merged.filter((p) => p.impact).length;
+  const measuredActive = prs.filter((p) => p.impact).length;
+  const medianHours = median(mergedHours);
+  const repoActivity = useMemo(() => {
+    const grouped = new Map<string, PullRequest[]>();
+    for (const p of allPrs)
+      grouped.set(p.repo, [...(grouped.get(p.repo) ?? []), p]);
+    return [...grouped.entries()]
+      .map(([repo, rows]) => {
+        const replied = rows.filter((p) => p.maintainers.first_response_at);
+        const firstHours = replied.map(
+          (p) =>
+            (Date.parse(p.maintainers.first_response_at!) -
+              Date.parse(p.created_at)) /
+            3_600_000,
+        );
+        return {
+          repo,
+          rows,
+          replied: replied.length,
+          first: median(firstHours),
+        };
+      })
+      .sort(
+        (a, b) =>
+          b.replied / b.rows.length - a.replied / a.rows.length ||
+          (a.first ?? Infinity) - (b.first ?? Infinity) ||
+          a.repo.localeCompare(b.repo, "en"),
+      );
+  }, [allPrs]);
+  const counts = (filter: StateFilter) =>
+    allPrs.filter((p) => stateMatches(p, filter)).length;
+  const projected = scores.length
+    ? (scores.reduce((sum, score) => sum + score, 0) + pendingPoints) /
+      scores.length
+    : null;
+
   return (
     <section
       id="open-prs"
@@ -83,39 +194,134 @@ export default function PullRequests({
         <div className="pr-feed-head">
           <div>
             <div className="sim-eyebrow">GitHub snapshot · {date} UTC</div>
-            <h2 id="open-prs-heading">Open {index} pull requests</h2>
+            <h2 id="open-prs-heading">{index} contribution history</h2>
             <p className="pr-feed-sub">
-              Open PRs add zero points to either index. Both scores use the code
-              at each scanned commit.
+              Open PRs add zero points to either index. Scores reflect the
+              scanned commits. This history covers selected public PRs from
+              multiple authors.
             </p>
           </div>
-          <button
-            type="button"
-            className="pr-drafts"
-            aria-pressed={hideDrafts}
-            onClick={() => setHideDrafts(!hideDrafts)}
-          >
-            Hide drafts
-          </button>
+          {state === "active" && (
+            <button
+              type="button"
+              className="pr-drafts"
+              aria-pressed={hideDrafts}
+              onClick={() => setHideDrafts(!hideDrafts)}
+            >
+              Hide drafts
+            </button>
+          )}
         </div>
+        <div
+          className="pr-state-filters"
+          role="group"
+          aria-label="Filter contribution history by status"
+        >
+          {states.map((value) => (
+            <button
+              type="button"
+              key={value}
+              aria-pressed={state === value}
+              onClick={() => {
+                setState(value);
+                setHideDrafts(false);
+                setScope("all");
+                setActivity("all");
+                setRange(0);
+              }}
+            >
+              {value === "active"
+                ? "Active"
+                : value[0].toUpperCase() + value.slice(1)}{" "}
+              <strong>{counts(value)}</strong>
+            </button>
+          ))}
+        </div>
+        <div
+          className="pr-history-stats"
+          aria-label="Contribution history summary"
+        >
+          <div>
+            <span>Merge rate</span>
+            <strong>
+              {resolved.length
+                ? `${Math.round((merged.length / resolved.length) * 100)}%`
+                : "—"}
+            </strong>
+            <small>
+              {merged.length} merged of {resolved.length} resolved
+            </small>
+          </div>
+          <div>
+            <span>Median time to merge</span>
+            <strong>
+              {medianHours === null ? "—" : formatHours(medianHours)}
+            </strong>
+            <small>From opening to merge</small>
+          </div>
+          <div>
+            <span>Merged repo points</span>
+            <strong>
+              {measuredMerged
+                ? mergedPoints > 0
+                  ? `+${mergedPoints}`
+                  : mergedPoints
+                : "—"}
+            </strong>
+            <small>
+              {measuredMerged} of {merged.length} merged PRs measured
+              {measuredMerged !== mergedImpacts.size &&
+                ` · ${mergedImpacts.size} distinct merges`}
+            </small>
+          </div>
+          <div>
+            <span>Potential repo points</span>
+            <strong>
+              {measuredActive
+                ? pendingPoints > 0
+                  ? `+${pendingPoints}`
+                  : pendingPoints
+                : "—"}
+            </strong>
+            <small>
+              {measuredActive} of {prs.length} active PRs measured
+            </small>
+          </div>
+        </div>
+        <p className="pr-measurement-note">
+          {projected !== null && pendingByRepo.size > 0 ? (
+            <>
+              If the highest-scoring proposal in each of {pendingByRepo.size}{" "}
+              repositories merged, the {index} average would reach{" "}
+              <strong>{projected.toFixed(1)}/100</strong>. Only measured gains
+              count toward this projection. Drafts are included.
+            </>
+          ) : measuredActive ? (
+            "No measured proposal increases this score."
+          ) : (
+            "No pending proposals have been measured."
+          )}
+        </p>
         {scopes.length > 2 && (
           <div
             className="pr-feed-filters"
             id="pr-scope-filters"
             role="group"
-            aria-label="Filter open pull requests by scope"
+            aria-label="Filter pull requests by scope"
           >
-            {scopes.map((s) => (
+            {scopes.map((value) => (
               <button
                 type="button"
-                key={s}
-                onClick={() => setScope(s)}
-                aria-pressed={scope === s}
-                className={"pr-filter-pill" + (s === scope ? " is-active" : "")}
-                data-pr-scope={s}
+                key={value}
+                onClick={() => setScope(value)}
+                aria-pressed={scope === value}
+                className={
+                  "pr-filter-pill" + (value === scope ? " is-active" : "")
+                }
+                data-pr-scope={value}
               >
-                {s === "all" ? "All scopes" : s}{" "}
-                <span className="pr-pill-count">{byScope(s).length}</span>
+                {value === "all" ? "All scopes" : value}{" "}
+                <span className="pr-pill-count">{byScope(value).length}</span>
               </button>
             ))}
           </div>
@@ -168,44 +374,66 @@ export default function PullRequests({
           </div>
         </div>
         <details className="pr-method">
-          <summary>What counts as a response?</summary>
+          <summary>How contribution data is counted</summary>
           <p>
-            Maintainers includes people GitHub identifies as repository owners,
-            organization members or collaborators. Those roles can miss a
-            maintainer or include other team members. Choose All people to
-            include other public contributors. Both views exclude the PR author
-            and GitHub bot accounts.
+            Maintainers are people GitHub identifies as repository owners,
+            organization members or collaborators. Both views exclude the PR
+            author and GitHub bots. A review counts even when it is later
+            dismissed.
           </p>
           <p>
-            Reviewed covers any submitted review, even if later dismissed.
-            Comments only covers discussion or inline replies without a review.
-            No response means we found neither from the selected group on this
-            PR.
+            The summary covers all tracked PRs. Merge rate divides merges by all
+            resolved PRs. Merged points compare each distinct merge with its
+            first parent. Pending points compare GitHub’s merge preview with the
+            scanned commit. Each repository contributes at most one gain to the
+            projection.
           </p>
           <p>
-            We count UTC calendar days from the last response, or from opening
-            if the selected group has yet to respond, through the snapshot date.
-            Drafts are included by default. A new push or comment edit does not
-            reset the clock.
+            We count UTC calendar days since the last reply or, for unanswered
+            PRs, since opening. Resolved PRs show days from opening to closure
+            and exclude later replies. The repository breakdown uses the first
+            maintainer reply on each PR that received one.
           </p>
+        </details>
+        <details className="pr-method pr-repo-responses">
+          <summary>Maintainer response by repository</summary>
+          <div className="pr-repo-response-list">
+            {repoActivity.map(({ repo, rows, replied, first }) => (
+              <div key={repo}>
+                <code>{repo}</code>
+                <span>
+                  {replied}/{rows.length} PRs answered
+                </span>
+                <span>
+                  {first === null
+                    ? "No recorded reply"
+                    : `First reply in ${formatHours(first)} (median)`}
+                </span>
+              </div>
+            ))}
+          </div>
         </details>
         <div className="pr-feed-meta">
           <span id="pr-summary" role="status">
-            Showing {visible.length} of {prs.length} tracked PRs
+            Showing {visible.length} of {statePrs.length} tracked PRs
             {scope !== "all" && " in " + scope}
           </span>
-          <span>Longest wait first</span>
+          <span>
+            {state === "closed" || state === "merged"
+              ? "Longest duration first"
+              : state === "all"
+                ? "Most days first"
+                : "Longest wait first"}
+          </span>
         </div>
         <div
           className="pr-feed-list"
           id="pr-feed-list"
           role="region"
-          aria-label={`Open ${index} pull requests`}
+          aria-label={`${state === "active" ? "Open" : state} ${index} pull requests`}
         >
           {!visible.length && (
-            <div className="empty">
-              No open pull requests match these filters.
-            </div>
+            <div className="empty">No pull requests match these filters.</div>
           )}
           {visible.map((p) => (
             <a
@@ -244,14 +472,32 @@ export default function PullRequests({
                   <span>
                     {timing(p)} ·{" "}
                     <time
-                      dateTime={p.activity.last_response_at ?? p.created_at}
+                      dateTime={
+                        p.closed_at ??
+                        p.activity.last_response_at ??
+                        p.created_at
+                      }
                     >
-                      {(p.activity.last_response_at ?? p.created_at).slice(
-                        0,
-                        10,
-                      )}
+                      {(
+                        p.closed_at ??
+                        p.activity.last_response_at ??
+                        p.created_at
+                      ).slice(0, 10)}
                     </time>
                   </span>
+                  {p.impact && (
+                    <span className="pr-impact">
+                      {p.status === "MERGED" ? "Merged" : "Potential"}{" "}
+                      {p.impact.before} → {p.impact.after} ·{" "}
+                      {p.impact.after > p.impact.before ? "+" : ""}
+                      {p.impact.after - p.impact.before} repo points
+                    </span>
+                  )}
+                  {!p.impact && p.status !== "CLOSED" && (
+                    <span className="pr-impact">
+                      {p.impact_reason ?? "Impact pending measurement"}
+                    </span>
+                  )}
                 </div>
               </div>
               <div className="pr-row-right">

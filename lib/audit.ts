@@ -58,6 +58,14 @@ export type ReviewActivity = {
   reviewed: boolean;
   last_response_at: string | null;
   days_since_response: number | null;
+  first_response_at?: string | null;
+};
+
+export type PullRequestImpact = {
+  base_sha: string;
+  result_sha: string;
+  before: number;
+  after: number;
 };
 
 export type PullRequest = {
@@ -69,6 +77,14 @@ export type PullRequest = {
   scope: string;
   updated_at: string;
   created_at: string;
+  closed_at?: string | null;
+  merged_at?: string | null;
+  base_branch?: string | null;
+  base_sha?: string | null;
+  head_sha?: string | null;
+  merge_sha?: string | null;
+  impact?: PullRequestImpact | null;
+  impact_reason?: string | null;
   maintainers: ReviewActivity;
   all_respondents: ReviewActivity;
   days_open: number;

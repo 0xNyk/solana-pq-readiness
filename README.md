@@ -57,22 +57,29 @@ The [December 21 refresh](REFRESH.md) separates upstream changes from scanner co
 - [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/](replay/) contains the separate Python replay study and its results. [public/mainnet-exposure.json](public/mainnet-exposure.json) supplies the program table. The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 
-### Open pull requests
+### Contribution history
 
-Open PRs add zero points to either score. The [PQ feed](https://pq.vardek.xyz/#open-prs) and [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) track curated public proposals separately from the scanned commits. The scanners use each repository’s configured branch. The Agave Edgenet baseline tracks `apfitzge/agave` on `pq_tx_sdk_integration`.
+The [PQ dashboard](https://pq.vardek.xyz/#open-prs) and [Constellation dashboard](https://pq.vardek.xyz/constellation/#open-prs) track a curated set of public GitHub PRs from multiple authors. Each snapshot stores active PRs in `open_prs` and resolved PRs in `closed_prs`. A refresh checks both lists so a reopened PR returns to the active list. **Open PRs and drafts add zero points to the published scores.** Each scanner reads its configured branch, including `pq_tx_sdk_integration` for the Agave Edgenet baseline.
 
-Each feed groups open PRs by submitted review, comments only or no recorded response. The default view uses GitHub’s owner, member and collaborator associations as an estimate of maintainer involvement. These labels can miss maintainers or include other team members. Choose **All people** to include other public contributors. Both views exclude the author and GitHub bot accounts. A submitted review counts even if it requested changes or was later dismissed.
+- **Merge rate** is the share of resolved PRs that merged. The median time to merge measures elapsed time from opening to merge. Both metrics describe the tracked sample.
+- **Merged impact** compares each verified merge with its first parent under the same rubric. The merge must belong to the scanned commit’s history. Each merge SHA counts once per repository. These historical changes never get added to the published score a second time.
+- **Pending potential** compares GitHub’s proposed merge with the scanned commit. Both the base and the PR head must match the preview’s parents. The projection takes the largest positive change per repository, including drafts, adds those changes to the sum of scanned scores and divides by the repository count. This avoids counting overlapping proposals twice. Unverified changes are excluded. A measured zero means the scanner found no change in points.
 
-The refresh reads all pages of public reviews, inline comments and discussion comments. It records the latest response time and elapsed UTC calendar days at the snapshot date. For PRs without a response, the feed shows days since opening. Pushes and comment edits leave those dates unchanged. Drafts are included unless you hide them.
+GitHub’s owner, member and collaborator labels approximate maintainer involvement. These labels can miss maintainers or include other team members. **All people** includes other public contributors. Both views exclude the author and GitHub bot accounts. A submitted review counts even if it requested changes or was later dismissed.
+
+The refresh reads all pages of public reviews, inline comments and discussion comments. The repository breakdown shows the share of tracked PRs with a maintainer response and the median time to first reply among those that received one. Active PRs show UTC calendar days since the latest response or, if unanswered, since opening. Resolved PRs show time to closure and exclude later activity. Pushes and comment edits leave response times unchanged.
 
 Use the following commands to refresh the curated pull requests, recheck public deployment records and benchmark receipts, and validate the saved replay offline. The PR refresh requires an authenticated GitHub CLI. The program check stops if deployment metadata has changed.
 
 ```sh
 python3 scripts/refresh_prs.py data/scoreboard.json
 python3 scripts/refresh_prs.py data/constellation.json
+python3 scripts/measure_prs.py data/scoreboard.json data/constellation.json
 python3 scripts/verify_snapshot.py --record
 uv run --with requests --with numpy replay/replay.py --check
 ```
+
+Run the measurement command after a PR or repository refresh. It reads source files from temporary Git repositories without running upstream code. The public JSON includes the commit IDs and both scores for each measurement. A changed baseline or PR revision clears the previous measurement.
 
 To collect a new sample, run the replay command without `--check`. The collector uses read-only public RPC calls. Run `pnpm test` after refreshing the data to verify the generated reports and rebuild the site.
 

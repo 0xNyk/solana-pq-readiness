@@ -69,11 +69,12 @@ def response_summary(
     return {
         "reviewed": bool(submitted),
         # GitHub REST timestamps are UTC. Edits and pushes do not restart the clock.
+        "first_response_at": min(submitted + replies, default=None),
         "last_response_at": max(submitted + replies, default=None),
     }
 
 
-def fetch_pr(item: tuple[str, str]) -> dict | None:
+def fetch_pr(item: tuple[str, str]) -> dict:
     key, scope = item
     if not re.fullmatch(r"[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+#[1-9][0-9]*", key):
         raise ValueError(f"Invalid repository or PR number: {key}")
@@ -83,22 +84,36 @@ def fetch_pr(item: tuple[str, str]) -> dict | None:
     base = pr["base"]["repo"]
     if base["private"] or base["visibility"] != "public":
         raise ValueError("Only public repositories can be included")
-    if pr["state"] == "closed":
-        print(f"Removed {key} ({'merged' if pr['merged'] else 'closed'})")
-        return None
-    if pr["state"] != "open" or pr["number"] != int(number):
+    if pr["state"] not in {"open", "closed"} or pr["number"] != int(number):
         raise ValueError(f"Unexpected PR response for {key}")
+    if pr["state"] == "closed":
+        status = "MERGED" if pr["merged"] else "CLOSED"
+    else:
+        status = "DRAFT" if pr["draft"] else "OPEN"
     reviews = github(f"{pull}/reviews", paginate=True)
     discussion = github(f"repos/{repo}/issues/{number}/comments", paginate=True)
     inline = github(f"{pull}/comments", paginate=True)
     author = pr["user"]["login"]
     comments = discussion + inline
+    if closed := pr["closed_at"]:
+        reviews = [
+            r for r in reviews if r.get("submitted_at") and r["submitted_at"] <= closed
+        ]
+        comments = [c for c in comments if c["created_at"] <= closed]
     return {
         "repo": base["full_name"],
         "number": pr["number"],
         "title": pr["title"].replace("—", "-").replace("–", "-"),
         "author": author,
-        "status": "DRAFT" if pr["draft"] else "OPEN",
+        "status": status,
+        "closed_at": pr["closed_at"],
+        "merged_at": pr["merged_at"],
+        "base_branch": pr["base"]["ref"],
+        "base_sha": pr["base"]["sha"],
+        "head_sha": pr["head"]["sha"],
+        "merge_sha": pr["merge_commit_sha"]
+        if status != "CLOSED" and pr.get("mergeable") is not False
+        else None,
         "scope": scope,
         "created_at": pr["created_at"],
         "maintainers": response_summary(author, reviews, comments),
@@ -111,6 +126,9 @@ def fetch_pr(item: tuple[str, str]) -> dict | None:
 
 
 def record_age(pr: dict, as_of: date) -> None:
+    if closed := pr.get("closed_at"):
+        as_of = min(as_of, date.fromisoformat(closed[:10]))
+
     def days_since(timestamp: str) -> int:
         return (as_of - date.fromisoformat(timestamp[:10])).days
 
@@ -121,32 +139,7 @@ def record_age(pr: dict, as_of: date) -> None:
         response["days_since_response"] = days_since(last) if last else None
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot", type=Path)
-    parser.add_argument(
-        "--add", nargs=2, action="append", default=[], metavar=("OWNER/REPO#N", "SCOPE")
-    )
-    args = parser.parse_args()
-    path = args.snapshot
-    original = path.read_bytes()
-    snapshot = json.loads(original)
-    tracked = {
-        f"{p['repo']}#{p['number']}": p["scope"] for p in snapshot.get("open_prs", [])
-    }
-    tracked.update(args.add)
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        verified = [pr for pr in pool.map(fetch_pr, tracked.items()) if pr]
-    unique = {pr["url"]: pr for pr in verified}
-    snapshot["open_prs"] = sorted(
-        unique.values(), key=lambda p: p["updated_at"], reverse=True
-    )
-    now = datetime.now(UTC)
-    for pr in snapshot["open_prs"]:
-        record_age(pr, now.date())
-    snapshot["open_prs_updated_at"] = f"{now:%b} {now.day}, {now.year}"
-
+def write_snapshot(path: Path, original: bytes, snapshot: dict) -> None:
     # Fail closed on any API error or a concurrent scoreboard refresh.
     with tempfile.TemporaryDirectory(dir=path.parent) as directory:
         output = Path(directory) / path.name
@@ -160,8 +153,52 @@ def main() -> None:
                 f"{path} changed while verifying PRs. Retry the refresh."
             )
         output.replace(path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument(
+        "--add", nargs=2, action="append", default=[], metavar=("OWNER/REPO#N", "SCOPE")
+    )
+    args = parser.parse_args()
+    path = args.snapshot
+    original = path.read_bytes()
+    snapshot = json.loads(original)
+    previous = snapshot.get("open_prs", []) + snapshot.get("closed_prs", [])
+    tracked = {f"{p['repo']}#{p['number']}": p["scope"] for p in previous}
+    tracked.update(args.add)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        verified = list(pool.map(fetch_pr, tracked.items()))
+    unique = {pr["url"]: pr for pr in verified}
+    old = {pr["url"]: pr for pr in previous}
+    now = datetime.now(UTC)
+    for pr in unique.values():
+        record_age(pr, now.date())
+        prior = old.get(pr["url"], {})
+        if all(
+            pr[field] == prior.get(field)
+            for field in ("status", "base_branch", "base_sha", "head_sha", "merge_sha")
+        ):
+            for field in ("impact", "impact_reason"):
+                if field in prior:
+                    pr[field] = prior[field]
+    snapshot["open_prs"] = sorted(
+        (p for p in unique.values() if not p["closed_at"]),
+        key=lambda p: p["updated_at"],
+        reverse=True,
+    )
+    snapshot["closed_prs"] = sorted(
+        (p for p in unique.values() if p["closed_at"]),
+        key=lambda p: p["closed_at"],
+        reverse=True,
+    )
+    snapshot["open_prs_updated_at"] = f"{now:%b} {now.day}, {now.year}"
+
+    write_snapshot(path, original, snapshot)
     print(
-        f"Verified {len(tracked)} PRs. {len(unique)} open as of {snapshot['open_prs_updated_at']}."
+        f"Verified {len(tracked)} PRs. {len(snapshot['open_prs'])} active, {len(snapshot['closed_prs'])} resolved as of {snapshot['open_prs_updated_at']}."
     )
 
 

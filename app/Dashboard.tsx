@@ -91,7 +91,7 @@ export default function Dashboard({
             <>
               {" "}
               <a className="nav-ghost nav-sim" href="#open-prs">
-                Open PRs
+                PR history
               </a>
               <a className="nav-ghost" href="#simulator">
                 TxV2 Simulator

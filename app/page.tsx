@@ -80,9 +80,9 @@ function Intro() {
             Engineering Suite <span className="quick-pill-count">12</span>
           </a>
           <a className="quick-pill" href="#open-prs">
-            Open PQ PRs{" "}
+            PQ PR history{" "}
             <span className="quick-pill-count" id="quick-pr-count">
-              {prs.length}
+              {prs.length} active
             </span>
           </a>
           <a className="quick-pill" href="#simulator">
@@ -133,7 +133,12 @@ export default function Home() {
       intro={<Intro />}
       version={version}
     >
-      <PullRequests prs={prs} date={snapshot.open_prs_updated_at} />
+      <PullRequests
+        prs={prs}
+        history={snapshot.closed_prs}
+        date={snapshot.open_prs_updated_at}
+        scores={repos.map((repo) => repo.score)}
+      />
       <Simulator
         total={repos.length}
         failCount={failed.length}
