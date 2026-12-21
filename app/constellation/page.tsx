@@ -4,6 +4,7 @@ import { pageMetadata, source } from "../../lib/site";
 import PageViews from "../Analytics";
 import Dashboard from "../Dashboard";
 import IndexLinks from "../IndexLinks";
+import PullRequests from "../PullRequests";
 import Wave from "../Wave";
 import Dataset, { description } from "./Dataset";
 import "../dashboard.css";
@@ -41,6 +42,7 @@ function Intro() {
         </p>
         <div className="flex meta">
           <a href={snapshot.paper}>New Constellation v1.0 ↗</a>
+          <a href="#open-prs">{snapshot.open_prs.length} open PRs ↓</a>
           <span>Scanned {snapshot.audit_date}</span>
         </div>
       </div>
@@ -126,6 +128,11 @@ export default function Constellation() {
           <a href={source + "/blob/main/constellation.py"}>scanner source</a>.
         </p>
       </section>
+      <PullRequests
+        kind="constellation"
+        prs={snapshot.open_prs}
+        date={snapshot.open_prs_updated_at}
+      />
       <footer className="flex">
         <a href="/">← Post-quantum index</a>
         <a href="/constellation.json">Constellation JSON</a>

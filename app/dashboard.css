@@ -1974,7 +1974,7 @@ input.sim-num:focus {
 }
 
 /* =========================================================================
-   Open Ecosystem PQ PRs Feed
+   Open pull requests
    ========================================================================= */
 .pr-feed-section {
   margin: 44px 0 18px;
@@ -2074,6 +2074,179 @@ input.sim-num:focus {
 .pr-filter-pill.is-active .pr-pill-count {
   background: rgba(102, 239, 191, 0.18);
   color: var(--mint);
+}
+
+.pr-drafts {
+  min-height: 44px;
+  color: #ceced2;
+}
+
+.pr-drafts[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.pr-response-heading {
+  margin: 20px 0 12px;
+  display: flex;
+  gap: 8px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pr-response-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.pr-response-heading [role="group"] {
+  display: flex;
+  flex: none;
+}
+
+.pr-response-heading button {
+  min-height: 44px;
+  font-size: 13px;
+  color: #b7b7bf;
+  border-color: transparent;
+}
+
+.pr-response-heading button[aria-pressed="true"] {
+  border-color: #494949;
+  background: #1c1c1c;
+  color: white;
+}
+
+.pr-responses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+
+.pr-responses button {
+  height: auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  color: #ccc;
+  text-align: left;
+}
+
+.pr-responses strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-responses button[aria-pressed="true"] {
+  background: #0c211b;
+  box-shadow: inset 0 -2px var(--mint);
+  color: var(--mint);
+}
+
+.pr-age,
+.pr-age [role="group"],
+.pr-activity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.pr-age {
+  margin-top: 12px;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.pr-age [role="group"] {
+  gap: 0;
+}
+
+.pr-age button {
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  border: 0;
+  padding: 0 10px;
+  background: transparent;
+}
+
+.pr-age button:hover,
+.pr-age button[aria-pressed="true"] {
+  background: #171717;
+  color: #fff;
+}
+
+.pr-age button[aria-pressed="true"] {
+  color: var(--mint);
+}
+
+.pr-age button span {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.pr-method,
+.pr-activity {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pr-method summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 12px 0;
+  color: #c4c4ca;
+}
+
+.pr-method p {
+  margin: 0 0 8px;
+  max-width: 82ch;
+}
+
+.pr-activity {
+  margin-top: 6px;
+}
+
+.pr-activity [data-response="reviewed"] {
+  color: var(--mint);
+}
+
+.pr-activity [data-response="silent"] {
+  color: var(--gold);
+}
+
+.pr-feed-card :focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+.pr-repo,
+.pr-author {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+  .pr-response-heading button {
+    padding-inline: 9px;
+  }
+  .pr-responses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pr-responses button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .pr-responses strong {
+    font-size: 20px;
+  }
 }
 
 .pr-feed-meta {
@@ -2226,10 +2399,6 @@ input.sim-num:focus {
 
 .pr-author {
   color: #c8c8d0;
-}
-
-.pr-date {
-  color: #7c7c84;
 }
 
 .pr-ext-arrow {

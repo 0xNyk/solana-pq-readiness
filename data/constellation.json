@@ -4744,5 +4744,184 @@
         }
       }
     }
-  ]
+  ],
+  "open_prs": [
+    {
+      "repo": "openbook-dex/openbook-v2",
+      "number": 300,
+      "title": "feat(ts-client): estimate compute limits before signing v0 transactions",
+      "author": "0xNyk",
+      "status": "DRAFT",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T17:23:29Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/openbook-dex/openbook-v2/pull/300",
+      "days_open": 0
+    },
+    {
+      "repo": "Lightprotocol/light-protocol",
+      "number": 2402,
+      "title": "feat(stateless.js): size unsigned transactions from simulated compute usage",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T17:22:40Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Lightprotocol/light-protocol/pull/2402",
+      "days_open": 0
+    },
+    {
+      "repo": "Squads-Protocol/v4",
+      "number": 214,
+      "title": "feat(cli): estimate the compute limit for vault execution",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:51:05Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Squads-Protocol/v4/pull/214",
+      "days_open": 0
+    },
+    {
+      "repo": "raydium-io/raydium-sdk-V2",
+      "number": 248,
+      "title": "feat(tx): size V1 compute limits from simulation",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:50:52Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/raydium-io/raydium-sdk-V2/pull/248",
+      "days_open": 0
+    },
+    {
+      "repo": "Kamino-Finance/kliquidity-sdk",
+      "number": 93,
+      "title": "feat: size the compute limit from a successful simulation",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:40:21Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Kamino-Finance/kliquidity-sdk/pull/93",
+      "days_open": 0
+    },
+    {
+      "repo": "blockworks-foundation/mango-v4",
+      "number": 1022,
+      "title": "feat(client): estimate automatic compute limits before signing",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:28:30Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/blockworks-foundation/mango-v4/pull/1022",
+      "days_open": 0
+    },
+    {
+      "repo": "solayer-labs/solayer-cli",
+      "number": 18,
+      "title": "fix: size the sSOL unstake compute limit before signing",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:28:01Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solayer-labs/solayer-cli/pull/18",
+      "days_open": 0
+    },
+    {
+      "repo": "Kamino-Finance/klend-sdk",
+      "number": 18,
+      "title": "feat: size compute budgets from successful Kit simulations",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T16:27:56Z",
+      "maintainers": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Kamino-Finance/klend-sdk/pull/18",
+      "days_open": 0
+    }
+  ],
+  "open_prs_updated_at": "Dec 21, 2026"
 }

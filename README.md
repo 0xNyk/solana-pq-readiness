@@ -57,10 +57,19 @@ The [December 21 refresh](REFRESH.md) separates upstream changes from scanner co
 - [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/](replay/) contains the separate Python replay study and its results. [public/mainnet-exposure.json](public/mainnet-exposure.json) supplies the program table. The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 
+### Open pull requests
+
+Open PRs add zero points to either score. The [PQ feed](https://pq.vardek.xyz/#open-prs) and [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) track curated public proposals separately from the scanned commits. The scanners use each repository’s configured branch. The Agave Edgenet baseline tracks `apfitzge/agave` on `pq_tx_sdk_integration`.
+
+Each feed groups open PRs by submitted review, comments only or no recorded response. The default view uses GitHub’s owner, member and collaborator associations as an estimate of maintainer involvement. These labels can miss maintainers or include other team members. Choose **All people** to include other public contributors. Both views exclude the author and GitHub bot accounts. A submitted review counts even if it requested changes or was later dismissed.
+
+The refresh reads all pages of public reviews, inline comments and discussion comments. It records the latest response time and elapsed UTC calendar days at the snapshot date. For PRs without a response, the feed shows days since opening. Pushes and comment edits leave those dates unchanged. Drafts are included unless you hide them.
+
 Use the following commands to refresh the curated pull requests, recheck public deployment records and benchmark receipts, and validate the saved replay offline. The PR refresh requires an authenticated GitHub CLI. The program check stops if deployment metadata has changed.
 
 ```sh
 python3 scripts/refresh_prs.py data/scoreboard.json
+python3 scripts/refresh_prs.py data/constellation.json
 python3 scripts/verify_snapshot.py --record
 uv run --with requests --with numpy replay/replay.py --check
 ```
