@@ -53,6 +53,7 @@ export function Evidence({
           </a>
         </div>
       </div>
+      {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
       {checksFor(kind).map(({ key, label }) => {
         const c = repo.checks[key];
         return (

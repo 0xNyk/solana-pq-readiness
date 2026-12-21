@@ -49,6 +49,7 @@ export type Repository = {
   files_scanned: number;
   head_sha: string;
   short_sha: string;
+  source_note?: string;
   score: number;
   grade: string;
   checks: Record<string, Check>;
@@ -93,7 +94,14 @@ export type PullRequest = {
 
 export type Summary = Pick<
   Repository,
-  "repo" | "name" | "category" | "language" | "head_sha" | "grade" | "score"
+  | "repo"
+  | "name"
+  | "category"
+  | "language"
+  | "head_sha"
+  | "source_note"
+  | "grade"
+  | "score"
 > & { statuses: string[]; kind: IndexKind };
 export function summarize(
   {
@@ -102,6 +110,7 @@ export function summarize(
     category,
     language,
     head_sha,
+    source_note,
     grade,
     score,
     checks: results,
@@ -114,6 +123,7 @@ export function summarize(
     category,
     language,
     head_sha,
+    source_note,
     grade,
     score,
     kind,

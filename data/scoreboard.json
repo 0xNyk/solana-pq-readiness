@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-21T15:22:45Z",
+  "generated_at": "2026-12-21T19:19:06Z",
   "audit_date": "Dec 21, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
-  "avg_score": 73.6,
+  "avg_score": 74.2,
   "grade_counts": {
     "READY": 39,
-    "PARTIAL": 29,
-    "AT RISK": 6,
+    "PARTIAL": 30,
+    "AT RISK": 5,
     "BROKEN": 3
   },
   "check_stats": {
     "off_curve": {
-      "fail_count": 7,
-      "partial_count": 8,
+      "fail_count": 3,
+      "partial_count": 12,
       "pass_count": 62,
-      "fail_pct": 9.1,
+      "fail_pct": 3.9,
       "non_pass_pct": 19.5
     },
     "wire_limit": {
@@ -56,9 +56,9 @@
       "stars": 653,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "3caa7675334442278c79137a4479576ef1ab5b83",
-      "short_sha": "3caa7675",
-      "pushed_at": "2026-12-14",
+      "head_sha": "4d8a6cf9f990de3a1757d69c253d861355014cd4",
+      "short_sha": "4d8a6cf9",
+      "pushed_at": "2026-12-21",
       "files_scanned": 72,
       "score": 100,
       "grade": "READY",
@@ -105,7 +105,7 @@
       "repo": "codama-idl/codama",
       "url": "https://github.com/codama-idl/codama",
       "category": "Core SDKs & Frameworks",
-      "stars": 475,
+      "stars": 476,
       "language": "TypeScript",
       "default_branch": "1.x",
       "head_sha": "94d5fe690c839f03db92a409e7f915ddd3754dc6",
@@ -632,7 +632,7 @@
       "repo": "solana-foundation/pay",
       "url": "https://github.com/solana-foundation/pay",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 1815,
+      "stars": 1816,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
@@ -1309,9 +1309,9 @@
       "stars": 161,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "b6d725c05e12c8f8ed54387067af0732e62b5791",
-      "short_sha": "b6d725c0",
-      "pushed_at": "2026-12-16",
+      "head_sha": "affc092be05fc7777d6ee945eb115fa7b88cee5b",
+      "short_sha": "affc092b",
+      "pushed_at": "2026-12-21",
       "files_scanned": 272,
       "score": 90,
       "grade": "READY",
@@ -1325,7 +1325,7 @@
             {
               "file": "client/ts/src/client.ts",
               "line": 979,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/client.ts#L979",
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/affc092be05fc7777d6ee945eb115fa7b88cee5b/client/ts/src/client.ts#L979",
               "snippet": "const traderTokenAccount: PublicKey = getAssociatedTokenAddressSync("
             }
           ]
@@ -1360,19 +1360,19 @@
             {
               "file": "client/ts/src/liquidityWrapper.ts",
               "line": 190,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L190",
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/affc092be05fc7777d6ee945eb115fa7b88cee5b/client/ts/src/liquidityWrapper.ts#L190",
               "snippet": "return PublicKey.findProgramAddressSync("
             },
             {
               "file": "client/ts/src/liquidityWrapper.ts",
               "line": 193,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L193",
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/affc092be05fc7777d6ee945eb115fa7b88cee5b/client/ts/src/liquidityWrapper.ts#L193",
               "snippet": "owner.toBuffer(),"
             },
             {
               "file": "client/ts/src/liquidityWrapper.ts",
               "line": 194,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/b6d725c05e12c8f8ed54387067af0732e62b5791/client/ts/src/liquidityWrapper.ts#L194",
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/affc092be05fc7777d6ee945eb115fa7b88cee5b/client/ts/src/liquidityWrapper.ts#L194",
               "snippet": "market.toBuffer(),"
             }
           ]
@@ -1821,7 +1821,7 @@
       "default_branch": "pq_tx_sdk_integration",
       "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
       "short_sha": "6f54b247",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 1134,
       "score": 90,
       "grade": "READY",
@@ -2189,8 +2189,8 @@
       "stars": 206,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "7e0d1e3f5687ed13cee37bd633f56fa10ff14467",
-      "short_sha": "7e0d1e3f",
+      "head_sha": "d2ab5a78d7f895acdb3d645356ac2184b4122895",
+      "short_sha": "d2ab5a78",
       "pushed_at": "2026-12-21",
       "files_scanned": 152,
       "score": 80,
@@ -2212,7 +2212,7 @@
             {
               "file": "crates/lib/src/constant.rs",
               "line": 7,
-              "url": "https://github.com/solana-foundation/kora/blob/7e0d1e3f5687ed13cee37bd633f56fa10ff14467/crates/lib/src/constant.rs#L7",
+              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/constant.rs#L7",
               "snippet": "pub const MAX_TRANSACTION_SIZE: usize = 1232;"
             }
           ]
@@ -2233,7 +2233,7 @@
             {
               "file": "crates/lib/src/fee/fee.rs",
               "line": 3156,
-              "url": "https://github.com/solana-foundation/kora/blob/7e0d1e3f5687ed13cee37bd633f56fa10ff14467/crates/lib/src/fee/fee.rs#L3156",
+              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/fee/fee.rs#L3156",
               "snippet": "v1::TransactionConfig::empty().with_priority_fee(1_234).with_compute_unit_limit(200),"
             }
           ]
@@ -2468,8 +2468,8 @@
       "stars": 2024,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "d527a370402620a805d98c6e3564033dfcb12ddd",
-      "short_sha": "d527a370",
+      "head_sha": "60f4d2a41eb80f8bf71898e81781f513184581ce",
+      "short_sha": "60f4d2a4",
       "pushed_at": "2026-12-21",
       "files_scanned": 1134,
       "score": 70,
@@ -2491,13 +2491,13 @@
             {
               "file": "rpc/src/rpc.rs",
               "line": 3855,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/rpc/src/rpc.rs#L3855",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/rpc/src/rpc.rs#L3855",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
             },
             {
               "file": "rpc/src/rpc.rs",
               "line": 3889,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/rpc/src/rpc.rs#L3889",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/rpc/src/rpc.rs#L3889",
               "snippet": "(MAX_BASE64_SIZE, MAX_V1_TRANSACTION_SIZE)"
             }
           ]
@@ -2511,19 +2511,19 @@
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 11,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/builtins-default-costs/src/lib.rs#L11",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/builtins-default-costs/src/lib.rs#L11",
               "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
             },
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 119,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/builtins-default-costs/src/lib.rs#L119",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/builtins-default-costs/src/lib.rs#L119",
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
               "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
               "line": 33,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
               "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
@@ -2537,19 +2537,19 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 130,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L130",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/cli/src/compute_budget.rs#L130",
               "snippet": "instructions[index].data = ComputeBudgetInstruction::set_compute_unit_limit(limit).data;"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 153,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L153",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/cli/src/compute_budget.rs#L153",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 200,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L200",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/cli/src/compute_budget.rs#L200",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             }
           ]
@@ -2563,7 +2563,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/agave/blob/60f4d2a41eb80f8bf71898e81781f513184581ce/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -2658,7 +2658,7 @@
       "default_branch": "master",
       "head_sha": "4e8603638f03cc80ffb2ffbc56d44a75e9149d8e",
       "short_sha": "4e860363",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 1196,
       "score": 70,
       "grade": "PARTIAL",
@@ -3725,7 +3725,7 @@
       "default_branch": "master",
       "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
       "short_sha": "cfa33f36",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 1150,
       "score": 70,
       "grade": "PARTIAL",
@@ -3923,8 +3923,8 @@
       "stars": 2780,
       "language": "TypeScript",
       "default_branch": "main",
-      "head_sha": "17a6f87a6a1b6aa19b6d6cf3418c5fc17c5b4ee7",
-      "short_sha": "17a6f87a",
+      "head_sha": "7adb7d47cb14197a86e9f3c9806ac0cc78eaa751",
+      "short_sha": "7adb7d47",
       "pushed_at": "2026-12-21",
       "files_scanned": 98,
       "score": 60,
@@ -3946,7 +3946,7 @@
             {
               "file": "packages/web3.js/src/transaction/constants.ts",
               "line": 8,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/17a6f87a6a1b6aa19b6d6cf3418c5fc17c5b4ee7/packages/web3.js/src/transaction/constants.ts#L8",
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/7adb7d47cb14197a86e9f3c9806ac0cc78eaa751/packages/web3.js/src/transaction/constants.ts#L8",
               "snippet": "export const PACKET_DATA_SIZE = 1280 - 40 - 8;"
             }
           ]
@@ -3960,19 +3960,19 @@
             {
               "file": "packages/web3.js/src/connection.ts",
               "line": 3970,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/17a6f87a6a1b6aa19b6d6cf3418c5fc17c5b4ee7/packages/web3.js/src/connection.ts#L3970",
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/7adb7d47cb14197a86e9f3c9806ac0cc78eaa751/packages/web3.js/src/connection.ts#L3970",
               "snippet": "assert(decodedSignature.length === 64, 'signature has invalid length');"
             },
             {
               "file": "packages/web3.js/src/kit-adapters/signing.ts",
               "line": 13,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/17a6f87a6a1b6aa19b6d6cf3418c5fc17c5b4ee7/packages/web3.js/src/kit-adapters/signing.ts#L13",
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/7adb7d47cb14197a86e9f3c9806ac0cc78eaa751/packages/web3.js/src/kit-adapters/signing.ts#L13",
               "snippet": "import {SIGNATURE_LENGTH_IN_BYTES} from '../transaction/constants';"
             },
             {
               "file": "packages/web3.js/src/kit-adapters/signing.ts",
               "line": 92,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/17a6f87a6a1b6aa19b6d6cf3418c5fc17c5b4ee7/packages/web3.js/src/kit-adapters/signing.ts#L92",
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/7adb7d47cb14197a86e9f3c9806ac0cc78eaa751/packages/web3.js/src/kit-adapters/signing.ts#L92",
               "snippet": "signature.byteLength === SIGNATURE_LENGTH_IN_BYTES,"
             }
           ]
@@ -4001,8 +4001,8 @@
       "stars": 1585,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "c1c84d9128907024a4fa3554debe7f1c72121029",
-      "short_sha": "c1c84d91",
+      "head_sha": "dc59571f2a551cd31aefda6e087f857188fcc730",
+      "short_sha": "dc59571f",
       "pushed_at": "2026-12-21",
       "files_scanned": 1558,
       "score": 60,
@@ -4024,19 +4024,19 @@
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 43,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/txn/fd_txn.h#L43",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/txn/fd_txn.h#L43",
               "snippet": "only transaction format that supports an MTU greater than 1232"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 65,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/txn/fd_txn.h#L65",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/txn/fd_txn.h#L65",
               "snippet": "For V0 transactions, which have an MTU of 1232 B, the maximum signatures"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 97,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/txn/fd_txn.h#L97",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/txn/fd_txn.h#L97",
               "snippet": "the 1232-byte V0 MTU and the requirement that each lookup reference at"
             }
           ]
@@ -4050,19 +4050,19 @@
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 176,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
               "snippet": "Returns exactly what fd_ed25519_verify returns for the same msg, sig and public_key. */"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 207,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
               "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_crc.h",
               "line": 13,
-              "url": "https://github.com/firedancer-io/firedancer/blob/c1c84d9128907024a4fa3554debe7f1c72121029/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
+              "url": "https://github.com/firedancer-io/firedancer/blob/dc59571f2a551cd31aefda6e087f857188fcc730/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
               "snippet": "- results[i] of a batch is exactly fd_ed25519_verify's code for item i, error precedence"
             }
           ]
@@ -4091,8 +4091,8 @@
       "stars": 707,
       "language": "TypeScript",
       "default_branch": "main",
-      "head_sha": "a2b4711f293156f3acd5099095d2d44b6d0b372f",
-      "short_sha": "a2b4711f",
+      "head_sha": "f905808ae3f546c877caf2b45e64d915356cba04",
+      "short_sha": "f905808a",
       "pushed_at": "2026-12-21",
       "files_scanned": 904,
       "score": 60,
@@ -4114,13 +4114,13 @@
             {
               "file": "packages/offchain-messages/src/message-v0.ts",
               "line": 16,
-              "url": "https://github.com/anza-xyz/kit/blob/a2b4711f293156f3acd5099095d2d44b6d0b372f/packages/offchain-messages/src/message-v0.ts#L16",
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/offchain-messages/src/message-v0.ts#L16",
               "snippet": "const MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES = 1232;"
             },
             {
               "file": "packages/transactions/src/transaction-size-limits.ts",
               "line": 14,
-              "url": "https://github.com/anza-xyz/kit/blob/a2b4711f293156f3acd5099095d2d44b6d0b372f/packages/transactions/src/transaction-size-limits.ts#L14",
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L14",
               "snippet": "export const LEGACY_TRANSACTION_SIZE_LIMIT = 1232;"
             }
           ]
@@ -4134,13 +4134,13 @@
             {
               "file": "packages/keys/src/signatures.ts",
               "line": 67,
-              "url": "https://github.com/anza-xyz/kit/blob/a2b4711f293156f3acd5099095d2d44b6d0b372f/packages/keys/src/signatures.ts#L67",
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L67",
               "snippet": "putativeSignature.length < 64 ||"
             },
             {
               "file": "packages/keys/src/signatures.ts",
               "line": 145,
-              "url": "https://github.com/anza-xyz/kit/blob/a2b4711f293156f3acd5099095d2d44b6d0b372f/packages/keys/src/signatures.ts#L145",
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L145",
               "snippet": "putativeSignature.length < 64 ||"
             }
           ]
@@ -4254,6 +4254,115 @@
               "line": 1,
               "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/Cargo.toml#L1",
               "snippet": "[workspace]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SPL Token-2022",
+      "repo": "solana-program/token-2022",
+      "url": "https://github.com/solana-program/token-2022",
+      "category": "Core SDKs & Frameworks",
+      "stars": 230,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+      "short_sha": "23050008",
+      "pushed_at": "2026-12-16",
+      "files_scanned": 451,
+      "score": 60,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 3+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "clients/js-legacy/src/actions/createWrappedNativeAccount.ts",
+              "line": 39,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/createWrappedNativeAccount.ts#L39",
+              "snippet": "const associatedToken = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "clients/js-legacy/src/actions/recoverNested.ts",
+              "line": 31,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/recoverNested.ts#L31",
+              "snippet": "const ownerAssociatedToken = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "clients/js-legacy/src/actions/recoverNested.ts",
+              "line": 39,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/recoverNested.ts#L39",
+              "snippet": "const destinationAssociatedToken = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "clients/rust-legacy/src/token.rs",
+              "line": 646,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L646",
+              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_price("
+            },
+            {
+              "file": "clients/rust-legacy/src/token.rs",
+              "line": 655,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L655",
+              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(1_400_000));"
+            },
+            {
+              "file": "clients/rust-legacy/src/token.rs",
+              "line": 658,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L658",
+              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit("
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "clients/js-legacy/src/extensions/transferHook/seeds.ts",
+              "line": 56,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/seeds.ts#L56",
+              "snippet": "data: previousMetas[index].pubkey.toBuffer(),"
+            },
+            {
+              "file": "clients/js-legacy/src/extensions/transferHook/state.ts",
+              "line": 66,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/state.ts#L66",
+              "snippet": "const seeds = [Buffer.from('extra-account-metas'), mint.toBuffer()];"
+            },
+            {
+              "file": "clients/js-legacy/src/extensions/transferHook/state.ts",
+              "line": 67,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/state.ts#L67",
+              "snippet": "return PublicKey.findProgramAddressSync(seeds, programId)[0];"
             }
           ]
         }
@@ -4445,7 +4554,8 @@
             }
           ]
         }
-      }
+      },
+      "source_note": "GitHub returned 404 during this scan. Both indexes use the last verified commit, 2121341f."
     },
     {
       "name": "Mango v4",
@@ -4554,7 +4664,7 @@
       "default_branch": "master",
       "head_sha": "cad5228658cd5530a6039c5b3534175613ecb7a8",
       "short_sha": "cad52286",
-      "pushed_at": "2026-12-20",
+      "pushed_at": "2026-12-21",
       "files_scanned": 229,
       "score": 60,
       "grade": "PARTIAL",
@@ -4714,43 +4824,152 @@
       }
     },
     {
-      "name": "SPL Token-2022",
-      "repo": "solana-program/token-2022",
-      "url": "https://github.com/solana-program/token-2022",
-      "category": "Core SDKs & Frameworks",
-      "stars": 230,
+      "name": "MagicBlock Ephemeral Rollups",
+      "repo": "magicblock-labs/ephemeral-rollups-sdk",
+      "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 24,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "23050008d15d60009e59f751df398b20ee801fa8",
-      "short_sha": "23050008",
-      "pushed_at": "2026-12-16",
-      "files_scanned": 451,
+      "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+      "short_sha": "52a650b3",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 251,
+      "score": 60,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
+              "line": 1346,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1346",
+              "snippet": "const userDestAta = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
+              "line": 1379,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1379",
+              "snippet": "const userAta = getAssociatedTokenAddressSync(mint, owner);"
+            },
+            {
+              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
+              "line": 1641,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1641",
+              "snippet": "const ownerAta = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "ts/kit/src/access-control/verify.ts",
+              "line": 3,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/access-control/verify.ts#L3",
+              "snippet": "import * as nacl from \"tweetnacl\";"
+            },
+            {
+              "file": "ts/kit/src/access-control/verify.ts",
+              "line": 128,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/access-control/verify.ts#L128",
+              "snippet": "const okSig = nacl.sign.detached.verify(challengeBytes, sig, pk);"
+            },
+            {
+              "file": "ts/kit/src/instructions/ephemeral-spl-token-program/crypto.ts",
+              "line": 3,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/instructions/ephemeral-spl-token-program/crypto.ts#L3",
+              "snippet": "import { edwardsToMontgomeryPub } from \"@noble/curves/ed25519\";"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "evidence": [
+            {
+              "file": "ts/web3js/src/access-control/types/member.ts",
+              "line": 26,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/access-control/types/member.ts#L26",
+              "snippet": "buffer.set(member.pubkey.toBuffer(), offset);"
+            },
+            {
+              "file": "ts/web3js/src/access-control/types/permission.ts",
+              "line": 22,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/access-control/types/permission.ts#L22",
+              "snippet": "buffer.set(permission.permissionedAccount.toBuffer(), offset);"
+            },
+            {
+              "file": "ts/web3js/src/instructions/delegation-program/delegate.ts",
+              "line": 109,
+              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/delegation-program/delegate.ts#L109",
+              "snippet": "buffer.set(validator.toBuffer(), offset);"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mayan Swap SDK",
+      "repo": "mayan-finance/swap-sdk",
+      "url": "https://github.com/mayan-finance/swap-sdk",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 84,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+      "short_sha": "175c518a",
+      "pushed_at": "2026-12-03",
+      "files_scanned": 48,
       "score": 50,
       "grade": "PARTIAL",
       "checks": {
         "off_curve": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
-          "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
           "evidence": [
             {
-              "file": "clients/js-legacy/src/actions/createWrappedNativeAccount.ts",
-              "line": 39,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/createWrappedNativeAccount.ts#L39",
-              "snippet": "const associatedToken = getAssociatedTokenAddressSync("
+              "file": "src/solana/solanaFastMctp.ts",
+              "line": 68,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L68",
+              "snippet": "relayerAccount = getAssociatedTokenAddress(mint, relayer, false);"
             },
             {
-              "file": "clients/js-legacy/src/actions/recoverNested.ts",
-              "line": 31,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/recoverNested.ts#L31",
-              "snippet": "const ownerAssociatedToken = getAssociatedTokenAddressSync("
+              "file": "src/solana/solanaFastMctp.ts",
+              "line": 151,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L151",
+              "snippet": "relayerAccount = getAssociatedTokenAddress(mint, relayer, false);"
             },
             {
-              "file": "clients/js-legacy/src/actions/recoverNested.ts",
-              "line": 39,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/actions/recoverNested.ts#L39",
-              "snippet": "const destinationAssociatedToken = getAssociatedTokenAddressSync("
+              "file": "src/solana/solanaFastMctp.ts",
+              "line": 532,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L532",
+              "snippet": "getAssociatedTokenAddress("
             }
           ]
         },
@@ -4775,48 +4994,48 @@
           "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
           "evidence": [
             {
-              "file": "clients/rust-legacy/src/token.rs",
-              "line": 646,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L646",
-              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_price("
+              "file": "src/solana/solanaBlink.ts",
+              "line": 72,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaBlink.ts#L72",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units }),"
             },
             {
-              "file": "clients/rust-legacy/src/token.rs",
-              "line": 655,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L655",
-              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(1_400_000));"
+              "file": "src/solana/solanaBlink.ts",
+              "line": 73,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaBlink.ts#L73",
+              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({ microLamports }),"
             },
             {
-              "file": "clients/rust-legacy/src/token.rs",
-              "line": 658,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/token.rs#L658",
-              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit("
+              "file": "src/solana/solanaFastMctp.ts",
+              "line": 523,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L523",
+              "snippet": "instructions.push(ComputeBudgetProgram.setComputeUnitPrice({"
             }
           ]
         },
         "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
+          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
           "evidence": [
             {
-              "file": "clients/js-legacy/src/extensions/transferHook/seeds.ts",
-              "line": 56,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/seeds.ts#L56",
-              "snippet": "data: previousMetas[index].pubkey.toBuffer(),"
+              "file": "src/cctp.ts",
+              "line": 53,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L53",
+              "snippet": "const [messageTransmitter] = PublicKey.findProgramAddressSync("
             },
             {
-              "file": "clients/js-legacy/src/extensions/transferHook/state.ts",
-              "line": 66,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/state.ts#L66",
-              "snippet": "const seeds = [Buffer.from('extra-account-metas'), mint.toBuffer()];"
+              "file": "src/cctp.ts",
+              "line": 58,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L58",
+              "snippet": "const [senderAuthority] = PublicKey.findProgramAddressSync("
             },
             {
-              "file": "clients/js-legacy/src/extensions/transferHook/state.ts",
-              "line": 67,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/js-legacy/src/extensions/transferHook/state.ts#L67",
-              "snippet": "return PublicKey.findProgramAddressSync(seeds, programId)[0];"
+              "file": "src/cctp.ts",
+              "line": 63,
+              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L63",
+              "snippet": "const [localToken] = PublicKey.findProgramAddressSync("
             }
           ]
         }
@@ -4914,115 +5133,6 @@
               "line": 53,
               "url": "https://github.com/solayer-labs/solayer-cli/blob/3ddf68dba6fdf2e552fd984bcec8c99645c83534/susd/actions/deposit.ts#L53",
               "snippet": "const [pool] = PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "MagicBlock Ephemeral Rollups",
-      "repo": "magicblock-labs/ephemeral-rollups-sdk",
-      "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 24,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
-      "short_sha": "52a650b3",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 251,
-      "score": 50,
-      "grade": "PARTIAL",
-      "checks": {
-        "off_curve": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
-          "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
-          "evidence": [
-            {
-              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
-              "line": 1346,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1346",
-              "snippet": "const userDestAta = getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
-              "line": 1379,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1379",
-              "snippet": "const userAta = getAssociatedTokenAddressSync(mint, owner);"
-            },
-            {
-              "file": "ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts",
-              "line": 1641,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/ephemeral-spl-token-program/ephemeralAta.ts#L1641",
-              "snippet": "const ownerAta = getAssociatedTokenAddressSync("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "ts/kit/src/access-control/verify.ts",
-              "line": 3,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/access-control/verify.ts#L3",
-              "snippet": "import * as nacl from \"tweetnacl\";"
-            },
-            {
-              "file": "ts/kit/src/access-control/verify.ts",
-              "line": 128,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/access-control/verify.ts#L128",
-              "snippet": "const okSig = nacl.sign.detached.verify(challengeBytes, sig, pk);"
-            },
-            {
-              "file": "ts/kit/src/instructions/ephemeral-spl-token-program/crypto.ts",
-              "line": 3,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/kit/src/instructions/ephemeral-spl-token-program/crypto.ts#L3",
-              "snippet": "import { edwardsToMontgomeryPub } from \"@noble/curves/ed25519\";"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
-          "evidence": [
-            {
-              "file": "ts/web3js/src/access-control/types/member.ts",
-              "line": 26,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/access-control/types/member.ts#L26",
-              "snippet": "buffer.set(member.pubkey.toBuffer(), offset);"
-            },
-            {
-              "file": "ts/web3js/src/access-control/types/permission.ts",
-              "line": 22,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/access-control/types/permission.ts#L22",
-              "snippet": "buffer.set(permission.permissionedAccount.toBuffer(), offset);"
-            },
-            {
-              "file": "ts/web3js/src/instructions/delegation-program/delegate.ts",
-              "line": 109,
-              "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/blob/52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5/ts/web3js/src/instructions/delegation-program/delegate.ts#L109",
-              "snippet": "buffer.set(validator.toBuffer(), offset);"
             }
           ]
         }
@@ -5585,115 +5695,6 @@
       }
     },
     {
-      "name": "Mayan Swap SDK",
-      "repo": "mayan-finance/swap-sdk",
-      "url": "https://github.com/mayan-finance/swap-sdk",
-      "category": "Multisigs, Oracles & Bridges",
-      "stars": 84,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
-      "short_sha": "175c518a",
-      "pushed_at": "2026-12-03",
-      "files_scanned": 48,
-      "score": 40,
-      "grade": "AT RISK",
-      "checks": {
-        "off_curve": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
-          "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
-          "evidence": [
-            {
-              "file": "src/solana/solanaFastMctp.ts",
-              "line": 68,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L68",
-              "snippet": "relayerAccount = getAssociatedTokenAddress(mint, relayer, false);"
-            },
-            {
-              "file": "src/solana/solanaFastMctp.ts",
-              "line": 151,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L151",
-              "snippet": "relayerAccount = getAssociatedTokenAddress(mint, relayer, false);"
-            },
-            {
-              "file": "src/solana/solanaFastMctp.ts",
-              "line": 532,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L532",
-              "snippet": "getAssociatedTokenAddress("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "src/solana/solanaBlink.ts",
-              "line": 72,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaBlink.ts#L72",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units }),"
-            },
-            {
-              "file": "src/solana/solanaBlink.ts",
-              "line": 73,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaBlink.ts#L73",
-              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({ microLamports }),"
-            },
-            {
-              "file": "src/solana/solanaFastMctp.ts",
-              "line": 523,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/solana/solanaFastMctp.ts#L523",
-              "snippet": "instructions.push(ComputeBudgetProgram.setComputeUnitPrice({"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
-          "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "src/cctp.ts",
-              "line": 53,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L53",
-              "snippet": "const [messageTransmitter] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "src/cctp.ts",
-              "line": 58,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L58",
-              "snippet": "const [senderAuthority] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "src/cctp.ts",
-              "line": 63,
-              "url": "https://github.com/mayan-finance/swap-sdk/blob/175c518afd3d03a5e0d34ca50acdcdebd2d3471d/src/cctp.ts#L63",
-              "snippet": "const [localToken] = PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      }
-    },
-    {
       "name": "Drift Protocol v2",
       "repo": "velocity-exchange/protocol-v2",
       "url": "https://github.com/velocity-exchange/protocol-v2",
@@ -5981,14 +5982,14 @@
       "short_sha": "adcfdae4",
       "pushed_at": "2026-11-27",
       "files_scanned": 1612,
-      "score": 0,
+      "score": 10,
       "grade": "BROKEN",
       "checks": {
         "off_curve": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
-          "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
           "evidence": [
             {
               "file": "apps/marginfi-v2-ui/src/pages/api/user/wallet.ts",
@@ -6175,8 +6176,8 @@
       "impact": {
         "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
         "result_sha": "a8fbb4d678f62eef817eb51fb90852120338baab",
-        "before": 50,
-        "after": 50
+        "before": 60,
+        "after": 60
       }
     },
     {
@@ -6250,37 +6251,6 @@
         "before": 60,
         "after": 70
       }
-    },
-    {
-      "repo": "anza-xyz/agave-block-production",
-      "number": 105,
-      "title": "feat(sigverify): discard oversized transactions before verifying signatures",
-      "author": "DSharifi",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "SIMD_0742_transaction_8kib_limit",
-      "base_sha": "173e07343e6df1c98834a8988b197fcd7ba7b4a0",
-      "head_sha": "1275077d7295a5d2ea1648c65313513d973a089c",
-      "merge_sha": "e83bbcecf6993462ba6e3f9d68956aae5d8d2daf",
-      "scope": "Core Client",
-      "created_at": "2026-12-02T23:53:04Z",
-      "maintainers": {
-        "reviewed": true,
-        "first_response_at": "2026-12-20T14:07:21Z",
-        "last_response_at": "2026-12-21T15:25:59Z",
-        "days_since_response": 0
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-16T15:14:54Z",
-        "last_response_at": "2026-12-21T15:25:59Z",
-        "days_since_response": 0
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/anza-xyz/agave-block-production/pull/105",
-      "days_open": 19,
-      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -6556,8 +6526,8 @@
       "impact": {
         "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
         "result_sha": "16b591efd3eed3acac72ca0eca05f06b499577a0",
-        "before": 0,
-        "after": 20
+        "before": 10,
+        "after": 30
       }
     },
     {
@@ -6734,9 +6704,9 @@
       "closed_at": null,
       "merged_at": null,
       "base_branch": "SIMD_0742_transaction_8kib_limit",
-      "base_sha": "1b1f641744f6b42e8195c5f10f3bdf1e3daaa18c",
-      "head_sha": "e7afe9bdd312675c2b277a1534695117c989aa35",
-      "merge_sha": "0d6ffb233eb4a11e700d630d300f2342cb28a815",
+      "base_sha": "ac4dc70d475ca68949723b13283214b70708bd0a",
+      "head_sha": "d3fc2bdf4ed1f18b79f39e22eb4183690f8712e0",
+      "merge_sha": "b3aa3b7c2b29a769684d9af37bae3c391c12fb50",
       "scope": "Core Client",
       "created_at": "2026-12-02T23:53:17Z",
       "maintainers": {
@@ -6824,8 +6794,8 @@
       "impact": {
         "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
         "result_sha": "28564ff70f580eb804c8daf9e3106d86523d6bbf",
-        "before": 50,
-        "after": 70
+        "before": 60,
+        "after": 80
       }
     },
     {
@@ -6980,8 +6950,8 @@
       "all_respondents": {
         "reviewed": false,
         "first_response_at": "2026-12-19T21:53:30Z",
-        "last_response_at": "2026-12-20T11:40:24Z",
-        "days_since_response": 1
+        "last_response_at": "2026-12-21T19:09:28Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-program/pq-key-registry/pull/67",
@@ -7267,8 +7237,8 @@
       "impact": {
         "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
         "result_sha": "0cf6c10d5b48479729a6d491cc4cf6e675426d53",
-        "before": 0,
-        "after": 20
+        "before": 10,
+        "after": 30
       }
     },
     {
@@ -7627,8 +7597,8 @@
       "impact": {
         "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
         "result_sha": "6504d35491680851276e52ca7a50632077d9e1dc",
-        "before": 0,
-        "after": 30
+        "before": 10,
+        "after": 40
       }
     },
     {
@@ -7663,8 +7633,8 @@
       "impact": {
         "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
         "result_sha": "9cce4d877322463fd0c56ea1b7f452875343bec0",
-        "before": 40,
-        "after": 70
+        "before": 50,
+        "after": 80
       }
     },
     {
@@ -8096,7 +8066,7 @@
       "impact": {
         "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
         "result_sha": "6c3792228125f1278ba878790181292fa168e335",
-        "before": 50,
+        "before": 60,
         "after": 70
       }
     },
@@ -8132,8 +8102,8 @@
       "impact": {
         "base_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
         "result_sha": "c8e664cdad21a77eae8fd7e2619aa74d02f7504c",
-        "before": 40,
-        "after": 50
+        "before": 50,
+        "after": 60
       }
     },
     {
@@ -8374,8 +8344,8 @@
       "impact": {
         "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
         "result_sha": "94b40a9e5bd14dcbf57908d17ca6b8606260f100",
-        "before": 50,
-        "after": 50
+        "before": 60,
+        "after": 70
       }
     },
     {
@@ -8904,8 +8874,38 @@
       "impact_reason": "Base differs from the scan"
     }
   ],
-  "open_prs_updated_at": "Dec 21, 2026",
   "closed_prs": [
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 105,
+      "title": "feat(sigverify): discard oversized transactions before verifying signatures",
+      "author": "DSharifi",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T19:12:04Z",
+      "merged_at": "2026-12-21T19:12:04Z",
+      "base_branch": "SIMD_0742_transaction_8kib_limit",
+      "base_sha": "173e07343e6df1c98834a8988b197fcd7ba7b4a0",
+      "head_sha": "1275077d7295a5d2ea1648c65313513d973a089c",
+      "merge_sha": "ac4dc70d475ca68949723b13283214b70708bd0a",
+      "scope": "Core Client",
+      "created_at": "2026-12-02T23:53:04Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-20T14:07:21Z",
+        "last_response_at": "2026-12-21T15:25:59Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-16T15:14:54Z",
+        "last_response_at": "2026-12-21T15:25:59Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/105",
+      "days_open": 19,
+      "impact_reason": "Targets a different branch"
+    },
     {
       "repo": "solana-program/pq-key-registry",
       "number": 68,
@@ -9324,5 +9324,6 @@
       "days_open": 0,
       "impact_reason": "Closed without merging"
     }
-  ]
+  ],
+  "open_prs_updated_at": "Dec 21, 2026"
 }

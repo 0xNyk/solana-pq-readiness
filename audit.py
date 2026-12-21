@@ -311,6 +311,62 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     with tempfile.TemporaryDirectory(prefix="pq-audit-") as directory:
         return score_checkout(item, Path(directory))
 
+NON_CODE = re.compile(
+    r"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"""
+)
+_NEGATIVE_CURVE = re.compile(
+    r"!\s*(?:PublicKey\.)?isOnCurve\s*\(|"
+    r"(?:PublicKey\.)?isOnCurve\s*\([^;{}]*\)\s*===?\s*false\b"
+)
+_REJECT_ACTION = re.compile(r"(?:\A|;)\s*(?:throw\b|return\s+false\b|(?:return\s+)?Err\s*\()")
+_OPTIONAL_OWNER = re.compile(r"!\s*allowOwnerOffCurve\s*&&|&&\s*!\s*allowOwnerOffCurve\b")
+
+
+def closing_delimiter(code, start, opening="(", closing=")"):
+    """Starting after an opening delimiter, bound lookahead on malformed input."""
+    depth = 1
+    end = start
+    while end < len(code) and depth and end - start < 2048:
+        depth += (code[end] == opening) - (code[end] == closing)
+        end += 1
+    return end
+
+
+def rejects_directly(body: str) -> bool:
+    """Look for direct statements, skipping nested branches and callbacks."""
+    if not body.startswith("{"):
+        return bool(_REJECT_ACTION.match(body))
+    start = 1
+    for brace in re.compile(r"[{}]").finditer(body, 1):
+        if brace.start() < start:
+            continue
+        if _REJECT_ACTION.search(body[start:brace.start()]):
+            return True
+        if brace[0] == "}":
+            return False
+        start = closing_delimiter(body, brace.end(), "{", "}")
+    return False
+
+
+def off_curve_rejections(text: str):
+    """Require a negative curve test and a rejection in its own branch."""
+    if "isOnCurve" not in text:
+        return
+    code = NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
+    for branch in re.finditer(r"\bif\s*\(", code):
+        end = closing_delimiter(code, branch.end())
+        condition = code[branch.end():end - 1]
+        if not _NEGATIVE_CURVE.search(condition):
+            continue
+        # A caller can explicitly opt in. Omitted or false arguments at
+        # ATA call sites are checked separately, including SPL defaults.
+        if _OPTIONAL_OWNER.search(condition) and "||" not in condition:
+            continue
+        body = code[end:end + 2048].lstrip()
+        if rejects_directly(body):
+            yield code.count("\n", 0, branch.start()) + 1
+
+
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
     sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir)
@@ -406,11 +462,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     pass
 
     re_ata_call = re.compile(r"\bgetAssociatedTokenAddress(?:Sync)?\s*\(")
-    # Match ONLY rejecting off-curve owners (not createProgramAddress or BN254 curve checks)
-    re_neg_on_curve = re.compile(
-        r"!\s*(?:PublicKey\.)?isOnCurve\s*\(|(?:PublicKey\.)?isOnCurve\s*\([^)]*\)\s*===?\s*false|\bTokenOwnerOffCurveError\b"
-    )
-
     re_wire_1232 = re.compile(
         r"\b(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|MAX_TX_SIZE|maxTxSize|maxTransactionSize|TX_SIZE_LIMIT|TRANSACTION_SIZE_LIMIT|FD_TXN_MTU|MAX_RAW_TX)\b[^\n]{0,40}\b(?:1232|1280)\b"
         r"|(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)[^\n]{0,40}\b1232\b"
@@ -460,6 +511,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
 
+        if not is_bn and len(on_curve_rejects) < 5:
+            for lno in off_curve_rejections(text):
+                on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, lines[lno - 1]))
+                if len(on_curve_rejects) == 5:
+                    break
+
         for i, line in enumerate(lines):
             lno = i + 1
             stripped = line.strip()
@@ -482,12 +539,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            if not is_bn and re_neg_on_curve.search(line) and len(on_curve_rejects) < 5:
-                window = " ".join(lines[i : min(len(lines), i + 4)])
-                optional_guard = rel in local_defaults and re.search(r"!allowOwnerOffCurve\s*&&", line)
-                if not optional_guard and re.search(r"\b(?:throw|TokenOwnerOffCurveError|Err\(|return\s+false|OffCurve)\b", window):
-                    on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, line))
-
             if re_wire_1232.search(line) and len(wire_hardcaps) < 5:
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
                     wire_hardcaps.append(make_evidence(full_name, sha, rel, lno, line))
@@ -536,7 +587,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             }
         else:
             reason = (
-                "Explicitly rejects off-curve owners via !isOnCurve / TokenOwnerOffCurveError."
+                "Rejects off-curve owners after a negative isOnCurve check."
                 if on_curve_rejects and not ata_unsafe
                 else "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys)."
             )

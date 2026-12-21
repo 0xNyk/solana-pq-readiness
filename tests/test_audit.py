@@ -111,6 +111,94 @@ class ScannerRegressionTest(unittest.TestCase):
         )
         self.assertEqual(result["checks"]["off_curve"]["status"], "FAIL")
 
+    def test_off_curve_error_names_in_non_executable_contexts_are_ignored(self):
+        result = self.score_fixture(
+            {
+                "src/errors.ts": (
+                    'import { TokenOwnerOffCurveError } from "./types";\n'
+                    "export class TokenOwnerOffCurveError extends Error {\n"
+                    '    name = "TokenOwnerOffCurveError";\n'
+                    "}\n"
+                ),
+                "src/consumer.ts": (
+                    "// TokenOwnerOffCurveError is a public error name.\n"
+                    'const errorName = "TokenOwnerOffCurveError";\n'
+                    'const example = "if (!isOnCurve(owner)) throw new Error()";\n'
+                    "/* if (!PublicKey.isOnCurve(owner)) return false; */\n"
+                    "if (invalidMint) throw new TokenOwnerOffCurveError();\n"
+                ),
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "PASS")
+
+    def test_multiline_optional_off_curve_guard_is_not_a_rejection(self):
+        result = self.score_fixture(
+            {
+                "src/ata.ts": (
+                    "function validate(owner, allowOwnerOffCurve = false) {\n"
+                    "    if (\n"
+                    "        !allowOwnerOffCurve &&\n"
+                    "        !PublicKey.isOnCurve(owner)\n"
+                    "    ) {\n"
+                    "        throw new TokenOwnerOffCurveError();\n"
+                    "    }\n"
+                    "}\n"
+                )
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "PASS")
+
+    def test_unrelated_throw_after_curve_check_is_not_a_rejection(self):
+        result = self.score_fixture(
+            {"src/consumer.ts": "if (!isOnCurve(owner)) { log(owner); }\n"
+             "if (expired) throw new Error('expired');\n"}
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "PASS")
+
+    def test_nested_callbacks_and_conditionals_do_not_reject_every_owner(self):
+        for body in (
+            "const report = () => { throw new Error(); }; allow(owner);",
+            "if (allow) accept(); else throw new Error();",
+            "if (strict) { return false; }",
+        ):
+            with self.subTest(body=body):
+                result = self.score_fixture(
+                    {"src/consumer.ts": "if (!isOnCurve(owner)) { " + body + " }"}
+                )
+                self.assertEqual(result["checks"]["off_curve"]["status"], "PASS")
+
+    def test_curve_rejection_after_logging_remains_unsafe(self):
+        result = self.score_fixture(
+            {
+                "src/reject.ts": (
+                    "function reject(owner) {\n"
+                    "    if (!PublicKey.isOnCurve(owner)) {\n"
+                    "        log(owner);\n"
+                    "        throw new TokenOwnerOffCurveError();\n"
+                    "    }\n"
+                    "}\n"
+                )
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "FAIL")
+
+    def test_unrelated_optional_check_does_not_hide_curve_rejection(self):
+        result = self.score_fixture(
+            {
+                "src/reject.ts": (
+                    "function getAssociatedTokenAddress(mint, owner, "
+                    "allowOwnerOffCurve: boolean = true) { return owner; }\n"
+                    "function reject(owner, allowOwnerOffCurve) {\n"
+                    "    if (allowOwnerOffCurve) return owner;\n"
+                    "    if (!PublicKey.isOnCurve(owner)) {\n"
+                    '        throw new Error("off curve");\n'
+                    "    }\n"
+                    "}\n"
+                )
+            }
+        )
+        self.assertEqual(result["checks"]["off_curve"]["status"], "FAIL")
+
     def test_source_walk_ignores_symlinked_code(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

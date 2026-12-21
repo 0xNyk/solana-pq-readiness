@@ -190,6 +190,13 @@ export default function Dashboard({
             </div>
           ))}
         </div>
+        {rows.map((row) =>
+          row.source_note ? (
+            <p className="source-note" key={row.repo}>
+              <strong>{row.name}</strong> · {row.source_note}
+            </p>
+          ) : null,
+        )}
         <a id="skip-repos" href={isCon ? "#scoring" : "#open-prs"}>
           Skip repository results
         </a>
@@ -251,9 +258,9 @@ export default function Dashboard({
           </p>
         ) : (
           <p>
-            Each repository is cloned at the tip of its configured branch and
-            scored using static analysis on five checks against Solana Edgenet{" "}
-            {version} (ML-DSA-44 and Transaction V2).
+            Five static checks score the recorded commit for each repository
+            against Solana Edgenet {version} (ML-DSA-44 and Transaction V2). The
+            repository list flags any unavailable branch tips.
           </p>
         )}
         <ol id="methodology-list">

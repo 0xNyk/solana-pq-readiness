@@ -22,6 +22,7 @@ function matchesRow(data: Repository, row: Summary) {
   return (
     data?.repo === row.repo &&
     data.head_sha === row.head_sha &&
+    data.source_note === row.source_note &&
     data.short_sha === row.head_sha.slice(0, 8) &&
     data.name === row.name &&
     data.category === row.category &&
