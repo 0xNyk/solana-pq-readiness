@@ -2342,3 +2342,216 @@ input.sim-num:focus {
     width: 100%;
   }
 }
+
+/* =========================================================================
+   Falcon-512 Benchmark & Live Edgenet 7-Probe Receipts (Dec 21, 2026)
+   ========================================================================= */
+.bench-section {
+  background: radial-gradient(circle at top right, rgba(102, 239, 191, 0.045), transparent 46%), #0b0b0b;
+}
+
+.bench-section .replay-head {
+  align-items: flex-start;
+}
+
+.bench-section .replay-table-wrap {
+  margin-top: 16px;
+}
+
+.bench-table,
+.probes-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.bench-table th,
+.bench-table td,
+.probes-table th,
+.probes-table td {
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+  line-height: 1.48;
+  font-size: 12.5px;
+  padding: 10px 10px;
+}
+
+.bench-table th,
+.probes-table th {
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.bench-table td:first-child,
+.bench-table th:first-child,
+.probes-table td:first-child,
+.probes-table th:first-child {
+  padding-left: 14px;
+}
+
+.bench-table td:last-child,
+.bench-table th:last-child,
+.probes-table td:last-child,
+.probes-table th:last-child {
+  padding-right: 14px;
+}
+
+.bench-table td:nth-child(1) { width: 21%; }
+.bench-table td:nth-child(2) { width: 28%; }
+.bench-table td:nth-child(3) { width: 29%; }
+.bench-table td:nth-child(4) { width: 22%; }
+
+.probes-table td:nth-child(1) { width: 4%; white-space: nowrap; }
+.probes-table td:nth-child(2) { width: 24%; }
+.probes-table td:nth-child(3) { width: 11%; white-space: nowrap; }
+.probes-table td:nth-child(4) { width: 8%; white-space: nowrap; }
+.probes-table td:nth-child(5) { width: 26%; }
+.probes-table td:nth-child(6) { width: 12%; white-space: nowrap; }
+.probes-table td:nth-child(7) { width: 15%; }
+
+.bench-table .tx-links,
+.probes-table .tx-links {
+  white-space: normal;
+}
+
+.bench-table .tx-links a,
+.probes-table .tx-links a {
+  white-space: nowrap;
+}
+
+.bench-table code,
+.probes-table code {
+  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e8e8ea;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.tag-mint,
+.tag-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tag-mint {
+  color: #66efbf;
+  background: rgba(102, 239, 191, 0.1);
+  border: 1px solid rgba(102, 239, 191, 0.34);
+}
+
+.tag-gold {
+  color: #efbc63;
+  background: rgba(239, 188, 99, 0.1);
+  border: 1px solid rgba(239, 188, 99, 0.34);
+}
+
+.tx-muted {
+  color: #7c7c84;
+  font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.bench-cluster-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(102, 239, 191, 0.38);
+  background: rgba(102, 239, 191, 0.09);
+  color: #66efbf;
+  font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bench-caveat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bench-caveat {
+  background: #101012;
+  border: 1px solid #1f1f24;
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+
+.bench-caveat p {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #a6a6ae;
+}
+
+.bench-caveat a {
+  color: #66efbf;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(102, 239, 191, 0.32);
+}
+
+.bench-caveat a:hover {
+  border-bottom-color: #66efbf;
+}
+
+.bench-caveat code {
+  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e8e8ea;
+  background: #151518;
+  border: 1px solid #26262c;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.bench-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 700 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bench-badge.is-gold {
+  color: #efbc63;
+  background: rgba(239, 188, 99, 0.12);
+  border: 1px solid rgba(239, 188, 99, 0.36);
+}
+
+.bench-badge.is-mint {
+  color: #66efbf;
+  background: rgba(102, 239, 191, 0.1);
+  border: 1px solid rgba(102, 239, 191, 0.34);
+}
+
+.bench-badge.is-neutral {
+  color: #c8c8d0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 960px) {
+  .bench-caveat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .bench-table,
+  .probes-table {
+    min-width: 700px;
+  }
+}
