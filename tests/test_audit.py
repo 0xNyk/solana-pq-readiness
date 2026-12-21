@@ -219,6 +219,83 @@ class ScannerRegressionTest(unittest.TestCase):
         self.assertEqual(result["checks"]["wire_limit"]["evidence"], [])
         self.assertEqual(result["checks"]["txv2_config"]["evidence"], [])
 
+    VERSIONED_SIZING = {
+        "client/src/constant.rs": "pub const MAX_TRANSACTION_SIZE: usize = 1232;\n",
+        "client/src/transaction/limits.rs": """
+            use crate::{constant::MAX_TRANSACTION_SIZE, error::Error};
+            fn max_transaction_size(message: &VersionedMessage) -> usize {
+                match message {
+                    VersionedMessage::V1(_) => v1::MAX_TRANSACTION_SIZE,
+                    _ => MAX_TRANSACTION_SIZE,
+                }
+            }
+        """,
+    }
+
+    def test_version_aware_legacy_size_constant_is_not_a_wire_hardcap(self):
+        check = self.score_fixture(self.VERSIONED_SIZING)["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 20)
+        self.assertIn("V1", check["evidence"][0]["snippet"])
+        self.assertNotIn("8,192", check["summary"])
+
+    def test_unguarded_limit_still_flags_with_version_dispatch(self):
+        for limit in ("MAX_TRANSACTION_SIZE", "1232"):
+            with self.subTest(limit=limit):
+                result = self.score_fixture({
+                    **self.VERSIONED_SIZING,
+                    "client/src/check.rs": f"fn reject(size: usize) -> bool {{ size > {limit} }}",
+                })
+                check = result["checks"]["wire_limit"]
+                self.assertLess(check["points"], 20)
+                self.assertIn(limit, check["evidence"][0]["snippet"])
+
+    def test_shared_legacy_limit_in_another_crate_still_flags(self):
+        for consumer in (
+            "fn reject(size: usize) -> bool { size > client::constant::MAX_TRANSACTION_SIZE }",
+            "use client::constant::MAX_TRANSACTION_SIZE as LIMIT; fn reject(size: usize) -> bool { size > LIMIT }",
+        ):
+            with self.subTest(consumer=consumer):
+                result = self.score_fixture({**self.VERSIONED_SIZING, "api/src/lib.rs": consumer})
+                self.assertEqual(result["checks"]["wire_limit"]["points"], 10)
+
+    def test_rust_wire_limit_ignores_standalone_test_items(self):
+        result = self.score_fixture({"src/lib.rs": """
+            #[cfg(test)]
+            pub(crate) fn fixture() { assert!(bytes.len() > 1232); }
+            #[test]
+            fn regression() { assert!(size > 1232); }
+            #[cfg(test)]
+            impl TestPacket { fn check() { assert!(bytes.len() > 1232); } }
+        """})
+        self.assertEqual(result["checks"]["wire_limit"]["points"], 20)
+
+    def test_version_dispatch_does_not_exempt_another_crate(self):
+        result = self.score_fixture({
+            **self.VERSIONED_SIZING,
+            "other/src/constant.rs": "const MAX_TRANSACTION_SIZE: usize = 1232;",
+        })
+        check = result["checks"]["wire_limit"]
+        self.assertLess(check["points"], 20)
+        self.assertEqual(check["evidence"][0]["file"], "other/src/constant.rs")
+
+    def test_rust_wire_limit_ignores_test_fixtures_and_strings(self):
+        source = """#[cfg(test)]
+mod tests {
+    #[test]
+    fn keeps_oversized_fixtures() {
+        assert!(bytes.len() > 1232, "corpus above the old 1232-byte cap");
+    }
+}
+fn log() { println!("old 1232-byte cap"); }
+"""
+        check = self.score_fixture({"src/lib.rs": source})["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 20)
+        self.assertEqual(check["evidence"], [])
+        source += "const PACKET_DATA_SIZE: usize = 1232;\n"
+        check = self.score_fixture({"src/lib.rs": source})["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 0)
+        self.assertEqual(check["evidence"][0]["line"], 9)
+
     def test_signature_match_ignores_unrelated_numbers_but_checks_late_evidence(self):
         source = "const signer: Signer = getSigner();\n" + "Ed25519Program.verify(data64, 64);\n" * 6
         before = self.score_fixture({"src/sign.ts": source})

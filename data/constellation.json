@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T20:46:47Z",
+  "generated_at": "2026-12-21T21:09:44Z",
   "audit_date": "Dec 21, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "f8274b0ff21529ec513a6893f9ac4cfb4e839ff79da09a8e4730751163a03f91",
+  "scanner_sha256": "39f862a54b97b38838036cb87adfacadfedb1e9f23ccfbade95eb71b5dc6b015",
   "total_repos": 77,
   "avg_score": 15.3,
   "repos": [
@@ -5460,6 +5460,42 @@
         "result_sha": "f7ad6c6c148491cb7fe6fbf4f564101944f4d6be",
         "before": 0,
         "after": 20
+      }
+    },
+    {
+      "repo": "solendprotocol/solana-program-library",
+      "number": 228,
+      "title": "fix(cli): reconcile uncertain RPC submissions by signature",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "mainnet",
+      "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+      "head_sha": "c297ef970af24e4ceb3b50d61327612c1093b484",
+      "merge_sha": "190c5bc5fb97fae912ff1d76772edf79efd32770",
+      "scope": "Expiry & retries",
+      "created_at": "2026-12-21T21:02:29Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solendprotocol/solana-program-library/pull/228",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+        "result_sha": "190c5bc5fb97fae912ff1d76772edf79efd32770",
+        "before": 20,
+        "after": 40
       }
     }
   ],
