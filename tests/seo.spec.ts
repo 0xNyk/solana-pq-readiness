@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import snapshot from "../data/scoreboard.json";
+import constellation from "../data/constellation.json";
 
 const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://pq.vardek.xyz",
@@ -35,9 +36,10 @@ test.describe("technical SEO", () => {
     const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     );
-    expect(urls).toHaveLength(snapshot.repos.length + 2);
+    expect(urls).toHaveLength(snapshot.repos.length + 3);
     expect(urls).toContain(`${siteUrl}/`);
     expect(urls).toContain(`${siteUrl}/demo/`);
+    expect(urls).toContain(`${siteUrl}/constellation/`);
     for (const repo of snapshot.repos) {
       expect(urls).toContain(`${siteUrl}${reportPath(repo.repo)}`);
     }
@@ -65,18 +67,29 @@ test.describe("technical SEO", () => {
       ),
     );
     expect(graph.some((entry) => entry["@type"] === "WebSite")).toBeTruthy();
-    const dataset = graph.find((entry) => entry["@type"] === "Dataset");
+    const datasets = graph.filter((entry) => entry["@type"] === "Dataset");
+    const dataset = datasets.find(
+      (entry) => !/constellation/i.test(entry.name ?? ""),
+    );
     expect(dataset).toBeTruthy();
     if (!dataset) throw new Error("Dataset JSON-LD is missing");
     expect(dataset.name).toContain("Solana");
     expect(dataset.variableMeasured).toEqual(
       expect.arrayContaining([expect.stringMatching(/TxV2|ML-DSA/i)]),
     );
+    expect(
+      datasets.some((entry) => /Constellation/i.test(entry.name ?? "")),
+    ).toBeTruthy();
 
     await page.goto("/demo/");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `${siteUrl}/demo/`,
+    );
+    await page.goto("/constellation/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${siteUrl}/constellation/`,
     );
   });
 
@@ -92,7 +105,9 @@ test.describe("technical SEO", () => {
     await expect(
       page.getByRole("heading", { name: new RegExp(repo.name, "i") }),
     ).toBeVisible();
-    await expect(page.locator(".check")).toHaveCount(5);
+    await expect(page.locator("#pq-evidence .check")).toHaveCount(5);
+    await expect(page.locator("#constellation .check")).toHaveCount(5);
+    expect(constellation.repos).toHaveLength(snapshot.repos.length);
     const graph = await jsonLd(page).evaluateAll((scripts) =>
       scripts.map(
         (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,

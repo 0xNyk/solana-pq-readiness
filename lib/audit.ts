@@ -8,6 +8,29 @@ export const checks = [
   { key: "txv2_config", label: "TxV2 header priority fee and CU config" },
   { key: "sdk_readiness", label: "Web3.js v4 / @solana/kit compatibility" },
 ] as const;
+export const constellationChecks = [
+  { key: "fee_efficiency", label: "Fee efficiency", column: "Fees & limits" },
+  {
+    key: "dynamic_compute",
+    label: "Dynamic compute budgets",
+    column: "Dynamic CU",
+  },
+  {
+    key: "expiry_retry",
+    label: "Expiry and retry handling",
+    column: "Expiry & retry",
+  },
+  { key: "routing", label: "Multi-proposer routing", column: "Routing" },
+  {
+    key: "bundle_ordering",
+    label: "Bundle ordering and execution checks",
+    column: "Bundles",
+  },
+] as const;
+export type IndexKind = "pq" | "constellation";
+export function checksFor(kind: IndexKind) {
+  return kind === "pq" ? checks : constellationChecks;
+}
 type Check = {
   status: string;
   points: number;
@@ -28,7 +51,7 @@ export type Repository = {
   short_sha: string;
   score: number;
   grade: string;
-  checks: Record<(typeof checks)[number]["key"], Check>;
+  checks: Record<string, Check>;
 };
 
 export type PullRequest = {
@@ -45,17 +68,20 @@ export type PullRequest = {
 export type Summary = Pick<
   Repository,
   "repo" | "name" | "category" | "language" | "head_sha" | "grade" | "score"
-> & { statuses: string[] };
-export function summarize({
-  repo,
-  name,
-  category,
-  language,
-  head_sha,
-  grade,
-  score,
-  checks: results,
-}: Repository): Summary {
+> & { statuses: string[]; kind: IndexKind };
+export function summarize(
+  {
+    repo,
+    name,
+    category,
+    language,
+    head_sha,
+    grade,
+    score,
+    checks: results,
+  }: Repository,
+  kind: IndexKind = "pq",
+): Summary {
   return {
     repo,
     name,
@@ -64,17 +90,18 @@ export function summarize({
     head_sha,
     grade,
     score,
-    statuses: checks.map(({ key }) => results[key].status),
+    kind,
+    statuses: checksFor(kind).map(({ key }) => results[key].status),
   };
 }
 
-export function csv(rows: Summary[]) {
+export function csv(rows: Summary[], kind: IndexKind) {
   const header = [
     "Protocol",
     "Repository",
     "Category",
     "Commit SHA",
-    ...checks.map((c) => c.label),
+    ...checksFor(kind).map((c) => c.label),
     "Score",
     "Grade",
   ];

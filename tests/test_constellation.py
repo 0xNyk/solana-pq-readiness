@@ -1,0 +1,197 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import audit
+import constellation as scan
+
+
+class ConstellationTests(unittest.TestCase):
+    def score(self, files):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, body in files.items():
+                file = Path(folder) / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(body)
+            return scan.analyze(Path(folder), "example/sdk", "a" * 40)["checks"]
+
+    def test_partial_signals_do_not_combine_across_files(self):
+        c = self.score(
+            {
+                "price.ts": "ComputeBudgetProgram.setComputeUnitPrice(config)",
+                "limit.ts": "ComputeBudgetProgram.setComputeUnitLimit(args)",
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 10)
+        self.assertEqual(c["dynamic_compute"]["points"], 0)
+
+    def test_pairs_with_source_provenance(self):
+        c = self.score(
+            {
+                "client.ts": """const cu = simulation.value.unitsConsumed;
+ComputeBudgetProgram.setComputeUnitLimit({units: cu});
+ComputeBudgetProgram.setComputeUnitPrice({microLamports: price});
+const height = lifetime.lastValidBlockHeight;
+await rpc.sendRawTransaction(tx, {maxRetries: 3});
+await client.sendTransactionToProposers(tx, proposers);
+await client.getBundleStatuses(ids);
+await rpc.getSignatureStatuses(signatures);"""
+            }
+        )
+        self.assertEqual(sum(r["points"] for r in c.values()), 100)
+        self.assertEqual([e["line"] for e in c["dynamic_compute"]["evidence"]], [1, 2])
+
+    def test_skip_noise_and_no_credit_for_bundle_submission(self):
+        c = self.score(
+            {
+                "src/thing.test.ts": "setComputeUnitPrice(x)",
+                "tests/send.rs": "set_compute_unit_price(price);",
+                "src/gen/rpc.ts": "getBundleStatuses(ids);",
+                "src/main.ts": """/* setComputeUnitLimit(x)
+setComputeUnitPrice(x) */
+const text = "getSignatureStatuses() getBundleStatuses()";
+client.sendBundle(bundle); // onBundleResult(cb)
+const options = { maxRetries: 2 };""",
+            }
+        )
+        self.assertTrue(all(r["status"] == "UNOBSERVED" for r in c.values()))
+
+    def test_rust_and_ignore_decoded_fields(self):
+        c = self.score(
+            {
+                "foo.rs": """let cu = estimate_compute_units(&tx);
+let ix = ComputeBudgetInstruction::set_compute_unit_limit(cu);
+let fee = ComputeBudgetInstruction::set_compute_unit_price(5);
+let targets = self.unique_leader_tpu_sockets(fanout);"""
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 20)
+        self.assertEqual(c["dynamic_compute"]["points"], 20)
+        self.assertEqual(c["routing"]["points"], 10)
+        c = self.score(
+            {
+                "header.ts": "const config = {computeUnitLimit: 200000, priorityFeeLamports: 1n};"
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 0)
+
+    def test_ignore_unrelated_wrappers_and_dummies(self):
+        c = self.score(
+            {
+                "client.ts": """
+function confirm() { rpc.confirmTransaction(sig); }
+function simulate() { rpc.simulateBundle(b); }
+const dummy = [
+  ComputeBudgetProgram.setComputeUnitLimit({units: 0}),
+  ComputeBudgetProgram.setComputeUnitPrice({microLamports: 0n}),
+];
+rpc.sendTransaction(tx, {maxRetries: 0n});
+"""
+            }
+        )
+        self.assertEqual(c["bundle_ordering"]["points"], 10)
+        self.assertEqual(c["fee_efficiency"]["points"], 0)
+        self.assertEqual(c["expiry_retry"]["points"], 0)
+        c = self.score(
+            {
+                "client.ts": """
+function setPrice() { return setComputeUnitPrice(p); }
+function setLimit() { return setComputeUnitLimit(cu); }
+"""
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 10)
+
+    def test_ignore_tests_and_handle_rpc_strings(self):
+        c = self.score(
+            {
+                "client.rs": """#[cfg(test)] mod tests { fn test() { set_compute_unit_price(p); } }
+fn build() { set_compute_unit_limit(cu); }
+// method: "simulateBundle"
+fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(ids); }
+"""
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 10)
+        self.assertEqual(c["bundle_ordering"]["points"], 20)
+        self.assertEqual(c["bundle_ordering"]["evidence"][0]["line"], 4)
+
+    def test_estimation_after_maximum_limit_does_not_count_as_adjustment(self):
+        c = self.score(
+            {"sim.ts": "setComputeUnitLimit(MAX_CU); const cu = result.unitsConsumed;"}
+        )
+        self.assertEqual(c["dynamic_compute"]["points"], 10)
+        c = self.score(
+            {
+                "size.ts": "setComputeUnitLimit({units: 1}); setComputeUnitPrice({microLamports: 1});"
+            }
+        )
+        self.assertLess(c["fee_efficiency"]["points"], 20)
+
+    def test_ignore_method_declarations(self):
+        c = self.score(
+            {
+                "sdk.ts": """interface Service {
+    sendTransactionToProposers(tx: Transaction): Promise<void>;
+    onBundleResult(cb: Callback): void;
+}
+class Client {
+    async isBlockhashValid(hash) { return false; }
+}"""
+            }
+        )
+        self.assertTrue(all(check["points"] == 0 for check in c.values()))
+
+    def test_incomplete_run_preserves_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "data.json"
+            path.write_text("prior")
+            with (
+                patch.object(
+                    scan.concurrent.futures,
+                    "ProcessPoolExecutor",
+                    scan.concurrent.futures.ThreadPoolExecutor,
+                ),
+                patch.object(scan, "scan_repo", side_effect=TimeoutError()),
+                self.assertRaises(TimeoutError),
+            ):
+                scan.refresh([{"repo": "test/sdk"}], path)
+            self.assertEqual(path.read_text(), "prior")
+
+    def test_all_repos_scored_and_evidence_pinned(self):
+        d = json.loads((audit.DATA_DIR / "constellation.json").read_text())
+        repos = d["repos"]
+        self.assertEqual(d["total_repos"], len(audit.REPOS))
+        self.assertCountEqual(
+            [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.REPOS]
+        )
+        self.assertEqual(
+            d["avg_score"], round(sum(r["score"] for r in repos) / len(repos), 1)
+        )
+        for r in repos:
+            self.assertEqual(r["score"], sum(c["points"] for c in r["checks"].values()))
+            self.assertEqual(
+                set(r["checks"]),
+                {
+                    "fee_efficiency",
+                    "dynamic_compute",
+                    "expiry_retry",
+                    "routing",
+                    "bundle_ordering",
+                },
+            )
+            for c in r["checks"].values():
+                self.assertEqual(
+                    c["points"],
+                    {"PASS": 20, "PARTIAL": 10, "UNOBSERVED": 0}[c["status"]],
+                )
+                self.assertEqual(bool(c["points"]), bool(c["evidence"]))
+                for e in c["evidence"]:
+                    self.assertTrue(
+                        e["url"].startswith(
+                            f"https://github.com/{r['repo']}/blob/{r['head_sha']}/"
+                        )
+                    )
+                    self.assertTrue(e["url"].endswith(f"#L{e['line']}"))

@@ -14,6 +14,22 @@ Each repository earns up to 20 points for each of five checks.
 
 A pass earns 20 points, a partial earns 10, and a failure earns 0. Grades are Ready (80-100), Partial (50-79), At risk (25-49) and Broken (0-24). These are static source checks. A high score alone cannot establish runtime compatibility or security.
 
+## Constellation readiness
+
+The [Constellation index](https://pq.vardek.xyz/constellation/) scores the same repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+
+| Check | 10 points | 20 points |
+| --- | --- | --- |
+| Fee efficiency | Sets a priority fee or compute limit | Sets both |
+| Dynamic compute | Estimates or reads compute usage | Also sets a limit after the estimate |
+| Expiry and retries | References blockhash lifetime or sends with retry controls | Shows both |
+| Routing | Sends to multiple leaders | Calls a multi-proposer submission method |
+| Bundle handling | Simulates a bundle or observes its status | Also checks transaction confirmation afterward |
+
+The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. This rubric measures source coverage, without testing actual delivery, ordering or network support.
+
+Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://pq.vardek.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
+
 ## Local development
 
 Use Node.js 22, pnpm 9 and Python 3.11 or later. The site builds from the checked-in snapshot without RPC credentials or GitHub access.
@@ -61,4 +77,4 @@ The TypeScript modules in [lib/sdk/](lib/sdk/) come from the original demo sourc
 
 Each repository has a shareable HTML report at `/repositories/<owner>/<name>/` using the lowercase GitHub path. The build generates the sitemap, robots file, structured data and social cards from the same snapshot. To host a fork, set `NEXT_PUBLIC_SITE_URL` to its public origin before building. The default is `https://pq.vardek.xyz`. This variable is visible to browsers. Never put credentials in it.
 
-The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on the index and repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.
+The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on both indexes and the repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.

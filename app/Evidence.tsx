@@ -1,7 +1,8 @@
-import { checks, type Repository } from "../lib/audit";
+import { checksFor, type IndexKind, type Repository } from "../lib/audit";
 const states: Record<string, [string, string]> = {
   PASS: ["Pass", "✓"],
   PARTIAL: ["Partial", "−"],
+  UNOBSERVED: ["Unobserved", "·"],
   FAIL: ["Fail", "×"],
 };
 export function Badge({ status, label }: { status: string; label?: string }) {
@@ -18,7 +19,13 @@ export function Badge({ status, label }: { status: string; label?: string }) {
   );
 }
 
-export function Evidence({ repo }: { repo: Repository }) {
+export function Evidence({
+  repo,
+  kind = "pq",
+}: {
+  repo: Repository;
+  kind?: IndexKind;
+}) {
   return (
     <div className="details">
       <div className="flex details-meta">
@@ -46,7 +53,7 @@ export function Evidence({ repo }: { repo: Repository }) {
           </a>
         </div>
       </div>
-      {checks.map(({ key, label }) => {
+      {checksFor(kind).map(({ key, label }) => {
         const c = repo.checks[key];
         return (
           <div className="check" key={key}>
@@ -58,7 +65,12 @@ export function Evidence({ repo }: { repo: Repository }) {
             <div className="check-summary">{c.summary}</div>
             {c.fix && c.status !== "PASS" && (
               <div className="check-fix">
-                <strong>Fix:</strong> {c.fix}
+                {kind === "pq" ? (
+                  <strong>Fix:</strong>
+                ) : (
+                  <strong>Review</strong>
+                )}{" "}
+                {c.fix}
               </div>
             )}
             {!!c.evidence.length && (
