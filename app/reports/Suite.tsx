@@ -18,7 +18,7 @@ export default function Suite() {
             <p>
               Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs,
               verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire
-              payloads with zero backend, or dive into the eleven open-source Agave
+              payloads with zero backend, or dive into the twelve open-source Agave
               v5.0, live Edgenet sBPF v3, formal proof, benchmark, and SDK
               repositories.
             </p>
@@ -262,6 +262,29 @@ export default function Suite() {
               SIMD-0772 ML-DSA-44 quorum verifier (2.882 ms p50 for N=650, 1.44%
               of a 200 ms slot) vs 5 CPU PQ STARK/SNARK aggregators (617 to
               2,680 ms).
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-multisig-treasury"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">
+                Track 12 · Live Edgenet Multisig
+              </span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">
+              0xNyk/solana-pq-multisig-treasury
+            </strong>
+            <span className="pq-repo-desc">
+              Live Edgenet sBPF v3 2-of-3 (73,882 CU, 1,568 B) and 3-of-5
+              (179,533 CU, 2,226 B) WOTS+ multisig treasury (32,048 B, 12 Lean 4
+              proofs, 5/5 PQC-NATIVE).
             </span>
           </a>
         </div>
