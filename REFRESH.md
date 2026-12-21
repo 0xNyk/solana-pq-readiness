@@ -1,10 +1,23 @@
 # Readiness refresh, December 21, 2026
 
-At 20:20 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same revisions for both indexes. [PQ readiness](data/scoreboard.json) held at 74.2 and [Constellation readiness](data/constellation.json) held at 15.3. Only Agave advanced, to `cc5383bc`. Its scores stayed at 70 and 40 respectively.
+At 20:46 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.2 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `4f9b5c51`, Firedancer to `1c603e59` and Manifest to `10054177`. All three kept their previous scores on both indexes.
 
 Both scans used 76 verified branch tips, including the Agave Edgenet branch. GitHub returned 404 for Switchboard, so the scanners used a local copy of its last verified commit `2121341f`. Both exports flag this exception with `source_note`.
 
 ## Contribution history
+
+We checked 98 PQ pull requests (83 active, 15 resolved) and 24 Constellation pull requests (20 active, 4 resolved). Four open PRs joined the feeds. Each row compares the scanned repository with GitHub’s proposed merge. Open PRs add zero points to the published averages.
+
+| Pull request | Index | Proposed change | Repository score |
+| --- | --- | --- | ---: |
+| [Kamino #92](https://github.com/Kamino-Finance/kliquidity-sdk/pull/92) | [PQ](https://pq.vardek.xyz/#open-prs) | Keep pool and Kamino reward accounts separate when closing a strategy | 70 → 90 |
+| [Solend #227](https://github.com/solendprotocol/solana-program-library/pull/227) | [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | Cap redemption priority fees using simulated compute usage | 20 → 50 |
+| [Squads #215](https://github.com/Squads-Protocol/v4/pull/215) | Constellation | Check reviewed blockhashes and limit RPC retries | 20 → 40 |
+| [PQ Key Registry #76](https://github.com/solana-program/pq-key-registry/pull/76) | Constellation | Check offline blockhashes and limit RPC retries | 0 → 20 |
+
+The projection takes the largest gain per repository in each index. Kamino #92 replaces the 10-point gain from [#91](https://github.com/Kamino-Finance/kliquidity-sdk/pull/91) in the projection. Squads #215 ties the 20-point gain from [#214](https://github.com/Squads-Protocol/v4/pull/214), so the projection counts that gain once.
+
+### Earlier refresh at 20:20 UTC
 
 We checked 97 PQ pull requests (82 active, 15 resolved) and 21 Constellation pull requests (17 active, 4 resolved). [Agave Block Production #106](https://github.com/anza-xyz/agave-block-production/pull/106) merged into a development branch. The scanner still reads `master`.
 
@@ -29,6 +42,7 @@ Both Anza proposals are drafts. Turnkey targets `landon/api-sync`, the head bran
 | December 21 at 15:22 UTC | 5,670 | 73.6 |
 | December 21 at 19:19 UTC | 5,710 | 74.2 |
 | December 21 at 20:20 UTC | 5,710 | 74.2 |
+| December 21 at 20:46 UTC | 5,710 | 74.2 |
 
 ### Earlier refresh at 19:19 UTC
 
@@ -69,5 +83,5 @@ The scanner credits V1 message configuration under `txv2_config`. Token-2022 #17
 ## Other checks
 
 - The [replay](replay/report.md) covers 1,000 distinct confirmed transactions. All 200 sampled Drift transactions failed on-chain. Their serialized sizes are useful for the model, but the sample cannot establish execution success or network-wide rates.
-- All 30 [mainnet program records](public/mainnet-exposure.json) matched the original deployment metadata at finalized slot 484,133,892. The original observation time and later verification time are recorded separately.
+- All 30 [mainnet program records](public/mainnet-exposure.json) matched the original deployment metadata at finalized slot 484,133,892. At finalized slot 484,339,094, the only change was a newer Jupiter v6 deployment at slot 484,256,245. Its upgrade authority stayed the same. The dated study retains the original observation.
 - The 12 archived benchmark receipts still showed successful execution on Edgenet 5.0.0-alpha.2. We sent no new transactions. Historical benchmarks and research retain their original dates.
