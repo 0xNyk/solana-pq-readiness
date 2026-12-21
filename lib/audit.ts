@@ -92,6 +92,29 @@ export type PullRequest = {
   url: string;
 };
 
+// The public JSON retains full comparison provenance. The interactive feed
+// only needs a commit ID to count duplicate merges once.
+export function summarizePr({
+  updated_at,
+  base_branch,
+  base_sha,
+  head_sha,
+  merge_sha,
+  impact,
+  ...pr
+}: PullRequest) {
+  return {
+    ...pr,
+    impact: impact && {
+      before: impact.before,
+      after: impact.after,
+      result_sha: pr.status === "MERGED" ? impact.result_sha : undefined,
+    },
+  };
+}
+
+export type PrSummary = ReturnType<typeof summarizePr>;
+
 export type Summary = Pick<
   Repository,
   | "repo"

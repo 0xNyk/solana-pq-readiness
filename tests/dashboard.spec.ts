@@ -2,7 +2,12 @@ import { expect, test } from "@playwright/test";
 import type { PullRequest } from "../lib/audit";
 import snapshot from "../data/scoreboard.json";
 import { transactions } from "../replay/results.json";
-import { programs_verified_slot } from "../public/mainnet-exposure.json";
+import {
+  mainnet_slot,
+  programs_verified_slot,
+  programs,
+  generated_at_utc,
+} from "../public/mainnet-exposure.json";
 import { readFile } from "node:fs/promises";
 
 test.describe("readiness dashboard", () => {
@@ -69,6 +74,21 @@ test.describe("readiness dashboard", () => {
   }) => {
     await expect(page.locator("#mainnet-exposure")).toContainText(
       programs_verified_slot.toLocaleString("en-US"),
+    );
+    const exposure = page.locator("#mainnet-exposure");
+    await expect(exposure.locator(".sim-eyebrow")).toContainText(
+      mainnet_slot.toLocaleString("en-US"),
+    );
+    await expect(exposure.locator(".sim-eyebrow")).toContainText(
+      generated_at_utc.slice(0, 16).replace("T", " "),
+    );
+    const newest = Math.max(
+      ...programs.map((program) => program.last_deployed_slot ?? 0),
+    );
+    expect(newest).toBeLessThanOrEqual(mainnet_slot);
+    expect(programs_verified_slot).toBeGreaterThanOrEqual(mainnet_slot);
+    await expect(exposure.locator("#exposure-programs-table")).toContainText(
+      newest.toLocaleString("en-US"),
     );
     const overLimit = transactions.filter((tx) => tx.wire_b > 8192).length;
     const replay = page.locator("#replay");
