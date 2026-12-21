@@ -54,6 +54,12 @@ export type Repository = {
   checks: Record<string, Check>;
 };
 
+export type ReviewActivity = {
+  reviewed: boolean;
+  last_response_at: string | null;
+  days_since_response: number | null;
+};
+
 export type PullRequest = {
   repo: string;
   number: number;
@@ -62,6 +68,10 @@ export type PullRequest = {
   status: string;
   scope: string;
   updated_at: string;
+  created_at: string;
+  maintainers: ReviewActivity;
+  all_respondents: ReviewActivity;
+  days_open: number;
   url: string;
 };
 

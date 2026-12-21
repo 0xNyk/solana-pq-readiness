@@ -326,6 +326,10 @@ def refresh(rows, output, checkouts=None):
         "avg_score": round(sum(r["score"] for r in results) / len(results), 1),
         "repos": results,
     }
+    # Keep the independently verified PR feed when refreshing only the score.
+    previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
+    snapshot["open_prs"] = previous.get("open_prs", [])
+    snapshot["open_prs_updated_at"] = previous.get("open_prs_updated_at", "")
     with tempfile.NamedTemporaryFile(
         mode="w", dir=output.parent, delete=False, encoding="utf-8"
     ) as file:
