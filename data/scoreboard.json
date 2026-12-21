@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:41:49Z",
+  "generated_at": "2026-12-21T15:22:45Z",
   "audit_date": "Dec 21, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -368,8 +368,8 @@
       "stars": 76,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "5adf17b8d4797710893e933a2b197e7f23b49c3c",
-      "short_sha": "5adf17b8",
+      "head_sha": "8efeac74d9dc07dace0f4e26c7729f387565e691",
+      "short_sha": "8efeac74",
       "pushed_at": "2026-12-21",
       "files_scanned": 38,
       "score": 100,
@@ -576,9 +576,9 @@
       "stars": 2,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "a1fb25a305e828acde95acdd8f8425756772489f",
-      "short_sha": "a1fb25a3",
-      "pushed_at": "2026-12-18",
+      "head_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+      "short_sha": "2230e07d",
+      "pushed_at": "2026-12-21",
       "files_scanned": 28,
       "score": 100,
       "grade": "READY",
@@ -606,7 +606,7 @@
             {
               "file": "clients/keys/src/backend.rs",
               "line": 64,
-              "url": "https://github.com/solana-program/pq-key-registry/blob/a1fb25a305e828acde95acdd8f8425756772489f/clients/keys/src/backend.rs#L64",
+              "url": "https://github.com/solana-program/pq-key-registry/blob/2230e07d068aaea8e22b62bb69b00991b1334991/clients/keys/src/backend.rs#L64",
               "snippet": "core::marker::PhantomData as P, falcon::Falcon, mldsa::MlDsa, slh_dsa::*, slhdsa::SlhDsa,"
             }
           ]
@@ -765,9 +765,9 @@
       "stars": 983,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "826e59ed2653001c95c27fa2aa1affca660b494d",
-      "short_sha": "826e59ed",
-      "pushed_at": "2026-12-18",
+      "head_sha": "545b17efcbc2552e4e64127c38ef65b73de7f249",
+      "short_sha": "545b17ef",
+      "pushed_at": "2026-12-21",
       "files_scanned": 162,
       "score": 90,
       "grade": "READY",
@@ -809,7 +809,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/pinocchio/blob/826e59ed2653001c95c27fa2aa1affca660b494d/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/pinocchio/blob/545b17efcbc2552e4e64127c38ef65b73de7f249/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -2120,7 +2120,7 @@
       "default_branch": "main",
       "head_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
       "short_sha": "a0b08053",
-      "pushed_at": "2026-12-20",
+      "pushed_at": "2026-12-21",
       "files_scanned": 252,
       "score": 80,
       "grade": "READY",
@@ -2189,9 +2189,9 @@
       "stars": 206,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "2f2c2676d1cb85a40c2809866f068c08b6d60b1c",
-      "short_sha": "2f2c2676",
-      "pushed_at": "2026-12-19",
+      "head_sha": "7e0d1e3f5687ed13cee37bd633f56fa10ff14467",
+      "short_sha": "7e0d1e3f",
+      "pushed_at": "2026-12-21",
       "files_scanned": 152,
       "score": 80,
       "grade": "READY",
@@ -2212,7 +2212,7 @@
             {
               "file": "crates/lib/src/constant.rs",
               "line": 7,
-              "url": "https://github.com/solana-foundation/kora/blob/2f2c2676d1cb85a40c2809866f068c08b6d60b1c/crates/lib/src/constant.rs#L7",
+              "url": "https://github.com/solana-foundation/kora/blob/7e0d1e3f5687ed13cee37bd633f56fa10ff14467/crates/lib/src/constant.rs#L7",
               "snippet": "pub const MAX_TRANSACTION_SIZE: usize = 1232;"
             }
           ]
@@ -2233,7 +2233,7 @@
             {
               "file": "crates/lib/src/fee/fee.rs",
               "line": 3156,
-              "url": "https://github.com/solana-foundation/kora/blob/2f2c2676d1cb85a40c2809866f068c08b6d60b1c/crates/lib/src/fee/fee.rs#L3156",
+              "url": "https://github.com/solana-foundation/kora/blob/7e0d1e3f5687ed13cee37bd633f56fa10ff14467/crates/lib/src/fee/fee.rs#L3156",
               "snippet": "v1::TransactionConfig::empty().with_priority_fee(1_234).with_compute_unit_limit(200),"
             }
           ]
@@ -2328,7 +2328,7 @@
       "default_branch": "main",
       "head_sha": "2b124645504b506d349432277d2c6f2a9dcb49d4",
       "short_sha": "2b124645",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 374,
       "score": 80,
       "grade": "READY",
@@ -2468,8 +2468,8 @@
       "stars": 2024,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "0373c8d0cbc9b7e9fa57182928a6d582cff7e169",
-      "short_sha": "0373c8d0",
+      "head_sha": "d527a370402620a805d98c6e3564033dfcb12ddd",
+      "short_sha": "d527a370",
       "pushed_at": "2026-12-21",
       "files_scanned": 1134,
       "score": 70,
@@ -2491,13 +2491,13 @@
             {
               "file": "rpc/src/rpc.rs",
               "line": 3855,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/rpc/src/rpc.rs#L3855",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/rpc/src/rpc.rs#L3855",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
             },
             {
               "file": "rpc/src/rpc.rs",
               "line": 3889,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/rpc/src/rpc.rs#L3889",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/rpc/src/rpc.rs#L3889",
               "snippet": "(MAX_BASE64_SIZE, MAX_V1_TRANSACTION_SIZE)"
             }
           ]
@@ -2511,19 +2511,19 @@
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 11,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/builtins-default-costs/src/lib.rs#L11",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/builtins-default-costs/src/lib.rs#L11",
               "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
             },
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 119,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/builtins-default-costs/src/lib.rs#L119",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/builtins-default-costs/src/lib.rs#L119",
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
               "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
               "line": 33,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
               "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
@@ -2537,19 +2537,19 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 130,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/cli/src/compute_budget.rs#L130",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L130",
               "snippet": "instructions[index].data = ComputeBudgetInstruction::set_compute_unit_limit(limit).data;"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 153,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/cli/src/compute_budget.rs#L153",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L153",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 200,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/cli/src/compute_budget.rs#L200",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/cli/src/compute_budget.rs#L200",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             }
           ]
@@ -2563,7 +2563,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/agave/blob/0373c8d0cbc9b7e9fa57182928a6d582cff7e169/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/agave/blob/d527a370402620a805d98c6e3564033dfcb12ddd/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -2935,9 +2935,9 @@
       "stars": 313,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "46ba00e2e805925d90a60d3eedaadf631d5b79c4",
-      "short_sha": "46ba00e2",
-      "pushed_at": "2026-12-16",
+      "head_sha": "ca125d91a988517a55c015325a4dfb195813ffd4",
+      "short_sha": "ca125d91",
+      "pushed_at": "2026-12-21",
       "files_scanned": 53,
       "score": 70,
       "grade": "PARTIAL",
@@ -2965,13 +2965,13 @@
             {
               "file": "harness/src/program.rs",
               "line": 41,
-              "url": "https://github.com/anza-xyz/mollusk/blob/46ba00e2e805925d90a60d3eedaadf631d5b79c4/harness/src/program.rs#L41",
+              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/harness/src/program.rs#L41",
               "snippet": "ed25519_program::ID as ED25519_PROGRAM, secp256k1_program::ID as SECP256K1_PROGRAM,"
             },
             {
               "file": "harness/src/program.rs",
               "line": 48,
-              "url": "https://github.com/anza-xyz/mollusk/blob/46ba00e2e805925d90a60d3eedaadf631d5b79c4/harness/src/program.rs#L48",
+              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/harness/src/program.rs#L48",
               "snippet": "ED25519_PROGRAM | SECP256K1_PROGRAM | SECP256R1_PROGRAM"
             }
           ]
@@ -2992,7 +2992,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/mollusk/blob/46ba00e2e805925d90a60d3eedaadf631d5b79c4/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -4003,7 +4003,7 @@
       "default_branch": "main",
       "head_sha": "c1c84d9128907024a4fa3554debe7f1c72121029",
       "short_sha": "c1c84d91",
-      "pushed_at": "2026-12-18",
+      "pushed_at": "2026-12-21",
       "files_scanned": 1558,
       "score": 60,
       "grade": "PARTIAL",
@@ -4169,9 +4169,9 @@
       "stars": 269,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "b9d17c110de586a2b4c34e26c4a29aac2a658dc6",
-      "short_sha": "b9d17c11",
-      "pushed_at": "2026-12-20",
+      "head_sha": "05d5c16dd241989e4b4b273e4658a971da23b680",
+      "short_sha": "05d5c16d",
+      "pushed_at": "2026-12-21",
       "files_scanned": 309,
       "score": 60,
       "grade": "PARTIAL",
@@ -4192,13 +4192,13 @@
             {
               "file": "packet/src/lib.rs",
               "line": 39,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/packet/src/lib.rs#L39",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/packet/src/lib.rs#L39",
               "snippet": "static_assertions::const_assert_eq!(PACKET_DATA_SIZE, 1232);"
             },
             {
               "file": "packet/src/lib.rs",
               "line": 44,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/packet/src/lib.rs#L44",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/packet/src/lib.rs#L44",
               "snippet": "pub const PACKET_DATA_SIZE: usize = 1280 - 40 - 8;"
             }
           ]
@@ -4212,19 +4212,19 @@
             {
               "file": "ed25519-program/src/lib.rs",
               "line": 54,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/ed25519-program/src/lib.rs#L54",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/ed25519-program/src/lib.rs#L54",
               "snippet": "program_id: solana_sdk_ids::ed25519_program::id(),"
             },
             {
               "file": "ed25519-program/src/lib.rs",
               "line": 105,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/ed25519-program/src/lib.rs#L105",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/ed25519-program/src/lib.rs#L105",
               "snippet": "program_id: solana_sdk_ids::ed25519_program::id(),"
             },
             {
               "file": "message/src/sanitized.rs",
               "line": 14,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/message/src/sanitized.rs#L14",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/message/src/sanitized.rs#L14",
               "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
@@ -4238,7 +4238,7 @@
             {
               "file": "message/src/versions/v1/message.rs",
               "line": 1176,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/message/src/versions/v1/message.rs#L1176",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/message/src/versions/v1/message.rs#L1176",
               "snippet": "expected.extend_from_slice(&0u32.to_le_bytes()); // ConfigMask = 0"
             }
           ]
@@ -4252,7 +4252,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/b9d17c110de586a2b4c34e26c4a29aac2a658dc6/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -4929,7 +4929,7 @@
       "default_branch": "main",
       "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
       "short_sha": "52a650b3",
-      "pushed_at": "2026-12-20",
+      "pushed_at": "2026-12-21",
       "files_scanned": 251,
       "score": 50,
       "grade": "PARTIAL",
@@ -6113,16 +6113,6 @@
   ],
   "open_prs": [
     {
-      "repo": "solana-program/pq-key-registry",
-      "number": 68,
-      "title": "remove key index",
-      "author": "zz-sol",
-      "status": "OPEN",
-      "scope": "Core PQ Program",
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/solana-program/pq-key-registry/pull/68"
-    },
-    {
       "repo": "solana-foundation/solana-improvement-documents",
       "number": 788,
       "title": "SIMD-0788: SHAKE256 Syscall",
@@ -6379,8 +6369,38 @@
       "author": "0xNyk",
       "status": "OPEN",
       "scope": "Ecosystem SDKs & DeFi",
-      "updated_at": "2026-12-20",
+      "updated_at": "2026-12-21",
       "url": "https://github.com/pyth-network/pyth-crosschain/pull/4120"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 67,
+      "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
+      "author": "zz-sol",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/67"
+    },
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 65,
+      "title": "registry-cli: Run the CLI tests on solana-test-validator",
+      "author": "ktsourdi",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/65"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2303,
+      "title": "fix(transactions): treat zeroed ML-DSA-44 typed signatures as unsigned",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/kit/pull/2303"
     },
     {
       "repo": "apfitzge/agave",
@@ -6401,26 +6421,6 @@
       "scope": "Core Client",
       "updated_at": "2026-12-20",
       "url": "https://github.com/apfitzge/agave/pull/22"
-    },
-    {
-      "repo": "solana-program/pq-key-registry",
-      "number": 67,
-      "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
-      "author": "zz-sol",
-      "status": "DRAFT",
-      "scope": "Core PQ Program",
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-program/pq-key-registry/pull/67"
-    },
-    {
-      "repo": "solana-program/pq-key-registry",
-      "number": 65,
-      "title": "registry-cli: Run the CLI tests on solana-test-validator",
-      "author": "ktsourdi",
-      "status": "OPEN",
-      "scope": "Core PQ Program",
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-program/pq-key-registry/pull/65"
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -6521,16 +6521,6 @@
       "scope": "Ecosystem SDKs & DeFi",
       "updated_at": "2026-12-19",
       "url": "https://github.com/Lightprotocol/light-protocol/pull/2399"
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2303,
-      "title": "fix(transactions): treat zeroed ML-DSA-44 typed signatures as unsigned",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "scope": "Ecosystem SDKs & DeFi",
-      "updated_at": "2026-12-19",
-      "url": "https://github.com/anza-xyz/kit/pull/2303"
     },
     {
       "repo": "wormhole-foundation/wormhole-sdk-ts",

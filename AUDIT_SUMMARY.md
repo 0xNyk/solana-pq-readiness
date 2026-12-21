@@ -25,14 +25,14 @@
 | Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 302 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Metaplex Token Metadata | `metaplex-foundation/mpl-token-metadata` (`99fe7d18`) | Core SDKs & Frameworks | 256 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | SPL Token | `solana-program/token` (`a33cf713`) | Core SDKs & Frameworks | 219 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
-| Solana Attestation Service | `solana-foundation/solana-attestation-service` (`5adf17b8`) | Multisigs, Oracles & Bridges | 76 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| Solana Attestation Service | `solana-foundation/solana-attestation-service` (`8efeac74`) | Multisigs, Oracles & Bridges | 76 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | SPL Stake Program | `solana-program/stake` (`978129b4`) | Core SDKs & Frameworks | 67 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Meteora DAMM v2 SDK | `MeteoraAg/damm-v2-sdk` (`8a4fd4f6`) | DEXs & Aggregators | 54 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Solflare Wallet SDK | `solflare-wallet/solflare-sdk` (`69a82c5d`) | Wallets, Infra & Core Baseline | 10 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
-| PQ Key Registry Program | `solana-program/pq-key-registry` (`a1fb25a3`) | Wallets, Infra & Core Baseline | 2 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
+| PQ Key Registry Program | `solana-program/pq-key-registry` (`2230e07d`) | Wallets, Infra & Core Baseline | 2 | **100** | READY | PASS | PASS | PASS | PASS | PASS |
 | Solana Pay | `solana-foundation/pay` (`e5782b1c`) | Wallets, Infra & Core Baseline | 1,815 | **90** | READY | PASS | PASS | PARTIAL | PASS | PASS |
 | Yellowstone gRPC | `rpcpool/yellowstone-grpc` (`1d86633e`) | Wallets, Infra & Core Baseline | 1,032 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
-| Pinocchio | `anza-xyz/pinocchio` (`826e59ed`) | Core SDKs & Frameworks | 983 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
+| Pinocchio | `anza-xyz/pinocchio` (`545b17ef`) | Core SDKs & Frameworks | 983 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | LayerZero v2 | `LayerZero-Labs/LayerZero-v2` (`9c741e7f`) | Multisigs, Oracles & Bridges | 808 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **90** | READY | PASS | PASS | PASS | PASS | PARTIAL |
 | Surfpool | `solana-foundation/surfpool` (`5064a403`) | Core SDKs & Frameworks | 631 | **90** | READY | PASS | PARTIAL | PASS | PASS | PASS |
@@ -54,16 +54,16 @@
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 328 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`08b89df3`) | DEXs & Aggregators | 316 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 312 | **80** | READY | PASS | PASS | PASS | FAIL | PASS |
-| Kora Relayer | `solana-foundation/kora` (`2f2c2676`) | Wallets, Infra & Core Baseline | 206 | **80** | READY | PASS | FAIL | PASS | PASS | PASS |
+| Kora Relayer | `solana-foundation/kora` (`7e0d1e3f`) | Wallets, Infra & Core Baseline | 206 | **80** | READY | PASS | FAIL | PASS | PASS | PASS |
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
 | Turnkey SDK | `tkhq/sdk` (`2b124645`) | Wallets, Infra & Core Baseline | 104 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
-| Agave Validator (Mainnet) | `anza-xyz/agave` (`0373c8d0`) | Wallets, Infra & Core Baseline | 2,024 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
+| Agave Validator (Mainnet) | `anza-xyz/agave` (`d527a370`) | Wallets, Infra & Core Baseline | 2,024 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | ORE Protocol | `regolith-labs/ore` (`0dcb5c73`) | Perps, Lending & Staking | 835 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Jito-Solana Validator | `jito-foundation/jito-solana` (`4e860363`) | Wallets, Infra & Core Baseline | 769 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **70** | PARTIAL | PASS | PASS | PASS | PARTIAL | FAIL |
-| Mollusk SVM | `anza-xyz/mollusk` (`46ba00e2`) | Core SDKs & Frameworks | 313 | **70** | PARTIAL | PASS | PASS | FAIL | PASS | PARTIAL |
+| Mollusk SVM | `anza-xyz/mollusk` (`ca125d91`) | Core SDKs & Frameworks | 313 | **70** | PARTIAL | PASS | PASS | FAIL | PASS | PARTIAL |
 | Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **70** | PARTIAL | PASS | FAIL | PASS | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **70** | PARTIAL | PASS | PASS | PASS | PARTIAL | FAIL |
 | Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **70** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PASS |
@@ -78,7 +78,7 @@
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`17a6f87a`) | Core SDKs & Frameworks | 2,780 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
 | Firedancer Validator | `firedancer-io/firedancer` (`c1c84d91`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`a2b4711f`) | Core SDKs & Frameworks | 707 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
-| Anza Solana SDK | `anza-xyz/solana-sdk` (`b9d17c11`) | Core SDKs & Frameworks | 269 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
+| Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 269 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | Streamflow SDK | `streamflow-finance/js-sdk` (`52898b21`) | Perps, Lending & Staking | 168 | **60** | PARTIAL | PARTIAL | PASS | PASS | PARTIAL | FAIL |
 | Switchboard Solana SDK | `switchboard-xyz/solana-sdk` (`2121341f`) | Multisigs, Oracles & Bridges | 114 | **60** | PARTIAL | PASS | PASS | PARTIAL | FAIL | PARTIAL |
 | Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **60** | PARTIAL | PASS | PASS | PASS | FAIL | FAIL |
