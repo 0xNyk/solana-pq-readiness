@@ -92,6 +92,9 @@ function Intro() {
           <a className="quick-pill" href="#pq-storage">
             PQ Storage
           </a>
+          <a className="quick-pill" href="#pq-roadmap">
+            Feb 2027 Roadmap
+          </a>
           <a className="quick-pill" href="#tpu-operator-reqs">
             TPU Operator Reqs
           </a>

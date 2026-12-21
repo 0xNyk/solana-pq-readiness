@@ -1,3 +1,19 @@
+const ROADMAP: { date: string; text: string; shipped: boolean }[] = [
+  { date: "Jan 2025", text: "Blueshift Winternitz Vault, a quantum-resistant vault", shipped: true },
+  { date: "Jul 2026", text: "Quantumglow published, the design for PQ consensus", shipped: true },
+  { date: "Sep 2026", text: "Transaction v1 raises max transaction size to 4 KB", shipped: true },
+  { date: "Oct 2026", text: "Alpenglow consensus live on mainnet", shipped: true },
+  { date: "Oct 2026", text: "Agave PQ prototype cluster running", shipped: true },
+  { date: "Dec 2026", text: "Squads PQ multisig live on mainnet (ML-DSA-44, Falcon-512)", shipped: true },
+  { date: "Dec 2026", text: "Agave PQ public testnet cluster open for teams", shipped: false },
+  { date: "Dec 2026", text: "PQ signature registry for backup keys", shipped: false },
+  { date: "Jan 2027", text: "Transaction sizes increase to 8 KB (SIMD-0742)", shipped: false },
+  { date: "Feb 2027", text: "Transaction sizes increase to 12 KB", shipped: false },
+  { date: "Feb 2027", text: "PQ signatures live on mainnet, starting with ML-DSA-44", shipped: false },
+  { date: "Feb 2027", text: "PQ finality and consensus safety on mainnet (SIMD-0772)", shipped: false },
+  { date: "End of 2027", text: "Quantumglow", shipped: false },
+];
+
 export default function Research() {
   return (
     <>
@@ -426,6 +442,97 @@ export default function Research() {
                 SIMD-0784
               </a>{" "}
               (12 KiB transaction limit).
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        id="pq-roadmap"
+        className="replay-section qd-section"
+        aria-labelledby="pq-roadmap-heading"
+      >
+        <div className="replay-head">
+          <div>
+            <div className="sim-eyebrow">
+              Solana Foundation · Updated Dec 17, 2026 · SIMD-0742 · SIMD-0772
+            </div>
+            <h2 id="pq-roadmap-heading">
+              Accelerated PQ Roadmap: Mainnet PQ Safe by Feb 2027
+            </h2>
+            <p className="sim-sub">
+              Core developers moved post-quantum asset security up by a month and
+              consensus safety up by about nine months. The transaction size ramp
+              goes 4 KB (live) to 8 KB in Jan 2027 to 12 KB in Feb 2027, alongside
+              native ML-DSA-44 signatures and post-quantum finality on mainnet.
+            </p>
+          </div>
+          <a
+            className="replay-repo-btn"
+            href="https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the Solana update
+          </a>
+        </div>
+        <div className="replay-kpis">
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Jan 2027</span>
+            <strong className="replay-kpi-val is-gold">8 KB</strong>
+            <small>Transaction size increase (SIMD-0742)</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Feb 2027</span>
+            <strong className="replay-kpi-val is-gold">12 KB</strong>
+            <small>Transaction size increase</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Feb 2027</span>
+            <strong className="replay-kpi-val is-mint">ML-DSA-44</strong>
+            <small>Native PQ signatures live on mainnet</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Feb 2027</span>
+            <strong className="replay-kpi-val is-mint">PQ finality</strong>
+            <small>Consensus safety on mainnet (SIMD-0772)</small>
+          </div>
+        </div>
+        <div className="qd-grid">
+          <div className="qd-card">
+            <h3>Timeline</h3>
+            <div className="replay-table-wrap">
+              <table className="qd-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Milestone</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ROADMAP.map((m) => (
+                    <tr key={m.date + m.text}>
+                      <td>
+                        <strong>{m.date}</strong>
+                      </td>
+                      <td>{m.text}</td>
+                      <td>{m.shipped ? "Shipped" : "Upcoming"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="qd-card">
+            <h3>What it means for builders</h3>
+            <p className="qd-note">
+              The 8 KB step ships in Jan 2027 and 12 KB follows one month later,
+              so TPU chunk limits, wallet signers, and SDKs have one window to
+              absorb both. Self-custody users migrate from Ed25519 to ML-DSA-44
+              with a wallet button; exchange and custodian balances migrate
+              automatically. Quantumglow, which swaps consensus cryptography for
+              hash-based signatures to keep liveness, stays targeted for the end
+              of 2027.
             </p>
           </div>
         </div>
