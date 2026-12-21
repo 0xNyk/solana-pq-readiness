@@ -6201,6 +6201,146 @@
       "url": "https://github.com/streamflow-finance/js-sdk/pull/391"
     },
     {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 105,
+      "title": "feat(sigverify): discard oversized transactions before verifying signatures",
+      "author": "DSharifi",
+      "status": "OPEN",
+      "scope": "Core Client",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/105"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 782,
+      "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 772,
+      "title": "SIMD 0772: Post Quantum Consensus Safety",
+      "author": "AshwinSekar",
+      "status": "OPEN",
+      "scope": "SIMDs",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+    },
+    {
+      "repo": "raydium-io/raydium-sdk-V2",
+      "number": 246,
+      "title": "fix(tx): migrate inline compute budgets to V1 message config",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/raydium-io/raydium-sdk-V2/pull/246"
+    },
+    {
+      "repo": "pyth-network/pyth-crosschain",
+      "number": 4122,
+      "title": "feat(xc-admin-cli): opt in to PDA recipients for token transfer proposals",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/pyth-network/pyth-crosschain/pull/4122"
+    },
+    {
+      "repo": "wormhole-foundation/wormhole-sdk-ts",
+      "number": 1060,
+      "title": "fix: preserve Solana message versions and lookup tables when adding priority fees",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1060"
+    },
+    {
+      "repo": "Kamino-Finance/kliquidity-sdk",
+      "number": 91,
+      "title": "refactor: derive Raydium protocol positions with Solana Kit",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Kamino-Finance/kliquidity-sdk/pull/91"
+    },
+    {
+      "repo": "jup-ag/jupiter-quote-api-node",
+      "number": 101,
+      "title": "docs: add a tested Solana Kit adapter for Jupiter swap instructions",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/jup-ag/jupiter-quote-api-node/pull/101"
+    },
+    {
+      "repo": "mrgnlabs/mrgn-ts",
+      "number": 1142,
+      "title": "fix(mrgn-common): measure serialized transactions without double-counting signatures",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/mrgnlabs/mrgn-ts/pull/1142"
+    },
+    {
+      "repo": "Squads-Protocol/v4",
+      "number": 212,
+      "title": "fix(sdk): clamp remaining memo capacity at zero",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Squads-Protocol/v4/pull/212"
+    },
+    {
+      "repo": "Lightprotocol/light-protocol",
+      "number": 2400,
+      "title": "fix(sdk): include the fee payer in batch size checks",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/Lightprotocol/light-protocol/pull/2400"
+    },
+    {
+      "repo": "blueshift-gg/solana-falcon512",
+      "number": 12,
+      "title": "docs,tests,ci: clarify Falcon v1.2 vs FN-DSA, add SBF CU length sweep, pin CI actions",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/blueshift-gg/solana-falcon512/pull/12"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2298,
+      "title": "feat(rpc-types,rpc-api): add TxV2 transactionId, block ids mode, and structured signatures",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/kit/pull/2298"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2299,
+      "title": "fix(transaction-confirmation): accept TransactionId alongside Signature in confirmation strategies and waiters",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/kit/pull/2299"
+    },
+    {
       "repo": "pyth-network/pyth-crosschain",
       "number": 4120,
       "title": "feat(solana-utils): make TransactionBuilder maxTransactionSize configurable",
@@ -6209,16 +6349,6 @@
       "scope": "Ecosystem SDKs & DeFi",
       "updated_at": "2026-12-20",
       "url": "https://github.com/pyth-network/pyth-crosschain/pull/4120"
-    },
-    {
-      "repo": "anza-xyz/agave-block-production",
-      "number": 105,
-      "title": "feat(sigverify): discard oversized transactions before verifying signatures",
-      "author": "DSharifi",
-      "status": "OPEN",
-      "scope": "Core Client",
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/anza-xyz/agave-block-production/pull/105"
     },
     {
       "repo": "apfitzge/agave",
@@ -6272,16 +6402,6 @@
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
-      "number": 782,
-      "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "scope": "SIMDs",
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782"
-    },
-    {
-      "repo": "solana-foundation/solana-improvement-documents",
       "number": 781,
       "title": "SIMD-0781: PQ Witness Separation and Byte-Weighted Fees",
       "author": "0xNyk",
@@ -6329,16 +6449,6 @@
       "scope": "Ecosystem SDKs & DeFi",
       "updated_at": "2026-12-20",
       "url": "https://github.com/anza-xyz/wallet-standard/pull/103"
-    },
-    {
-      "repo": "solana-foundation/solana-improvement-documents",
-      "number": 772,
-      "title": "SIMD 0772: Post Quantum Consensus Safety",
-      "author": "AshwinSekar",
-      "status": "OPEN",
-      "scope": "SIMDs",
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772"
     },
     {
       "repo": "anza-xyz/agave-block-production",
