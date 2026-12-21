@@ -1061,4 +1061,23 @@
 
     renderPrs();
   })();
+
+  (function initMainnetExposureFilters() {
+    const filtersEl = document.getElementById("exposure-filters");
+    const tableEl = document.getElementById("exposure-programs-table");
+    if (!filtersEl || !tableEl) return;
+    const rows = Array.from(tableEl.querySelectorAll("tbody tr[data-exp-class]"));
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-exp-filter]");
+      if (!btn) return;
+      const mode = btn.getAttribute("data-exp-filter") || "ALL";
+      filtersEl.querySelectorAll("button[data-exp-filter]").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      rows.forEach((tr) => {
+        const cls = tr.getAttribute("data-exp-class");
+        tr.hidden = mode !== "ALL" && cls !== mode;
+      });
+    });
+  })();
 })();

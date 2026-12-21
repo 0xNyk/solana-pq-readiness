@@ -42,6 +42,7 @@
       <a class="nav-ghost nav-sim" href="#open-prs">Open PRs</a>
       <a class="nav-ghost" href="#simulator">TxV2 Simulator</a>
       <a class="nav-ghost nav-replay" href="#replay">Mainnet Replay</a>
+      <a class="nav-ghost" href="#mainnet-exposure">Mainnet Exposure</a>
       <a class="nav-ghost nav-demo" href="/demo/">PQ Wallet Demo</a>
       <button type="button" class="nav-ghost" id="methodology-btn">Methodology</button>
       <a class="nav-ghost nav-pr" href="https://github.com/0xNyk/solana-pq-readiness" target="_blank" rel="noopener noreferrer">Submit Fix / Open PR</a>
@@ -880,6 +881,449 @@
       </p>
     </section>
 
+
+    <section id="mainnet-exposure" class="replay-section bench-section exposure-section" aria-labelledby="exposure-heading">
+      <div class="replay-head">
+        <div>
+          <div class="sim-eyebrow">Read-Only Mainnet RPC Audit · Finalized Slot 484,121,804 · Dec 21, 2026 08:43 CET</div>
+          <h2 id="exposure-heading">Solana Mainnet Quantum Exposure</h2>
+          <p class="sim-sub">Off-curve PDAs resist direct Shor forgery, but a protocol is not quantum-safe if its LoaderV3 upgrade authority is still mutable under classical Ed25519 signers, or if its price feeds and cross-chain bridges still verify classical secp256k1/Ed25519 signatures. Snapshot audited at 200ms slots (5 slots/sec) with zero writes.</p>
+        </div>
+        <span class="bench-cluster-pill">30 Programs · Slot 484,121,804</span>
+      </div>
+
+      <div class="replay-kpis">
+        <div class="replay-kpi"><span class="replay-kpi-label">Immutable Programs</span><strong class="replay-kpi-val is-mint">5 / 30 (16.7%)</strong><small>SPL Token, ATA (BPF Loader 2), Metaplex, Squads v3 &amp; v4</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">PDA / Multisig Auth</span><strong class="replay-kpi-val is-gold">24 / 30 (80.0%)</strong><small>Off-curve PDAs; underlying governance signers remain Ed25519</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">On-Curve EOA (High Risk)</span><strong class="replay-kpi-val is-red">1 / 30 (3.3%)</strong><small>Save (Solend) exposes raw Ed25519 pubkey RY93CZ...mJfh</small></div>
+        <div class="replay-kpi"><span class="replay-kpi-label">Mainnet PQ Oracles</span><strong class="replay-kpi-val is-red">0 / 17 (0%)</strong><small>Wormhole, Pyth, Switchboard, deBridge, LayerZero all classical</small></div>
+      </div>
+
+      <div class="exposure-subhead-row">
+        <div>
+          <h3 class="exposure-subhead">1. Mainnet LoaderV3 / V2 Upgrade Authority Audit (30 Programs)</h3>
+          <p class="exp-sub-note">Both Squads v3 and Squads v4 are frozen, giving protocols an immutable multisig base to rotate underlying signers to PQ. Raydium AMM v4, CLMM, and CPMM share a single off-curve PDA authority (<code>FytDrV...ceZQK</code>).</p>
+        </div>
+        <div class="exposure-filters" id="exposure-filters" role="group" aria-label="Filter mainnet programs by authority type">
+          <button type="button" class="exp-filter-btn is-active" data-exp-filter="ALL">All (30)</button>
+          <button type="button" class="exp-filter-btn" data-exp-filter="EOA_ON_CURVE">On-Curve EOA (1)</button>
+          <button type="button" class="exp-filter-btn" data-exp-filter="PDA_OR_MULTISIG">PDA / Multisig (24)</button>
+          <button type="button" class="exp-filter-btn" data-exp-filter="IMMUTABLE">Immutable (5)</button>
+        </div>
+      </div>
+
+      <div class="replay-table-wrap">
+        <table class="replay-table exposure-table" id="exposure-programs-table">
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Category</th>
+              <th>Classification</th>
+              <th>Program ID</th>
+              <th>Upgrade Authority</th>
+              <th>Loader</th>
+              <th class="num">Last Deployed Slot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-exp-class="EOA_ON_CURVE">
+              <td><strong>Save (Solend)</strong></td>
+              <td>Perps &amp; Lending</td>
+              <td><span class="tag-red">EOA ON-CURVE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo" target="_blank" rel="noopener noreferrer" title="So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo"><code>So1end...tMCpAo</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/RY93CZYe5g6drtG7W9PmHRPzaBLZ1uwihTzayQTmJfh" target="_blank" rel="noopener noreferrer" title="RY93CZYe5g6drtG7W9PmHRPzaBLZ1uwihTzayQTmJfh"><code>RY93CZ...QTmJfh</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>350,614,570</code></td>
+            </tr>
+            <tr data-exp-class="IMMUTABLE">
+              <td><strong>SPL Token</strong></td>
+              <td>Token &amp; Infra</td>
+              <td><span class="tag-mint">IMMUTABLE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" target="_blank" rel="noopener noreferrer" title="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"><code>Tokenk...3VQ5DA</code></a></td>
+              <td class="tx-links"><span class="tx-muted">None (Frozen)</span></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>419,472,000</code></td>
+            </tr>
+            <tr data-exp-class="IMMUTABLE">
+              <td><strong>Associated Token Account</strong></td>
+              <td>Token &amp; Infra</td>
+              <td><span class="tag-mint">IMMUTABLE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL" target="_blank" rel="noopener noreferrer" title="ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"><code>AToken...JA8knL</code></a></td>
+              <td class="tx-links"><span class="tx-muted">None (Frozen)</span></td>
+              <td>BPF Loader 2</td>
+              <td class="num"><span class="tx-muted">Immutable</span></td>
+            </tr>
+            <tr data-exp-class="IMMUTABLE">
+              <td><strong>Metaplex Token Metadata</strong></td>
+              <td>Token &amp; Infra</td>
+              <td><span class="tag-mint">IMMUTABLE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s" target="_blank" rel="noopener noreferrer" title="metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"><code>metaqb...518x1s</code></a></td>
+              <td class="tx-links"><span class="tx-muted">None (Frozen)</span></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>380,725,176</code></td>
+            </tr>
+            <tr data-exp-class="IMMUTABLE">
+              <td><strong>Squads Multisig v3</strong></td>
+              <td>Multisig &amp; Gov</td>
+              <td><span class="tag-mint">IMMUTABLE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu" target="_blank" rel="noopener noreferrer" title="SMPLecH534NA9acpos4G6x7uf3LWbCAwZQE9e8ZekMu"><code>SMPLec...8ZekMu</code></a></td>
+              <td class="tx-links"><span class="tx-muted">None (Frozen)</span></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>178,977,035</code></td>
+            </tr>
+            <tr data-exp-class="IMMUTABLE">
+              <td><strong>Squads Multisig v4</strong></td>
+              <td>Multisig &amp; Gov</td>
+              <td><span class="tag-mint">IMMUTABLE</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf" target="_blank" rel="noopener noreferrer" title="SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf"><code>SQDS4e...j52pCf</code></a></td>
+              <td class="tx-links"><span class="tx-muted">None (Frozen)</span></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>302,582,236</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>SPL Token-2022</strong></td>
+              <td>Token &amp; Infra</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" target="_blank" rel="noopener noreferrer" title="TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"><code>Tokenz...pPxuEb</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz" target="_blank" rel="noopener noreferrer" title="AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz"><code>AeLmXC...P5twgz</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>460,497,271</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>SPL Governance</strong></td>
+              <td>Multisig &amp; Gov</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw" target="_blank" rel="noopener noreferrer" title="GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw"><code>GovER5...PPCVZw</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/HF7gCq7BMB6cFfhharTGGm31sqDdpmvLTgF4WEoW8y9n" target="_blank" rel="noopener noreferrer" title="HF7gCq7BMB6cFfhharTGGm31sqDdpmvLTgF4WEoW8y9n"><code>HF7gCq...oW8y9n</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>468,575,556</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Jupiter v6 Aggregator</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" target="_blank" rel="noopener noreferrer" title="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"><code>JUP6Lk...yVTaV4</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ" target="_blank" rel="noopener noreferrer" title="CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ"><code>CvQZZ2...8jtipQ</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>482,328,545</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Raydium AMM v4</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" target="_blank" rel="noopener noreferrer" title="675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"><code>675kPX...Ut1Mp8</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK" target="_blank" rel="noopener noreferrer" title="FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK"><code>FytDrV...sceZQK</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>445,763,204</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Raydium CLMM</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK" target="_blank" rel="noopener noreferrer" title="CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK"><code>CAMMCz...KgrWqK</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK" target="_blank" rel="noopener noreferrer" title="FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK"><code>FytDrV...sceZQK</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>459,932,378</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Raydium CPMM</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C" target="_blank" rel="noopener noreferrer" title="CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C"><code>CPMMoo...5qKP1C</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK" target="_blank" rel="noopener noreferrer" title="FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK"><code>FytDrV...sceZQK</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>463,522,946</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Orca Whirlpools</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc" target="_blank" rel="noopener noreferrer" title="whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"><code>whirLb...uctyCc</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV" target="_blank" rel="noopener noreferrer" title="GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV"><code>GwH3Hi...4Rx4PV</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>457,152,296</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Meteora DLMM</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo" target="_blank" rel="noopener noreferrer" title="LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"><code>LBUZKh...VaPwxo</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd" target="_blank" rel="noopener noreferrer" title="JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd"><code>JADaUV...euCVLd</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>423,977,638</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Phoenix DEX</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY" target="_blank" rel="noopener noreferrer" title="PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY"><code>PhoeNi...HGqdXY</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/8mv7G3fJq5a5ej7E14vgcSGeQKH79emjU9fVfuhyitEq" target="_blank" rel="noopener noreferrer" title="8mv7G3fJq5a5ej7E14vgcSGeQKH79emjU9fVfuhyitEq"><code>8mv7G3...hyitEq</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>231,433,470</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Pump.fun</strong></td>
+              <td>DEX &amp; AMM</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" target="_blank" rel="noopener noreferrer" title="6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"><code>6EF8rr...BEwF6P</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8" target="_blank" rel="noopener noreferrer" title="7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8"><code>7gZufw...WHjFr8</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>477,469,970</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Drift v2</strong></td>
+              <td>Perps &amp; Lending</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH" target="_blank" rel="noopener noreferrer" title="dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH"><code>dRifty...cn33UH</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai" target="_blank" rel="noopener noreferrer" title="8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai"><code>8jj7zJ...i1BMai</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>429,731,225</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Kamino Lending</strong></td>
+              <td>Perps &amp; Lending</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD" target="_blank" rel="noopener noreferrer" title="KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"><code>KLend2...avgmjD</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW" target="_blank" rel="noopener noreferrer" title="GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW"><code>GzFgdR...ppkzkW</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>478,596,751</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Marginfi v2</strong></td>
+              <td>Perps &amp; Lending</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA" target="_blank" rel="noopener noreferrer" title="MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA"><code>MFv2hW...ebVacA</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/J3oBkTkDXU3TcAggJEa3YeBZE5om5yNAdTtLVNXFD47" target="_blank" rel="noopener noreferrer" title="J3oBkTkDXU3TcAggJEa3YeBZE5om5yNAdTtLVNXFD47"><code>J3oBkT...NXFD47</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>483,802,343</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Jupiter Perpetuals</strong></td>
+              <td>Perps &amp; Lending</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu" target="_blank" rel="noopener noreferrer" title="PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"><code>PERPHj...S2qQJu</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx" target="_blank" rel="noopener noreferrer" title="5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx"><code>5myNNm...n3uAKx</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>477,642,367</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Marinade Finance</strong></td>
+              <td>LST &amp; MEV</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD" target="_blank" rel="noopener noreferrer" title="MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD"><code>MarBms...gjq7aD</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/551FBXSXdhcRDDkdcb3ThDRg84Mwe5Zs6YjJ1EEoyzBp" target="_blank" rel="noopener noreferrer" title="551FBXSXdhcRDDkdcb3ThDRg84Mwe5Zs6YjJ1EEoyzBp"><code>551FBX...EoyzBp</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>433,290,841</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>SPL Stake Pool (Jito/Blaze)</strong></td>
+              <td>LST &amp; MEV</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy" target="_blank" rel="noopener noreferrer" title="SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy"><code>SPoo1K...NakuHy</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/dPpFfahSWhm5M2RB3nVaHsXfnh9ooz5bWtR3WeUguDH" target="_blank" rel="noopener noreferrer" title="dPpFfahSWhm5M2RB3nVaHsXfnh9ooz5bWtR3WeUguDH"><code>dPpFfa...eUguDH</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>469,669,929</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Jito Tip Distribution</strong></td>
+              <td>LST &amp; MEV</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7" target="_blank" rel="noopener noreferrer" title="4R3gSG8BpU4t19KYj8CfnbtRpnT8gtk4dvTHxVRwc2r7"><code>4R3gSG...Rwc2r7</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/4ivLcnNLhe4cKdpV9b4jyEmxgbYWFgktHcTyyBvYavsD" target="_blank" rel="noopener noreferrer" title="4ivLcnNLhe4cKdpV9b4jyEmxgbYWFgktHcTyyBvYavsD"><code>4ivLcn...vYavsD</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>482,298,596</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Sanctum Infinity</strong></td>
+              <td>LST &amp; MEV</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx" target="_blank" rel="noopener noreferrer" title="5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx"><code>5ocnV1...sgx9kx</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/47SND7bGKvNXrqfP1bjsLCbwTgZhFBzAgmZ42QSkRScz" target="_blank" rel="noopener noreferrer" title="47SND7bGKvNXrqfP1bjsLCbwTgZhFBzAgmZ42QSkRScz"><code>47SND7...SkRScz</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>411,884,877</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Wormhole Core Bridge</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth" target="_blank" rel="noopener noreferrer" title="worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth"><code>worm2Z...jNMTth</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5" target="_blank" rel="noopener noreferrer" title="2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5"><code>2rCAC1...e5Fjk5</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>425,583,168</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Wormhole Token Bridge</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb" target="_blank" rel="noopener noreferrer" title="wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb"><code>wormDT...LBCgUb</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/DHyAcRbFpRWTkcsAsfwQpbABXvtjs6bQ1dq5ScNhRDoQ" target="_blank" rel="noopener noreferrer" title="DHyAcRbFpRWTkcsAsfwQpbABXvtjs6bQ1dq5ScNhRDoQ"><code>DHyAcR...NhRDoQ</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>377,952,237</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Pyth Solana Receiver</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ" target="_blank" rel="noopener noreferrer" title="rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"><code>rec5EK...v5LtFJ</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT" target="_blank" rel="noopener noreferrer" title="6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT"><code>6oXTdo...V3V3wT</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>327,047,637</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>Switchboard On-Demand</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv" target="_blank" rel="noopener noreferrer" title="SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv"><code>SBondM...e1oMUv</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/DREcTwxxuehtUVgnGwDpTcKT9zTK5uDmdLbnRY7cijEx" target="_blank" rel="noopener noreferrer" title="DREcTwxxuehtUVgnGwDpTcKT9zTK5uDmdLbnRY7cijEx"><code>DREcTw...7cijEx</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>420,822,344</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>deBridge DLN Source</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4" target="_blank" rel="noopener noreferrer" title="src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4"><code>src5qy...2MPHr4</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/6EhmrJSgwCwRrF6aBAQ3ZJV3fWcJJbZLwQwyk96azAhj" target="_blank" rel="noopener noreferrer" title="6EhmrJSgwCwRrF6aBAQ3ZJV3fWcJJbZLwQwyk96azAhj"><code>6EhmrJ...6azAhj</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>482,607,415</code></td>
+            </tr>
+            <tr data-exp-class="PDA_OR_MULTISIG">
+              <td><strong>LayerZero Endpoint v2</strong></td>
+              <td>Bridge &amp; Oracle</td>
+              <td><span class="tag-gold">PDA / MULTISIG</span></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6" target="_blank" rel="noopener noreferrer" title="76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6"><code>76y77p...qgjEn6</code></a></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/4QMpxbFQpupw6QzteuYnjgnfaP6BGZx4fW3PZTfBzTuY" target="_blank" rel="noopener noreferrer" title="4QMpxbFQpupw6QzteuYnjgnfaP6BGZx4fW3PZTfBzTuY"><code>4QMpxb...fBzTuY</code></a></td>
+              <td>LoaderV3 Upgradeable</td>
+              <td class="num"><code>268,607,546</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exposure-subhead-row exposure-subhead-spaced">
+        <div>
+          <h3 class="exposure-subhead">2. Mainnet Oracle &amp; Bridge PQ Gap (0 / 17 PQ on Mainnet)</h3>
+          <p class="exp-sub-note">0 of 17 tracked global oracle networks use PQ signatures on mainnet today (source: <code>pqtracker.xyz/oracles/</code>, Dec 21, 2026). Even if Solana user accounts migrate to ML-DSA-44 or Falcon-512, forged classical price-feed or bridge attestations still drain lending, perps, and bridged pools.</p>
+        </div>
+      </div>
+
+      <div class="replay-table-wrap">
+        <table class="replay-table oracle-table">
+          <thead>
+            <tr>
+              <th>Oracle / Bridge</th>
+              <th>Solana Program ID(s)</th>
+              <th>Signature Scheme</th>
+              <th>Mainnet PQ Status</th>
+              <th>Quantum Attack Vector</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wormhole Core &amp; Token Bridge</strong></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth" target="_blank" rel="noopener noreferrer" title="worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth"><code>worm2Z...jNMTth</code></a> · <a href="https://explorer.solana.com/address/wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb" target="_blank" rel="noopener noreferrer" title="wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb"><code>wormDT...LBCgUb</code></a></td>
+              <td>13-of-19 Guardian secp256k1 ECDSA (VAA)</td>
+              <td><span class="tag-red">CLASSICAL ONLY</span><br><small class="exp-cell-note">Classical only (no PQ mainnet deployment)</small></td>
+              <td>Shor attack on 13 Guardian secp256k1 keys forges arbitrary cross-chain VAAs and mints or unlocks bridged assets on Solana.</td>
+            </tr>
+            <tr>
+              <td><strong>Pyth Network (Solana Receiver)</strong></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ" target="_blank" rel="noopener noreferrer" title="rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"><code>rec5EK...v5LtFJ</code></a></td>
+              <td>3-of-5 Wormhole/Pythnet secp256k1 ECDSA attestations</td>
+              <td><span class="tag-red">CLASSICAL ONLY</span><br><small class="exp-cell-note">Classical only (joined Base PQWG Dec 17, 2026; no scheme or date announced)</small></td>
+              <td>Forged price-update VAAs trigger mass bad-debt liquidations across Solana lending and perp venues even if user wallets are PQ.</td>
+            </tr>
+            <tr>
+              <td><strong>Switchboard On-Demand</strong></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv" target="_blank" rel="noopener noreferrer" title="SBondMDrcV3K4kxZR1HNVT7osZxAHVHgYXL5Ze1oMUv"><code>SBondM...e1oMUv</code></a></td>
+              <td>Ed25519 + secp256k1 oracle quote signatures (TEE-attested)</td>
+              <td><span class="tag-red">CLASSICAL ONLY</span><br><small class="exp-cell-note">Classical only (no published PQ migration plan)</small></td>
+              <td>Exposed oracle Ed25519 and secp256k1 keys allow forged quote payloads once Shor breaks discrete log.</td>
+            </tr>
+            <tr>
+              <td><strong>deBridge DLN</strong></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4" target="_blank" rel="noopener noreferrer" title="src5qyZHqTqecJV4aY6Cb6zDZLMDzrDKKezs22MPHr4"><code>src5qy...2MPHr4</code></a></td>
+              <td>Validator threshold secp256k1 ECDSA signatures</td>
+              <td><span class="tag-red">CLASSICAL ONLY</span><br><small class="exp-cell-note">Classical only (no PQ mainnet deployment)</small></td>
+              <td>Forged validator threshold signatures authorize arbitrary cross-chain order fulfillment or unlocks.</td>
+            </tr>
+            <tr>
+              <td><strong>LayerZero Endpoint v2</strong></td>
+              <td class="tx-links"><a href="https://explorer.solana.com/address/76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6" target="_blank" rel="noopener noreferrer" title="76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6"><code>76y77p...qgjEn6</code></a></td>
+              <td>Configurable DVN attestations (predominantly secp256k1 / Ed25519)</td>
+              <td><span class="tag-red">CLASSICAL ONLY</span><br><small class="exp-cell-note">Classical only by default (DVN-dependent; zero PQ DVNs live on mainnet)</small></td>
+              <td>Compromising configured DVN signing keys forges cross-chain packet verification on Solana.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exposure-subhead-row exposure-subhead-spaced">
+        <div>
+          <h3 class="exposure-subhead">3. Q-Day Wallet Recovery Paths: <code>pq-key-registry</code> (#67/#68) vs <code>blueshift-gg/starkraft</code></h3>
+          <p class="exp-sub-note">Full wallet coverage requires both rails: proactive pre-Q-Day registration for active accounts, and reactive post-Q-Day STARK seed-preimage proofs for dormant or cold Ed25519 wallets.</p>
+        </div>
+      </div>
+
+      <div class="replay-table-wrap">
+        <table class="replay-table recovery-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th><code>solana-program/pq-key-registry</code> (#67 / #68)</th>
+              <th><code>blueshift-gg/starkraft</code> (Plonky3 STARK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Source</strong></td>
+              <td>solana-program/pq-key-registry PRs #67 and #68 (open Dec 2026)</td>
+              <td>blueshift-gg/starkraft (config 33 key proofs, experimental)</td>
+            </tr>
+            <tr>
+              <td><strong>Timing Window</strong></td>
+              <td>Proactive (must register BEFORE Q-Day while Ed25519 is uncompromised)</td>
+              <td>Reactive post-Q-Day (works even AFTER Shor breaks Ed25519)</td>
+            </tr>
+            <tr>
+              <td><strong>Cryptographic Basis</strong></td>
+              <td>Merkle root (height 5, 32 leaves, 1 key/scheme per #68) + ML-DSA-44 leaf-0 auth for Update/Close (#67)</td>
+              <td>Plonky3 BabyBear SHA-256 Merkle FRI STARK proving 32 B Ed25519 seed -&gt; SHA-512 -&gt; clamp -&gt; A = a*B (100-bit proven soundness, BCHKS25)</td>
+            </tr>
+            <tr>
+              <td><strong>Why Shor Cannot Forge</strong></td>
+              <td>Update/Close requires 3,736 B ML-DSA-44 Authorization (PK + sig + u32 slot expiry) + compact Merkle proof; forged Ed25519 alone fails</td>
+              <td>Shor recovers scalar a from A = a*B, NOT the 32 B SHA-512 preimage seed; registry accepts only a verified STARK receipt, never an Ed25519 sig</td>
+            </tr>
+            <tr>
+              <td><strong>On-Chain Footprint &amp; Tx Count</strong></td>
+              <td>1 registration tx; 82 B registry PDA (down from 114 B in #67); default 3-scheme key set is 7 B (#68)</td>
+              <td>~109 KB proof split across ~30 v1 (4 KiB) txs (&lt;820k CU each), or ~4x more (~120) legacy 1,232 B txs; one-time final entry per key</td>
+            </tr>
+            <tr>
+              <td><strong>Proving / Client Cost</strong></td>
+              <td>Milliseconds (standard ML-DSA-44 keygen + Merkle root)</td>
+              <td>~5-15 s proving time, ~0.8-1 GB RAM per wallet</td>
+            </tr>
+            <tr>
+              <td><strong>200ms Slot &amp; Adversarial DoS</strong></td>
+              <td>Single-slot finality (200ms slot); u32 expiry (created_slot + expiry) + sequence counter stops replay of abandoned Update/Close txs</td>
+              <td>Streaming/buffered chunk hash commitments make chunk submission permissionless so attackers cannot corrupt or stall a session; mass post-Q-Day panic (~30 txs/wallet) still contends for 200ms block space</td>
+            </tr>
+            <tr>
+              <td><strong>Operational Coverage</strong></td>
+              <td>Only protects wallets that actively opt in before Q-Day</td>
+              <td>Rescues dormant, cold, or unmigrated Ed25519 wallets that kept their 32 B seed (does NOT rescue raw scalar-only keys without a seed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="replay-footnote">
+        <strong>Audit receipts &amp; caveats:</strong> Read-only Solana mainnet RPC snapshot at finalized slot <code>484,121,804</code> (2026-12-21 08:43:34 CET, 200ms slot baseline). On-curve classification uses Ed25519 curve decompression on each <code>ProgramData</code> upgrade authority pubkey. Raw machine-readable JSON: <a href="./mainnet-exposure.json" target="_blank" rel="noopener noreferrer">mainnet-exposure.json</a>.
+      </p>
+    </section>
+
     <section id="community-prototypes" class="replay-section cp-section" aria-labelledby="community-prototypes-heading">
       <div class="replay-head cp-head">
         <div class="cp-head-copy">
@@ -970,7 +1414,7 @@
     </section>
 
     <footer class="flex">
-      <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 20, 2026</span>
+      <span id="footer-meta">Solana Edgenet 5.0.0-alpha.2 · Static audit snapshot · Dec 21, 2026</span>
       <div class="flex footer-links">
         <a href="https://vardek.xyz" target="_blank" rel="noopener noreferrer">Vardek</a>
         <span class="sep" aria-hidden="true">·</span>
@@ -993,6 +1437,6 @@
   </dialog>
 
   <script src="./data.js?v=20261220c"></script>
-  <script src="./app.js?v=20261220b"></script>
+  <script src="./app.js?v=20261221a"></script>
 </body>
 </html>

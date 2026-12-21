@@ -2555,3 +2555,179 @@ input.sim-num:focus {
     min-width: 700px;
   }
 }
+
+
+/* =========================================================================
+   Solana Mainnet Quantum Exposure Section (Dec 21, 2026)
+   ========================================================================= */
+.tag-red {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #ff7b7b;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.36);
+}
+
+.replay-kpi-val.is-red {
+  color: #ff7b7b;
+}
+
+.exposure-subhead-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.exposure-subhead-spaced {
+  margin-top: 28px;
+}
+
+.exposure-subhead {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f3f3f6;
+  letter-spacing: -0.01em;
+}
+
+.exposure-subhead code {
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #66efbf;
+  background: #121215;
+  border: 1px solid #222228;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.exp-sub-note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #9b9ba4;
+  max-width: 78ch;
+}
+
+.exp-sub-note code {
+  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e8e8ea;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.exposure-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exp-filter-btn {
+  appearance: none;
+  background: #111114;
+  border: 1px solid #24242a;
+  color: #a8a8b2;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.exp-filter-btn:hover {
+  border-color: rgba(102, 239, 191, 0.45);
+  color: #f3f3f6;
+}
+
+.exp-filter-btn.is-active {
+  background: rgba(102, 239, 191, 0.12);
+  border-color: rgba(102, 239, 191, 0.5);
+  color: #66efbf;
+}
+
+.exposure-table,
+.oracle-table,
+.recovery-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.exposure-table th,
+.exposure-table td,
+.oracle-table th,
+.oracle-table td,
+.recovery-table th,
+.recovery-table td {
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+  line-height: 1.48;
+  font-size: 12.5px;
+  padding: 10px 10px;
+}
+
+.exposure-table th,
+.oracle-table th,
+.recovery-table th {
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.exposure-table td:first-child,
+.exposure-table th:first-child,
+.oracle-table td:first-child,
+.oracle-table th:first-child,
+.recovery-table td:first-child,
+.recovery-table th:first-child {
+  padding-left: 14px;
+}
+
+.exposure-table td:last-child,
+.exposure-table th:last-child,
+.oracle-table td:last-child,
+.oracle-table th:last-child,
+.recovery-table td:last-child,
+.recovery-table th:last-child {
+  padding-right: 14px;
+}
+
+.exposure-table code,
+.oracle-table code,
+.recovery-table code {
+  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #e8e8ea;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.exp-cell-note {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #9b9ba4;
+}
+
+.recovery-table td:nth-child(1) { width: 18%; }
+.recovery-table td:nth-child(2) { width: 41%; }
+.recovery-table td:nth-child(3) { width: 41%; }
+
+@media (max-width: 820px) {
+  .exposure-table,
+  .oracle-table,
+  .recovery-table {
+    min-width: 720px;
+  }
+}
