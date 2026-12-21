@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:47:14Z",
+  "generated_at": "2026-12-21T22:13:01Z",
   "audit_date": "Dec 21, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -1515,7 +1515,7 @@
       "default_branch": "main",
       "head_sha": "c85a8f2749db92dba69111b79916df1cf523fded",
       "short_sha": "c85a8f27",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-21",
       "files_scanned": 443,
       "score": 90,
       "grade": "READY",
@@ -2317,7 +2317,7 @@
       "default_branch": "main",
       "head_sha": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0",
       "short_sha": "5f9a9476",
-      "pushed_at": "2026-12-16",
+      "pushed_at": "2026-12-21",
       "files_scanned": 303,
       "score": 80,
       "grade": "READY",
@@ -2528,8 +2528,8 @@
       "stars": 2024,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "b2b6b066631de12672c92f401446356d3fab465f",
-      "short_sha": "b2b6b066",
+      "head_sha": "d5ccbf3addbf4864a4a415302ba038e0a19151ea",
+      "short_sha": "d5ccbf3a",
       "pushed_at": "2026-12-21",
       "files_scanned": 1136,
       "score": 70,
@@ -2551,13 +2551,13 @@
             {
               "file": "rpc/src/rpc.rs",
               "line": 3855,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/rpc/src/rpc.rs#L3855",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/rpc/src/rpc.rs#L3855",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
             },
             {
               "file": "rpc/src/rpc.rs",
               "line": 3889,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/rpc/src/rpc.rs#L3889",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/rpc/src/rpc.rs#L3889",
               "snippet": "(MAX_BASE64_SIZE, MAX_V1_TRANSACTION_SIZE)"
             }
           ]
@@ -2571,19 +2571,19 @@
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 11,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/builtins-default-costs/src/lib.rs#L11",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/builtins-default-costs/src/lib.rs#L11",
               "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
             },
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 119,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/builtins-default-costs/src/lib.rs#L119",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/builtins-default-costs/src/lib.rs#L119",
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
               "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
               "line": 33,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
               "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
@@ -2597,19 +2597,19 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 130,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/cli/src/compute_budget.rs#L130",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/cli/src/compute_budget.rs#L130",
               "snippet": "instructions[index].data = ComputeBudgetInstruction::set_compute_unit_limit(limit).data;"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 153,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/cli/src/compute_budget.rs#L153",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/cli/src/compute_budget.rs#L153",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             },
             {
               "file": "cli/src/compute_budget.rs",
               "line": 200,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/cli/src/compute_budget.rs#L200",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/cli/src/compute_budget.rs#L200",
               "snippet": "let instructions = [ComputeBudgetInstruction::set_compute_unit_limit(100)];"
             }
           ]
@@ -2623,7 +2623,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/agave/blob/b2b6b066631de12672c92f401446356d3fab465f/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/agave/blob/d5ccbf3addbf4864a4a415302ba038e0a19151ea/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -3988,8 +3988,8 @@
       "stars": 1585,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "3194c6c771e2305ce5c451bac3f756f8b3c6404e",
-      "short_sha": "3194c6c7",
+      "head_sha": "4ffe3ebf73a2e45d3507e454adcf3096a07752d5",
+      "short_sha": "4ffe3ebf",
       "pushed_at": "2026-12-21",
       "files_scanned": 1558,
       "score": 60,
@@ -4011,19 +4011,19 @@
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 43,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/txn/fd_txn.h#L43",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L43",
               "snippet": "only transaction format that supports an MTU greater than 1232"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 65,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/txn/fd_txn.h#L65",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L65",
               "snippet": "For V0 transactions, which have an MTU of 1232 B, the maximum signatures"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 97,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/txn/fd_txn.h#L97",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/txn/fd_txn.h#L97",
               "snippet": "the 1232-byte V0 MTU and the requirement that each lookup reference at"
             }
           ]
@@ -4037,19 +4037,19 @@
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 176,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
               "snippet": "Returns exactly what fd_ed25519_verify returns for the same msg, sig and public_key. */"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 207,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
               "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_crc.h",
               "line": 13,
-              "url": "https://github.com/firedancer-io/firedancer/blob/3194c6c771e2305ce5c451bac3f756f8b3c6404e/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
+              "url": "https://github.com/firedancer-io/firedancer/blob/4ffe3ebf73a2e45d3507e454adcf3096a07752d5/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
               "snippet": "- results[i] of a batch is exactly fd_ed25519_verify's code for item i, error precedence"
             }
           ]

@@ -59,7 +59,7 @@
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
 | Turnkey SDK | `tkhq/sdk` (`2b124645`) | Wallets, Infra & Core Baseline | 104 | **80** | READY | PASS | PASS | FAIL | PASS | PASS |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **80** | READY | PASS | PASS | PASS | PASS | FAIL |
-| Agave Validator (Mainnet) | `anza-xyz/agave` (`b2b6b066`) | Wallets, Infra & Core Baseline | 2,024 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
+| Agave Validator (Mainnet) | `anza-xyz/agave` (`d5ccbf3a`) | Wallets, Infra & Core Baseline | 2,024 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | ORE Protocol | `regolith-labs/ore` (`0dcb5c73`) | Perps, Lending & Staking | 835 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Jito-Solana Validator | `jito-foundation/jito-solana` (`4e860363`) | Wallets, Infra & Core Baseline | 769 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
@@ -76,7 +76,7 @@
 | Agave Block Production | `anza-xyz/agave-block-production` (`cfa33f36`) | Wallets, Infra & Core Baseline | 2 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | Anchor Framework | `otter-sec/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,175 | **60** | PARTIAL | PASS | PASS | PASS | FAIL | FAIL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`7adb7d47`) | Core SDKs & Frameworks | 2,780 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
-| Firedancer Validator | `firedancer-io/firedancer` (`3194c6c7`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
+| Firedancer Validator | `firedancer-io/firedancer` (`4ffe3ebf`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`f905808a`) | Core SDKs & Frameworks | 707 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 269 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 230 | **60** | PARTIAL | PARTIAL | PASS | PASS | FAIL | PARTIAL |

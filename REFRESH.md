@@ -1,12 +1,20 @@
 # Readiness refresh, December 21, 2026
 
+At 22:13 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `d5ccbf3a` and Firedancer to `4ffe3ebf`. Neither changed score. We verified 76 branch tips. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
+
+The refresh covers 98 PQ pull requests (83 active, 15 resolved) and 27 Constellation pull requests (23 active, 4 resolved). The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now tracks [Raydium CLMM #208](https://github.com/raydium-io/raydium-clmm/pull/208). It preserves the transaction signature on RPC errors and lets users limit rebroadcasts. The compute budgets filter now includes [#207](https://github.com/raydium-io/raydium-clmm/pull/207), which estimates how much compute a liquidity change needs.
+
+Raydium CLMM scores 10 on its default branch and 30 in either merge preview. The projection counts the largest gain per repository once. Neither open PR contributes to the published averages.
+
+## Previous scans
+
+### Earlier refresh at 21:47 UTC
+
 At 21:47 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `b2b6b066` and Firedancer to `3194c6c7`. Neither changed score. We verified 76 branch tips and used Switchboard’s last verified commit `2121341f` because GitHub returned 404.
 
 We checked 98 PQ pull requests (83 active, 15 resolved) and 26 Constellation pull requests (22 active, 4 resolved). The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now tracks [marginfi #799](https://github.com/0dotxyz/marginfi-v2/pull/799). It preserves the transaction signature when an RPC call fails and lets users limit rebroadcasts.
 
 GitHub’s proposed merge raises marginfi’s Constellation score from 30 to 50. Its separate [V1 proposal, #798](https://github.com/0dotxyz/marginfi-v2/pull/798), raises its projected PQ score from 80 to 100. Both PRs are open and contribute zero points to the published averages.
-
-## Previous scans
 
 ### Earlier refresh at 21:09 UTC
 
