@@ -328,8 +328,7 @@ def refresh(rows, output, checkouts=None):
     }
     # Keep the independently verified PR feed when refreshing only the score.
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
-    snapshot["open_prs"] = previous.get("open_prs", [])
-    snapshot["open_prs_updated_at"] = previous.get("open_prs_updated_at", "")
+    audit.retain_pr_history(snapshot, previous)
     with tempfile.NamedTemporaryFile(
         mode="w", dir=output.parent, delete=False, encoding="utf-8"
     ) as file:

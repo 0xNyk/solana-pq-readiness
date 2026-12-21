@@ -312,12 +312,16 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         return score_checkout(item, Path(directory))
 
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
+    meta = gh_meta(item[1], item[3])
+    sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir)
+    return analyze_checkout(item, repo_dir, meta, sha)
+
+
+def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     category, slug, display_name, branch_override = item
-    meta = gh_meta(slug, branch_override)
     full_name = meta["full_name"]
     is_validator_runtime = full_name in VALIDATOR_RUNTIME_REPOS
     vr_notes = VALIDATOR_RUNTIME_NOTES.get(full_name, {})
-    sha = clone_snapshot(full_name, meta["default_branch"], repo_dir)
     src_files = walk_source_files(repo_dir)
 
     local_defaults = local_ata_defaults(src_files)
@@ -795,6 +799,23 @@ def main():
         raise SystemExit(f"Audit incomplete ({len(errors)} errors). Previous snapshot retained.")
     write_reports(results, datetime.now(timezone.utc))
 
+def retain_pr_history(snapshot: dict, previous: dict) -> None:
+    """Keep the independent GitHub history. Invalidate estimates on a new baseline."""
+    def baselines(data):
+        return {r["repo"]: (r["head_sha"], r["score"], r["default_branch"])
+                for r in data.get("repos", [])}
+
+    old, new = baselines(previous), baselines(snapshot)
+    for group in ("open_prs", "closed_prs"):
+        snapshot[group] = previous.get(group, [])
+        for pr in snapshot[group]:
+            repo = pr["repo"]
+            if old.get(repo) != new.get(repo):
+                pr.pop("impact", None)
+                pr.pop("impact_reason", None)
+    snapshot["open_prs_updated_at"] = previous.get("open_prs_updated_at", "")
+
+
 def write_reports(results: list[dict], generated_at: datetime) -> None:
     audit_date = f"{generated_at:%b} {generated_at.day}, {generated_at.year}"
     results.sort(key=lambda r: (-r["score"], -r["stars"], r["repo"].lower()))
@@ -835,8 +856,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "repos": results,
     }
     # PRs are curated separately. A repository refresh does not reverify them.
-    payload["open_prs"] = previous.get("open_prs", [])
-    payload["open_prs_updated_at"] = previous.get("open_prs_updated_at", "")
+    retain_pr_history(payload, previous)
 
     json_text = sanitize_dashes(json.dumps(payload, indent=2))
     assert "\u2014" not in json_text and "\u2013" not in json_text, "Em/en dash found in JSON!"
