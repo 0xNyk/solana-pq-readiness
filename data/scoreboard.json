@@ -6343,6 +6343,36 @@
       "url": "https://github.com/solana-program/token-2022/pull/1712"
     },
     {
+      "repo": "blueshift-gg/vector-falcon512",
+      "number": 7,
+      "title": "test: enforce Verify + Advance CU ceiling regression check",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/blueshift-gg/vector-falcon512/pull/7"
+    },
+    {
+      "repo": "blueshift-gg/vector-mayo2",
+      "number": 7,
+      "title": "test: enforce Verify + Advance and registration CU ceilings",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Core PQ Program",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/blueshift-gg/vector-mayo2/pull/7"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2295,
+      "title": "Validate typed signer public key length and signature bump range",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "scope": "Ecosystem SDKs & DeFi",
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/anza-xyz/kit/pull/2295"
+    },
+    {
       "repo": "pyth-network/pyth-crosschain",
       "number": 4120,
       "title": "feat(solana-utils): make TransactionBuilder maxTransactionSize configurable",

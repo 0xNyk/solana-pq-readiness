@@ -206,6 +206,64 @@ export default function Community() {
               </a>
             </div>
           </article>
+
+          <article className="cp-card">
+            <div className="cp-card-top">
+              <span className="cp-badge cp-badge-unscored">Unscored</span>
+              <span className="cp-badge cp-badge-meta">
+                sBPF Arena · Merged PR #2
+              </span>
+            </div>
+            <h3 className="cp-card-title">
+              <a
+                href="https://github.com/JoeStrangeQ/ratum-verify"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ratum PQC &amp; sBPF Arena
+              </a>
+            </h3>
+            <div className="cp-repo-slug">JoeStrangeQ/ratum-verify</div>
+            <p className="cp-card-desc">
+              Static sBPF bytecode scanner and live PQC Arena at ratum.xyz. PR
+              #2 merged Dec 21, 2026, pinning solana-pq-recovery-vault and
+              solana-pq-oracle-quorum as the first two 5/5 PQC-NATIVE entries
+              with bit-for-bit Edgenet ELF SHA-256 verification.
+            </p>
+            <div
+              className="cp-metrics"
+              aria-label="Pinned Edgenet 5/5 PQC-NATIVE ELF sizes"
+            >
+              <span className="cp-metric-chip">19,592 B vault ELF</span>
+              <span className="cp-metric-chip">38,536 B oracle ELF</span>
+            </div>
+            <div className="cp-boundary">
+              <span className="cp-boundary-label">Verification boundary</span>
+              <p>
+                Click-to-audit fetches live Edgenet programdata via allowlisted
+                RPC and checks ELF SHA-256 parity against ratum-bench/v1
+                submissions.
+              </p>
+            </div>
+            <div className="cp-links">
+              <a
+                className="cp-link-pill"
+                href="https://github.com/JoeStrangeQ/ratum-verify/pull/2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Merged PR #2
+              </a>
+              <a
+                className="cp-link-pill"
+                href="https://ratum.xyz/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ratum.xyz Arena
+              </a>
+            </div>
+          </article>
         </div>
       </section>
     </>

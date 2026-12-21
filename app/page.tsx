@@ -69,7 +69,7 @@ function Intro() {
             Index <span className="quick-pill-count">{repos.length}</span>
           </a>
           <a className="quick-pill" href="#engineering-suite">
-            Engineering Suite <span className="quick-pill-count">6</span>
+            Engineering Suite <span className="quick-pill-count">11</span>
           </a>
           <a className="quick-pill" href="#open-prs">
             Open PQ PRs{" "}

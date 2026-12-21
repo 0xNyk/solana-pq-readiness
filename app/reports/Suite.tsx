@@ -18,8 +18,9 @@ export default function Suite() {
             <p>
               Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs,
               verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire
-              payloads with zero backend, or dive into the six open-source Agave
-              v5.0, formal proof, benchmark, and SDK repositories.
+              payloads with zero backend, or dive into the eleven open-source Agave
+              v5.0, live Edgenet sBPF v3, formal proof, benchmark, and SDK
+              repositories.
             </p>
           </div>
           <div className="pq-suite-actions">
@@ -158,6 +159,109 @@ export default function Suite() {
             <span className="pq-repo-desc">
               42 machine-checked Lean 4 theorems (0 sorry) proving SIMD-0781
               fees, dedup, Q-Day cutover, and 12 KiB bounds.
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-tpu-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">Track 7 · TPU/QUIC Ingress</span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">0xNyk/solana-pq-tpu-bench</strong>
+            <span className="pq-repo-desc">
+              4-suite Rust TPU QUIC, PacketAccumulator, version-first SigVerify,
+              and 200 ms slot shred-packing benchmark for 8 KiB vs 12 KiB.
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-wallet-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">Track 8 · Wallet Signing</span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">
+              0xNyk/solana-pq-wallet-bench
+            </strong>
+            <span className="pq-repo-desc">
+              4-tier PQ wallet-signing benchmark across Native Rust, Browser
+              WASM, Pure JS (@noble), and Cortex-M4 hardware wallets.
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-recovery-vault"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">Track 9 · Live Edgenet Vault</span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">
+              0xNyk/solana-pq-recovery-vault
+            </strong>
+            <span className="pq-repo-desc">
+              Live Edgenet sBPF v3 PQ Recovery Vault (19,592 B, 479 CU hot /
+              43,950 CU cold WOTS+, 9 Lean 4 proofs, 5/5 PQC-NATIVE on
+              ratum.xyz).
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-oracle-quorum"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">
+                Track 10 · Live Edgenet Oracles
+              </span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">
+              0xNyk/solana-pq-oracle-quorum
+            </strong>
+            <span className="pq-repo-desc">
+              Live Edgenet sBPF v3 Pyth 3-of-5 (153,672 CU in 1 TxV2) + Wormhole
+              13-of-19 (669,361 CU) WOTS+ verifier (38,536 B, 8 Lean 4 proofs,
+              5/5 PQC-NATIVE).
+            </span>
+          </a>
+          <a
+            className="pq-repo-card"
+            href="https://github.com/0xNyk/solana-pq-vote-aggregation-bench"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="pq-repo-top">
+              <span className="pq-repo-tag">Track 11 · Vote Aggregation</span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <strong className="pq-repo-name">
+              0xNyk/solana-pq-vote-aggregation-bench
+            </strong>
+            <span className="pq-repo-desc">
+              SIMD-0772 ML-DSA-44 quorum verifier (2.882 ms p50 for N=650, 1.44%
+              of a 200 ms slot) vs 5 CPU PQ STARK/SNARK aggregators (617 to
+              2,680 ms).
             </span>
           </a>
         </div>
