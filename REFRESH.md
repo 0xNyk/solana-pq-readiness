@@ -1,14 +1,22 @@
 # Readiness refresh, December 21, 2026
 
-The 19:19 UTC scan used the same commit for each of the [77 repositories](AUDIT_SUMMARY.md) across both indexes. [PQ readiness](data/scoreboard.json) rose from 73.6 to 74.2. [Constellation readiness](data/constellation.json) stayed at 15.3. The PQ grades are 39 Ready, 30 Partial, 5 At risk and 3 Broken.
+At 20:20 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same revisions for both indexes. [PQ readiness](data/scoreboard.json) held at 74.2 and [Constellation readiness](data/constellation.json) held at 15.3. Only Agave advanced, to `cc5383bc`. Its scores stayed at 70 and 40 respectively.
 
 Both scans used 76 verified branch tips, including the Agave Edgenet branch. GitHub returned 404 for Switchboard, so the scanners used a local copy of its last verified commit `2121341f`. Both exports flag this exception with `source_note`.
 
-## Why the PQ score changed
+## Contribution history
 
-Token-2022, MagicBlock, Mayan and marginfi TS each gained 10 points at unchanged commits. The scanner previously counted error declarations and imports, quoted names and optional guards as evidence of owner rejection. It now checks for a negative curve test and a rejection in that branch. Each of these four repositories still has a mix of ATA calls with and without explicit support for off-curve owners.
+We checked 97 PQ pull requests (82 active, 15 resolved) and 21 Constellation pull requests (17 active, 4 resolved). [Agave Block Production #106](https://github.com/anza-xyz/agave-block-production/pull/106) merged into a development branch. The scanner still reads `master`.
 
-Seven PQ branch tips and five Constellation branch tips changed since their previous scans. None of those changes moved the scores. The dashboard tracks 94 verified PQ and 21 verified Constellation pull requests. The published averages exclude pending changes.
+Three proposals joined the [PQ feed](https://pq.vardek.xyz/#open-prs). Each gained 20 repository points in a separate local trial merge against the scanned commit. The dashboard excludes these trials from its pending projection because GitHub’s merge previews use different base commits. Open PRs add zero points to the published averages.
+
+| Proposal | Scanned commit | PR head | Local PQ result |
+| --- | --- | --- | --- |
+| [Solana SDK #1137](https://github.com/anza-xyz/solana-sdk/pull/1137) adds typed signers and ML-DSA-44 support | `05d5c16d` | `276d032a` | 60 → 80 |
+| [Agave #17579](https://github.com/anza-xyz/agave/pull/17579) generates typed signer seeds | `cc5383bc` | `f68d0b03` | 70 → 90 |
+| [Turnkey #1702](https://github.com/tkhq/sdk/pull/1702) adds ML-DSA-44 API key stamping | `2b124645` | `94a4b62b` | 80 → 100 |
+
+Both Anza proposals are drafts. Turnkey targets `landon/api-sync`, the head branch of [#1703](https://github.com/tkhq/sdk/pull/1703). That parent alone scored 80. The API key change does not establish support for signing Solana transactions.
 
 ## What moved the average
 
@@ -20,6 +28,13 @@ Seven PQ branch tips and five Constellation branch tips changed since their prev
 | December 21 at 11:41 UTC | 5,670 | 73.6 |
 | December 21 at 15:22 UTC | 5,670 | 73.6 |
 | December 21 at 19:19 UTC | 5,710 | 74.2 |
+| December 21 at 20:20 UTC | 5,710 | 74.2 |
+
+### Earlier refresh at 19:19 UTC
+
+Token-2022, MagicBlock, Mayan and marginfi TS each gained 10 points at unchanged commits. The scanner previously counted error declarations and imports, quoted names and optional guards as evidence of owner rejection. It now checks for a negative curve test and a rejection in that branch. Each of these four repositories still has a mix of ATA calls with and without explicit support for off-curve owners.
+
+Seven PQ branch tips and five Constellation branch tips changed since their previous scans. None of those changes moved the scores.
 
 ### Earlier refresh at 15:22 UTC
 
