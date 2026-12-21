@@ -3607,3 +3607,196 @@ input.sim-num {
     padding: 16px;
   }
 }
+
+/* The indexes share navigation, but have independent snapshots and criteria. */
+.index-links {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  background: #0c0e0e;
+  border: 1px solid #29302f;
+}
+.index-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #c9cdd0;
+}
+.index-links b {
+  font:
+    600 13px ui-monospace,
+    monospace;
+}
+.index-links a[aria-current] {
+  background: #15362e;
+  color: var(--mint);
+}
+.index-links a:hover {
+  background: #1b302a;
+  color: #fff;
+}
+.state.UNOBSERVED {
+  --c: #a4a4ab;
+  font-size: 22px;
+}
+.constellation-hero p {
+  max-width: 555px;
+}
+.constellation-hero .meta {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.constellation-hero a:not(.index-links a),
+.con-overview a,
+.con-scoring a {
+  color: var(--mint);
+  text-underline-offset: 4px;
+}
+.con-overview {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1.3fr;
+  border: 1px solid var(--line);
+  padding: 25px 0;
+  background: linear-gradient(110deg, #0e1816, #0b0b0b 45%);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.con-overview > div {
+  padding: 0 clamp(20px, 2.3vw, 36px);
+}
+.con-overview > div + div {
+  border-left: 1px solid var(--line);
+}
+.con-label {
+  color: #cdd1d2;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.con-overview strong {
+  font-size: clamp(38px, 4vw, 56px);
+  color: var(--mint);
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  line-height: 1.04;
+}
+.con-overview strong span {
+  font:
+    18px ui-monospace,
+    monospace;
+  color: #aaa;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.con-overview p {
+  margin: 12px 0 0;
+  color: #b6b9b9;
+}
+.con-context p {
+  margin: 0 0 10px;
+}
+.con-bar {
+  display: grid;
+  grid-template-columns: 94px 1fr 55px;
+  align-items: center;
+  gap: 12px;
+  color: #d5d8d8;
+  margin-top: 9px;
+  font-size: 13px;
+}
+.con-bar .bar {
+  --c: var(--mint);
+  height: 5px;
+}
+.con-bar span:last-child {
+  font:
+    12px ui-monospace,
+    monospace;
+  text-align: right;
+}
+.con-scoring {
+  margin-top: 42px;
+  max-width: 860px;
+}
+.con-scoring h2,
+.con-scoring dl {
+  margin-bottom: 20px;
+}
+.con-scoring dl > div {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  line-height: 1.5;
+}
+.con-scoring dd {
+  margin: 0;
+  color: #bdbdc2;
+}
+#constellation {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .con-overview {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .con-overview .con-context {
+    border-left: none;
+    grid-column: 1/-1;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 650px) {
+  .index-links {
+    gap: 2px;
+    margin-bottom: 20px;
+  }
+  .index-links a {
+    padding: 9px 7px;
+    gap: 6px;
+    font-size: clamp(11px, 3.35vw, 14px);
+  }
+  .index-links b {
+    font-size: 12px;
+  }
+  .con-overview {
+    display: block;
+    padding: 19px 0;
+  }
+  .con-overview > div + div {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .con-scoring dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .con-bar {
+    grid-template-columns: 88px 1fr 52px;
+    gap: 8px;
+  }
+  .con-label {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1340px) {
+  nav.con-nav a.nav-ghost:not(.nav-demo) {
+    display: inline-flex;
+  }
+}
+@media (max-width: 859px) {
+  .con-nav #methodology-btn {
+    margin-left: auto;
+  }
+}

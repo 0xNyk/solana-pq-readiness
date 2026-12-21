@@ -1,34 +1,43 @@
 "use client";
 import { useState, useRef } from "react";
-import { csv, checks, type Summary } from "../lib/audit";
+import {
+  csv,
+  checksFor,
+  constellationChecks,
+  type IndexKind,
+  type Summary,
+} from "../lib/audit";
 import { Badge } from "./Evidence";
 import RepositoryRow from "./RepositoryRow";
 import Icon from "./Icon";
 
-function download(rows: Summary[]) {
+function download(rows: Summary[], kind: IndexKind) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
-    new Blob([csv(rows)], { type: "text/csv;charset=utf-8" }),
+    new Blob([csv(rows, kind)], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = "solana-pq-readiness.csv";
+  link.download = `solana-${kind}-readiness.csv`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 export default function Dashboard({
   rows,
   version,
+  kind = "pq",
   intro,
   children,
 }: {
   rows: Summary[];
   version: string;
+  kind?: IndexKind;
   intro: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const isCon = kind === "constellation";
   const dialog = useRef<HTMLDialogElement>(null);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
-  const [sort, setSort] = useState("risk");
+  const [sort, setSort] = useState(isCon ? "high" : "risk");
   const query = search.trim().toLowerCase();
   const visible = rows
     .filter(
@@ -50,8 +59,8 @@ export default function Dashboard({
     <>
       {" "}
       <header>
-        <nav>
-          <a className="brand" href="./" aria-label="Solana PQ Readiness Index">
+        <nav className={isCon ? "con-nav" : undefined}>
+          <a className="brand" href="/" aria-label="Solana PQ Readiness Index">
             <svg
               width="29"
               height="26"
@@ -64,23 +73,40 @@ export default function Dashboard({
             <strong>Solana PQ</strong>
           </a>
           <span className="version-tag" id="edgenet-tag">
-            Edgenet {version}
+            {isCon ? "Proposal" : "Edgenet"} {version}
           </span>
-          <a className="nav-ghost nav-sim" href="#open-prs">
-            Open PRs
-          </a>
-          <a className="nav-ghost" href="#simulator">
-            TxV2 Simulator
-          </a>
-          <a className="nav-ghost nav-replay" href="#replay">
-            Replay
-          </a>
-          <a className="nav-ghost" href="#mainnet-exposure">
-            Exposure
-          </a>
-          <a className="nav-ghost nav-demo" href="/demo/">
-            PQ Wallet Demo
-          </a>
+          {isCon ? (
+            <>
+              <a className="nav-ghost nav-sim" href="/">
+                PQ index
+              </a>
+              <a className="nav-ghost" href="#repositories">
+                Repositories
+              </a>
+              <a className="nav-ghost" href="/constellation.json">
+                JSON
+              </a>
+            </>
+          ) : (
+            <>
+              {" "}
+              <a className="nav-ghost nav-sim" href="#open-prs">
+                Open PRs
+              </a>
+              <a className="nav-ghost" href="#simulator">
+                TxV2 Simulator
+              </a>
+              <a className="nav-ghost nav-replay" href="#replay">
+                Replay
+              </a>
+              <a className="nav-ghost" href="#mainnet-exposure">
+                Exposure
+              </a>
+              <a className="nav-ghost nav-demo" href="/demo/">
+                PQ Wallet Demo
+              </a>
+            </>
+          )}
           <button
             type="button"
             className="nav-ghost"
@@ -100,7 +126,7 @@ export default function Dashboard({
           <button
             type="button"
             id="export"
-            onClick={() => download(visible)}
+            onClick={() => download(visible, kind)}
             aria-label="Export CSV"
           >
             <Icon path="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
@@ -146,7 +172,9 @@ export default function Dashboard({
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort"
           >
-            <option value="risk">Most at risk</option>
+            <option value="risk">
+              {isCon ? "Lowest score" : "Most at risk"}
+            </option>
             <option value="high">Highest score</option>
             <option value="name">Name A-Z</option>
           </select>
@@ -155,24 +183,33 @@ export default function Dashboard({
           <span id="legend-summary" role="status">
             Showing {visible.length} of {rows.length} audited repositories
           </span>
-          {["Pass", "Partial", "Fail"].map((s) => (
+          {["Pass", "Partial", isCon ? "Unobserved" : "Fail"].map((s) => (
             <div className="flex" key={s}>
               <Badge status={s.toUpperCase()} />
               {s}
             </div>
           ))}
         </div>
-        <a id="skip-repos" href="#open-prs">
+        <a id="skip-repos" href={isCon ? "#scoring" : "#open-prs"}>
           Skip repository results
         </a>
         <div className="table" role="region" aria-label="Audited repositories">
           <div className="grid head" aria-hidden="true">
             <span>Protocol / Repository</span>
-            <span>Off-curve ATA</span>
-            <span>8 KB wire cap</span>
-            <span>PQ crypto</span>
-            <span>TxV2 config</span>
-            <span>SDK / Kit</span>
+            {isCon ? (
+              constellationChecks.map((c) => (
+                <span key={c.key}>{c.column}</span>
+              ))
+            ) : (
+              <>
+                {" "}
+                <span>Off-curve ATA</span>
+                <span>8 KB wire cap</span>
+                <span>PQ crypto</span>
+                <span>TxV2 config</span>
+                <span>SDK / Kit</span>
+              </>
+            )}
             <span>Readiness score</span>
             <span></span>
           </div>
@@ -206,22 +243,43 @@ export default function Dashboard({
             Close
           </button>
         </div>
-        <p>
-          Each repository is cloned at the tip of its configured branch and
-          scored using static analysis on five checks against Solana Edgenet{" "}
-          {version} (ML-DSA-44 and Transaction V2).
-        </p>
+        {isCon ? (
+          <p>
+            New Constellation is a proposal. These five static checks look for
+            transaction handling in each repository. Each signal is scored
+            independently of the PQ audit.
+          </p>
+        ) : (
+          <p>
+            Each repository is cloned at the tip of its configured branch and
+            scored using static analysis on five checks against Solana Edgenet{" "}
+            {version} (ML-DSA-44 and Transaction V2).
+          </p>
+        )}
         <ol id="methodology-list">
-          {checks.map((c) => (
+          {checksFor(kind).map((c) => (
             <li key={c.key}>{c.label}</li>
           ))}
         </ol>
-        <p>
-          Each pass earns 20 points, a partial earns 10, and a failure earns 0.
-          The total score is out of 100. Evidence links point to the audited
-          commit. Checks for missing dependencies may have no source line to
-          cite.
-        </p>
+        {isCon ? (
+          <p>
+            Each check awards 20 points for the full pattern, 10 for partial
+            evidence and 0 when unobserved. Paired signals must appear in the
+            same code block. A low score can mean the repository delegates
+            transaction submission.{" "}
+            <a href="#scoring" onClick={() => dialog.current?.close()}>
+              See the scoring rules
+            </a>
+            .
+          </p>
+        ) : (
+          <p>
+            Each pass earns 20 points, a partial earns 10, and a failure earns
+            0. The total score is out of 100. Evidence links point to the
+            audited commit. Checks for missing dependencies may have no source
+            line to cite.
+          </p>
+        )}
         <small>
           Want to dispute a finding or submit a fix? Open a PR on{" "}
           <a

@@ -4,6 +4,7 @@ import {
   reportParams,
 } from "../../../../lib/reports";
 import { origin, reportPath, source, pageMetadata } from "../../../../lib/site";
+import constellation from "../../../../data/constellation.json";
 import PageViews from "../../../Analytics";
 import JsonLd from "../../../JsonLd";
 import { Evidence } from "../../../Evidence";
@@ -18,16 +19,18 @@ type Props = PageProps<"/repositories/[owner]/[name]">;
 async function report({ params }: Props) {
   const repo = findReport(await params);
   const path = reportPath(repo.repo);
-  const title = repo.name + " | Solana PQ Readiness Audit";
-  const description = `${repo.repo} scored ${repo.score}/100 (${repo.grade}) in the ${snapshot.audit_date} audit. Review the five ML-DSA-44 and TxV2 checks at commit ${repo.short_sha}.`;
-  return { repo, path, title, description };
+  const client = constellation.repos.find((r) => r.repo === repo.repo);
+  if (!client) throw new Error("Missing Constellation scan for " + repo.repo);
+  const title = repo.name + " | Solana PQ and Constellation Readiness";
+  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness and ${client.score}/100 for Constellation. See the evidence for each check at the scanned commits.`;
+  return { repo, client, path, title, description };
 }
 export async function generateMetadata(props: Props) {
   const { path, title, description } = await report(props);
   return pageMetadata(path, title, description);
 }
 export default async function Report(props: Props) {
-  const { repo, path, title, description } = await report(props);
+  const { repo, client, path, title, description } = await report(props);
   return (
     <main className="audit-report">
       <PageViews path={path} />
@@ -38,12 +41,15 @@ export default async function Report(props: Props) {
           description,
           url: origin + path,
           datePublished: snapshot.generated_at,
-          isPartOf: { "@id": origin + "/#dataset" },
+          isPartOf: [
+            { "@id": origin + "/#dataset" },
+            { "@id": origin + "/constellation/#dataset" },
+          ],
           about: {
             "@type": "SoftwareSourceCode",
             name: repo.name,
             codeRepository: repo.url,
-            version: repo.head_sha,
+            version: Array.from(new Set([repo.head_sha, client.head_sha])),
           },
         }}
       />
@@ -62,10 +68,28 @@ export default async function Report(props: Props) {
         Each check contributes 20 points for a pass, 10 for partial support and
         0 for a failure. The score reflects static analysis of this commit.
       </p>
-      <Evidence repo={repo} />
+      <div id="pq-evidence">
+        <Evidence repo={repo} />
+      </div>
+      <section id="constellation">
+        <div className="meta">
+          New Constellation proposal · {constellation.audit_date}
+        </div>
+        <h2>Constellation readiness · {client.score}/100</h2>
+        <p>
+          This independent score measures transaction handling in source code.
+          An unobserved signal earns zero points.{" "}
+          <a href="/constellation/#scoring">Read the five rules</a> or{" "}
+          <a href="/constellation/">compare repositories</a>.
+        </p>
+        <Evidence repo={client} kind="constellation" />
+      </section>
       <footer className="flex">
         <a href={source + "/blob/main/audit.py"}>Audit methodology</a>
-        <a href={"/evidence/" + repo.head_sha + ".json"}>Download JSON</a>
+        <a href={"/evidence/" + repo.head_sha + ".json"}>PQ JSON</a>
+        <a href={"/constellation/evidence/" + client.head_sha + ".json"}>
+          Constellation JSON
+        </a>
       </footer>
     </main>
   );

@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Measure transaction-client signals for New Constellation, independently of PQ."""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import re
+import subprocess
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from itertools import repeat
+from urllib.parse import quote
+
+import audit
+
+PAPER = "https://acrux.computer/paper/new-constellation-v1.0.pdf"
+# Score evidence of client patterns, without inferring runtime behavior.
+RULES = {
+    "fee_efficiency": (
+        "Fee and compute limit settings occur together.",
+        "Found a fee or compute limit setting without its counterpart.",
+        "Check the requested limit and the price per compute unit together.",
+    ),
+    "dynamic_compute": (
+        "Compute estimation and a limit setting occur together.",
+        "Found a compute estimate or measured usage without a subsequent limit setting.",
+        "Compare simulated usage with the requested limit and allow a safety margin.",
+    ),
+    "expiry_retry": (
+        "Found transaction expiry tracking and retry controls.",
+        "Only one signal found for expiry tracking or transaction retries.",
+        "Bound retries by the transaction lifetime and check for prior execution.",
+    ),
+    "routing": (
+        "Found an explicit submission call targeting multiple proposers.",
+        "Found leader fanout, a related routing technique for current networks.",
+        "Review duplicate handling and the cost of sending to multiple proposers.",
+    ),
+    "bundle_ordering": (
+        "Bundle observation and transaction confirmation occur together.",
+        "Found bundle status tracking or simulation without a paired confirmation check.",
+        "Check individual outcomes before relying on execution order across transactions.",
+    ),
+}
+# Strip comments and quoted text, preserving line numbers. Retain only quoted
+# RPC method names in method fields or explicit request calls.
+NON_CODE = re.compile(
+    r"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"""
+)
+RPC_METHOD = re.compile(
+    r"""(?:["']?method["']?\s*:\s*|\b_?request\(\s*)["'](get(?:Inflight)?BundleStatuses|simulateBundle|getSignatureStatuses)["']"""
+)
+# Preserve RPC calls in the same lexical pass that masks strings and comments.
+TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{NON_CODE.pattern}")
+SIGNALS = {
+    "price": r"\b(?:set(?:TransactionMessage)?(?:ComputeUnitPrice|PriorityFeeLamports)|set_compute_unit_price|getSetComputeUnitPriceInstruction)\s*\(",
+    "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
+    "estimate": r"\.(?:unitsConsumed|units_consumed)\b|\b(?:estimateComputeUnits?|estimateComputeBudgetLimit|estimate_compute_units|estimateComputeUnitLimitFactory|estimateComputeUnitLimit|simulate_and_update_compute_unit_limit|getComputeUnitEstimate(?:ForTransactionMessageFactory)?)\s*\(",
+    "expiry": r"\.(?:lastValidBlockHeight|last_valid_block_height)\b|\b(?:lastValidBlockHeight|last_valid_block_height)\s*[,}]|\b(?:isBlockhashValid|is_blockhash_valid|assertTransactionWithinBlockheightLimit|waitForBlockHeightExceedence)\s*\(",
+    "send": r"\b(?:send(?:AndConfirm)?(?:Raw|Encoded|Versioned)?Transaction|send_(?:and_confirm_)?transaction(?:_with_config)?|send_and_confirm_transactions_in_parallel)\s*\(",
+    "retry": r"\b(?:resendTransaction|retrySendTransaction|resend_transactions|retry_transactions)\s*\(",
+    "fanout": r"\b(?:unique_leader_tpu_sockets|leader_send_fanout|send_to_leaders|sendTransactionToLeaders|get_leader_sockets)\s*\(",
+    "proposers": r"\b(?:send(?:Raw)?TransactionToProposers|send_transaction_to_proposers|broadcastToProposers|broadcast_to_proposers)\s*\(",
+    "bundle": r"\b(?:get(?:Inflight)?BundleStatuses|subscribeBundleResults|onBundleResult|simulateBundle|get_bundle_statuses|simulate_bundle)\s*\(",
+    "confirm": r"\b(?:getSignatureStatuses|confirmTransaction|get_signature_statuses|confirm_transaction)\s*\(",
+}
+PATTERN = re.compile(
+    "|".join(f"(?P<{key}>{pattern})" for key, pattern in SIGNALS.items())
+)
+# Skip the expensive lexer on unrelated files.
+CANDIDATE = re.compile(
+    r"compute|priority.?fee|block.?height|blockhash|bundle|units.?consumed|leaders?|proposers?|transaction",
+    re.I,
+)
+
+
+def mask_token(match):
+    if match["rpc"]:
+        return "\n" * match[0].count("\n") + match[2] + "()"
+    return " " + "\n" * match[0].count("\n")
+
+
+ZERO_SETTING = re.compile(
+    r"\s*(?:\{\s*(?:units|microLamports)\s*:\s*)?0(?:n|u32|u64)?\b"
+)
+# A one-unit budget is used for message sizing before building the real instructions.
+SIZE_PLACEHOLDER = re.compile(r"\s*(?:\{\s*units\s*:\s*)?1(?:n|u32)?\b")
+RETRY_OPTION = re.compile(
+    r"\b(?:maxRetries|max_retries)\s*:\s*(?:Some\(\s*)?([a-zA-Z_]\w*|\d+n?)"
+)
+BRACE = re.compile(r"[{}]")
+
+
+def closing_paren(code, start):
+    """Bound lookahead for malformed input and very long calls."""
+    depth = 1
+    end = start
+    while end < len(code) and depth and end - start < 2048:
+        depth += (code[end] == "(") - (code[end] == ")")
+        end += 1
+    return end
+
+
+def signals(text, rust=False):
+    """Group matches by enclosing braces, including a separate top-level scope."""
+    if not CANDIDATE.search(text):
+        return []
+    code = TOKEN.sub(mask_token, text)
+    if rust:
+        code = mask_test_blocks(code)
+    scopes = {}
+    stack = [-1]
+    cursor = 0
+    line = 1
+    for match in PATTERN.finditer(code):
+        key = match.lastgroup
+        pos = match.start()
+        for brace in BRACE.finditer(code, cursor, pos):
+            if brace[0] == "{":
+                stack.append(brace.start())
+            elif len(stack) > 1:
+                stack.pop()
+        line += code.count("\n", cursor, pos)
+        cursor = pos
+        prefix = code[code.rfind("\n", 0, pos) + 1 : pos]
+        if re.search(r"\b(?:fn|function|static)\s+$", prefix):
+            continue
+        # Class methods and interface signatures may use the same names as calls.
+        if (
+            not rust
+            and match[0].endswith("(")
+            and re.fullmatch(
+                r"\s*(?:(?:async|public|private|protected|readonly|abstract)\s+)*",
+                prefix,
+            )
+        ):
+            end = closing_paren(code, match.end())
+            if re.match(r"\s*[:{]", code[end : end + 80]):
+                continue
+        if key in ("price", "limit") and ZERO_SETTING.match(code, match.end()):
+            continue
+        if key == "limit" and SIZE_PLACEHOLDER.match(code, match.end()):
+            continue
+        hits = scopes.setdefault(stack[-1], {})
+        if key == "send":
+            # Require retry options inside this call, not an unrelated config.
+            end = closing_paren(code, match.end())
+            option = RETRY_OPTION.search(code, match.end(), end)
+            if option and option[1] not in {
+                "0",
+                "0n",
+                "None",
+                "undefined",
+                "null",
+                "number",
+            }:
+                hits["retry"] = line + code.count("\n", pos, option.start())
+                hits["send"] = line
+        if key == "confirm" and "bundle" not in hits:
+            continue
+        if key == "limit" and "estimate" in hits:
+            hits.setdefault("adjusted_limit", line)
+        hits.setdefault(key, line)
+        if match[0].startswith("simulate_and_update_compute_unit_limit"):
+            hits.setdefault("adjusted_limit", line)
+    return list(scopes.values())
+
+
+def mask_test_blocks(code):
+    result = []
+    end = 0
+    for item in re.finditer(r"#\[cfg\(test\)\]\s*(?:pub\s+)?mod\s+\w+\s*\{", code):
+        if item.start() < end:
+            continue
+        depth = 1
+        for brace in re.compile(r"[{}]").finditer(code, item.end()):
+            depth += 1 if brace[0] == "{" else -1
+            if depth == 0:
+                result.extend(
+                    [
+                        code[end : item.start()],
+                        "\n" * code.count("\n", item.start(), brace.end()),
+                    ]
+                )
+                end = brace.end()
+                break
+    return "".join(result) + code[end:]
+
+
+def candidates(hits):
+    for key, left, right in (
+        ("fee_efficiency", "price", "limit"),
+        ("dynamic_compute", "estimate", "adjusted_limit"),
+        ("expiry_retry", "expiry", "retry"),
+        ("bundle_ordering", "bundle", "confirm"),
+    ):
+        primary = [hits[left]] if left in hits else []
+        secondary = [hits[right]] if right in hits else []
+        if key == "expiry_retry":
+            secondary = (
+                secondary + [hits["send"]] if secondary and "send" in hits else []
+            )
+        # A limit alone says nothing about estimation. Confirmation alone
+        # says nothing about bundle handling.
+        if not primary and key in ("dynamic_compute", "bundle_ordering"):
+            continue
+        if primary or secondary:
+            yield key, 20 if primary and secondary else 10, primary + secondary
+    if "proposers" in hits:
+        yield "routing", 20, [hits["proposers"]]
+    elif "fanout" in hits:
+        yield "routing", 10, [hits["fanout"]]
+
+
+def analyze(root, repo, sha):
+    best = {}
+    count = 0
+    for rel, path in audit.walk_source_files(root):
+        if any(
+            part.lower()
+            in {"gen", "generated", "bindings", "snapshots", "spec", "specs"}
+            for part in Path(rel).parts
+        ):
+            continue
+        if rel.endswith((".generated.ts", "_test.c", "_test.h")):
+            continue
+        count += 1
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for hits in signals(text, rel.endswith(".rs")):
+            for key, points, lines in candidates(hits):
+                if points <= best.get(key, (0,))[0]:
+                    continue
+                source = text.split("\n")
+                evidence = []
+                for n in sorted(set(lines)):
+                    item = audit.make_evidence(repo, sha, rel, n, source[n - 1])
+                    item["url"] = (
+                        f"https://github.com/{repo}/blob/{sha}/{quote(rel)}#L{n}"
+                    )
+                    evidence.append(item)
+                best[key] = (points, evidence)
+    checks = {}
+    for key, (full, partial, review) in RULES.items():
+        points, evidence = best.get(key, (0, []))
+        checks[key] = {
+            "points": points,
+            "status": {20: "PASS", 10: "PARTIAL", 0: "UNOBSERVED"}[points],
+            "summary": {
+                20: full,
+                10: partial,
+                0: "No matching client signal found in the scanned source.",
+            }[points],
+            "fix": review,
+            "evidence": evidence,
+        }
+    score = sum(c["points"] for c in checks.values())
+    grade = (
+        "BROAD"
+        if score >= 80
+        else "MODERATE"
+        if score >= 50
+        else "LIMITED"
+        if score
+        else "UNOBSERVED"
+    )
+    return dict(score=score, grade=grade, files_scanned=count, checks=checks)
+
+
+def scan_repo(row, checkouts):
+    repo = row["repo"]
+    with tempfile.TemporaryDirectory(prefix="newcon-") as temp:
+        if checkouts is None:
+            root = Path(temp)
+            sha = audit.clone_snapshot(repo, row["default_branch"], root)
+        else:
+            root = checkouts / repo
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-C", root, *args], text=True
+                ).strip()
+
+            if (
+                Path(git("rev-parse", "--show-toplevel")) != root.resolve()
+                or git("remote", "get-url", "origin")
+                != f"https://github.com/{repo}.git"
+                or git("branch", "--show-current") != row["default_branch"]
+                or git("status", "--porcelain", "--ignored")
+            ):
+                raise ValueError(f"Expected clean checkout of {repo}")
+            sha = git("rev-parse", "HEAD")
+        metadata = {
+            k: row[k]
+            for k in (
+                "name",
+                "repo",
+                "category",
+                "url",
+                "stars",
+                "language",
+                "default_branch",
+            )
+        }
+        return dict(
+            **metadata, head_sha=sha, short_sha=sha[:8], **analyze(root, repo, sha)
+        )
+
+
+def refresh(rows, output, checkouts=None):
+    if not rows or len({r["repo"] for r in rows}) != len(rows):
+        raise ValueError("Expected a non-empty list of unique repositories")
+    with concurrent.futures.ProcessPoolExecutor(max_workers=5) as pool:
+        results = list(pool.map(scan_repo, rows, repeat(checkouts)))
+    results.sort(key=lambda r: (-r["score"], r["repo"].lower()))
+    now = datetime.now(timezone.utc)
+    snapshot = {
+        "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "audit_date": f"{now:%b} {now.day}, {now.year}",
+        "proposal": "New Constellation v1.0",
+        "paper": PAPER,
+        "rubric_version": 1,
+        "scanner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "total_repos": len(results),
+        "avg_score": round(sum(r["score"] for r in results) / len(results), 1),
+        "repos": results,
+    }
+    with tempfile.NamedTemporaryFile(
+        mode="w", dir=output.parent, delete=False, encoding="utf-8"
+    ) as file:
+        json.dump(snapshot, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    Path(file.name).replace(output)
+    print(f"Scanned {len(results)} repositories, average {snapshot['avg_score']}/100")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--checkouts",
+        type=Path,
+        help="Reuse clean owner/repo working trees at their checked-out revisions.",
+    )
+    args = parser.parse_args()
+    repositories = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
+    refresh(repositories, audit.DATA_DIR / "constellation.json", args.checkouts)

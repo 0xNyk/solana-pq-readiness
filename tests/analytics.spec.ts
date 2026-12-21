@@ -23,7 +23,7 @@ test("only queues canonical production page views, without user input", async ({
     );
     await route.fulfill({ response });
   });
-  for (const path of ["/", report, "/demo/"]) {
+  for (const path of ["/", "/constellation/", report, "/demo/"]) {
     scripts.length = 0;
     await page.goto(production + path + "?ignore=private#sensitive", {
       waitUntil: "networkidle",

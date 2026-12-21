@@ -3,6 +3,8 @@ import JsonLd from "./JsonLd";
 import { pageMetadata, origin, source, siteName } from "../lib/site";
 import snapshot from "../data/scoreboard.json";
 import { checks, summarize } from "../lib/audit";
+import IndexLinks from "./IndexLinks";
+import ConstellationDataset from "./constellation/Dataset";
 import Dashboard from "./Dashboard";
 import Icon from "./Icon";
 import Wave from "./Wave";
@@ -50,8 +52,10 @@ function Intro() {
           },
         }}
       />
+      <ConstellationDataset />
       <div className="hero">
         <Wave />
+        <IndexLinks active="pq" />
         <h1>Solana PQ Readiness Index</h1>
         <p>
           Post-quantum readiness across {repos.length} Solana protocols,
@@ -119,7 +123,11 @@ export default function Home() {
     .filter((r) => r.checks.wire_limit.status === "FAIL")
     .sort((a, b) => a.score - b.score);
   return (
-    <Dashboard rows={repos.map(summarize)} intro={<Intro />} version={version}>
+    <Dashboard
+      rows={repos.map((r) => summarize(r))}
+      intro={<Intro />}
+      version={version}
+    >
       <PullRequests prs={prs} date={snapshot.open_prs_updated_at} />
       <Simulator
         total={repos.length}

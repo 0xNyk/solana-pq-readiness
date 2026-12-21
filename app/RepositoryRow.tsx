@@ -1,11 +1,15 @@
 "use client";
 import { memo, useEffect, useRef, useState } from "react";
-import { checks, type Repository, type Summary } from "../lib/audit";
+import { checksFor, type Repository, type Summary } from "../lib/audit";
 import { Badge, Evidence } from "./Evidence";
 import { reportPath } from "../lib/site";
 import { logos } from "../lib/logos";
 
 const grades: Record<string, [string, string]> = {
+  BROAD: ["Broad", "mint"],
+  MODERATE: ["Moderate", "gold"],
+  LIMITED: ["Limited", "orange"],
+  UNOBSERVED: ["None", "muted"],
   READY: ["Ready", "mint"],
   PARTIAL: ["Partial", "gold"],
   "AT RISK": ["At risk", "orange"],
@@ -23,10 +27,11 @@ function matchesRow(data: Repository, row: Summary) {
     data.category === row.category &&
     data.language === row.language &&
     data.score === row.score &&
+    data.grade === row.grade &&
     typeof data.stars === "number" &&
     typeof data.files_scanned === "number" &&
     data.url === "https://github.com/" + row.repo &&
-    checks.every(({ key }, index) => {
+    checksFor(row.kind).every(({ key }, index) => {
       const item = data.checks?.[key];
       return (
         item?.status === row.statuses[index] &&
@@ -55,9 +60,15 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
     if (repo) return;
     const controller = new AbortController();
     async function load() {
-      const response = await fetch("/evidence/" + row.head_sha + ".json", {
-        signal: controller.signal,
-      });
+      const response = await fetch(
+        (row.kind === "constellation" ? "/constellation" : "") +
+          "/evidence/" +
+          row.head_sha +
+          ".json",
+        {
+          signal: controller.signal,
+        },
+      );
       if (!response.ok) throw Error();
       const data: Repository = await response.json();
       if (!matchesRow(data, row)) throw Error();
@@ -92,7 +103,7 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
         )}
       </div>
     );
-  return <Evidence repo={repo} />;
+  return <Evidence repo={repo} kind={row.kind} />;
 }
 export default memo(function RepositoryRow({ row }: { row: Summary }) {
   const trigger = useRef<HTMLButtonElement>(null);
@@ -136,7 +147,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
               <small>{row.repo}</small>
             </span>
           </span>
-          {checks.map(({ key, label }, i) => (
+          {checksFor(row.kind).map(({ key, label }, i) => (
             <Badge key={key} status={row.statuses[i]} label={label} />
           ))}
           <span
@@ -157,7 +168,10 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
         </button>
         <a
           className="report-link"
-          href={reportPath(row.repo)}
+          href={
+            reportPath(row.repo) +
+            (row.kind === "constellation" ? "#constellation" : "")
+          }
           aria-label={"Audit report for " + row.name}
           title={"Open " + row.name + " audit report"}
         >
