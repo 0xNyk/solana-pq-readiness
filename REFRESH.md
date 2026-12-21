@@ -1,12 +1,20 @@
 # Readiness refresh, December 21, 2026
 
+The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now lists [Wallet Standard #106](https://github.com/anza-xyz/wallet-standard/pull/106) under Confirmation. The fix makes the wallet adapter reject a transaction when confirmation reports an execution error. The scanner gives Wallet Standard 0 points on both `master` and the proposed merge. This change adds no points to the projection.
+
+At 22:34 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) at the same revisions as the previous scan. [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. We verified 76 branch tips. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
+
+The refresh covers 98 PQ pull requests (83 active, 15 resolved) and 28 Constellation pull requests (24 active, 4 resolved). Active counts include drafts.
+
+## Previous scans
+
+### Earlier refresh at 22:13 UTC
+
 At 22:13 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) held at 74.8 and [Constellation readiness](data/constellation.json) held at 15.3. Agave advanced to `d5ccbf3a` and Firedancer to `4ffe3ebf`. Neither changed score. We verified 76 branch tips. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
 
 The refresh covers 98 PQ pull requests (83 active, 15 resolved) and 27 Constellation pull requests (23 active, 4 resolved). The [Constellation feed](https://pq.vardek.xyz/constellation/#open-prs) now tracks [Raydium CLMM #208](https://github.com/raydium-io/raydium-clmm/pull/208). It preserves the transaction signature on RPC errors and lets users limit rebroadcasts. The compute budgets filter now includes [#207](https://github.com/raydium-io/raydium-clmm/pull/207), which estimates how much compute a liquidity change needs.
 
 Raydium CLMM scores 10 on its default branch and 30 in either merge preview. The projection counts the largest gain per repository once. Neither open PR contributes to the published averages.
-
-## Previous scans
 
 ### Earlier refresh at 21:47 UTC
 

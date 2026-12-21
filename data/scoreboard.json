@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:13:01Z",
+  "generated_at": "2026-12-21T22:34:05Z",
   "audit_date": "Dec 21, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -275,7 +275,7 @@
       "repo": "helius-labs/helius-sdk",
       "url": "https://github.com/helius-labs/helius-sdk",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 302,
+      "stars": 303,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "4163583530e913ed39f9063823bf50978cce12a2",
@@ -6293,7 +6293,7 @@
       "all_respondents": {
         "reviewed": true,
         "first_response_at": "2026-12-16T22:29:09Z",
-        "last_response_at": "2026-12-21T08:35:36Z",
+        "last_response_at": "2026-12-21T22:30:32Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-21",
