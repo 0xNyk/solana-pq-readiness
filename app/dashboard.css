@@ -695,6 +695,7 @@ footer a:hover {
 
 .footer-links {
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .footer-links .sep {
@@ -3967,5 +3968,264 @@ input.sim-num {
 @media (max-width: 859px) {
   .con-nav #methodology-btn {
     margin-left: auto;
+  }
+}
+
+/* Mainnet Deployed-ELF Layer (Ratum live feed) */
+.ratum-section {
+  margin-top: 24px;
+}
+
+.ratum-inline-link {
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(102, 239, 191, 0.32);
+}
+
+.ratum-inline-link:hover {
+  border-bottom-color: var(--mint);
+}
+
+.ratum-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ratum-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #2b2b2f;
+  background: #060606;
+  color: #a1a1a5;
+}
+
+.ratum-status-pill.is-live {
+  border-color: rgba(102, 239, 191, 0.38);
+  background: rgba(102, 239, 191, 0.08);
+  color: var(--mint);
+}
+
+.ratum-status-pill.is-warn {
+  border-color: rgba(255, 152, 106, 0.38);
+  background: rgba(255, 152, 106, 0.08);
+  color: var(--orange);
+}
+
+.ratum-json-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #2f2f34;
+  background: #060606;
+  color: #d8d8dc;
+  text-decoration: none;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.ratum-json-btn:hover {
+  background: #141416;
+  border-color: #555;
+  color: #fff;
+}
+
+.ratum-skeleton .replay-kpi-val {
+  color: #444;
+}
+
+.ratum-fallback {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: #060606;
+  border: 1px solid #26262a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ratum-fallback p {
+  margin: 0;
+  font-size: 14px;
+  color: #b4b4ba;
+  line-height: 1.5;
+}
+
+.ratum-fallback a {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.ratum-fallback a:hover {
+  text-decoration: underline;
+}
+
+.ratum-retry-btn {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.ratum-pqc-panel {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: #060606;
+  border: 1px solid #222;
+  border-radius: 10px;
+}
+
+.ratum-pqc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ratum-pqc-meta {
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  color: #9a9aa0;
+}
+
+.ratum-pqc-bar {
+  display: flex;
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #161618;
+  margin: 12px 0 14px;
+  gap: 2px;
+}
+
+.ratum-pqc-seg {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+}
+
+.ratum-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ratum-tier-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #1e1e22;
+  background: #0b0b0c;
+  font-size: 12.5px;
+}
+
+.ratum-tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.ratum-tier-code {
+  font:
+    600 12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  color: #f6f6f6;
+}
+
+.ratum-tier-name {
+  color: #9a9aa0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ratum-tier-count {
+  margin-left: auto;
+  font:
+    600 13px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  color: #f6f6f6;
+}
+
+.ratum-rubric {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: #8b8b91;
+  line-height: 1.5;
+}
+
+.ratum-rubric a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.ratum-rubric a:hover {
+  color: var(--mint);
+}
+
+@media (max-width: 980px) {
+  .ratum-tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ratum-section {
+    padding: 20px 16px;
+  }
+  .ratum-section .replay-kpis {
+    grid-template-columns: 1fr;
+  }
+  .ratum-section .replay-kpi-val {
+    font-size: 26px;
+  }
+  .ratum-tier-grid {
+    grid-template-columns: 1fr;
+  }
+  .ratum-pqc-meta,
+  .ratum-rubric {
+    overflow-wrap: anywhere;
   }
 }

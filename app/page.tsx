@@ -9,6 +9,7 @@ import Dashboard from "./Dashboard";
 import Icon from "./Icon";
 import Wave from "./Wave";
 import Metrics from "./Metrics";
+import RatumFeed from "./RatumFeed";
 import Simulator from "./Simulator";
 import PullRequests from "./PullRequests";
 import Suite from "./reports/Suite";
@@ -72,6 +73,9 @@ function Intro() {
           <a className="quick-pill" href="#repositories">
             Index <span className="quick-pill-count">{repos.length}</span>
           </a>
+          <a className="quick-pill" href="#mainnet-elf-layer">
+            Mainnet ELF Layer <span className="quick-pill-count">Ratum</span>
+          </a>
           <a className="quick-pill" href="#engineering-suite">
             Engineering Suite <span className="quick-pill-count">12</span>
           </a>
@@ -114,6 +118,7 @@ function Intro() {
         </div>
       </div>
       <Metrics />
+      <RatumFeed />
       <Suite />
     </>
   );
@@ -146,6 +151,12 @@ export default function Home() {
         <div className="flex footer-links">
           <a href="/data.json">Audit JSON</a>
           <a href={source + "/blob/main/audit.py"}>Scoring source</a>
+          <a href="https://ratum.xyz" target="_blank" rel="noopener noreferrer">
+            Ratum ELF Index
+          </a>
+          <span className="sep" aria-hidden="true">
+            ·
+          </span>
           <a
             href="https://vardek.xyz"
             target="_blank"
