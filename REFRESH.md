@@ -1,6 +1,6 @@
 # Readiness refresh, December 21, 2026
 
-The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 11:41 UTC. It found 39 Ready, 29 Partial, 6 At risk and 3 Broken. Each [source record](data/scoreboard.json) includes the commit used for the five static checks. The grading thresholds stayed the same.
+The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 15:22 UTC. It found 39 Ready, 29 Partial, 6 At risk and 3 Broken. Each [source record](data/scoreboard.json) includes the commit used for the five static checks. The grading thresholds stayed the same.
 
 ## What moved the average
 
@@ -10,8 +10,13 @@ The [77-repository scan](AUDIT_SUMMARY.md) was refreshed at 11:41 UTC. It found 
 | Previous commits scored with the current scanner | 5,610 | 72.9 |
 | December 21 at 08:27 UTC | 5,640 | 73.2 |
 | December 21 at 11:41 UTC | 5,670 | 73.6 |
+| December 21 at 15:22 UTC | 5,670 | 73.6 |
 
-The latest refresh checked all 77 tracked branches. We rescanned the five that changed and reused the results for 72 identical commits. [Meteora DLMM #337](https://github.com/MeteoraAg/dlmm-sdk/pull/337) moved the SDK to Solana Kit. Its score rose from 50 to 80 as the SDK and off-curve checks improved. The other four updates left scores unchanged.
+Seven branches changed since 11:41 UTC. We rescanned those revisions and reused the results for 70 identical commits. All scores stayed the same. We also verified 44 tracked PRs. [PQ Key Registry #68](https://github.com/solana-program/pq-key-registry/pull/68) merged, leaving 43 open, including [#67](https://github.com/solana-program/pq-key-registry/pull/67), which moved out of draft.
+
+### Earlier refresh at 11:41 UTC
+
+We rescanned five changed branches and reused the results for 72 identical commits. [Meteora DLMM #337](https://github.com/MeteoraAg/dlmm-sdk/pull/337) moved the SDK to Solana Kit. Its score rose from 50 to 80 as the SDK and off-curve checks improved. The other four updates left scores unchanged.
 
 ### Earlier refresh at 08:27 UTC
 

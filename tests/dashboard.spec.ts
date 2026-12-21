@@ -85,6 +85,22 @@ test.describe("readiness dashboard", () => {
     }
   });
 
+  test("keeps merged registry work in the recovery report and out of the open PR feed", async ({
+    page,
+  }) => {
+    const registry = "https://github.com/solana-program/pq-key-registry/pull/";
+    const report = page.locator("#mainnet-exposure .recovery-table");
+    await expect(report.locator(`a[href="${registry}68"]`)).toContainText(
+      "Key index removed",
+    );
+    await expect(report.locator(`a[href="${registry}67"]`)).toContainText(
+      "Proposed",
+    );
+    await expect(
+      page.locator(`#pr-feed-list a[href="${registry}68"]`),
+    ).toHaveCount(0);
+  });
+
   test("filters open PRs and mainnet exposure rows", async ({ page }) => {
     const prFilter = page.locator(
       '#pr-scope-filters button[data-pr-scope="Core Client"]',

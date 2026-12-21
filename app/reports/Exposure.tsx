@@ -298,8 +298,21 @@ export default function Exposure() {
                 <td>
                   <strong>Primary Source</strong>
                 </td>
-                <td>
-                  solana-program/pq-key-registry PRs #67 and #68 (open Dec 2026)
+                <td className="tx-links">
+                  <a
+                    href="https://github.com/solana-program/pq-key-registry/pull/68"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    #68 · Key index removed
+                  </a>{" "}
+                  <a
+                    href="https://github.com/solana-program/pq-key-registry/pull/67"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    #67 · Proposed update and close rules
+                  </a>
                 </td>
                 <td>
                   blueshift-gg/starkraft (config 33 key proofs, experimental)
