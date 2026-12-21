@@ -2131,6 +2131,56 @@ input.sim-num:focus {
   color: #b5ebd7;
 }
 
+.pr-discovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.pr-discovery .search-box {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.pr-discovery input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.pr-discovery .search-box:focus-within {
+  border-color: var(--mint);
+}
+
+.pr-discovery select {
+  width: auto;
+  max-width: 100%;
+}
+
+.pr-discovery button {
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .pr-discovery > * {
+    flex: 1 1 100%;
+  }
+}
+
+.pr-jump {
+  margin-top: 12px;
+  color: #ceced2;
+  font-size: 14px;
+}
+
+.pr-jump a {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--mint);
+}
+
 .pr-feed-filters {
   display: flex;
   flex-wrap: wrap;

@@ -219,6 +219,87 @@ class ScannerRegressionTest(unittest.TestCase):
         self.assertEqual(result["checks"]["wire_limit"]["evidence"], [])
         self.assertEqual(result["checks"]["txv2_config"]["evidence"], [])
 
+    def test_fee_config_evidence_uses_executable_code(self):
+        for file, body in {
+            "fee.rs": """
+                let ix = ComputeBudgetInstruction::set_compute_unit_limit(units); // ConfigMask
+                #[cfg(test)]
+                mod tests {
+                    fn example() { TransactionConfig::empty().with_priority_fee(100); }
+                }
+            """,
+            "fee.ts": """
+                const note = "TransactionV2.setConfig(config)";
+                /* example
+                   TransactionV2.setConfig(config);
+                */
+                ComputeBudgetProgram.setComputeUnitLimit(args);
+            """,
+        }.items():
+            with self.subTest(file=file):
+                check = self.score_fixture({file: body})["checks"]["txv2_config"]
+                self.assertEqual(check["points"], 0)
+                self.assertIn("ComputeBudget", check["evidence"][0]["snippet"])
+
+    def test_fee_config_ignores_test_only_legacy_calls_and_preserves_lines(self):
+        fixture = {
+            "fee.rs": "#[test]\nfn test_ix() { ComputeBudgetInstruction::set_compute_unit_limit(5); }",
+            "fee.ts": "const example = 'ComputeBudgetProgram.setComputeUnitLimit(args)';",
+        }
+        check = self.score_fixture(fixture)["checks"]["txv2_config"]
+        self.assertEqual(check["evidence"], [])
+        fixture["fee.rs"] += "\nlet fee = v1_message.config.priority_fee.unwrap_or(0);"
+        check = self.score_fixture(fixture)["checks"]["txv2_config"]
+        self.assertEqual(check["points"], 20)
+        self.assertEqual([e["line"] for e in check["evidence"]], [3])
+
+    def test_kit_header_config_requires_a_setter_or_a_configured_message(self):
+        prefix = (
+            "ComputeBudgetProgram.setComputeUnitLimit(args);\n"
+            "type Config = Pick<TransactionConfig, 'priorityFeeLamports'>;\n"
+            "const computeUnitLimit = 200000;\n"
+        )
+        for body, points in (
+            ("const tx = setTransactionMessageConfig(config, message);", 20),
+            ("const tx = setTransactionMessagePriorityFeeLamports(fee, message);", 20),
+            ("const tx = setTransactionMessagePriorityFeeLamports(undefined, message);", 0),
+            ("const tx = setTransactionMessageComputeUnitPrice(price, message);", 0),
+            ("const tx = Object.freeze({\nversion: 1, feePayer, instructions, config: Object.freeze(config) });", 20),
+            ("const tx = {version: 1, feePayer, instructions, config};", 20),
+            ("const tx = {version: 0, feePayer, instructions, config};", 0),
+            ("const tx = {version: 1, feePayer, instructions, config: {}};", 0),
+            ("const tx = setTransactionMessageConfig({}, message);", 0),
+            ("const tx = {version: 1, feePayer, instructions: [{config: other}]};", 0),
+            ("const tx = {version: 1}; const unrelated = {feePayer, instructions, config};", 0),
+            ("declare function setTransactionMessageConfig(config: Config, m: Message): Message;", 0),
+            ("// setTransactionMessageConfig(config, message)", 0),
+        ):
+            with self.subTest(body=body):
+                result = self.score_fixture({"src/kit.ts": prefix + body})
+                self.assertEqual(result["checks"]["txv2_config"]["points"], points)
+
+    def test_sdk_ignores_non_key_buffers_without_hiding_legacy_calls(self):
+        source = """
+            import BN from 'bn.js';
+            const bytes = decode(new BN(tag).toBuffer());
+            const image = await sharp(path)
+                .resize(width, height)
+                .jpeg({ quality: 86 })
+                .toBuffer();
+            const example = "PublicKey.findProgramAddressSync(args)";
+        """
+        files = {
+            "package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}',
+            "src/client.ts": source,
+        }
+        self.assertEqual(self.score_fixture(files)["checks"]["sdk_readiness"]["points"], 20)
+        for legacy in ("owner.toBuffer()", "PublicKey.findProgramAddressSync(args)"):
+            with self.subTest(legacy=legacy):
+                files["src/client.ts"] = source + f"consume(new BN(tag).toBuffer(), {legacy});"
+                check = self.score_fixture(files)["checks"]["sdk_readiness"]
+                self.assertEqual(check["points"], 10)
+                self.assertEqual([e["line"] for e in check["evidence"]], [9])
+
     VERSIONED_SIZING = {
         "client/src/constant.rs": "pub const MAX_TRANSACTION_SIZE: usize = 1232;\n",
         "client/src/transaction/limits.rs": """

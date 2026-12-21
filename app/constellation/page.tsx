@@ -1,5 +1,5 @@
 import snapshot from "../../data/constellation.json";
-import { constellationChecks, summarize } from "../../lib/audit";
+import { constellationChecks, summarize, summarizePr } from "../../lib/audit";
 import { pageMetadata, source } from "../../lib/site";
 import PageViews from "../Analytics";
 import Dashboard from "../Dashboard";
@@ -132,8 +132,8 @@ export default function Constellation() {
       </section>
       <PullRequests
         kind="constellation"
-        prs={snapshot.open_prs}
-        history={snapshot.closed_prs}
+        prs={snapshot.open_prs.map(summarizePr)}
+        history={snapshot.closed_prs.map(summarizePr)}
         date={snapshot.open_prs_updated_at}
         scores={repos.map((repo) => repo.score)}
       />

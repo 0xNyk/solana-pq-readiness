@@ -353,6 +353,61 @@ def mask_non_code(text: str) -> str:
     return NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
 
 
+_V1_CALL = re.compile(r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)")
+_NON_KEY_RECEIVER = re.compile(
+    r"(?:\bnew\s+BN\s*\([^()]*\)|\bsharp\s*\([^()]*\)(?:\s*\.\w+\s*\([^()]*\))*)\s*$"
+)
+
+
+def has_legacy_sdk_call(code_lines, i):
+    for call in _V1_CALL.finditer(code_lines[i]):
+        if call[0].startswith("PublicKey"):
+            return True
+        # Inspect the receiver of this call only. The same expression can
+        # serialize a big number or an image as well as a public key.
+        prefix = "\n".join([*code_lines[max(0, i - 6):i], code_lines[i][:call.start()]])
+        if not _NON_KEY_RECEIVER.search(prefix[-1024:]):
+            return True
+    return False
+
+
+def kit_config_lines(code):
+    """Find Kit config writes in executable JS, including frozen V1 messages."""
+    has_resource = "computeUnitLimit" in code or "priorityFeeLamports" in code
+    if "setTransactionMessage" in code:
+        # The dedicated lamport setter writes a V1 header directly. The
+        # similarly named compute unit price setter also supports legacy/v0.
+        for call in re.finditer(r"\bsetTransactionMessage(Config|PriorityFeeLamports)\s*\(", code):
+            if call[1] == "Config" and not has_resource:
+                continue
+            if re.search(r"\bfunction\s+$", code[max(0, call.start() - 80):call.start()]):
+                continue
+            end = closing_delimiter(code, call.end())
+            if code[end - 1] != ")" or re.match(r"\s*[:{]", code[end:end + 80]):
+                continue
+            args = count_top_level_args(code[call.start():end])
+            if len(args) == 2 and not re.fullmatch(r"\{\s*\}|null|undefined", args[0]):
+                yield code.count("\n", 0, call.start()) + 1
+    if not has_resource or "feePayer" not in code or "instructions" not in code or "config" not in code:
+        return
+    # Older builders construct the V1 message directly. Require the fields
+    # on that object, excluding nested instructions and adjacent options.
+    for start in re.finditer(r"(?:\b(?:const|let)\s+\w+\s*=|\breturn\b|\bObject\.freeze\s*\()\s*\{", code):
+        body = start.end()
+        if not re.match(r"\s*version\s*:\s*1\s*,", code[body:body + 100]):
+            continue
+        end = closing_delimiter(code, body, "{", "}")
+        if code[end - 1] != "}":
+            continue
+        fields = count_top_level_args("(" + code[body:end - 1] + ")")
+        keys = {
+            field.split(":", 1)[0].strip() for field in fields
+            if not re.fullmatch(r"config\s*:\s*(?:\{\s*\}|null|undefined)", field)
+        }
+        if {"feePayer", "instructions", "config"} <= keys:
+            yield code.count("\n", 0, start.start()) + 1
+
+
 def off_curve_rejections(text: str):
     """Require a negative curve test and a rejection in its own branch."""
     if "isOnCurve" not in text:
@@ -555,10 +610,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     )
     re_txv2_cfg = re.compile(
         r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
-    )
-
-    re_v1_breaking = re.compile(
-        r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)"
+        r"|\bTransactionConfigMask::from\(\s*&?\w+\.config\b"
+        r"|\bv1_message\.config\.(?:priority_fee|compute_unit_limit)\b"
     )
 
     for rel, full_path in src_files:
@@ -568,14 +621,19 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             continue
         lines = text.split("\n")
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
-        wire_lines = lines
+        code_lines = lines
+        kit_config = set()
         if is_js:
-            wire_lines = mask_non_code(text).split("\n")
+            code = mask_non_code(text)
+            code_lines = code.split("\n")
+            if "__typetests__" not in full_path.parts:
+                kit_config = set(kit_config_lines(code))
         elif full_path.suffix == ".rs" and (
             "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
+            or re_cb_call.search(text) or re_txv2_cfg.search(text)
         ):
             code = mask_rust_test_blocks(mask_non_code(text))
-            wire_lines = code.split("\n")
+            code_lines = code.split("\n")
             if "MAX_TRANSACTION_SIZE" in code:
                 crate = rust_source_root(rel)
                 switch = _RUST_SIZE_SWITCH.search(code)
@@ -598,7 +656,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if skip_line and not is_js:
                 continue
 
-            wire_line = wire_lines[i]
+            wire_line = code_lines[i]
             if re_wire_1232.search(wire_line):
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
                     fallback = None
@@ -640,17 +698,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if re_crypto_abstract.search(line) and len(crypto_abstracted) < 2:
                 crypto_abstracted.append(make_evidence(full_name, sha, rel, lno, line))
 
-            if re_txv2_cfg.search(line) and len(txv2_header_cfg) < 3:
+            if (lno in kit_config or re_txv2_cfg.search(code_lines[i])) and len(txv2_header_cfg) < 3:
                 txv2_header_cfg.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_cb_call.search(line):
-                window_prev = " ".join(lines[max(0, i - 3) : min(len(lines), i + 2)])
+            if re_cb_call.search(code_lines[i]):
+                window_prev = " ".join(code_lines[max(0, i - 3) : i + 2])
                 if re.search(r"\bif\s*\(|\bSome\(|priorityFee|computeUnitPrice|microLamports", window_prev):
                     if len(cb_optional) < 5:
                         cb_optional.append(make_evidence(full_name, sha, rel, lno, line))
                 if len(cb_direct) < 5:
                     cb_direct.append(make_evidence(full_name, sha, rel, lno, line))
 
-            if is_js and re_v1_breaking.search(line) and len(v1_breaking_calls) < 5:
+            if is_js and len(v1_breaking_calls) < 5 and has_legacy_sdk_call(code_lines, i):
                 v1_breaking_calls.append(make_evidence(full_name, sha, rel, lno, line))
 
     if fixed_signature:
@@ -795,7 +853,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         checks["txv2_config"] = {
             "status": "PASS",
             "points": 20,
-            "summary": "Supports TxV2 header configuration for priority fees and compute limits.",
+            "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
             "fix": "",
             "evidence": txv2_header_cfg[:1],
         }
@@ -818,7 +876,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["txv2_config"] = {
                 "status": "PARTIAL",
                 "points": 10,
-                "summary": "Optionally injects legacy ComputeBudgetProgram instructions (which silently pay 0 priority fee inside TxV2).",
+                "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
                 "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
                 "evidence": cb_direct[:3],
             }
@@ -826,7 +884,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["txv2_config"] = {
                 "status": "FAIL",
                 "points": 0,
-                "summary": "Relies on legacy ComputeBudgetProgram instructions without TxV2 header config (pays 0 priority fee on Edgenet TxV2).",
+                "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
                 "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
                 "evidence": cb_direct[:3],
             }

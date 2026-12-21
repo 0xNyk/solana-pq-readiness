@@ -2,7 +2,7 @@ import PageViews from "./Analytics";
 import JsonLd from "./JsonLd";
 import { pageMetadata, origin, source, siteName } from "../lib/site";
 import snapshot from "../data/scoreboard.json";
-import { checks, summarize } from "../lib/audit";
+import { checks, summarize, summarizePr } from "../lib/audit";
 import IndexLinks from "./IndexLinks";
 import ConstellationDataset from "./constellation/Dataset";
 import Dashboard from "./Dashboard";
@@ -134,8 +134,8 @@ export default function Home() {
       version={version}
     >
       <PullRequests
-        prs={prs}
-        history={snapshot.closed_prs}
+        prs={prs.map(summarizePr)}
+        history={snapshot.closed_prs.map(summarizePr)}
         date={snapshot.open_prs_updated_at}
         scores={repos.map((repo) => repo.score)}
       />

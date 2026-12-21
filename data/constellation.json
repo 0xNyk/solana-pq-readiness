@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:03:03Z",
+  "generated_at": "2026-12-21T23:52:03Z",
   "audit_date": "Dec 21, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -2548,8 +2548,8 @@
       "stars": 1585,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "7574d6a92b62c2deddde08979e94bc536bbde68a",
-      "short_sha": "7574d6a9",
+      "head_sha": "f37f01eb7ed165e35c0dbbd06f426d6a92579061",
+      "short_sha": "f37f01eb",
       "score": 10,
       "grade": "LIMITED",
       "files_scanned": 1452,
@@ -2577,7 +2577,7 @@
             {
               "file": "src/discof/rpc/fd_rpc_tile.c",
               "line": 2963,
-              "url": "https://github.com/firedancer-io/firedancer/blob/7574d6a92b62c2deddde08979e94bc536bbde68a/src/discof/rpc/fd_rpc_tile.c#L2963",
+              "url": "https://github.com/firedancer-io/firedancer/blob/f37f01eb7ed165e35c0dbbd06f426d6a92579061/src/discof/rpc/fd_rpc_tile.c#L2963",
               "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
             }
           ]

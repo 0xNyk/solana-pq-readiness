@@ -1,12 +1,31 @@
 # Readiness refresh, December 21, 2026
 
+At 23:52 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) rose from 75.1 to 75.3. [Constellation readiness](data/constellation.json) held at 15.3. Four repositories changed scores at the same commits after we corrected the scanner.
+
+| Repository | PQ points | Evidence |
+| --- | --- | --- |
+| Helium Program Library | 10 → 30 | The [V1 builder](https://github.com/helium/helium-program-library/blob/abf491d032c769bc94779b41d17cd9923527c479/packages/spl-utils/src/v1Transaction.ts#L184-L197) passes its resource settings to Kit’s `setTransactionMessageConfig`. |
+| Kamino Lend SDK | 70 → 80 | [The buffer conversion](https://github.com/Kamino-Finance/klend-sdk/blob/6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6/src/classes/market.ts#L1114) serializes a number with `bn.js`. |
+| Raydium SDK V2 | 70 → 80 | The [V1 builder](https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/buildV1Tx.ts#L116) already sets the priority fee in lamports. [PR #246](https://github.com/raydium-io/raydium-sdk-V2/pull/246) switches to a combined setter. |
+| Surfpool | 100 → 80 | The previous [header example](https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/rpc/full.rs#L3517) lives in a test. The [scenario builder](https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489) sets a legacy compute limit. |
+
+The fee check looks for direct configuration in source. It can miss delegated behavior such as [Surfpool’s fee calculation](https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/surfnet/svm.rs#L2337-L2347). The score cannot establish runtime compatibility.
+
+We verified 76 branch tips. Firedancer advanced to `f37f01eb` without changing either score. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
+
+The refresh covers 98 PQ and 28 Constellation PRs. Both dashboards now let readers search the history and filter by repository point change. Pending proposals add zero points to the published averages.
+
+The [mainnet report](public/mainnet-exposure.json) records a newer Jupiter v6 deployment at slot 484,256,245. All 30 programs kept their previous upgrade authorities. We rechecked the records at finalized slot 484,388,512 and verified 12 archived Edgenet transactions.
+
+## Previous scans
+
+### Earlier refresh at 23:03 UTC
+
 The PQ scanner counted [Orca’s inline comment](https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/transactions/constants.ts#L4) as a hardcoded transaction size. The code imports `PACKET_DATA_SIZE` from web3.js. Only the comment says `1232`. The wire check now ignores comments and quoted text in JavaScript and TypeScript.
 
 Orca’s PQ score rose from 40 to 60 at the same commit. This correction accounts for the entire increase in [PQ readiness](data/scoreboard.json) from 74.8 to 75.1. It does not establish that Orca supports larger transactions. [Constellation readiness](data/constellation.json) held at 15.3.
 
 At 23:03 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md) and checked 98 PQ and 28 Constellation pull requests. We verified 76 branch tips. Firedancer advanced to `7574d6a9` with both scores unchanged. GitHub returned 404 for Switchboard, so both scans used its last verified commit `2121341f`.
-
-## Previous scans
 
 ### Earlier refresh at 22:34 UTC
 

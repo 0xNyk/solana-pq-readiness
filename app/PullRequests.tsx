@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import type { IndexKind, PullRequest, ReviewActivity } from "../lib/audit";
+import type { IndexKind, PrSummary, ReviewActivity } from "../lib/audit";
 
 const responses = {
   all: "All PRs",
@@ -11,7 +11,7 @@ const responses = {
 const states = ["active", "open", "draft", "merged", "closed", "all"] as const;
 type ResponseFilter = keyof typeof responses;
 type StateFilter = (typeof states)[number];
-type FeedRow = PullRequest & { activity: ReviewActivity };
+type FeedRow = PrSummary & { activity: ReviewActivity };
 
 const ranges = [
   { label: "All ages", min: 0, max: Infinity },
@@ -58,11 +58,42 @@ function median(values: number[]) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function impactDelta(pr: PullRequest) {
+function impactDelta(pr: PrSummary) {
   return pr.impact ? pr.impact.after - pr.impact.before : null;
 }
 
-function stateMatches(pr: PullRequest, state: StateFilter) {
+function matchesSearch(pr: PrSummary, query: string) {
+  if (!query) return true;
+  if (/^#?\d+$/.test(query))
+    return String(pr.number) === query.replace(/^#/, "");
+  if (query.startsWith("@"))
+    return pr.author.toLowerCase().startsWith(query.slice(1));
+  const repo = pr.repo.toLowerCase();
+  if (/^[^\s#]+#\d+$/.test(query)) return query === `${repo}#${pr.number}`;
+  return (
+    repo.includes(query) ||
+    pr.title.toLowerCase().includes(query) ||
+    pr.author.toLowerCase().includes(query)
+  );
+}
+
+function matchesImpact(pr: PrSummary, filter: string) {
+  const change = impactDelta(pr);
+  switch (filter) {
+    case "high":
+      return change !== null && change >= 20;
+    case "positive":
+      return change !== null && change > 0;
+    case "zero":
+      return change === 0;
+    case "unmeasured":
+      return change === null;
+    default:
+      return true;
+  }
+}
+
+function stateMatches(pr: PrSummary, state: StateFilter) {
   if (state === "all") return true;
   if (state === "active") return pr.status === "OPEN" || pr.status === "DRAFT";
   return pr.status === state.toUpperCase();
@@ -76,8 +107,8 @@ export default function PullRequests({
   scores = [],
 }: {
   kind?: IndexKind;
-  prs: PullRequest[];
-  history?: PullRequest[];
+  prs: PrSummary[];
+  history?: PrSummary[];
   date: string;
   scores?: number[];
 }) {
@@ -87,16 +118,29 @@ export default function PullRequests({
   const [hideDrafts, setHideDrafts] = useState(false);
   const [everyone, setEveryone] = useState(false);
   const [state, setState] = useState<StateFilter>("active");
+  const [search, setSearch] = useState("");
+  const [impact, setImpact] = useState("all");
+  const query = search.trim().toLowerCase();
+  function selectState(next: StateFilter) {
+    setState(next);
+    setHideDrafts(false);
+    setScope("all");
+    setActivity("all");
+    setRange(0);
+  }
   const index = kind === "pq" ? "PQ" : "Constellation";
   const allPrs = useMemo(() => [...prs, ...history], [prs, history]);
   const statePrs = allPrs.filter((p) => stateMatches(p, state));
-  const eligible = statePrs
-    .filter((p) => !hideDrafts || p.status !== "DRAFT")
+  const available = hideDrafts
+    ? statePrs.filter((p) => p.status !== "DRAFT")
+    : statePrs;
+  const eligible = available
+    .filter((p) => matchesImpact(p, impact) && matchesSearch(p, query))
     .map((p) => ({
       ...p,
       activity: everyone ? p.all_respondents : p.maintainers,
     }));
-  const scopes = ["all", ...new Set(statePrs.map((p) => p.scope))];
+  const scopes = ["all", ...new Set(available.map((p) => p.scope))];
   const byScope = (value: string) =>
     value === "all" ? eligible : eligible.filter((p) => p.scope === value);
   const scoped = byScope(scope);
@@ -160,7 +204,7 @@ export default function PullRequests({
   const measuredActive = prs.filter((p) => p.impact).length;
   const medianHours = median(mergedHours);
   const repoActivity = useMemo(() => {
-    const grouped = new Map<string, PullRequest[]>();
+    const grouped = new Map<string, PrSummary[]>();
     for (const p of allPrs)
       grouped.set(p.repo, [...(grouped.get(p.repo) ?? []), p]);
     return [...grouped.entries()]
@@ -216,7 +260,16 @@ export default function PullRequests({
               type="button"
               className="pr-drafts"
               aria-pressed={hideDrafts}
-              onClick={() => setHideDrafts(!hideDrafts)}
+              onClick={() => {
+                if (
+                  !hideDrafts &&
+                  !statePrs.some(
+                    (p) => p.status !== "DRAFT" && p.scope === scope,
+                  )
+                )
+                  setScope("all");
+                setHideDrafts(!hideDrafts);
+              }}
             >
               Hide drafts
             </button>
@@ -232,13 +285,7 @@ export default function PullRequests({
               type="button"
               key={value}
               aria-pressed={state === value}
-              onClick={() => {
-                setState(value);
-                setHideDrafts(false);
-                setScope("all");
-                setActivity("all");
-                setRange(0);
-              }}
+              onClick={() => selectState(value)}
             >
               {value === "active"
                 ? "Active"
@@ -312,6 +359,51 @@ export default function PullRequests({
             "No pending proposals have been measured."
           )}
         </p>
+        <div className="pr-discovery">
+          <label className="search-box">
+            <input
+              type="search"
+              aria-label="Search pull requests"
+              placeholder="Repo, title, @author or #PR"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </label>
+          <select
+            aria-label="Repository point change"
+            value={impact}
+            onChange={(event) => setImpact(event.target.value)}
+          >
+            <option value="all">All point changes</option>
+            <option value="high">+20 repo points or more</option>
+            <option value="positive">Any gain</option>
+            <option value="zero">No change (0 points)</option>
+            <option value="unmeasured">Unmeasured</option>
+          </select>
+          <button
+            type="button"
+            onClick={() => {
+              selectState("active");
+              setSearch("");
+              setImpact("all");
+              setEveryone(false);
+            }}
+          >
+            Reset filters
+          </button>
+        </div>
+        {(query || impact !== "all") && (
+          <div className="pr-jump">
+            {visible.length ? (
+              <a href="#pr-feed-list">
+                View {visible.length} matching{" "}
+                {visible.length === 1 ? "PR" : "PRs"} ↓
+              </a>
+            ) : (
+              "No matches. Try a different status or reset filters."
+            )}
+          </div>
+        )}
         {scopes.length > 2 && (
           <div
             className="pr-feed-filters"
@@ -383,7 +475,9 @@ export default function PullRequests({
               {commentedCount > 0 && (
                 <span
                   className="pr-split-seg is-commented"
-                  style={{ width: `${(commentedCount / scoped.length) * 100}%` }}
+                  style={{
+                    width: `${(commentedCount / scoped.length) * 100}%`,
+                  }}
                 />
               )}
               {silentCount > 0 && (
@@ -469,7 +563,8 @@ export default function PullRequests({
         </details>
         <div className="pr-feed-meta">
           <span id="pr-summary" role="status">
-            Showing {visible.length} of {statePrs.length} tracked PRs
+            Showing {visible.length} of {statePrs.length}{" "}
+            {state === "all" ? "tracked" : state} PRs
             {scope !== "all" && " in " + scope}
           </span>
           <span>
@@ -483,6 +578,7 @@ export default function PullRequests({
         <div
           className="pr-feed-list"
           id="pr-feed-list"
+          tabIndex={-1}
           role="region"
           aria-label={`${state === "active" ? "Open" : state} ${index} pull requests`}
         >

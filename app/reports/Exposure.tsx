@@ -1,8 +1,15 @@
 import Programs from "../Programs";
 import {
+  mainnet_slot,
+  generated_at_utc,
+  programs,
+  slot_time_ms,
   programs_verified_at_utc,
   programs_verified_slot,
 } from "../../public/mainnet-exposure.json";
+
+const slot = mainnet_slot.toLocaleString("en-US");
+const captured = generated_at_utc.slice(0, 16).replace("T", " ") + " UTC";
 
 export default function Exposure() {
   return (
@@ -16,24 +23,20 @@ export default function Exposure() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Read-Only Mainnet RPC Audit · Finalized Slot 484,121,804 · Dec 21,
-              2026 08:43 CET
+              Read-only mainnet RPC audit · Finalized slot {slot} · {captured}
             </div>
             <h2 id="exposure-heading">Solana Mainnet Quantum Exposure</h2>
             <p className="sim-sub">
-              Off-curve PDAs resist direct Shor forgery, but a protocol is not
-              quantum-safe if its LoaderV3 upgrade authority is still mutable
-              under classical Ed25519 signers, or if its price feeds and
-              cross-chain bridges still verify classical secp256k1/Ed25519
-              signatures. Snapshot audited at 200ms slots (5 slots/sec) with
-              zero writes. We rechecked program metadata at finalized slot{" "}
-              {programs_verified_slot.toLocaleString("en-US")} on{" "}
+              The table shows who can upgrade each program. An off-curve
+              authority alone tells us little about the signers behind it. We
+              checked all {programs.length} program records again at finalized
+              slot {programs_verified_slot.toLocaleString("en-US")} on{" "}
               {programs_verified_at_utc.slice(0, 10)} at{" "}
               {programs_verified_at_utc.slice(11, 16)} UTC.
             </p>
           </div>
           <span className="bench-cluster-pill">
-            30 Programs · Slot 484,121,804
+            {programs.length} Programs · Slot {slot}
           </span>
         </div>
 
@@ -71,7 +74,8 @@ export default function Exposure() {
         <Programs>
           <div>
             <h3 className="exposure-subhead">
-              1. Mainnet LoaderV3 / V2 Upgrade Authority Audit (30 Programs)
+              1. Mainnet LoaderV3 / V2 Upgrade Authority Audit (
+              {programs.length} Programs)
             </h3>
             <p className="exp-sub-note">
               Both Squads v3 and Squads v4 are frozen, giving protocols an
@@ -88,11 +92,11 @@ export default function Exposure() {
               2. Mainnet Oracle &amp; Bridge PQ Gap (0 / 17 PQ on Mainnet)
             </h3>
             <p className="exp-sub-note">
-              0 of 17 tracked global oracle networks use PQ signatures on
-              mainnet today (source: <code>pqtracker.xyz/oracles/</code>, Dec
-              21, 2026). Even if Solana user accounts migrate to ML-DSA-44 or
-              Falcon-512, forged classical price-feed or bridge attestations
-              still drain lending, perps, and bridged pools.
+              On December 21, 2026, <code>pqtracker.xyz/oracles/</code> reported
+              no mainnet PQ signatures across 17 tracked oracle networks. Even
+              if Solana user accounts migrate to ML-DSA-44 or Falcon-512, forged
+              classical price-feed or bridge attestations still drain lending,
+              perps, and bridged pools.
             </p>
           </div>
         </div>
@@ -414,12 +418,10 @@ export default function Exposure() {
         </div>
 
         <p className="replay-footnote">
-          <strong>Audit receipts &amp; caveats:</strong> Read-only Solana
-          mainnet RPC snapshot at finalized slot <code>484,121,804</code>{" "}
-          (2026-12-21 08:43:34 CET, 200ms slot baseline). On-curve
-          classification uses Ed25519 curve decompression on each{" "}
-          <code>ProgramData</code> upgrade authority pubkey. Raw
-          machine-readable JSON:{" "}
+          We read the program records at finalized slot <code>{slot}</code> (
+          {captured}, {slot_time_ms}ms slot baseline). On-curve classification
+          uses Ed25519 curve decompression on each <code>ProgramData</code>{" "}
+          upgrade authority pubkey. Download the program records in{" "}
           <a
             href="./mainnet-exposure.json"
             target="_blank"
