@@ -124,6 +124,10 @@ for (const [path, snapshot] of [
         (p) => !p[group].reviewed && p[group].last_response_at,
       );
       const silent = prs.filter((p) => !p[group].last_response_at);
+      const split = feed.locator(".pr-response-split");
+      await expect(split).toContainText(`${reviews.length} open with review`);
+      await expect(split).toContainText(`${comments.length} comments only`);
+      await expect(split).toContainText(`${silent.length} open with silence`);
       for (const [key, expected] of [
         ["reviewed", reviews],
         ["commented", comments],
@@ -144,7 +148,7 @@ for (const [path, snapshot] of [
           await expect(feed.locator(".empty")).toBeVisible();
       }
       await expect(feed.locator("#pr-age-label")).toHaveText("Days open");
-      await feed.getByRole("button", { name: /^7–29 days/ }).click();
+      await feed.getByRole("button", { name: /^7-29 days/ }).click();
       await expect(rows).toHaveCount(
         silent.filter((p) => p.days_open >= 7 && p.days_open < 30).length,
       );
@@ -166,7 +170,7 @@ test("measures reviewed PRs from the latest response, including later comments",
   await page.goto("/#open-prs");
   const feed = page.locator("#open-prs");
   await feed.locator('button[data-response="reviewed"]').click();
-  await feed.getByRole("button", { name: /^0–1 days/ }).click();
+  await feed.getByRole("button", { name: /^0-1 days/ }).click();
   const recent = pq.open_prs.filter(
     (p) =>
       p.maintainers.reviewed &&
@@ -174,9 +178,13 @@ test("measures reviewed PRs from the latest response, including later comments",
   );
   await expect(feed.locator(".pr-row")).toHaveCount(recent.length);
   for (const p of recent) {
-    await expect(feed.locator(`a[href="${p.url}"] time`)).toHaveAttribute(
+    const row = feed.locator(`a[href="${p.url}"]`);
+    await expect(row).toContainText("since last maintainer response");
+    await expect(row.locator("time")).toHaveAttribute(
       "datetime",
       p.maintainers.last_response_at!,
     );
   }
+  await feed.locator('button[data-response="silent"]').click();
+  await expect(feed.locator(".pr-row").first()).toContainText("silent");
 });

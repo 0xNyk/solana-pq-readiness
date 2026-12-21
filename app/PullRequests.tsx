@@ -15,10 +15,10 @@ type FeedRow = PullRequest & { activity: ReviewActivity };
 
 const ranges = [
   { label: "All ages", min: 0, max: Infinity },
-  { label: "0–1 days", min: 0, max: 2 },
-  { label: "2–6 days", min: 2, max: 7 },
-  { label: "7–29 days", min: 7, max: 30 },
-  { label: "30–89 days", min: 30, max: 90 },
+  { label: "0-1 days", min: 0, max: 2 },
+  { label: "2-6 days", min: 2, max: 7 },
+  { label: "7-29 days", min: 7, max: 30 },
+  { label: "30-89 days", min: 30, max: 90 },
   { label: "90+ days", min: 90, max: Infinity },
 ];
 
@@ -33,13 +33,15 @@ function age(pr: FeedRow) {
     : (pr.activity.days_since_response ?? pr.days_open);
 }
 
-function timing(pr: FeedRow) {
+function timing(pr: FeedRow, everyone: boolean) {
   const days = age(pr);
-  if (pr.status === "MERGED")
-    return `Merged in ${days} ${days === 1 ? "day" : "days"}`;
-  if (pr.status === "CLOSED")
-    return `Closed after ${days} ${days === 1 ? "day" : "days"}`;
-  return `${days} ${days === 1 ? "day" : "days"} ${pr.activity.last_response_at ? "since response" : "open"}`;
+  const unit = days === 1 ? "day" : "days";
+  if (pr.status === "MERGED") return `Merged in ${days} ${unit}`;
+  if (pr.status === "CLOSED") return `Closed after ${days} ${unit}`;
+  if (pr.activity.last_response_at) {
+    return `${days} ${unit} since last ${everyone ? "response" : "maintainer response"}`;
+  }
+  return `${days} ${unit} silent`;
 }
 
 function formatHours(hours: number) {
@@ -100,6 +102,14 @@ export default function PullRequests({
   const scoped = byScope(scope);
   const byResponse = (key: ResponseFilter) =>
     key === "all" ? scoped : scoped.filter((p) => response(p) === key);
+  const reviewedCount = byResponse("reviewed").length;
+  const commentedCount = byResponse("commented").length;
+  const silentCount = byResponse("silent").length;
+  const pct = (count: number) =>
+    scoped.length ? Math.round((count / scoped.length) * 1000) / 10 : 0;
+  const showOpenSplit =
+    (state === "active" || state === "open" || state === "draft") &&
+    scoped.length > 0;
   const matched = byResponse(activity);
   const byAge = (i: number) =>
     matched.filter((p) => age(p) >= ranges[i].min && age(p) < ranges[i].max);
@@ -246,7 +256,7 @@ export default function PullRequests({
             <strong>
               {resolved.length
                 ? `${Math.round((merged.length / resolved.length) * 100)}%`
-                : "—"}
+                : "n/a"}
             </strong>
             <small>
               {merged.length} merged of {resolved.length} resolved
@@ -255,7 +265,7 @@ export default function PullRequests({
           <div>
             <span>Median time to merge</span>
             <strong>
-              {medianHours === null ? "—" : formatHours(medianHours)}
+              {medianHours === null ? "n/a" : formatHours(medianHours)}
             </strong>
             <small>From opening to merge</small>
           </div>
@@ -266,7 +276,7 @@ export default function PullRequests({
                 ? mergedPoints > 0
                   ? `+${mergedPoints}`
                   : mergedPoints
-                : "—"}
+                : "n/a"}
             </strong>
             <small>
               {measuredMerged} of {merged.length} merged PRs measured
@@ -281,7 +291,7 @@ export default function PullRequests({
                 ? pendingPoints > 0
                   ? `+${pendingPoints}`
                   : pendingPoints
-                : "—"}
+                : "n/a"}
             </strong>
             <small>
               {measuredActive} of {prs.length} active PRs measured
@@ -341,6 +351,50 @@ export default function PullRequests({
             ))}
           </div>
         </div>
+        {showOpenSplit && (
+          <div
+            className="pr-response-split"
+            aria-label="Open pull request review versus silence split"
+          >
+            <div className="pr-split-labels">
+              <span className="pr-split-item is-reviewed">
+                <span className="pr-split-dot" aria-hidden="true" />
+                <strong>{reviewedCount}</strong> open with review (
+                {pct(reviewedCount)}%)
+              </span>
+              <span className="pr-split-item is-commented">
+                <span className="pr-split-dot" aria-hidden="true" />
+                <strong>{commentedCount}</strong> comments only (
+                {pct(commentedCount)}%)
+              </span>
+              <span className="pr-split-item is-silent">
+                <span className="pr-split-dot" aria-hidden="true" />
+                <strong>{silentCount}</strong> open with silence (
+                {pct(silentCount)}%)
+              </span>
+            </div>
+            <div className="pr-split-bar" aria-hidden="true">
+              {reviewedCount > 0 && (
+                <span
+                  className="pr-split-seg is-reviewed"
+                  style={{ width: `${(reviewedCount / scoped.length) * 100}%` }}
+                />
+              )}
+              {commentedCount > 0 && (
+                <span
+                  className="pr-split-seg is-commented"
+                  style={{ width: `${(commentedCount / scoped.length) * 100}%` }}
+                />
+              )}
+              {silentCount > 0 && (
+                <span
+                  className="pr-split-seg is-silent"
+                  style={{ width: `${(silentCount / scoped.length) * 100}%` }}
+                />
+              )}
+            </div>
+          </div>
+        )}
         <div className="pr-responses" role="group" aria-label="Response status">
           {(Object.keys(responses) as ResponseFilter[]).map((key) => (
             <button
@@ -470,7 +524,7 @@ export default function PullRequests({
                       </span>
                     )}
                   <span>
-                    {timing(p)} ·{" "}
+                    {timing(p, everyone)} ·{" "}
                     <time
                       dateTime={
                         p.closed_at ??

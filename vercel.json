@@ -32,6 +32,23 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/(data|constellation).json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Accept, Cache-Control"
+        }
+      ]
     }
   ]
 }
