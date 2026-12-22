@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "scripts": {
+    "edgenet": "tsc -p scripts/edgenet-tsconfig.json && node node_modules/.cache/edgenet/scripts/edgenet-cli.js",
     "dev": "next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",

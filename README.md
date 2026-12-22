@@ -49,6 +49,22 @@ pnpm test
 
 The test command runs the offline audit checks, builds the site and runs Chromium against the export. To preview that build, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
 
+### Edgenet validator compatibility
+
+Run `pnpm -s edgenet --expect baseline` before an upgrade and save the JSON report. After the rollout, run the stricter check.
+
+```sh
+pnpm -s edgenet --expect upgraded
+```
+
+The check compares five finalized [Edgenet](https://edgenet.solana.com/) transactions with the RPC format proposed in [Agave block-production #131](https://github.com/anza-xyz/agave-block-production/pull/131) at `6f54b24`. It covers a single ML-DSA-44 signer, mixed signers, an 8,192-byte transaction, a second transaction in a block and a legacy transfer. It checks wire signatures, fees, address history and the base64, JSON and parsed JSON responses. The upgrade also requires ordered block IDs, transaction IDs and structured v2 signatures.
+
+With no flags, `pnpm -s edgenet` accepts either consistent format. Read `observed` in the report. Mixed formats, missing receipts and RPC errors fail the check. If the genesis hash changes or history expires, verify the cluster and refresh the fixtures before drawing conclusions.
+
+To replay the same responses through Kit, append `--kit /path/to/kit/packages/kit/dist/index.node.cjs`. Use a trusted local build of [Kit with TxV2 support](https://github.com/anza-xyz/kit/pull/2298). To include Kit in the offline replay, run `EDGENET_TEST_KIT=/path/to/kit/packages/kit/dist/index.node.cjs pnpm test`. Both commands load that file as code.
+
+The probe only reads public data. It requires no wallet and cannot establish whether a new transaction would land. `pnpm test` replays the captured wires in `tests/fixtures/edgenet/wires.json` offline with modeled RPC responses.
+
 ## Data and reports
 
 The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commits and any repositories whose branch tips we could not verify.

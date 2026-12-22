@@ -66,7 +66,7 @@ export interface SolanaSignTypedTransactionOutput {
   readonly signedTransaction: Uint8Array;
   /** Typed signature produced by the requested account. */
   readonly signature: TypedSignatureEnvelope;
-  /** BLAKE3 transaction ID (32 bytes, SIMD-0763). */
+  /** Edgenet transaction ID (32-byte domain-separated BLAKE3 message hash). */
   readonly txid: Uint8Array;
 }
 
