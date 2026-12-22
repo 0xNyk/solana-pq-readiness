@@ -1,5 +1,15 @@
 # Readiness refresh, December 22, 2026
 
+At 00:44 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. All 76 available branch tips matched the 00:24 scan. GitHub returned 404 for Switchboard, so both scans used its last verified commit, `2121341f`.
+
+The [PQ dashboard](https://pq.vardek.xyz/#open-prs) now tracks [Surfpool #1052](https://github.com/solana-foundation/surfpool/pull/1052). It fixes how `getRecentPrioritizationFees` reads V1 transaction fees. The proposed merge raises Surfpool’s PQ score from 80 to 100 and leaves its Constellation score at 30. Open PRs contribute zero points to the published averages.
+
+The PQ feed has 84 active PRs out of 99 tracked. [Constellation](https://pq.vardek.xyz/constellation/#open-prs) has 24 active out of 28. Both counts include drafts.
+
+We verified all 30 [mainnet program records](public/mainnet-exposure.json) at finalized slot 484,404,491, checked 12 archived Edgenet transactions and validated the [saved replay](replay/report.md) against its original sample of 1,000 transactions.
+
+### Earlier refresh at 00:24 UTC
+
 At 00:24 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. No repository changed score.
 
 We verified 76 branch tips. Two advanced since the December 21 scan at 23:52 UTC.
