@@ -575,6 +575,11 @@ export default function PullRequests({
                 : "Longest wait first"}
           </span>
         </div>
+        {visible.length > 0 && (
+          <a className="skip-results" href="#after-prs">
+            Skip pull request results
+          </a>
+        )}
         <div
           className="pr-feed-list"
           id="pr-feed-list"
@@ -661,6 +666,11 @@ export default function PullRequests({
             </a>
           ))}
         </div>
+        {visible.length > 0 && (
+          <a className="pr-return" id="after-prs" href="#open-prs">
+            Back to PR filters ↑
+          </a>
+        )}
       </div>
     </section>
   );

@@ -246,12 +246,11 @@ export default function RatumFeed() {
       <div className="replay-head">
         <div>
           <div className="sim-eyebrow">
-            Live Mainnet Deployed-ELF Layer · ratum.xyz · Auto-synced every{" "}
-            {data ? data.autoSyncInterval : "6h"}
+            Ratum · Updated every {data ? data.autoSyncInterval : "6h"}
           </div>
           <h2 id="ratum-heading">Mainnet Deployed-ELF Readiness</h2>
           <p className="sim-sub">
-            pq.vardek.xyz tracks merged source-level repository readiness.{" "}
+            The index checks source code.{" "}
             <a
               href={RATUM_SITE_URL}
               target="_blank"
@@ -269,9 +268,9 @@ export default function RatumFeed() {
             >
               @JoeStrangeQ
             </a>
-            ) complements that by scanning live deployed Solana Mainnet ELF
-            bytecode for upgrade authority keys, sBPF v3, OtterSec verification,
-            and 0-5 PQC readiness.
+            ) scans deployed Solana programs for upgrade authority keys, sBPF v3
+            and OtterSec verification. It scores readiness on a separate scale
+            from 0 to 5.
           </p>
         </div>
 

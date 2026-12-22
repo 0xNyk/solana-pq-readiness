@@ -1,18 +1,3 @@
-:root {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --surface-2: #192235;
-  --border: #26324a;
-  --text: #e6edf7;
-  --muted: #93a4c3;
-  --accent: #38d9a9;
-  --accent-2: #60a5fa;
-  --warn: #f59e0b;
-  --danger: #f87171;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -31,7 +16,7 @@ body {
   padding: 28px 20px 64px;
 }
 
-header {
+.workbench-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -255,6 +240,7 @@ label.toggle {
 
 /* Vardek design system alignment */
 :root {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --bg: #030303;
   --surface: #0a0a0b;
   --surface-2: #111113;
@@ -280,33 +266,21 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.topnav {
+.workbench-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 14px;
 }
-.topnav a {
+.workbench-links a {
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-weight: 600;
+  min-height: 44px;
 }
-.topnav a:hover {
-  text-decoration: none;
-  border-color: rgba(102, 239, 191, 0.5);
-  background: rgba(102, 239, 191, 0.06);
-}
-.topnav .nav-gh {
-  color: var(--muted);
-  font-weight: 400;
+.wrap > .subtitle {
+  margin-bottom: 18px;
 }
 h1 {
   letter-spacing: -0.02em;
@@ -351,7 +325,7 @@ h1 {
   border: 1px solid rgba(124, 183, 255, 0.25);
   border-radius: 999px;
   padding: 2px 9px;
-  white-space: nowrap;
+  max-width: 100%;
 }
 .actions {
   display: flex;
@@ -361,7 +335,7 @@ h1 {
 }
 button {
   font: 600 13px var(--sans);
-  height: 36px;
+  height: auto;
   padding: 0 16px;
   border-radius: 9px;
   border: 1px solid rgba(102, 239, 191, 0.5);
@@ -526,13 +500,10 @@ pre.code:empty {
   overflow-wrap: anywhere;
 }
 button,
-.toggle,
-.topnav a {
+.toggle {
   min-height: 44px;
 }
-.topnav {
-  flex-wrap: wrap;
-}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
