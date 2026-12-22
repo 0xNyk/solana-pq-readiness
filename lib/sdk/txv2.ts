@@ -95,7 +95,7 @@ export function bytesToHex(bytes: Uint8Array): string {
 
 /**
  * Serializes a SIMD-0759 V2 message starting with V2_PREFIX (0x82).
- * This exact byte slice is what signers sign and what BLAKE3 hashes for txid.
+ * Signers sign these bytes. The Edgenet lookup ID also includes a domain prefix.
  */
 export function serializeMessageV2(message: MessageV2): Uint8Array {
   if (message.lifetimeSpecifier.length !== 32) {
@@ -444,13 +444,17 @@ export function deserializeTypedSignature(
   );
 }
 
-/**
- * Computes the SIMD-0763 / V2 transaction ID: BLAKE3(serializedMessageV2).
- */
+const TRANSACTION_ID_DOMAIN = new TextEncoder().encode("solana-tx-message-v1");
+
+/** Match the domain-separated message hash used by Edgenet and experimental Kit. */
 export function computeTransactionV2Id(
   serializedMessageV2: Uint8Array,
 ): Uint8Array {
-  return blake3(serializedMessageV2);
+  return blake3
+    .create({})
+    .update(TRANSACTION_ID_DOMAIN)
+    .update(serializedMessageV2)
+    .digest();
 }
 
 /**
