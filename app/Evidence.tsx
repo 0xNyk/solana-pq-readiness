@@ -1,4 +1,5 @@
 import { checksFor, type IndexKind, type Repository } from "../lib/audit";
+import { receiptFor } from "../lib/receipts";
 const states: Record<string, [string, string]> = {
   PASS: ["Pass", "✓"],
   PARTIAL: ["Partial", "−"],
@@ -16,6 +17,23 @@ export function Badge({ status, label }: { status: string; label?: string }) {
     >
       {symbol}
     </span>
+  );
+}
+
+function ReceiptNote({ repo }: { repo: string }) {
+  const receipt = receiptFor(repo);
+  if (!receipt) return null;
+  return (
+    <div className="receipt-callout">
+      <p>{receipt.summary}</p>
+      <p className="receipt-callout-links">
+        {receipt.links.map((link) => (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </p>
+    </div>
   );
 }
 
@@ -54,6 +72,7 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
+      {kind === "pq" && <ReceiptNote repo={repo.repo} />}
       {checksFor(kind).map(({ key, label }) => {
         const c = repo.checks[key];
         return (

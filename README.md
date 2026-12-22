@@ -56,6 +56,7 @@ The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commit
 - [data/scoreboard.json](data/scoreboard.json) supplies the index, PR feed and public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
 - [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/](replay/) contains the separate Python replay study and its results. [public/mainnet-exposure.json](public/mainnet-exposure.json) supplies the program table. The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
+- The Dec 22, 2026 receipts record four primary-source benchmarks: Jito bundle breakage, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor fanout, and Quantumglow STARK aggregation. Measured results and modeled results are labeled separately. They do not change repository scores. Jito-Solana, Firedancer, Squads v4, and both Agave rows link to the matching receipt.
 
 ### Contribution history
 

@@ -28,6 +28,10 @@ The PQ feed has 84 active PRs out of 99 tracked. [Constellation](https://pq.vard
 
 We verified all 30 [mainnet program records](public/mainnet-exposure.json) at finalized slot 484,404,491, checked 12 archived Edgenet transactions and validated the [saved replay](replay/report.md) against its original sample of 1,000 transactions.
 
+### Benchmark receipts
+
+Four Dec 22, 2026 primary-source receipts are on the index: Jito bundles at `4e860363`, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor at `f37f01eb`, and Quantumglow STARK aggregation. Measured figures and modeled figures are labeled separately. The 75.3 average is unchanged.
+
 ### Earlier refresh at 00:24 UTC
 
 At 00:24 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. No repository changed score.
