@@ -6124,6 +6124,68 @@
       }
     },
     {
+      "repo": "solana-program/pq-key-registry",
+      "number": 79,
+      "title": "interface, docs: add verify_key_compact and use compact proofs in spend format",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "head_sha": "1c41994c561093cd60d453404ab83c3bb9e7bd4f",
+      "merge_sha": "3819db3f52029f41fc9bc79ad148693e9a1e1aff",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-22T02:30:43Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/79",
+      "days_open": 0,
+      "impact_reason": "Base differs from the scan"
+    },
+    {
+      "repo": "blueshift-gg/starkraft",
+      "number": 7,
+      "title": "program: enforce streaming mode and chain exhaustion in Finalize",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "447769e3bcf8faa72374bd6f17f6032a1df48454",
+      "head_sha": "9f40a30e00f4eb8ca40518001c34c6052b312122",
+      "merge_sha": "847b28829c20f6bc02fa1539fe3eba53223879e5",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-22T02:58:45Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/blueshift-gg/starkraft/pull/7",
+      "days_open": 0,
+      "impact_reason": "Outside the scored repositories"
+    },
+    {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "number": 376,
       "title": "fix(web3js): allow PDA destinations for public SPL transfers",
