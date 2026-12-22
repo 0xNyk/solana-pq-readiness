@@ -440,6 +440,6 @@
       "starkraft": "Rescues dormant, cold, or unmigrated Ed25519 wallets that kept their 32 B seed (does NOT rescue raw scalar-only keys without a seed)"
     }
   ],
-  "programs_verified_at_utc": "2026-12-22T00:43:23Z",
-  "programs_verified_slot": 484404491
+  "programs_verified_at_utc": "2026-12-22T00:55:53Z",
+  "programs_verified_slot": 484407955
 }

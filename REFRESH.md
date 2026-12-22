@@ -1,5 +1,25 @@
 # Readiness refresh, December 22, 2026
 
+At 00:57 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. We verified 76 branch tips. Each matched the 00:44 scan. Both scans used Switchboard’s last verified commit, `2121341f`, because GitHub returned 404.
+
+Four SIMD PRs closed. Their discussions remain open for feedback. Active counts include drafts.
+
+| Dashboard | Active | Merged | Closed without merging |
+| --- | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 80 | 6 | 13 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 24 | 2 | 2 |
+
+| Closed PR | Discussion |
+| --- | --- |
+| [#781](https://github.com/solana-foundation/solana-improvement-documents/pull/781) | [PQ witness separation and byte-weighted fees](https://github.com/solana-foundation/solana-improvement-documents/discussions/785) |
+| [#782](https://github.com/solana-foundation/solana-improvement-documents/pull/782) | [Q-Day cutover and recovery](https://github.com/solana-foundation/solana-improvement-documents/discussions/786) |
+| [#784](https://github.com/solana-foundation/solana-improvement-documents/pull/784) | [Transaction size limit](https://github.com/solana-foundation/solana-improvement-documents/discussions/787) |
+| [#788](https://github.com/solana-foundation/solana-improvement-documents/pull/788) | [SHAKE256 syscall](https://github.com/solana-foundation/solana-improvement-documents/discussions/789) |
+
+We verified 30 [mainnet program records](public/mainnet-exposure.json) at finalized slot 484,407,955, checked 12 archived Edgenet transactions and validated the [saved replay](replay/report.md) against its original sample of 1,000 transactions.
+
+### Earlier refresh at 00:44 UTC
+
 At 00:44 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. All 76 available branch tips matched the 00:24 scan. GitHub returned 404 for Switchboard, so both scans used its last verified commit, `2121341f`.
 
 The [PQ dashboard](https://pq.vardek.xyz/#open-prs) now tracks [Surfpool #1052](https://github.com/solana-foundation/surfpool/pull/1052). It fixes how `getRecentPrioritizationFees` reads V1 transaction fees. The proposed merge raises Surfpool’s PQ score from 80 to 100 and leaves its Constellation score at 30. Open PRs contribute zero points to the published averages.

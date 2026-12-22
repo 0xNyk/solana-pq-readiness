@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:44:39Z",
+  "generated_at": "2026-12-22T00:57:20Z",
   "audit_date": "Dec 22, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -6124,37 +6124,6 @@
       }
     },
     {
-      "repo": "solana-foundation/solana-improvement-documents",
-      "number": 788,
-      "title": "SIMD-0788: SHAKE256 Syscall",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "4197d41dd8c1b208cdcedf227f5db884e097d567",
-      "head_sha": "bd973e13f9f87e0889b1203cf55b85f39518e896",
-      "merge_sha": "5c84a8d840e2c9fab71278ce02fc11a701179d82",
-      "scope": "SIMDs",
-      "created_at": "2026-12-21T08:03:20Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/788",
-      "days_open": 1,
-      "impact_reason": "Outside the scored repositories"
-    },
-    {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "number": 376,
       "title": "fix(web3js): allow PDA destinations for public SPL transfers",
@@ -6261,37 +6230,6 @@
         "before": 60,
         "after": 70
       }
-    },
-    {
-      "repo": "solana-foundation/solana-improvement-documents",
-      "number": 782,
-      "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
-      "head_sha": "f529aa30dc96f338bf8ba5451e1cefaa339bdab0",
-      "merge_sha": "d7d0649d49949d6935df3b9159ccffc18e22b176",
-      "scope": "SIMDs",
-      "created_at": "2026-12-20T04:06:41Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782",
-      "days_open": 2,
-      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "raydium-io/raydium-sdk-V2",
@@ -8323,68 +8261,6 @@
       }
     },
     {
-      "repo": "solana-foundation/solana-improvement-documents",
-      "number": 784,
-      "title": "SIMD-0784: Increase TxV1/TxV2 Size Limit to 12288 Bytes",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
-      "head_sha": "10cc08de631b77509563b59044bed2d4aee43403",
-      "merge_sha": "d184ea843d067d24a89aeec76851fa2f66230b0a",
-      "scope": "SIMDs",
-      "created_at": "2026-12-20T16:35:25Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/784",
-      "days_open": 2,
-      "impact_reason": "Outside the scored repositories"
-    },
-    {
-      "repo": "solana-foundation/solana-improvement-documents",
-      "number": 781,
-      "title": "SIMD-0781: PQ Witness Separation and Byte-Weighted Fees",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
-      "head_sha": "a581f283cb9593aca26ec1dc51bb6d53e6206ea3",
-      "merge_sha": "2cfaf5dced5448dc1c1c590e0e62b9d2f047c51b",
-      "scope": "SIMDs",
-      "created_at": "2026-12-20T04:06:13Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-20",
-      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781",
-      "days_open": 2,
-      "impact_reason": "Outside the scored repositories"
-    },
-    {
       "repo": "solana-program/token-2022",
       "number": 1710,
       "title": "fix(js-legacy): accept allowOwnerOffCurve in createAccount, createWrappedNativeAccount, and recoverNested",
@@ -8916,6 +8792,130 @@
     }
   ],
   "closed_prs": [
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 788,
+      "title": "SIMD-0788: SHAKE256 Syscall",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T00:55:11Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "4197d41dd8c1b208cdcedf227f5db884e097d567",
+      "head_sha": "bd973e13f9f87e0889b1203cf55b85f39518e896",
+      "merge_sha": null,
+      "scope": "SIMDs",
+      "created_at": "2026-12-21T08:03:20Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/788",
+      "days_open": 1,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 784,
+      "title": "SIMD-0784: Increase TxV1/TxV2 Size Limit to 12288 Bytes",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T00:55:07Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "10cc08de631b77509563b59044bed2d4aee43403",
+      "merge_sha": null,
+      "scope": "SIMDs",
+      "created_at": "2026-12-20T16:35:25Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/784",
+      "days_open": 2,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 782,
+      "title": "SIMD-0782: Q-Day Cutover and Two-Stage Recovery Verify",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T00:55:04Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "f529aa30dc96f338bf8ba5451e1cefaa339bdab0",
+      "merge_sha": null,
+      "scope": "SIMDs",
+      "created_at": "2026-12-20T04:06:41Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/782",
+      "days_open": 2,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 781,
+      "title": "SIMD-0781: PQ Witness Separation and Byte-Weighted Fees",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T00:55:01Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a00e2e24029c81a2383fc142fb374971e25886be",
+      "head_sha": "a581f283cb9593aca26ec1dc51bb6d53e6206ea3",
+      "merge_sha": null,
+      "scope": "SIMDs",
+      "created_at": "2026-12-20T04:06:13Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/781",
+      "days_open": 2,
+      "impact_reason": "Closed without merging"
+    },
     {
       "repo": "anza-xyz/agave-block-production",
       "number": 106,
