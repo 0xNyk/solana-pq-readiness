@@ -479,6 +479,42 @@ def has_other_size_use(code):
     return bool(re.search(r"\bMAX_TRANSACTION_SIZE\b", remaining))
 
 
+_OFFCHAIN_LIMIT = re.compile(r"\bconst\s+MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES\s*=\s*1232\s*;")
+_JS_LEGACY_LIMIT = re.compile(r"\bexport\s+const\s+LEGACY_TRANSACTION_SIZE_LIMIT\s*=\s*1232\s*;")
+_JS_VERSION_LIMIT = re.compile(r"\bexport\s+const\s+V1_TRANSACTION_SIZE_LIMIT\s*=\s*(4096|8192)\s*;")
+_JS_SIZE_SWITCH = re.compile(
+    r"function getTransactionSizeLimit\(transaction: Transaction\): number \{ "
+    r"const VERSION_FLAG_MASK = 0b10000000; const VERSION_NUMBER_MASK = 0b01111111; "
+    r"const firstByte = transaction\.messageBytes\[0\]; "
+    r"(?:const isVersionOne = \(firstByte & VERSION_FLAG_MASK\) !== 0 && "
+    r"\(firstByte & VERSION_NUMBER_MASK\) === 1; return isVersionOne"
+    r"|const version = firstByte & VERSION_NUMBER_MASK; "
+    r"const usesV1SizeLimit = \(firstByte & VERSION_FLAG_MASK\) !== 0 && "
+    r"\(version === 1 \|\| (?P<v2>version === 2)\); return usesV1SizeLimit)"
+    r" \? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT; \}"
+)
+_JS_MESSAGE_SWITCH = re.compile(
+    r"return transactionMessage\.version === 1(?: \|\| (?P<v2>transactionMessage\.version === 2))? "
+    r"\? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
+)
+
+
+def js_size_use(code):
+    """Recognize the two version selectors, leaving aliases and unguarded uses visible."""
+    compact = " ".join(code.split())
+    remaining = _JS_LEGACY_LIMIT.sub("", compact)
+    remaining = remaining.replace("import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from ;", "")
+    selector = _JS_SIZE_SWITCH.search(remaining)
+    if selector and "getTransactionSizeLimit(transaction)" in remaining:
+        remaining = _JS_SIZE_SWITCH.sub("", remaining, count=1)
+    else:
+        selector = None
+    message = _JS_MESSAGE_SWITCH.search(remaining)
+    if message:
+        remaining = _JS_MESSAGE_SWITCH.sub("", remaining, count=1)
+    return selector, message, "LEGACY_TRANSACTION_SIZE_LIMIT" in remaining
+
+
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
     sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir)
@@ -500,6 +536,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_hardcaps = []
     size_switches = {}
     other_size_use = False
+    js_limits = {}
+    js_v1_only = set()
+    js_switches = {}
+    other_js_size_use = False
     wire_txv2_support = []
 
     crypto_hard_ed25519 = []
@@ -628,6 +668,22 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             code_lines = code.split("\n")
             if "__typetests__" not in full_path.parts:
                 kit_config = set(kit_config_lines(code))
+                if "LEGACY_TRANSACTION_SIZE_LIMIT" in code:
+                    folder = Path(rel).parent
+                    limit = _JS_VERSION_LIMIT.search(code)
+                    if limit and _JS_LEGACY_LIMIT.search(code):
+                        lno = code.count("\n", 0, limit.start(1)) + 1
+                        js_limits[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
+                        if limit[1] != "8192":
+                            js_v1_only.add(folder)
+                    switch, message, unknown = js_size_use(code)
+                    other_js_size_use |= unknown
+                    if any(m and not m["v2"] for m in (switch, message)):
+                        js_v1_only.add(folder)
+                    if switch:
+                        branch = re.search(r"\?\s*(V1_TRANSACTION_SIZE_LIMIT)\s*:\s*LEGACY_TRANSACTION_SIZE_LIMIT", code)
+                        lno = code.count("\n", 0, branch.start(1)) + 1
+                        js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
         elif full_path.suffix == ".rs" and (
             "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
             or re_cb_call.search(text) or re_txv2_cfg.search(text)
@@ -657,12 +713,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 continue
 
             wire_line = code_lines[i]
+            if is_js and "1232" in wire_line and "offchain-messages" in Path(rel).parts:
+                wire_line = _OFFCHAIN_LIMIT.sub("", wire_line)
             if re_wire_1232.search(wire_line):
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
                     fallback = None
                     if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
                         if not re_wire_1232.search(_RUST_LEGACY_LIMIT.sub("", wire_line)):
                             fallback = rust_source_root(rel)
+                    elif is_js and _JS_LEGACY_LIMIT.search(wire_line):
+                        if not re_wire_1232.search(_JS_LEGACY_LIMIT.sub("", wire_line)):
+                            fallback = ("js", Path(rel).parent)
                     wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
             if len(wire_txv2_support) < 3 and re_wire_txv2.search(wire_line):
                 wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
@@ -749,11 +810,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         }
 
     # Check 2: wire_limit
-    wire_hardcaps = [
-        evidence for crate, evidence in wire_hardcaps
-        if other_size_use or crate not in size_switches
-    ]
+    js_switches = {folder: ev for folder, ev in js_switches.items() if folder in js_limits}
+    guarded = set() if other_size_use else set(size_switches)
+    if not other_js_size_use:
+        guarded.update(("js", folder) for folder in js_switches)
+    wire_hardcaps = [evidence for scope, evidence in wire_hardcaps if scope not in guarded]
     wire_txv2_support = list(size_switches.values()) + wire_txv2_support
+    wire_txv2_support.extend(js_switches.values())
+    incomplete = next((f for f in js_switches if f in js_v1_only), None)
     if is_validator_runtime and wire_txv2_support:
         checks["wire_limit"] = {
             "status": "PASS",
@@ -764,6 +828,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             ),
             "fix": "",
             "evidence": wire_txv2_support[:2],
+        }
+    elif incomplete is not None and not wire_hardcaps:
+        checks["wire_limit"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
+            "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
+            "evidence": [js_switches[incomplete], js_limits[incomplete]],
         }
     elif wire_txv2_support and not wire_hardcaps:
         checks["wire_limit"] = {

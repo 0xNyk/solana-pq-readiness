@@ -1,5 +1,9 @@
 # Readiness refresh, December 22, 2026
 
+## Kit wire size correction
+
+Replaying the same 77 commits raised the PQ score from 75.3 to 75.5. Only Kit changed, from 60 to 70. Its [size check](https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size.ts#L56-L63) gives v1 transactions [4,096 bytes](https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L29). That earns partial credit. The scanned commit lacks an 8,192-byte v2 path. The scanner also excludes the separate hardware wallet limit for off-chain messages.
+
 ## Starkraft and wallet recovery
 
 The [Starkraft listing](https://pq.vardek.xyz/#starkraft) tracks [PR #7](https://github.com/blueshift-gg/starkraft/pull/7) at [`4042f62`](https://github.com/blueshift-gg/starkraft/pull/7/commits/4042f6211e54694ebf2adc31f73a77b2d6b95b42). The new test checks that verification rejects trailing data when a proof ends exactly at a window boundary. Starkraft is an unscored prototype. Recording a migration does not move funds.
@@ -8,8 +12,8 @@ The [recovery comparison](https://pq.vardek.xyz/#wallet-recovery) now reflects t
 
 | Dashboard | Score | Active | Merged | Closed without merging |
 | --- | ---: | ---: | ---: | ---: |
-| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.3 | 81 | 7 | 13 |
-| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 24 | 2 | 2 |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.5 | 86 | 8 | 15 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 23 | 2 | 3 |
 
 ## Earlier refresh at 03:06 UTC
 

@@ -377,6 +377,81 @@ fn log() { println!("old 1232-byte cap"); }
         self.assertEqual(check["points"], 0)
         self.assertEqual(check["evidence"][0]["line"], 9)
 
+    JS_LIMITS = {
+        "client/src/transaction-size-limits.ts": """
+            export const LEGACY_TRANSACTION_SIZE_LIMIT = 1232;
+            export const V1_TRANSACTION_SIZE_LIMIT = 4096;
+        """,
+        "client/src/transaction-size.ts": """
+            import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from './transaction-size-limits';
+            export function getTransactionSizeLimit(transaction: Transaction): number {
+                const VERSION_FLAG_MASK = 0b10000000;
+                const VERSION_NUMBER_MASK = 0b01111111;
+                const firstByte = transaction.messageBytes[0];
+                const isVersionOne = (firstByte & VERSION_FLAG_MASK) !== 0 && (firstByte & VERSION_NUMBER_MASK) === 1;
+                return isVersionOne ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;
+            }
+            const sizeLimit = getTransactionSizeLimit(transaction);
+        """,
+        "client/src/transaction-message-size.ts": """
+            import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from './transaction-size-limits';
+            export function getTransactionMessageSizeLimit(transactionMessage: TransactionMessage) {
+                return transactionMessage.version === 1 ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;
+            }
+            const sizeLimit = getTransactionMessageSizeLimit(transactionMessage);
+        """,
+    }
+
+    def test_js_versioned_limit_requires_v2_and_8192_for_full_credit(self):
+        check = self.score_fixture(self.JS_LIMITS)["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 10)
+        self.assertIn("V1_TRANSACTION_SIZE_LIMIT", check["evidence"][0]["snippet"])
+        self.assertIn("4096", check["evidence"][1]["snippet"])
+        self.assertNotIn("unconditional", check["summary"])
+        v2 = {path: source.replace("4096", "8192")
+              .replace("transactionMessage.version === 1", "transactionMessage.version === 1 || transactionMessage.version === 2")
+              .replace("const isVersionOne", "const version = firstByte & VERSION_NUMBER_MASK; const usesV1SizeLimit")
+              .replace("(firstByte & VERSION_NUMBER_MASK) === 1", "(version === 1 || version === 2)")
+              .replace("return isVersionOne ?", "return usesV1SizeLimit\n  ?")
+              for path, source in self.JS_LIMITS.items()}
+        self.assertEqual(self.score_fixture(v2)["checks"]["wire_limit"]["points"], 20)
+        for path, original in self.JS_LIMITS.items():
+            with self.subTest(path=path):
+                result = self.score_fixture({**v2, path: original})
+                self.assertEqual(result["checks"]["wire_limit"]["points"], 10)
+
+    def test_js_legacy_limit_requires_real_same_package_dispatch(self):
+        path = "client/src/transaction-size.ts"
+        for source in (
+            "/*" + self.JS_LIMITS[path] + "*/",
+            self.JS_LIMITS[path].replace("(firstByte & VERSION_FLAG_MASK) !== 0 && ", ""),
+            self.JS_LIMITS[path].replace("getTransactionSizeLimit(transaction);", "123;"),
+        ):
+            with self.subTest(source=source):
+                files = {**self.JS_LIMITS, path: source}
+                self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 0)
+        for extra in (
+            "const MAX_TX_SIZE = 1232;",
+            "const reject = size > LEGACY_TRANSACTION_SIZE_LIMIT;",
+            "import { LEGACY_TRANSACTION_SIZE_LIMIT as limit } from 'client';",
+            "export const LEGACY_TRANSACTION_SIZE_LIMIT = 1232;",
+        ):
+            with self.subTest(extra=extra):
+                files = {**self.JS_LIMITS, "other/src/check.ts": extra}
+                check = self.score_fixture(files)["checks"]["wire_limit"]
+                self.assertIn("1232", check["evidence"][0]["snippet"])
+
+    def test_offchain_wallet_limit_does_not_hide_transaction_caps(self):
+        declaration = "const MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES = 1232;"
+        path = "packages/offchain-messages/src/message-v0.ts"
+        check = self.score_fixture({path: declaration})["checks"]["wire_limit"]
+        self.assertEqual(check["evidence"], [])
+        for files in (
+            {path: declaration + " const MAX_TX_SIZE = 1232;"},
+            {"src/transaction.ts": declaration},
+        ):
+            self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 0)
+
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):
             with self.subTest(suffix=suffix):

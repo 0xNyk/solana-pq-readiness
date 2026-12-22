@@ -3,7 +3,7 @@
   "audit_date": "Dec 22, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
-  "avg_score": 75.3,
+  "avg_score": 75.5,
   "grade_counts": {
     "READY": 42,
     "PARTIAL": 28,
@@ -19,10 +19,10 @@
       "non_pass_pct": 19.5
     },
     "wire_limit": {
-      "fail_count": 11,
-      "partial_count": 0,
+      "fail_count": 10,
+      "partial_count": 1,
       "pass_count": 66,
-      "fail_pct": 14.3,
+      "fail_pct": 13.0,
       "non_pass_pct": 14.3
     },
     "crypto_assumptions": {
@@ -2939,6 +2939,84 @@
       }
     },
     {
+      "name": "Anza Kit (@solana/kit)",
+      "repo": "anza-xyz/kit",
+      "url": "https://github.com/anza-xyz/kit",
+      "category": "Core SDKs & Frameworks",
+      "stars": 707,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "f905808ae3f546c877caf2b45e64d915356cba04",
+      "short_sha": "f905808a",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 904,
+      "score": 70,
+      "grade": "PARTIAL",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
+          "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
+          "evidence": [
+            {
+              "file": "packages/transactions/src/transaction-size.ts",
+              "line": 63,
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size.ts#L63",
+              "snippet": "return isVersionOne ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
+            },
+            {
+              "file": "packages/transactions/src/transaction-size-limits.ts",
+              "line": 29,
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L29",
+              "snippet": "export const V1_TRANSACTION_SIZE_LIMIT = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/keys/src/signatures.ts",
+              "line": 67,
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L67",
+              "snippet": "putativeSignature.length < 64 ||"
+            },
+            {
+              "file": "packages/keys/src/signatures.ts",
+              "line": 145,
+              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L145",
+              "snippet": "putativeSignature.length < 64 ||"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+          "fix": "",
+          "evidence": []
+        }
+      }
+    },
+    {
       "name": "Raydium CLMM",
       "repo": "raydium-io/raydium-clmm",
       "url": "https://github.com/raydium-io/raydium-clmm",
@@ -4005,84 +4083,6 @@
           "points": 10,
           "summary": "No @solana/kit or ML-DSA dependency detected yet.",
           "fix": "Adopt @solana/kit or web3.js v4 with TxV2 support.",
-          "evidence": []
-        }
-      }
-    },
-    {
-      "name": "Anza Kit (@solana/kit)",
-      "repo": "anza-xyz/kit",
-      "url": "https://github.com/anza-xyz/kit",
-      "category": "Core SDKs & Frameworks",
-      "stars": 707,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "f905808ae3f546c877caf2b45e64d915356cba04",
-      "short_sha": "f905808a",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 904,
-      "score": 60,
-      "grade": "PARTIAL",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "packages/offchain-messages/src/message-v0.ts",
-              "line": 16,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/offchain-messages/src/message-v0.ts#L16",
-              "snippet": "const MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES = 1232;"
-            },
-            {
-              "file": "packages/transactions/src/transaction-size-limits.ts",
-              "line": 14,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L14",
-              "snippet": "export const LEGACY_TRANSACTION_SIZE_LIMIT = 1232;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "packages/keys/src/signatures.ts",
-              "line": 67,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L67",
-              "snippet": "putativeSignature.length < 64 ||"
-            },
-            {
-              "file": "packages/keys/src/signatures.ts",
-              "line": 145,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L145",
-              "snippet": "putativeSignature.length < 64 ||"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
-          "fix": "",
           "evidence": []
         }
       }
