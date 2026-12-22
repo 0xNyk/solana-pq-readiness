@@ -6,6 +6,7 @@ import {
   slot_time_ms,
   programs_verified_at_utc,
   programs_verified_slot,
+  recovery_comparison,
 } from "../../public/mainnet-exposure.json";
 
 const slot = mainnet_slot.toLocaleString("en-US");
@@ -272,14 +273,13 @@ export default function Exposure() {
 
         <div className="exposure-subhead-row exposure-subhead-spaced">
           <div>
-            <h3 className="exposure-subhead">
-              3. Q-Day Wallet Recovery Paths: <code>pq-key-registry</code>{" "}
-              (#67/#68) vs <code>blueshift-gg/starkraft</code>
+            <h3 className="exposure-subhead" id="wallet-recovery">
+              3. Q-Day wallet recovery paths
             </h3>
             <p className="exp-sub-note">
-              Full wallet coverage requires both rails: proactive pre-Q-Day
-              registration for active accounts, and reactive post-Q-Day STARK
-              seed-preimage proofs for dormant or cold Ed25519 wallets.
+              The PQ Key Registry lets owners register in advance. Starkraft
+              explores migration for owners who still have their original seed.
+              Neither registry moves funds on its own.
             </p>
           </div>
         </div>
@@ -315,104 +315,36 @@ export default function Exposure() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    #67 (open) · Proposed ML-DSA-44 update and close auth
+                    #67 (merged) · Update and close
+                  </a>{" "}
+                  <a
+                    href="https://github.com/solana-program/pq-key-registry/blob/c9fedb9979a0d928b78c2cc9db03fadb90734958/docs/PROTOCOL.md#registry-account"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Account layout
                   </a>
                 </td>
-                <td>
-                  blueshift-gg/starkraft (config 33 key proofs, experimental)
+                <td className="tx-links">
+                  <a
+                    href="https://github.com/blueshift-gg/starkraft"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Starkraft key proofs (config 33)
+                  </a>{" "}
+                  <a href="/#starkraft">View prototype and PR #7</a>
                 </td>
               </tr>
-              <tr>
-                <td>
-                  <strong>Timing Window</strong>
-                </td>
-                <td>
-                  Proactive (must register BEFORE Q-Day while Ed25519 is
-                  uncompromised)
-                </td>
-                <td>
-                  Reactive post-Q-Day (works even AFTER Shor breaks Ed25519)
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Cryptographic Basis</strong>
-                </td>
-                <td>
-                  Merkle root (height 5, 32 leaves, 1 key/scheme per #68) +
-                  ML-DSA-44 leaf-0 auth for Update/Close (#67)
-                </td>
-                <td>
-                  Plonky3 BabyBear SHA-256 Merkle FRI STARK proving 32 B Ed25519
-                  seed -&gt; SHA-512 -&gt; clamp -&gt; A = a*B (100-bit proven
-                  soundness, BCHKS25)
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Why Shor Cannot Forge</strong>
-                </td>
-                <td>
-                  Update/Close requires 3,736 B ML-DSA-44 Authorization (PK +
-                  sig + u32 slot expiry) + compact Merkle proof; forged Ed25519
-                  alone fails
-                </td>
-                <td>
-                  Shor recovers scalar a from A = a*B, NOT the 32 B SHA-512
-                  preimage seed; registry accepts only a verified STARK receipt,
-                  never an Ed25519 sig
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>On-Chain Footprint &amp; Tx Count</strong>
-                </td>
-                <td>
-                  1 registration tx; 82 B registry PDA (down from 114 B in #67);
-                  default 3-scheme key set is 7 B (#68); Update is 4,056 B /
-                  4,096 B v1 tx (~1,337k CU, max 7 schemes)
-                </td>
-                <td>
-                  ~109 KB proof split across ~30 v1 (4 KiB) txs (&lt;820k CU
-                  each), or ~4x more (~120) legacy 1,232 B txs; one-time final
-                  entry per key
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Proving / Client Cost</strong>
-                </td>
-                <td>Milliseconds (standard ML-DSA-44 keygen + Merkle root)</td>
-                <td>~5-15 s proving time, ~0.8-1 GB RAM per wallet</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>200ms Slot &amp; Adversarial DoS</strong>
-                </td>
-                <td>
-                  Single-slot finality (200ms slot); u32 expiry (updated_slot +
-                  expiry, ~27 yr horizon) + sequence counter + Close
-                  UpdatedThisSlot check stops replay of abandoned or
-                  recreated-account Update/Close txs
-                </td>
-                <td>
-                  Streaming/buffered chunk hash commitments make chunk
-                  submission permissionless so attackers cannot corrupt or stall
-                  a session; mass post-Q-Day panic (~30 txs/wallet) still
-                  contends for 200ms block space
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Operational Coverage</strong>
-                </td>
-                <td>Only protects wallets that actively opt in before Q-Day</td>
-                <td>
-                  Rescues dormant, cold, or unmigrated Ed25519 wallets that kept
-                  their 32 B seed (does NOT rescue raw scalar-only keys without
-                  a seed)
-                </td>
-              </tr>
+              {recovery_comparison.slice(1).map((row) => (
+                <tr key={row.dimension}>
+                  <td>
+                    <strong>{row.dimension}</strong>
+                  </td>
+                  <td>{row.pq_key_registry}</td>
+                  <td>{row.starkraft}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

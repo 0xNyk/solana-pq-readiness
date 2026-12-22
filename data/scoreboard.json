@@ -6052,42 +6052,6 @@
       "impact_reason": "Outside the scored repositories"
     },
     {
-      "repo": "solana-program/pq-key-registry",
-      "number": 67,
-      "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
-      "author": "zz-sol",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-      "head_sha": "ffa9b094c5476ca939ed16f18c7b99c094fa97c8",
-      "merge_sha": "f68bc69a8e8ed3ea5b97636b3f55c98af8cdc8a5",
-      "scope": "Core PQ Program",
-      "created_at": "2026-12-18T20:16:16Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-19T21:53:30Z",
-        "last_response_at": "2026-12-22T00:11:14Z",
-        "days_since_response": 0
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/solana-program/pq-key-registry/pull/67",
-      "days_open": 4,
-      "impact": {
-        "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-        "result_sha": "f68bc69a8e8ed3ea5b97636b3f55c98af8cdc8a5",
-        "before": 100,
-        "after": 100
-      }
-    },
-    {
       "repo": "solana-foundation/surfpool",
       "number": 1052,
       "title": "fix(rpc): include V1 priority fees in getRecentPrioritizationFees",
@@ -6164,8 +6128,8 @@
       "merged_at": null,
       "base_branch": "master",
       "base_sha": "447769e3bcf8faa72374bd6f17f6032a1df48454",
-      "head_sha": "9f40a30e00f4eb8ca40518001c34c6052b312122",
-      "merge_sha": "847b28829c20f6bc02fa1539fe3eba53223879e5",
+      "head_sha": "4042f6211e54694ebf2adc31f73a77b2d6b95b42",
+      "merge_sha": "16354b8fae4efc2e4b0b49d9736a8cada42f8888",
       "scope": "Core PQ Program",
       "created_at": "2026-12-22T02:58:45Z",
       "maintainers": {
@@ -8854,6 +8818,37 @@
     }
   ],
   "closed_prs": [
+    {
+      "repo": "solana-program/pq-key-registry",
+      "number": 67,
+      "title": "Fix #54 Authorize Update and Close with an ML-DSA-44 signature of a registered key",
+      "author": "zz-sol",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T01:53:53Z",
+      "merged_at": "2026-12-22T01:53:53Z",
+      "base_branch": "main",
+      "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+      "head_sha": "e1b20efad11b86700cef5ae2a74d4b7316e9a281",
+      "merge_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-18T20:16:16Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-19T21:53:30Z",
+        "last_response_at": "2026-12-22T00:11:14Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/67",
+      "days_open": 4,
+      "impact_reason": "Merge absent from the scanned commit"
+    },
     {
       "repo": "solana-foundation/solana-improvement-documents",
       "number": 788,
