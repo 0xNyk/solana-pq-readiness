@@ -1,5 +1,20 @@
 # Readiness refresh, December 22, 2026
 
+At 03:06 UTC I added two Dec 22, 2026 upstream contributions to the [PQ dashboard](https://pq.vardek.xyz/#open-prs). Published scores stay at **75.3/100** for [post-quantum readiness](data/scoreboard.json) and **15.3/100** for [Constellation readiness](data/constellation.json). Open PRs contribute zero points to the published averages.
+
+The PQ feed now tracks [pq-key-registry #79](https://github.com/solana-program/pq-key-registry/pull/79), which fixes [issue #75](https://github.com/solana-program/pq-key-registry/issues/75). Commit `1c41994` is SSH-verified. The change switches spend authorization to compact Merkle proofs through shared `verify_key_compact` for the on-chain program and the runtime. Default-set spend sizes move from 3,901 B to 3,805 B for ML-DSA-44, from 1,818 B to 1,722 B for FN-DSA-R3-512, and from 8,057 B to 7,929 B for SLH-DSA-SHA2-128s. Remaining room in a 4,096 B v1 transaction grows from 195 B to 291 B. The PR reports 18/18 interface tests, 21/21 clients/keys tests, and strict clippy/rustdoc. The PR base `c9fedb99` differs from the scanned registry commit `2230e07d`, so the feed records that the base differs from the scan.
+
+The PQ feed also tracks [starkraft #7](https://github.com/blueshift-gg/starkraft/pull/7), which fixes [issue #6](https://github.com/blueshift-gg/starkraft/issues/6). Commit `9f40a30` is SSH-verified. The change enforces streaming mode (`WRONG_MODE`) and hash-chain exhaustion (`h.chain == [0; 32]`) in `Finalize`, and rejects early `StepResult::Complete` with trailing buffer bytes (`VerifyError::TrailingData`) in `VerifyBuffered`. The PR reports `cargo-build-sbf`, Mollusk SVM adversarial, substitution, buffered, and mollusk tests, 78 workspace tests, and clippy. Starkraft sits outside the scored repositories.
+
+| Dashboard | Active | Merged | Closed without merging |
+| --- | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 82 | 6 | 13 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 24 | 2 | 2 |
+
+The PQ feed has 82 active PRs out of 101 tracked. [Constellation](https://pq.vardek.xyz/constellation/#open-prs) still has 24 active out of 28. Both counts include drafts.
+
+### Earlier refresh at 00:57 UTC
+
 At 00:57 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. We verified 76 branch tips. Each matched the 00:44 scan. Both scans used Switchboard’s last verified commit, `2121341f`, because GitHub returned 404.
 
 Four SIMD PRs closed. Their discussions remain open for feedback. Active counts include drafts.
