@@ -6030,8 +6030,8 @@
       "merged_at": null,
       "base_branch": "main",
       "base_sha": "57104715aeb8cccb499fe70890acb5722bf25614",
-      "head_sha": "b2008b0bed42c6287f2eb4270df25211b48d83f1",
-      "merge_sha": "c2e60107f9a1652b2a47eabdb4defcc180ea5a8a",
+      "head_sha": "7882c0df1c35c8cf6074c93b4c8ba001c6d5a8e5",
+      "merge_sha": "bdcf85de1d79e620a69e204a093e49dea889db73",
       "scope": "SIMDs",
       "created_at": "2026-12-16T22:08:09Z",
       "maintainers": {
@@ -6048,8 +6048,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
-      "days_open": 6,
-      "impact_reason": "Outside the scored repositories"
+      "days_open": 6
     },
     {
       "repo": "solana-foundation/surfpool",
@@ -6885,8 +6884,8 @@
       "merged_at": null,
       "base_branch": "main",
       "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
-      "head_sha": "14bd0a910033ba2880d5f6091a3e196030ff83c8",
-      "merge_sha": "71a1308d7e3502ed16f2c3d1b8a7d7c2bb3cdfd9",
+      "head_sha": "201efc3defcbeac1b3d096289736c589dfca6531",
+      "merge_sha": "32ea2abdd20951fb3853c798748a75033f1efc2b",
       "scope": "Core PQ Program",
       "created_at": "2026-12-22T10:11:07Z",
       "maintainers": {
@@ -6903,13 +6902,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/80",
-      "days_open": 0,
-      "impact": {
-        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
-        "result_sha": "71a1308d7e3502ed16f2c3d1b8a7d7c2bb3cdfd9",
-        "before": 100,
-        "after": 100
-      }
+      "days_open": 0
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -7093,6 +7086,66 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/firedancer-io/firedancer/pull/13199",
+      "days_open": 0
+    },
+    {
+      "repo": "solana-program/programmatic-signer",
+      "number": 208,
+      "title": "Add ml-dsa-44 verifier",
+      "author": "mcintyre94",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "b270c1136d299241bd6f6ebb90b0bbfc0f0f7a30",
+      "head_sha": "5dc87622677b6e8c2eebeb9afd917c2a027fc9bd",
+      "merge_sha": "4945a327cc91b0ddc679c9e9ca2f2d2485fe4e32",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-21T12:29:39Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:39:46Z",
+        "last_response_at": "2026-12-22T18:57:42Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:39:46Z",
+        "last_response_at": "2026-12-22T18:57:42Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-program/programmatic-signer/pull/208",
+      "days_open": 1
+    },
+    {
+      "repo": "solana-program/programmatic-signer",
+      "number": 212,
+      "title": "program: verify programmatic signer PDA binding before verifier CPI",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "b270c1136d299241bd6f6ebb90b0bbfc0f0f7a30",
+      "head_sha": "65aa6705f3600c787a3bb4c4bb6cf7c06ca6a70f",
+      "merge_sha": "d7a4afc8d90fe9f42d8a35dbb34d9d2ecef3e7ca",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-22T18:47:17Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-program/programmatic-signer/pull/212",
       "days_open": 0
     },
     {
@@ -8827,6 +8880,36 @@
   ],
   "closed_prs": [
     {
+      "repo": "solana-foundation/solana-improvement-documents",
+      "number": 723,
+      "title": "SIMD-0723: Remove Durable Nonces",
+      "author": "grod220",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T19:32:50Z",
+      "merged_at": "2026-12-22T19:32:50Z",
+      "base_branch": "main",
+      "base_sha": "540f6ab4b9b71b584eae4f00c156194308d6650e",
+      "head_sha": "6b1b7cbffa8f8598aab7bbec9536eb17e59fe543",
+      "merge_sha": "5000a473311a39a67fca8f40427b2b9c5d3ef328",
+      "scope": "SIMDs",
+      "created_at": "2026-11-05T15:00:33Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-11-05T20:37:32Z",
+        "last_response_at": "2026-12-22T19:31:59Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/723",
+      "days_open": 47
+    },
+    {
       "repo": "anza-xyz/kit",
       "number": 2304,
       "title": "fix(transaction-messages): omit priorityFeeLamports 0n from v1/v2 config mask and values",
@@ -9455,6 +9538,36 @@
       "url": "https://github.com/JoeStrangeQ/ratum-verify/pull/2",
       "days_open": 0,
       "impact_reason": "Outside the scored repositories"
+    },
+    {
+      "repo": "solana-program/programmatic-signer",
+      "number": 206,
+      "title": "Refactor: core program, per-scheme verify program",
+      "author": "mcintyre94",
+      "status": "MERGED",
+      "closed_at": "2026-12-21T11:57:44Z",
+      "merged_at": "2026-12-21T11:57:44Z",
+      "base_branch": "main",
+      "base_sha": "edc74dae6fe8e75124407bc72cb291f9152dbae4",
+      "head_sha": "991b6cf558bd4d9cb0f2b8ca89143dec47883710",
+      "merge_sha": "74d6532e7e1f64b4613609770d9d838715219286",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-17T18:37:27Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-18T02:31:22Z",
+        "last_response_at": "2026-12-18T15:30:51Z",
+        "days_since_response": 3
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-18T02:31:22Z",
+        "last_response_at": "2026-12-18T15:30:51Z",
+        "days_since_response": 3
+      },
+      "updated_at": "2026-12-21",
+      "url": "https://github.com/solana-program/programmatic-signer/pull/206",
+      "days_open": 4
     },
     {
       "repo": "MeteoraAg/dlmm-sdk",
