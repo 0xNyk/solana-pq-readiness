@@ -5,7 +5,8 @@ import PageViews from "../Analytics";
 import Dashboard from "../Dashboard";
 import IndexLinks from "../IndexLinks";
 import PullRequests from "../PullRequests";
-import Wave from "../Wave";
+import ReadinessMap from "../ReadinessMap";
+import styles from "../ReadinessMap.module.css";
 import Dataset, { description } from "./Dataset";
 import "../dashboard.css";
 
@@ -15,6 +16,7 @@ export const metadata = pageMetadata(
   description,
 );
 const { repos, total_repos: total } = snapshot;
+const rows = repos.map((repo) => summarize(repo, "constellation"));
 const rules = {
   fee_efficiency:
     "A priority fee setting and a compute limit earn 20 points together. Either setting earns 10. The check cannot measure whether the price is competitive.",
@@ -33,19 +35,23 @@ function Intro() {
       <PageViews path="/constellation/" />
       <Dataset />
       <div className="hero constellation-hero">
-        <Wave />
-        <IndexLinks active="constellation" />
-        <h1>Constellation Readiness</h1>
-        <p>
-          Compare transaction fees, compute budgets and submission logic across{" "}
-          {total} Solana repositories.
-        </p>
-        <div className="flex meta">
-          <a href={snapshot.paper}>New Constellation v1.0 ↗</a>
-          <a href="#open-prs">
-            PR history · {snapshot.open_prs.length} active ↓
-          </a>
-          <span>Scanned {snapshot.audit_date}</span>
+        <div className={styles.intro}>
+          <div>
+            <IndexLinks active="constellation" />
+            <h1>Constellation Readiness</h1>
+            <p>
+              Compare transaction fees, compute budgets and submission logic
+              across {total} Solana repositories.
+            </p>
+            <div className="flex meta">
+              <a href={snapshot.paper}>New Constellation v1.0 ↗</a>
+              <a href="#open-prs">
+                PR history · {snapshot.open_prs.length} active ↓
+              </a>
+              <span>Scanned {snapshot.audit_date}</span>
+            </div>
+          </div>
+          <ReadinessMap rows={rows} />
         </div>
       </div>
       <div className="con-overview">
@@ -96,7 +102,7 @@ export default function Constellation() {
     <Dashboard
       kind="constellation"
       version="v1.0"
-      rows={repos.map((r) => summarize(r, "constellation"))}
+      rows={rows}
       intro={<Intro />}
     >
       <section id="scoring" className="con-scoring">

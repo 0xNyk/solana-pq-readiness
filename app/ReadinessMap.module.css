@@ -25,15 +25,21 @@
   color: #eee;
 }
 
+.map [data-state="BROAD"],
 .map [data-state="READY"],
 .map [data-state="PASS"] {
   --ink: var(--mint);
 }
+.map [data-state="MODERATE"],
 .map [data-state="PARTIAL"] {
   --ink: var(--gold);
 }
+.map [data-state="LIMITED"],
 .map [data-state="AT RISK"] {
   --ink: var(--orange);
+}
+.map [data-state="UNOBSERVED"] {
+  --ink: var(--muted);
 }
 .map [data-state="BROKEN"],
 .map [data-state="FAIL"] {
@@ -241,6 +247,11 @@
     display: flex;
     justify-content: space-between;
     margin: 0;
+  }
+  .key dl.coverage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
   }
   .key dl div {
     gap: 5px;
