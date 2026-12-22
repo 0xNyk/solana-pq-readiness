@@ -2,7 +2,7 @@
 
 - **Audit Date:** Dec 22, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 77
-- **Average Score:** 75.3 / 100
+- **Average Score:** 75.5 / 100
 - **Grades:** READY (42), PARTIAL (28), AT RISK (5), BROKEN (2)
 
 ## Failure Rates Across the 5 Checks
@@ -10,7 +10,7 @@
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 12 | 62 | 3.9% | 19.5% |
-| TxV2 8 KB Wire Cap (vs 1,232 B) | 11 | 0 | 66 | 14.3% | 14.3% |
+| TxV2 8 KB Wire Cap (vs 1,232 B) | 10 | 1 | 66 | 13.0% | 14.3% |
 | Ed25519 vs PQ Crypto Coupling | 11 | 12 | 54 | 14.3% | 29.9% |
 | ComputeBudget vs TxV2 Header Config | 21 | 6 | 50 | 27.3% | 35.1% |
 | Web3.js v4 / Kit / ML-DSA Readiness | 15 | 38 | 24 | 19.5% | 68.8% |
@@ -64,6 +64,7 @@
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`0b6de5d0`) | Wallets, Infra & Core Baseline | 2,024 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
 | ORE Protocol | `regolith-labs/ore` (`0dcb5c73`) | Perps, Lending & Staking | 835 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Jito-Solana Validator | `jito-foundation/jito-solana` (`4e860363`) | Wallets, Infra & Core Baseline | 769 | **70** | PARTIAL | PASS | PASS | PARTIAL | PARTIAL | PARTIAL |
+| Anza Kit (@solana/kit) | `anza-xyz/kit` (`f905808a`) | Core SDKs & Frameworks | 707 | **70** | PARTIAL | PASS | PARTIAL | FAIL | PASS | PASS |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | PARTIAL | PASS | PASS | PASS | FAIL | PARTIAL |
 | Mollusk SVM | `anza-xyz/mollusk` (`ca125d91`) | Core SDKs & Frameworks | 313 | **70** | PARTIAL | PASS | PASS | FAIL | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **70** | PARTIAL | PASS | PASS | PASS | PARTIAL | FAIL |
@@ -77,7 +78,6 @@
 | Anchor Framework | `otter-sec/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,175 | **60** | PARTIAL | PASS | PASS | PASS | FAIL | FAIL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`7adb7d47`) | Core SDKs & Frameworks | 2,780 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
 | Firedancer Validator | `firedancer-io/firedancer` (`606260d2`) | Wallets, Infra & Core Baseline | 1,585 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
-| Anza Kit (@solana/kit) | `anza-xyz/kit` (`f905808a`) | Core SDKs & Frameworks | 707 | **60** | PARTIAL | PASS | FAIL | FAIL | PASS | PASS |
 | Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **60** | PARTIAL | PARTIAL | PASS | PASS | FAIL | PARTIAL |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 269 | **60** | PARTIAL | PASS | FAIL | PARTIAL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 230 | **60** | PARTIAL | PARTIAL | PASS | PASS | FAIL | PARTIAL |
