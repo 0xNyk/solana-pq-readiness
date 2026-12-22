@@ -1,4 +1,21 @@
-# Readiness refresh, December 21, 2026
+# Readiness refresh, December 22, 2026
+
+At 00:24 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [Post-quantum readiness](data/scoreboard.json) held at **75.3/100** and [Constellation readiness](data/constellation.json) held at **15.3/100**. No repository changed score.
+
+We verified 76 branch tips. Two advanced since the December 21 scan at 23:52 UTC.
+
+| Repository | New commit | PQ | Constellation |
+| --- | --- | ---: | ---: |
+| Agave mainnet validator | [`0b6de5d0`](https://github.com/anza-xyz/agave/commit/0b6de5d0ed850f96f604558d578a1c5810d58ad8) | 70 | 40 |
+| Firedancer | [`606260d2`](https://github.com/firedancer-io/firedancer/commit/606260d24e83ee3cffe1ac8203330873b6014466) | 60 | 10 |
+
+GitHub returned 404 for the Switchboard Solana SDK. Both scanners used the last verified commit, `2121341f`.
+
+The [PQ dashboard](https://pq.vardek.xyz/#open-prs) shows 83 active pull requests out of 98 tracked. [Constellation](https://pq.vardek.xyz/constellation/#open-prs) shows 24 active out of 28. Both active counts include drafts. Pending changes contribute zero points to both averages.
+
+All 30 [mainnet program records](public/mainnet-exposure.json) matched at finalized slot 484,398,732. We also verified 12 archived Edgenet transactions and checked the [saved replay](replay/report.md) against its original sample of 1,000 transactions.
+
+## December 21, 2026
 
 At 23:52 UTC we rescanned [77 repositories](AUDIT_SUMMARY.md). [PQ readiness](data/scoreboard.json) rose from 75.1 to 75.3. [Constellation readiness](data/constellation.json) held at 15.3. Four repositories changed scores at the same commits after we corrected the scanner.
 
@@ -16,8 +33,6 @@ We verified 76 branch tips. Firedancer advanced to `f37f01eb` without changing e
 The refresh covers 98 PQ and 28 Constellation PRs. Both dashboards now let readers search the history and filter by repository point change. Pending proposals add zero points to the published averages.
 
 The [mainnet report](public/mainnet-exposure.json) records a newer Jupiter v6 deployment at slot 484,256,245. All 30 programs kept their previous upgrade authorities. We rechecked the records at finalized slot 484,388,512 and verified 12 archived Edgenet transactions.
-
-## Previous scans
 
 ### Earlier refresh at 23:03 UTC
 
