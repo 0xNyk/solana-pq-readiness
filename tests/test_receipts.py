@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     ROOT / "app/reports/Receipts.tsx",
+    ROOT / "app/reports/Community.tsx",
     ROOT / "lib/receipts.ts",
     ROOT / "app/Evidence.tsx",
 ]
@@ -60,6 +61,27 @@ class ReceiptCopyTest(unittest.TestCase):
             "252.2 KiB",
             "Modeled",
             "Measured",
+            "13/13",
+            "008d6ffe",
+            "96.6 us",
+            "late-proof-across-rotation",
+            "QAVVI_FIXTURES_DIR",
+            "f9087295",
+            "simd-0772-verifier",
+        ):
+            self.assertIn(snippet, text, snippet)
+
+    def test_community_lists_the_simd_0772_verifier(self):
+        text = " ".join(
+            (ROOT / "app/reports/Community.tsx").read_text(encoding="utf-8").split()
+        )
+        for snippet in (
+            "0xNyk/simd-0772-verifier",
+            "13/13 tests",
+            "008d6ffe",
+            "late-proof-across-rotation",
+            "QAVVI_FIXTURES_DIR",
+            "fips204 v0.4.6",
         ):
             self.assertIn(snippet, text, snippet)
 

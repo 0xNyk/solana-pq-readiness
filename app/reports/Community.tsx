@@ -264,6 +264,81 @@ export default function Community() {
               </a>
             </div>
           </article>
+
+          <article className="cp-card">
+            <div className="cp-card-top">
+              <span className="cp-badge cp-badge-unscored">Unscored</span>
+              <span className="cp-badge cp-badge-meta">
+                Conformance Suite · Rust
+              </span>
+            </div>
+            <h3 className="cp-card-title">
+              <a
+                href="https://github.com/0xNyk/simd-0772-verifier"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SIMD-0772 Verifier
+              </a>
+            </h3>
+            <div className="cp-repo-slug">0xNyk/simd-0772-verifier</div>
+            <p className="cp-card-desc">
+              Standalone Rust (fips204 v0.4.6) SIMD-0772 ML-DSA-44 QUIC datagram
+              verifier and 3-way interop test suite with qavvi&apos;s 7-fixture
+              vector set (qavvi/qavvi-agent-kit@f9087295, MIT) vendored under
+              tests/fixtures/qavvi/.
+            </p>
+            <div
+              className="cp-metrics"
+              aria-label="Recorded SIMD-0772 verifier results"
+            >
+              <span className="cp-metric-chip">13/13 tests</span>
+              <span className="cp-metric-chip">0 divergences</span>
+              <span className="cp-metric-chip">96.6 us/verify</span>
+            </div>
+            <div className="cp-boundary">
+              <span className="cp-boundary-label">Verification boundary</span>
+              <p>
+                Recorded Dec 22, 2026 at 008d6ffe. 13/13 tests passing (11 in
+                tests/conformance.rs, 2 in tests/qavvi_interop.rs) in debug and
+                release, with green GitHub Actions CI. 0 divergences across 7
+                cases, 10 steps, 30 raw QUIC datagrams, and 9 ML-DSA-44
+                verifies. Confirms 3-way interop across Noble, OpenSSL, and Rust
+                fips204, including late-proof-across-rotation and
+                QAVVI_FIXTURES_DIR support. Off-chain suite only. Does not
+                change scored repository results.
+              </p>
+            </div>
+            <div className="cp-links">
+              <a
+                className="cp-link-pill"
+                href="https://github.com/0xNyk/simd-0772-verifier"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Repository
+              </a>
+              <a
+                className="cp-link-pill"
+                href="https://github.com/0xNyk/simd-0772-verifier/actions/runs/50950464057"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CI run
+              </a>
+              <a
+                className="cp-link-pill"
+                href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SIMD-0772 PR #772
+              </a>
+              <a className="cp-link-pill" href="/#simd-0772-verifier-receipt">
+                Dec 22 receipt
+              </a>
+            </div>
+          </article>
         </div>
       </section>
     </>

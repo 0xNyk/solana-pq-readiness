@@ -47,19 +47,21 @@ export default function Receipts() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Dec 22, 2026 · primary-source receipts · 8-core Xeon
+              Dec 22, 2026 · primary-source receipts
             </div>
             <h2 id="dec22-receipts-heading">
               Dec 22, 2026 PQ Research Receipts
             </h2>
             <p className="sim-sub">
-              Four benchmark receipts from today&apos;s runs.{" "}
-              <strong>Measured</strong> numbers were taken directly on an 8-core
-              Intel Xeon. <strong>Modeled</strong> numbers are explicit
-              simulations and are marked modeled. <strong>Source</strong> rows
-              are line-pinned reads of the named commit. <strong>Exact</strong>{" "}
-              rows are arithmetic on those measurements. Repository scores on
-              this index are unchanged static scans.
+              Five primary-source receipts from Dec 22, 2026.{" "}
+              <strong>Measured</strong> numbers were taken directly from the
+              named run. Four of those runs used an 8-core Intel Xeon.{" "}
+              <strong>Modeled</strong> numbers are explicit simulations and are
+              marked modeled. <strong>Source</strong> rows are line-pinned reads
+              of the named commit. <strong>Exact</strong> rows are arithmetic on
+              those measurements. The SIMD-0772 verifier receipt records a Rust
+              test suite and 3-way interop run. Repository scores on this index
+              are unchanged static scans.
             </p>
           </div>
         </div>
@@ -102,6 +104,16 @@ export default function Receipts() {
               <Kind kind="measured" /> One leanVM 2-to-1 merge is{" "}
               <strong>231.1 ms</strong>. <Kind kind="modeled" /> 64-core
               projections still miss 200 ms.
+            </p>
+          </div>
+          <div className="qd-card qd-wide">
+            <h3>
+              <a href="#simd-0772-verifier-receipt">SIMD-0772 verifier</a>
+            </h3>
+            <p className="qd-note">
+              <Kind kind="measured" /> <strong>13/13</strong> tests passing at{" "}
+              <code>008d6ffe</code>. 0 divergences across 7 qavvi cases. About
+              96.6 us/verify.
             </p>
           </div>
         </div>
@@ -846,6 +858,212 @@ export default function Receipts() {
             Plonky3#2533
           </a>{" "}
           at <code>9d4e1ce0</code>.
+        </p>
+      </section>
+
+      <section
+        id="simd-0772-verifier-receipt"
+        className="replay-section qd-section bench-section"
+        aria-labelledby="simd-0772-verifier-heading"
+      >
+        <div className="replay-head">
+          <div>
+            <div className="sim-eyebrow">
+              Dec 22, 2026 · simd-0772-verifier 008d6ffe · MIT · fips204 v0.4.6
+            </div>
+            <h2 id="simd-0772-verifier-heading">
+              SIMD-0772 ML-DSA-44 QUIC Datagram Verifier
+            </h2>
+            <p className="sim-sub">
+              Standalone Rust verifier and 3-way interop suite for{" "}
+              <a
+                href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SIMD-0772
+              </a>
+              . The crate depends on <code>fips204</code> v0.4.6. qavvi&apos;s
+              7-fixture vector set from{" "}
+              <a
+                href="https://github.com/qavvi/qavvi-agent-kit/commit/f90872956d7c8968acb36af8ce23d6f4069e48a4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                qavvi/qavvi-agent-kit@f9087295
+              </a>{" "}
+              (MIT) is vendored under <code>tests/fixtures/qavvi/</code>. This
+              receipt does not change repository scores.
+            </p>
+          </div>
+          <Links
+            items={[
+              {
+                href: "https://github.com/0xNyk/simd-0772-verifier",
+                label: "simd-0772-verifier",
+              },
+              {
+                href: "https://github.com/0xNyk/simd-0772-verifier/actions/runs/50950464057",
+                label: "CI run 50950464057",
+              },
+              {
+                href: "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
+                label: "SIMD-0772 PR #772",
+              },
+            ]}
+          />
+        </div>
+        <div className="replay-kpis">
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Test suite</span>
+            <strong className="replay-kpi-val is-mint">13/13</strong>
+            <small>11 conformance, 2 qavvi interop. Debug and release</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">3-way divergences</span>
+            <strong className="replay-kpi-val is-mint">0</strong>
+            <small>Noble, OpenSSL, and Rust fips204</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">qavvi fixture replay</span>
+            <strong className="replay-kpi-val is-mint">7 cases</strong>
+            <small>10 steps, 30 raw QUIC datagrams, 9 ML-DSA-44 verifies</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">ML-DSA-44 verify</span>
+            <strong className="replay-kpi-val is-mint">96.6 us</strong>
+            <small>About 96.6 us/verify across 9 verifies</small>
+          </div>
+        </div>
+        <div className="replay-table-wrap">
+          <table className="replay-table bench-table">
+            <thead>
+              <tr>
+                <th>Finding</th>
+                <th>Kind</th>
+                <th>Verified result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Pinned crate</strong>
+                </td>
+                <td>
+                  <Kind kind="source" />
+                </td>
+                <td>
+                  <a
+                    href="https://github.com/0xNyk/simd-0772-verifier/commit/008d6ffe0956186c8bed9c2b95bf3f434c04af9e"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    0xNyk/simd-0772-verifier
+                  </a>{" "}
+                  at <code>008d6ffe0956186c8bed9c2b95bf3f434c04af9e</code> on{" "}
+                  <code>main</code>. License MIT. Standalone Rust SIMD-0772
+                  ML-DSA-44 QUIC datagram verifier and 3-way interop test suite.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Debug and release tests</strong>
+                </td>
+                <td>
+                  <Kind kind="measured" />
+                </td>
+                <td>
+                  13/13 tests passing: 11 in <code>tests/conformance.rs</code>{" "}
+                  and 2 in <code>tests/qavvi_interop.rs</code>, in both debug
+                  and release. GitHub Actions CI run{" "}
+                  <a
+                    href="https://github.com/0xNyk/simd-0772-verifier/actions/runs/50950464057"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    50950464057
+                  </a>{" "}
+                  is green on the same commit.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>qavvi 3-way interop</strong>
+                </td>
+                <td>
+                  <Kind kind="measured" />
+                </td>
+                <td>
+                  0 divergences across 7 cases, 10 steps, 30 raw QUIC datagrams,
+                  and 9 ML-DSA-44 verifies (about 96.6 us/verify). The run
+                  confirms 3-way interop across Noble, OpenSSL, and Rust{" "}
+                  <code>fips204</code>, including{" "}
+                  <code>late-proof-across-rotation</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Vendored fixtures</strong>
+                </td>
+                <td>
+                  <Kind kind="source" />
+                </td>
+                <td>
+                  qavvi&apos;s 7-fixture vector set from{" "}
+                  <code>qavvi/qavvi-agent-kit</code> at <code>f9087295</code>{" "}
+                  (MIT) is vendored under <code>tests/fixtures/qavvi/</code>.
+                  The interop suite also supports{" "}
+                  <code>QAVVI_FIXTURES_DIR</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Related SIMD</strong>
+                </td>
+                <td>
+                  <Kind kind="source" />
+                </td>
+                <td>
+                  <a
+                    href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    SIMD-0772
+                  </a>{" "}
+                  (Post-Quantum Consensus Safety), Solana Foundation improvement
+                  document PR #772.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="replay-footnote">
+          Verifier repo{" "}
+          <a
+            href="https://github.com/0xNyk/simd-0772-verifier"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            0xNyk/simd-0772-verifier
+          </a>{" "}
+          at <code>008d6ffe</code>. Fixture source{" "}
+          <a
+            href="https://github.com/qavvi/qavvi-agent-kit"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            qavvi/qavvi-agent-kit
+          </a>{" "}
+          at <code>f9087295</code>. Related proposal{" "}
+          <a
+            href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            SIMD-0772 PR #772
+          </a>
+          .
         </p>
       </section>
     </>

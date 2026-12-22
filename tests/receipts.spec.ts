@@ -9,6 +9,8 @@ const figures = [
   "231.1 ms",
   "221.9 ms",
   "13.33x",
+  "13/13",
+  "96.6 us",
 ];
 
 test("Dec 22 receipts are reachable from the index", async ({ page }) => {
@@ -36,6 +38,18 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   );
   await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
     "240.9 KiB",
+  );
+  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
+    "Measured",
+  );
+  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
+    "008d6ffe",
+  );
+  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
+    "late-proof-across-rotation",
+  );
+  await expect(page.locator("#community-prototypes")).toContainText(
+    "0xNyk/simd-0772-verifier",
   );
 });
 
