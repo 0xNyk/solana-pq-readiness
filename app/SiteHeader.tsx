@@ -20,6 +20,7 @@ const research = {
     "Edgenet probes": "#edgenet-probes",
   },
   Research: {
+    "Dec 22 receipts": "#dec22-receipts",
     "Q-Day scenarios": "#qday-velocity",
     "Storage and payloads": "#pq-storage",
     "Migration roadmap": "#pq-roadmap",
@@ -113,6 +114,11 @@ export default function SiteHeader({ page }: { page: Page }) {
             <a className={styles.shortcut} href="#open-prs">
               PR history
             </a>
+            {page === "pq" && (
+              <a className={styles.shortcut} href="#dec22-receipts">
+                Dec 22 receipts
+              </a>
+            )}
           </>
         )}
         <SectionMenu>

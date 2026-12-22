@@ -729,6 +729,55 @@ option {
   line-height: 1.5;
 }
 
+.receipt-callout {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(102, 239, 191, 0.28);
+  border-radius: 10px;
+  background: rgba(102, 239, 191, 0.06);
+  color: #c8c8ce;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.receipt-callout p {
+  margin: 0;
+}
+
+.receipt-callout-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.receipt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+.tag-neutral {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font:
+    700 10.5px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #c8c8d0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .legend {
   margin: 0 0 14px;
   gap: 17px;
@@ -2601,7 +2650,9 @@ input.sim-num:focus {
   line-height: 1.5;
   margin: 8px 0;
 }
-.qd-note a {
+.qd-note a,
+.qd-card h3 a,
+.sim-sub a {
   color: var(--mint);
 }
 .qd-bar-row {

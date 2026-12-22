@@ -17,6 +17,7 @@ import Suite from "./reports/Suite";
 import Replay from "./reports/Replay";
 import Research from "./reports/Research";
 import Benchmarks from "./reports/Benchmarks";
+import Receipts from "./reports/Receipts";
 import Exposure from "./reports/Exposure";
 import Community from "./reports/Community";
 import "./dashboard.css";
@@ -83,6 +84,7 @@ export default function Home() {
           examples={failed.slice(0, 4).map((r) => r.name)}
         />
         <Replay />
+        <Receipts />
         <Research />
         <Benchmarks />
         <Exposure />

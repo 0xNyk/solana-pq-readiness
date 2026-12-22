@@ -1,16 +1,64 @@
 const ROADMAP: { date: string; text: string; shipped: boolean }[] = [
-  { date: "Jan 2025", text: "Blueshift Winternitz Vault, a quantum-resistant vault", shipped: true },
-  { date: "Jul 2026", text: "Quantumglow published, the design for PQ consensus", shipped: true },
-  { date: "Sep 2026", text: "Transaction v1 raises max transaction size to 4 KB", shipped: true },
-  { date: "Oct 2026", text: "Alpenglow consensus live on mainnet", shipped: true },
-  { date: "Oct 2026", text: "Agave PQ prototype cluster running", shipped: true },
-  { date: "Dec 2026", text: "Squads PQ multisig live on mainnet (ML-DSA-44, Falcon-512)", shipped: true },
-  { date: "Dec 2026", text: "Agave PQ public testnet cluster open for teams", shipped: false },
-  { date: "Dec 2026", text: "PQ signature registry for backup keys", shipped: false },
-  { date: "Jan 2027", text: "Transaction sizes increase to 8 KB (SIMD-0742)", shipped: false },
-  { date: "Feb 2027", text: "Transaction sizes increase to 12 KB", shipped: false },
-  { date: "Feb 2027", text: "PQ signatures live on mainnet, starting with ML-DSA-44", shipped: false },
-  { date: "Feb 2027", text: "PQ finality and consensus safety on mainnet (SIMD-0772)", shipped: false },
+  {
+    date: "Jan 2025",
+    text: "Blueshift Winternitz Vault, a quantum-resistant vault",
+    shipped: true,
+  },
+  {
+    date: "Jul 2026",
+    text: "Quantumglow published, the design for PQ consensus",
+    shipped: true,
+  },
+  {
+    date: "Sep 2026",
+    text: "Transaction v1 raises max transaction size to 4 KB",
+    shipped: true,
+  },
+  {
+    date: "Oct 2026",
+    text: "Alpenglow consensus live on mainnet",
+    shipped: true,
+  },
+  {
+    date: "Oct 2026",
+    text: "Agave PQ prototype cluster running",
+    shipped: true,
+  },
+  {
+    date: "Dec 2026",
+    text: "Squads PQ multisig live on mainnet (ML-DSA-44, Falcon-512)",
+    shipped: true,
+  },
+  {
+    date: "Dec 2026",
+    text: "Agave PQ public testnet cluster open for teams",
+    shipped: false,
+  },
+  {
+    date: "Dec 2026",
+    text: "PQ signature registry for backup keys",
+    shipped: false,
+  },
+  {
+    date: "Jan 2027",
+    text: "Transaction sizes increase to 8 KB (SIMD-0742)",
+    shipped: false,
+  },
+  {
+    date: "Feb 2027",
+    text: "Transaction sizes increase to 12 KB",
+    shipped: false,
+  },
+  {
+    date: "Feb 2027",
+    text: "PQ signatures live on mainnet, starting with ML-DSA-44",
+    shipped: false,
+  },
+  {
+    date: "Feb 2027",
+    text: "PQ finality and consensus safety on mainnet (SIMD-0772)",
+    shipped: false,
+  },
   { date: "End of 2027", text: "Quantumglow", shipped: false },
 ];
 
@@ -460,10 +508,11 @@ export default function Research() {
               Accelerated PQ Roadmap: Mainnet PQ Safe by Feb 2027
             </h2>
             <p className="sim-sub">
-              Core developers moved post-quantum asset security up by a month and
-              consensus safety up by about nine months. The transaction size ramp
-              goes 4 KB (live) to 8 KB in Jan 2027 to 12 KB in Feb 2027, alongside
-              native ML-DSA-44 signatures and post-quantum finality on mainnet.
+              Core developers moved post-quantum asset security up by a month
+              and consensus safety up by about nine months. The transaction size
+              ramp goes 4 KB (live) to 8 KB in Jan 2027 to 12 KB in Feb 2027,
+              alongside native ML-DSA-44 signatures and post-quantum finality on
+              mainnet.
             </p>
           </div>
           <a
@@ -532,7 +581,9 @@ export default function Research() {
               with a wallet button; exchange and custodian balances migrate
               automatically. Quantumglow, which swaps consensus cryptography for
               hash-based signatures to keep liveness, stays targeted for the end
-              of 2027.
+              of 2027. A Dec 22 measurement on an 8-core Xeon already spends
+              231.1 ms on one leanVM 2-to-1 merge.{" "}
+              <a href="#quantumglow-stark-receipt">Open the STARK receipt</a>.
             </p>
           </div>
         </div>
@@ -545,16 +596,17 @@ export default function Research() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Validator Operator Advisory · SIMD-0742 · agave-block-production #106
+              Validator Operator Advisory · SIMD-0742 · agave-block-production
+              #106
             </div>
             <h2 id="tpu-operator-heading">
               8 KiB TPU Validator Operator Requirements
             </h2>
             <p className="sim-sub">
-              Raising TPU and TPU-forward QUIC stream caps from 4,096 B to 8,192 B
-              (SIMD-0742, PR #106) doubles validator receive-buffer and bandwidth
-              envelopes. Core review on Dec 21, 2026 confirmed the diff is
-              functionally ready to merge with{" "}
+              Raising TPU and TPU-forward QUIC stream caps from 4,096 B to 8,192
+              B (SIMD-0742, PR #106) doubles validator receive-buffer and
+              bandwidth envelopes. Core review on Dec 21, 2026 confirmed the
+              diff is functionally ready to merge with{" "}
               <code>MAX_EXPECTED_TRANSACTION_CHUNKS = 8</code> unchanged, with
               three deployment requirements for operators ahead of feature
               activation.
@@ -631,7 +683,12 @@ export default function Research() {
                     <td>
                       Deploy the 8 KiB stream-cap update on BAM nodes before the
                       SIMD-0742 feature gate activates, or those nodes will kill
-                      connections sending large transactions.
+                      connections sending large transactions. Separately, BAM at
+                      jito-solana 4e860363 hard-rejects every SIMD-0759 v2
+                      ML-DSA-44 transaction.{" "}
+                      <a href="#jito-bundle-receipt">
+                        Open the bundle receipt.
+                      </a>
                     </td>
                   </tr>
                 </tbody>
