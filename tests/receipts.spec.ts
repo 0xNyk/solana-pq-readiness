@@ -1,4 +1,11 @@
 import { expect, test } from "@playwright/test";
+import snapshot from "../data/scoreboard.json";
+
+function scan(repo: string) {
+  const row = snapshot.repos.find((entry) => entry.repo === repo);
+  if (!row) throw new Error(`Missing scan for ${repo}`);
+  return row;
+}
 
 const figures = [
   "5.01x",
@@ -17,6 +24,17 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Dec 22 receipts" }).first().click();
   await expect(page).toHaveURL("/#dec22-receipts");
+  await expect(page.locator("#firedancer-quic-receipt")).toContainText(
+    scan("firedancer-io/firedancer").short_sha,
+  );
+  await expect(page.locator("#firedancer-quic-receipt")).toContainText(
+    "f37f01eb",
+  );
+  for (const repo of ["apfitzge/agave", "anza-xyz/agave"]) {
+    await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
+      scan(repo).short_sha,
+    );
+  }
   const section = page.locator("#dec22-receipts");
   await expect(section).toBeVisible();
   await expect(
@@ -62,7 +80,9 @@ test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {
   ).toHaveAttribute("href", "/#jito-bundle-receipt");
 
   await page.goto("/repositories/firedancer-io/firedancer/");
-  await expect(page.locator(".receipt-callout")).toContainText("606260d2");
+  await expect(page.locator(".receipt-callout")).toContainText(
+    scan("firedancer-io/firedancer").short_sha,
+  );
   await expect(page.locator(".receipt-callout")).toContainText("f37f01eb");
 
   await page.goto("/repositories/squads-protocol/v4/");
@@ -71,9 +91,13 @@ test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {
 
   await page.goto("/repositories/apfitzge/agave/");
   await expect(page.locator(".receipt-callout")).toContainText("231.1 ms");
-  await expect(page.locator(".receipt-callout")).toContainText("6f54b247");
+  await expect(page.locator(".receipt-callout")).toContainText(
+    scan("apfitzge/agave").short_sha,
+  );
 
   await page.goto("/repositories/anza-xyz/agave/");
-  await expect(page.locator(".receipt-callout")).toContainText("0b6de5d0");
+  await expect(page.locator(".receipt-callout")).toContainText(
+    scan("anza-xyz/agave").short_sha,
+  );
   await expect(page.locator(".receipt-callout")).toContainText("e3869eba");
 });

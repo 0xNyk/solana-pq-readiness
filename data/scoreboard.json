@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:57:20Z",
+  "generated_at": "2026-12-22T18:51:57Z",
   "audit_date": "Dec 22, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -56,9 +56,9 @@
       "stars": 653,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "4d8a6cf9f990de3a1757d69c253d861355014cd4",
-      "short_sha": "4d8a6cf9",
-      "pushed_at": "2026-12-21",
+      "head_sha": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "short_sha": "b91f6bdd",
+      "pushed_at": "2026-12-22",
       "files_scanned": 72,
       "score": 100,
       "grade": "READY",
@@ -105,12 +105,12 @@
       "repo": "codama-idl/codama",
       "url": "https://github.com/codama-idl/codama",
       "category": "Core SDKs & Frameworks",
-      "stars": 476,
+      "stars": 477,
       "language": "TypeScript",
       "default_branch": "1.x",
-      "head_sha": "94d5fe690c839f03db92a409e7f915ddd3754dc6",
-      "short_sha": "94d5fe69",
-      "pushed_at": "2026-12-21",
+      "head_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+      "short_sha": "2b8b0e4c",
+      "pushed_at": "2026-12-22",
       "files_scanned": 837,
       "score": 100,
       "grade": "READY",
@@ -375,9 +375,9 @@
       "stars": 206,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "d2ab5a78d7f895acdb3d645356ac2184b4122895",
-      "short_sha": "d2ab5a78",
-      "pushed_at": "2026-12-21",
+      "head_sha": "b6d9d28eb465dfc290e08145741ad0097b5081e9",
+      "short_sha": "b6d9d28e",
+      "pushed_at": "2026-12-22",
       "files_scanned": 152,
       "score": 100,
       "grade": "READY",
@@ -398,7 +398,7 @@
             {
               "file": "crates/lib/src/transaction/transaction.rs",
               "line": 113,
-              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/transaction/transaction.rs#L113",
+              "url": "https://github.com/solana-foundation/kora/blob/b6d9d28eb465dfc290e08145741ad0097b5081e9/crates/lib/src/transaction/transaction.rs#L113",
               "snippet": "VersionedMessage::V1(_) => v1::MAX_TRANSACTION_SIZE,"
             }
           ]
@@ -419,7 +419,7 @@
             {
               "file": "crates/lib/src/fee/fee.rs",
               "line": 390,
-              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/fee/fee.rs#L390",
+              "url": "https://github.com/solana-foundation/kora/blob/b6d9d28eb465dfc290e08145741ad0097b5081e9/crates/lib/src/fee/fee.rs#L390",
               "snippet": "return v1_message.config.priority_fee.unwrap_or(0);"
             }
           ]
@@ -438,7 +438,7 @@
       "repo": "solana-foundation/solana-attestation-service",
       "url": "https://github.com/solana-foundation/solana-attestation-service",
       "category": "Multisigs, Oracles & Bridges",
-      "stars": 76,
+      "stars": 77,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "8efeac74d9dc07dace0f4e26c7729f387565e691",
@@ -493,9 +493,9 @@
       "stars": 67,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "978129b433bd7cbb8867461df0b9d25cf4fddebe",
-      "short_sha": "978129b4",
-      "pushed_at": "2026-12-21",
+      "head_sha": "7e6eeb5645a104a6dcb87aded81851d1c983297c",
+      "short_sha": "7e6eeb56",
+      "pushed_at": "2026-12-22",
       "files_scanned": 99,
       "score": 100,
       "grade": "READY",
@@ -597,9 +597,9 @@
       "stars": 10,
       "language": "TypeScript",
       "default_branch": "master",
-      "head_sha": "69a82c5d064f9e1c06bc4ea7848ae3d09021c3d3",
-      "short_sha": "69a82c5d",
-      "pushed_at": "2026-09-17",
+      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "short_sha": "2a334874",
+      "pushed_at": "2026-12-22",
       "files_scanned": 9,
       "score": 100,
       "grade": "READY",
@@ -649,9 +649,9 @@
       "stars": 3,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-      "short_sha": "2230e07d",
-      "pushed_at": "2026-12-21",
+      "head_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "short_sha": "c9fedb99",
+      "pushed_at": "2026-12-22",
       "files_scanned": 28,
       "score": 100,
       "grade": "READY",
@@ -679,7 +679,7 @@
             {
               "file": "clients/keys/src/backend.rs",
               "line": 64,
-              "url": "https://github.com/solana-program/pq-key-registry/blob/2230e07d068aaea8e22b62bb69b00991b1334991/clients/keys/src/backend.rs#L64",
+              "url": "https://github.com/solana-program/pq-key-registry/blob/c9fedb9979a0d928b78c2cc9db03fadb90734958/clients/keys/src/backend.rs#L64",
               "snippet": "core::marker::PhantomData as P, falcon::Falcon, mldsa::MlDsa, slh_dsa::*, slhdsa::SlhDsa,"
             }
           ]
@@ -708,10 +708,10 @@
       "stars": 1816,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
-      "short_sha": "e5782b1c",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 399,
+      "head_sha": "3b00fc4cbf580d6adbd616881fcc9c048e1d3488",
+      "short_sha": "3b00fc4c",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 402,
       "score": 90,
       "grade": "READY",
       "checks": {
@@ -738,19 +738,19 @@
             {
               "file": "rust/bench/src/scheme/batch_settlement.rs",
               "line": 28,
-              "url": "https://github.com/solana-foundation/pay/blob/e5782b1c25fc3007f0d81d84d655a24a56a4b90e/rust/bench/src/scheme/batch_settlement.rs#L28",
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/bench/src/scheme/batch_settlement.rs#L28",
               "snippet": "use ed25519_dalek::{Signer as _, SigningKey};"
             },
             {
               "file": "rust/bench/src/scheme/batch_settlement.rs",
               "line": 1191,
-              "url": "https://github.com/solana-foundation/pay/blob/e5782b1c25fc3007f0d81d84d655a24a56a4b90e/rust/bench/src/scheme/batch_settlement.rs#L1191",
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/bench/src/scheme/batch_settlement.rs#L1191",
               "snippet": "use ed25519_dalek::{Signer as _, SigningKey};"
             },
             {
               "file": "rust/bench/src/scheme/mpp_session.rs",
               "line": 341,
-              "url": "https://github.com/solana-foundation/pay/blob/e5782b1c25fc3007f0d81d84d655a24a56a4b90e/rust/bench/src/scheme/mpp_session.rs#L341",
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/bench/src/scheme/mpp_session.rs#L341",
               "snippet": "let voucher_key = ed25519_dalek::SigningKey::from_bytes(&session_kp.seed());"
             }
           ]
@@ -781,7 +781,7 @@
       "default_branch": "master",
       "head_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
       "short_sha": "1d86633e",
-      "pushed_at": "2026-12-15",
+      "pushed_at": "2026-12-22",
       "files_scanned": 105,
       "score": 90,
       "grade": "READY",
@@ -835,7 +835,7 @@
       "repo": "anza-xyz/pinocchio",
       "url": "https://github.com/anza-xyz/pinocchio",
       "category": "Core SDKs & Frameworks",
-      "stars": 983,
+      "stars": 984,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "545b17efcbc2552e4e64127c38ef65b73de7f249",
@@ -1076,7 +1076,7 @@
       "default_branch": "main",
       "head_sha": "8646ee67f5132172edd02e4427e207f2fa1152d4",
       "short_sha": "8646ee67",
-      "pushed_at": "2026-12-20",
+      "pushed_at": "2026-12-22",
       "files_scanned": 114,
       "score": 90,
       "grade": "READY",
@@ -1621,7 +1621,7 @@
       "repo": "igneous-labs/S",
       "url": "https://github.com/igneous-labs/S",
       "category": "Perps, Lending & Staking",
-      "stars": 50,
+      "stars": 51,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "66de438b9e049aacc193b5795d26ac055d86d770",
@@ -1683,9 +1683,9 @@
       "stars": 37,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "efac70a21530802adc55b61259469d8c309b5d09",
-      "short_sha": "efac70a2",
-      "pushed_at": "2026-12-15",
+      "head_sha": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
+      "short_sha": "8f8dbd73",
+      "pushed_at": "2026-12-22",
       "files_scanned": 24,
       "score": 90,
       "grade": "READY",
@@ -1727,7 +1727,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/solana-program/associated-token-account/blob/efac70a21530802adc55b61259469d8c309b5d09/Cargo.toml#L1",
+              "url": "https://github.com/solana-program/associated-token-account/blob/8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -1881,7 +1881,7 @@
       "default_branch": "pq_tx_sdk_integration",
       "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
       "short_sha": "6f54b247",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 1134,
       "score": 90,
       "grade": "READY",
@@ -2024,9 +2024,9 @@
       "stars": 631,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
-      "short_sha": "5064a403",
-      "pushed_at": "2026-12-18",
+      "head_sha": "a812ec97bc6265afa9dfde1d4069a210f78c67f1",
+      "short_sha": "a812ec97",
+      "pushed_at": "2026-12-22",
       "files_scanned": 156,
       "score": 80,
       "grade": "READY",
@@ -2047,7 +2047,7 @@
             {
               "file": "crates/core/src/rpc/utils.rs",
               "line": 144,
-              "url": "https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/rpc/utils.rs#L144",
+              "url": "https://github.com/solana-foundation/surfpool/blob/a812ec97bc6265afa9dfde1d4069a210f78c67f1/crates/core/src/rpc/utils.rs#L144",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // Golden, bump if MAX_TRANSACTION_SIZE changes"
             }
           ]
@@ -2068,7 +2068,7 @@
             {
               "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
               "line": 489,
-              "url": "https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
+              "url": "https://github.com/solana-foundation/surfpool/blob/a812ec97bc6265afa9dfde1d4069a210f78c67f1/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
               "snippet": "let mut all = vec![ComputeBudgetInstruction::set_compute_unit_limit("
             }
           ]
@@ -2248,7 +2248,7 @@
       "default_branch": "main",
       "head_sha": "08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7",
       "short_sha": "08b89df3",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 312,
       "score": 80,
       "grade": "READY",
@@ -2319,7 +2319,7 @@
       "default_branch": "main",
       "head_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
       "short_sha": "a0b08053",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 252,
       "score": 80,
       "grade": "READY",
@@ -2603,7 +2603,7 @@
       "default_branch": "main",
       "head_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
       "short_sha": "2efdde6b",
-      "pushed_at": "2026-12-04",
+      "pushed_at": "2026-12-22",
       "files_scanned": 35,
       "score": 80,
       "grade": "READY",
@@ -2672,8 +2672,8 @@
       "stars": 2024,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "0b6de5d0ed850f96f604558d578a1c5810d58ad8",
-      "short_sha": "0b6de5d0",
+      "head_sha": "93cf9a5bfe244be8ad516b867bf9587af906ebb6",
+      "short_sha": "93cf9a5b",
       "pushed_at": "2026-12-22",
       "files_scanned": 1136,
       "score": 70,
@@ -2694,14 +2694,14 @@
           "evidence": [
             {
               "file": "rpc/src/rpc.rs",
-              "line": 3855,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/rpc/src/rpc.rs#L3855",
+              "line": 3894,
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/rpc/src/rpc.rs#L3894",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
             },
             {
               "file": "rpc/src/rpc.rs",
-              "line": 3889,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/rpc/src/rpc.rs#L3889",
+              "line": 3928,
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/rpc/src/rpc.rs#L3928",
               "snippet": "(MAX_BASE64_SIZE, MAX_V1_TRANSACTION_SIZE)"
             }
           ]
@@ -2715,19 +2715,19 @@
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 11,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/builtins-default-costs/src/lib.rs#L11",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/builtins-default-costs/src/lib.rs#L11",
               "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
             },
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 119,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/builtins-default-costs/src/lib.rs#L119",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/builtins-default-costs/src/lib.rs#L119",
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
               "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
               "line": 33,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
               "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
@@ -2741,7 +2741,7 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 130,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/cli/src/compute_budget.rs#L130",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/cli/src/compute_budget.rs#L130",
               "snippet": "instructions[index].data = ComputeBudgetInstruction::set_compute_unit_limit(limit).data;"
             }
           ]
@@ -2755,7 +2755,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -2850,7 +2850,7 @@
       "default_branch": "master",
       "head_sha": "4e8603638f03cc80ffb2ffbc56d44a75e9149d8e",
       "short_sha": "4e860363",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 1196,
       "score": 70,
       "grade": "PARTIAL",
@@ -2946,9 +2946,9 @@
       "stars": 707,
       "language": "TypeScript",
       "default_branch": "main",
-      "head_sha": "f905808ae3f546c877caf2b45e64d915356cba04",
-      "short_sha": "f905808a",
-      "pushed_at": "2026-12-21",
+      "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
+      "short_sha": "eebc6088",
+      "pushed_at": "2026-12-22",
       "files_scanned": 904,
       "score": 70,
       "grade": "PARTIAL",
@@ -2969,13 +2969,13 @@
             {
               "file": "packages/transactions/src/transaction-size.ts",
               "line": 63,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size.ts#L63",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size.ts#L63",
               "snippet": "return isVersionOne ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
             },
             {
               "file": "packages/transactions/src/transaction-size-limits.ts",
               "line": 29,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L29",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size-limits.ts#L29",
               "snippet": "export const V1_TRANSACTION_SIZE_LIMIT = 4096;"
             }
           ]
@@ -2989,13 +2989,13 @@
             {
               "file": "packages/keys/src/signatures.ts",
               "line": 67,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L67",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/keys/src/signatures.ts#L67",
               "snippet": "putativeSignature.length < 64 ||"
             },
             {
               "file": "packages/keys/src/signatures.ts",
               "line": 145,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/keys/src/signatures.ts#L145",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/keys/src/signatures.ts#L145",
               "snippet": "putativeSignature.length < 64 ||"
             }
           ]
@@ -3102,9 +3102,9 @@
       "stars": 313,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "ca125d91a988517a55c015325a4dfb195813ffd4",
-      "short_sha": "ca125d91",
-      "pushed_at": "2026-12-21",
+      "head_sha": "01995b1103c3d53b8a7e675afe44457ad6570baf",
+      "short_sha": "01995b11",
+      "pushed_at": "2026-12-22",
       "files_scanned": 53,
       "score": 70,
       "grade": "PARTIAL",
@@ -3132,13 +3132,13 @@
             {
               "file": "harness/src/program.rs",
               "line": 41,
-              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/harness/src/program.rs#L41",
+              "url": "https://github.com/anza-xyz/mollusk/blob/01995b1103c3d53b8a7e675afe44457ad6570baf/harness/src/program.rs#L41",
               "snippet": "ed25519_program::ID as ED25519_PROGRAM, secp256k1_program::ID as SECP256K1_PROGRAM,"
             },
             {
               "file": "harness/src/program.rs",
               "line": 48,
-              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/harness/src/program.rs#L48",
+              "url": "https://github.com/anza-xyz/mollusk/blob/01995b1103c3d53b8a7e675afe44457ad6570baf/harness/src/program.rs#L48",
               "snippet": "ED25519_PROGRAM | SECP256K1_PROGRAM | SECP256R1_PROGRAM"
             }
           ]
@@ -3159,7 +3159,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/anza-xyz/mollusk/blob/ca125d91a988517a55c015325a4dfb195813ffd4/Cargo.toml#L1",
+              "url": "https://github.com/anza-xyz/mollusk/blob/01995b1103c3d53b8a7e675afe44457ad6570baf/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -3478,7 +3478,7 @@
       "repo": "Ellipsis-Labs/phoenix-sdk",
       "url": "https://github.com/Ellipsis-Labs/phoenix-sdk",
       "category": "DEXs & Aggregators",
-      "stars": 99,
+      "stars": 100,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
@@ -3729,7 +3729,7 @@
       "default_branch": "master",
       "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
       "short_sha": "cfa33f36",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 1150,
       "score": 70,
       "grade": "PARTIAL",
@@ -3834,7 +3834,7 @@
       "repo": "otter-sec/anchor",
       "url": "https://github.com/otter-sec/anchor",
       "category": "Core SDKs & Frameworks",
-      "stars": 5175,
+      "stars": 5176,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
@@ -3924,12 +3924,12 @@
       "repo": "solana-foundation/solana-web3.js",
       "url": "https://github.com/solana-foundation/solana-web3.js",
       "category": "Core SDKs & Frameworks",
-      "stars": 2780,
+      "stars": 2781,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "7adb7d47cb14197a86e9f3c9806ac0cc78eaa751",
       "short_sha": "7adb7d47",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 98,
       "score": 60,
       "grade": "PARTIAL",
@@ -4002,13 +4002,13 @@
       "repo": "firedancer-io/firedancer",
       "url": "https://github.com/firedancer-io/firedancer",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 1585,
+      "stars": 1584,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "606260d24e83ee3cffe1ac8203330873b6014466",
-      "short_sha": "606260d2",
+      "head_sha": "e7a07d7059d9fbe4ed6037712d83a0ca84f91dec",
+      "short_sha": "e7a07d70",
       "pushed_at": "2026-12-22",
-      "files_scanned": 1558,
+      "files_scanned": 1560,
       "score": 60,
       "grade": "PARTIAL",
       "checks": {
@@ -4028,19 +4028,19 @@
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 43,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/txn/fd_txn.h#L43",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/txn/fd_txn.h#L43",
               "snippet": "only transaction format that supports an MTU greater than 1232"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 65,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/txn/fd_txn.h#L65",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/txn/fd_txn.h#L65",
               "snippet": "For V0 transactions, which have an MTU of 1232 B, the maximum signatures"
             },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 97,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/txn/fd_txn.h#L97",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/txn/fd_txn.h#L97",
               "snippet": "the 1232-byte V0 MTU and the requirement that each lookup reference at"
             }
           ]
@@ -4054,19 +4054,19 @@
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 176,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/ed25519/crc/fd_ed25519_cache.c#L176",
               "snippet": "Returns exactly what fd_ed25519_verify returns for the same msg, sig and public_key. */"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
               "line": 207,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
               "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
             },
             {
               "file": "src/ballet/ed25519/crc/fd_ed25519_crc.h",
               "line": 13,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/ballet/ed25519/crc/fd_ed25519_crc.h#L13",
               "snippet": "- results[i] of a batch is exactly fd_ed25519_verify's code for item i, error precedence"
             }
           ]
@@ -4863,7 +4863,7 @@
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 24,
+      "stars": 25,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
@@ -5305,7 +5305,7 @@
       "default_branch": "main",
       "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
       "short_sha": "75aa0e3f",
-      "pushed_at": "2026-12-21",
+      "pushed_at": "2026-12-22",
       "files_scanned": 1041,
       "score": 40,
       "grade": "AT RISK",
@@ -5623,7 +5623,7 @@
       "default_branch": "master",
       "head_sha": "abf491d032c769bc94779b41d17cd9923527c479",
       "short_sha": "abf491d0",
-      "pushed_at": "2026-12-17",
+      "pushed_at": "2026-12-22",
       "files_scanned": 1048,
       "score": 30,
       "grade": "AT RISK",
@@ -6043,12 +6043,13 @@
       "all_respondents": {
         "reviewed": true,
         "first_response_at": "2026-12-16T22:29:09Z",
-        "last_response_at": "2026-12-22T01:38:59Z",
+        "last_response_at": "2026-12-22T17:41:52Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
-      "days_open": 6
+      "days_open": 6,
+      "impact_reason": "Outside the scored repositories"
     },
     {
       "repo": "solana-foundation/surfpool",
@@ -6061,7 +6062,7 @@
       "base_branch": "main",
       "base_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
       "head_sha": "9cd78b2293285d80d5ff67542b07459c6bbc7e13",
-      "merge_sha": "f5cad892b7b2e0a9a23b6740a585a201be07ae19",
+      "merge_sha": "148d752ead0131b4e88c864c18f1e06d3ee52b1e",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-22T00:40:26Z",
       "maintainers": {
@@ -6079,12 +6080,7 @@
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-foundation/surfpool/pull/1052",
       "days_open": 0,
-      "impact": {
-        "base_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
-        "result_sha": "f5cad892b7b2e0a9a23b6740a585a201be07ae19",
-        "before": 80,
-        "after": 100
-      }
+      "impact_reason": "Base differs from the scan"
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -6115,7 +6111,12 @@
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/79",
       "days_open": 0,
-      "impact_reason": "Base differs from the scan"
+      "impact": {
+        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "result_sha": "3819db3f52029f41fc9bc79ad148693e9a1e1aff",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "blueshift-gg/starkraft",
@@ -6195,19 +6196,20 @@
       "created_at": "2026-12-19T13:46:05Z",
       "maintainers": {
         "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "first_response_at": "2026-12-22T17:35:38Z",
+        "last_response_at": "2026-12-22T17:35:38Z",
+        "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "first_response_at": "2026-12-22T17:35:38Z",
+        "last_response_at": "2026-12-22T17:35:38Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2298",
-      "days_open": 3
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/kit",
@@ -6219,25 +6221,26 @@
       "merged_at": null,
       "base_branch": "experimental/tx-v2",
       "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "6fb39ab7ab51c7c964bb41b761d0ef2d37046bc4",
-      "merge_sha": "43274b6f1bcae90d51e45a6840c3d69e0a286c4e",
+      "head_sha": "17fea63a7cca4be3e0b6558aa6dd9571152650a0",
+      "merge_sha": "ba906acc73273471ec3dee8ec5929875bc0be272",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T14:16:36Z",
       "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "reviewed": true,
+        "first_response_at": "2026-12-22T14:50:15Z",
+        "last_response_at": "2026-12-22T15:00:53Z",
+        "days_since_response": 0
       },
       "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "reviewed": true,
+        "first_response_at": "2026-12-22T14:50:15Z",
+        "last_response_at": "2026-12-22T15:02:56Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2299",
-      "days_open": 3
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -6267,7 +6270,13 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/65",
-      "days_open": 6
+      "days_open": 6,
+      "impact": {
+        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "result_sha": "c5de90b7f68d76913d3abe1da766f0fa3f7a74be",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "anza-xyz/kit",
@@ -6279,25 +6288,26 @@
       "merged_at": null,
       "base_branch": "experimental/tx-v2",
       "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "59e7dce20efe11db172c1f79650752a57aec2848",
-      "merge_sha": "35a85327c0ef3a7fff40719b6c551ecaf7f142b2",
+      "head_sha": "a9f91a09e1ef242fe19360f5e497152ebbf3b416",
+      "merge_sha": "ac5212726591d1ee5fed16a5b0b84155d308b6ca",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T17:42:49Z",
       "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:42:06Z",
+        "last_response_at": "2026-12-22T17:42:06Z",
+        "days_since_response": 0
       },
       "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:42:06Z",
+        "last_response_at": "2026-12-22T17:42:06Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2303",
-      "days_open": 3
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "otter-sec/anchor",
@@ -6373,36 +6383,6 @@
     },
     {
       "repo": "anza-xyz/kit",
-      "number": 2304,
-      "title": "fix(transaction-messages): omit priorityFeeLamports 0n from v1/v2 config mask and values",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "cc9154a3c555185f7d9e41febb3f0c1c3aca6157",
-      "merge_sha": "909edc6cb09878bddd090fdb23099dda52b467e2",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T18:22:53Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2304",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
       "number": 2302,
       "title": "feat(transactions): fix encodeTypedSignature FIPS 204 context JSDoc and add signer-address binding check",
       "author": "0xNyk",
@@ -6410,176 +6390,27 @@
       "closed_at": null,
       "merged_at": null,
       "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "b703be2eafd274489a0ebf9a29856e71178b771a",
-      "merge_sha": "e69d89635e69733209b2f98af35cb65f6845000e",
+      "base_sha": "66fa2db525945187dfb387bc5df5552ac17c0bf1",
+      "head_sha": "6bed26d31e501cf2963c2c666cf49d064c405522",
+      "merge_sha": "d442c24a2872f43bf6257d17ba04308f51069a21",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T17:40:51Z",
       "maintainers": {
         "reviewed": true,
         "first_response_at": "2026-12-21T11:35:53Z",
-        "last_response_at": "2026-12-21T11:40:43Z",
-        "days_since_response": 1
+        "last_response_at": "2026-12-22T18:13:20Z",
+        "days_since_response": 0
       },
       "all_respondents": {
         "reviewed": true,
         "first_response_at": "2026-12-21T11:35:53Z",
-        "last_response_at": "2026-12-21T11:40:43Z",
-        "days_since_response": 1
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2302",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2301,
-      "title": "fix(transaction-messages): reject ComputeBudgetProgram instructions on v1 and v2 messages",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "aabeab4bad795e412175c780998082febc332a01",
-      "merge_sha": "4484d4393361541b22f9c3d139d4cffcd5babb1a",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T16:08:40Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2301",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2300,
-      "title": "Validate priorityFeeLamports and loadedAccountsDataSizeLimit in transaction message helpers",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "c52c5614963ea0618925d472f7492c8aa11e4f22",
-      "merge_sha": "26120af051cd6e11ec9dc12e4812479642c05502",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T15:46:06Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2300",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2297,
-      "title": "fix(transactions): reject non-64-byte signatures in legacy, v0 and v1 signature encoders",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "e0179c338036b0a6098bc2ca711f921e971126d1",
-      "merge_sha": "611a63bf019901213a31052ce060b832882ee55d",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T12:16:11Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": "2026-12-21T10:58:10Z",
-        "last_response_at": "2026-12-21T10:58:35Z",
-        "days_since_response": 1
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-21T10:58:10Z",
-        "last_response_at": "2026-12-22T07:43:14Z",
+        "last_response_at": "2026-12-22T18:13:20Z",
         "days_since_response": 0
       },
       "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2297",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2296,
-      "title": "Reject unknown bits in v1 and v2 transaction config masks",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "ba61ec4136fabcaada29690ac2de310c14620991",
-      "merge_sha": "cac1e99fdcba088ee26b340de36e160856e6bd4d",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T12:07:29Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2296",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2292,
-      "title": "Throw on unsupported v1/v2 messages in compute unit price helpers",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "f224a7eae32f64ed1e46e428060584382fa69312",
-      "merge_sha": "5343b0395ad3c4ed50a0afa5f41313f3dd45e275",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T10:25:37Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-22",
-      "url": "https://github.com/anza-xyz/kit/pull/2292",
-      "days_open": 3
+      "url": "https://github.com/anza-xyz/kit/pull/2302",
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "tkhq/sdk",
@@ -6640,7 +6471,13 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/apfitzge/agave/pull/23",
-      "days_open": 2
+      "days_open": 2,
+      "impact": {
+        "base_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "result_sha": "16ad5f2766b3c335da12802b2010ded0cafdd4c1",
+        "before": 90,
+        "after": 90
+      }
     },
     {
       "repo": "apfitzge/agave",
@@ -7030,7 +6867,13 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/76",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "result_sha": "9f0e9424c978c62d094cfb3651a665edec123911",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -7060,7 +6903,13 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/80",
-      "days_open": 0
+      "days_open": 0,
+      "impact": {
+        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "result_sha": "71a1308d7e3502ed16f2c3d1b8a7d7c2bb3cdfd9",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -7090,7 +6939,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/133",
-      "days_open": 4
+      "days_open": 4,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -7120,7 +6970,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/137",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "anza-xyz/agave",
@@ -7150,7 +7001,39 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/agave/pull/17235",
-      "days_open": 20
+      "days_open": 20,
+      "impact_reason": "Base differs from the scan"
+    },
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 135,
+      "title": "docs(changelog): note the SIMD-0742 feature gate and TPU bandwidth increase",
+      "author": "DSharifi",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "SIMD_0742_transaction_8kib_limit",
+      "base_sha": "6ed755f97bf7419b9ee4e049408d3907c3651430",
+      "head_sha": "a1479a1318f9c015dd1df7756913ccae875cede4",
+      "merge_sha": "76a5e803eb1bde29a22efab257e81684e20636f0",
+      "scope": "Core Client",
+      "created_at": "2026-12-21T19:49:50Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T14:54:29Z",
+        "last_response_at": "2026-12-22T14:54:29Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/135",
+      "days_open": 1,
+      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
@@ -7681,37 +7564,6 @@
       "url": "https://github.com/blueshift-gg/vector-mayo2/pull/7",
       "days_open": 1,
       "impact_reason": "Outside the scored repositories"
-    },
-    {
-      "repo": "anza-xyz/kit",
-      "number": 2295,
-      "title": "Validate typed signer public key length and signature bump range",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "experimental/tx-v2",
-      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "4b1221d4a5d3482a7a73fd4258b3bd88a291bf62",
-      "merge_sha": "b253aff749261236af1dd35c0ac378a25aae42e0",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-19T11:33:49Z",
-      "maintainers": {
-        "reviewed": true,
-        "first_response_at": "2026-12-21T11:22:27Z",
-        "last_response_at": "2026-12-21T11:23:34Z",
-        "days_since_response": 1
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-21T11:22:27Z",
-        "last_response_at": "2026-12-21T11:25:08Z",
-        "days_since_response": 1
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/anza-xyz/kit/pull/2295",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
     },
     {
       "repo": "pyth-network/pyth-crosschain",
@@ -8636,7 +8488,8 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/agave/pull/17579",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Base differs from the scan"
     },
     {
       "repo": "Kamino-Finance/kliquidity-sdk",
@@ -8704,66 +8557,6 @@
       "url": "https://github.com/anza-xyz/agave-block-production/pull/131",
       "days_open": 6,
       "impact_reason": "Targets a different branch"
-    },
-    {
-      "repo": "anza-xyz/agave-block-production",
-      "number": 135,
-      "title": "docs(changelog): note the SIMD-0742 feature gate and TPU bandwidth increase",
-      "author": "DSharifi",
-      "status": "DRAFT",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "SIMD_0742_transaction_8kib_limit",
-      "base_sha": "36e34804c4a08156cbe28e859dc30f713a70534c",
-      "head_sha": "89825c7b9cbe56a26925739fb9579155f3c14290",
-      "merge_sha": "32e094f1d2886c4f92a97ceac76a159bc3822dd8",
-      "scope": "Core Client",
-      "created_at": "2026-12-21T19:49:50Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/anza-xyz/agave-block-production/pull/135",
-      "days_open": 1
-    },
-    {
-      "repo": "anza-xyz/agave-block-production",
-      "number": 136,
-      "title": "feat(feature-set): use a placeholder key for the SIMD-0742 feature",
-      "author": "DSharifi",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "SIMD_0742_transaction_8kib_limit",
-      "base_sha": "36e34804c4a08156cbe28e859dc30f713a70534c",
-      "head_sha": "83b071efb0f80d48fa9c40f905572518175feb9f",
-      "merge_sha": "171ae56cc7b11ddfb28fc2823a936fd17e1ad925",
-      "scope": "Core Client",
-      "created_at": "2026-12-21T20:02:23Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/anza-xyz/agave-block-production/pull/136",
-      "days_open": 1
     },
     {
       "repo": "solana-program/token-2022",
@@ -8968,10 +8761,259 @@
       },
       "updated_at": "2026-12-18",
       "url": "https://github.com/solana-program/pq-key-registry/pull/50",
-      "days_open": 8
+      "days_open": 8,
+      "impact_reason": "Base differs from the scan"
     }
   ],
   "closed_prs": [
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2304,
+      "title": "fix(transaction-messages): omit priorityFeeLamports 0n from v1/v2 config mask and values",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T18:48:14Z",
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "cc9154a3c555185f7d9e41febb3f0c1c3aca6157",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T18:22:53Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:03:05Z",
+        "last_response_at": "2026-12-22T18:03:05Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:03:05Z",
+        "last_response_at": "2026-12-22T18:03:05Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2304",
+      "days_open": 3,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2301,
+      "title": "fix(transaction-messages): reject ComputeBudgetProgram instructions on v1 and v2 messages",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T18:48:06Z",
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "aabeab4bad795e412175c780998082febc332a01",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T16:08:40Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T17:57:52Z",
+        "last_response_at": "2026-12-22T17:57:52Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T17:57:52Z",
+        "last_response_at": "2026-12-22T17:57:52Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2301",
+      "days_open": 3,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2292,
+      "title": "Throw on unsupported v1/v2 messages in compute unit price helpers",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T18:11:32Z",
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "f224a7eae32f64ed1e46e428060584382fa69312",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T10:25:37Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:11:32Z",
+        "last_response_at": "2026-12-22T18:11:32Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:11:32Z",
+        "last_response_at": "2026-12-22T18:11:32Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2292",
+      "days_open": 3,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2296,
+      "title": "Reject unknown bits in v1 and v2 transaction config masks",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T18:09:15Z",
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "ba61ec4136fabcaada29690ac2de310c14620991",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T12:07:29Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:09:15Z",
+        "last_response_at": "2026-12-22T18:09:15Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:09:15Z",
+        "last_response_at": "2026-12-22T18:09:15Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2296",
+      "days_open": 3,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2300,
+      "title": "Validate priorityFeeLamports and loadedAccountsDataSizeLimit in transaction message helpers",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T18:06:52Z",
+      "merged_at": null,
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "c52c5614963ea0618925d472f7492c8aa11e4f22",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T15:46:06Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:06:52Z",
+        "last_response_at": "2026-12-22T18:06:52Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T18:06:52Z",
+        "last_response_at": "2026-12-22T18:06:52Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2300",
+      "days_open": 3,
+      "impact_reason": "Closed without merging"
+    },
+    {
+      "repo": "anza-xyz/agave-block-production",
+      "number": 136,
+      "title": "feat(feature-set): use a placeholder key for the SIMD-0742 feature",
+      "author": "DSharifi",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T14:44:05Z",
+      "merged_at": "2026-12-22T14:44:05Z",
+      "base_branch": "SIMD_0742_transaction_8kib_limit",
+      "base_sha": "36e34804c4a08156cbe28e859dc30f713a70534c",
+      "head_sha": "83b071efb0f80d48fa9c40f905572518175feb9f",
+      "merge_sha": "6ed755f97bf7419b9ee4e049408d3907c3651430",
+      "scope": "Core Client",
+      "created_at": "2026-12-21T20:02:23Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T14:19:16Z",
+        "last_response_at": "2026-12-22T14:19:16Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/agave-block-production/pull/136",
+      "days_open": 1,
+      "impact_reason": "Targets a different branch"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2295,
+      "title": "Validate typed signer public key length and signature bump range",
+      "author": "0xNyk",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T14:43:41Z",
+      "merged_at": "2026-12-22T14:43:41Z",
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "4b1221d4a5d3482a7a73fd4258b3bd88a291bf62",
+      "merge_sha": "66fa2db525945187dfb387bc5df5552ac17c0bf1",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T11:33:49Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T11:22:27Z",
+        "last_response_at": "2026-12-21T11:23:34Z",
+        "days_since_response": 1
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T11:22:27Z",
+        "last_response_at": "2026-12-21T11:25:08Z",
+        "days_since_response": 1
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2295",
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
+    },
+    {
+      "repo": "anza-xyz/kit",
+      "number": 2297,
+      "title": "fix(transactions): reject non-64-byte signatures in legacy, v0 and v1 signature encoders",
+      "author": "0xNyk",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T14:42:23Z",
+      "merged_at": "2026-12-22T14:42:23Z",
+      "base_branch": "experimental/tx-v2",
+      "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
+      "head_sha": "e0179c338036b0a6098bc2ca711f921e971126d1",
+      "merge_sha": "4e52effe1a4316343f3d73d192eed22c424980e7",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-19T12:16:11Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T10:58:10Z",
+        "last_response_at": "2026-12-22T14:41:58Z",
+        "days_since_response": 0
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T10:58:10Z",
+        "last_response_at": "2026-12-22T14:41:58Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/kit/pull/2297",
+      "days_open": 3,
+      "impact_reason": "Targets a different branch"
+    },
     {
       "repo": "firedancer-io/firedancer",
       "number": 13188,
@@ -9000,7 +9042,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/firedancer-io/firedancer/pull/13188",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Could not isolate this merge"
     },
     {
       "repo": "firedancer-io/firedancer",
@@ -9030,7 +9073,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/firedancer-io/firedancer/pull/13184",
-      "days_open": 0
+      "days_open": 0,
+      "impact_reason": "Closed without merging"
     },
     {
       "repo": "0dotxyz/marginfi-v2",
@@ -9060,7 +9104,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/0dotxyz/marginfi-v2/pull/798",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Closed without merging"
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -9091,7 +9136,12 @@
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/67",
       "days_open": 4,
-      "impact_reason": "Merge absent from the scanned commit"
+      "impact": {
+        "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
+        "result_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "before": 100,
+        "after": 100
+      }
     },
     {
       "repo": "solana-foundation/solana-improvement-documents",
@@ -9725,7 +9775,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/64",
-      "days_open": 2
+      "days_open": 2,
+      "impact_reason": "Could not isolate this merge"
     }
   ],
   "open_prs_updated_at": "Dec 22, 2026"

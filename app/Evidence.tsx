@@ -20,12 +20,15 @@ export function Badge({ status, label }: { status: string; label?: string }) {
   );
 }
 
-function ReceiptNote({ repo }: { repo: string }) {
-  const receipt = receiptFor(repo);
+function ReceiptNote({ repo }: { repo: Repository }) {
+  const receipt = receiptFor(repo.repo);
   if (!receipt) return null;
   return (
     <div className="receipt-callout">
-      <p>{receipt.summary}</p>
+      <p>
+        The static scan scored {repo.score}/100 at <code>{repo.short_sha}</code>
+        . {receipt.summary}
+      </p>
       <p className="receipt-callout-links">
         {receipt.links.map((link) => (
           <a key={link.href} href={link.href}>
@@ -72,7 +75,7 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
-      {kind === "pq" && <ReceiptNote repo={repo.repo} />}
+      {kind === "pq" && <ReceiptNote repo={repo} />}
       {checksFor(kind).map(({ key, label }) => {
         const c = repo.checks[key];
         return (

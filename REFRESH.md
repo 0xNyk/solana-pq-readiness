@@ -1,5 +1,18 @@
 # Readiness refresh, December 22, 2026
 
+## Dashboard refresh at 18:51 UTC
+
+Both scans covered the same 77 repositories. Thirteen branches advanced since the previous scan. No repository changed score. GitHub returned 404 for Switchboard, so both scans used its last verified commit, `2121341f`. We verified the other 76 branch tips.
+
+| Dashboard | Score | Active including drafts | Merged | Closed without merging |
+| --- | ---: | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.5 | 79 | 12 | 20 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 23 | 2 | 3 |
+
+Kit [#2295](https://github.com/anza-xyz/kit/pull/2295) and [#2297](https://github.com/anza-xyz/kit/pull/2297) merged into `experimental/tx-v2`. The scanner reads Kit’s `main` branch. [Agave block production #136](https://github.com/anza-xyz/agave-block-production/pull/136) also merged into a separate branch. The tracker records all three merges and five Kit closures. Open PRs contribute zero points.
+
+All 30 mainnet program records matched at finalized slot 484,705,731. We verified the 12 archived Edgenet receipts and the saved replay. Edgenet still returned the baseline RPC format.
+
 ## Client milestones at 14:30 UTC
 
 The [PQ feed](https://pq.vardek.xyz/#open-prs) now tracks two core client PRs. Scores stay at 75.5. Open PRs add zero points, and the merge came after the scanned Firedancer commit.

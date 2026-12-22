@@ -440,6 +440,6 @@
       "starkraft": "Requires the original 32-byte seed. The prototype records a key commitment. Programs must opt in to honor it."
     }
   ],
-  "programs_verified_at_utc": "2026-12-22T00:55:53Z",
-  "programs_verified_slot": 484407955
+  "programs_verified_at_utc": "2026-12-22T18:50:59Z",
+  "programs_verified_slot": 484705731
 }
