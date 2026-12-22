@@ -51,7 +51,7 @@ The test command runs the offline audit checks, builds the site and runs Chromiu
 
 ## Data and reports
 
-The [December 21 refresh](REFRESH.md) separates upstream changes from scanner corrections and compares pending SDK patches with the scanned commits.
+The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commits and any repositories whose branch tips we could not verify.
 
 - [data/scoreboard.json](data/scoreboard.json) supplies the index, PR feed and public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
 - [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
