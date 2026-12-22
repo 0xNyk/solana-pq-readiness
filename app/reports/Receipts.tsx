@@ -1,3 +1,5 @@
+import { findReport } from "../../lib/reports";
+
 const kindClass = {
   measured: "tag-mint",
   modeled: "tag-gold",
@@ -37,6 +39,9 @@ function Links({ items }: { items: { href: string; label: string }[] }) {
 }
 
 export default function Receipts() {
+  const firedancer = findReport({ owner: "firedancer-io", name: "firedancer" });
+  const edgenet = findReport({ owner: "apfitzge", name: "agave" });
+  const agave = findReport({ owner: "anza-xyz", name: "agave" });
   return (
     <>
       <section
@@ -488,10 +493,10 @@ export default function Receipts() {
               <a href="/repositories/firedancer-io/firedancer/">
                 Firedancer Validator
               </a>{" "}
-              score is the static scan of <code>606260d2</code>. This receipt
-              pins <code>f37f01eb</code>. Shred counts are exact geometry. WAN
-              handshake delay and 2-hop Rotor propagation latency are modeled.
-              Reed-Solomon CPU times are measured means.
+              score is the static scan of <code>{firedancer.short_sha}</code>.
+              This receipt pins <code>f37f01eb</code>. Shred counts are exact
+              geometry. WAN handshake delay and 2-hop Rotor propagation latency
+              are modeled. Reed-Solomon CPU times are measured means.
             </p>
           </div>
           <Links
@@ -715,11 +720,11 @@ export default function Receipts() {
               Directly measured on an 8-core Xeon with AVX-512. This is not a
               rescore of{" "}
               <a href="/repositories/apfitzge/agave/">Agave Edgenet</a> (
-              <code>6f54b247</code>) or{" "}
+              <code>{edgenet.short_sha}</code>) or{" "}
               <a href="/repositories/anza-xyz/agave/">Agave mainnet</a> (
-              <code>0b6de5d0</code>). The 64-core totals are modeled. The 14.5
-              ms verify and 240.9 KiB proof belong to the single-proof leanVM
-              path, not the depth-1 4-to-1 path.
+              <code>{agave.short_sha}</code>). The 64-core totals are modeled.
+              The 14.5 ms verify and 240.9 KiB proof belong to the single-proof
+              leanVM path, not the depth-1 4-to-1 path.
             </p>
           </div>
           <Links

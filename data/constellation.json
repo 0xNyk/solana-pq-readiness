@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:57:20Z",
+  "generated_at": "2026-12-22T18:51:57Z",
   "audit_date": "Dec 22, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -272,8 +272,8 @@
       "stars": 2024,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "0b6de5d0ed850f96f604558d578a1c5810d58ad8",
-      "short_sha": "0b6de5d0",
+      "head_sha": "93cf9a5bfe244be8ad516b867bf9587af906ebb6",
+      "short_sha": "93cf9a5b",
       "score": 40,
       "grade": "LIMITED",
       "files_scanned": 1121,
@@ -287,7 +287,7 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 105,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/cli/src/compute_budget.rs#L105",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/cli/src/compute_budget.rs#L105",
               "snippet": "set_compute_unit_limit(message, compute_unit_limit, compute_unit_price);"
             }
           ]
@@ -301,7 +301,7 @@
             {
               "file": "cli/src/compute_budget.rs",
               "line": 58,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/cli/src/compute_budget.rs#L58",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/cli/src/compute_budget.rs#L58",
               "snippet": ".units_consumed"
             }
           ]
@@ -315,7 +315,7 @@
             {
               "file": "cli-output/src/cli_output.rs",
               "line": 2336,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/cli-output/src/cli_output.rs#L2336",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/cli-output/src/cli_output.rs#L2336",
               "snippet": ".last_valid_block_height"
             }
           ]
@@ -329,7 +329,7 @@
             {
               "file": "client/src/nonblocking/tpu_client.rs",
               "line": 98,
-              "url": "https://github.com/anza-xyz/agave/blob/0b6de5d0ed850f96f604558d578a1c5810d58ad8/client/src/nonblocking/tpu_client.rs#L98",
+              "url": "https://github.com/anza-xyz/agave/blob/93cf9a5bfe244be8ad516b867bf9587af906ebb6/client/src/nonblocking/tpu_client.rs#L98",
               "snippet": "builder = builder.leader_send_fanout(fanout);"
             }
           ]
@@ -1204,8 +1204,8 @@
       "stars": 707,
       "language": "TypeScript",
       "default_branch": "main",
-      "head_sha": "f905808ae3f546c877caf2b45e64d915356cba04",
-      "short_sha": "f905808a",
+      "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
+      "short_sha": "eebc6088",
       "score": 30,
       "grade": "LIMITED",
       "files_scanned": 904,
@@ -1219,7 +1219,7 @@
             {
               "file": "packages/kit/src/resource-limit-estimation.ts",
               "line": 97,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/kit/src/resource-limit-estimation.ts#L97",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/kit/src/resource-limit-estimation.ts#L97",
               "snippet": "m => setTransactionMessageComputeUnitLimit(MAX_COMPUTE_UNIT_LIMIT, m),"
             }
           ]
@@ -1233,7 +1233,7 @@
             {
               "file": "packages/kit/src/resource-limit-estimation.ts",
               "line": 122,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/kit/src/resource-limit-estimation.ts#L122",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/kit/src/resource-limit-estimation.ts#L122",
               "snippet": "if (simulationResult.unitsConsumed == null) {"
             }
           ]
@@ -1247,7 +1247,7 @@
             {
               "file": "packages/kit/src/decompile-transaction-message-fetching-lookup-tables.ts",
               "line": 40,
-              "url": "https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/kit/src/decompile-transaction-message-fetching-lookup-tables.ts#L40",
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/kit/src/decompile-transaction-message-fetching-lookup-tables.ts#L40",
               "snippet": "const { lastValidBlockHeight, ...fetchAccountsConfig } = config ?? {};"
             }
           ]
@@ -1415,7 +1415,7 @@
       "repo": "solana-foundation/solana-web3.js",
       "category": "Core SDKs & Frameworks",
       "url": "https://github.com/solana-foundation/solana-web3.js",
-      "stars": 2780,
+      "stars": 2781,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "7adb7d47cb14197a86e9f3c9806ac0cc78eaa751",
@@ -1490,8 +1490,8 @@
       "stars": 631,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
-      "short_sha": "5064a403",
+      "head_sha": "a812ec97bc6265afa9dfde1d4069a210f78c67f1",
+      "short_sha": "a812ec97",
       "score": 30,
       "grade": "LIMITED",
       "files_scanned": 117,
@@ -1505,7 +1505,7 @@
             {
               "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
               "line": 489,
-              "url": "https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
+              "url": "https://github.com/solana-foundation/surfpool/blob/a812ec97bc6265afa9dfde1d4069a210f78c67f1/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
               "snippet": "let mut all = vec![ComputeBudgetInstruction::set_compute_unit_limit("
             }
           ]
@@ -1519,7 +1519,7 @@
             {
               "file": "crates/core/src/surfnet/locker.rs",
               "line": 3505,
-              "url": "https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/surfnet/locker.rs#L3505",
+              "url": "https://github.com/solana-foundation/surfpool/blob/a812ec97bc6265afa9dfde1d4069a210f78c67f1/crates/core/src/surfnet/locker.rs#L3505",
               "snippet": "svm_reader.estimate_compute_units(transaction)"
             }
           ]
@@ -1532,8 +1532,8 @@
           "evidence": [
             {
               "file": "crates/core/src/rpc/full.rs",
-              "line": 2040,
-              "url": "https://github.com/solana-foundation/surfpool/blob/5064a403991ae1b4ab70ba9755c711c60e15262d/crates/core/src/rpc/full.rs#L2040",
+              "line": 2062,
+              "url": "https://github.com/solana-foundation/surfpool/blob/a812ec97bc6265afa9dfde1d4069a210f78c67f1/crates/core/src/rpc/full.rs#L2062",
               "snippet": "last_valid_block_height,"
             }
           ]
@@ -2034,7 +2034,7 @@
       "repo": "otter-sec/anchor",
       "category": "Core SDKs & Frameworks",
       "url": "https://github.com/otter-sec/anchor",
-      "stars": 5175,
+      "stars": 5176,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
@@ -2166,8 +2166,8 @@
       "stars": 206,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "d2ab5a78d7f895acdb3d645356ac2184b4122895",
-      "short_sha": "d2ab5a78",
+      "head_sha": "b6d9d28eb465dfc290e08145741ad0097b5081e9",
+      "short_sha": "b6d9d28e",
       "score": 20,
       "grade": "LIMITED",
       "files_scanned": 152,
@@ -2181,7 +2181,7 @@
             {
               "file": "crates/lib/src/admin/token_util.rs",
               "line": 169,
-              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/admin/token_util.rs#L169",
+              "url": "https://github.com/solana-foundation/kora/blob/b6d9d28eb465dfc290e08145741ad0097b5081e9/crates/lib/src/admin/token_util.rs#L169",
               "snippet": ".push(ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price));"
             }
           ]
@@ -2216,7 +2216,7 @@
             {
               "file": "crates/lib/src/bundle/jito/client.rs",
               "line": 189,
-              "url": "https://github.com/solana-foundation/kora/blob/d2ab5a78d7f895acdb3d645356ac2184b4122895/crates/lib/src/bundle/jito/client.rs#L189",
+              "url": "https://github.com/solana-foundation/kora/blob/b6d9d28eb465dfc290e08145741ad0097b5081e9/crates/lib/src/bundle/jito/client.rs#L189",
               "snippet": "Self::Live(client) => client.get_bundle_statuses(bundle_uuids).await,"
             }
           ]
@@ -2231,11 +2231,11 @@
       "stars": 1816,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
-      "short_sha": "e5782b1c",
+      "head_sha": "3b00fc4cbf580d6adbd616881fcc9c048e1d3488",
+      "short_sha": "3b00fc4c",
       "score": 20,
       "grade": "LIMITED",
-      "files_scanned": 399,
+      "files_scanned": 402,
       "checks": {
         "fee_efficiency": {
           "points": 0,
@@ -2253,7 +2253,7 @@
             {
               "file": "rust/crates/core/src/client/push/planner.rs",
               "line": 528,
-              "url": "https://github.com/solana-foundation/pay/blob/e5782b1c25fc3007f0d81d84d655a24a56a4b90e/rust/crates/core/src/client/push/planner.rs#L528",
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/core/src/client/push/planner.rs#L528",
               "snippet": "let compute_unit_limit = estimate_compute_units(kit_entries.len(), ata_create_count);"
             }
           ]
@@ -2267,7 +2267,7 @@
             {
               "file": "rust/crates/cli/src/commands/fanout.rs",
               "line": 645,
-              "url": "https://github.com/solana-foundation/pay/blob/e5782b1c25fc3007f0d81d84d655a24a56a4b90e/rust/crates/cli/src/commands/fanout.rs#L645",
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/cli/src/commands/fanout.rs#L645",
               "snippet": "last_valid_block_height,"
             }
           ]
@@ -2545,14 +2545,14 @@
       "repo": "firedancer-io/firedancer",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/firedancer-io/firedancer",
-      "stars": 1585,
+      "stars": 1584,
       "language": "C",
       "default_branch": "main",
-      "head_sha": "606260d24e83ee3cffe1ac8203330873b6014466",
-      "short_sha": "606260d2",
+      "head_sha": "e7a07d7059d9fbe4ed6037712d83a0ca84f91dec",
+      "short_sha": "e7a07d70",
       "score": 10,
       "grade": "LIMITED",
-      "files_scanned": 1452,
+      "files_scanned": 1454,
       "checks": {
         "fee_efficiency": {
           "points": 0,
@@ -2577,7 +2577,7 @@
             {
               "file": "src/discof/rpc/fd_rpc_tile.c",
               "line": 2963,
-              "url": "https://github.com/firedancer-io/firedancer/blob/606260d24e83ee3cffe1ac8203330873b6014466/src/discof/rpc/fd_rpc_tile.c#L2963",
+              "url": "https://github.com/firedancer-io/firedancer/blob/e7a07d7059d9fbe4ed6037712d83a0ca84f91dec/src/discof/rpc/fd_rpc_tile.c#L2963",
               "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
             }
           ]
@@ -2661,7 +2661,7 @@
       "repo": "igneous-labs/S",
       "category": "Perps, Lending & Staking",
       "url": "https://github.com/igneous-labs/S",
-      "stars": 50,
+      "stars": 51,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "66de438b9e049aacc193b5795d26ac055d86d770",
@@ -2893,7 +2893,7 @@
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk",
-      "stars": 24,
+      "stars": 25,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
@@ -3070,8 +3070,8 @@
       "stars": 313,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "ca125d91a988517a55c015325a4dfb195813ffd4",
-      "short_sha": "ca125d91",
+      "head_sha": "01995b1103c3d53b8a7e675afe44457ad6570baf",
+      "short_sha": "01995b11",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 53,
@@ -3118,7 +3118,7 @@
       "repo": "anza-xyz/pinocchio",
       "category": "Core SDKs & Frameworks",
       "url": "https://github.com/anza-xyz/pinocchio",
-      "stars": 983,
+      "stars": 984,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "545b17efcbc2552e4e64127c38ef65b73de7f249",
@@ -3373,11 +3373,11 @@
       "repo": "codama-idl/codama",
       "category": "Core SDKs & Frameworks",
       "url": "https://github.com/codama-idl/codama",
-      "stars": 476,
+      "stars": 477,
       "language": "TypeScript",
       "default_branch": "1.x",
-      "head_sha": "94d5fe690c839f03db92a409e7f915ddd3754dc6",
-      "short_sha": "94d5fe69",
+      "head_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+      "short_sha": "2b8b0e4c",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 392,
@@ -3475,7 +3475,7 @@
       "repo": "Ellipsis-Labs/phoenix-sdk",
       "category": "DEXs & Aggregators",
       "url": "https://github.com/Ellipsis-Labs/phoenix-sdk",
-      "stars": 99,
+      "stars": 100,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
@@ -3733,8 +3733,8 @@
       "stars": 653,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "4d8a6cf9f990de3a1757d69c253d861355014cd4",
-      "short_sha": "4d8a6cf9",
+      "head_sha": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "short_sha": "b91f6bdd",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 72,
@@ -4240,7 +4240,7 @@
       "repo": "solana-foundation/solana-attestation-service",
       "category": "Multisigs, Oracles & Bridges",
       "url": "https://github.com/solana-foundation/solana-attestation-service",
-      "stars": 76,
+      "stars": 77,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "8efeac74d9dc07dace0f4e26c7729f387565e691",
@@ -4345,8 +4345,8 @@
       "stars": 37,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "efac70a21530802adc55b61259469d8c309b5d09",
-      "short_sha": "efac70a2",
+      "head_sha": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
+      "short_sha": "8f8dbd73",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 24,
@@ -4396,8 +4396,8 @@
       "stars": 3,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-      "short_sha": "2230e07d",
+      "head_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "short_sha": "c9fedb99",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 28,
@@ -4447,8 +4447,8 @@
       "stars": 67,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "978129b433bd7cbb8867461df0b9d25cf4fddebe",
-      "short_sha": "978129b4",
+      "head_sha": "7e6eeb5645a104a6dcb87aded81851d1c983297c",
+      "short_sha": "7e6eeb56",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 28,
@@ -4600,8 +4600,8 @@
       "stars": 10,
       "language": "TypeScript",
       "default_branch": "master",
-      "head_sha": "69a82c5d064f9e1c06bc4ea7848ae3d09021c3d3",
-      "short_sha": "69a82c5d",
+      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "short_sha": "2a334874",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 9,
@@ -4775,7 +4775,44 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/76",
-      "days_open": 1
+      "days_open": 1,
+      "impact": {
+        "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+        "result_sha": "9f0e9424c978c62d094cfb3651a665edec123911",
+        "before": 0,
+        "after": 20
+      }
+    },
+    {
+      "repo": "solana-foundation/pay",
+      "number": 594,
+      "title": "feat(core): prepend an optional compute budget to merchant payments",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
+      "head_sha": "b7668c435384d6b83a2b6703e3f9ef88388f7f5e",
+      "merge_sha": "47a11e41c9edfad665d149817f272bd1f2b0bb2c",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T18:41:33Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/pay/pull/594",
+      "days_open": 1,
+      "impact_reason": "Base differs from the scan"
     },
     {
       "repo": "openbook-dex/openbook-v2",
@@ -5349,42 +5386,6 @@
       }
     },
     {
-      "repo": "solana-foundation/pay",
-      "number": 594,
-      "title": "feat(core): prepend an optional compute budget to merchant payments",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
-      "head_sha": "b7668c435384d6b83a2b6703e3f9ef88388f7f5e",
-      "merge_sha": "0e18b049b892c33b4ed61f816d9d41e64974fd1b",
-      "scope": "Compute budgets",
-      "created_at": "2026-12-21T18:41:33Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/solana-foundation/pay/pull/594",
-      "days_open": 1,
-      "impact": {
-        "base_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
-        "result_sha": "0e18b049b892c33b4ed61f816d9d41e64974fd1b",
-        "before": 20,
-        "after": 40
-      }
-    },
-    {
       "repo": "solendprotocol/solana-program-library",
       "number": 227,
       "title": "feat(cli): cap redemption priority fees using simulated compute",
@@ -5594,7 +5595,8 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/0dotxyz/marginfi-v2/pull/799",
-      "days_open": 1
+      "days_open": 1,
+      "impact_reason": "Closed without merging"
     },
     {
       "repo": "solana-foundation/pay",

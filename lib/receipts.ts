@@ -23,7 +23,7 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "firedancer-io/firedancer",
     summary:
-      "This row is the static scan of 606260d2. Separate Dec 22 receipts pin firedancer f37f01eb, where both QUIC TLS buffers are 2,048 B and abort ML-KEM-768 handshakes, and closed Falcon PR #9446 (0db222e1) has 5 consensus bugs.",
+      "The Dec 22 study reports that both 2,048 B QUIC TLS buffers at Firedancer f37f01eb abort ML-KEM-768 handshakes. The separate Falcon study reports 5 consensus bugs in closed PR #9446 at 0db222e1.",
     links: [
       {
         href: "/#firedancer-quic-receipt",
@@ -38,7 +38,7 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "Squads-Protocol/v4",
     summary:
-      "This v4 score is a static scan of 8c41b259. The Dec 22 Falcon-512 receipt measures Blueshift solana-falcon512 0ee114f6 and vector-falcon512 57eda6bd: 0 divergences versus PQClean in 150,000 cases, and 0 of 100 signatures match NIST FN-DSA.",
+      "The Dec 22 Falcon-512 study tested Blueshift solana-falcon512 0ee114f6 and vector-falcon512 57eda6bd. It found 0 divergences versus PQClean in 150,000 cases, and 0 of 100 signatures matched NIST FN-DSA.",
     links: [
       {
         href: "/#falcon512-diff-receipt",
@@ -49,7 +49,7 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "apfitzge/agave",
     summary:
-      "The 90/100 score is the static scan of 6f54b247. The Dec 22 Quantumglow receipt is a separate 8-core measurement: one leanVM 2-to-1 merge takes 231.1 ms and misses a 200 ms slot. Modeled 64-core projections still miss 200 ms.",
+      "In the Dec 22 Quantumglow benchmark, one leanVM 2-to-1 merge took 231.1 ms on 8 cores and missed a 200 ms slot. Modeled 64-core projections still miss 200 ms.",
     links: [
       {
         href: "/#quantumglow-stark-receipt",
@@ -60,7 +60,7 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "anza-xyz/agave",
     summary:
-      "The 70/100 score is the static scan of 0b6de5d0. The Dec 22 Quantumglow STARK receipt measures leanVM e3869eba and Plonky3 PR #2533, not this commit. A single 2-to-1 merge takes 231.1 ms on an 8-core Xeon.",
+      "The Dec 22 Quantumglow STARK benchmark used leanVM e3869eba and Plonky3 PR #2533. A single 2-to-1 merge takes 231.1 ms on an 8-core Xeon.",
     links: [
       {
         href: "/#quantumglow-stark-receipt",
