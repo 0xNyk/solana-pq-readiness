@@ -4748,6 +4748,36 @@
   ],
   "open_prs": [
     {
+      "repo": "solana-program/pq-key-registry",
+      "number": 76,
+      "title": "registry-cli: check offline blockhash validity and bound RPC retries",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "head_sha": "113f553311259581d964f1fb1392af1fdd38b7d2",
+      "merge_sha": "9f0e9424c978c62d094cfb3651a665edec123911",
+      "scope": "Expiry & retries",
+      "created_at": "2026-12-21T19:32:29Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-program/pq-key-registry/pull/76",
+      "days_open": 1
+    },
+    {
       "repo": "openbook-dex/openbook-v2",
       "number": 300,
       "title": "feat(ts-client): estimate compute limits before signing v0 transactions",
@@ -5427,42 +5457,6 @@
       }
     },
     {
-      "repo": "solana-program/pq-key-registry",
-      "number": 76,
-      "title": "registry-cli: check offline blockhash validity and bound RPC retries",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-      "head_sha": "50b4f4c75b2d94a1dec22f2e0fc003a31becac29",
-      "merge_sha": "f7ad6c6c148491cb7fe6fbf4f564101944f4d6be",
-      "scope": "Expiry & retries",
-      "created_at": "2026-12-21T19:32:29Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/solana-program/pq-key-registry/pull/76",
-      "days_open": 1,
-      "impact": {
-        "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
-        "result_sha": "f7ad6c6c148491cb7fe6fbf4f564101944f4d6be",
-        "before": 0,
-        "after": 20
-      }
-    },
-    {
       "repo": "solendprotocol/solana-program-library",
       "number": 228,
       "title": "fix(cli): reconcile uncertain RPC submissions by signature",
@@ -5496,42 +5490,6 @@
         "result_sha": "190c5bc5fb97fae912ff1d76772edf79efd32770",
         "before": 20,
         "after": 40
-      }
-    },
-    {
-      "repo": "0dotxyz/marginfi-v2",
-      "number": 799,
-      "title": "fix(p0): keep the signature on RPC errors and allow bounded rebroadcasts",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
-      "head_sha": "8ad7508ca1f455a11baa0d6ea4a2ba5d6ee2b45c",
-      "merge_sha": "054f287d9a61c5a0b32aa8c093ae96e140fec8d6",
-      "scope": "Expiry & retries",
-      "created_at": "2026-12-21T21:28:20Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/0dotxyz/marginfi-v2/pull/799",
-      "days_open": 1,
-      "impact": {
-        "base_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
-        "result_sha": "054f287d9a61c5a0b32aa8c093ae96e140fec8d6",
-        "before": 30,
-        "after": 50
       }
     },
     {
@@ -5608,6 +5566,36 @@
     }
   ],
   "closed_prs": [
+    {
+      "repo": "0dotxyz/marginfi-v2",
+      "number": 799,
+      "title": "fix(p0): keep the signature on RPC errors and allow bounded rebroadcasts",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-22T11:09:34Z",
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
+      "head_sha": "8ad7508ca1f455a11baa0d6ea4a2ba5d6ee2b45c",
+      "merge_sha": null,
+      "scope": "Expiry & retries",
+      "created_at": "2026-12-21T21:28:20Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-22T11:09:34Z",
+        "last_response_at": "2026-12-22T11:09:34Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/0dotxyz/marginfi-v2/pull/799",
+      "days_open": 1
+    },
     {
       "repo": "solana-foundation/pay",
       "number": 576,

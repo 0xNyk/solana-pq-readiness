@@ -21,6 +21,8 @@ const research = {
   },
   Research: {
     "Dec 22 receipts": "#dec22-receipts",
+    "Cross-chain PQ": "#cross-chain-pq",
+    "Wallet & custody": "#wallet-custody-matrix",
     "Q-Day scenarios": "#qday-velocity",
     "Storage and payloads": "#pq-storage",
     "Migration roadmap": "#pq-roadmap",

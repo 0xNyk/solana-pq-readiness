@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     ROOT / "app/reports/Receipts.tsx",
+    ROOT / "app/reports/EcosystemMatrix.tsx",
     ROOT / "app/reports/Community.tsx",
     ROOT / "lib/receipts.ts",
     ROOT / "app/Evidence.tsx",

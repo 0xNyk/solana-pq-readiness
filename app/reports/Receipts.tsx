@@ -508,6 +508,10 @@ export default function Receipts() {
                 href: "https://github.com/firedancer-io/firedancer/pull/13184",
                 label: "PR #13184",
               },
+              {
+                href: "https://github.com/firedancer-io/firedancer/issues/13033",
+                label: "Issue #13033",
+              },
             ]}
           />
         </div>
@@ -597,8 +601,16 @@ export default function Receipts() {
                     rel="noopener noreferrer"
                   >
                     issue #13183
-                  </a>
-                  .
+                  </a>{" "}
+                  (both closed Dec 22 into{" "}
+                  <a
+                    href="https://github.com/firedancer-io/firedancer/issues/13033"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    issue #13033
+                  </a>{" "}
+                  <code>tls: post-quantum</code>).
                 </td>
               </tr>
               <tr>

@@ -18,6 +18,7 @@ import Replay from "./reports/Replay";
 import Research from "./reports/Research";
 import Benchmarks from "./reports/Benchmarks";
 import Receipts from "./reports/Receipts";
+import EcosystemMatrix from "./reports/EcosystemMatrix";
 import Exposure from "./reports/Exposure";
 import Community from "./reports/Community";
 import "./dashboard.css";
@@ -85,6 +86,7 @@ export default function Home() {
         />
         <Replay />
         <Receipts />
+        <EcosystemMatrix />
         <Research />
         <Benchmarks />
         <Exposure />
