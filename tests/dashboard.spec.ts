@@ -114,11 +114,42 @@ test.describe("readiness dashboard", () => {
       "Key index removed",
     );
     await expect(report.locator(`a[href="${registry}67"]`)).toContainText(
-      "Proposed",
+      "#67 (merged)",
     );
-    await expect(
-      page.locator(`#pr-feed-list a[href="${registry}68"]`),
-    ).toHaveCount(0);
+    await expect(report).toContainText("74 bytes");
+    await expect(report).toContainText("4,056 of 4,096 bytes");
+    for (const number of [67, 68]) {
+      await expect(
+        page.locator(`#pr-feed-list a[href="${registry}${number}"]`),
+      ).toHaveCount(0);
+    }
+  });
+
+  test("connects the unscored Starkraft prototype to recovery evidence and its tracked PR", async ({
+    page,
+  }) => {
+    const repo = "blueshift-gg/starkraft";
+    const url = `https://github.com/${repo}/pull/7`;
+    const tracked = [...snapshot.open_prs, ...snapshot.closed_prs].filter(
+      (pr) => pr.url === url,
+    );
+    expect(tracked).toHaveLength(1);
+    expect(snapshot.repos.some((row) => row.repo === repo)).toBe(false);
+    const card = page.locator("#community-prototypes #starkraft");
+    await expect(card).toContainText("Unscored");
+    await expect(card).toContainText("Experimental and unaudited");
+    await expect(card.locator(`a[href="${url}"]`)).toHaveText(
+      `PR #7 · ${tracked[0].status.toLowerCase()}`,
+    );
+    await card.getByRole("link", { name: "Compare recovery paths" }).click();
+    await expect(page).toHaveURL("/#wallet-recovery");
+    await page.getByRole("link", { name: "View prototype and PR #7" }).click();
+    await expect(page).toHaveURL("/#starkraft");
+    if (!tracked[0].closed_at) {
+      await expect(page.locator(`#pr-feed-list a[href="${url}"]`)).toHaveCount(
+        1,
+      );
+    }
   });
 
   test("filters open PRs and mainnet exposure rows", async ({ page }) => {

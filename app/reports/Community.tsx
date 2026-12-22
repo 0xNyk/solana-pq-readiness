@@ -1,3 +1,9 @@
+import snapshot from "../../data/scoreboard.json";
+
+const starkraftPr = [...snapshot.open_prs, ...snapshot.closed_prs].find(
+  (pr) => pr.repo === "blueshift-gg/starkraft" && pr.number === 7,
+);
+
 export default function Community() {
   return (
     <>
@@ -336,6 +342,68 @@ export default function Community() {
               </a>
               <a className="cp-link-pill" href="/#simd-0772-verifier-receipt">
                 Dec 22 receipt
+              </a>
+            </div>
+          </article>
+
+          <article id="starkraft" className="cp-card">
+            <div className="cp-card-top">
+              <span className="cp-badge cp-badge-unscored">Unscored</span>
+              <span className="cp-badge cp-badge-meta">
+                Key migration · Rust
+              </span>
+            </div>
+            <h3 className="cp-card-title">
+              <a
+                href="https://github.com/blueshift-gg/starkraft"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Starkraft
+              </a>
+            </h3>
+            <div className="cp-repo-slug">blueshift-gg/starkraft</div>
+            <p className="cp-card-desc">
+              A wallet owner can prove knowledge of the original 32-byte Ed25519
+              seed without revealing it. Starkraft verifies the proof on Solana
+              and records a post-quantum key commitment for that wallet.
+            </p>
+            <div className="cp-boundary">
+              <span className="cp-boundary-label">Trust boundary</span>
+              <p>
+                Experimental and unaudited. A registry entry records the
+                intended migration. Moving funds requires separate support from
+                the wallet or program that controls them.
+              </p>
+            </div>
+            {starkraftPr && (
+              <div className="cp-companions">
+                <span className="cp-companions-label">Verifier changes</span>
+                <a
+                  className="cp-link-pill"
+                  href={starkraftPr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PR #{starkraftPr.number} · {starkraftPr.status.toLowerCase()}
+                </a>
+                <p className="cp-card-desc">
+                  Checks that verification consumes the entire proof before the
+                  program issues a receipt.
+                </p>
+              </div>
+            )}
+            <div className="cp-links">
+              <a className="cp-link-pill" href="/#wallet-recovery">
+                Compare recovery paths
+              </a>
+              <a
+                className="cp-link-pill"
+                href="https://github.com/blueshift-gg/starkraft/blob/master/SECURITY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Security model
               </a>
             </div>
           </article>

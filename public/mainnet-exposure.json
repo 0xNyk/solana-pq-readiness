@@ -401,43 +401,43 @@
   "recovery_comparison": [
     {
       "dimension": "Primary Source",
-      "pq_key_registry": "solana-program/pq-key-registry PR #68 (merged Dec 21, 2026, 2230e07d) and PR #67 (open Dec 2026)",
-      "starkraft": "blueshift-gg/starkraft (config 33 key proofs, experimental)"
+      "pq_key_registry": "solana-program/pq-key-registry PR #68 (merged Dec 21, 2026, 2230e07d) and PR #67 (merged Dec 22, 2026, c9fedb99)",
+      "starkraft": "blueshift-gg/starkraft (config 33 key proofs, experimental and unaudited). https://github.com/blueshift-gg/starkraft/pull/7"
     },
     {
-      "dimension": "Timing Window",
-      "pq_key_registry": "Proactive (must register BEFORE Q-Day while Ed25519 is uncompromised)",
-      "starkraft": "Reactive post-Q-Day (works even AFTER Shor breaks Ed25519)"
+      "dimension": "When to register",
+      "pq_key_registry": "Register in advance while the Ed25519 wallet signature is trustworthy.",
+      "starkraft": "Proposed fallback for owners who missed advance registration."
     },
     {
-      "dimension": "Cryptographic Basis",
-      "pq_key_registry": "Merkle root (height 5, 32 leaves, 1 key/scheme per #68) + ML-DSA-44 leaf-0 auth for Update/Close (#67)",
-      "starkraft": "Plonky3 BabyBear SHA-256 Merkle FRI STARK proving 32 B Ed25519 seed -> SHA-512 -> clamp -> A = a*B (100-bit proven soundness, BCHKS25)"
+      "dimension": "What the owner provides",
+      "pq_key_registry": "A Merkle root for a set of post-quantum keys. Each scheme has one key, with ML-DSA-44 at leaf zero.",
+      "starkraft": "A zero-knowledge STARK proof of the original 32-byte Ed25519 seed, bound to the intended post-quantum key."
     },
     {
-      "dimension": "Why Shor Cannot Forge",
-      "pq_key_registry": "Update/Close requires 3,736 B ML-DSA-44 Authorization (PK + sig + u32 slot expiry) + compact Merkle proof; forged Ed25519 alone fails",
-      "starkraft": "Shor recovers scalar a from A = a*B, NOT the 32 B SHA-512 preimage seed; registry accepts only a verified STARK receipt, never an Ed25519 sig"
+      "dimension": "Authorization",
+      "pq_key_registry": "Updating or closing a registration requires both the wallet signature and an ML-DSA-44 signature from the registered key set.",
+      "starkraft": "The registry requires a verified key proof. An Ed25519 signature alone cannot authorize a migration."
     },
     {
-      "dimension": "On-Chain Footprint & Tx Count",
-      "pq_key_registry": "1 registration tx; 82 B registry PDA (down from 114 B in #67); default 3-scheme key set is 7 B (#68); Update is 4,056 B / 4,096 B v1 tx (~1,337k CU, max 7 schemes)",
-      "starkraft": "~109 KB proof split across ~30 v1 (4 KiB) txs (<820k CU each), or ~4x more (~120) legacy 1,232 B txs; one-time final entry per key"
+      "dimension": "Account and transaction sizes",
+      "pq_key_registry": "The registry account occupies 74 bytes. With the default seven-byte key set, a wallet-funded update uses 4,056 of 4,096 bytes in a v1 transaction.",
+      "starkraft": "The project reports about 109 KB per proof, submitted in roughly 30 v1 transactions. Legacy transactions take about four times as many."
     },
     {
-      "dimension": "Proving / Client Cost",
-      "pq_key_registry": "Milliseconds (standard ML-DSA-44 keygen + Merkle root)",
-      "starkraft": "~5-15 s proving time, ~0.8-1 GB RAM per wallet"
+      "dimension": "Client work",
+      "pq_key_registry": "The owner generates or imports keys and signs the registration. Updates and closures carry a 3,736-byte authorization plus the key set and Merkle proof.",
+      "starkraft": "The project estimates 5 to 15 seconds and about 0.8 GB of memory to generate a key proof."
     },
     {
-      "dimension": "200ms Slot & Adversarial DoS",
-      "pq_key_registry": "Single-slot finality (200ms slot); u32 expiry (updated_slot + expiry, ~27 yr horizon) + sequence counter + Close UpdatedThisSlot check stops replay of abandoned or recreated-account Update/Close txs",
-      "starkraft": "Streaming/buffered chunk hash commitments make chunk submission permissionless so attackers cannot corrupt or stall a session; mass post-Q-Day panic (~30 txs/wallet) still contends for 200ms block space"
+      "dimension": "Timing constraints",
+      "pq_key_registry": "Updates and closures must occur after the last update slot and before the authorization expires.",
+      "starkraft": "Anyone can submit committed proof chunks. Each wallet needs multiple transactions, so congestion can delay completion."
     },
     {
-      "dimension": "Operational Coverage",
-      "pq_key_registry": "Only protects wallets that actively opt in before Q-Day",
-      "starkraft": "Rescues dormant, cold, or unmigrated Ed25519 wallets that kept their 32 B seed (does NOT rescue raw scalar-only keys without a seed)"
+      "dimension": "What registration changes",
+      "pq_key_registry": "The registry records a root. Spending still requires a runtime or program that recognizes the registration.",
+      "starkraft": "Requires the original 32-byte seed. The prototype records a key commitment. Programs must opt in to honor it."
     }
   ],
   "programs_verified_at_utc": "2026-12-22T00:55:53Z",

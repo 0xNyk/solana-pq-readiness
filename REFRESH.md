@@ -1,5 +1,18 @@
 # Readiness refresh, December 22, 2026
 
+## Starkraft and wallet recovery
+
+The [Starkraft listing](https://pq.vardek.xyz/#starkraft) tracks [PR #7](https://github.com/blueshift-gg/starkraft/pull/7) at [`4042f62`](https://github.com/blueshift-gg/starkraft/pull/7/commits/4042f6211e54694ebf2adc31f73a77b2d6b95b42). The new test checks that verification rejects trailing data when a proof ends exactly at a window boundary. Starkraft is an unscored prototype. Recording a migration does not move funds.
+
+The [recovery comparison](https://pq.vardek.xyz/#wallet-recovery) now reflects the 74-byte registry account introduced by [registry PR #67](https://github.com/solana-program/pq-key-registry/pull/67). The PR moved to merged history. Its merge came after the scanned registry commit, so this update leaves both scores unchanged.
+
+| Dashboard | Score | Active | Merged | Closed without merging |
+| --- | ---: | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.3 | 81 | 7 | 13 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 24 | 2 | 2 |
+
+## Earlier refresh at 03:06 UTC
+
 At 03:06 UTC I added two Dec 22, 2026 upstream contributions to the [PQ dashboard](https://pq.vardek.xyz/#open-prs). Published scores stay at **75.3/100** for [post-quantum readiness](data/scoreboard.json) and **15.3/100** for [Constellation readiness](data/constellation.json). Open PRs contribute zero points to the published averages.
 
 The PQ feed now tracks [pq-key-registry #79](https://github.com/solana-program/pq-key-registry/pull/79), which fixes [issue #75](https://github.com/solana-program/pq-key-registry/issues/75). Commit `1c41994` is SSH-verified. The change switches spend authorization to compact Merkle proofs through shared `verify_key_compact` for the on-chain program and the runtime. Default-set spend sizes move from 3,901 B to 3,805 B for ML-DSA-44, from 1,818 B to 1,722 B for FN-DSA-R3-512, and from 8,057 B to 7,929 B for SLH-DSA-SHA2-128s. Remaining room in a 4,096 B v1 transaction grows from 195 B to 291 B. The PR reports 18/18 interface tests, 21/21 clients/keys tests, and strict clippy/rustdoc. The PR base `c9fedb99` differs from the scanned registry commit `2230e07d`, so the feed records that the base differs from the scan.
