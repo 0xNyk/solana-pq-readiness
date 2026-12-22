@@ -7036,6 +7036,66 @@
       "impact_reason": "Targets a different branch"
     },
     {
+      "repo": "firedancer-io/firedancer",
+      "number": 13202,
+      "title": "firedancer: txn v2 + typed transaction signers",
+      "author": "topointon-jump",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "firedancer-tx-v1-8k-size-limit-enabled",
+      "base_sha": "e9cc10f31fe7018868d9c9603ef74162638ef6df",
+      "head_sha": "d6512209ff3b1dacc88d6675a3221869b4113a74",
+      "merge_sha": "a98a264c70990cf20db32198e2e44ec47db54785",
+      "scope": "Core Client",
+      "created_at": "2026-12-22T17:18:42Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/firedancer-io/firedancer/pull/13202",
+      "days_open": 0
+    },
+    {
+      "repo": "firedancer-io/firedancer",
+      "number": 13199,
+      "title": "firedancer: increase transaction v1 size limit to 8192",
+      "author": "topointon-jump",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "firedancer-increase-tx-v1-account-lock-limit-128",
+      "base_sha": "e9032a85fb024d38389f75a86f0e8d9b9926412e",
+      "head_sha": "e9cc10f31fe7018868d9c9603ef74162638ef6df",
+      "merge_sha": "cc3a99dd6ea7d272411f2f62c8123cfb83b0e113",
+      "scope": "Core Client",
+      "created_at": "2026-12-22T16:24:38Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/firedancer-io/firedancer/pull/13199",
+      "days_open": 0
+    },
+    {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
       "number": 376,
       "title": "fix(web3js): allow PDA destinations for public SPL transfers",
