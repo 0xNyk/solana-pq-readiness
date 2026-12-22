@@ -1,12 +1,12 @@
 "use client";
 
 import { type PointerEvent, useState } from "react";
-import { checks, type Summary } from "../lib/audit";
+import { checksFor, type Summary } from "../lib/audit";
 import { reportPath } from "../lib/site";
 import Icon from "./Icon";
 import styles from "./ReadinessMap.module.css";
 
-const layers = {
+const pqLayers = {
   off_curve: "Off-curve ATA",
   wire_limit: "Wire size",
   crypto_assumptions: "Signatures",
@@ -14,6 +14,10 @@ const layers = {
   sdk_readiness: "SDK / Kit",
 };
 const labels: Record<string, string> = {
+  BROAD: "Broad",
+  MODERATE: "Moderate",
+  LIMITED: "Limited",
+  UNOBSERVED: "Unobserved",
   READY: "Ready",
   PARTIAL: "Partial",
   "AT RISK": "At risk",
@@ -26,12 +30,19 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
   const [index, setIndex] = useState(0);
   if (!rows.length) return null;
+  const { kind } = rows[0];
+  const isCon = kind === "constellation";
+  const checks = checksFor(kind);
+  const mapId = kind + "-map";
   const check = checks.findIndex(({ key }) => key === layer);
   const overall = check === -1;
   const states = rows.map((row) => (overall ? row.grade : row.statuses[check]));
+  const grades = isCon
+    ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
+    : ["READY", "PARTIAL", "AT RISK", "BROKEN"];
   const legend = overall
-    ? ["READY", "PARTIAL", "AT RISK", "BROKEN"]
-    : ["PASS", "PARTIAL", "FAIL"];
+    ? grades
+    : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
   const selected = rows[index];
   const value =
     labels[states[index]] + (overall ? " · " + selected.score + "/100" : "");
@@ -52,7 +63,11 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   }
 
   return (
-    <section className={styles.map} id="pq-map" aria-label="PQ readiness map">
+    <section
+      className={styles.map}
+      id={mapId}
+      aria-label={isCon ? "Constellation readiness map" : "PQ readiness map"}
+    >
       <div
         className={styles.mark}
         role="slider"
@@ -62,7 +77,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
         aria-valuemax={rows.length}
         aria-valuenow={index + 1}
         aria-valuetext={description}
-        aria-describedby="pq-map-hint"
+        aria-describedby={mapId + "-hint"}
         onPointerDown={(event) => {
           if (event.button === 0)
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -140,14 +155,14 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
             onChange={(event) => setLayer(event.target.value)}
           >
             <option value="overall">Overall grade</option>
-            {checks.map(({ key }) => (
-              <option key={key} value={key}>
-                {layers[key]}
+            {checks.map((item) => (
+              <option key={item.key} value={item.key}>
+                {"column" in item ? item.column : pqLayers[item.key]}
               </option>
             ))}
           </select>
         </div>
-        <dl>
+        <dl className={isCon && overall ? styles.coverage : undefined}>
           {legend.map((state) => (
             <div key={state} data-state={state}>
               <dt>{labels[state]}</dt>
@@ -158,11 +173,11 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
       </div>
       <div className={styles.readout}>
         <div>
-          <span id="pq-map-hint">
+          <span id={mapId + "-hint"}>
             Select a strip · Repo {index + 1} of {rows.length}
           </span>
           <a
-            href={reportPath(selected.repo)}
+            href={reportPath(selected.repo) + (isCon ? "#constellation" : "")}
             data-state={states[index]}
             aria-label={"View report for " + description}
             aria-live="polite"

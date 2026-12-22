@@ -158,16 +158,6 @@ label:focus-within {
   isolation: isolate;
 }
 
-#hero-wave {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 51%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
-
 h1 {
   font-size: clamp(34px, 3.55vw, 52px);
   letter-spacing: -0.055em;
@@ -809,9 +799,6 @@ dialog small a:hover {
   .hero {
     padding: 32px 0;
   }
-  #hero-wave {
-    opacity: 0.42;
-  }
   .hero p {
     max-width: 80%;
   }
@@ -842,10 +829,6 @@ dialog small a:hover {
   .hero p {
     font-size: 14px;
     max-width: 95%;
-  }
-  #hero-wave {
-    width: 70%;
-    opacity: 0.32;
   }
   article .flex {
     font-size: 13px;
@@ -4093,7 +4076,7 @@ input.sim-num {
   flex-wrap: wrap;
   gap: 12px 24px;
 }
-.constellation-hero a:not(.index-links a),
+.constellation-hero .meta a,
 .con-overview a,
 .con-scoring a {
   color: var(--mint);
