@@ -1,5 +1,21 @@
 # Readiness refresh, December 22, 2026
 
+## SIMD-0723 merge and programmatic-signer PRs at 20:30 UTC
+
+The [PQ feed](https://pq.vardek.xyz/#open-prs) now records four more items. Scores stay at 75.5 because open PRs and SIMDs outside the scored repositories contribute zero points.
+
+- [SIMD-0723](https://github.com/solana-foundation/solana-improvement-documents/pull/723), "Remove Durable Nonces", merged at 19:32 UTC as `5000a47` after approvals from `bw-solana`, `2501babe` and `ptaffet-jump`. Anza and Firedancer reviewers said mainnet activation waits for nonce replacement tooling.
+- [programmatic-signer #206](https://github.com/solana-program/programmatic-signer/pull/206), "Refactor: core program, per-scheme verify program", by `mcintyre94`. Merged Dec 21, 2026.
+- [programmatic-signer #208](https://github.com/solana-program/programmatic-signer/pull/208), "Add ml-dsa-44 verifier", by `mcintyre94`. Open.
+- [programmatic-signer #212](https://github.com/solana-program/programmatic-signer/pull/212), "program: verify programmatic signer PDA binding before verifier CPI", by `0xNyk`. Open.
+
+[SIMD-0772](https://github.com/solana-foundation/solana-improvement-documents/pull/772) advanced to head `7882c0d` and stays open. [pq-key-registry #80](https://github.com/solana-program/pq-key-registry/pull/80) advanced to `201efc3` and stays open.
+
+| Dashboard | Score | Active including drafts | Merged | Closed without merging |
+| --- | ---: | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.5 | 83 | 14 | 20 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 23 | 2 | 3 |
+
 ## Firedancer TxV2 and 8 KiB PRs at 19:00 UTC
 
 The [PQ feed](https://pq.vardek.xyz/#open-prs) now tracks two new Firedancer client PRs by `topointon-jump`. Scores stay at 75.5 because open PRs contribute zero points.

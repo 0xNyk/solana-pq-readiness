@@ -4815,6 +4815,37 @@
       "impact_reason": "Base differs from the scan"
     },
     {
+      "repo": "Bonasa-Tech/manifest",
+      "number": 820,
+      "title": "feat(sdk): build unsigned V1 transactions with simulated compute limits",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "b6d725c05e12c8f8ed54387067af0732e62b5791",
+      "head_sha": "822788bbb5912dccc48c97608362964d27679368",
+      "merge_sha": "6a0e42265c91bc46b07e2171224f1bef14303826",
+      "scope": "Compute budgets",
+      "created_at": "2026-12-21T18:11:33Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-21T18:25:46Z",
+        "last_response_at": "2026-12-21T19:37:20Z",
+        "days_since_response": 1
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/Bonasa-Tech/manifest/pull/820",
+      "days_open": 1,
+      "impact_reason": "Base differs from the scan"
+    },
+    {
       "repo": "openbook-dex/openbook-v2",
       "number": 300,
       "title": "feat(ts-client): estimate compute limits before signing v0 transactions",
@@ -5101,37 +5132,6 @@
         "before": 30,
         "after": 50
       }
-    },
-    {
-      "repo": "Bonasa-Tech/manifest",
-      "number": 820,
-      "title": "feat(sdk): build unsigned V1 transactions with simulated compute limits",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "b6d725c05e12c8f8ed54387067af0732e62b5791",
-      "head_sha": "822788bbb5912dccc48c97608362964d27679368",
-      "merge_sha": "6a0e42265c91bc46b07e2171224f1bef14303826",
-      "scope": "Compute budgets",
-      "created_at": "2026-12-21T18:11:33Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-21T18:25:46Z",
-        "last_response_at": "2026-12-21T19:37:20Z",
-        "days_since_response": 1
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/Bonasa-Tech/manifest/pull/820",
-      "days_open": 1,
-      "impact_reason": "Base differs from the scan"
     },
     {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
@@ -5624,7 +5624,7 @@
         "last_response_at": "2026-12-15T16:49:23Z",
         "days_since_response": 0
       },
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-22",
       "url": "https://github.com/solana-foundation/pay/pull/576",
       "days_open": 7,
       "impact_reason": "Closed without merging"
