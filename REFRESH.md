@@ -1,5 +1,17 @@
 # Readiness refresh, December 22, 2026
 
+## Firedancer TxV2 and 8 KiB PRs at 19:00 UTC
+
+The [PQ feed](https://pq.vardek.xyz/#open-prs) now tracks two new Firedancer client PRs by `topointon-jump`. Scores stay at 75.5 because open PRs contribute zero points.
+
+- [firedancer #13202](https://github.com/firedancer-io/firedancer/pull/13202), "firedancer: txn v2 + typed transaction signers" (SIMD-0759). Open rough draft targeting `firedancer-tx-v1-8k-size-limit-enabled` (`d651220`), with a stub `fd_mldsa44_verify` for testing against the PQ community cluster.
+- [firedancer #13199](https://github.com/firedancer-io/firedancer/pull/13199), "firedancer: increase transaction v1 size limit to 8192" (SIMD-0742). Open WIP targeting `firedancer-increase-tx-v1-account-lock-limit-128` (`e9cc10f`).
+
+| Dashboard | Score | Active including drafts | Merged | Closed without merging |
+| --- | ---: | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.5 | 81 | 12 | 20 |
+| [Constellation](https://pq.vardek.xyz/constellation/#open-prs) | 15.3 | 23 | 2 | 3 |
+
 ## Dashboard refresh at 18:51 UTC
 
 Both scans covered the same 77 repositories. Thirteen branches advanced since the previous scan. No repository changed score. GitHub returned 404 for Switchboard, so both scans used its last verified commit, `2121341f`. We verified the other 76 branch tips.
