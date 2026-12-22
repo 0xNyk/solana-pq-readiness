@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:24:00Z",
+  "generated_at": "2026-12-22T00:44:39Z",
   "audit_date": "Dec 22, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 77,
@@ -6084,6 +6084,42 @@
         "base_sha": "2230e07d068aaea8e22b62bb69b00991b1334991",
         "result_sha": "f68bc69a8e8ed3ea5b97636b3f55c98af8cdc8a5",
         "before": 100,
+        "after": 100
+      }
+    },
+    {
+      "repo": "solana-foundation/surfpool",
+      "number": 1052,
+      "title": "fix(rpc): include V1 priority fees in getRecentPrioritizationFees",
+      "author": "0xNyk",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
+      "head_sha": "9cd78b2293285d80d5ff67542b07459c6bbc7e13",
+      "merge_sha": "f5cad892b7b2e0a9a23b6740a585a201be07ae19",
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-22T00:40:26Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/solana-foundation/surfpool/pull/1052",
+      "days_open": 0,
+      "impact": {
+        "base_sha": "5064a403991ae1b4ab70ba9755c711c60e15262d",
+        "result_sha": "f5cad892b7b2e0a9a23b6740a585a201be07ae19",
+        "before": 80,
         "after": 100
       }
     },
