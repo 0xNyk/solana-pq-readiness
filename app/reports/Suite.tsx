@@ -9,23 +9,16 @@ export default function Suite() {
       >
         <div className="pq-suite-header">
           <div className="pq-suite-main">
-            <div className="pq-suite-eyebrow">
-              Live Browser Workbench + Open-Source Engineering Suite
-            </div>
-            <h2>
-              Try FIPS 204 ML-DSA-44 &amp; SIMD-0759 TxV2 Live in Your Browser
-            </h2>
+            <h2>Wallet demo and engineering tools</h2>
             <p>
-              Generate real ML-DSA-44 wallets, derive off-curve PDAs and ATAs,
-              verify SIWS-PQ, and inspect byte-exact SIMD-0759 TxV2 wire
-              payloads with zero backend, or dive into the twelve open-source Agave
-              v5.0, live Edgenet sBPF v3, formal proof, benchmark, and SDK
-              repositories.
+              Generate an ML-DSA-44 wallet, derive off-curve addresses and
+              inspect a TxV2 transaction in your browser. The repositories below
+              cover SDKs, benchmarks and Edgenet experiments.
             </p>
           </div>
           <div className="pq-suite-actions">
             <a className="pq-btn-primary" href="/demo/">
-              <span>Launch PQ Wallet Demo</span>
+              <span>Open wallet demo</span>
               <svg
                 width="15"
                 height="15"

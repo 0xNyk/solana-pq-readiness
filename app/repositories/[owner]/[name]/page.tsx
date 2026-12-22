@@ -1,3 +1,4 @@
+import SiteHeader from "../../../SiteHeader";
 import {
   audit as snapshot,
   findReport,
@@ -32,65 +33,74 @@ export async function generateMetadata(props: Props) {
 export default async function Report(props: Props) {
   const { repo, client, path, title, description } = await report(props);
   return (
-    <main className="audit-report">
-      <PageViews path={path} />
-      <JsonLd
-        data={{
-          "@type": "Report",
-          headline: title,
-          description,
-          url: origin + path,
-          datePublished: snapshot.generated_at,
-          isPartOf: [
-            { "@id": origin + "/#dataset" },
-            { "@id": origin + "/constellation/#dataset" },
-          ],
-          about: {
-            "@type": "SoftwareSourceCode",
-            name: repo.name,
-            codeRepository: repo.url,
-            version: Array.from(new Set([repo.head_sha, client.head_sha])),
-          },
-        }}
-      />
-      <a href="/#repositories">← All repositories</a>
-      <div className="meta">
-        Solana post-quantum readiness · {snapshot.audit_date}
-      </div>
-      <h1>{repo.name}</h1>
-      <p>
-        {repo.repo} · Edgenet {snapshot.edgenet_version}
-      </p>
-      <h2>
-        {repo.score}/100 · {repo.grade}
-      </h2>
-      <p>
-        Each check contributes 20 points for a pass, 10 for partial support and
-        0 for a failure. The score reflects static analysis of this commit.
-      </p>
-      <div id="pq-evidence">
-        <Evidence repo={repo} />
-      </div>
-      <section id="constellation">
-        <div className="meta">
-          New Constellation proposal · {constellation.audit_date}
+    <>
+      {" "}
+      <SiteHeader page="report" />
+      <main id="content" tabIndex={-1} className="audit-report">
+        <PageViews path={path} />
+        <JsonLd
+          data={{
+            "@type": "Report",
+            headline: title,
+            description,
+            url: origin + path,
+            datePublished: snapshot.generated_at,
+            isPartOf: [
+              { "@id": origin + "/#dataset" },
+              { "@id": origin + "/constellation/#dataset" },
+            ],
+            about: {
+              "@type": "SoftwareSourceCode",
+              name: repo.name,
+              codeRepository: repo.url,
+              version: Array.from(new Set([repo.head_sha, client.head_sha])),
+            },
+          }}
+        />
+        <div className="report-actions flex">
+          <a href="/#repositories">← PQ repositories</a>
+          <a href="#constellation">Constellation · {client.score}/100 ↓</a>
         </div>
-        <h2>Constellation readiness · {client.score}/100</h2>
+        <div className="meta">
+          Solana post-quantum readiness · {snapshot.audit_date}
+        </div>
+        <h1>{repo.name}</h1>
         <p>
-          This independent score measures transaction handling in source code.
-          An unobserved signal earns zero points.{" "}
-          <a href="/constellation/#scoring">Read the five rules</a> or{" "}
-          <a href="/constellation/">compare repositories</a>.
+          {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
-        <Evidence repo={client} kind="constellation" />
-      </section>
-      <footer className="flex">
-        <a href={source + "/blob/main/audit.py"}>Audit methodology</a>
-        <a href={"/evidence/" + repo.head_sha + ".json"}>PQ JSON</a>
-        <a href={"/constellation/evidence/" + client.head_sha + ".json"}>
-          Constellation JSON
-        </a>
-      </footer>
-    </main>
+        <h2>
+          {repo.score}/100 · {repo.grade}
+        </h2>
+        <p>
+          Each check contributes 20 points for a pass, 10 for partial support
+          and 0 for a failure. The score reflects static analysis of this
+          commit.
+        </p>
+        <div id="pq-evidence">
+          <Evidence repo={repo} />
+        </div>
+        <section id="constellation">
+          <div className="meta">
+            New Constellation proposal · {constellation.audit_date}
+          </div>
+          <h2>Constellation readiness · {client.score}/100</h2>
+          <p>
+            This independent score measures transaction handling in source code.
+            An unobserved signal earns zero points.{" "}
+            <a href="/constellation/#scoring">Read the five rules</a> or{" "}
+            <a href="/constellation/#repositories">compare repositories</a>.
+          </p>
+          <Evidence repo={client} kind="constellation" />
+        </section>
+        <footer className="flex">
+          <a href="#content">Back to top ↑</a>
+          <a href={source + "/blob/main/audit.py"}>Audit methodology</a>
+          <a href={"/evidence/" + repo.head_sha + ".json"}>PQ JSON</a>
+          <a href={"/constellation/evidence/" + client.head_sha + ".json"}>
+            Constellation JSON
+          </a>
+        </footer>
+      </main>
+    </>
   );
 }

@@ -2,7 +2,6 @@
 import { useState, useRef } from "react";
 import {
   csv,
-  checksFor,
   constellationChecks,
   type IndexKind,
   type Summary,
@@ -22,22 +21,21 @@ function download(rows: Summary[], kind: IndexKind) {
 }
 export default function Dashboard({
   rows,
-  version,
   kind = "pq",
   intro,
   children,
 }: {
   rows: Summary[];
-  version: string;
   kind?: IndexKind;
   intro: React.ReactNode;
   children: React.ReactNode;
 }) {
   const isCon = kind === "constellation";
-  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const initialSort = isCon ? "high" : "risk";
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
-  const [sort, setSort] = useState(isCon ? "high" : "risk");
+  const [sort, setSort] = useState(initialSort);
   const query = search.trim().toLowerCase();
   const visible = rows
     .filter(
@@ -56,96 +54,47 @@ export default function Dashboard({
       );
     });
   return (
-    <>
-      {" "}
-      <header>
-        <nav className={isCon ? "con-nav" : undefined}>
-          <a className="brand" href="/" aria-label="Solana PQ Readiness Index">
-            <svg
-              width="29"
-              height="26"
-              viewBox="0 0 30 26"
-              fill="#66efbf"
-              aria-hidden="true"
-            >
-              <path d="M5 1h25l-5 5H0zM0 10h25l5 5H5zM5 19h25l-5 5H0z" />
-            </svg>
-            <strong>Solana PQ</strong>
-          </a>
-          <span className="version-tag" id="edgenet-tag">
-            {isCon ? "Proposal" : "Edgenet"} {version}
-          </span>
-          {isCon ? (
-            <>
-              <a className="nav-ghost nav-sim" href="/">
-                PQ index
-              </a>
-              <a className="nav-ghost" href="#repositories">
-                Repositories
-              </a>
-              <a className="nav-ghost" href="/constellation.json">
-                JSON
-              </a>
-            </>
-          ) : (
-            <>
-              {" "}
-              <a className="nav-ghost nav-sim" href="#open-prs">
-                PR history
-              </a>
-              <a className="nav-ghost" href="#simulator">
-                TxV2 Simulator
-              </a>
-              <a className="nav-ghost nav-replay" href="#replay">
-                Replay
-              </a>
-              <a className="nav-ghost" href="#mainnet-exposure">
-                Exposure
-              </a>
-              <a className="nav-ghost nav-demo" href="/demo/">
-                PQ Wallet Demo
-              </a>
-            </>
-          )}
-          <button
-            type="button"
-            className="nav-ghost"
-            id="methodology-btn"
-            onClick={() => dialog.current?.showModal()}
-          >
-            Methodology
-          </button>
-          <a
-            className="nav-ghost nav-pr"
-            href="https://github.com/0xNyk/solana-pq-readiness"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Submit Fix
-          </a>
-          <button
-            type="button"
-            id="export"
-            onClick={() => download(visible, kind)}
-            aria-label="Export CSV"
-          >
-            <Icon path="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-            <span>Export CSV</span>
-          </button>
-        </nav>
-      </header>
-      <main>
-        {intro}{" "}
-        <div id="repositories" className="flex toolbar">
-          <h2>
+    <main id="content" tabIndex={-1}>
+      {intro}
+      <section id="repositories" aria-labelledby="repo-title" tabIndex={-1}>
+        <div className="toolbar">
+          <h2 id="repo-title">
             Repositories{" "}
             <span className="count" id="repo-count">
               {visible.length}
             </span>
           </h2>
+          <div className="repo-actions flex">
+            {(search || category || sort !== initialSort) && (
+              <button
+                id="reset-repositories"
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setCategory("");
+                  setSort(initialSort);
+                  input.current?.focus();
+                }}
+              >
+                Reset
+              </button>
+            )}
+            <button
+              type="button"
+              id="export"
+              disabled={!visible.length}
+              onClick={() => download(visible, kind)}
+              aria-label="Export CSV"
+              title="Export visible repositories as CSV"
+            >
+              <Icon path="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              <span>Export CSV</span>
+            </button>
+          </div>
           <label className="search-box">
             <Icon path="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6" />
             <input
+              ref={input}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               id="search-input"
@@ -197,12 +146,16 @@ export default function Dashboard({
             </p>
           ) : null,
         )}
-        <a id="skip-repos" href={isCon ? "#scoring" : "#open-prs"}>
+        <a
+          id="skip-repos"
+          className="skip-results"
+          href={isCon ? "#scoring" : "#open-prs"}
+        >
           Skip repository results
         </a>
         <div className="table" role="region" aria-label="Audited repositories">
           <div className="grid head" aria-hidden="true">
-            <span>Protocol / Repository</span>
+            <span>Repository</span>
             {isCon ? (
               constellationChecks.map((c) => (
                 <span key={c.key}>{c.column}</span>
@@ -217,8 +170,8 @@ export default function Dashboard({
                 <span>SDK / Kit</span>
               </>
             )}
-            <span>Readiness score</span>
-            <span></span>
+            <span>Score</span>
+            <span aria-hidden="true" />
           </div>
           <div id="rows" role={visible.length ? "list" : undefined}>
             {visible.length ? (
@@ -230,75 +183,8 @@ export default function Dashboard({
             )}
           </div>
         </div>
-        {children}
-      </main>{" "}
-      <dialog
-        id="info"
-        aria-labelledby="method-title"
-        ref={dialog}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
-      >
-        <div className="flex dialog-head">
-          <h2 id="method-title">Audit methodology</h2>
-          <button
-            type="button"
-            id="close-info"
-            onClick={() => dialog.current?.close()}
-          >
-            Close
-          </button>
-        </div>
-        {isCon ? (
-          <p>
-            New Constellation is a proposal. These five static checks look for
-            transaction handling in each repository. Each signal is scored
-            independently of the PQ audit.
-          </p>
-        ) : (
-          <p>
-            Five static checks score the recorded commit for each repository
-            against Solana Edgenet {version} (ML-DSA-44 and Transaction V2). The
-            repository list flags any unavailable branch tips.
-          </p>
-        )}
-        <ol id="methodology-list">
-          {checksFor(kind).map((c) => (
-            <li key={c.key}>{c.label}</li>
-          ))}
-        </ol>
-        {isCon ? (
-          <p>
-            Each check awards 20 points for the full pattern, 10 for partial
-            evidence and 0 when unobserved. Paired signals must appear in the
-            same code block. A low score can mean the repository delegates
-            transaction submission.{" "}
-            <a href="#scoring" onClick={() => dialog.current?.close()}>
-              See the scoring rules
-            </a>
-            .
-          </p>
-        ) : (
-          <p>
-            Each pass earns 20 points, a partial earns 10, and a failure earns
-            0. The total score is out of 100. Evidence links point to the
-            audited commit. Checks for missing dependencies may have no source
-            line to cite.
-          </p>
-        )}
-        <small>
-          Want to dispute a finding or submit a fix? Open a PR on{" "}
-          <a
-            href="https://github.com/0xNyk/solana-pq-readiness"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            0xNyk/solana-pq-readiness
-          </a>
-          .
-        </small>
-      </dialog>
-    </>
+      </section>
+      {children}
+    </main>
   );
 }

@@ -71,7 +71,7 @@ export default function Workbench() {
   return (
     <div className="grid" aria-busy={busy}>
       {error && <p role="alert">{error}</p>}
-      <section className="card">
+      <section id="wallet" className="card">
         <h2>
           1. ML-DSA-44 Keypair &amp; Off-Curve PDA{" "}
           <span className="step-num">@solana/wallet-standard-pq</span>
@@ -112,7 +112,7 @@ export default function Workbench() {
           </div>
         </div>
       </section>
-      <section className="card">
+      <section id="ata" className="card">
         <h2>
           2. Off-Curve ATA Derivation{" "}
           <span className="step-num">@solana/anchor-pq</span>
@@ -148,7 +148,7 @@ export default function Workbench() {
               : "Waiting for keypair…")}
         </Status>
       </section>
-      <section className="card full">
+      <section id="sign-in" className="card full">
         <h2>
           3. Post-Quantum Sign-In With Solana (SIWS-PQ){" "}
           <span className="step-num">@solana/siws-pq</span>
@@ -196,7 +196,7 @@ export default function Workbench() {
           {signin?.message}
         </pre>
       </section>
-      <section className="card full">
+      <section id="transaction" className="card full">
         <h2>
           4. SIMD-0759 TxV2 Wire Builder &amp; Inspector{" "}
           <span className="step-num">0x82 + 3734 B slot</span>
