@@ -124,7 +124,9 @@ test.describe("technical SEO", () => {
   }) => {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.goto("/");
-    const links = page.locator(`a[href^="/repositories/"]`);
+    // The map also links to the selected report. Every table row must
+    // independently link to its report in the static export.
+    const links = page.locator(`#rows a[href^="/repositories/"]`);
     await expect(links).toHaveCount(snapshot.repos.length);
     const paths = await links.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("href")),

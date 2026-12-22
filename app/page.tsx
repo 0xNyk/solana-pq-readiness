@@ -7,7 +7,8 @@ import IndexLinks from "./IndexLinks";
 import ConstellationDataset from "./constellation/Dataset";
 import Dashboard from "./Dashboard";
 import Icon from "./Icon";
-import Wave from "./Wave";
+import ReadinessMap from "./ReadinessMap";
+import styles from "./ReadinessMap.module.css";
 import Metrics from "./Metrics";
 import RatumFeed from "./RatumFeed";
 import Simulator from "./Simulator";
@@ -29,6 +30,7 @@ const title = "Solana Post-Quantum Readiness Index | ML-DSA-44 & TxV2";
 const description = `Compare ${repos.length} Solana repositories on five post-quantum checks. Explore ML-DSA-44 and TxV2 compatibility, source evidence and fixes for Edgenet ${version}.`;
 export const metadata = pageMetadata("/", title, description);
 export const viewport = { themeColor: "#030303" };
+const rows = repos.map((repo) => summarize(repo));
 function Intro() {
   return (
     <>
@@ -55,15 +57,19 @@ function Intro() {
       />
       <ConstellationDataset />
       <div className="hero">
-        <Wave />
-        <IndexLinks active="pq" />
-        <h1>Solana PQ Readiness Index</h1>
-        <p>
-          Post-quantum readiness across {repos.length} Solana protocols,
-          wallets, SDKs, and core PQ repositories.
-        </p>
-        <div className="flex meta" id="date">
-          <Icon path="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16" /> Audited {date}
+        <div className={styles.intro}>
+          <div>
+            <IndexLinks active="pq" />
+            <h1>Solana PQ Readiness Index</h1>
+            <p>
+              Post-quantum readiness across {repos.length} Solana protocols,
+              wallets, SDKs, and core PQ repositories.
+            </p>
+            <div className="flex meta" id="date">
+              <Icon path="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16" /> Audited {date}
+            </div>
+          </div>
+          <ReadinessMap rows={rows} />
         </div>
         <div
           className="quick-jump-bar"
@@ -128,11 +134,7 @@ export default function Home() {
     .filter((r) => r.checks.wire_limit.status === "FAIL")
     .sort((a, b) => a.score - b.score);
   return (
-    <Dashboard
-      rows={repos.map((r) => summarize(r))}
-      intro={<Intro />}
-      version={version}
-    >
+    <Dashboard rows={rows} intro={<Intro />} version={version}>
       <PullRequests
         prs={prs.map(summarizePr)}
         history={snapshot.closed_prs.map(summarizePr)}
