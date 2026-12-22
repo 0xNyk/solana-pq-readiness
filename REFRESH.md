@@ -1,6 +1,19 @@
 # Readiness refresh, December 22, 2026
 
-## Kit wire size correction
+## Client milestones at 14:30 UTC
+
+The [PQ feed](https://pq.vardek.xyz/#open-prs) now tracks two core client PRs. Scores stay at 75.5. Open PRs add zero points, and the merge came after the scanned Firedancer commit.
+
+- [agave #17235](https://github.com/anza-xyz/agave/pull/17235), "SIMD-0741: Remove Transaction V0", by `2501babe`. It is open. It was opened on Dec 2, 2026 and is newly added to the feed today.
+- [firedancer #13188](https://github.com/firedancer-io/firedancer/pull/13188), "ballet: add ML-KEM-768", by `ripatel-fd`. `topointon-jump` approved it, and it merged at 13:53 UTC on Dec 22, 2026 as [`b960f1e`](https://github.com/firedancer-io/firedancer/commit/b960f1ed48b4520b9e6b6dca4d6dddfd0513518c). The PR commit is [`bdd2657`](https://github.com/firedancer-io/firedancer/commit/bdd26579ea50637c57dc0476fc95d79547286040).
+
+Firedancer also opened [issue #13187](https://github.com/firedancer-io/firedancer/issues/13187), "TXv2 support", by `ripatel-fd` at 12:55 UTC. It is open. The feed lists PRs only, so this issue is recorded here.
+
+| Dashboard | Score | Active | Merged | Closed without merging |
+| --- | ---: | ---: | ---: | ---: |
+| [Post-quantum](https://pq.vardek.xyz/#open-prs) | 75.5 | 87 | 9 | 15 |
+
+## Earlier: Kit wire size correction
 
 Replaying the same 77 commits raised the PQ score from 75.3 to 75.5. Only Kit changed, from 60 to 70. Its [size check](https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size.ts#L56-L63) gives v1 transactions [4,096 bytes](https://github.com/anza-xyz/kit/blob/f905808ae3f546c877caf2b45e64d915356cba04/packages/transactions/src/transaction-size-limits.ts#L29). That earns partial credit. The scanned commit lacks an 8,192-byte v2 path. The scanner also excludes the separate hardware wallet limit for off-chain messages.
 

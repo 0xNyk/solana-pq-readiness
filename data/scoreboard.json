@@ -6189,8 +6189,8 @@
       "merged_at": null,
       "base_branch": "experimental/tx-v2",
       "base_sha": "8b5aaa097b940cc68df31d0449ab649537f78d57",
-      "head_sha": "e7e12d62b5a6c11d9cb818fe0e7182a7f8f563fd",
-      "merge_sha": "02ecadcca2d9ec8095524e63c73a9b15e6d4c165",
+      "head_sha": "234f317efde3d93db6731226cebd090e7a138242",
+      "merge_sha": "19bbe9f025cc9a9fc49e2ef20ebd711b5bfac5ce",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T13:46:05Z",
       "maintainers": {
@@ -7065,15 +7065,15 @@
     {
       "repo": "anza-xyz/agave-block-production",
       "number": 133,
-      "title": "feat(block-production-scheduler): build bundle to become Jito tip receiver",
+      "title": "feat(block-production-scheduler): build transaction to become Jito tip receiver",
       "author": "kostekIV",
       "status": "OPEN",
       "closed_at": null,
       "merged_at": null,
       "base_branch": "block_production_scheduler_bundles",
       "base_sha": "e2b0f50b58c045c639083e5386f8dae2f95efdfc",
-      "head_sha": "bf2eeecc752baa78ebab00d21853d6d7e9e4c4b3",
-      "merge_sha": "2c2d8c80849bb98e41fafc5eaaf4b35d8ddfd23c",
+      "head_sha": "36e03e64766e35cac20d80250ed29696c45ca382",
+      "merge_sha": "cc4abc540ce56cf3490e1c53052c3df4172b7129",
       "scope": "Core Client",
       "created_at": "2026-12-18T15:23:14Z",
       "maintainers": {
@@ -7097,7 +7097,7 @@
       "number": 137,
       "title": "feat(block-production-scheduler): account for allocation and bytes in priority and pace allocation",
       "author": "kostekIV",
-      "status": "DRAFT",
+      "status": "OPEN",
       "closed_at": null,
       "merged_at": null,
       "base_branch": "block_production_scheduler",
@@ -7114,13 +7114,43 @@
       },
       "all_respondents": {
         "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
+        "first_response_at": "2026-12-22T12:09:02Z",
+        "last_response_at": "2026-12-22T12:09:02Z",
+        "days_since_response": 0
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/137",
       "days_open": 1
+    },
+    {
+      "repo": "anza-xyz/agave",
+      "number": 17235,
+      "title": "SIMD-0741: Remove Transaction V0",
+      "author": "2501babe",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "8367f908d54c7678d442a741dee57db1f748a2aa",
+      "head_sha": "3473db2e6cbb840621d95c3c372865800047b3c6",
+      "merge_sha": "84cb516ba65d081a97543ba3b52ee619934c6d27",
+      "scope": "Core Client",
+      "created_at": "2026-12-02T07:07:41Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-02T07:39:58Z",
+        "last_response_at": "2026-12-10T17:55:35Z",
+        "days_since_response": 12
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/anza-xyz/agave/pull/17235",
+      "days_open": 20
     },
     {
       "repo": "magicblock-labs/ephemeral-rollups-sdk",
@@ -8942,6 +8972,36 @@
     }
   ],
   "closed_prs": [
+    {
+      "repo": "firedancer-io/firedancer",
+      "number": 13188,
+      "title": "ballet: add ML-KEM-768",
+      "author": "ripatel-fd",
+      "status": "MERGED",
+      "closed_at": "2026-12-22T13:53:18Z",
+      "merged_at": "2026-12-22T13:53:18Z",
+      "base_branch": "main",
+      "base_sha": "606260d24e83ee3cffe1ac8203330873b6014466",
+      "head_sha": "1d9fd315755cc7d5a6161194f9373f7e1b10f43d",
+      "merge_sha": "b960f1ed48b4520b9e6b6dca4d6dddfd0513518c",
+      "scope": "Core Client",
+      "created_at": "2026-12-22T13:29:31Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T13:53:14Z",
+        "last_response_at": "2026-12-22T13:53:14Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-22",
+      "url": "https://github.com/firedancer-io/firedancer/pull/13188",
+      "days_open": 0
+    },
     {
       "repo": "firedancer-io/firedancer",
       "number": 13184,
