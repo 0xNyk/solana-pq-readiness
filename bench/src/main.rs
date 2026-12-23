@@ -116,6 +116,8 @@ fn check() -> Value {
     assert!(!ed[0].1.verify(ed[0].0.as_ref(), b"x"));
     assert!(!ml[0].1.iter().next().unwrap().verify(&ml[0].0, b"x"));
     assert!(!aws_lc_verify(&aws[0].0, b"x", &CONTEXT, &aws[0].1));
+    assert!(!anza_verify(&aws[0].0, b"x", &CONTEXT, &aws[0].1));
+    assert!(!libcrux_verify(&aws[0].0, b"x", &CONTEXT, &aws[0].1));
     assert!(!fn_dsa_ok(&(draft[0].0.clone(), draft[0].1.clone(), b"x".to_vec())));
     assert!(!round3_ok(&(round3[0].0.clone(), round3[0].1.clone(), b"x".to_vec())));
     json!({ "message_bytes": bytes, "rows": [
@@ -123,6 +125,8 @@ fn check() -> Value {
         { "scheme": "ML-DSA-44", "library": "ml-dsa 0.1.3", "in_agave": true, "includes": "address check, key decoding and signature check", "ns": time(20, KEYS, |i| ml[i].1.iter().next().unwrap().verify(&ml[i].0, &ml[i].2)) },
         { "scheme": "ML-DSA-44", "library": "solana-typed-signature 0.1", "in_agave": true, "includes": "address check only", "ns": time(20, KEYS, address_ok) },
         { "scheme": "ML-DSA-44", "library": "aws-lc-rs 1.20.0", "in_agave": false, "includes": "key decoding and signature check", "ns": time(20, KEYS, |i| aws_lc_verify(&aws[i].0, &aws[i].2, &CONTEXT, &aws[i].1)) },
+        { "scheme": "ML-DSA-44", "library": "solana-ml-dsa f2f4532", "in_agave": false, "includes": "key decoding and signature check", "ns": time(20, KEYS, |i| anza_verify(&aws[i].0, &aws[i].2, &CONTEXT, &aws[i].1)) },
+        { "scheme": "ML-DSA-44", "library": "libcrux-ml-dsa 0.0.13", "in_agave": false, "includes": "key decoding and signature check", "ns": time(20, KEYS, |i| libcrux_verify(&aws[i].0, &aws[i].2, &CONTEXT, &aws[i].1)) },
         { "scheme": "Falcon-512", "library": "pqcrypto-falcon 0.4.1", "in_agave": false, "includes": "key decoding and signature check", "ns": time(20, KEYS, |i| round3_ok(&round3[i])) },
         { "scheme": "FN-DSA-512 (draft)", "library": "fn-dsa 0.4.0", "in_agave": false, "includes": "key decoding and signature check", "ns": time(20, KEYS, |i| fn_dsa_ok(&draft[i])) },
     ] })
@@ -132,7 +136,7 @@ fn check() -> Value {
 fn agree(wires: &[Vec<u8>]) -> usize {
     let mut cases = 0;
     let mut same = |wire: Vec<u8>, valid: Option<bool>| {
-        let results = [AGAVE, COPY, COPY_AWS_LC].map(|check| {
+        let results = [AGAVE, COPY, COPY_AWS_LC, COPY_ANZA, COPY_LIBCRUX].map(|check| {
             let mut batch = PacketBatch::Single(packet(wire.clone()));
             check(&mut batch);
             sigverify::count_valid_packets([&batch]) == 1
@@ -182,6 +186,8 @@ fn verify(threads: &[usize]) -> Value {
         (ml, "Agave", AGAVE, &ml_wires),
         (ml, "our copy, same library", COPY, &ml_wires),
         (ml, "our copy, aws-lc-rs", COPY_AWS_LC, &ml_wires),
+        (ml, "our copy, solana-ml-dsa", COPY_ANZA, &ml_wires),
+        (ml, "our copy, libcrux-ml-dsa", COPY_LIBCRUX, &ml_wires),
     ] {
         let bytes = wires.iter().map(Vec::len).sum::<usize>() / wires.len();
         for &n in threads {

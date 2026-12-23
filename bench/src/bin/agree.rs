@@ -1,17 +1,17 @@
-//! Looks for an ML-DSA-44 signature that ml-dsa and aws-lc-rs judge differently.
+//! Looks for an ML-DSA-44 signature that ml-dsa, aws-lc-rs, solana-ml-dsa and libcrux-ml-dsa judge differently.
 //!
 //! agree <seconds> <seed> [Wycheproof mldsa_44_verify_test.json]
 //!
 //! A damaged signature almost always fails the final hash comparison, which hides every other rule. So most cases here use
 //! a public key whose t1 is zero. The value that gets hashed then depends only on z and the hint, and anyone can compute a
 //! matching hash. Such a signature is accepted or rejected by the limits on z and the hint encoding, and most bad ones here break one rule. A small
-//! implementation of FIPS 204 below builds each case and says what the answer must be, so there are three opinions.
+//! implementation of FIPS 204 below builds each case and says what the answer must be, so there are five opinions.
 use {
     aws_lc_rs::signature::{KeyPair as _, PqdsaKeyPair, ML_DSA_44_SIGNING},
     serde_json::{json, Value},
     sha3::{digest::{ExtendableOutput, Update, XofReader}, Shake128, Shake256},
     std::{collections::BTreeMap, time::{Duration, Instant}},
-    validator_bench::{aws_lc_verify, ml_dsa_verify},
+    validator_bench::{anza_verify, aws_lc_verify, libcrux_verify, ml_dsa_verify},
 };
 
 const Q: i64 = 8_380_417;
@@ -274,13 +274,13 @@ fn signed(rng: &mut Rng, keys: &[PqdsaKeyPair]) -> Case {
 type Tally = BTreeMap<String, [u64; 2]>;
 
 fn judge(case: &Case, tally: &mut Tally, problems: &mut Vec<Value>) {
-    let a = ml_dsa_verify(&case.public, &case.message, &case.context, &case.signature);
-    let b = aws_lc_verify(&case.public, &case.message, &case.context, &case.signature);
+    let answers = [ml_dsa_verify, aws_lc_verify, anza_verify, libcrux_verify].map(|verify| verify(&case.public, &case.message, &case.context, &case.signature));
+    let [a, b, c, d] = answers;
     let entry = tally.entry(case.kind.clone()).or_default();
     entry[0] += 1;
-    entry[1] += u64::from(a && b);
-    if a != b || case.expected.is_some_and(|e| e != a) {
-        problems.push(json!({ "kind": case.kind, "ml_dsa": a, "aws_lc_rs": b, "expected": case.expected, "public": hex(&case.public),
+    entry[1] += u64::from(answers == [true; 4]);
+    if answers != [a; 4] || case.expected.is_some_and(|e| e != a) {
+        problems.push(json!({ "kind": case.kind, "ml_dsa": a, "aws_lc_rs": b, "solana_ml_dsa": c, "libcrux_ml_dsa": d, "expected": case.expected, "public": hex(&case.public),
             "message": hex(&case.message), "context": hex(&case.context), "signature": hex(&case.signature) }));
     }
 }

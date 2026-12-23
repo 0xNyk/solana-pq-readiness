@@ -64,6 +64,17 @@ pub fn aws_lc_verify(public: &[u8], message: &[u8], context: &[u8], signature: &
         .is_some_and(|key| key.verify_with_context(message, context, signature).is_ok())
 }
 
+pub fn anza_verify(public: &[u8], message: &[u8], context: &[u8], signature: &[u8]) -> bool {
+    let (Ok(public), Ok(signature)) = (public.try_into(), signature.try_into()) else { return false };
+    solana_ml_dsa::VerifyingKey::<solana_ml_dsa::MlDsa44>::from_bytes(public).verify(message, context, signature).is_ok()
+}
+
+pub fn libcrux_verify(public: &[u8], message: &[u8], context: &[u8], signature: &[u8]) -> bool {
+    use libcrux_ml_dsa::ml_dsa_44::{verify, MLDSA44Signature, MLDSA44VerificationKey};
+    let (Ok(public), Ok(signature)) = (public.try_into(), signature.try_into()) else { return false };
+    verify(&MLDSA44VerificationKey::new(public), message, context, &MLDSA44Signature::new(signature)).is_ok()
+}
+
 /// Our copy of the check that `ed25519_verify_serial` makes on each packet (verify_packet in perf/src/sigverify.rs), with
 /// the signature check passed in. It keeps Agave's parser, size limit and signer rules.
 pub fn copy_of_verify(batch: &mut PacketBatch, check: impl Fn(&TypedSignature, &Pubkey, &[u8]) -> bool) {
@@ -80,18 +91,22 @@ pub fn copy_of_verify(batch: &mut PacketBatch, check: impl Fn(&TypedSignature, &
     }
 }
 
-/// TypedSignature::verify for ML-DSA-44 with aws-lc-rs in place of ml-dsa: the same address check, then the same signature
-/// check with the address as context.
-pub fn aws_lc_check(signature: &TypedSignature, signer: &Pubkey, message: &[u8]) -> bool {
-    if signature.is_ed25519() { return signature.verify(signer, message); }
-    signature.derived_address().as_ref() == Some(signer)
-        && aws_lc_verify(signature.public_key(), message, signer.as_ref(), signature.signature())
+/// TypedSignature::verify for ML-DSA-44 with another library in place of ml-dsa: the same address check, then the same
+/// signature check with the address as context.
+fn swapped(batch: &mut PacketBatch, verify: impl Fn(&[u8], &[u8], &[u8], &[u8]) -> bool) {
+    copy_of_verify(batch, |signature, signer, message| {
+        if signature.is_ed25519() { return signature.verify(signer, message); }
+        signature.derived_address().as_ref() == Some(signer)
+            && verify(signature.public_key(), message, signer.as_ref(), signature.signature())
+    });
 }
 
 pub type Check = fn(&mut PacketBatch);
 pub const AGAVE: Check = |batch| sigverify::ed25519_verify_serial(batch, |_| MAX_TRANSACTION);
 pub const COPY: Check = |batch| copy_of_verify(batch, |signature, signer, message| signature.verify(signer, message));
-pub const COPY_AWS_LC: Check = |batch| copy_of_verify(batch, aws_lc_check);
+pub const COPY_AWS_LC: Check = |batch| swapped(batch, aws_lc_verify);
+pub const COPY_ANZA: Check = |batch| swapped(batch, anza_verify);
+pub const COPY_LIBCRUX: Check = |batch| swapped(batch, libcrux_verify);
 
 /// ML-DSA-44 exactly as TypedSignature::verify calls the ml-dsa library.
 pub fn ml_dsa_verify(public: &[u8], message: &[u8], context: &[u8], signature: &[u8]) -> bool {

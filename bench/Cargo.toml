@@ -28,9 +28,20 @@ crossbeam-channel = "0.5"
 serde_json = "1"
 fn-dsa = "=0.4.0"
 aws-lc-rs = { version = "=1.20.0", features = ["unstable"] }
+# Anza's own library (anza-xyz/cryptography pull request 248) and the one proposed for Agave's signature crate
+# (blueshift-gg/solana-sdk pull request 3). Neither was merged when this was written.
+solana-ml-dsa = { git = "https://github.com/anza-xyz/cryptography", rev = "f2f45329af5e38f6c5846760500f658e87207681" }
+libcrux-ml-dsa = { version = "=0.0.13", default-features = false, features = ["mldsa44"] }
 pqcrypto-falcon = "=0.4.1"
 pqcrypto-traits = "0.3"
 jemallocator = { package = "tikv-jemallocator", version = "0.6.0", features = ["unprefixed_malloc_on_supported_platforms", "stats"] }
+
+# libcrux chooses between these and its portable code at run time.
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+libcrux-ml-dsa = { version = "=0.0.13", default-features = false, features = ["simd256"] }
+
+[target.'cfg(target_arch = "aarch64")'.dependencies]
+libcrux-ml-dsa = { version = "=0.0.13", default-features = false, features = ["simd128"] }
 
 [profile.release]
 lto = "thin"

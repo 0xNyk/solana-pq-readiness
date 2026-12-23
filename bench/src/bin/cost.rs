@@ -75,7 +75,7 @@ fn main() {
     row("Ed25519", "Agave", "valid", &ed, AGAVE, true);
     row("Ed25519", "Agave", "wrong message", &spoil(&ed, |w| w[100] ^= 1), AGAVE, false);
     row("Ed25519", "Agave", "signature number too large", &spoil(&ed, |w| *w.last_mut().unwrap() = 255), AGAVE, false);
-    for (path, check) in [("Agave", AGAVE), ("our copy, aws-lc-rs", COPY_AWS_LC)] {
+    for (path, check) in [("Agave", AGAVE), ("our copy, aws-lc-rs", COPY_AWS_LC), ("our copy, solana-ml-dsa", COPY_ANZA), ("our copy, libcrux-ml-dsa", COPY_LIBCRUX)] {
         let s = "ML-DSA-44";
         row(s, path, "valid", &ml, check, true);
         row(s, path, "wrong message", &spoil(&ml, |w| w[100] ^= 1), check, false);
@@ -99,11 +99,15 @@ fn main() {
     };
     let rust: Vec<_> = parts.iter().map(|p| VerifyingKey::<MlDsa44>::decode(&EncodedVerifyingKey::<MlDsa44>::try_from(&p.2[..]).unwrap())).collect();
     let aws: Vec<_> = parts.iter().map(|p| PqdsaVerifier::new(&ParsedPublicKey::new(&ML_DSA_44, &p.2).unwrap()).unwrap()).collect();
+    let anza: Vec<_> = parts.iter().map(|p| solana_ml_dsa::VerifyingKey::<solana_ml_dsa::MlDsa44>::from_bytes(p.2[..].try_into().unwrap())).collect();
     let keys = json!([
         { "library": "ml-dsa 0.1.3", "key": "decoded every time", "ns": kept(&|i| { let (m, a, p, s) = &parts[i]; ml_dsa_verify(p, m, a.as_ref(), s) }) },
         { "library": "ml-dsa 0.1.3", "key": "kept", "ns": kept(&|i| { let (m, a, _, s) = &parts[i]; rust[i].verify_with_context(m, a.as_ref(), &Signature::<MlDsa44>::try_from(&s[..]).unwrap()) }) },
         { "library": "aws-lc-rs 1.20.0", "key": "decoded every time", "ns": kept(&|i| { let (m, a, p, s) = &parts[i]; aws_lc_verify(p, m, a.as_ref(), s) }) },
         { "library": "aws-lc-rs 1.20.0", "key": "kept", "ns": kept(&|i| { let (m, a, _, s) = &parts[i]; aws[i].verify_with_context(m, a.as_ref(), s).is_ok() }) },
+        { "library": "solana-ml-dsa f2f4532", "key": "decoded every time", "ns": kept(&|i| { let (m, a, p, s) = &parts[i]; anza_verify(p, m, a.as_ref(), s) }) },
+        { "library": "solana-ml-dsa f2f4532", "key": "kept", "ns": kept(&|i| { let (m, a, _, s) = &parts[i]; anza[i].verify(m, a.as_ref(), s[..].try_into().unwrap()).is_ok() }) },
+        { "library": "libcrux-ml-dsa 0.0.13", "key": "decoded every time", "ns": kept(&|i| { let (m, a, p, s) = &parts[i]; libcrux_verify(p, m, a.as_ref(), s) }) },
     ]);
     println!("{}", serde_json::to_string_pretty(&json!({ "transactions": rows, "keys": keys })).unwrap());
 }

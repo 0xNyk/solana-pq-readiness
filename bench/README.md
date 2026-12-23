@@ -27,23 +27,25 @@ The script measures three times and saves `bench/results/my-machine.json`. Befor
 
 **`verify`** sends whole signed transactions through `ed25519_verify_serial`, the function that Agave's signature stage calls for every scheme. As in Agave, each worker thread takes the next batch from one channel, and a batch holds one transaction, which is how Agave's QUIC server delivers them. We fill the channel first, so no thread waits for the network. Agave's own channel type may cost slightly more or less than ours. The figure includes parsing. It leaves out receiving packets, removing duplicates, dropping low-priority packets and passing results to the next stage. Agave uses half of the logical cores for this job by default.
 
-ML-DSA-44 is timed on three paths:
+ML-DSA-44 is timed on five paths:
 
 - `Agave` is Agave's own function.
 - `our copy, same library` repeats that function's steps in this benchmark. It should match `Agave`, which shows that the copy is fair.
-- `our copy, aws-lc-rs` changes only the library that checks the signature. The parser, address check and signed bytes stay the same.
+- `our copy, aws-lc-rs`, `our copy, solana-ml-dsa` and `our copy, libcrux-ml-dsa` change only the library that checks the signature. The parser, address check and signed bytes stay the same.
 
-Before timing, the benchmark checks that all three accept and reject the same transactions: valid ones, damaged ones and shortened ones. `transactions_compared` counts them. This doesn't prove that the libraries agree on every possible signature, which a validator would need.
+`solana-ml-dsa` is Anza's own library at commit `f2f4532` of [anza-xyz/cryptography pull request 248](https://github.com/anza-xyz/cryptography/pull/248), whose README says it is not audited. `libcrux-ml-dsa` is the library that [blueshift-gg/solana-sdk pull request 3](https://github.com/blueshift-gg/solana-sdk/pull/3) proposes for Agave's signature crate. Neither pull request was merged on December 23, 2026.
+
+Before timing, the benchmark checks that all five accept and reject the same transactions: valid ones, damaged ones and shortened ones. `transactions_compared` counts them. This doesn't prove that the libraries agree on every possible signature, which a validator would need.
 
 **`shred`** cuts 1, 5 and 10 MiB of random data into data and coding shreds on one thread, as Agave's broadcast stage does. It includes the Merkle trees and the leader's Ed25519 signatures. It leaves out serializing the entries, writing to disk and sending. The data goes in as batches of two full sets of 32 shreds. That size is our choice, since real batches vary. A last batch that is only partly full is padded to a whole set. A leader does this work bit by bit during its slot, so read the time as total work, not as one long pause.
 
 ## Two more parts
 
-`--part cost` times what one transaction costs on one thread when it is valid, when it is wrong in different ways, and when it has two signers. Each row stops where that library notices the problem. The `keys` rows time the signature check alone, without the address check, with the public key decoded every time or kept. The two libraries keep different things: `ml-dsa` stores the expanded matrix, while `aws-lc-rs` rebuilds it for every signature.
+`--part cost` times what one transaction costs on one thread when it is valid, when it is wrong in different ways, and when it has two signers. Each row stops where that library notices the problem. The `keys` rows time the signature check alone, without the address check, with the public key decoded every time or kept. The libraries keep different things: `ml-dsa` and `solana-ml-dsa` store the expanded matrix, while `aws-lc-rs` rebuilds it for every signature. `libcrux-ml-dsa` has no key to keep.
 
-`--part agreement --seconds 600 --seed 1` searches for a signature that `ml-dsa` and `aws-lc-rs` judge differently. That matters because validators must all accept the same signatures. A damaged signature nearly always fails the final hash comparison, which hides every other rule. So most cases use a special public key for which anyone can compute a matching hash. The other rules then decide. A third, separate implementation of them says what the answer must be. In the result, `built` lists how many cases of each kind ran and how many both libraries accepted. The "breaks only" rows count signatures that a library would wrongly accept if it skipped that one rule. Google's published Wycheproof cases run first.
+`--part agreement --seconds 600 --seed 1` searches for a signature that the four ML-DSA-44 libraries judge differently. That matters because validators must all accept the same signatures. A damaged signature nearly always fails the final hash comparison, which hides every other rule. So most cases use a special public key for which anyone can compute a matching hash. The other rules then decide. A fifth, separate implementation of them says what the answer must be. In the result, `built` lists how many cases of each kind ran and how many all four libraries accepted. The "breaks only" rows count signatures that a library would wrongly accept if it skipped that one rule. Google's published Wycheproof cases run first.
 
-Finding no disagreement is evidence, not proof. The search doesn't cover crafted public keys with other values, arithmetic faults that need rare numbers, public keys of the wrong length, or the code that `aws-lc-rs` uses on other kinds of CPU.
+Finding no disagreement is evidence, not proof. The search doesn't cover crafted public keys with other values, arithmetic faults that need rare numbers, public keys of the wrong length, or the code that these libraries use on other kinds of CPU.
 
 ## Reading a result
 
