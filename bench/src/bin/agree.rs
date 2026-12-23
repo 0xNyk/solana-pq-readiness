@@ -4,7 +4,7 @@
 //!
 //! A damaged signature almost always fails the final hash comparison, which hides every other rule. So most cases here use
 //! a public key whose t1 is zero. The value that gets hashed then depends only on z and the hint, and anyone can compute a
-//! matching hash. Such a signature is accepted or rejected by the limits on z and the hint encoding alone. A small
+//! matching hash. Such a signature is accepted or rejected by the limits on z and the hint encoding, and most bad ones here break one rule. A small
 //! implementation of FIPS 204 below builds each case and says what the answer must be, so there are three opinions.
 use {
     aws_lc_rs::signature::{KeyPair as _, PqdsaKeyPair, ML_DSA_44_SIGNING},
@@ -131,26 +131,23 @@ fn pack(values: impl Iterator<Item = u64>, bits: usize, out: &mut Vec<u8>) {
     }
 }
 
-/// The FIPS 204 rules for the 84 hint bytes: rising cuts of at most 80, rising positions in each row, zero padding.
-fn hint_is_valid(y: &[u8]) -> bool {
-    let mut start = 0;
-    for &cut in &y[OMEGA..] {
-        let cut = usize::from(cut);
-        if cut < start || cut > OMEGA || !y[start..cut].windows(2).all(|w| w[0] < w[1]) { return false; }
-        start = cut;
-    }
-    y[start..OMEGA].iter().all(|b| *b == 0)
-}
-
-/// What a decoder without those rules would read, so that a library which skips one would accept the signature.
-fn lenient_hint(y: &[u8]) -> [[bool; 256]; 4] {
-    let (mut h, mut start) = ([[false; 256]; 4], 0);
+/// Reads the 84 hint bytes in order without checking any rule, and names the FIPS 204 rules that they break. The hash of
+/// each case is computed from this reading, so a library that skips the only broken rule would accept the signature.
+fn read_hint(y: &[u8]) -> ([[bool; 256]; 4], Vec<&'static str>) {
+    let (mut h, mut broken, mut start) = ([[false; 256]; 4], vec![], 0);
     for i in 0..4 {
-        let cut = usize::from(y[OMEGA + i]).min(OMEGA);
-        for j in start..cut.max(start) { h[i][usize::from(y[j])] = true; }
+        let cut = usize::from(y[OMEGA + i]);
+        if cut < start { broken.push("hint counts fall"); }
+        if cut > OMEGA { broken.push("over 80 hints"); }
+        let row = &y[start.min(y.len())..cut.min(y.len()).max(start.min(y.len()))];
+        if !row.windows(2).all(|w| w[0] < w[1]) { broken.push("hint order"); }
+        for &j in row { h[i][usize::from(j)] = true; }
         start = cut;
     }
-    h
+    if y[start.min(OMEGA)..OMEGA].iter().any(|b| *b != 0) { broken.push("hint padding"); }
+    broken.sort_unstable();
+    broken.dedup();
+    (h, broken)
 }
 
 struct Case { kind: String, public: Vec<u8>, message: Vec<u8>, context: Vec<u8>, signature: Vec<u8>, expected: Option<bool> }
@@ -184,29 +181,58 @@ fn crafted(rng: &mut Rng, keys: &[ZeroKey], zetas: &Poly) -> Case {
         }
         _ => {}
     }
-    // A valid hint: up to 80 positions, always including the steered ones.
+    // A valid hint: up to 80 positions.
     let count = rng.pick(&[0, 1, 40, 79, 80, 80]);
-    let mut set = std::collections::BTreeSet::from_iter(spots.iter().copied());
-    while set.len() < count { set.insert((rng.below(4), rng.below(256))); }
+    // Half the time the steered spot gets a hint, because rounding differs with and without one.
+    let hinted = rng.below(2) == 0;
+    let mut set = std::collections::BTreeSet::from_iter(spots.iter().copied().filter(|_| hinted));
+    while set.len() < count {
+        let at = (rng.below(4), rng.below(256));
+        if hinted || !spots.contains(&at) { set.insert(at); }
+    }
     let mut y = vec![0u8; OMEGA + 4];
     for (n, (_, at)) in set.iter().enumerate() { y[n] = *at as u8; }
     for row in 0..4 { y[OMEGA + row] = set.iter().filter(|(r, _)| *r <= row).count() as u8; }
-    let hint_kind = if z_kind == "over the limit" { "valid" } else { rng.pick(&["valid", "valid", "valid", "repeated position", "falling positions", "padding", "falling cuts", "cut too large", "random bytes"]) };
+    let hint_kind = if z_kind == "over the limit" { "valid" } else { rng.pick(&["valid", "valid", "valid", "repeated position", "falling positions", "padding", "falling cuts", "read on", "cut too large", "random bytes"]) };
     let total = usize::from(y[OMEGA + 3]);
     match hint_kind {
         "repeated position" if total >= 2 => { let i = rng.below(total - 1); y[i + 1] = y[i]; }
         "falling positions" if total >= 2 => { let i = rng.below(total - 1); y.swap(i, i + 1); }
         "padding" if total < OMEGA => { let i = total + rng.below(OMEGA - total); y[i] = 1 + rng.below(255) as u8; }
-        "falling cuts" => { let i = rng.below(3); y.swap(OMEGA + i, OMEGA + i + 1); }
+        // All positions rise across the rows, so any reading of them is in order and only the counts are wrong.
+        "falling cuts" => {
+            let n = 2 + rng.below(79);
+            let mut all = std::collections::BTreeSet::new();
+            while all.len() < n { all.insert(rng.below(256) as u8); }
+            y.fill(0);
+            all.iter().enumerate().for_each(|(i, at)| y[i] = *at);
+            let high = 1 + rng.below(n);
+            let low = rng.below(high);
+            let cuts = rng.pick(&[[high, low, n, n], [low, high, low, n], [0, high, low, n]]);
+            for i in 0..4 { y[OMEGA + i] = cuts[i] as u8; }
+        }
+        // Without the limit of 80, a library reads on into the counts. Here those are in order as positions too.
+        "read on" => {
+            let cuts = [30 + rng.below(20), 52 + rng.below(8), 62 + rng.below(8), 81 + rng.below(4)];
+            let mut from = 0;
+            for (row, to) in [cuts[0], cuts[1], cuts[2], OMEGA].into_iter().enumerate() {
+                let mut all = std::collections::BTreeSet::new();
+                while all.len() < to - from { all.insert(rng.below(if row == 3 { cuts[0] } else { 256 }) as u8); }
+                all.iter().enumerate().for_each(|(i, at)| y[from + i] = *at);
+                y[OMEGA + row] = cuts[row] as u8;
+                from = to;
+            }
+        }
         "cut too large" => { let i = rng.below(4); y[OMEGA + i] = rng.pick(&[81, 82, 84, 128, 255]); }
         "random bytes" => { let i = rng.below(OMEGA + 4); y[i] = rng.next() as u8; }
         _ => {}
     }
     let w = product(key, &z, zetas);
-    let h = lenient_hint(&y);
+    let (h, mut broken) = read_hint(&y);
+    if z.iter().flatten().any(|x| x.abs() >= LIMIT) { broken.push("z limit"); }
     let mut w1 = vec![];
     for r in 0..4 { pack((0..256).map(|i| use_hint(h[r][i], w[r][i]) as u64), 6, &mut w1); }
-    let (n, c) = (rng.below(200), rng.pick(&[32, 32, 32, 0, 1, 255]));
+    let (n, c) = (if rng.below(50) == 0 { rng.below(8192) } else { rng.below(200) }, rng.pick(&[32, 32, 32, 0, 1, 255]));
     let (message, context) = (rng.bytes(n), rng.bytes(c));
     let (mut mu, mut hash) = ([0; 64], [0; 32]);
     shake256(&[&key.tr, &[0, context.len() as u8], &context, &message], &mut mu);
@@ -214,9 +240,14 @@ fn crafted(rng: &mut Rng, keys: &[ZeroKey], zetas: &Poly) -> Case {
     let mut signature = hash.to_vec();
     pack(z.iter().flatten().map(|x| (G1 - x) as u64), 18, &mut signature);
     signature.extend(&y);
-    let mut expected = z.iter().flatten().all(|x| x.abs() < LIMIT) && hint_is_valid(&y);
-    let mut kind = format!("z {z_kind}, hint {hint_kind}");
-    if rng.below(16) == 0 { signature[rng.below(32)] ^= 1 << rng.below(8); expected = false; kind = "wrong hash".into(); }
+    if rng.below(16) == 0 { signature[rng.below(32)] ^= 1 << rng.below(8); broken.push("hash"); }
+    let expected = broken.is_empty();
+    let kind = match broken[..] {
+        [] if spots.is_empty() => format!("valid, z {z_kind}"),
+        [] => format!("valid, z on a rounding edge {} a hint", if hinted { "with" } else { "without" }),
+        [only] => format!("breaks only: {only}"),
+        _ => "breaks several rules".into(),
+    };
     Case { kind, public: key.public.clone(), message, context, signature, expected: Some(expected) }
 }
 
@@ -297,7 +328,7 @@ fn main() {
     }
     let sum = |t: &Tally, i: usize| t.values().map(|v| v[i]).sum::<u64>();
     println!("{}", serde_json::to_string_pretty(&json!({
-        "seed": seed, "cases": sum(&built, 0), "accepted": sum(&built, 1), "disagreements": problems.len(), "published_cases": sum(&published, 0),
+        "seed": seed, "cases": sum(&built, 0), "accepted": sum(&built, 1), "wrong_answers": problems.len(), "published_cases": sum(&published, 0),
         "published": published, "built": built, "problems": problems.iter().take(20).collect::<Vec<_>>(),
     })).unwrap());
     if !problems.is_empty() { std::process::exit(1); }

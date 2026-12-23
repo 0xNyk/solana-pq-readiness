@@ -103,7 +103,8 @@ def agreement(program, seconds, seed):
     path = HERE / ".src/mldsa_44_verify_test.json"
     if not path.exists(): path.write_bytes(urllib.request.urlopen(CASES, timeout=60).read())
     if hashlib.sha256(path.read_bytes()).hexdigest() != CASES_SHA256: raise SystemExit(f"{path} is not the pinned file")
-    done = subprocess.run([str(program), str(seconds), str(seed), str(path)], capture_output=True, text=True)  # exits 1 on a disagreement
+    done = subprocess.run([str(program), str(seconds), str(seed), str(path)], stdout=subprocess.PIPE, text=True)  # exits 1 on a wrong answer
+    if not done.stdout: raise SystemExit("the search stopped before it finished")
     return {"published_source": CASES, "seconds": seconds, **json.loads(done.stdout)}
 
 
@@ -144,10 +145,11 @@ def main():
         measured = {"idle": max(shares) <= BUSY, "machine_in_use_before_each_run": shares, "runs": RUNS, **merge(runs)}
     result = {"measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "benchmark": source(), "agave": {"repo": REPO, "commit": COMMIT, "pull": PULL},
               "rustc": out("rustc", "-V", cwd=HERE), "rustflags": flags, "machine": host, "part": a.part, **measured}
-    path = HERE / f"results/{a.name}.json"
+    path = HERE / ("results/" + a.name + ("" if a.part == "speed" else f"-{a.part}") + ".json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(result, indent=1) + "\n")
     print(f"saved {path}")
+    if measured.get("wrong_answers"): raise SystemExit("a library gave an unexpected answer. The saved file lists the cases")
 
 
 if __name__ == "__main__": main()

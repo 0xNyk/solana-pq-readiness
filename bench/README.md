@@ -39,9 +39,11 @@ Before timing, the benchmark checks that all three accept and reject the same tr
 
 ## Two more parts
 
-`--part cost` times what one transaction costs on one thread when it is valid, when it is wrong in different ways, and when it has two signers. It also times checking with a public key that was already decoded, as a validator could do for a sender it has seen before.
+`--part cost` times what one transaction costs on one thread when it is valid, when it is wrong in different ways, and when it has two signers. Each row stops where that library notices the problem. The `keys` rows time the signature check alone, without the address check, with the public key decoded every time or kept. The two libraries keep different things: `ml-dsa` stores the expanded matrix, while `aws-lc-rs` rebuilds it for every signature.
 
-`--part agreement --seconds 600 --seed 1` searches for a signature that `ml-dsa` and `aws-lc-rs` judge differently. That matters because validators must all accept the same signatures. A damaged signature nearly always fails the final hash comparison, which hides every other rule. So most cases use a special public key for which anyone can compute a matching hash. Such a signature passes or fails on one rule alone, such as a number one step over the limit or a badly ordered hint. A third, separate implementation of the rules says what the answer must be. Google's published Wycheproof cases run first. Finding no disagreement is evidence, not proof.
+`--part agreement --seconds 600 --seed 1` searches for a signature that `ml-dsa` and `aws-lc-rs` judge differently. That matters because validators must all accept the same signatures. A damaged signature nearly always fails the final hash comparison, which hides every other rule. So most cases use a special public key for which anyone can compute a matching hash. The other rules then decide. A third, separate implementation of them says what the answer must be. In the result, `built` lists how many cases of each kind ran and how many both libraries accepted. The "breaks only" rows count signatures that a library would wrongly accept if it skipped that one rule. Google's published Wycheproof cases run first.
+
+Finding no disagreement is evidence, not proof. The search doesn't cover crafted public keys with other values, arithmetic faults that need rare numbers, public keys of the wrong length, or the code that `aws-lc-rs` uses on other kinds of CPU.
 
 ## Reading a result
 
