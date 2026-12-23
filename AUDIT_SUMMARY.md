@@ -2,8 +2,8 @@
 
 - **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 116
-- **Average Score:** 49.3 / 100
-- **Readiness:** BROAD (2), MODERATE (51), LIMITED (58), MINIMAL (5)
+- **Average Score:** 49.1 / 100
+- **Readiness:** BROAD (2), MODERATE (50), LIMITED (59), MINIMAL (5)
 
 ## Failure Rates Across the 5 Checks
 
@@ -19,7 +19,7 @@
 
 The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall.
 
-2 passed, 0 partial, 39 failed and 75 without a comparable test.
+2 passed, 0 partial, 41 failed and 73 without a comparable test.
 
 - Solana Explorer (Solana Explorer parsers b60cf5c0) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
@@ -37,6 +37,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Gill SDK (gill 0.14.0) passed 0/4 fixtures.
 - Helius SDK (helius-sdk 5.0.0) passed 0/4 fixtures.
 - Anza Solana SDK (solana-transaction 6.0.0) passed 0/4 fixtures.
+- Yellowstone Vixen (Shipstern) (solana-transaction 4.3.0) passed 0/4 fixtures.
 - Jito ShredStream Proxy (solana-entry 2.2.1) passed 0/4 fixtures.
 - Metaplex Umi (@metaplex-foundation/umi-bundle-defaults 1.6.0) passed 0/4 fixtures.
 - Kora Relayer (kora-lib 3.1.0) passed 0/4 fixtures.
@@ -56,6 +57,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Agave Block Production (agave-transaction-view 7.0.0) passed 0/4 fixtures.
 - BitGo Solana SDK (@bitgo/sdk-coin-sol 8.23.1) passed 0/4 fixtures.
 - Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
+- Solayer CLI & SDK (@solana/web3.js 1.95.3) passed 0/4 fixtures.
 - Helium Program Library (@helium/spl-utils 0.16.1) passed 0/4 fixtures.
 - Chainlink Solana (solana-go 1.24.0) passed 0/4 fixtures.
 - Hyperlane Solana (@hyperlane-xyz/sealevel-sdk 46.0.0) passed 0/4 fixtures.
@@ -88,7 +90,6 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Pinocchio | `anza-xyz/pinocchio` (`545b17ef`) | Core SDKs & Frameworks | 984 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | LayerZero v2 | `LayerZero-Labs/LayerZero-v2` (`9c741e7f`) | Multisigs, Oracles & Bridges | 808 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Phoenix v1 CLOB | `Ellipsis-Labs/phoenix-v1` (`6ae54af5`) | DEXs & Aggregators | 284 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
-| Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Steel Framework | `regolith-labs/steel` (`03159e54`) | Core SDKs & Frameworks | 264 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Raydium CP Swap | `raydium-io/raydium-cp-swap` (`3d691227`) | DEXs & Aggregators | 254 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Jupiter Quote API SDK | `jup-ag/jupiter-quote-api-node` (`6dbd33ab`) | DEXs & Aggregators | 249 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
@@ -145,6 +146,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
 | Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 303 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Jito ShredStream Proxy | `jito-labs/shredstream-proxy` (`b96e369f`) | Wallets, Infra & Core Baseline | 246 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PASS |
 | Kora Relayer | `solana-foundation/kora` (`0ef220b4`) | Wallets, Infra & Core Baseline | 205 | **40** | LIMITED | 70 | 0 | FAILED | PASS | PASS | PASS | PASS | PASS |
@@ -165,7 +167,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | BitGo Solana SDK | `BitGo/BitGoJS` (`b18240cf`) | Wallets, Infra & Core Baseline | 406 | **35** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | FAIL | PASS | FAIL |
 | Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 232 | **35** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 231 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | PARTIAL |
-| Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PASS | FAIL | FAIL |
+| Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **35** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | PASS | FAIL | FAIL |
 | Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **28** | LIMITED | 28 | 0 | UNTESTED | FAIL | PASS | FAIL | FAIL | PASS |
 | Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **28** | LIMITED | 28 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **28** | LIMITED | 28 | 0 | UNTESTED | PARTIAL | PARTIAL | PASS | FAIL | FAIL |

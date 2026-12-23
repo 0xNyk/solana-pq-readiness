@@ -112,11 +112,28 @@ class ParserScoreTests(unittest.TestCase):
             self.assertNotIn(repo, runtime.NO_READER)
             self.assertEqual(
                 runtime.runtime_fields(repo, why["commit"]),
-                {"runtime_status": "UNTESTED", "untested_reason": why["reason"]},
+                {
+                    "runtime_status": "UNTESTED",
+                    "untested_reason": why["reason"],
+                    **({"library_test": runtime.libraries()[repo]} if "library" in why else {}),
+                },
             )
             self.assertEqual(
                 runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
             )
+
+    def test_a_library_test_needs_every_fixture_and_never_scores(self):
+        self.assertEqual(
+            set(runtime.libraries()), {r for r, why in runtime.UNSCORED.items() if "library" in why}
+        )
+        for repo in runtime.libraries():
+            status = runtime.runtime_fields(repo, runtime.UNSCORED[repo]["commit"])
+            self.assertEqual(status["runtime_status"], "UNTESTED")
+            self.assertNotIn("runtime_evidence", status)
+        rows = self.results["carriers"]
+        for changed in (rows[1:], [dict(rows[0], result="maybe"), *rows[1:]], [*rows, rows[0]]):
+            with self.assertRaises(ValueError):
+                runtime.collect_libraries({**self.results, "carriers": changed}, self.wires)
 
     def test_repositories_without_a_reader_keep_the_untested_score(self):
         tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)

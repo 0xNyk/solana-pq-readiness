@@ -45,6 +45,7 @@
   --tone: var(--muted);
 }
 .map [data-state="FAILED"],
+.map [data-state="LIBRARY"],
 .map [data-state="FAIL"] {
   --tone: var(--red);
 }

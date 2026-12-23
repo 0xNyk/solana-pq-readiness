@@ -216,8 +216,14 @@ export function Evidence({
                 </>
               ) : (
                 <>
-                  We have no comparable V2 test for this project.{" "}
-                  {repo.untested_reason}
+                  We have no scored V2 test for this project.{" "}
+                  {repo.untested_reason}{" "}
+                  {repo.library_test && (
+                    <>
+                      We tested its library instead. That result does not change
+                      the score.
+                    </>
+                  )}
                 </>
               )}{" "}
               Source checks alone can earn up to 70 points.{" "}

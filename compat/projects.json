@@ -285,5 +285,27 @@
   "objects": {
    "datasources/jetstreamer-datasource/src/jetstreamer_firehose/transaction.rs": "7196ab5d983dabafde182d254f35fa523ff7add0"
   }
+ },
+ "solana-rpc/shipstern": {
+  "package": "solana-transaction",
+  "version": "4.3.0",
+  "entry": "wincode::deserialize_exact",
+  "used_at": "crates/preconf-source/src/convert.rs",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n"
+  ],
+  "objects": {
+   "crates/preconf-source/src/convert.rs": "41ed1d7033367220059b0afe3673cb938da49c65"
+  }
+ },
+ "solayer-labs/solayer-cli": {
+  "package": "@solana/web3.js",
+  "version": "1.95.3",
+  "entry": "VersionedTransaction.deserialize",
+  "used_at": "swqos/actions/swqos.ts",
+  "objects": {
+   "swqos/actions/swqos.ts": "e86ba745d1f22523574d297356e98889f17682cc",
+   "yarn.lock": "2e8227b772e640d606117102c72f4d3564966ad8"
+  }
  }
 }

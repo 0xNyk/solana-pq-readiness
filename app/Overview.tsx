@@ -43,10 +43,12 @@ export default function Overview({
                 Do Solana projects read V2, the transaction format that carries
                 post-quantum signatures? Of {rows.length} repositories,{" "}
                 {count("YES")} do up to 8 KiB
-                {count("PARTIAL") > 0 && `, ${count("PARTIAL")} do in part`} and{" "}
-                {count("NO")} do not. Another {count("BLOCKED")} have a possible
-                blocker in their source, {count("UNKNOWN")} are unknown and{" "}
-                {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
+                {count("PARTIAL") > 0 &&
+                  `, ${count("PARTIAL")} do in part`} and {count("NO")} do not.
+                Another {count("BLOCKED")} have a possible blocker in their
+                source,{" "}
+                {count("UNKNOWN") > 0 && `${count("UNKNOWN")} are unknown `}
+                and {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
                 {rows.some((r) => r.support?.kib12 === "YES")
                   ? ""
                   : "Nothing we tested works at 12 KiB."}

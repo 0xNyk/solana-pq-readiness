@@ -12,6 +12,7 @@
  "debridge-finance/debridge-solana-sdk": "e442dd77f2cab1082a7140be3602314567e4b4b6",
  "Ellipsis-Labs/phoenix-v1": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c",
  "fireblocks/solana-web3-adapter": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f",
+ "helius-labs/laserstream-sdk": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
  "igneous-labs/S": "66de438b9e049aacc193b5795d26ac055d86d770",
  "jito-foundation/restaking": "3ca67182bc6294edf996dc13508555a80bc1fbe1",
  "jito-foundation/stakenet": "cad5228658cd5530a6039c5b3534175613ecb7a8",

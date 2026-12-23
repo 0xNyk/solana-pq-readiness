@@ -269,6 +269,43 @@ def collect_projects(results, wires):
     return evidence
 
 
+def collect_libraries(results, wires):
+    """Test the library behind each unscored project. This answers a question and never changes a score."""
+    formats = {w["transaction"]: w["format"] for w in wires}
+    builds = {}
+    for row in results["carriers"]:
+        build = builds.setdefault((row["sdk"], row["version"]), {})
+        key = row["transaction"]
+        if key not in formats or key in build:
+            raise ValueError(f"{row['sdk']} {row['version']}: unknown or duplicate fixture")
+        if row["result"] not in {"ok", "cannot read", "different bytes"}:
+            raise ValueError(f"{row['sdk']} {row['version']}: unknown result {row['result']}")
+        if formats[key] in ("legacy", "v0") and row["result"] != "ok":
+            raise ValueError(f"{row['sdk']} {row['version']}: failed format control")
+        build[key] = row["result"]
+    evidence = {}
+    for repo, entry in UNSCORED.items():
+        if library := entry.get("library"):
+            build = builds.get((library["package"], library["version"]), {})
+            if build.keys() != formats.keys():
+                raise ValueError(f"{repo}: missing library outcomes")
+            v2 = [result for key, result in build.items() if formats[key] == "v2"]
+            evidence[repo] = {
+                **library,
+                "fixtures": len(v2),
+                "passed": v2.count("ok"),
+                "tested_at": results["tested_at"],
+            }
+    return evidence
+
+
+@cache
+def libraries():
+    return collect_libraries(
+        json.loads((COMPAT / "results.json").read_text()), json.loads((COMPAT / "wires.json").read_text())
+    )
+
+
 def verify_pins(repo, root):
     """Refuse a saved result when the scanned commit carries another parser."""
     project = next((p for r, p in PROJECTS.items() if r.lower() == repo.lower()), {})
@@ -370,6 +407,7 @@ def runtime_fields(repo, head=None):
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
         why = next((w for r, w in UNSCORED.items() if r.lower() == repo.lower()), None)
         # Both claims cover only the commit we read. A newer scan drops them.
+        name = next((r for r in UNSCORED if r.lower() == repo.lower()), None)
         if head and head != read_at:
             read_at = None
         if why and head and head != why["commit"]:
@@ -378,6 +416,7 @@ def runtime_fields(repo, head=None):
             "runtime_status": "UNTESTED",
             **({"no_reader": {"commit": read_at}} if read_at else {}),
             **({"untested_reason": why["reason"]} if why else {}),
+            **({"library_test": libraries()[name]} if why and name in libraries() else {}),
         }
     if evidence["passed"] == evidence["fixtures"]:
         status = "PASSED"

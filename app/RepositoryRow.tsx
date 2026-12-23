@@ -4,6 +4,7 @@ import {
   answers,
   checksFor,
   runtimeLabels,
+  runtimeState,
   supportColumns,
   type Repository,
   type Summary,
@@ -35,7 +36,8 @@ function matchesRow(data: Repository, row: Summary) {
     data.source_score === row.source_score &&
     data.source_points === row.source_points &&
     data.runtime_points === row.runtime_points &&
-    data.runtime_status === row.runtime_status &&
+    (row.kind === "constellation" ||
+      runtimeState(data) === row.runtime_status) &&
     JSON.stringify(data.runtime_evidence) ===
       JSON.stringify(row.runtime_evidence) &&
     data.grade === row.grade &&

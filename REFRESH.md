@@ -2,6 +2,18 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## An answer for the last 16 unknown repositories on December 23
+
+Sixteen repositories still answered “Unknown” in the V2 columns. We tested what each one relies on.
+
+- [Shipstern](https://github.com/solana-rpc/shipstern) and Solayer’s command line tool decode raw transactions in their own code, and neither reads any of the four V2 transactions. Our earlier note said that Shipstern had no decoder of its own. That was wrong: its published `shipstern-preconf-source` crate has one. Its score drops from 63 to 40, the limit for a decoder that reads no V2 transaction. Solayer stays at 35.
+- Thirteen projects leave the decoding to a library, a validator or a wallet. We ran the library version each one uses on the same transactions: `@solana/kit`, `@solana/transactions`, `@solana/web3.js`, `solana-transaction` or `solana-go`. All of them read the legacy and v0 controls and none reads V2, so these projects now answer “No”. Their scores do not change, because their own code did not run. The feed reports this as `library_test`.
+- LaserStream’s SDK passes on transactions that the server decoded, so it has nothing to test.
+
+Switchboard’s repository no longer opens, so its web3.js version comes from what its npm package installs today. The average score moves from 49.3 to 49.1.
+
+Rows marked “No transaction reader” did not open on the site because of a bug we added earlier the same day. They open again.
+
 ## BitGo 8.23.1 retested on December 23
 
 `@bitgo/sdk-coin-sol` 8.23.1 reads none of the four V2 transactions, like 8.22.1. It still reads the legacy control and still refuses the v0 one, and the decoder source is the same in both releases. BitGo’s main branch has since edited the file with the reader. We read that edit: it changes how a transaction is explained, not how it is decoded, so the row now follows the newer commit. The score stays at 35.

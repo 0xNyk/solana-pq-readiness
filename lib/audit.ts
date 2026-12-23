@@ -34,11 +34,14 @@ export const runtimeLabels: Record<string, string> = {
   FAILED: "V2 read failed",
   PARTIAL: "V2 tests partial",
   UNTESTED: "V2 not tested",
+  LIBRARY: "Library cannot read V2",
   NO_READER: "No transaction reader",
 };
 /** The feed keeps UNTESTED. The site separates projects that have nothing to test. */
 export function runtimeState(repo: Repository) {
-  return repo.no_reader ? "NO_READER" : (repo.runtime_status ?? "UNTESTED");
+  if (repo.no_reader) return "NO_READER";
+  if (repo.library_test?.passed === 0) return "LIBRARY";
+  return repo.runtime_status ?? "UNTESTED";
 }
 export const answers = {
   YES: "Yes",
@@ -120,6 +123,14 @@ export function support(repo: Repository): Support {
       },
     };
   }
+  const library = repo.library_test;
+  if (library?.passed === 0) {
+    const no = {
+      answer: "NO",
+      why: `${library.package} ${library.version} read none of ${library.fixtures} V2 test transactions. ${library.uses}`,
+    } as const;
+    return { pq: no, kib8: no, kib12: no };
+  }
   const read = harmless[repo.repo];
   const blocker = (keys: string[]) =>
     keys
@@ -200,6 +211,14 @@ export type Repository = {
   };
   no_reader?: { commit: string };
   untested_reason?: string;
+  library_test?: {
+    package: string;
+    version: string;
+    uses: string;
+    fixtures: number;
+    passed: number;
+    tested_at: string;
+  };
   source_check?: { files: number; manifests: number; sha256: string };
   review_note?: string;
   scanned_paths?: string[];
@@ -258,7 +277,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     runtime_points,
     runtime_status: kind === "pq" ? runtimeState(row) : undefined,
     untested_label:
-      kind === "pq" && row.untested_reason
+      kind === "pq" && runtimeState(row) === "UNTESTED" && row.untested_reason
         ? (untested as Record<string, { label: string }>)[row.repo]?.label
         : undefined,
     support: found && {

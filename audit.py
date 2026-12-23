@@ -1395,7 +1395,7 @@ def keep_row(row: dict, item: tuple[str, str, str, str | None]) -> dict:
     row.pop("review_note", None)
     if note := REVIEW_NOTES.get(item[1]):
         row["review_note"] = note
-    for field in ("runtime_evidence", "v2_failure", "no_reader", "untested_reason"):
+    for field in ("runtime_evidence", "v2_failure", "no_reader", "untested_reason", "library_test"):
         row.pop(field, None)
     row.update(score_fields(row["repo"], row["checks"], row["head_sha"]))
     return row

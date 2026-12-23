@@ -258,7 +258,9 @@ def render(result):
         if n := result.get("no_reader"):
             print(f"No shipped code decodes a raw transaction. Read at {n['commit'][:8]}.")
         if why := result.get("untested_reason"):
-            print(f"Why V2 is untested: {why}")
+            print(f"Why V2 is unscored: {why}")
+        if test := result.get("library_test"):
+            print(f"{test['uses']} {test['package']} {test['version']} read {test['passed']} of {test['fixtures']} V2 tests. Unscored.")
         if result["runtime_status"] == "FAILED":
             print("No V2 fixtures read. Overall cap 40.")
         if f := result.get("runtime_evidence"):

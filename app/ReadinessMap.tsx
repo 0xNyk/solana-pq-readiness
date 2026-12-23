@@ -17,6 +17,7 @@ const labels: Record<string, string> = {
   PASSED: "Passed",
   FAILED: "Failed",
   UNTESTED: "Not tested",
+  LIBRARY: "Library failed",
   NO_READER: "No reader",
   BROAD: "Broad",
   MODERATE: "Moderate",
@@ -51,7 +52,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
     ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
     : ["BROAD", "MODERATE", "LIMITED", "MINIMAL"];
   const legend = runtime
-    ? ["PASSED", "FAILED", "UNTESTED", "NO_READER"]
+    ? ["PASSED", "FAILED", "LIBRARY", "UNTESTED", "NO_READER"]
     : overall
       ? grades
       : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];

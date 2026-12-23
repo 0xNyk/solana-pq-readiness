@@ -7,22 +7,32 @@
   "coinbase/cdp-sdk": {
     "commit": "91e48a6f775d14d0f45292583829e39b59596c21",
     "reason": "It reads a signature out of the bytes without decoding the transaction.",
-    "label": "only reads the signature"
+    "label": "only reads the signature",
+    "library": {
+      "package": "@solana/kit",
+      "version": "8.6.0",
+      "uses": "It finds signatures with this version of Kit."
+    }
   },
   "Ellipsis-Labs/phoenix-sdk": {
     "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
     "reason": "An outside crate does the decoding.",
-    "label": "outside crate decodes"
-  },
-  "helius-labs/laserstream-sdk": {
-    "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
-    "reason": "It passes on transactions that the server decoded.",
-    "label": "server decodes"
+    "label": "outside crate decodes",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.73.3",
+      "uses": "It asks RPC servers for transactions up to v1 only, through this version of web3.js."
+    }
   },
   "jito-foundation/geyser-grpc-plugin": {
     "commit": "c9a99618303ccbbea32989088fa3b1523b43979b",
     "reason": "It passes on transactions that the validator decoded.",
-    "label": "validator decodes"
+    "label": "validator decodes",
+    "library": {
+      "package": "solana-transaction",
+      "version": "4.1.2",
+      "uses": "It converts transactions that the validator hands over in this type."
+    }
   },
   "lazor-kit/lazor-kit": {
     "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
@@ -37,17 +47,32 @@
   "LiteSVM/litesvm": {
     "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
     "reason": "Its public Node method takes a decoded transaction.",
-    "label": "takes decoded transactions"
+    "label": "takes decoded transactions",
+    "library": {
+      "package": "solana-transaction",
+      "version": "4.3.0",
+      "uses": "It runs transactions in this type, and its Node package refuses versions above v1."
+    }
   },
   "metaplex-foundation/digital-asset-rpc-infrastructure": {
     "commit": "2474d84bec0c0297ebadca4da6bf6c596950208d",
     "reason": "Its indexer asks the RPC server for transactions up to v1 only.",
-    "label": "requests up to v1 only"
+    "label": "requests up to v1 only",
+    "library": {
+      "package": "solana-transaction",
+      "version": "4.1.6",
+      "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type."
+    }
   },
   "raydium-io/raydium-sdk-V2": {
     "commit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
     "reason": "Its decoder is a helper for v1 transactions.",
-    "label": "v1-only decoder"
+    "label": "v1-only decoder",
+    "library": {
+      "package": "@solana/transactions",
+      "version": "8.5.0",
+      "uses": "It builds and reads its newest format, v1, with this library."
+    }
   },
   "reown-com/appkit": {
     "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
@@ -57,17 +82,32 @@
   "rpcpool/yellowstone-grpc": {
     "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
     "reason": "It passes on transactions that the validator decoded.",
-    "label": "validator decodes"
+    "label": "validator decodes",
+    "library": {
+      "package": "solana-transaction",
+      "version": "6.0.0",
+      "uses": "It converts transactions that the validator hands over in this type."
+    }
   },
   "smartcontractkit/chainlink-ccip": {
     "commit": "5b75fb3f62887408ce1be3be35e2b6592e526405",
     "reason": "It only decodes output from the solana-verify tool during deployment.",
-    "label": "deploy tool only"
+    "label": "deploy tool only",
+    "library": {
+      "package": "solana-go",
+      "version": "1.13.0",
+      "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library."
+    }
   },
   "solana-foundation/anchor": {
     "commit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
     "reason": "Its decoder is a helper for v1 transactions.",
-    "label": "v1-only decoder"
+    "label": "v1-only decoder",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.99.0",
+      "uses": "Its TypeScript client is built on this version of web3.js."
+    }
   },
   "solana-mobile/mobile-wallet-adapter": {
     "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
@@ -77,22 +117,22 @@
   "solana-program/programmatic-signer": {
     "commit": "09b85cfb15144ef1db7db4f968ac05db3137da39",
     "reason": "It decodes messages for its own v1 payloads.",
-    "label": "v1-only decoder"
-  },
-  "solana-rpc/shipstern": {
-    "commit": "8646ee67f5132172edd02e4427e207f2fa1152d4",
-    "reason": "It passes on transactions that an outside library decoded.",
-    "label": "outside library decodes"
-  },
-  "solayer-labs/solayer-cli": {
-    "commit": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
-    "reason": "Its command needs a wallet key to run.",
-    "label": "needs a wallet key"
+    "label": "v1-only decoder",
+    "library": {
+      "package": "solana-transaction",
+      "version": "5.1.0",
+      "uses": "Its command line tool builds and signs transactions in this type."
+    }
   },
   "solflare-wallet/solflare-sdk": {
     "commit": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
     "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
-    "label": "wallet replies only"
+    "label": "wallet replies only",
+    "library": {
+      "package": "@solana/kit",
+      "version": "8.3.0",
+      "uses": "Its published package handles transactions with this version of Kit."
+    }
   },
   "Squads-Protocol/smart-account-program": {
     "commit": "339f2e281b068afd6d93cb68930f746f8b0aa192",
@@ -102,11 +142,21 @@
   "switchboard-xyz/solana-sdk": {
     "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
     "reason": "The repository no longer opens on GitHub.",
-    "label": "repository removed"
+    "label": "repository removed",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.99.0",
+      "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js."
+    }
   },
   "tkhq/sdk": {
     "commit": "2b124645504b506d349432277d2c6f2a9dcb49d4",
     "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
-    "label": "wallet replies only"
+    "label": "wallet replies only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.98.4",
+      "uses": "Its Solana signer handles transactions with this version of web3.js."
+    }
   }
 }

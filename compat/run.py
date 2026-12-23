@@ -63,6 +63,10 @@ PROBES = [
     ("helius", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
     # Functions that take their bytes from a server or a wallet, run against a local stand-in.
     ("callers", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    # Library versions that untested projects depend on. See untested.json.
+    ("libraries", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    *((f"crates/{v}", ["cargo", "run", "--quiet", "--locked"]) for v in ("4.1.2", "4.1.6", "4.3.0", "5.1.0", "6.0.0")),
+    ("ccip", ["go", "run", "-mod=readonly", "."]),
     ("views", ["cargo", "run", "--quiet", "--locked"]),
     ("edgenet", ["cargo", "run", "--quiet", "--locked"]),
     ("kora", ["cargo", "run", "--quiet", "--locked"]),
@@ -172,9 +176,10 @@ def main():
             rows = [row for part in pool.map(run, PROBES) for row in part]
     out = {
         "tests": [
-            r for r in rows if "transaction" in r and "sdk" in r and "project" not in r
+            r for r in rows if "transaction" in r and "sdk" in r and not {"project", "carrier"} & r.keys()
         ],
         "projects": [r for r in rows if "project" in r],
+        "carriers": [r for r in rows if "carrier" in r],
         "dependents": [r for r in rows if "requires" in r],
         "limits": [r for r in rows if "outcome" in r],
         "wallets": [r for r in rows if "check" in r],
@@ -190,7 +195,7 @@ def main():
     if not args.boundaries:
         # Validate before either saved report can be replaced.
         sys.path.insert(0, str(HERE.parent))
-        from verification.runtime import collect, collect_projects, manifest
+        from verification.runtime import collect, collect_libraries, collect_projects, manifest
 
         digest = {"manifest": manifest()}
         stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
@@ -198,6 +203,7 @@ def main():
         check_merchants(out["merchants"], wires)
         collect({"tested_at": stamp, **out}, wires)
         collect_projects({"tested_at": stamp, **digest, **out}, wires)
+        collect_libraries({"tested_at": stamp, **out}, wires)
     if args.check or args.boundaries:
         if json.loads(profile.read_text())["tests"] != boundaries:
             raise SystemExit("12 KiB probes differ from boundaries.json")

@@ -6,6 +6,9 @@ const {
   avg_score: average,
   total_repos: total,
 } = snapshot;
+const library = snapshot.repos.filter(
+  (r) => "library_test" in r && r.library_test?.passed === 0,
+).length;
 const noReader = snapshot.repos.filter((r) => "no_reader" in r).length;
 function counts(stat: typeof s.off_curve) {
   return stat.fail_count + " failed · " + stat.partial_count + " partial";
@@ -44,7 +47,9 @@ const metrics = [
       " failed · " +
       noReader +
       " no reader · " +
-      (snapshot.runtime_counts.UNTESTED - noReader) +
+      library +
+      " library failed · " +
+      (snapshot.runtime_counts.UNTESTED - noReader - library) +
       " not tested" +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
