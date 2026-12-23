@@ -69,6 +69,11 @@ def mask (src : ByteArray) : ByteArray := Id.run do
 private def extraDir (s : String) : Bool :=
   ["gen", "generated", "bindings", "snapshots", "spec", "specs"].contains s.toLower
 
+-- Folders at these exact paths answer RPC requests or define response types.
+private def serverDir (path : String) : Bool :=
+  ["banks-server", "rpc/src", "src/discof/rpc", "crates/core/src/rpc", "crates/rpc-common",
+   "crates/rpc-responses-common"].contains path
+
 -- Read the tree independently. No upstream code is ever compiled or imported.
 partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit := do
   let out ← IO.getStdout
@@ -78,7 +83,7 @@ partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit
     let info ← e.path.symlinkMetadata
     match info.type with
     | .dir =>
-      unless skipDir n || (con && extraDir n) do visit root path con
+      unless skipDir n || (con && (extraDir n || serverDir path)) do visit root path con
     | .file =>
       if !con && (n == "Cargo.toml" || n == "package.json") then
         let text ← IO.FS.readFile e.path

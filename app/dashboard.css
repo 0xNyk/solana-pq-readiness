@@ -2973,7 +2973,7 @@ input.sim-num {
 }
 .con-bar {
   display: grid;
-  grid-template-columns: 94px 1fr 55px;
+  grid-template-columns: 94px 1fr 70px;
   align-items: center;
   gap: 12px;
   color: var(--soft);
@@ -2987,6 +2987,7 @@ input.sim-num {
 .con-bar span:last-child {
   font: 12px var(--mono-font);
   text-align: right;
+  white-space: nowrap;
 }
 .con-scoring p,
 .con-scoring dd {
@@ -3039,7 +3040,7 @@ input.sim-num {
     gap: 6px;
   }
   .con-bar {
-    grid-template-columns: 88px 1fr 52px;
+    grid-template-columns: 88px 1fr 68px;
     gap: 8px;
   }
   .con-label {

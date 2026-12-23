@@ -374,10 +374,10 @@ test.describe("readiness dashboard", () => {
   }) => {
     const repo = snapshot.repos.find((r) => r.repo === "BitGo/BitGoJS")!;
     await page.goto("/repositories/bitgo/bitgojs/");
-    await expect(page.locator("#pq-evidence")).toContainText(
-      (repo as { scanned_paths?: string[] }).scanned_paths![0],
-    );
-    await expect(page.locator("#constellation")).toHaveCount(0);
+    for (const index of ["#pq-evidence", "#constellation"])
+      await expect(page.locator(index)).toContainText(
+        (repo as { scanned_paths?: string[] }).scanned_paths![0],
+      );
   });
 
   test("filters mainnet exposure rows", async ({ page }) => {

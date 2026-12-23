@@ -182,8 +182,22 @@ def candidates(hits):
         yield "routing", 10, [hits["fanout"]]
 
 
+# These folders answer RPC requests or define response types. They are server code, not a client.
+# Keep this list equal to serverDir in verification/Source.lean.
+SERVER_CODE = (
+    "banks-server/",
+    "rpc/src/",
+    "src/discof/rpc/",
+    "crates/core/src/rpc/",
+    "crates/rpc-common/",
+    "crates/rpc-responses-common/",
+)
+
+
 def source_files(root):
     for rel, path in audit.walk_source_files(root):
+        if rel.startswith(SERVER_CODE):
+            continue
         if any(
             part.lower()
             in {"gen", "generated", "bindings", "snapshots", "spec", "specs"}
@@ -253,10 +267,12 @@ def analyze(root, repo, sha):
 
 def scan_repo(row, checkouts, binary):
     repo = row["repo"]
+    paths = audit.SOLANA_PATHS.get(repo)
     with tempfile.TemporaryDirectory(prefix="newcon-") as temp:
-        if checkouts is None:
+        # A folder-limited scan needs its own clone, even next to local checkouts.
+        if checkouts is None or paths:
             root = Path(temp)
-            sha = audit.clone_snapshot(repo, row["default_branch"], root)
+            sha = audit.clone_snapshot(repo, row["default_branch"], root, paths)
         else:
             root = checkouts / repo
 
@@ -290,6 +306,8 @@ def scan_repo(row, checkouts, binary):
             **metadata, head_sha=sha, short_sha=sha[:8], **analyze(root, repo, sha)
         )
         result["source_check"] = verify_sources(binary, root, "constellation", result)
+        if paths:
+            result["scanned_paths"] = [p for p in paths if not p.endswith(".json")]
         return result
 
 
@@ -364,8 +382,6 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     repositories = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
-    core = {item[1].lower() for item in audit.CORE}
-    repositories = [r for r in repositories if r["repo"].lower() in core]
-    if {r["repo"].lower() for r in repositories} != core:
-        raise ValueError("Missing core repositories in scoreboard.json")
+    if {r["repo"].lower() for r in repositories} != {i[1].lower() for i in audit.REPOS}:
+        raise ValueError("The repository list changed. Run audit.py --missing first.")
     refresh(repositories, audit.DATA_DIR / "constellation.json", args.checkouts)

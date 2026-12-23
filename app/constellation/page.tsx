@@ -25,7 +25,7 @@ const rules = {
   expiry_retry:
     "A blockhash lifetime signal or a transaction send with retry controls earns 10 points. Finding both earns 20.",
   routing:
-    "Leader fanout earns 10 points. An explicit call to send to multiple proposers earns 20. Sending to several RPC endpoints alone does not count.",
+    "Leader fanout earns 10 points. An explicit call to send to multiple proposers earns 20. Sending to several RPC endpoints alone does not count. On December 23, 2026 we found no released Solana SDK with such a call, so 10 is the most that any project earns here today.",
   bundle_ordering:
     "Bundle simulation or status tracking earns 10 points. A subsequent transaction confirmation check adds 10. These checks cannot guarantee atomic execution.",
 };

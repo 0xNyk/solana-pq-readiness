@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import audit
 import constellation as scan
+from verification.source import extractor, verify_sources
 
 
 class ConstellationTests(unittest.TestCase):
@@ -160,12 +161,39 @@ class Client {
                 scan.refresh([{"repo": "test/sdk"}], path)
             self.assertEqual(path.read_text(), "prior")
 
+    def test_server_code_is_not_a_client_signal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for folder in (*scan.SERVER_CODE, "client/", "sdk/rpc/src/"):
+                (root / folder).mkdir(parents=True)
+                (root / folder / "lib.rs").write_text("fn a() { rpc.is_blockhash_valid(&hash); }")
+            self.assertEqual(
+                [rel for rel, _ in scan.source_files(root)], ["client/lib.rs", "sdk/rpc/src/lib.rs"]
+            )
+            row = {"repo": "a/b", **scan.analyze(root, "a/b", "0" * 40)}
+            # Lean selects the files on its own and has to agree.
+            verify_sources(extractor(), root, "constellation", row)
+            self.assertEqual(row["score"], 10)
+
+    def test_a_folder_limited_repository_is_cloned_even_with_checkouts(self):
+        repo = "Mythic-Project/solana-program-library"
+        row = dict.fromkeys(("name", "category", "url", "stars", "language", "default_branch"), "")
+        result = {"score": 0, "files_scanned": 1}
+        with (
+            patch.object(audit, "clone_snapshot", return_value="0" * 40) as clone,
+            patch.object(scan, "analyze", return_value=result),
+            patch.object(scan, "verify_sources", return_value={}),
+        ):
+            done = scan.scan_repo({**row, "repo": repo}, Path("/missing"), None)
+        self.assertEqual(clone.call_args.args[3], ["governance"])
+        self.assertEqual(done["scanned_paths"], ["governance"])
+
     def test_all_repos_scored_and_evidence_pinned(self):
         d = json.loads((audit.DATA_DIR / "constellation.json").read_text())
         repos = d["repos"]
-        self.assertEqual(d["total_repos"], len(audit.CORE))
+        self.assertEqual(d["total_repos"], len(audit.REPOS))
         self.assertCountEqual(
-            [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.CORE]
+            [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.REPOS]
         )
         self.assertEqual(
             d["avg_score"], round(sum(r["score"] for r in repos) / len(repos), 1)

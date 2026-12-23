@@ -135,7 +135,7 @@ python3 solpq.py check ../kit --repo anza-xyz/kit --index constellation --base H
 
 A limit set before an estimate earns no adjustment credit. A confirmation check must follow a bundle signal in the same scope. The CLI reports a regression if any check loses points. On the dashboard, select a check and evidence level to export just the matching rows.
 
-The [Constellation index](https://solpq.xyz/constellation/) scores 77 of the 116 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://solpq.xyz/constellation/) scores all 116 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |
@@ -145,9 +145,9 @@ The [Constellation index](https://solpq.xyz/constellation/) scores 77 of the 116
 | Routing | Sends to multiple leaders | Calls a multi-proposer submission method |
 | Bundle handling | Simulates a bundle or observes its status | Also checks transaction confirmation afterward |
 
-The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. This rubric measures source coverage, without testing actual delivery, ordering or network support.
+The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It skips folders that only answer RPC requests or define their response types. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. We found no released Solana SDK with a multi-proposer call on December 23, 2026, so no project earns more than 10 points for routing yet. This rubric measures source coverage, without testing actual delivery, ordering or network support.
 
-Run `python3 constellation.py` to scan the core repositories listed in the PQ snapshot. A confirmed GitHub 404 keeps the previous result with a visible note. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
+Run `python3 constellation.py` to scan every repository in the PQ snapshot. After adding repositories, run `audit.py --missing` first. Repositories that cover many chains are limited to their Solana folders in both indexes and are always cloned, even with `--checkouts`. A confirmed GitHub 404 keeps the previous result with a visible note. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
 
 ## Local development
 
