@@ -255,6 +255,8 @@ def render(result):
         print(
             f"Source {result['source_points']}/70 · Runtime {result['runtime_points']}/30 · V2 {result['runtime_status']}"
         )
+        if n := result.get("no_reader"):
+            print(f"No shipped code decodes a raw transaction. Read at {n['commit'][:8]}.")
         if result["runtime_status"] == "FAILED":
             print("No V2 fixtures read. Overall cap 40.")
         if f := result.get("runtime_evidence"):

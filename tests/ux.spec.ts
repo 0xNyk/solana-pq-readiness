@@ -77,7 +77,9 @@ test("PQ filters intersect with the selected source check, score and V2 status",
   await page.getByLabel("V2 runtime status").selectOption("UNTESTED");
   const count = pq.repos.filter(
     (r) =>
-      r.runtime_status === "UNTESTED" && r.checks.wire_limit.status === "FAIL",
+      r.runtime_status === "UNTESTED" &&
+      !("no_reader" in r) &&
+      r.checks.wire_limit.status === "FAIL",
   ).length;
   await expect(page.locator("#rows .row")).toHaveCount(count);
   await page.locator("#reset-repositories").click();

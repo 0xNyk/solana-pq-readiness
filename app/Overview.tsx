@@ -40,10 +40,11 @@ export default function Overview({
               <>
                 Source checks account for 70 points. The other 30 require a
                 complete V2 test pass up to 8 KiB. The 12 KiB model is unscored.
-                Of {rows.length} repositories,{" "}
-                {rows.filter((r) => r.runtime_evidence).length} have comparable
-                runtime tests. “V2 unscored” means we lack a comparable parser
-                result. Some projects only handle instructions.
+                Of {rows.length} repositories, we tested{" "}
+                {rows.filter((r) => r.runtime_evidence).length}. Another{" "}
+                {rows.filter((r) => r.runtime_status === "NO_READER").length}{" "}
+                ship no code that reads a raw transaction, so V2 has nothing to
+                test there.
               </>
             )}
           </p>

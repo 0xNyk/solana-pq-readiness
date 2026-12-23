@@ -1,6 +1,6 @@
 {
- "tested_at": "2026-12-23T05:50+00:00",
- "manifest": "56cc86515f667022fb9a941c00ad7aff02892ff5a495055976a8c077c9aed5ca",
+ "tested_at": "2026-12-23T11:58+00:00",
+ "manifest": "96359d03e5a5b57464bb3acaa792d963ae7648c65cb695bc6e90594b04746495",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1419,6 +1419,846 @@
    "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
   },
   {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, then stopped at the signature check"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, then stopped at the signature check"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Decoded, then stopped at the signature check"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "project": "solana-foundation/pay",
+   "sdk": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Serialization of version 1 transaction messages is not supported"
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "marinade-finance/marinade-ts-sdk",
+   "sdk": "@marinade.finance/marinade-ts-sdk",
+   "version": "6.1.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "helium/helium-program-library",
+   "sdk": "@helium/spl-utils",
+   "version": "0.16.1",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "raydium-io/raydium-sdk-V2",
+   "sdk": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "tkhq/sdk",
+   "sdk": "@turnkey/solana",
+   "version": "1.1.53",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "reown-com/appkit",
+   "sdk": "@reown/appkit-adapter-solana",
+   "version": "2.0.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Serialization of version 1 transaction messages is not supported"
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "solana-mobile/mobile-wallet-adapter",
+   "sdk": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
+   "version": "3.0.3",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "v1 fork replay requires header-based compute budget support"
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "hyperlane-xyz/hyperlane-monorepo",
+   "sdk": "@hyperlane-xyz/sealevel-sdk",
+   "version": "46.0.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "blockworks-foundation/mango-v4",
+   "sdk": "@blockworks-foundation/mango-v4",
+   "version": "0.32.14",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "velocity-exchange/protocol-v2",
+   "sdk": "@drift-labs/sdk",
+   "version": "2.156.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "Squads-Protocol/smart-account-program",
+   "sdk": "@sqds/smart-account-core",
+   "version": "0.1.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "cannot read",
+   "error": "Versioned messages must be deserialized with VersionedMessage.deserialize()"
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "Invalid transaction, instruction type not supported: InitializeAssociatedTokenAccount"
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "BitGo/BitGoJS",
+   "sdk": "@bitgo/sdk-coin-sol",
+   "version": "8.22.1",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Serialization of version 1 transaction messages is not supported"
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "lazor-kit/lazor-kit",
+   "sdk": "@lazorkit/wallet",
+   "version": "4.0.0-next.1",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Decoded, but the function returns no transaction"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
+  },
+  {
+   "project": "LiteSVM/litesvm",
+   "sdk": "litesvm",
+   "version": "1.6.5",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Serialization of version 1 transaction messages is not supported"
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "project": "mrgnlabs/mrgn-ts",
+   "sdk": "marginfi-v2-ui",
+   "version": "adcfdae4",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
    "error": "",
    "project": "anza-xyz/agave",
    "result": "ok",
@@ -1977,6 +2817,62 @@
    "sdk": "surfpool-core",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "version": "1.11.0"
+  },
+  {
+   "error": "",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "ok",
+   "sdk": "solana-entry",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "version": "2.2.1"
+  },
+  {
+   "error": "",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "ok",
+   "sdk": "solana-entry",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "version": "2.2.1"
+  },
+  {
+   "error": "io error: unexpected end of file",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "cannot read",
+   "sdk": "solana-entry",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "version": "2.2.1"
+  },
+  {
+   "error": "io error: unexpected end of file",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "cannot read",
+   "sdk": "solana-entry",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "version": "2.2.1"
+  },
+  {
+   "error": "io error: unexpected end of file",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "cannot read",
+   "sdk": "solana-entry",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "version": "2.2.1"
+  },
+  {
+   "error": "io error: unexpected end of file",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "cannot read",
+   "sdk": "solana-entry",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "version": "2.2.1"
+  },
+  {
+   "error": "io error: unexpected end of file",
+   "project": "jito-labs/shredstream-proxy",
+   "result": "cannot read",
+   "sdk": "solana-entry",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "version": "2.2.1"
   },
   {
    "error": "",

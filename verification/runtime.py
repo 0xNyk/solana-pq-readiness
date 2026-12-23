@@ -199,6 +199,10 @@ def collect(results, wires):
     return evidence
 
 
+# Repositories whose shipped code never decodes a raw transaction, with the commit we read.
+NO_READER = json.loads((COMPAT / "no-reader.json").read_text())
+
+
 def manifest():
     """Digest of the pins that saved project results were measured with."""
     return sha256(json.dumps(PROJECTS, sort_keys=True).encode()).hexdigest()
@@ -227,7 +231,9 @@ def collect_projects(results, wires):
             raise ValueError(f"{repo}: unknown result {row['result']}")
         if row["result"] == "ok" and row["error"]:
             raise ValueError(f"{repo}: passing outcome has an error")
-        if formats[key] in ("legacy", "v0") and row["result"] != "ok":
+        # A control proves that the call reaches the decoder. Some functions decode without returning the bytes.
+        controls = project.get("controls", ["legacy", "v0"])
+        if formats[key] in controls and row["result"] not in {"ok", "read only"}:
             raise ValueError(f"{repo}: failed format control")
         observed[repo][key] = row["result"]
     evidence = {}
@@ -355,7 +361,11 @@ def measurements():
 def runtime_fields(repo):
     evidence = measurements().get(repo.lower())
     if not evidence:
-        return {"runtime_status": "UNTESTED"}
+        read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
+        return {
+            "runtime_status": "UNTESTED",
+            **({"no_reader": {"commit": read_at}} if read_at else {}),
+        }
     if evidence["passed"] == evidence["fixtures"]:
         status = "PASSED"
     elif evidence["unreadable"] == evidence["fixtures"]:

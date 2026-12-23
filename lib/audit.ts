@@ -31,8 +31,13 @@ export const runtimeLabels: Record<string, string> = {
   PASSED: "V2 tests passed",
   FAILED: "V2 read failed",
   PARTIAL: "V2 tests partial",
-  UNTESTED: "V2 unscored",
+  UNTESTED: "V2 not tested",
+  NO_READER: "No transaction reader",
 };
+/** The feed keeps UNTESTED. The site separates projects that have nothing to test. */
+export function runtimeState(repo: Repository) {
+  return repo.no_reader ? "NO_READER" : (repo.runtime_status ?? "UNTESTED");
+}
 export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
   return kind === "pq" ? checks : constellationChecks;
@@ -84,6 +89,7 @@ export type Repository = {
     source_built?: boolean;
     tested_at: string;
   };
+  no_reader?: { commit: string };
   source_check?: { files: number; manifests: number; sha256: string };
   review_note?: string;
   scanned_paths?: string[];
@@ -108,8 +114,8 @@ export type Summary = Pick<
   | "grade"
   | "score"
 > & { statuses: string[]; kind: IndexKind };
-export function summarize(
-  {
+export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
+  const {
     repo,
     name,
     category,
@@ -119,14 +125,11 @@ export function summarize(
     source_score,
     source_points,
     runtime_points,
-    runtime_status,
     runtime_evidence,
     grade,
     score,
     checks: results,
-  }: Repository,
-  kind: IndexKind = "pq",
-): Summary {
+  } = row;
   return {
     repo,
     name,
@@ -137,7 +140,7 @@ export function summarize(
     source_score,
     source_points,
     runtime_points,
-    runtime_status,
+    runtime_status: kind === "pq" ? runtimeState(row) : undefined,
     runtime_evidence,
     grade,
     score,

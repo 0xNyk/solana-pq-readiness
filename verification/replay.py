@@ -67,6 +67,7 @@ def replay(index, row, item):
                     "runtime_status",
                     "runtime_evidence",
                     "v2_failure",
+                    "no_reader",
                 ]
             )
         for key in keys:

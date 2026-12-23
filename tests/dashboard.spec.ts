@@ -639,12 +639,12 @@ test("untested repositories cannot earn runtime credit in the map, table or expo
   const filter = page.getByRole("combobox", { name: "V2 runtime status" });
   await filter.selectOption("UNTESTED");
   const count = snapshot.repos.filter(
-    (r) => r.runtime_status === "UNTESTED",
+    (r) => r.runtime_status === "UNTESTED" && !("no_reader" in r),
   ).length;
   await expect(page.locator("#repo-count")).toHaveText(String(count));
   await expect(page.locator("#rows .runtime-state")).toHaveCount(count);
   const row = page.locator("#rows button.row").first();
-  await expect(row).toContainText("V2 unscored");
+  await expect(row).toContainText("V2 not tested");
   await expect(row).toContainText("70/100");
   await row.click();
   await expect(page.locator("#rows .runtime-summary")).toContainText(

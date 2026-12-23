@@ -2,6 +2,30 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Sixteen more V2 tests and a list of repositories with no reader on December 23
+
+We tested 16 projects that decode transactions inside a network request, a wallet session or a native binding. A local stand-in supplied the saved transactions, so nothing reached a network. None of them read V2. Of 116 repositories, 48 now have a V2 result, up from 32.
+
+| Project | Code tested | Score |
+| --- | --- | --- |
+| LiteSVM | `sendVersionedTransaction` in the Node binding | 70 → 40 |
+| Turnkey SDK | `TurnkeySigner.signTransaction` | 63 → 40 |
+| ShredStream proxy | `bincode` decode of block entries | 63 → 40 |
+| Marinade SDK | `getRefNativeStakeSOLTx` | 56 → 40 |
+| Raydium SDK | `signAllV1TransactionsWithWallet` | 56 → 40 |
+| Mobile Wallet Adapter | `signTransactions` | 56 → 40 |
+| Solana Pay | `fetchTransaction` | 49 → 40 |
+| Squads Smart Accounts | `resolveCreatedAccount` | 49 → 40 |
+| BitGo, Reown, Helium, Mango, Hyperlane, LazorKit, Velocity, marginfi | See `compat/projects.json` | Unchanged, already below 40 |
+
+The index average moved from 49.6 to 48.4. No source result or scanned commit changed. LiteSVM’s Node binding aborts the whole process when it receives V2 bytes. Velocity is tested through `@drift-labs/sdk` 2.156.0, because the scanned 2.163.0-beta.1 is not on npm. Its decode function matches the scanned source. ShredStream is tested with the same `solana-entry` version and the same decode call, without the shred handling around it.
+
+This replaces the earlier rule that left such projects out. Solana Pay now counts because its decoder reads the controls. The signature check that follows still fails in Node.
+
+We then searched the other 68 repositories. In 54 we found no shipped code that decodes a raw transaction. Most are on-chain programs, their clients or tools that only build transactions. [compat/no-reader.json](compat/no-reader.json) lists them with the commit we read. A search can miss code, so please report a mistake.
+
+Fourteen remain untested. Anchor’s decoder accepts only v1 by design, and Chainlink’s command accepts only legacy. Carbon, Yellowstone gRPC, the Jito Geyser plugin, Shipstern and LaserStream convert transactions that something else decoded. Light Protocol’s client requests only legacy transactions. The programmatic signer decodes messages for its own v1 payloads. The Metaplex indexer decodes only in an internal tool. Coinbase’s SDK reads a signature out of the bytes without decoding them. Phoenix SDK decodes through an outside crate. The Solayer CLI decodes only inside commands that need a funded wallet. Switchboard’s repository is gone from GitHub.
+
 ## V2 tests for 18 more projects on December 23
 
 We tested 18 more projects through the function each one uses to decode raw transaction bytes. They are eight Agave-based validators, x402, Streamflow, Trezor, Helius SDK, Kora, Surfpool, Yellowstone Jet, OKX, Keystone and Solana Explorer. All 18 read the legacy and v0 controls. Of 116 repositories, 32 now have a V2 result.

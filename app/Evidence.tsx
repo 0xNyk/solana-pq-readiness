@@ -2,6 +2,7 @@ import CopyCommand from "./CopyCommand";
 import {
   checksFor,
   runtimeLabels,
+  runtimeState,
   type IndexKind,
   type Repository,
   type SizeProbes,
@@ -111,7 +112,7 @@ export function Evidence({
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>
-            {runtimeLabels[repo.runtime_status]} · {repo.score}/100 overall
+            {runtimeLabels[runtimeState(repo)]} · {repo.score}/100 overall
           </strong>
           <p>
             Source {repo.source_points}/70 · Runtime {repo.runtime_points}/30
@@ -186,14 +187,19 @@ export function Evidence({
             </>
           ) : (
             <p>
-              {repo.repo === "solana-foundation/pay" ? (
+              {repo.no_reader ? (
                 <>
-                  The <a href="/transactions/#pay-control">Solana Pay test</a>{" "}
-                  failed its legacy and v0 controls.{" "}
+                  We found no shipped code here that decodes a raw transaction,
+                  so there is nothing to test. We read commit{" "}
+                  <code>{repo.no_reader.commit.slice(0, 8)}</code>.
                 </>
-              ) : null}
-              No comparable V2 parser test is recorded. Source checks alone can
-              earn up to 70 points.{" "}
+              ) : (
+                <>
+                  This project handles raw transactions, but we have no
+                  comparable V2 test for it.
+                </>
+              )}{" "}
+              Source checks alone can earn up to 70 points.{" "}
               <a href="/developers/#runtime-tests">How to test your build</a>
             </p>
           )}
