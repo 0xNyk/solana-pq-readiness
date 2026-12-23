@@ -74,8 +74,8 @@ export default function Receipts() {
               marked modeled. <strong>Source</strong> rows are line-pinned reads
               of the named commit. <strong>Exact</strong> rows are arithmetic on
               those measurements. The SIMD-0772 verifier receipt records a Rust
-              test suite and 3-way interop run. These research results do not
-              affect repository scores.
+              test suite. These research results do not affect repository
+              scores.
             </p>
           </div>
         </div>
@@ -126,8 +126,8 @@ export default function Receipts() {
             </h3>
             <p className="qd-note">
               <Kind kind="measured" /> <strong>13/13</strong> tests passing at{" "}
-              <code>008d6ffe</code>. 0 divergences across 7 interoperability
-              cases. About 96.6 us/verify.
+              <code>008d6ffe</code>. 0 mismatches in 7 interoperability cases.
+              About 96.6 us/verify.
             </p>
           </div>
         </div>
@@ -923,7 +923,7 @@ export default function Receipts() {
               SIMD-0772 ML-DSA-44 QUIC Datagram Verifier
             </h2>
             <p className="sim-sub">
-              Standalone Rust verifier and 3-way interop suite for{" "}
+              Standalone Rust verifier for{" "}
               <a
                 href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
                 target="_blank"
@@ -935,13 +935,22 @@ export default function Receipts() {
               does not change repository scores.
             </p>
             <p className="sim-sub">
-              <strong>These tests cover an earlier draft.</strong> The crate
-              follows commit <code>2d40958c</code> of the proposal, where each
-              vote chunk starts with a 76-byte header that names the vote
-              account. The version merged on December 23 uses a 44-byte header
-              and finds the vote account from the sender&apos;s QUIC identity.
-              This crate can&apos;t read votes in the merged format. The signed
-              message and context are the same in both.
+              <strong>These results cover an earlier draft.</strong> At{" "}
+              <code>008d6ffe</code> the crate followed commit{" "}
+              <code>2d40958c</code> of the proposal, where each vote chunk
+              starts with a 76-byte header that names the vote account. The
+              version merged on December 23 uses a 44-byte header and finds the
+              vote account from the sender&apos;s QUIC identity. The signed
+              message and context are the same in both.{" "}
+              <a
+                href="https://github.com/0xNyk/simd-0772-verifier/commit/0723f97bee2d0b05d10689aaac5f42e0bd3f70b9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Version 0.2.0
+              </a>{" "}
+              follows the merged format, and its 15 tests pass. We haven&apos;t
+              repeated the timing below with it.
             </p>
           </div>
           <Links
@@ -968,9 +977,9 @@ export default function Receipts() {
             <small>11 conformance, 2 interop. Debug and release</small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">3-way divergences</span>
+            <span className="replay-kpi-label">Mismatches</span>
             <strong className="replay-kpi-val is-mint">0</strong>
-            <small>Noble, OpenSSL, and Rust fips204</small>
+            <small>Compared with the results published by qavvi</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">Fixture replay</span>
@@ -1010,7 +1019,7 @@ export default function Receipts() {
                   </a>{" "}
                   at <code>008d6ffe0956186c8bed9c2b95bf3f434c04af9e</code> on{" "}
                   <code>main</code>. License MIT. Standalone Rust SIMD-0772
-                  ML-DSA-44 QUIC datagram verifier and 3-way interop test suite.
+                  ML-DSA-44 QUIC datagram verifier and test suite.
                 </td>
               </tr>
               <tr>
@@ -1036,17 +1045,18 @@ export default function Receipts() {
               </tr>
               <tr>
                 <td>
-                  <strong>Three-way interoperability</strong>
+                  <strong>Interoperability</strong>
                 </td>
                 <td>
                   <Kind kind="measured" />
                 </td>
                 <td>
-                  0 divergences across 7 cases, 10 steps, 30 raw QUIC datagrams,
-                  and 9 ML-DSA-44 verifies (about 96.6 us/verify). The run
-                  confirms 3-way interop across Noble, OpenSSL, and Rust{" "}
-                  <code>fips204</code>, including{" "}
-                  <code>late-proof-across-rotation</code>.
+                  0 mismatches with the expected results in 7 cases from qavvi,
+                  including <code>late-proof-across-rotation</code>: 10 steps,
+                  30 raw QUIC datagrams and 9 ML-DSA-44 verifies (about 96.6
+                  us/verify). This run used only Rust <code>fips204</code>.
+                  Qavvi&apos;s own tool checks such votes with Noble and
+                  OpenSSL.
                 </td>
               </tr>
               <tr>

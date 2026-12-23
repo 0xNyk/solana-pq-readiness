@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { origin } from "../lib/site";
 
-// A preloaded font that misses the first moments waits for the next page, so text never moves on any device.
+// A preloaded font that misses the first moments waits for the next page, so text doesn't move when it arrives late.
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   weight: "100 900",
