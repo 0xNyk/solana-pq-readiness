@@ -82,10 +82,24 @@ def propositions(index, row):
         inputs.append(signal)
         claims.append(f"points {signal} = {natural(check['points'])}")
     if "scanner_inputs" in row:
+        if "source_check" not in row:
+            raise ValueError("Missing source check")
+        receipt = row["source_check"]
+        if (
+            type(receipt["files"]) is not int
+            or receipt["files"] <= 0
+            or receipt["files"] != row["files_scanned"]
+            or type(receipt["manifests"]) is not int
+            or receipt["manifests"] < 0
+            or (con and receipt["manifests"] != 0)
+            or not re.fullmatch(r"[a-f0-9]{64}", receipt["sha256"])
+        ):
+            raise ValueError("Invalid source check")
         decision = rules(index, row["scanner_inputs"])
         claims.append(f"{decision} = [{', '.join(inputs)}]")
     elif not (
-        row["repo"] == "switchboard-xyz/solana-sdk"
+        "source_check" not in row
+        and row["repo"] == "switchboard-xyz/solana-sdk"
         and row["head_sha"] == "2121341f9b4ac6afb2be9132a1db7a04d440fa22"
         and row.get("source_note")
         and [row["checks"][key]["status"] for key in keys] == ARCHIVE[index]

@@ -2,6 +2,16 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Source checks on December 23
+
+At the same revisions as the previous scan, Lean and Python compared 41,335 source files in 100 PQ repositories and 34,342 in 76 Constellation repositories. The two sets overlap. PQ also covered 2,304 manifests. Switchboard still returned 404 and retains its two archived results.
+
+Pyth Crosschain rose from 30 to 40. Its flagged Ed25519 import was in a Rust test module. The PQ average rose from 73.9 to 74.0.
+
+Constellation now counts the estimation step when a call both estimates and sets the compute limit. Agave, Agave Block Production and apfitzge/agave rose from 40 to 50. Jito Solana rose from 50 to 60. The average rose from 15.3 to 15.8.
+
+[Reproduce a source check](README.md#reproduce-a-source-check) from the commit on a repository report.
+
 ## Scanner verification on December 23
 
 Both indexes now use the same revisions for the 77 shared repositories. We rescanned 100 PQ repositories and 76 Constellation repositories. Switchboard returned 404, so both indexes keep its archived result at `2121341f`. Surfpool and Meteora DLMM advanced in the PQ index. No scores changed in either index.

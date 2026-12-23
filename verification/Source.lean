@@ -1,0 +1,113 @@
+import Lean.Data.Json
+import Dependencies
+import Scopes
+import PQ
+
+namespace Source
+
+def skipDir (part : String) : Bool :=
+  part.startsWith "." || [
+    "node_modules", "dist", "build", "target", "out", "coverage", "vendor",
+    "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks",
+    "__mocks__", "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
+    "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
+    "target_test", "migrations", "idl"].contains part.toLower
+
+def includeFile (name : String) (bytes : Nat) (con : Bool) : Bool :=
+  let n := name.toLower
+  bytes ≤ 512000 && !n.startsWith "test_" &&
+    !["tests.rs", "test.rs", "mod_test.rs"].contains n &&
+    [".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"].any
+      (fun ext => n.endsWith ext && n != ext) &&
+    ![".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.",
+      ".config.", "mock", "fixture", "_test.rs", "_tests.rs"].any (n.contains ·) &&
+    !(con && [".generated.ts", "_test.c", "_test.h"].any (name.endsWith ·))
+
+theorem file_size_bound (n : String) (size : Nat) (con : Bool)
+    (h : includeFile n size con = true) : size ≤ 512000 := by
+  by_cases tooLarge : size ≤ 512000
+  · exact tooLarge
+  simp [includeFile, tooLarge] at h
+
+theorem ignore_hidden (s : String) (h : s.startsWith "." = true) :
+    skipDir s = true := by simp [skipDir, h]
+
+-- Match the supported lexical subset. An unmatched apostrophe (e.g. a
+-- Rust lifetime) must not consume the remainder of the source.
+def quotedEnd (src : ByteArray) (start : Nat) (q : UInt8) : Option Nat := Id.run do
+  let mut escaped := false
+  for i in [start + 1:src.size] do
+    let c := src[i]!
+    if c == 10 && (escaped || q != 96) then return none
+    if escaped then escaped := false
+    else if c == 92 then escaped := true
+    else if c == q then return some (i + 1)
+  return none
+
+def commentEnd (src : ByteArray) (start : Nat) (block : Bool) : Nat := Id.run do
+  for i in [start + 2:src.size] do
+    if block then
+      if src[i]! == 42 && i + 1 < src.size && src[i+1]! == 47 then return i + 2
+    else if src[i]! == 10 then return i
+  return src.size
+
+def mask (src : ByteArray) : ByteArray := Id.run do
+  let mut out := ByteArray.emptyWithCapacity src.size
+  let mut stop := 0
+  for i in [:src.size] do
+    let c := src[i]!
+    if i < stop then
+      if c == 10 then out := out.push c
+      continue
+    if c == 47 && i + 1 < src.size && (src[i+1]! == 47 || src[i+1]! == 42) then
+      stop := commentEnd src i (src[i+1]! == 42)
+    else if c == 34 || c == 39 || c == 96 then
+      stop := (quotedEnd src i c).getD i
+    out := out.push (if stop > i then 32 else c)
+  return out
+
+private def extraDir (s : String) : Bool :=
+  ["gen", "generated", "bindings", "snapshots", "spec", "specs"].contains s.toLower
+
+-- Read the tree independently. No upstream code is ever compiled or imported.
+partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit := do
+  let out ← IO.getStdout
+  for e in ← (root / rel).readDir do
+    let n := e.fileName
+    let path := if rel.isEmpty then n else rel ++ "/" ++ n
+    let info ← e.path.symlinkMetadata
+    match info.type with
+    | .dir =>
+      unless skipDir n || (con && extraDir n) do visit root path con
+    | .file =>
+      if !con && (n == "Cargo.toml" || n == "package.json") then
+        let text ← IO.FS.readFile e.path
+        match SolanaPQ.dependencyFlags n text with
+        | .error msg => throw (IO.userError s!"{path}: {msg}")
+        | .ok flags => out.putStrLn (Lean.toJson (path, flags)).compress
+      else if includeFile n info.byteSize.toNat con then
+        let raw ← IO.FS.readBinFile e.path
+        let some text := String.fromUTF8? raw | throw (IO.userError s!"Invalid UTF-8: {path}")
+        let clean := mask ((text.replace "\r\n" "\n").replace "\r" "\n").toUTF8
+        out.putStrLn (Lean.toJson (path, clean.size)).compress
+        out.write clean
+    | _ => pure ()
+
+end Source
+
+def main (args : List String) : IO Unit := do
+  match args with
+  | [mode, root] =>
+    Source.visit root "" (mode == "constellation")
+  | [mode] =>
+    let input ← IO.getStdin
+    repeat
+      let line ← input.getLine
+      if line.isEmpty then break
+      let .ok json := Lean.Json.parse line | throw (IO.userError "Invalid request")
+      let .ok (rust, text) := Lean.fromJson? (α := Bool × String) json
+        | throw (IO.userError "Invalid source")
+      if mode == "scopes" then IO.println (Lean.toJson (SolPQ.extractScopes text rust)).compress
+      else if mode == "pq" then IO.println (Lean.toJson (PQ.extract text)).compress
+      else throw (IO.userError "Unknown extraction mode")
+  | _ => throw (IO.userError "Expected index and checkout or scopes")

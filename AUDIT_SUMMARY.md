@@ -2,7 +2,7 @@
 
 - **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 101
-- **Average Score:** 73.9 / 100
+- **Average Score:** 74.0 / 100
 - **Source coverage:** BROAD (60), MODERATE (24), LIMITED (14), MINIMAL (3)
 
 ## Failure Rates Across the 5 Checks
@@ -11,7 +11,7 @@
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 82 | 3.0% | 18.8% |
 | TxV2 8 KB Wire Cap (vs 1,232 B) | 15 | 5 | 81 | 14.9% | 19.8% |
-| Ed25519 vs PQ Crypto Coupling | 19 | 21 | 61 | 18.8% | 39.6% |
+| Ed25519 vs PQ Crypto Coupling | 19 | 20 | 62 | 18.8% | 38.6% |
 | ComputeBudget vs TxV2 Header Config | 28 | 3 | 70 | 27.7% | 30.7% |
 | Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 49 | 32 | 19.8% | 68.3% |
 
@@ -105,6 +105,7 @@
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **50** | MODERATE | PARTIAL | PASS | PASS | FAIL | FAIL |
 | Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **40** | LIMITED | FAIL | PASS | FAIL | FAIL | PASS |
 | Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **40** | LIMITED | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
+| Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **40** | LIMITED | PARTIAL | PARTIAL | PASS | FAIL | FAIL |
 | Squads v4 | `Squads-Protocol/v4` (`8c41b259`) | Multisigs, Oracles & Bridges | 208 | **40** | LIMITED | PASS | FAIL | PASS | FAIL | FAIL |
 | Helium Program Library | `helium/helium-program-library` (`abf491d0`) | Wallets, Infra & Core Baseline | 163 | **40** | LIMITED | FAIL | PARTIAL | FAIL | PASS | PARTIAL |
 | Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **40** | LIMITED | PASS | FAIL | PASS | FAIL | FAIL |
@@ -115,7 +116,6 @@
 | SPL Stake Pool | `solana-program/stake-pool` (`98889d02`) | Perps, Lending & Staking | 40 | **40** | LIMITED | FAIL | PASS | PASS | FAIL | FAIL |
 | LazorKit Passkey Wallet | `lazor-kit/lazor-kit` (`20fd18a0`) | Wallets, Infra & Core Baseline | 36 | **40** | LIMITED | PASS | FAIL | PARTIAL | PARTIAL | FAIL |
 | OKX Solana Wallet SDK | `okx/js-wallet-sdk` (`8d5e8089`) | Wallets, Infra & Core Baseline | 383 | **30** | LIMITED | PARTIAL | PASS | FAIL | FAIL | FAIL |
-| Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **30** | LIMITED | PARTIAL | PARTIAL | PARTIAL | FAIL | FAIL |
 | Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **30** | LIMITED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **20** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | PARTIAL |
 | Drift Protocol v2 | `velocity-exchange/protocol-v2` (`13e8e9b8`) | Perps, Lending & Staking | 410 | **10** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | FAIL |

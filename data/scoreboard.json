@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T02:48:56Z",
+  "generated_at": "2026-12-23T03:01:34Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 101,
-  "avg_score": 73.9,
+  "avg_score": 74.0,
   "grade_counts": {
     "BROAD": 60,
     "MODERATE": 24,
@@ -27,10 +27,10 @@
     },
     "crypto_assumptions": {
       "fail_count": 19,
-      "partial_count": 21,
-      "pass_count": 61,
+      "partial_count": 20,
+      "pass_count": 62,
       "fail_pct": 18.8,
-      "non_pass_pct": 39.6
+      "non_pass_pct": 38.6
     },
     "txv2_config": {
       "fail_count": 28,
@@ -120,6 +120,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 72,
+        "manifests": 15,
+        "sha256": "a1cdcd3d0e4aae551780e703d61ee0e407da320f6728a9a833d74f70e0c03549"
       }
     },
     {
@@ -186,7 +191,7 @@
         "pqDependency": false,
         "legacyCrypto": false,
         "fixedSignature": false,
-        "abstractSigner": true,
+        "abstractSigner": false,
         "header": false,
         "directBudget": 0,
         "optionalBudget": 0,
@@ -194,6 +199,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 815,
+        "manifests": 19,
+        "sha256": "e8829df1bfd4751463b53021cc4ab9edb3cac693fbc72bfc9382ba797618df48"
       }
     },
     {
@@ -268,6 +278,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 769,
+        "manifests": 8,
+        "sha256": "887e37c77d4f4547c42deb603bc3d627532be8b2d10270032c8cffc447db2add"
       }
     },
     {
@@ -342,6 +357,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 122,
+        "manifests": 8,
+        "sha256": "3eda4318b8f1a778e12151322b443409c72ed811152f48468952616a3a92da1e"
       }
     },
     {
@@ -422,7 +442,12 @@
         "typescript/packages/cdp-sdk/src/actions/solana",
         "typescript/packages/cdp-sdk/src/client/solana"
       ],
-      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see."
+      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
+      "source_check": {
+        "files": 14,
+        "manifests": 1,
+        "sha256": "df69c1dd74da7fdb7f5cf66cdfd08e8825691bdb4eb564c1d61da51f9c7ff8b7"
+      }
     },
     {
       "name": "Kora Relayer",
@@ -510,6 +535,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 149,
+        "manifests": 6,
+        "sha256": "14dcf6225996a82e7788768caa1c71e5f06d442e087e6c1388beeaaf766b60ff"
       }
     },
     {
@@ -584,6 +614,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 35,
+        "manifests": 6,
+        "sha256": "4659a6c3cd3c27ad30d5f3d7c498d75242037d9e3ff0609b232e53b1b3c17661"
       }
     },
     {
@@ -658,6 +693,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 54,
+        "manifests": 4,
+        "sha256": "ad00482b3ff1e80ce61880ecad4225950230061dc4253fa213deb98bfdf63d5c"
       }
     },
     {
@@ -732,6 +772,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 95,
+        "manifests": 6,
+        "sha256": "88664e542e51a99c295d8054710123cdce2f8172d483cc9706b5add7c38b1243"
       }
     },
     {
@@ -806,6 +851,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 114,
+        "manifests": 5,
+        "sha256": "bd43919d11dd9465695fee88fd4bf85ab92d63b9c520b2470d8286a7ad6792d1"
       }
     },
     {
@@ -880,6 +930,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 164,
+        "manifests": 1,
+        "sha256": "42b531763d3ef4a27f198f97b0e821c4a1f3793683aec3fdbb65fe9e9d1504d6"
       }
     },
     {
@@ -954,6 +1009,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 8,
+        "manifests": 1,
+        "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
       }
     },
     {
@@ -1005,10 +1065,10 @@
           "fix": "",
           "evidence": [
             {
-              "file": "cost-model/src/cost_model.rs",
-              "line": 615,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cost-model/src/cost_model.rs#L615",
-              "snippet": "let ml_payer = solana_ml_dsa_keypair::MlDsa44Keypair::from_seed(&[7; 32]);"
+              "file": "transaction-status-client-types/src/lib.rs",
+              "line": 139,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/transaction-status-client-types/src/lib.rs#L139",
+              "snippet": "MlDsa44 {"
             }
           ]
         },
@@ -1055,6 +1115,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 1134,
+        "manifests": 192,
+        "sha256": "aa4a96989ae96d0c416a9686a1947c7bc584bc620e7a5e8f70c3577d513c1c7a"
       }
     },
     {
@@ -1093,10 +1158,10 @@
           "fix": "",
           "evidence": [
             {
-              "file": "clients/keys-cli/src/main.rs",
-              "line": 319,
-              "url": "https://github.com/solana-program/pq-key-registry/blob/c9fedb9979a0d928b78c2cc9db03fadb90734958/clients/keys-cli/src/main.rs#L319",
-              "snippet": "let scheme = SchemeId::MlDsa44;"
+              "file": "clients/keys/src/backend.rs",
+              "line": 64,
+              "url": "https://github.com/solana-program/pq-key-registry/blob/c9fedb9979a0d928b78c2cc9db03fadb90734958/clients/keys/src/backend.rs#L64",
+              "snippet": "core::marker::PhantomData as P, falcon::Falcon, mldsa::MlDsa, slh_dsa::*, slhdsa::SlhDsa,"
             }
           ]
         },
@@ -1143,6 +1208,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 28,
+        "manifests": 7,
+        "sha256": "f0b54f87739335a7e0132a0365978953feffbdeb6561089cbb155ac6b6a772e8"
       }
     },
     {
@@ -1223,7 +1293,7 @@
         "pqDependency": false,
         "legacyCrypto": false,
         "fixedSignature": false,
-        "abstractSigner": true,
+        "abstractSigner": false,
         "header": true,
         "directBudget": 0,
         "optionalBudget": 0,
@@ -1231,6 +1301,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 104,
+        "manifests": 10,
+        "sha256": "adf7d9cfb4b6bfed4dd76639b430a0ae91dd4f5d0ea5885cd0ea32cbb959032a"
       }
     },
     {
@@ -1312,6 +1387,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 162,
+        "manifests": 8,
+        "sha256": "582c435bd34ac08b2a4fbd81a4faab0441676ff8a5e683e0158a8311f4cc8e97"
       }
     },
     {
@@ -1400,6 +1480,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 1511,
+        "manifests": 30,
+        "sha256": "793b1a2913def953be80aec70525ac7738eb26f4d719e0972e840f69cd7d3949"
       }
     },
     {
@@ -1481,6 +1566,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 254,
+        "manifests": 29,
+        "sha256": "b96564fc009cb9aa0a037aab5724b4311bf8a3b62341f70c883fe6308e63f329"
       }
     },
     {
@@ -1569,6 +1659,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 171,
+        "manifests": 1,
+        "sha256": "519606e4945805ac9190be2bb2694a758643982e4e6173e3dec5dc2a70954a56"
       }
     },
     {
@@ -1650,6 +1745,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 44,
+        "manifests": 1,
+        "sha256": "265e7cd4388baa40df8d9066f22fc04f295842237a776995bdacc50bc4863430"
       }
     },
     {
@@ -1731,6 +1831,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 114,
+        "manifests": 23,
+        "sha256": "de0018a22e875559b0b81c514b9fc162adc0989296d88a4f41634f63e6ece7c3"
       }
     },
     {
@@ -1812,6 +1917,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 24,
+        "manifests": 3,
+        "sha256": "2fbb41a79c90f22214673c9ac257011ea22cc3c0b5d8023e2eeb8a51c0c77c64"
       }
     },
     {
@@ -1893,6 +2003,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 48,
+        "manifests": 4,
+        "sha256": "c02d2cba978623c7e4b6443cb68325421fa2c68a9a9a42d77ef28e837cd1faac"
       }
     },
     {
@@ -1974,6 +2089,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 23,
+        "manifests": 1,
+        "sha256": "b5b9d22e4c338105698da1553bb457eac3807004a11707283cb8e89aecdc2001"
       }
     },
     {
@@ -2074,6 +2194,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 272,
+        "manifests": 22,
+        "sha256": "0ed9bec8ad68ffec4516cfa106b47e15a846efd9014df029577cd8ed7426c77f"
       }
     },
     {
@@ -2155,6 +2280,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 198,
+        "manifests": 17,
+        "sha256": "12d2df5e1af9135dc24ab098f034339a29bcfdc480d4a6fa51e69d5b7d87a9f6"
       }
     },
     {
@@ -2236,6 +2366,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 439,
+        "manifests": 5,
+        "sha256": "028867af2974f4bd4dd7ac70e52aab9b676828ee97b4074c843ccbc38ceaef40"
       }
     },
     {
@@ -2323,6 +2458,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 310,
+        "manifests": 30,
+        "sha256": "0aa287582ab9213357da5d754e3e535a3d27125ca3341737083db2e2a00ec777"
       }
     },
     {
@@ -2404,6 +2544,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 16,
+        "manifests": 3,
+        "sha256": "40b95a80ec92f940c32f7b472ebb1c3351d96af7c611b146992f1fc9703ce5b1"
       }
     },
     {
@@ -2485,6 +2630,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 115,
+        "manifests": 8,
+        "sha256": "3ba3840554c698a3fa97b48d65d570705d9c43f86819b860c89345bce9c9bebe"
       }
     },
     {
@@ -2569,7 +2719,12 @@
       },
       "scanned_paths": [
         "chains/solana"
-      ]
+      ],
+      "source_check": {
+        "files": 129,
+        "manifests": 22,
+        "sha256": "4dc3d1be55b94f9238ac99016360f41c426a5a0d3e24ba2f6fe98b8ab3230936"
+      }
     },
     {
       "name": "Sanctum Infinity (S)",
@@ -2650,6 +2805,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 341,
+        "manifests": 48,
+        "sha256": "5fec2cc89910674d7010a90721fb8f89d5489971492a1add9015213c64e5e1d6"
       }
     },
     {
@@ -2731,6 +2891,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 24,
+        "manifests": 7,
+        "sha256": "dd3bb44fb8676262e71e16b538f63bd8833627d328a0bd0339054754bb56a1dd"
       }
     },
     {
@@ -2825,7 +2990,12 @@
         "legacySdk": false,
         "jsManifest": true
       },
-      "review_note": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page."
+      "review_note": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
+      "source_check": {
+        "files": 131,
+        "manifests": 9,
+        "sha256": "a23bff47cdda77017e38bc3eed01c347ce6c3ae50d1664fb8e74aecdc550ef12"
+      }
     },
     {
       "name": "Tensor Marketplace",
@@ -2925,6 +3095,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 201,
+        "manifests": 7,
+        "sha256": "63d2d63a062b02494d078a2f1c28b196b21fa217b66c59f0651339b5b4313626"
       }
     },
     {
@@ -3007,7 +3182,12 @@
         "legacySdk": true,
         "jsManifest": true
       },
-      "review_note": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see."
+      "review_note": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
+      "source_check": {
+        "files": 5,
+        "manifests": 1,
+        "sha256": "b2618b4662886c6a1061150f38d50632d71c134765b59e28aa430b992ffbcd9a"
+      }
     },
     {
       "name": "deBridge Solana SDK",
@@ -3088,6 +3268,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 13,
+        "manifests": 5,
+        "sha256": "b8af911e57afd0e05589acc40f1229c792054b1cb9acb151539b350c0ac7c172"
       }
     },
     {
@@ -3172,7 +3357,12 @@
       },
       "scanned_paths": [
         "governance"
-      ]
+      ],
+      "source_check": {
+        "files": 78,
+        "manifests": 6,
+        "sha256": "d060739a4b291cab35d666a6de1dd3cc7e3d7caac6011a6a6ec417275e434865"
+      }
     },
     {
       "name": "Axelar Solana",
@@ -3253,6 +3443,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 140,
+        "manifests": 14,
+        "sha256": "4038eacb59f00c37cd97f5fdcfb2c73260dba325d7347a595c35788290e35e6f"
       }
     },
     {
@@ -3353,6 +3548,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 388,
+        "manifests": 38,
+        "sha256": "a4afeb8eb5ddebb72351570370724a523a90362caf56f54b5e4e6285678d16df"
       }
     },
     {
@@ -3453,6 +3653,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 92,
+        "manifests": 5,
+        "sha256": "a6354c9c297b3ba455fc678ee77ffbdc8852269f6e59bc51ffaf3ce6b05bfeb0"
       }
     },
     {
@@ -3542,7 +3747,12 @@
         "legacySdk": true,
         "jsManifest": true
       },
-      "review_note": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development."
+      "review_note": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
+      "source_check": {
+        "files": 124,
+        "manifests": 43,
+        "sha256": "92c7529d8f0a4fa60c35585aa8627f7f65e4d07071425df7daf842f2b341b4e6"
+      }
     },
     {
       "name": "Agave Validator (Mainnet)",
@@ -3662,6 +3872,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 1136,
+        "manifests": 191,
+        "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
       }
     },
     {
@@ -3768,6 +3983,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 1553,
+        "manifests": 1,
+        "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
       }
     },
     {
@@ -3873,7 +4093,12 @@
         "suite-common/connect-popup/src/popupFlows/solanaSignTransaction.ts",
         "suite-common/walletconnect/src/adapters/solana.ts"
       ],
-      "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read."
+      "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
+      "source_check": {
+        "files": 65,
+        "manifests": 8,
+        "sha256": "5ae8ea912545ae3b0b9090c22466252b719988314a52aca8bfafa958eda5823f"
+      }
     },
     {
       "name": "Jito-Solana Validator",
@@ -3936,10 +4161,10 @@
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
-              "file": "core/src/banking_stage/transaction_scheduler/bam_receive_and_buffer.rs",
-              "line": 1016,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/core/src/banking_stage/transaction_scheduler/bam_receive_and_buffer.rs#L1016",
-              "snippet": "solana_signature::SIGNATURE_BYTES,"
+              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+              "line": 35,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L35",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
         },
@@ -3993,6 +4218,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 1196,
+        "manifests": 199,
+        "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
       }
     },
     {
@@ -4089,7 +4319,12 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "Our tests confirm that Solders reads V1 and refuses V2."
+      "review_note": "Our tests confirm that Solders reads V1 and refuses V2.",
+      "source_check": {
+        "files": 74,
+        "manifests": 55,
+        "sha256": "4925d19e72c653765b7324f6dcfd20b57e9db0ce0423cd1a475285ffead6e8e6"
+      }
     },
     {
       "name": "Gill SDK",
@@ -4182,6 +4417,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 175,
+        "manifests": 10,
+        "sha256": "fefbb256144a0fd018c6ee72044e04cda3fea5b242f0ab03864352021556228e"
       }
     },
     {
@@ -4289,6 +4529,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 130,
+        "manifests": 1,
+        "sha256": "fe230f2147e8d2b57e4cd2b41798708aaae31098c605ee9bec177818ed4bb1e1"
       }
     },
     {
@@ -4382,6 +4627,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 79,
+        "manifests": 7,
+        "sha256": "1c0a0bd3ad7a3c11fd39f35e23a2c83e952e2009b7237e91b9cdf63bb6fed409"
       }
     },
     {
@@ -4475,6 +4725,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 310,
+        "manifests": 6,
+        "sha256": "8ea52d75461c489aeb9582db34bf5e55b83961a8d7a97996654ca9a522804703"
       }
     },
     {
@@ -4568,6 +4823,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 252,
+        "manifests": 17,
+        "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
       }
     },
     {
@@ -4675,6 +4935,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 309,
+        "manifests": 118,
+        "sha256": "2ca788fff579b3b78fdf3fb4f1dc72d77930f9557c55155e7a59d998eda571fe"
       }
     },
     {
@@ -4775,6 +5040,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 211,
+        "manifests": 31,
+        "sha256": "5230ace9e144d1ca31ed98e3b6d617f869de5e33b804aa78fd5b71f5ff67ae5b"
       }
     },
     {
@@ -4868,6 +5138,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 302,
+        "manifests": 8,
+        "sha256": "85742e7aeec89e488bd9c7d98a84220653977748e4d5db6dbce86ebcc2367fc1"
       }
     },
     {
@@ -4968,6 +5243,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 617,
+        "manifests": 1,
+        "sha256": "9e3384544f55c8c8dacdaa5071efcdbea8b6d76911b3bcb8ed80de39ac2de1f9"
       }
     },
     {
@@ -5064,7 +5344,12 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions."
+      "review_note": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
+      "source_check": {
+        "files": 124,
+        "manifests": 11,
+        "sha256": "392b734645578ecedfabd21266e37bd6bdd0d9ddfcf0da2948a760ca60a301af"
+      }
     },
     {
       "name": "Address Lookup Table Program",
@@ -5146,7 +5431,12 @@
         "legacySdk": false,
         "jsManifest": true
       },
-      "review_note": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused."
+      "review_note": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
+      "source_check": {
+        "files": 36,
+        "manifests": 5,
+        "sha256": "5cbd17ad30e857cfc82694992e7f8b8e134991e4d475c1bb64dd69ecf7f870be"
+      }
     },
     {
       "name": "Marinade TS SDK",
@@ -5239,6 +5529,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 33,
+        "manifests": 1,
+        "sha256": "982e0b4d227e3790438d5cfb9a6621beeae6161acb0e5f9402289310aff42c37"
       }
     },
     {
@@ -5359,6 +5654,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 1150,
+        "manifests": 194,
+        "sha256": "5da81db16790037a371772fc30bf29a50769ebe9aec526c9b1293a07132d7f65"
       }
     },
     {
@@ -5469,7 +5769,12 @@
       },
       "scanned_paths": [
         "typescript/packages/mechanisms/svm"
-      ]
+      ],
+      "source_check": {
+        "files": 125,
+        "manifests": 1,
+        "sha256": "4e40230be1aea09bf0364582efe6ab77a55a565b9296e35daea3ce19e0e406b3"
+      }
     },
     {
       "name": "Solana Pay",
@@ -5532,10 +5837,10 @@
               "snippet": "use ed25519_dalek::SigningKey;"
             },
             {
-              "file": "rust/crates/cli/src/commands/server/start.rs",
-              "line": 4499,
-              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/cli/src/commands/server/start.rs#L4499",
-              "snippet": "let key = ed25519_dalek::SigningKey::from_bytes(&[7; 32]);"
+              "file": "rust/crates/core/src/accounts.rs",
+              "line": 933,
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/core/src/accounts.rs#L933",
+              "snippet": "let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);"
             }
           ]
         },
@@ -5582,6 +5887,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 378,
+        "manifests": 21,
+        "sha256": "fa5fed5115fb60b0cd012de45cef4b1dfe32f1969f3608f9504db707cacb0456"
       }
     },
     {
@@ -5682,6 +5992,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 29,
+        "manifests": 4,
+        "sha256": "ac52b1960e9baf13b6f323316f7ea69f7eeb589b9b0d01f9113f8509211d5156"
       }
     },
     {
@@ -5745,10 +6060,10 @@
               "snippet": ".generateKey('Ed25519', /* extractable */ false, ['sign', 'verify'])"
             },
             {
-              "file": "packages/build-scripts/getBaseConfig.ts",
-              "line": 74,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/build-scripts/getBaseConfig.ts#L74",
-              "snippet": "...(format === 'cjs' ? ['@noble/ed25519'] : []),"
+              "file": "packages/webcrypto-ed25519-polyfill/src/secrets.ts",
+              "line": 16,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/webcrypto-ed25519-polyfill/src/secrets.ts#L16",
+              "snippet": "import { getPublicKeyAsync, Point, signAsync, utils, verifyAsync } from '@noble/ed25519';"
             }
           ]
         },
@@ -5795,6 +6110,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 880,
+        "manifests": 60,
+        "sha256": "0547f25a96f21c209842b51f8cd1e91d6a330749a8f70d0aa32c81165e7a63ee"
       }
     },
     {
@@ -5890,6 +6210,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 12055,
+        "manifests": 89,
+        "sha256": "6cc2e6306f812cc6a51c3efbaa1221e7543768f642179bec8c301349c0ccee2a"
       }
     },
     {
@@ -5985,6 +6310,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 148,
+        "manifests": 10,
+        "sha256": "322ce035a3ddf9aa688998b3b95b033ba90051b2897100e2415e4c0694620bae"
       }
     },
     {
@@ -6085,6 +6415,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 77,
+        "manifests": 4,
+        "sha256": "8d938a0c9ce67da8b379dcafe43955adc32102ada3c3f4a6efd5e5baf340aed4"
       }
     },
     {
@@ -6179,6 +6514,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 53,
+        "manifests": 17,
+        "sha256": "503150fb5af2d1eca7761d5475e1b9bfb957768bfff658478c730e8e659046a7"
       }
     },
     {
@@ -6292,6 +6632,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 97,
+        "manifests": 4,
+        "sha256": "7532557e007507e2f9c8c738ffaffe9ba9da1903708a542ff99fec9be211bfb0"
       }
     },
     {
@@ -6380,6 +6725,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 30,
+        "manifests": 1,
+        "sha256": "1d61b5137e90c661ebf67cb5a865d0cfa754c74551abac69c84a059a24b2101c"
       }
     },
     {
@@ -6468,6 +6818,11 @@
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 33,
+        "manifests": 10,
+        "sha256": "071eb1a1a3a2feb9835d1ac481681e25609ef9cca6be029e94a52eb74306ac93"
       }
     },
     {
@@ -6562,6 +6917,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 24,
+        "manifests": 6,
+        "sha256": "0a258b9ac1ac175ebab1f0aae3e64ef6b386485735bf102eacdb619c570c4740"
       }
     },
     {
@@ -6668,6 +7028,11 @@
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 91,
+        "manifests": 4,
+        "sha256": "0592c0058f503d2b5d4fed8d84adc7e60aa099106d90d5bfe794666b4cd2fdca"
       }
     },
     {
@@ -6768,6 +7133,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
+      },
+      "source_check": {
+        "files": 195,
+        "manifests": 1,
+        "sha256": "7dcddae9b1c18d181c862e0dde5777317066da223ab393eb487c0a3dc61a2e36"
       }
     },
     {
@@ -6882,6 +7252,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 336,
+        "manifests": 5,
+        "sha256": "715d52ad97a26e8326781e7c56bc0d39242163a3f35009cfefb2293720a429ad"
       }
     },
     {
@@ -6995,6 +7370,11 @@
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 387,
+        "manifests": 1,
+        "sha256": "abd311a7d47c105496a2bd8e0fd12fd455751fb6a1cefb43f88c939e4e78ccf6"
       }
     },
     {
@@ -7100,7 +7480,7 @@
         "pqDependency": false,
         "legacyCrypto": false,
         "fixedSignature": false,
-        "abstractSigner": true,
+        "abstractSigner": false,
         "header": false,
         "directBudget": 2,
         "optionalBudget": 2,
@@ -7108,6 +7488,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 88,
+        "manifests": 7,
+        "sha256": "d412c03e405decddfa2d047ad920e91fdbe45a8950756781ff1dadfce561710d"
       }
     },
     {
@@ -7300,6 +7685,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 429,
+        "manifests": 18,
+        "sha256": "d558bc0c1585c476ebbc8657d0def2b7de95a016f53ed033c243ca4d1ad66657"
       }
     },
     {
@@ -7431,6 +7821,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 249,
+        "manifests": 13,
+        "sha256": "43ea9c35fbc2935669a54b4113f610acfa28c7763767e77cfde773a5a6c86364"
       }
     },
     {
@@ -7573,7 +7968,12 @@
       },
       "scanned_paths": [
         "modules/sdk-coin-sol"
-      ]
+      ],
+      "source_check": {
+        "files": 48,
+        "manifests": 1,
+        "sha256": "d2fa5a2a596c58c6023a88396d32af47c8546c2d7624504361959d5291726e3a"
+      }
     },
     {
       "name": "Keystone Solana App",
@@ -7684,7 +8084,12 @@
       "scanned_paths": [
         "rust/apps/solana"
       ],
-      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes."
+      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
+      "source_check": {
+        "files": 56,
+        "manifests": 1,
+        "sha256": "d2874752df63a48fd930a240220598b2e96fc349b02adae396d4b4096344d92a"
+      }
     },
     {
       "name": "SPL Token-2022",
@@ -7741,21 +8146,15 @@
           "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
           "evidence": [
             {
-              "file": "clients/rust-legacy/src/output.rs",
-              "line": 26,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/clients/rust-legacy/src/output.rs#L26",
-              "snippet": "solana_signature::Signature, solana_signature::SIGNATURE_BYTES, solana_signer::Signer,"
-            },
-            {
-              "file": "confidential/ciphertext-arithmetic/src/lib.rs",
-              "line": 231,
-              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/confidential/ciphertext-arithmetic/src/lib.rs#L231",
-              "snippet": "curve25519_dalek::scalar::Scalar,"
-            },
-            {
               "file": "confidential/proof-generation/src/lib.rs",
               "line": 2,
               "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/confidential/proof-generation/src/lib.rs#L2",
+              "snippet": "curve25519_dalek::scalar::Scalar,"
+            },
+            {
+              "file": "confidential/proof-generation/src/transfer_with_fee.rs",
+              "line": 57,
+              "url": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/confidential/proof-generation/src/transfer_with_fee.rs#L57",
               "snippet": "curve25519_dalek::scalar::Scalar,"
             }
           ]
@@ -7834,6 +8233,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 447,
+        "manifests": 21,
+        "sha256": "0d8acbfb28e5f6cb6ab8293d2005bbdd0626fe8af807244b7e48740c0b92cdd2"
       }
     },
     {
@@ -7953,6 +8357,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 31,
+        "manifests": 1,
+        "sha256": "bc041f29d7495524723c2fc19313fd1405b98202d2ed898163e671c39515cb1c"
       }
     },
     {
@@ -8069,7 +8478,12 @@
       },
       "scanned_paths": [
         "packages/adapters/solana"
-      ]
+      ],
+      "source_check": {
+        "files": 21,
+        "manifests": 1,
+        "sha256": "0bfdf3fcba0ef6501ce3bbe60b330be4f24b91b52c06d73675b119e1b6f65b51"
+      }
     },
     {
       "name": "Orca Whirlpools",
@@ -8207,6 +8621,154 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 723,
+        "manifests": 22,
+        "sha256": "b32f85b4e187b75408b365d76b2c243770462f173c9a546bb14fd95201f9cf5d"
+      }
+    },
+    {
+      "name": "Pyth Crosschain",
+      "repo": "pyth-network/pyth-crosschain",
+      "url": "https://github.com/pyth-network/pyth-crosschain",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 253,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "short_sha": "75aa0e3f",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 954,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "governance/xc_admin/packages/xc_admin_cli/src/index.ts",
+              "line": 807,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/xc_admin_cli/src/index.ts#L807",
+              "snippet": "const destinationTokenAccount = await getAssociatedTokenAddress("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
+          "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
+          "evidence": [
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 34,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L34",
+              "snippet": "PACKET_DATA_SIZE - 52;"
+            },
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 208,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L208",
+              "snippet": "if (sizeWithComputeUnits <= PACKET_DATA_SIZE) {"
+            },
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 273,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L273",
+              "snippet": "if (sizeWithInstruction > PACKET_DATA_SIZE) {"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "contract_manager/src/core/contracts/svm.ts",
+              "line": 354,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L354",
+              "snippet": ".add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }))"
+            },
+            {
+              "file": "governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts",
+              "line": 204,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts#L204",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 1_000_000 }),"
+            },
+            {
+              "file": "target_chains/solana/cli/src/main.rs",
+              "line": 511,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/cli/src/main.rs#L511",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(400_000);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "apps/staking/src/components/WalletTester/index.tsx",
+              "line": 200,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/apps/staking/src/components/WalletTester/index.tsx#L200",
+              "snippet": "const receiptAddress = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "contract_manager/src/core/contracts/solana.ts",
+              "line": 91,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/solana.ts#L91",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "contract_manager/src/core/contracts/svm.ts",
+              "line": 136,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L136",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 954,
+        "manifests": 99,
+        "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
       }
     },
     {
@@ -8333,6 +8895,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 243,
+        "manifests": 6,
+        "sha256": "494e13d16bb6e013f15549146c95b7b99b3bc9697c4b3820c960e9682d52d748"
       }
     },
     {
@@ -8490,6 +9057,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 1042,
+        "manifests": 83,
+        "sha256": "3b1df2270d2f5326a7449ca697c273bb3ec994a207a312ce49ca9860298d3855"
       }
     },
     {
@@ -8616,6 +9188,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 304,
+        "manifests": 17,
+        "sha256": "2080627b2fd8c351cba7e950c1464fa087bb6aa84d1a6248ef1870003b4b24a4"
       }
     },
     {
@@ -8742,6 +9319,11 @@
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 229,
+        "manifests": 9,
+        "sha256": "d713ad91a1051fba6a06b351f539221b45dfc26744ba7a002de74befa86b67c0"
       }
     },
     {
@@ -8874,6 +9456,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 143,
+        "manifests": 23,
+        "sha256": "f1001078b55458242571229104b0c455501e4367233d3e76fcac8f6b0bc52041"
       }
     },
     {
@@ -9006,6 +9593,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 419,
+        "manifests": 37,
+        "sha256": "e27c9f452f33990895738829a9c9f134d121af7190d6fa6a1926adc79c664928"
       }
     },
     {
@@ -9160,7 +9752,12 @@
         "typescript/sdk/src/router/adapters/SealevelRouterAdapter.ts",
         "typescript/sdk/src/token/adapters/SealevelTokenAdapter.ts",
         "typescript/sdk/src/token/adapters/SealevelCrossCollateralAdapter.ts"
-      ]
+      ],
+      "source_check": {
+        "files": 284,
+        "manifests": 33,
+        "sha256": "2edec0fc5ad03d30ae3b08298326ad7946b208ba4b682d3b310b00135cbb86db"
+      }
     },
     {
       "name": "SPL Stake Pool",
@@ -9291,6 +9888,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 21,
+        "manifests": 5,
+        "sha256": "6a7c9c3c45dc608af2a05b6156e805610835955534310942f20226dcb17b57d3"
       }
     },
     {
@@ -9411,6 +10013,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 178,
+        "manifests": 6,
+        "sha256": "56fa86ed53ac85e4a6ec9af99d763f5bb4ef37881524c53ad70168d028de3f1a"
       }
     },
     {
@@ -9564,151 +10171,11 @@
       },
       "scanned_paths": [
         "bu-packages/coin-solana"
-      ]
-    },
-    {
-      "name": "Pyth Crosschain",
-      "repo": "pyth-network/pyth-crosschain",
-      "url": "https://github.com/pyth-network/pyth-crosschain",
-      "category": "Multisigs, Oracles & Bridges",
-      "stars": 253,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
-      "short_sha": "75aa0e3f",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 954,
-      "score": 30,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "governance/xc_admin/packages/xc_admin_cli/src/index.ts",
-              "line": 807,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/xc_admin_cli/src/index.ts#L807",
-              "snippet": "const destinationTokenAccount = await getAssociatedTokenAddress("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
-          "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
-          "evidence": [
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 34,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L34",
-              "snippet": "PACKET_DATA_SIZE - 52;"
-            },
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 208,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L208",
-              "snippet": "if (sizeWithComputeUnits <= PACKET_DATA_SIZE) {"
-            },
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 273,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L273",
-              "snippet": "if (sizeWithInstruction > PACKET_DATA_SIZE) {"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "apps/pyth-lazer-pusher/bulk-trade-pusher/src/signing.rs",
-              "line": 300,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/apps/pyth-lazer-pusher/bulk-trade-pusher/src/signing.rs#L300",
-              "snippet": "use bulk_keychain::ed25519_dalek::{Signature, Verifier, VerifyingKey};"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "contract_manager/src/core/contracts/svm.ts",
-              "line": 354,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L354",
-              "snippet": ".add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }))"
-            },
-            {
-              "file": "governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts",
-              "line": 204,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts#L204",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 1_000_000 }),"
-            },
-            {
-              "file": "target_chains/solana/cli/src/main.rs",
-              "line": 511,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/cli/src/main.rs#L511",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(400_000);"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
-          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "apps/staking/src/components/WalletTester/index.tsx",
-              "line": 200,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/apps/staking/src/components/WalletTester/index.tsx#L200",
-              "snippet": "const receiptAddress = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "contract_manager/src/core/contracts/solana.ts",
-              "line": 91,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/solana.ts#L91",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "contract_manager/src/core/contracts/svm.ts",
-              "line": 136,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L136",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 5,
-        "modernSdk": false,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
+      ],
+      "source_check": {
+        "files": 92,
+        "manifests": 1,
+        "sha256": "c5676efc272e097f3d7e002b7585bc8c93aae4a285b4c6531dda06da3ee5c625"
       }
     },
     {
@@ -9847,6 +10314,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 47,
+        "manifests": 1,
+        "sha256": "3a27dc18febc36ff6a66a13778ee6480fcf62c8565a1f79a561dcd642ec31803"
       }
     },
     {
@@ -10004,6 +10476,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 1607,
+        "manifests": 91,
+        "sha256": "b885154eab0c8f1157e2cbd5a7c7cc59b46d6dae55033c27ccc79e8d52cee9fd"
       }
     },
     {
@@ -10161,6 +10638,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 357,
+        "manifests": 11,
+        "sha256": "11031d4741d6bfa93253d1f6234d0a84fc63f975ca59a9ab66e5fa6a5287ef1d"
       }
     },
     {
@@ -10330,6 +10812,11 @@
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
+      },
+      "source_check": {
+        "files": 1589,
+        "manifests": 16,
+        "sha256": "128dc5dbcc3cfb082a9e7c33f6c5e102ec00f4482ef8592ab41ce9b51c19936c"
       }
     }
   ],

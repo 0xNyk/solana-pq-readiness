@@ -91,11 +91,11 @@ export default function Methodology({
           </p>
         )}
         <p>
-          Before each refresh goes live, Lean recalculates the five verdicts
-          from the matches the scanner recorded, then checks the points, total
-          and grade. It cannot catch a missed match. Switchboard’s archived
-          result predates these records, so Lean checks only its score and
-          grade.{" "}
+          On each scan, Lean checks file selection and how the scanner masks
+          comments and strings. It rechecks all five Constellation signal groups
+          and eight of the 20 PQ inputs. Lean then recalculates the verdicts,
+          points, total and grade. Both scanners can miss patterns.
+          Switchboard’s archived results have only score and grade checks.{" "}
           <a href={source + "#verify-the-published-scores"}>
             Run the Lean checks
           </a>

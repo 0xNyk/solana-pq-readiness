@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T02:48:56Z",
+  "generated_at": "2026-12-23T03:01:34Z",
   "audit_date": "Dec 23, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "4e771f602d0b28a980219cc26b60e39f4bcf5403c04ffa0545a2205940b77890",
+  "scanner_sha256": "a83e8e17e04cef45690377404b055db39e2e22347e307e8e79de865a65de6cc6",
   "total_repos": 77,
-  "avg_score": 15.3,
+  "avg_score": 15.8,
   "repos": [
     {
       "name": "Jito-Solana Validator",
@@ -18,7 +18,7 @@
       "default_branch": "master",
       "head_sha": "d78ce92186f27c607db3b1d8675fa458f7786560",
       "short_sha": "d78ce921",
-      "score": 50,
+      "score": 60,
       "grade": "MODERATE",
       "files_scanned": 1181,
       "checks": {
@@ -37,16 +37,16 @@
           ]
         },
         "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
+          "points": 20,
+          "status": "PASS",
+          "summary": "Compute estimation and a limit setting occur together.",
           "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
           "evidence": [
             {
-              "file": "banks-client/src/lib.rs",
-              "line": 257,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/banks-client/src/lib.rs#L257",
-              "snippet": "units_consumed: simulation_details.units_consumed,"
+              "file": "cli/src/nonce.rs",
+              "line": 426,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/cli/src/nonce.rs#L426",
+              "snippet": "simulate_and_update_compute_unit_limit("
             }
           ]
         },
@@ -94,9 +94,9 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "adjusted_limit",
+          "estimate",
           "limit"
         ],
         [
@@ -117,7 +117,333 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 1181,
+        "manifests": 0,
+        "sha256": "ce70121383b86650eb0ac68070f8f1cd7775b08fda033c50e173d190f5d5f244"
+      }
+    },
+    {
+      "name": "Agave Validator (Mainnet)",
+      "repo": "anza-xyz/agave",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/anza-xyz/agave",
+      "stars": 2025,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
+      "short_sha": "ef32498a",
+      "score": 50,
+      "grade": "MODERATE",
+      "files_scanned": 1121,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "cli/src/compute_budget.rs",
+              "line": 105,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli/src/compute_budget.rs#L105",
+              "snippet": "set_compute_unit_limit(message, compute_unit_limit, compute_unit_price);"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 20,
+          "status": "PASS",
+          "summary": "Compute estimation and a limit setting occur together.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": [
+            {
+              "file": "cli/src/nonce.rs",
+              "line": 426,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli/src/nonce.rs#L426",
+              "snippet": "simulate_and_update_compute_unit_limit("
+            }
+          ]
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2336,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli-output/src/cli_output.rs#L2336",
+              "snippet": ".last_valid_block_height"
+            }
+          ]
+        },
+        "routing": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found leader fanout, a related routing technique for current networks.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": [
+            {
+              "file": "client/src/nonblocking/tpu_client.rs",
+              "line": 98,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/client/src/nonblocking/tpu_client.rs#L98",
+              "snippet": "builder = builder.leader_send_fanout(fanout);"
+            }
+          ]
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit"
+        ],
+        [
+          "estimate"
+        ],
+        [
+          "expiry"
+        ],
+        [
+          "fanout"
+        ],
+        [
+          "limit"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 1121,
+        "manifests": 0,
+        "sha256": "cf60efb450016da81d3d8ad271c5939dc5f7c467c0c466ae6512f223828973d8"
+      }
+    },
+    {
+      "name": "Agave Block Production",
+      "repo": "anza-xyz/agave-block-production",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/anza-xyz/agave-block-production",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+      "short_sha": "cfa33f36",
+      "score": 50,
+      "grade": "MODERATE",
+      "files_scanned": 1136,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "cli/src/compute_budget.rs",
+              "line": 103,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli/src/compute_budget.rs#L103",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(compute_unit_limit).data;"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 20,
+          "status": "PASS",
+          "summary": "Compute estimation and a limit setting occur together.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": [
+            {
+              "file": "cli/src/nonce.rs",
+              "line": 430,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli/src/nonce.rs#L430",
+              "snippet": "simulate_and_update_compute_unit_limit(&compute_unit_limit, rpc_client, &mut message).await?;"
+            }
+          ]
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "banks-server/src/banks_server.rs",
+              "line": 222,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/banks-server/src/banks_server.rs#L222",
+              "snippet": "last_valid_block_height,"
+            }
+          ]
+        },
+        "routing": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found leader fanout, a related routing technique for current networks.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": [
+            {
+              "file": "send-transaction-service/src/transaction_client.rs",
+              "line": 142,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/send-transaction-service/src/transaction_client.rs#L142",
+              "snippet": ".leader_send_fanout(leader_forward_count as usize)"
+            }
+          ]
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit"
+        ],
+        [
+          "estimate"
+        ],
+        [
+          "expiry"
+        ],
+        [
+          "fanout"
+        ],
+        [
+          "limit"
+        ],
+        [
+          "price"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 1136,
+        "manifests": 0,
+        "sha256": "22c019fb22522f6c37c530505615ad7533d7dda95079fa4b8707808d7fb0ab27"
+      }
+    },
+    {
+      "name": "Agave Edgenet (PQ Baseline)",
+      "repo": "apfitzge/agave",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/apfitzge/agave",
+      "stars": 4,
+      "language": "Rust",
+      "default_branch": "pq_tx_sdk_integration",
+      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "short_sha": "6f54b247",
+      "score": 50,
+      "grade": "MODERATE",
+      "files_scanned": 1119,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "cli/src/compute_budget.rs",
+              "line": 98,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli/src/compute_budget.rs#L98",
+              "snippet": "set_compute_unit_limit(message, compute_unit_limit, compute_unit_price);"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 20,
+          "status": "PASS",
+          "summary": "Compute estimation and a limit setting occur together.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": [
+            {
+              "file": "cli/src/nonce.rs",
+              "line": 426,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli/src/nonce.rs#L426",
+              "snippet": "simulate_and_update_compute_unit_limit("
+            }
+          ]
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2319,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli-output/src/cli_output.rs#L2319",
+              "snippet": ".last_valid_block_height"
+            }
+          ]
+        },
+        "routing": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found leader fanout, a related routing technique for current networks.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": [
+            {
+              "file": "client/src/nonblocking/tpu_client.rs",
+              "line": 98,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/client/src/nonblocking/tpu_client.rs#L98",
+              "snippet": "builder = builder.leader_send_fanout(fanout);"
+            }
+          ]
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit"
+        ],
+        [
+          "estimate"
+        ],
+        [
+          "expiry"
+        ],
+        [
+          "fanout"
+        ],
+        [
+          "limit"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 1119,
+        "manifests": 0,
+        "sha256": "b4617ebef6de6c32c69a2960590bb8062079b16eb0549392d5538ee51450a188"
+      }
     },
     {
       "name": "Mayan Swap SDK",
@@ -223,7 +549,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 47,
+        "manifests": 0,
+        "sha256": "89291e25cb9af7cb6fea2f75265d090bfb6ff706c920d66148f3e7c1f3ff71ec"
+      }
     },
     {
       "name": "marginfi TS SDK",
@@ -310,7 +641,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "adjusted_limit",
           "estimate",
@@ -338,313 +668,12 @@
         [
           "send"
         ]
-      ]
-    },
-    {
-      "name": "Agave Validator (Mainnet)",
-      "repo": "anza-xyz/agave",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/anza-xyz/agave",
-      "stars": 2025,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
-      "short_sha": "ef32498a",
-      "score": 40,
-      "grade": "LIMITED",
-      "files_scanned": 1121,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "cli/src/compute_budget.rs",
-              "line": 105,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli/src/compute_budget.rs#L105",
-              "snippet": "set_compute_unit_limit(message, compute_unit_limit, compute_unit_price);"
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "cli/src/compute_budget.rs",
-              "line": 58,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli/src/compute_budget.rs#L58",
-              "snippet": ".units_consumed"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "cli-output/src/cli_output.rs",
-              "line": 2336,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli-output/src/cli_output.rs#L2336",
-              "snippet": ".last_valid_block_height"
-            }
-          ]
-        },
-        "routing": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found leader fanout, a related routing technique for current networks.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": [
-            {
-              "file": "client/src/nonblocking/tpu_client.rs",
-              "line": 98,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/client/src/nonblocking/tpu_client.rs#L98",
-              "snippet": "builder = builder.leader_send_fanout(fanout);"
-            }
-          ]
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [],
-        [
-          "adjusted_limit",
-          "limit"
-        ],
-        [
-          "estimate"
-        ],
-        [
-          "expiry"
-        ],
-        [
-          "fanout"
-        ],
-        [
-          "limit"
-        ],
-        [
-          "send"
-        ]
-      ]
-    },
-    {
-      "name": "Agave Block Production",
-      "repo": "anza-xyz/agave-block-production",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/anza-xyz/agave-block-production",
-      "stars": 2,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
-      "short_sha": "cfa33f36",
-      "score": 40,
-      "grade": "LIMITED",
-      "files_scanned": 1136,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "cli/src/compute_budget.rs",
-              "line": 103,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli/src/compute_budget.rs#L103",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(compute_unit_limit).data;"
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "banks-client/src/lib.rs",
-              "line": 260,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/banks-client/src/lib.rs#L260",
-              "snippet": "units_consumed: simulation_details.units_consumed,"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 222,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/banks-server/src/banks_server.rs#L222",
-              "snippet": "last_valid_block_height,"
-            }
-          ]
-        },
-        "routing": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found leader fanout, a related routing technique for current networks.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": [
-            {
-              "file": "send-transaction-service/src/transaction_client.rs",
-              "line": 142,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/send-transaction-service/src/transaction_client.rs#L142",
-              "snippet": ".leader_send_fanout(leader_forward_count as usize)"
-            }
-          ]
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [],
-        [
-          "adjusted_limit",
-          "limit"
-        ],
-        [
-          "estimate"
-        ],
-        [
-          "expiry"
-        ],
-        [
-          "fanout"
-        ],
-        [
-          "limit"
-        ],
-        [
-          "price"
-        ],
-        [
-          "send"
-        ]
-      ]
-    },
-    {
-      "name": "Agave Edgenet (PQ Baseline)",
-      "repo": "apfitzge/agave",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/apfitzge/agave",
-      "stars": 4,
-      "language": "Rust",
-      "default_branch": "pq_tx_sdk_integration",
-      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
-      "short_sha": "6f54b247",
-      "score": 40,
-      "grade": "LIMITED",
-      "files_scanned": 1119,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "cli/src/compute_budget.rs",
-              "line": 98,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli/src/compute_budget.rs#L98",
-              "snippet": "set_compute_unit_limit(message, compute_unit_limit, compute_unit_price);"
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "cli/src/compute_budget.rs",
-              "line": 51,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli/src/compute_budget.rs#L51",
-              "snippet": ".units_consumed"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "cli-output/src/cli_output.rs",
-              "line": 2319,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli-output/src/cli_output.rs#L2319",
-              "snippet": ".last_valid_block_height"
-            }
-          ]
-        },
-        "routing": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found leader fanout, a related routing technique for current networks.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": [
-            {
-              "file": "client/src/nonblocking/tpu_client.rs",
-              "line": 98,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/client/src/nonblocking/tpu_client.rs#L98",
-              "snippet": "builder = builder.leader_send_fanout(fanout);"
-            }
-          ]
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [],
-        [
-          "adjusted_limit",
-          "limit"
-        ],
-        [
-          "estimate"
-        ],
-        [
-          "expiry"
-        ],
-        [
-          "fanout"
-        ],
-        [
-          "limit"
-        ],
-        [
-          "send"
-        ]
-      ]
+      ],
+      "source_check": {
+        "files": 1561,
+        "manifests": 0,
+        "sha256": "8705163b96d1e078b5ba8d4ba0574aae54129a09f8e00769d1df3e9ebf445b8d"
+      }
     },
     {
       "name": "Gill SDK",
@@ -735,7 +764,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 134,
+        "manifests": 0,
+        "sha256": "c3a2416ff824d68dcb950da06feba622e75a09040d02b2dfc5639c69ff5bcd94"
+      }
     },
     {
       "name": "Helium Program Library",
@@ -815,7 +849,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -839,7 +872,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 1039,
+        "manifests": 0,
+        "sha256": "3c6035ce8184f90abd328530ba3c405083976ab1b9f9526ac4dff4c957feb8c2"
+      }
     },
     {
       "name": "Helius SDK",
@@ -919,7 +957,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -937,7 +974,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 171,
+        "manifests": 0,
+        "sha256": "73d429fb6969406c8265a281765f55219dc5d3dbed4026beed4ccec8fe81039b"
+      }
     },
     {
       "name": "Jito StakeNet",
@@ -1036,7 +1078,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 229,
+        "manifests": 0,
+        "sha256": "c99dac4c890509313a749e1ff149003a33e606d06f9726d14a0f612fccd84988"
+      }
     },
     {
       "name": "Orca Whirlpools",
@@ -1116,7 +1163,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -1140,7 +1186,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 508,
+        "manifests": 0,
+        "sha256": "2a92d89a569ef80661709ef935bc87e2e9fe8173f9fab6d29eba3f577b6095a2"
+      }
     },
     {
       "name": "Pyth Crosschain",
@@ -1221,7 +1272,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "bundle"
         ],
@@ -1248,7 +1298,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 954,
+        "manifests": 0,
+        "sha256": "c42de5d802202c744303080d5859db9d63220f732214d8784a72c761c39e2845"
+      }
     },
     {
       "name": "Switchboard Solana SDK",
@@ -1406,7 +1461,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -1420,7 +1474,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 419,
+        "manifests": 0,
+        "sha256": "5c16717ebfb086716eabe1360b6a2251b9ee1344758c6babb9eeca2dd71390a7"
+      }
     },
     {
       "name": "marginfi v2 Program",
@@ -1506,7 +1565,12 @@
         [
           "price"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 252,
+        "manifests": 0,
+        "sha256": "b515475054590497743a516bae3b9d57866ae0bde0a408b36339ee30ca9bd486"
+      }
     },
     {
       "name": "Anza Kit (@solana/kit)",
@@ -1580,7 +1644,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -1596,7 +1659,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 880,
+        "manifests": 0,
+        "sha256": "5ba188750929200fbd84b7210d93d0c32329d30dd13692946e0ae8c2c97df9b2"
+      }
     },
     {
       "name": "Kamino Lend SDK",
@@ -1685,7 +1753,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 617,
+        "manifests": 0,
+        "sha256": "d28536fe8ac5bba7edb3bd1957a7638afee91a53bc645c3dd257e8680db55898"
+      }
     },
     {
       "name": "Raydium SDK V2",
@@ -1758,7 +1831,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -1775,7 +1847,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 130,
+        "manifests": 0,
+        "sha256": "8b1cf824eb452282815a27b225be4c32e5338e078317b9c7d0724f4c8d5b3655"
+      }
     },
     {
       "name": "Solana Web3.js",
@@ -1849,7 +1926,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -1869,7 +1945,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 92,
+        "manifests": 0,
+        "sha256": "a40c2d4aac6e78fc6358f7a3cb947bac6f5e3bd760755e44747d437bfbc0d03b"
+      }
     },
     {
       "name": "Surfpool",
@@ -1943,7 +2024,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -1957,7 +2037,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 109,
+        "manifests": 0,
+        "sha256": "983c3f871c66fcaa612b3f3c75aef63c3cf7b39d379971cec0c06d0d0b14f376"
+      }
     },
     {
       "name": "Solayer CLI & SDK",
@@ -2030,7 +2115,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -2050,7 +2134,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 31,
+        "manifests": 0,
+        "sha256": "9db02b0b2d93d3406b5af26eb14f9401f663676b44fd2e9c22322351a54ef2f1"
+      }
     },
     {
       "name": "Streamflow SDK",
@@ -2124,7 +2213,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -2140,7 +2228,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 88,
+        "manifests": 0,
+        "sha256": "5891bb496bb9fd0caac7dcffa66c065e7f5d4d103477906b15eb2d46e60978cf"
+      }
     },
     {
       "name": "Drift Protocol v2",
@@ -2214,7 +2307,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -2230,7 +2322,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 357,
+        "manifests": 0,
+        "sha256": "3fcd36240e90b30f9b93dddf2c30c4a1e1c686ab726d40264185a5ad1be4504d"
+      }
     },
     {
       "name": "Mango v4",
@@ -2297,7 +2394,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -2310,7 +2406,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 304,
+        "manifests": 0,
+        "sha256": "26942632f6e4ee0ed210e570d1af76c166c297841e3be82ec3b05f117c7d0464"
+      }
     },
     {
       "name": "Light Protocol",
@@ -2377,7 +2478,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -2394,7 +2494,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 1607,
+        "manifests": 0,
+        "sha256": "dc9d7f23a570303d5ab3361036be3e096601e6af91cd84b2d334e747272c0928"
+      }
     },
     {
       "name": "Meteora DLMM SDK",
@@ -2474,7 +2579,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 128,
+        "manifests": 0,
+        "sha256": "11782bafbdbd8dfd0e8a69e5d38785103d7c1d3f2703c32eac2712b4e1a0f632"
+      }
     },
     {
       "name": "OpenBook v2",
@@ -2541,7 +2651,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -2555,7 +2664,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 97,
+        "manifests": 0,
+        "sha256": "3127d94f8226218c239c550f83ba5ce7fc911ca479e01db57a2f66a8f5ad8d34"
+      }
     },
     {
       "name": "Anchor Framework",
@@ -2622,7 +2736,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -2635,7 +2748,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 388,
+        "manifests": 0,
+        "sha256": "70b73073e46a3e6508bc6aa26df7e7fe7129f269e2692fe9588693662907f191"
+      }
     },
     {
       "name": "ORE Protocol",
@@ -2706,7 +2824,12 @@
           "price",
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 29,
+        "manifests": 0,
+        "sha256": "e900358de5921662867fdf8ffae1112305ed7f861dc688897b215ed5f5012174"
+      }
     },
     {
       "name": "Kora Relayer",
@@ -2785,7 +2908,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 149,
+        "manifests": 0,
+        "sha256": "7d31178dc18c553cadb7a84aed84c1d0237ae3c3060794879a501c099ec002a6"
+      }
     },
     {
       "name": "Solana Pay",
@@ -2852,7 +2980,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "estimate"
         ],
@@ -2862,7 +2989,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 378,
+        "manifests": 0,
+        "sha256": "1c2a9a4a2250ecd8476265c87126010acc1cc7f1605eb1064d8f9d330acd954f"
+      }
     },
     {
       "name": "SPL Token-2022",
@@ -2941,7 +3073,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 319,
+        "manifests": 0,
+        "sha256": "7c9a63b5e02920186399cd35847f111fd03d7cc8f839148a884d9842729df816"
+      }
     },
     {
       "name": "Save / Solend Program",
@@ -3018,7 +3155,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 24,
+        "manifests": 0,
+        "sha256": "7450a06a1e60bbf8a63ea9192985fcc29a214841904cade38ec0f87156e335c3"
+      }
     },
     {
       "name": "Squads v4",
@@ -3096,7 +3238,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 162,
+        "manifests": 0,
+        "sha256": "86fbb12d80a63805fe40d465250a10cb2a24eb581caca8f9686211d3f58e3290"
+      }
     },
     {
       "name": "Manifest CLOB",
@@ -3156,14 +3303,18 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 255,
+        "manifests": 0,
+        "sha256": "823a3a4b68b96367693fd6a91dcd3de6bb26c6c291c93aeeeffcbf0357308b3b"
+      }
     },
     {
       "name": "Firedancer Validator",
@@ -3227,7 +3378,12 @@
           "expiry",
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 1447,
+        "manifests": 0,
+        "sha256": "412d10ccedf85f94a099b97103362c5d421ad040fa37993c73a8a5f1da274ca3"
+      }
     },
     {
       "name": "Helius LaserStream SDK",
@@ -3290,7 +3446,12 @@
         [
           "expiry"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 16,
+        "manifests": 0,
+        "sha256": "5b11c9915f5ce71fb0b4e63c265aed24e28657e62c0ab7ee991c922ca530b42f"
+      }
     },
     {
       "name": "Sanctum Infinity (S)",
@@ -3353,7 +3514,12 @@
         [
           "estimate"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 313,
+        "manifests": 0,
+        "sha256": "396983be7cf018dd8f3b5eea93a7add6e0f25666921ca1b1fc6e4c661a5ea6e0"
+      }
     },
     {
       "name": "Jito Restaking",
@@ -3419,7 +3585,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 333,
+        "manifests": 0,
+        "sha256": "a07e2be424e597a95ebff36def1cdea931144babf83f47647ae52cb94b6265da"
+      }
     },
     {
       "name": "Jito TS SDK",
@@ -3482,7 +3653,12 @@
         [
           "bundle"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 16,
+        "manifests": 0,
+        "sha256": "5f315eeeaf0e7de9322a78ac3be792c861e6fe17da00a60e4e7eb0ddf1ca2247"
+      }
     },
     {
       "name": "Kamino Liquidity SDK",
@@ -3548,7 +3724,12 @@
         [
           "price"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 387,
+        "manifests": 0,
+        "sha256": "5215aef15f0a990d1172d50c31fb82ffdc4c7975156a11e9fffcc02f09b79571"
+      }
     },
     {
       "name": "MagicBlock Ephemeral Rollups",
@@ -3608,7 +3789,6 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "expiry"
         ],
@@ -3619,7 +3799,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 249,
+        "manifests": 0,
+        "sha256": "619551abb52bc900fde3ac25c457eadc64a9504cb66ddcc495e510cfabfd1324"
+      }
     },
     {
       "name": "Raydium CLMM",
@@ -3682,7 +3867,12 @@
         [
           "limit"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 77,
+        "manifests": 0,
+        "sha256": "9bce556249a1b3602de59d927160a310091d1815dafab4f851b5548a24e81df1"
+      }
     },
     {
       "name": "Yellowstone gRPC",
@@ -3745,7 +3935,12 @@
         [
           "expiry"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 104,
+        "manifests": 0,
+        "sha256": "cb6599d6e277ffe2b0046e160e91842d1549a32b679c0abac01379cca1ea8ce8"
+      }
     },
     {
       "name": "Mollusk SVM",
@@ -3797,7 +3992,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 53,
+        "manifests": 0,
+        "sha256": "d2c8d08f5f8029ba1cbe6b2f96cb1f6e8db812801857a9826db64e2d1d24fb72"
+      }
     },
     {
       "name": "Pinocchio",
@@ -3849,7 +4049,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 162,
+        "manifests": 0,
+        "sha256": "c05c501e85ce165e01b0e1db0ec9dabc2e43d40c208326d3982a2fe4f0139932"
+      }
     },
     {
       "name": "Anza Solana SDK",
@@ -3901,7 +4106,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 309,
+        "manifests": 0,
+        "sha256": "f4848354af9793b8b0f311aa2f6fd4b7444319de86ceb6a1d7dd6180a718cf58"
+      }
     },
     {
       "name": "Solana Wallet Adapter",
@@ -3957,7 +4167,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 124,
+        "manifests": 0,
+        "sha256": "fca26fd38850a9fcb9f2c37891b721b48de7a5ec90da73ff85918f7b78e26933"
+      }
     },
     {
       "name": "Solana Wallet Standard",
@@ -4010,11 +4225,15 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 33,
+        "manifests": 0,
+        "sha256": "628c309db08fc6e92da2b75cee1ee8abbaab96c040d70482c231b65b3b03e15f"
+      }
     },
     {
       "name": "Circle CCTP Solana",
@@ -4066,7 +4285,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 115,
+        "manifests": 0,
+        "sha256": "be0b38de90ac0ae483d267222f8d4a3c92b80a6381c34a3b97035acb1d7d9949"
+      }
     },
     {
       "name": "Codama IDL",
@@ -4118,7 +4342,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 370,
+        "manifests": 0,
+        "sha256": "869dcaca00b4d67535cbfdd962bc61987b8a69733f36b8aad539a4755adde128"
+      }
     },
     {
       "name": "deBridge Solana SDK",
@@ -4170,7 +4399,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 13,
+        "manifests": 0,
+        "sha256": "54340aa522ab1e20179713fc6f0035ca7814164dda932916cfb9c43d42718680"
+      }
     },
     {
       "name": "Phoenix SDK",
@@ -4222,7 +4456,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 91,
+        "manifests": 0,
+        "sha256": "2bbe2c0a4729ba4f07c31cde7e7cca875d4944ca8c88e32448ed57e55bbd2ea6"
+      }
     },
     {
       "name": "Phoenix v1 CLOB",
@@ -4274,7 +4513,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 44,
+        "manifests": 0,
+        "sha256": "02117d6d1f0eceb736b8d68a76a00a6a0373523b17a94ba54946371f65e0f084"
+      }
     },
     {
       "name": "Jupiter Quote API SDK",
@@ -4326,7 +4570,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 1,
+        "manifests": 0,
+        "sha256": "76024c5982c4f9a945b36d52972ed4122757b460731f9e547ea9ff90d806c79c"
+      }
     },
     {
       "name": "LayerZero v2",
@@ -4378,7 +4627,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 254,
+        "manifests": 0,
+        "sha256": "ebe3cbc0bfdb28fa45dee3d59cb3e243a9f1998da42321ced86c826d708e0bb7"
+      }
     },
     {
       "name": "Ledger Solana App",
@@ -4430,7 +4684,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 162,
+        "manifests": 0,
+        "sha256": "b45d1fc984dd859b0888582ea36adbbe435a8be2725b649f80cff545f54b0995"
+      }
     },
     {
       "name": "LiteSVM",
@@ -4486,7 +4745,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 72,
+        "manifests": 0,
+        "sha256": "8acc63f415a815b9e7541a1402776fd997c332c04bb2bca1f2cd4f5c3a01636c"
+      }
     },
     {
       "name": "Marinade TS SDK",
@@ -4538,7 +4802,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 33,
+        "manifests": 0,
+        "sha256": "e49aa6aa88a23c04df31b9fbe65b6c54329566e947d0e1117f59a4035b5798c9"
+      }
     },
     {
       "name": "Metaplex Bubblegum (cNFTs)",
@@ -4590,7 +4859,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 86,
+        "manifests": 0,
+        "sha256": "ff4b71b123831331119adc5d549ba51a64c2e6130d36a3d5d01fef5af3e85b16"
+      }
     },
     {
       "name": "Metaplex Core",
@@ -4642,7 +4916,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 171,
+        "manifests": 0,
+        "sha256": "a80962c47098a908bfba2a5f67188fb6684f1e51a4cc1446219529a82c0739b3"
+      }
     },
     {
       "name": "Metaplex Token Metadata",
@@ -4694,7 +4973,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 155,
+        "manifests": 0,
+        "sha256": "45da3aba3a5f2697849dc71f4062c37df04da850ce1d73b6d7eca13d8989ce6b"
+      }
     },
     {
       "name": "Metaplex Umi",
@@ -4747,11 +5031,15 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 211,
+        "manifests": 0,
+        "sha256": "78458e0cd2b83411bd3aaec794adc7ada3597dc4d6ad37a852fa5659f053fb9e"
+      }
     },
     {
       "name": "Meteora DAMM v2 SDK",
@@ -4803,7 +5091,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 35,
+        "manifests": 0,
+        "sha256": "a73313d1cd7cf11f1218c0bfdf2ea38f8dae810c17469d65ba35923a620fde89"
+      }
     },
     {
       "name": "Raydium CP Swap",
@@ -4855,7 +5148,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 48,
+        "manifests": 0,
+        "sha256": "17760db149ebd216a78935783d7168d046ea427287b3a7d1021861470ed73bdf"
+      }
     },
     {
       "name": "Steel Framework",
@@ -4907,7 +5205,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 24,
+        "manifests": 0,
+        "sha256": "6cedb5a42cdcc991669a48abfe137833aa9668abe76a4c20d4a5d5902dcbc22d"
+      }
     },
     {
       "name": "Carbon Indexer",
@@ -4959,7 +5262,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 12055,
+        "manifests": 0,
+        "sha256": "a35a964589f85d6728ba56b6cb2c69da05445cda27d70580d2a5aee8ea176c94"
+      }
     },
     {
       "name": "Solana Attestation Service",
@@ -5011,7 +5319,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 35,
+        "manifests": 0,
+        "sha256": "d41a9c6e7b8cce092ea77d6fb976ee4abe48f56b0dfd2fd478b53cf41d477505"
+      }
     },
     {
       "name": "Solana Mobile Wallet Adapter",
@@ -5067,7 +5380,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 79,
+        "manifests": 0,
+        "sha256": "dda378190f5bddc4ba1c797ff887c1b4c826ec10c79e2f326be02ca051ac043a"
+      }
     },
     {
       "name": "SPL Associated Token Account",
@@ -5119,7 +5437,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 24,
+        "manifests": 0,
+        "sha256": "6963fdcc22f819bcf4d28a8d6c725a57f9080180a7534f3dcfa06a6efe6dfca7"
+      }
     },
     {
       "name": "PQ Key Registry Program",
@@ -5175,7 +5498,12 @@
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 28,
+        "manifests": 0,
+        "sha256": "1292a6a26f7e24dda36091a66b9293d0b6a03b825815666a568cca0c54ae433d"
+      }
     },
     {
       "name": "SPL Stake Program",
@@ -5227,7 +5555,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 24,
+        "manifests": 0,
+        "sha256": "aa33a360d46c39363ed17aebeb8cf8094339d0fb5216c9c2aa774ba51f60a17e"
+      }
     },
     {
       "name": "SPL Token",
@@ -5279,7 +5612,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 72,
+        "manifests": 0,
+        "sha256": "effa757272d4d8104fa81be44d8404a5b0846f7ac50369891ea40c224972141b"
+      }
     },
     {
       "name": "Yellowstone Vixen (Shipstern)",
@@ -5331,7 +5669,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 114,
+        "manifests": 0,
+        "sha256": "e93ff6747c773c1ca85490b56e5b66d1a8cdcbafcf8af1e3cf3b15f560ac374f"
+      }
     },
     {
       "name": "Solflare Wallet SDK",
@@ -5383,7 +5726,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 8,
+        "manifests": 0,
+        "sha256": "5e1e409cb15ca0eeabb25feab26881708f614307aec906256e1decf048e7e63f"
+      }
     },
     {
       "name": "Tensor Marketplace",
@@ -5435,7 +5783,12 @@
           "evidence": []
         }
       },
-      "scanner_inputs": []
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 70,
+        "manifests": 0,
+        "sha256": "48ca8806c18bea9a38b173348b46d756e808bd69877aee3fed75eabaca0e47d9"
+      }
     },
     {
       "name": "Turnkey SDK",
@@ -5488,11 +5841,15 @@
         }
       },
       "scanner_inputs": [
-        [],
         [
           "send"
         ]
-      ]
+      ],
+      "source_check": {
+        "files": 310,
+        "manifests": 0,
+        "sha256": "ace8d0d17b434bdee27ac62328df06b393a5b72e9511cd784aaa5c64bdf6ac0f"
+      }
     }
   ],
   "open_prs": [

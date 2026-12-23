@@ -9,6 +9,7 @@ from unittest.mock import patch
 import audit
 import constellation
 from verification import check as verifier
+from verification.source import extractor, verify_sources
 from scripts.refresh_prs import write_snapshot
 
 
@@ -43,7 +44,9 @@ const tx = new TransactionMessage().setTransactionMessageFeePayerSigner(owner);
             "language": "TypeScript",
             "html_url": "https://github.com/example/scoreboard",
         }
-        return audit.analyze_checkout(item, root, meta, "a" * 40)
+        row = audit.analyze_checkout(item, root, meta, "a" * 40)
+        row["source_check"] = verify_sources(extractor(), root, "scoreboard", row)
+        return row
 
     def _constellation_row(self):
         root = self._fixture_root(
@@ -68,6 +71,7 @@ await getSignatureStatuses([signature]);
                 "short_sha": "b" * 8,
             }
         )
+        row["source_check"] = verify_sources(extractor(), root, "constellation", row)
         return row
 
     @staticmethod
@@ -118,6 +122,7 @@ await getSignatureStatuses([signature]);
                 "short_sha": "c" * 8,
             }
         )
+        row["source_check"] = verify_sources(extractor(), root, "constellation", row)
         self.assertEqual(row["checks"]["fee_efficiency"]["points"], 10)
         row["checks"]["fee_efficiency"].update({"status": "PASS", "points": 20})
         row["score"] += 10
@@ -126,6 +131,12 @@ await getSignatureStatuses([signature]);
             verifier.verify_snapshot(
                 "constellation", self._snapshot(row, "constellation")
             )
+
+    def test_source_receipt_required(self):
+        snapshot = self._snapshot(self._scoreboard_row(), "scoreboard")
+        del snapshot["repos"][0]["source_check"]
+        with self.assertRaisesRegex(ValueError, "Missing source check"):
+            verifier.verify_snapshot("scoreboard", snapshot)
 
     def test_requires_scanner_inputs_on_every_row(self):
         snapshot = self._snapshot(self._scoreboard_row(), "scoreboard")
