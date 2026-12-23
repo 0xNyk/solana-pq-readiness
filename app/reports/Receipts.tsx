@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import { findReport } from "../../lib/reports";
 
 // SIMD-0772 splits one ML-DSA-44 signature across three chunks.
@@ -194,7 +195,7 @@ export default function Receipts() {
             <small>Theorems proved, sorry count in the bench repo</small>
           </div>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -308,7 +309,7 @@ export default function Receipts() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Bench repo{" "}
           <a
@@ -399,7 +400,7 @@ export default function Receipts() {
             <small>Theorems proved, sorry count in the bench repo</small>
           </div>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -465,7 +466,7 @@ export default function Receipts() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Bench repo{" "}
           <a
@@ -552,7 +553,7 @@ export default function Receipts() {
             <small>Theorems proved, sorry count in the bench repo</small>
           </div>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -696,7 +697,7 @@ export default function Receipts() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Bench repo{" "}
           <a
@@ -774,7 +775,7 @@ export default function Receipts() {
             </small>
           </div>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -874,7 +875,7 @@ export default function Receipts() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Bench repo{" "}
           <a
@@ -961,7 +962,7 @@ export default function Receipts() {
             <small>About 96.6 us/verify across 9 verifies</small>
           </div>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -1048,7 +1049,7 @@ export default function Receipts() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Verifier repo{" "}
           <a

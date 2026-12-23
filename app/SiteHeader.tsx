@@ -7,7 +7,7 @@ import constellation from "../data/constellation.json";
 import SectionMenu from "./SectionMenu";
 import styles from "./SiteHeader.module.css";
 
-type Page = IndexKind | "report" | "demo" | ReportPath;
+type Page = "missing" | IndexKind | "report" | "demo" | ReportPath;
 const reports = Object.entries(reportPages);
 const pages = {
   "More pages": {
@@ -70,7 +70,13 @@ const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
     },
   };
 
-export default function SiteHeader({ page }: { page: Page }) {
+export default function SiteHeader({
+  page,
+  hasConstellation = false,
+}: {
+  page: Page;
+  hasConstellation?: boolean;
+}) {
   return (
     <header className={styles.header}>
       <a href="#content" className={styles.skip}>
@@ -117,11 +123,15 @@ export default function SiteHeader({ page }: { page: Page }) {
             ([title, links]) => (
               <div key={title}>
                 <b>{title}</b>
-                {Object.entries(links).map(([label, href]) => (
-                  <a key={href} href={href}>
-                    {label}
-                  </a>
-                ))}
+                {Object.entries(links)
+                  .filter(
+                    ([, href]) => href !== "#constellation" || hasConstellation,
+                  )
+                  .map(([label, href]) => (
+                    <a key={href} href={href}>
+                      {label}
+                    </a>
+                  ))}
               </div>
             ),
           )}

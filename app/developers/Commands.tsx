@@ -3,28 +3,7 @@ import { useEffect, useState } from "react";
 import { reportPath } from "../../lib/site";
 import styles from "./guide.module.css";
 
-function Command({ text }: { text: string }) {
-  const [state, setState] = useState("Copy");
-  return (
-    <div className={styles.command}>
-      <code>{text}</code>
-      <button
-        type="button"
-        aria-live="polite"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            setState("Copied");
-          } catch {
-            setState("Select text");
-          }
-        }}
-      >
-        {state}
-      </button>
-    </div>
-  );
-}
+import Command from "../CopyCommand";
 
 export default function Commands({
   repos,

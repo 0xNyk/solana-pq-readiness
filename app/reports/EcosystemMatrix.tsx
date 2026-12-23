@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 const crossChainRows = [
   {
     network: "Solana",
@@ -183,7 +184,7 @@ export function CrossChain() {
           <small>PQ Orbit, chosen on Dec 22</small>
         </div>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table className="replay-table bench-table">
           <thead>
             <tr>
@@ -218,7 +219,7 @@ export function CrossChain() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </section>
   );
 }
@@ -243,7 +244,7 @@ export function WalletCustody() {
           </p>
         </div>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table className="replay-table bench-table">
           <thead>
             <tr>
@@ -278,7 +279,7 @@ export function WalletCustody() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </section>
   );
 }

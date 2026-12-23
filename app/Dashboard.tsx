@@ -4,12 +4,24 @@ import {
   csv,
   runtimeLabels,
   constellationChecks,
+  checks,
   type IndexKind,
   type Summary,
 } from "../lib/audit";
 import { Badge } from "./Evidence";
 import RepositoryRow from "./RepositoryRow";
 import Icon from "./Icon";
+
+const pqChecks = checks.map((check, index) => ({
+  key: check.key,
+  column: [
+    "Off-curve ATA",
+    "8 KiB wire cap",
+    "PQ crypto",
+    "TxV2 config",
+    "SDK / Kit",
+  ][index],
+}));
 
 function download(rows: Summary[], kind: IndexKind) {
   const link = document.createElement("a");
@@ -40,7 +52,8 @@ export default function Dashboard({
   const [signal, setSignal] = useState("");
   const [coverage, setCoverage] = useState("");
   const [sort, setSort] = useState(initialSort);
-  const signalIndex = constellationChecks.findIndex((c) => c.key === signal);
+  const columns = isCon ? constellationChecks : pqChecks;
+  const signalIndex = columns.findIndex((c) => c.key === signal);
   const query = search.trim().toLowerCase();
   const visible = rows
     .filter(
@@ -146,38 +159,55 @@ export default function Dashboard({
         <div className="legend flex" id="legend">
           <span id="legend-summary" role="status">
             Showing {visible.length} of {rows.length} audited repositories
+            <span className="assistive">
+              {[
+                category,
+                runtimeLabels[runtime],
+                columns[signalIndex]?.column,
+                signal &&
+                  (coverage ||
+                    (isCon ? "partial or unobserved" : "partial or failed")),
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </span>
           </span>
-          {isCon ? (
-            <>
-              <select
-                aria-label="Constellation check"
-                value={signal}
-                onChange={(e) => {
-                  setSignal(e.target.value);
-                  setCoverage("");
-                }}
-              >
-                <option value="">All checks</option>
-                {constellationChecks.map((c) => (
-                  <option key={c.key} value={c.key}>
-                    {c.column}
-                  </option>
-                ))}
-              </select>
-              {signal && (
-                <select
-                  aria-label="Evidence level"
-                  value={coverage}
-                  onChange={(e) => setCoverage(e.target.value)}
-                >
-                  <option value="">Partial or unobserved</option>
-                  <option value="UNOBSERVED">Unobserved</option>
-                  <option value="PARTIAL">Partial</option>
-                  <option value="PASS">Full match</option>
-                </select>
+          <select
+            aria-label={isCon ? "Constellation check" : "PQ source check"}
+            value={signal}
+            onChange={(e) => {
+              setSignal(e.target.value);
+              setCoverage("");
+            }}
+          >
+            <option value="">
+              {isCon ? "All checks" : "All source checks"}
+            </option>
+            {columns.map((c) => (
+              <option key={c.key} value={c.key}>
+                {c.column}
+              </option>
+            ))}
+          </select>
+          {signal && (
+            <select
+              aria-label="Evidence level"
+              value={coverage}
+              onChange={(e) => setCoverage(e.target.value)}
+            >
+              <option value="">
+                {isCon ? "Partial or unobserved" : "Partial or failed"}
+              </option>
+              {isCon ? (
+                <option value="UNOBSERVED">Unobserved</option>
+              ) : (
+                <option value="FAIL">Failed</option>
               )}
-            </>
-          ) : (
+              <option value="PARTIAL">Partial</option>
+              <option value="PASS">Full match</option>
+            </select>
+          )}
+          {!isCon && (
             <select
               aria-label="V2 runtime status"
               value={runtime}
@@ -214,22 +244,18 @@ export default function Dashboard({
           Skip repository results
         </a>
         <div className="table" role="region" aria-label="Audited repositories">
-          <div className="grid head" aria-hidden="true">
-            <span>Repository</span>
-            {isCon ? (
-              constellationChecks.map((c) => (
-                <span key={c.key}>{c.column}</span>
-              ))
-            ) : (
-              <>
-                {" "}
-                <span>Off-curve ATA</span>
-                <span>8 KB wire cap</span>
-                <span>PQ crypto</span>
-                <span>TxV2 config</span>
-                <span>SDK / Kit</span>
-              </>
-            )}
+          <div className="grid head">
+            <span className="head-label">
+              <span>Repository</span>
+              <a href="#repositories" aria-label="Back to repository filters">
+                Filters ↑
+              </a>
+            </span>
+            {columns.map((c) => (
+              <span key={c.key} data-filtered={c.key === signal}>
+                {c.column}
+              </span>
+            ))}
             <span>Score</span>
             <span aria-hidden="true" />
           </div>
@@ -238,7 +264,8 @@ export default function Dashboard({
               visible.map((row) => <RepositoryRow key={row.repo} row={row} />)
             ) : (
               <div className="details">
-                No matching repositories. Try a different name or category.
+                No matching repositories. Change your search or reset the
+                filters to see all {rows.length} repositories.
               </div>
             )}
           </div>

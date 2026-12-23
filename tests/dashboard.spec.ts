@@ -445,6 +445,10 @@ test.describe("readiness dashboard", () => {
     await page.locator("#sort").focus();
     await page.keyboard.press("Tab");
     await expect(
+      page.getByRole("combobox", { name: "PQ source check" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(
       page.getByRole("combobox", { name: "V2 runtime status" }),
     ).toBeFocused();
     await page.keyboard.press("Tab");

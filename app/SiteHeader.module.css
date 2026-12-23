@@ -2,13 +2,10 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #070808;
+  background: var(--canvas);
   color: #f6f6f6;
-  border-bottom: 1px solid #252525;
-  font:
-    14px Arial,
-    Helvetica,
-    sans-serif;
+  border-bottom: 1px solid #283039;
+  font: 14px var(--ui-font);
 }
 .inner {
   width: min(91%, 1280px);
@@ -66,7 +63,7 @@
 }
 .pages {
   display: flex;
-  gap: 20px;
+  gap: 16px;
 }
 .pages a[aria-current] {
   color: #66efbf;

@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import { source } from "../../lib/site";
 import finalized from "../../replay/edgenet-finalized.json";
 import edgenet from "../../replay/edgenet-shapes.json";
@@ -214,7 +215,9 @@ export default function Replay() {
                 <div
                   key={key}
                   className="qd-bar-row"
-                  style={{ gridTemplateColumns: "150px minmax(0, 1fr) 62px" }}
+                  style={{
+                    gridTemplateColumns: "min(46%, 150px) minmax(0, 1fr) 62px",
+                  }}
                 >
                   <span className="qd-bar-label">
                     {fmt(cap)} B · {label}
@@ -255,7 +258,7 @@ export default function Replay() {
             Every wallet uses ML-DSA-44 · 95% intervals in parentheses
           </span>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table
             className="replay-table"
             aria-label="Modeled transaction sizes by program"
@@ -302,7 +305,7 @@ export default function Replay() {
               })}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="replay-footnote">
           Programs with fewer than {MIN_SAMPLE} sampled transactions show counts
           only. A transaction counts for every program it lists. One fee payer
@@ -383,7 +386,7 @@ export default function Replay() {
             {finalized.transaction}
           </code>
         </p>
-        <p className="replay-footnote">
+        <p className="replay-footnote replay-files">
           {[
             "blocks.py",
             "blocks.json",

@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import { source } from "../../lib/site";
 import matrix from "../../compat/matrix.json";
 
@@ -41,7 +42,7 @@ function Matrix({ label, table }: { label: string; table: Table }) {
       <div className="replay-block-head">
         <h3>{label}</h3>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table
           className={
             "replay-table code-matrix" +
@@ -86,7 +87,7 @@ function Matrix({ label, table }: { label: string; table: Table }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </div>
   );
 }

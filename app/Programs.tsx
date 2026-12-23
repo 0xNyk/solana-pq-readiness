@@ -1,4 +1,6 @@
 "use client";
+import TableScroll from "./TableScroll";
+
 import { useState } from "react";
 import { programs } from "../public/mainnet-exposure.json";
 const labels: Record<string, string> = {
@@ -60,7 +62,14 @@ export default function Programs({ children }: { children: React.ReactNode }) {
           ))}
         </div>
       </div>
-      <div className="replay-table-wrap">
+      <p className="program-count" role="status">
+        {
+          programs.filter((p) => scope === "ALL" || p.classification === scope)
+            .length
+        }{" "}
+        of {programs.length} programs · {labels[scope]}
+      </p>
+      <TableScroll>
         <table
           className="replay-table exposure-table"
           id="exposure-programs-table"
@@ -108,7 +117,7 @@ export default function Programs({ children }: { children: React.ReactNode }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </>
   );
 }

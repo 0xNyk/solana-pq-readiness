@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import {
   confidential_tokens,
   features,
@@ -100,7 +101,7 @@ export default function BeyondSignatures() {
           Download the data
         </a>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table
           className="replay-table beyond-table"
           aria-label="Quantum risks beyond wallet signatures"
@@ -142,7 +143,7 @@ export default function BeyondSignatures() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="replay-footnote">
         We searched every merged Solana proposal on December 23, 2026. Only
         SIMD-0759 adds post-quantum signatures, and only to transactions.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const RATUM_SITE_URL = "https://ratum.xyz";
 const RATUM_FEED_URL = "https://ratum.xyz/index.json";
@@ -163,7 +163,10 @@ type FeedState =
 export default function RatumFeed() {
   const [state, setState] = useState<FeedState>({ status: "loading" });
 
+  const pending = useRef<AbortController | null>(null);
   const loadFeed = useCallback(async (bypassCache = false) => {
+    pending.current?.abort();
+    pending.current = null;
     if (!bypassCache) {
       const cached = readCachedFeed();
       if (cached) {
@@ -174,6 +177,7 @@ export default function RatumFeed() {
 
     setState({ status: "loading" });
     const controller = new AbortController();
+    pending.current = controller;
     const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
     try {
@@ -185,17 +189,23 @@ export default function RatumFeed() {
       const json: unknown = await res.json();
       const parsed = parseRatumPayload(json);
       if (!parsed) throw new Error("Invalid Ratum index schema");
+      if (pending.current !== controller) return;
       writeCachedFeed(parsed);
       setState({ status: "ready", data: parsed });
     } catch {
-      setState({ status: "unavailable" });
+      if (pending.current === controller) setState({ status: "unavailable" });
     } finally {
+      if (pending.current === controller) pending.current = null;
       window.clearTimeout(timer);
     }
   }, []);
 
   useEffect(() => {
     void loadFeed(false);
+    return () => {
+      pending.current?.abort();
+      pending.current = null;
+    };
   }, [loadFeed]);
 
   const data = state.status === "ready" ? state.data : null;

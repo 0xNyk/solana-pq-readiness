@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import { source } from "../../lib/site";
 import invalid from "../../compat/invalid.json";
 import results from "../../compat/results.json";
@@ -84,7 +85,7 @@ export default function InvalidTests() {
           Transactions
         </a>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table
           className="replay-table code-matrix"
           aria-label="Invalid transactions refused by each SDK"
@@ -134,7 +135,7 @@ export default function InvalidTests() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="replay-footnote">
         These transactions cannot land on Edgenet today, so an SDK that lets one
         through only delays the error. Misreading one matters more: when an

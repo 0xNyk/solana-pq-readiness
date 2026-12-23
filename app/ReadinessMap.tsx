@@ -29,7 +29,8 @@ const labels: Record<string, string> = {
 
 export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
-  const [index, setIndex] = useState(0);
+  const [selection, setIndex] = useState(0);
+  const index = Math.min(selection, rows.length - 1);
   if (!rows.length) return null;
   const { kind } = rows[0];
   const isCon = kind === "constellation";
@@ -59,7 +60,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const description = selected.name + " " + value;
   const last = rows.length - 1;
   const step = (direction: number) =>
-    setIndex((i) => Math.max(0, Math.min(last, i + direction)));
+    setIndex((i) => Math.max(0, Math.min(last, Math.min(last, i) + direction)));
 
   // Touch browsers can redirect clicks to a neighboring slanted strip.
   // Hit-test the original pointer coordinates before the synthetic click.
@@ -190,12 +191,9 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
           <a
             href={reportPath(selected.repo) + (isCon ? "#constellation" : "")}
             data-state={states[index]}
-            aria-label={description + ", view report"}
-            aria-live="polite"
-            aria-atomic="true"
+            title={"View report for " + selected.name}
           >
-            <b>{selected.name}</b>
-            <span>{value}</span>
+            <b>{selected.name}</b> <span>{value}</span>
             <Icon path="M6 18 18 6M6 6h12v12" size={15} />
           </a>
         </div>

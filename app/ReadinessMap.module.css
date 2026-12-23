@@ -7,6 +7,7 @@
 }
 
 .intro h1 {
+  text-wrap: balance;
   font-size: clamp(36px, 3.45vw, 52px);
 }
 
@@ -281,5 +282,17 @@
 @media (prefers-reduced-motion: reduce) {
   .band > span::before {
     transition: none;
+  }
+}
+@media (max-width: 440px) {
+  .key dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .key select {
+    font-size: 16px;
+    width: 180px;
+    max-width: 70%;
   }
 }

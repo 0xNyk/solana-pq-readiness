@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import { source } from "../../lib/site";
 import providers from "../../compat/providers/providers.json";
 import wires from "../../compat/wires.json";
@@ -73,7 +74,7 @@ export default function ProviderTests() {
           Run the tests
         </a>
       </div>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table
           className="replay-table code-matrix"
           aria-label="V1 and V2 support in provider SDKs"
@@ -114,7 +115,7 @@ export default function ProviderTests() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="replay-footnote">
         “Reads” means the library can read V1 but cannot write it. We ran the
         installed library, not the features each SDK builds on top. An app that

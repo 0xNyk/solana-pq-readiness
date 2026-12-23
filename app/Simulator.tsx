@@ -253,6 +253,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
       await navigator.clipboard.writeText(snippet);
       setCopyStatus("copied");
     } catch {
+      const previous = document.activeElement;
       const textarea = document.createElement("textarea");
       textarea.value = snippet;
       textarea.style.position = "fixed";
@@ -265,6 +266,8 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
         setCopyStatus("failed");
       } finally {
         textarea.remove();
+        if (previous instanceof HTMLElement)
+          previous.focus({ preventScroll: true });
       }
     }
     window.setTimeout(() => setCopyStatus("idle"), 1_600);
@@ -443,6 +446,17 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
 
       <div className="sim-grid">
         <div className="sim-controls">
+          <a className="sim-mobile-size" href="#sim-result">
+            <strong>{formatBytes(calculation.wireBytes)}</strong>
+            <span>
+              {calculation.wireBytes > TX_V2_CAP ? "12 KiB model" : "8 KiB"} ·{" "}
+              {margin(
+                calculation.wireBytes > TX_V2_CAP ? TARGET : TX_V2_CAP,
+                calculation.wireBytes,
+              )}{" "}
+              ↓
+            </span>
+          </a>
           <div className="sim-sliders">
             {fields.map((field) => {
               const labelValue =
@@ -501,7 +515,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
           </div>
         </div>
 
-        <div className="sim-output">
+        <div className="sim-output" id="sim-result" tabIndex={-1}>
           <div className="sim-readout">
             <div>
               <div className="sim-readout-label">Estimated Wire Size</div>
@@ -583,6 +597,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
               <button
                 type="button"
                 id="sim-copy-btn"
+                aria-live="polite"
                 className={`sim-copy-btn${copyStatus === "copied" ? " is-copied" : ""}`}
                 onClick={copySnippet}
               >
@@ -593,7 +608,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
                     : "Copy"}
               </button>
             </div>
-            <pre>
+            <pre tabIndex={0} aria-label="Kit example" role="group">
               <code id="sim-snippet">{snippet}</code>
             </pre>
           </div>

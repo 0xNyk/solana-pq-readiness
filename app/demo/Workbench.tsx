@@ -80,9 +80,17 @@ export default function Workbench() {
           <button id="btn-keygen" disabled={busy} onClick={create}>
             {busy && !session
               ? "Generating wallet…"
-              : "Generate ML-DSA-44 Wallet"}
+              : session
+                ? "Generate a new wallet"
+                : "Generate ML-DSA-44 Wallet"}
           </button>
         </div>
+        {session && (
+          <p className="wallet-note">
+            Generating another wallet clears the current signatures and
+            transaction.
+          </p>
+        )}
         <div className="kv">
           <div className="k">Solana Address</div>
           <div className="v" id="pq-address">
@@ -234,7 +242,7 @@ export default function Workbench() {
           {transaction?.status ??
             (session ? "Ready to build." : "Generate a wallet first.")}
         </Status>
-        <div className="bar" id="tx-bar">
+        <div className="bar" id="tx-bar" aria-hidden="true">
           {transaction?.segments.map(
             ([key, size, label]) =>
               size > 0 && (
@@ -249,7 +257,20 @@ export default function Workbench() {
               ),
           )}
         </div>
-        <table>
+        {transaction && (
+          <ul className="wire-key">
+            {transaction.segments.map(
+              ([key, size, label]) =>
+                size > 0 && (
+                  <li key={key}>
+                    <i aria-hidden="true" className={"seg-" + key} />
+                    {label} {size.toLocaleString("en-US")} B
+                  </li>
+                ),
+            )}
+          </ul>
+        )}
+        <table aria-label="Transaction byte breakdown">
           <thead>
             <tr>
               <th>Section</th>

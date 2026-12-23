@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import profile from "../../compat/boundaries.json";
 import { source } from "../../lib/site";
 
@@ -31,7 +32,7 @@ export default function WireBoundaries() {
         ML-DSA-44 transaction one byte below, at or one byte above a size limit.
         The second row for each build uses three signers.
       </p>
-      <div className="replay-table-wrap">
+      <TableScroll>
         <table className="replay-table" aria-label="Signed V2 size boundaries">
           <thead>
             <tr>
@@ -70,12 +71,7 @@ export default function WireBoundaries() {
                     .filter((r) => r.signers === n)
                     .sort((a, b) => a.bytes - b.bytes)
                     .map((r) => (
-                      <td
-                        key={r.bytes}
-                        className={
-                          r.boundary === "exact" ? "tag-mint" : undefined
-                        }
-                      >
+                      <td key={r.bytes} data-result={r.boundary}>
                         {outcomes[r.boundary] ?? r.boundary}
                       </td>
                     ))}
@@ -84,7 +80,7 @@ export default function WireBoundaries() {
             </tbody>
           ))}
         </table>
-      </div>
+      </TableScroll>
       <p className="replay-footnote">
         Exact means the SDK identified V2, passed its size check where available
         and returned identical bytes. Wrong format means the decoder returned

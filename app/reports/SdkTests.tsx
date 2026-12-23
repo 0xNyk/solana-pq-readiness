@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import WireBoundaries from "./WireBoundaries";
 import { source } from "../../lib/site";
 import wires from "../../compat/wires.json";
@@ -95,7 +96,7 @@ function Cell({ tests }: { tests: Test[] }) {
 
 function Table({ label, rows }: { label: string; rows: typeof all }) {
   return (
-    <div className="replay-table-wrap">
+    <TableScroll>
       <table className="replay-table" aria-label={label}>
         <thead>
           <tr>
@@ -129,7 +130,7 @@ function Table({ label, rows }: { label: string; rows: typeof all }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 
