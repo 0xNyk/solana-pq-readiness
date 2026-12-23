@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "repo": "BitGo/BitGoJS",
+    "reason": "@bitgo/sdk-coin-sol 8.23.1 is out. We tested 8.22.1."
+  },
+  {
+    "repo": "BitGo/BitGoJS",
+    "reason": "modules/sdk-coin-sol/src/lib/transaction.ts, modules/sdk-coin-sol/package.json changed since the V2 test."
+  }
+]
