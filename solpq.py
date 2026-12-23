@@ -28,15 +28,18 @@ def git(root, *args):
 
 def selected(name, paths):
     path = Path(name)
-    if path.is_absolute() or ".." in path.parts or "\\" in name:
-        raise ValueError(f"Unsupported Git path {name!r}")
     if paths and not any(name == p or name.startswith(p + "/") for p in paths):
         return False
     if path.name in {"package.json", "Cargo.toml"}:
-        return not any(
+        chosen = not any(
             p.startswith(".") or p.lower() in audit.SKIP_DIRS for p in path.parts[:-1]
         )
-    return audit.is_source_file(name)
+    else:
+        chosen = audit.is_source_file(name)
+    # Only a file that the scanner would read can stop the scan.
+    if chosen and (path.is_absolute() or ".." in path.parts or "\\" in name):
+        raise ValueError(f"Unsupported Git path {name!r}")
+    return chosen
 
 
 def save(dest, name, data):

@@ -50,6 +50,7 @@ export default function Receipts() {
   const firedancer = findReport({ owner: "firedancer-io", name: "firedancer" });
   const edgenet = findReport({ owner: "apfitzge", name: "agave" });
   const agave = findReport({ owner: "anza-xyz", name: "agave" });
+  const jito = findReport({ owner: "jito-foundation", name: "jito-solana" });
   return (
     <>
       <section
@@ -150,12 +151,12 @@ export default function Receipts() {
               <a href="/repositories/jito-foundation/jito-solana/">
                 Jito-Solana Validator
               </a>{" "}
-              uses the source scan of the same commit. This receipt is the
-              bundle bench. Sigverify times are measured medians. Slot packing
-              uses the measured transaction sizes against the 10 MiB entry
-              budget (10,485,760 B) for a 200 ms slot. Agave 4.5.1 later cut
-              that budget to 5 MiB, which halves the bundle counts and leaves
-              the ratio unchanged.
+              uses the source scan at <code>{jito.short_sha}</code>. This bundle
+              bench pins <code>4e860363</code>. Sigverify times are measured
+              medians. Slot packing uses the measured transaction sizes against
+              the 10 MiB entry budget (10,485,760 B) for a 200 ms slot. Agave
+              4.5.1 later cut that budget to 5 MiB, which halves the bundle
+              counts and leaves the ratio unchanged.
             </p>
           </div>
           <Links

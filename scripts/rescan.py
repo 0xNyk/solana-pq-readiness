@@ -24,12 +24,23 @@ import constellation  # noqa: E402
 from verification.runtime import verify_pins  # noqa: E402
 from verification.source import extractor, verify_sources  # noqa: E402
 
+UNTESTED = json.loads((ROOT / "compat/untested.json").read_text())
 FOLLOWUPS = ROOT / "data/followups.json"
 # Tested packages outside npm, limited to the repository that publishes them.
 CRATES = {
     "anza-xyz/agave": "agave-transaction-view",
     "anza-xyz/solana-sdk": "solana-transaction",
 }
+# Projects that tag their releases in Git, with the text after the version.
+TAGS = {
+    "firedancer-io/firedancer": "",
+    "harmonic/samba": "-harmonic",
+    "jito-foundation/firebam": "",
+    "kevinheavey/solders": "",
+    "solana-foundation/kora": "",
+    "solana-foundation/surfpool": "",
+}
+MANIFESTS = ("package.json", "Cargo.toml", "Cargo.lock", "go.mod", "pnpm-lock.yaml", "yarn.lock", "package-lock.json", "bun.lock")
 
 
 def results(row):
@@ -59,6 +70,45 @@ def head(row):
     return run.stdout.split()[0] if run.stdout.strip() else None
 
 
+def library_versions(root, commit, package):
+    """Every version of a library that a commit's manifests and lockfiles name."""
+    name = rf"(?<![\w@-])(?<![\w-]/){re.escape(package)}"
+    run = subprocess.run(
+        ["git", "-C", str(root), "grep", "-hI", "-A2", "-F", package, commit, "--",
+         *(f":(glob)**/{m}" for m in MANIFESTS)],
+        capture_output=True, text=True, timeout=300,
+    )
+    if run.returncode > 1:
+        raise RuntimeError(run.stderr.strip() or "git grep failed")
+    version = r"[\^~=v> ]*(\d+)\.(\d+)\.(\d+)(?!\d|-[0-9A-Za-z])"  # stable releases only
+    patterns = (
+        rf"{name}@(?:npm:)?{version}",  # pnpm, yarn and bun lockfiles
+        rf"{name}@[^\n]*:\n\s+version:? \"?{version}",  # the release that yarn resolved
+        rf"{name}[\"']?\s*[:=]\s*(?:\{{\s*version\s*=\s*)?[\"']?{version}",  # package.json and Cargo.toml
+        rf"name = \"{name}\"\nversion = \"{version}",  # Cargo.lock
+        rf"node_modules/{re.escape(package)}\": \{{\s*\"version\": \"{version}",  # package-lock.json
+        rf"/{re.escape(package)} {version}",  # go.mod
+    )
+    return {tuple(map(int, m)) for p in patterns for m in re.findall(p, run.stdout)}
+
+
+def library_moved(repo, root):
+    """Say so when a project now uses a newer release of the library behind its V2 answer."""
+    claim = next((c for r, c in UNTESTED.items() if r.lower() == repo.lower()), {})
+    if not (library := claim.get("library")):
+        return None
+    git = ["git", "-C", str(root)]
+    subprocess.run(
+        [*git, "fetch", "--quiet", "--depth", "1", "origin", claim["commit"]],
+        check=True, capture_output=True, text=True, timeout=300,
+    )
+    before, after = (library_versions(root, c, library["package"]) for c in (claim["commit"], "HEAD"))
+    tested = tuple(map(int, library["version"].split(".")))
+    if added := {v for v in after - before if v > tested}:
+        return f"It now uses {library['package']} {'.'.join(map(str, max(added)))}. We tested {library['version']}"
+    return None
+
+
 def scan_pq(item, binary):
     with tempfile.TemporaryDirectory(prefix="rescan-pq-") as directory:
         root = Path(directory)
@@ -66,9 +116,13 @@ def scan_pq(item, binary):
         row["source_check"] = verify_sources(binary, root, "scoreboard", row)
         try:
             verify_pins(row["repo"], root)
-            retest = None
         except (ValueError, OSError) as error:
-            retest = str(error).split(". Update")[0]
+            return row, str(error).split(". Update")[0]
+        try:
+            retest = library_moved(row["repo"], root)
+        except (RuntimeError, OSError, subprocess.SubprocessError):
+            # Without an answer the row must wait, but its scan is still good.
+            retest = "The library behind its V2 answer could not be compared"
         return row, retest
 
 
@@ -86,6 +140,19 @@ def fetch(url):
         return json.load(response)
 
 
+def latest_tag(repo, suffix):
+    """The highest stable version among a repository's Git tags."""
+    run = subprocess.run(
+        ["git", "ls-remote", "--tags", "--refs", f"https://github.com/{repo}.git"],
+        check=True, capture_output=True, text=True, timeout=60,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+    )
+    found = re.findall(rf"refs/tags/v?(\d+)\.(\d+)\.(\d+){re.escape(suffix)}$", run.stdout, re.M)
+    if not found:
+        raise RuntimeError("No release tags found")
+    return ".".join(map(str, max(tuple(map(int, f)) for f in found)))
+
+
 def release(row):
     """A stable release newer than the one we tested, if any."""
     test = row.get("runtime_evidence")
@@ -95,6 +162,8 @@ def release(row):
         latest = fetch(f"https://crates.io/api/v1/crates/{crate}")["crate"]["max_stable_version"]
     elif test["package"].startswith("@") or test["package"] in {"gill", "helius-sdk", "jito-ts"}:
         latest = fetch(f"https://registry.npmjs.org/{test['package'].replace('/', '%2F')}/latest")["version"]
+    elif row["repo"] in TAGS:
+        latest = latest_tag(row["repo"], TAGS[row["repo"]])
     else:
         return None
     if newer(latest, test["version"]):

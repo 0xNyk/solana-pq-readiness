@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import results from "../compat/results.json";
 import wires from "../compat/wires.json";
 import snapshot from "../data/scoreboard.json";
-import type { Repository } from "../lib/audit";
+import { support, type Repository } from "../lib/audit";
 import {
   agentPrompt,
   pathToMax,
@@ -47,6 +47,13 @@ test("offers no V2 points for a function that can only read", () => {
       : [],
   );
   expect(found.sort()).toEqual([...readOnly].sort());
+});
+
+// The home page counts possible blockers among the projects that never read a transaction.
+test("only projects without a reader have an open question", () => {
+  for (const repo of repos)
+    if (support(repo).pq.answer === "BLOCKED")
+      expect(repo.no_reader, repo.repo).toBeTruthy();
 });
 
 // The developer guide says so in plain text. Change it when this fails.

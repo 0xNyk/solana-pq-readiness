@@ -12,7 +12,7 @@ FD_FOLDERS = ["src/ballet/txn", "src/ballet/ed25519", "src/ballet/sha256", "src/
 SOURCES = {
     "firedancer": ("firedancer-io/firedancer", "ba6d899ed8c3a44c241da7b6edea33708d9123a1", FD_FOLDERS),  # v26.12.1
     # Forks that ship their own validator binary. Each builds with the same parser harness.
-    "harmonic-samba": ("harmonic/samba", "26f7cfcc22394e59f9684fa587dc0d0185751bff", FD_FOLDERS),  # v26.11.4-harmonic
+    "harmonic-samba": ("harmonic/samba", "8c49d3d0e6a383f83d70adaddf593c848e56ef43", FD_FOLDERS),  # v26.11.5-harmonic
     "firebam": ("jito-foundation/firebam", "8d371ad5367815a2487475ebbe01119fdce7e8a1", FD_FOLDERS),  # v26.12.1
     "app-solana": ("LedgerHQ/app-solana", "b53591062dca08c5440f59d978da44f69291a982", ["libsol"]),  # 1.18.1
     "ledger-sdk": ("LedgerHQ/ledger-secure-sdk", "a4e2abd33bebc6c7344f96c51f8b66368c4d2233", ["lib_standard_app", "libraries/data"]),
@@ -20,7 +20,7 @@ SOURCES = {
 # Binary name, reported SDK name and version, in output order.
 PARSERS = (
     ("firedancer", "Firedancer", "26.12.1"),
-    ("harmonic-samba", "Harmonic Firedancer", "26.11.4"),
+    ("harmonic-samba", "Harmonic Firedancer", "26.11.5"),
     ("firebam", "FireBAM", "26.12.1"),
     ("ledger", "Ledger Solana app", "1.18.1"),
 )
