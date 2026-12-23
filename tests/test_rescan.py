@@ -56,6 +56,16 @@ class RescanTest(unittest.TestCase):
         with mock.patch.object(rescan.subprocess, "run", return_value=done(0)):
             self.assertRaises(RuntimeError, rescan.latest_tag, "a/b", "")
 
+    def test_flags_a_stable_client_release_we_have_not_read(self):
+        rule = {"name": "Jito", "repo": "a/b", "release": "4.5.1", "tag_suffix": "-jito"}
+        tags = "v5.0.0\nv4.5.2-jito\nv4.5.3-rc.1-jito\nv4.4.9-jito\n"
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0, tags)):
+            self.assertIn("Jito 4.5.2 is out", rescan.client_release(rule))
+            self.assertIsNone(rescan.client_release({**rule, "release": "4.5.2"}))
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0, "release/v4.5.1-rakurai.0\n")):
+            self.assertIn("4.5.1 is out", rescan.client_release({**rule, "release": "4.5.0", "tag_suffix": "-rakurai.0"}))
+            self.assertRaises(RuntimeError, rescan.client_release, rule)
+
     def test_every_tagged_project_reports_a_plain_version(self):
         for repo in rescan.TAGS:
             self.assertRegex(ROWS[repo]["runtime_evidence"]["version"], r"^\d+\.\d+\.\d+$")
@@ -114,7 +124,7 @@ class RescanTest(unittest.TestCase):
         self.assertEqual(row["repo"], "a/b")
         self.assertIn("could not be compared", retest)
 
-    def run_main(self, heads, scan):
+    def run_main(self, heads, scan, client=lambda rule: None):
         """Run the script on copies of the data with GitHub and the scanner replaced."""
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp) / "data"
@@ -129,6 +139,7 @@ class RescanTest(unittest.TestCase):
                 mock.patch.object(rescan, "extractor"),
                 mock.patch.object(rescan, "head", heads),
                 mock.patch.object(rescan, "release", return_value=None),
+                mock.patch.object(rescan, "client_release", client),
                 mock.patch.object(rescan, "scan_pq", scan),
                 mock.patch.object(rescan.constellation, "scan_repo", lambda row, checkouts, binary: row),
                 mock.patch.object(rescan.audit, "write_reports", lambda rows, now: saved.append(rows)),
@@ -186,6 +197,12 @@ class RescanTest(unittest.TestCase):
             self.assertEqual((saved, error), ([], None))
             self.assertEqual([f["repo"] for f in followups], [repo])
             self.assertIn("Read the new code", followups[0]["reason"])
+
+    def test_a_new_client_release_asks_for_a_person(self):
+        client = lambda rule: "Jito 9.9.9 is out." if rule["repo"] == "jito-foundation/jito-solana" else None
+        saved, error, followups = self.run_main(lambda row: row["head_sha"], None, client)
+        self.assertEqual((saved, error), ([], None))
+        self.assertEqual(followups, [{"repo": "jito-foundation/jito-solana", "reason": "Jito 9.9.9 is out."}])
 
     def test_many_failures_save_nothing(self):
         def offline(row):

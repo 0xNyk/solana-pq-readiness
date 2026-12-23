@@ -26,7 +26,8 @@ ACCOUNT_COST, ENTRY_OVERHEAD, STEPS, FILL, DRAWS, RESAMPLES, SEED = 20_000_000, 
 SCHEME, DEMANDS, SHARES = "ML-DSA-44", (1.25, 1.5, 2, 3), (10, 50, 100)
 WORLDS = ("old_rule", "new_rule", "less_compute", "less_compute_today")
 # Every other assumption is tested at twice the demand.
-VARIANTS = {"5 ms steps": {"steps": 40}, "budget released over the whole slot": {"fill": 1}, "all waiting at the start": {"waiting": True}, "100M block": {"block_cost": 100_000_000}}
+VARIANTS = {"5 ms steps": {"steps": 40}, "budget released over the whole slot": {"fill": 1}, "all waiting at the start": {"waiting": True}, "100M block": {"block_cost": 100_000_000},
+            "100M block with 10 MiB of data": {"block_cost": 100_000_000, "entry_bytes": 2 * fees.ENTRY_BYTES}}
 
 
 def writable(tx):
@@ -62,7 +63,7 @@ def collect():
     return found
 
 
-def fill_block(rank, arrive, requested, charged, sizes, allocated, accounts, block_cost=fees.BLOCK_COST, steps=STEPS, pace=FILL):
+def fill_block(rank, arrive, requested, charged, sizes, allocated, accounts, block_cost=fees.BLOCK_COST, steps=STEPS, pace=FILL, entry_bytes=fees.ENTRY_BYTES):
     """Fill one block in rank order. Returns which transactions land, and the compute and bytes used."""
     due = np.maximum(1, np.ceil(arrive * steps)).astype(int)
     order, queue, taken, landed = np.argsort(due, kind="stable"), [], 0, np.zeros(len(rank), bool)
@@ -72,7 +73,7 @@ def fill_block(rank, arrive, requested, charged, sizes, allocated, accounts, blo
         while taken < len(order) and due[order[taken]] <= step:
             i = order[taken]; taken += 1
             heapq.heappush(queue, (-rank[i], arrive[i], i))
-        units, room, new = (limit * min(1, step / steps / pace) - spent for limit, spent in ((block_cost, used), (fees.ENTRY_BYTES, sent), (fees.ALLOCATED, created)))
+        units, room, new = (limit * min(1, step / steps / pace) - spent for limit, spent in ((block_cost, used), (entry_bytes, sent), (fees.ALLOCATED, created)))
         held, waiting, running = 0, [], []
         while queue and units > 0 and room > ENTRY_OVERHEAD:
             item = heapq.heappop(queue); i = item[2]
@@ -104,11 +105,11 @@ class Pool:
         # Ask for 10% more compute than was used, and never for more than today.
         self.less = self.requested - s.compute_limit[own] + np.minimum(s.compute_limit[own], np.ceil(s.compute_used[own] * 1.1)).astype(int)
 
-    def rank(self, pick, requested, sizes, sized, block_cost):
-        extra = self.allocated[pick] * block_cost // fees.ALLOCATED + sizes * block_cost // fees.ENTRY_BYTES if sized else 0
+    def rank(self, pick, requested, sizes, sized, block_cost, entry_bytes=fees.ENTRY_BYTES):
+        extra = self.allocated[pick] * block_cost // fees.ALLOCATED + sizes * block_cost // entry_bytes if sized else 0
         return self.reward[pick] * 10**6 // (requested + extra + 1)
 
-    def trial(self, block, demand, draw, block_cost=fees.BLOCK_COST, steps=STEPS, fill=FILL, waiting=False, sample=None):
+    def trial(self, block, demand, draw, block_cost=fees.BLOCK_COST, steps=STEPS, fill=FILL, waiting=False, sample=None, entry_bytes=fees.ENTRY_BYTES):
         """Counts per share, world and kind: switched transactions, how many landed before, and after."""
         rng = np.random.default_rng([SEED, block, draw])
         sample = np.arange(self.block.max() + 1) if sample is None else np.array(sample)
@@ -119,7 +120,7 @@ class Pool:
         chance = 100 * rng.random(self.payer.max() + 1)[self.payer[pick]]
         requested, old, kind = self.requested[pick], self.old[pick], self.kind[pick]
         accounts = [self.accounts[i] for i in pick]
-        run = lambda asked, sizes, sized: fill_block(self.rank(pick, asked, sizes, sized, block_cost).tolist(), arrive, asked.tolist(), self.charged[pick].tolist(), sizes.tolist(), self.allocated[pick].tolist(), accounts, block_cost, steps, fill)
+        run = lambda asked, sizes, sized: fill_block(self.rank(pick, asked, sizes, sized, block_cost, entry_bytes).tolist(), arrive, asked.tolist(), self.charged[pick].tolist(), sizes.tolist(), self.allocated[pick].tolist(), accounts, block_cost, steps, fill, entry_bytes)
         before = {sized: run(requested, old, sized)[0] for sized in (False, True)}
         out = np.zeros((len(SHARES), len(WORLDS), len(fees.KINDS), 3), int)
         for a, share in enumerate(SHARES):

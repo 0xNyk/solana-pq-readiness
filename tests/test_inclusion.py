@@ -3,6 +3,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if all(map(importlib.util.find_spec, ("numpy", "requests"))):
@@ -26,6 +27,10 @@ class SavedInclusionTests(unittest.TestCase):
         self.assertTrue(low <= after - before <= high < 0)
         # The page says small calls keep their place, and that a tighter request stops helping when all do it.
         self.assertLess(abs(SAVED["results"]["2"]["10"]["new_rule"]["small"][1] - SAVED["results"]["2"]["10"]["new_rule"]["small"][0]), 1)
+        # A larger data limit removes nearly all of the loss in a 100M block.
+        small, large = (SAVED["variants"][v]["100"]["new_rule"] for v in ("100M block", "100M block with 10 MiB of data"))
+        self.assertGreater(small[0] - small[1], 25)
+        self.assertLess(large[0] - large[1], 1)
         for demand in ("1.25", "1.5"):
             self.assertLess(*reversed(SAVED["results"][demand]["100"]["less_compute"]["all"]))
 
@@ -91,6 +96,43 @@ class FillTests(unittest.TestCase):
 
     def test_late_transactions_miss_nothing_they_can_afford(self):
         self.assertEqual(self.land([1, 2], [1000] * 2, arrive=[0.0, 1.0], steps=4)[0], [True, True])
+
+    def pool(self):
+        """Two blocks of two transactions. Each payer sends one, and half a block of compute pays for one."""
+        import numpy as np
+        pool = object.__new__(inclusion.Pool)
+        pool.payer, pool.block = np.arange(4), np.array([0, 0, 1, 1])
+        pool.kind, pool.allocated = np.zeros(4, int), np.zeros(4, int)
+        pool.accounts = [[]] * 4
+        pool.requested, pool.charged, pool.less = np.full(4, 25_000_000), np.full(4, 25_000_000), np.full(4, 5_000_000)
+        pool.reward, pool.old, pool.new = np.array([4, 3, 2, 1]) * 10**6, np.full(4, 200), np.full(4, 4000)
+        return pool
+
+    def test_each_comparison_changes_one_thing(self):
+        import numpy as np
+        pool, calls, real = self.pool(), [], inclusion.fill_block
+        def spy(rank, arrive, requested, charged, sizes, *rest):
+            calls.append((rank, requested, sizes)); return real(rank, arrive, requested, charged, sizes, *rest)
+        with mock.patch.object(inclusion, "fill_block", spy):
+            out = pool.trial(0, 2, 0, waiting=True)
+        runs = dict(zip(inclusion.WORLDS, calls[-len(inclusion.WORLDS):]))  # everyone switches
+        asked = {w: set(r[1]) for w, r in runs.items()}
+        sizes = {w: set(r[2]) for w, r in runs.items()}
+        self.assertEqual(asked, {"old_rule": {25_000_000}, "new_rule": {25_000_000}, "less_compute": {5_000_000}, "less_compute_today": {5_000_000}})
+        self.assertEqual(sizes, {"old_rule": {4000}, "new_rule": {4000}, "less_compute": {4000}, "less_compute_today": {200}})
+        # The two baselines keep every request and size, and only the second one ranks by size.
+        self.assertEqual([(set(r), set(z)) for _, r, z in calls[:2]], [({25_000_000}, {200})] * 2)
+        self.assertGreater(calls[0][0][0], calls[1][0][0])
+        self.assertEqual(out[2, 1].sum(0).tolist(), [4, 2, 2])
+
+    def test_a_redrawn_set_of_blocks_uses_only_those_blocks(self):
+        pool, seen, real = self.pool(), [], inclusion.fill_block
+        def spy(rank, *rest):
+            seen.append(rank); return real(rank, *rest)
+        with mock.patch.object(inclusion, "fill_block", spy):
+            pool.trial(0, 2, 0, waiting=True, sample=[1, 1])
+        self.assertEqual(len(set(seen[0])), 2)
+        self.assertEqual(max(seen[0]), 2 * 10**12 // 25_000_001)
 
     def test_saved_results_match_the_model(self):
         with inclusion.ProcessPoolExecutor(4) as pool:
