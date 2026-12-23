@@ -1,40 +1,65 @@
-# Local previews and launch scratch files
-site_preview.png
-site_preview_v2.png
-site_preview_logos.png
-site_preview_simulator.png
-hero.html
-pq_scoreboard_hero.png
-x_launch_draft.md
+# Local settings and credentials. Keep example configuration visible.
+.env*
+!.env.example
+!.env.*.example
+!.env.sample
+.vercel/
+.devgod/
+.scratch/
 
-# Python
+# Next.js static export and package manager caches
+node_modules/
+.pnpm-store/
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Playwright and coverage reports
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/coverage/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python environments, bytecode and tools
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# OS & Deploy
+# Compatibility builds. Preserve lockfiles, fixtures and measured results.
+/compat/*/target/
+/compat/c/.src/
+/compat/dotnet/bin/
+/compat/dotnet/obj/
+/compat/jvm/build/
+/compat/jvm/.gradle/
+
+# Editor and OS temporary files
 .DS_Store
-.vercel/
+Thumbs.db
+*.swp
+*.swo
+*~
 
-# Next.js and Playwright
-node_modules/
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
-test-results/
-playwright-report/
-
-# Local configuration and tooling
-.env*
-!.env.example
-.devgod/
-
-compat/*/target/
-compat/c/.src/
-compat/dotnet/bin/
-compat/dotnet/obj/
-compat/jvm/build/
-compat/jvm/.gradle/
+# Local previews and launch drafts
+/site_preview.png
+/site_preview_v2.png
+/site_preview_logos.png
+/site_preview_simulator.png
+/hero.html
+/pq_scoreboard_hero.png
+/x_launch_draft.md
