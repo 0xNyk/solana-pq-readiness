@@ -289,8 +289,9 @@ export default function Community() {
             </h3>
             <div className="cp-repo-slug">0xNyk/simd-0772-verifier</div>
             <p className="cp-card-desc">
-              Standalone Rust (fips204 v0.4.6) SIMD-0772 ML-DSA-44 QUIC datagram
-              verifier with seven interoperability cases.
+              Standalone Rust (fips204 v0.4.6) ML-DSA-44 QUIC datagram verifier
+              for an earlier SIMD-0772 draft, with seven interoperability cases.
+              It can&apos;t read votes in the format merged on December 23.
             </p>
             <div
               className="cp-metrics"

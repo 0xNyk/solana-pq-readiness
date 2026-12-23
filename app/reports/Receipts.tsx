@@ -875,7 +875,7 @@ export default function Receipts() {
                 <td>
                   The{" "}
                   <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/772/files">
-                    SIMD-0772 draft
+                    SIMD-0772
                   </a>{" "}
                   uses {voteBytes.toLocaleString("en-US")} B per vote before
                   QUIC framing. Each vote carries a 2,420 B signature and three
@@ -933,6 +933,15 @@ export default function Receipts() {
               </a>
               . The crate depends on <code>fips204</code> v0.4.6. This receipt
               does not change repository scores.
+            </p>
+            <p className="sim-sub">
+              <strong>These tests cover an earlier draft.</strong> The crate
+              follows commit <code>2d40958c</code> of the proposal, where each
+              vote chunk starts with a 76-byte header that names the vote
+              account. The version merged on December 23 uses a 44-byte header
+              and finds the vote account from the sender&apos;s QUIC identity.
+              This crate can&apos;t read votes in the merged format. The signed
+              message and context are the same in both.
             </p>
           </div>
           <Links
