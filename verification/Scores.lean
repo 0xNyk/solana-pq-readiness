@@ -23,15 +23,36 @@ theorem score_bound (a b c d e : Signal) : total a b c d e ≤ 100 := by
   unfold total
   omega
 
-def publishedScore (failedRead : Bool) (source : Nat) : Nat :=
-  if failedRead then min 40 source else source
+inductive RuntimeStatus where
+  | untested | failed | incomplete | passed
+  deriving DecidableEq
 
-theorem failed_read_ceiling (source : Nat) : publishedScore true source ≤ 40 := by
+def runtimeStatus (fixtures passed unreadable : Nat) : RuntimeStatus :=
+  if fixtures == 0 then .untested
+  else if passed == fixtures then .passed
+  else if unreadable == fixtures then .failed
+  else .incomplete
+
+def sourcePoints (source : Nat) := source * 7 / 10
+
+def runtimePoints (status : RuntimeStatus) : Nat :=
+  if status == .passed then 30 else 0
+
+def publishedScore (status : RuntimeStatus) (source : Nat) : Nat :=
+  if status == .failed then min 40 (sourcePoints source)
+  else sourcePoints source + runtimePoints status
+
+theorem failed_read_ceiling (source : Nat) : publishedScore .failed source ≤ 40 := by
   simp [publishedScore] <;> omega
 
-theorem cap_never_adds_points (failed : Bool) (source : Nat) :
-    publishedScore failed source ≤ source := by
-  cases failed <;> simp [publishedScore] <;> omega
+theorem without_runtime_pass (status : RuntimeStatus) (source : Nat)
+    (bound : source ≤ 100) (h : status ≠ .passed) : publishedScore status source ≤ 70 := by
+  cases status <;> simp [publishedScore, runtimePoints, sourcePoints] at * <;> omega
+
+theorem perfect_requires_both (status : RuntimeStatus) (source : Nat)
+    (bound : source ≤ 100) :
+    publishedScore status source = 100 ↔ status = .passed ∧ source = 100 := by
+  cases status <;> simp [publishedScore, runtimePoints, sourcePoints] <;> omega
 
 inductive Grade where
   | broad | moderate | limited | minimal | unobserved

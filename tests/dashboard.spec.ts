@@ -112,7 +112,14 @@ test.describe("readiness dashboard", () => {
       .selectOption({ label: "Core SDKs & Frameworks" });
     await expect(page.locator("#repo-count")).not.toHaveText("0");
     await page.locator("#sort").selectOption("high");
-    await expect(page.locator("#rows .score").first()).toContainText("100/100");
+    const best = Math.max(
+      ...snapshot.repos
+        .filter((r) => r.category === "Core SDKs & Frameworks")
+        .map((r) => r.score),
+    );
+    await expect(page.locator("#rows .score").first()).toContainText(
+      best + "/100",
+    );
     await expect(page.locator("#rows button.row").first()).toBeVisible();
   });
 
@@ -437,6 +444,10 @@ test.describe("readiness dashboard", () => {
     );
     await page.locator("#sort").focus();
     await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("combobox", { name: "V2 runtime status" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.locator("#skip-repos")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("#mainnet-elf-layer")).toBeFocused();
@@ -604,12 +615,50 @@ test("failed released V2 decoder caps the score and exposes both measurements", 
   await expect(row).toContainText("40/100");
   await row.click();
   const result = page
-    .locator(".receipt-callout")
+    .locator(".runtime-summary")
     .filter({ hasText: "@solflare-wallet/sdk" });
   await expect(result).toContainText("web3.js 1.99.0");
-  await expect(result).toContainText("100/100");
+  await expect(result).toContainText("Source 70/70 · Runtime 0/30");
   await expect(result.getByRole("link")).toHaveAttribute(
     "href",
     "/transactions/#code-matrix",
   );
+});
+
+test("untested repositories cannot earn runtime credit in the map, table or export", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const filter = page.getByRole("combobox", { name: "V2 runtime status" });
+  await filter.selectOption("UNTESTED");
+  const count = snapshot.repos.filter(
+    (r) => r.runtime_status === "UNTESTED",
+  ).length;
+  await expect(page.locator("#repo-count")).toHaveText(String(count));
+  await expect(page.locator("#rows .runtime-state")).toHaveCount(count);
+  const row = page.locator("#rows button.row").first();
+  await expect(row).toContainText("V2 untested");
+  await expect(row).toContainText("70/100");
+  await row.click();
+  await expect(page.locator("#rows .runtime-summary")).toContainText(
+    "Source 70/70 · Runtime 0/30",
+  );
+  await page
+    .getByRole("combobox", { name: "Color by" })
+    .selectOption("runtime");
+  await expect(
+    page.locator('#pq-map dl [data-state="UNTESTED"] dd'),
+  ).toHaveText(String(count));
+  const saved = page.waitForEvent("download");
+  await page.locator("#export").click();
+  const data = await readFile(await (await saved).path(), "utf8");
+  expect(data).toContain('"V2 status"');
+  expect(
+    data
+      .split("\r\n")
+      .slice(1)
+      .every((line) => line.includes('"UNTESTED"')),
+  ).toBeTruthy();
+  await page.locator("#reset-repositories").click();
+  await expect(filter).toHaveValue("");
 });

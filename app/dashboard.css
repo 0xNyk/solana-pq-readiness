@@ -778,7 +778,42 @@ option {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+.runtime-summary.check-summary {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid #343438;
+  border-radius: 8px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.runtime-summary strong {
+  color: #eee;
+}
+.runtime-summary p {
+  margin: 4px 0 0;
+}
+.runtime-summary a {
+  color: var(--mint);
+}
+.identity .runtime-state {
+  display: block;
+}
+.runtime-state[data-runtime="FAILED"] {
+  color: var(--red);
+}
+.runtime-state[data-runtime="PASSED"] {
+  color: var(--mint);
+}
+.runtime-state[data-runtime="PARTIAL"] {
+  color: var(--gold);
+}
+.legend select {
+  width: auto;
+  max-width: 100%;
+  font-size: 13px;
+}
 .legend {
+  flex-wrap: wrap;
   margin: 0 0 14px;
   gap: 17px;
   font-size: 13px;

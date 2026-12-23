@@ -1,6 +1,11 @@
 "use client";
 import { memo, useEffect, useRef, useState } from "react";
-import { checksFor, type Repository, type Summary } from "../lib/audit";
+import {
+  checksFor,
+  runtimeLabels,
+  type Repository,
+  type Summary,
+} from "../lib/audit";
 import { Badge, Evidence } from "./Evidence";
 import { reportPath } from "../lib/site";
 import { logos } from "../lib/logos";
@@ -26,7 +31,11 @@ function matchesRow(data: Repository, row: Summary) {
     data.language === row.language &&
     data.score === row.score &&
     data.source_score === row.source_score &&
-    JSON.stringify(data.v2_failure) === JSON.stringify(row.v2_failure) &&
+    data.source_points === row.source_points &&
+    data.runtime_points === row.runtime_points &&
+    data.runtime_status === row.runtime_status &&
+    JSON.stringify(data.runtime_evidence) ===
+      JSON.stringify(row.runtime_evidence) &&
     data.grade === row.grade &&
     typeof data.stars === "number" &&
     typeof data.files_scanned === "number" &&
@@ -145,8 +154,13 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span>
               {row.name}
               <small>{row.repo}</small>
-              {row.v2_failure && (
-                <small style={{ color: "var(--red)" }}>V2 read failed</small>
+              {row.runtime_status && (
+                <small
+                  className="runtime-state"
+                  data-runtime={row.runtime_status}
+                >
+                  {runtimeLabels[row.runtime_status]}
+                </small>
               )}
             </span>
           </span>

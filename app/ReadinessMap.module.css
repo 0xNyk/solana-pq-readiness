@@ -26,6 +26,7 @@
 }
 
 .map [data-state="BROAD"],
+.map [data-state="PASSED"],
 .map [data-state="PASS"] {
   --ink: var(--mint);
 }
@@ -37,9 +38,11 @@
   --ink: var(--orange);
 }
 .map [data-state="MINIMAL"],
+.map [data-state="UNTESTED"],
 .map [data-state="UNOBSERVED"] {
   --ink: var(--muted);
 }
+.map [data-state="FAILED"],
 .map [data-state="FAIL"] {
   --ink: var(--red);
 }

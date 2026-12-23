@@ -149,7 +149,7 @@ export default function Receipts() {
               <a href="/repositories/jito-foundation/jito-solana/">
                 Jito-Solana Validator
               </a>{" "}
-              remains the static scan of the same commit. This receipt is the
+              uses the source scan of the same commit. This receipt is the
               bundle bench. Sigverify times are measured medians. Slot packing
               uses the measured transaction sizes against the 10 MiB entry
               budget (10,485,760 B) for a 200 ms slot.
@@ -355,9 +355,9 @@ export default function Receipts() {
             <p className="sim-sub">
               Blueshift / Squads verification versus PQClean, and versus the
               experimental fixed-point FN-DSA implementation. The{" "}
-              <a href="/repositories/squads-protocol/v4/">Squads v4</a> score is
-              a separate static scan. Closed Firedancer PR #9446 is not on
-              Firedancer main.
+              <a href="/repositories/squads-protocol/v4/">Squads v4</a> score
+              uses the separate source scan. Closed Firedancer PR #9446 is not
+              on Firedancer main.
             </p>
           </div>
           <Links

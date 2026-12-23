@@ -1348,6 +1348,9 @@ def main():
                 if kept and "HTTP 404" in (getattr(e, "stderr", None) or ""):
                     # A deleted or private repo keeps its last verified result, and the site says so.
                     kept.setdefault("source_note", f"GitHub returned 404 during this scan. This result uses the last verified commit, {kept['short_sha']}.")
+                    for field in ("runtime_evidence", "v2_failure"):
+                        kept.pop(field, None)
+                    kept.update(score_fields(kept["repo"], kept["checks"]))
                     results.append(kept)
                     print(f"[404] {item[1]} keeps {kept['short_sha']}", flush=True)
                     continue
@@ -1401,6 +1404,10 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         for g in ("BROAD", "MODERATE", "LIMITED", "MINIMAL")
     }
 
+    runtime_counts = {
+        status: sum(r["runtime_status"] == status for r in results)
+        for status in ("PASSED", "PARTIAL", "FAILED", "UNTESTED")
+    }
     snapshot = DATA_DIR / "scoreboard.json"
     previous = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot.exists() else {}
 
@@ -1411,6 +1418,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "total_repos": total,
         "avg_score": avg_score,
         "grade_counts": grade_counts,
+        "runtime_counts": runtime_counts,
         "check_stats": check_stats,
         "repos": results,
     }
@@ -1449,19 +1457,22 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## V2 parser results",
         "",
-        "If every tested build failed to read every valid V2 fixture, the score cannot exceed 40. The five source checks remain visible below.",
+        "The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall.",
         "",
-        *[f"- {r['name']} ({r['v2_failure']['package']} {', '.join(r['v2_failure']['versions'])}) scored {r['source_score']} on source and {r['score']} overall." for r in results if "v2_failure" in r],
+        f"{runtime_counts['PASSED']} passed, {runtime_counts['PARTIAL']} partial, {runtime_counts['FAILED']} failed and {runtime_counts['UNTESTED']} without a comparable test.",
+        "",
+        *[f"- {r['name']} ({e['package']} {e['version']}) passed {e['passed']}/{e['fixtures']} fixtures." for r in results if (e := r.get("runtime_evidence"))],
         "",
         "## Full Scoreboard",
         "",
-        "| Protocol | Repo | Category | Stars | Score | Grade | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
-        "|---|---|---|---:|---:|---|---|---|---|---|---|",
+        "| Protocol | Repo | Category | Stars | Score | Grade | Source /70 | V2 /30 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "|---|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|",
     ]
     for r in results:
         c = r["checks"]
         lines.append(
             f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}** | {r['grade']} | "
+            f"{r['source_points']} | {r['runtime_points']} | {r['runtime_status']} | "
             f"{c['off_curve']['status']} | {c['wire_limit']['status']} | {c['crypto_assumptions']['status']} | "
             f"{c['txv2_config']['status']} | {c['sdk_readiness']['status']} |"
         )

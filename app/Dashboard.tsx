@@ -2,6 +2,7 @@
 import { useState, useRef } from "react";
 import {
   csv,
+  runtimeLabels,
   constellationChecks,
   type IndexKind,
   type Summary,
@@ -35,11 +36,13 @@ export default function Dashboard({
   const initialSort = "high";
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
+  const [runtime, setRuntime] = useState("");
   const [sort, setSort] = useState(initialSort);
   const query = search.trim().toLowerCase();
   const visible = rows
     .filter(
       (r) =>
+        (!runtime || runtime === r.runtime_status) &&
         (!category || category === r.category) &&
         (!query ||
           [r.name, r.repo, r.category, r.language].some((s) =>
@@ -65,13 +68,14 @@ export default function Dashboard({
             </span>
           </h2>
           <div className="repo-actions flex">
-            {(search || category || sort !== initialSort) && (
+            {(search || category || runtime || sort !== initialSort) && (
               <button
                 id="reset-repositories"
                 type="button"
                 onClick={() => {
                   setSearch("");
                   setCategory("");
+                  setRuntime("");
                   setSort(initialSort);
                   input.current?.focus();
                 }}
@@ -130,6 +134,21 @@ export default function Dashboard({
           <span id="legend-summary" role="status">
             Showing {visible.length} of {rows.length} audited repositories
           </span>
+          {!isCon && (
+            <select
+              aria-label="V2 runtime status"
+              value={runtime}
+              onChange={(e) => setRuntime(e.target.value)}
+            >
+              <option value="">All V2 results</option>
+              {Object.entries(runtimeLabels).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label} ({rows.filter((r) => r.runtime_status === key).length}
+                  )
+                </option>
+              ))}
+            </select>
+          )}
           {["Pass", "Partial", isCon ? "Unobserved" : "Fail"].map((s) => (
             <div className="flex" key={s}>
               <Badge status={s.toUpperCase()} />

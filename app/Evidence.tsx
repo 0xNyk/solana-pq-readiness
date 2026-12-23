@@ -1,4 +1,9 @@
-import { checksFor, type IndexKind, type Repository } from "../lib/audit";
+import {
+  checksFor,
+  runtimeLabels,
+  type IndexKind,
+  type Repository,
+} from "../lib/audit";
 import { receiptFor } from "../lib/receipts";
 const states: Record<string, [string, string]> = {
   PASS: ["Pass", "✓"],
@@ -26,8 +31,8 @@ function ReceiptNote({ repo }: { repo: Repository }) {
   return (
     <div className="receipt-callout">
       <p>
-        The static scan scored {repo.source_score ?? repo.score}/100 at{" "}
-        <code>{repo.short_sha}</code>. {receipt.summary}
+        The scanner examined the source at <code>{repo.short_sha}</code>.{" "}
+        {receipt.summary}
       </p>
       <p className="receipt-callout-links">
         {receipt.links.map((link) => (
@@ -75,39 +80,48 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
-      {repo.v2_failure && (
-        <div className="receipt-callout">
+      {kind === "pq" && repo.runtime_status && (
+        <div className="runtime-summary check-summary">
+          <strong>
+            {runtimeLabels[repo.runtime_status]} · {repo.score}/100 overall
+          </strong>
           <p>
-            <strong>V2 read failed · {repo.score}/100 overall</strong>
+            Source {repo.source_points}/70 · Runtime {repo.runtime_points}/30
+            {repo.runtime_status === "FAILED" &&
+              " · Overall score capped at 40"}
           </p>
-          <p>
-            {["Firedancer", "Ledger Solana app"].includes(
-              repo.v2_failure.package,
-            ) && <>This test used a parser built from pinned source. </>}
-            On {repo.v2_failure.tested_at.slice(0, 10)},{" "}
-            {repo.v2_failure.package} ({repo.v2_failure.versions.join(", ")})
-            read 0 of {repo.v2_failure.fixtures} valid V2 fixtures.{" "}
-            {repo.v2_failure.decoder && (
-              <>
-                The test used the SDK’s installed {repo.v2_failure.decoder}{" "}
-                decoder.{" "}
-              </>
-            )}
-            The source checks earned {repo.source_score}/100 at{" "}
-            <code>{repo.short_sha}</code>. The parser test caps the overall
-            score at 40.
-          </p>
-          <p>
-            <a
-              href={
-                repo.v2_failure.package === "@solflare-wallet/sdk"
-                  ? "/transactions/#code-matrix"
-                  : "/transactions/#sdk-tests"
-              }
-            >
-              See compatibility tests
-            </a>
-          </p>
+          {repo.runtime_evidence ? (
+            <p>
+              {["Firedancer", "Ledger Solana app"].includes(
+                repo.runtime_evidence.package,
+              ) && <>This test used a parser built from pinned source. </>}
+              On {repo.runtime_evidence.tested_at.slice(0, 10)},{" "}
+              {repo.runtime_evidence.package} ({repo.runtime_evidence.version})
+              passed {repo.runtime_evidence.passed} of{" "}
+              {repo.runtime_evidence.fixtures} valid V2 fixtures.{" "}
+              {repo.runtime_evidence.decoder && (
+                <>
+                  The SDK used its installed {repo.runtime_evidence.decoder}{" "}
+                  decoder.{" "}
+                </>
+              )}
+              <a
+                href={
+                  repo.runtime_evidence.decoder
+                    ? "/transactions/#code-matrix"
+                    : "/transactions/#sdk-tests"
+                }
+              >
+                See compatibility tests
+              </a>
+            </p>
+          ) : (
+            <p>
+              No comparable V2 parser test is recorded. Source checks alone can
+              earn up to 70 points.{" "}
+              <a href="/developers/#runtime-tests">How to test your build</a>
+            </p>
+          )}
         </div>
       )}
       {repo.source_check && (
@@ -154,7 +168,10 @@ export function Evidence({
             <div className="flex check-head">
               <Badge status={c.status} />
               <span>{label}</span>
-              <span className="check-pts">{c.points}/20</span>
+              <span className="check-pts">
+                {kind === "pq" ? (c.points * 7) / 10 : c.points}/
+                {kind === "pq" ? 14 : 20}
+              </span>
             </div>
             <div className="check-summary">{c.summary}</div>
             {c.fix && c.status !== "PASS" && (

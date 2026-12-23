@@ -211,8 +211,7 @@ def report(args):
                 kind="snapshot",
                 generated_at=snapshot["generated_at"],
                 report_url=f"https://solpq.xyz/repositories/{row['repo'].lower()}/",
-                source_score=row.get("source_score", row["score"]),
-                **{k: v for k, v in row.items() if k != "source_score"},
+                **row,
             )
     raise ValueError(
         "Repository missing from bundled PQ index. Use check for a local project."
@@ -223,14 +222,21 @@ def render(result):
     print(f"{result['repo']}  {result['kind']}  HEAD {result['head_sha']}")
     if result.get("source_note"):
         print(result["source_note"])
-    print(f"Source {result['source_score']}/100 · {result['files_scanned']} files")
+    print(
+        f"Raw source subtotal {result['source_score']}/100 · {result['files_scanned']} files"
+    )
     if result["kind"] == "snapshot":
         print(
             f"Published {result['score']}/100 · {result['generated_at']} · {result['report_url']}"
         )
-        if f := result.get("v2_failure"):
+        print(
+            f"Source {result['source_points']}/70 · Runtime {result['runtime_points']}/30 · V2 {result['runtime_status']}"
+        )
+        if result["runtime_status"] == "FAILED":
+            print("No V2 fixtures read. Overall cap 40.")
+        if f := result.get("runtime_evidence"):
             print(
-                f"V2 read failed · {f['package']} {', '.join(f['versions'])} · 0/{f['fixtures']} · {f['tested_at']}"
+                f"{f['package']} {f['version']} · {f['passed']}/{f['fixtures']} · {f['tested_at']}"
             )
             print(
                 "https://solpq.xyz/transactions/#"

@@ -12,11 +12,22 @@ Each repository earns up to 20 points for each of five checks.
 - TxV2 compute budget and priority fee configuration
 - SDK compatibility
 
-A pass earns 20 points, a partial earns 10, and a failure earns 0. Readiness is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). A pass can mean the scanner found nothing to flag. An untested project can score 100.
+## How readiness is scored
 
-The [release check](verification/runtime.py) matches named parsers to [saved test results](compat/results.json) for the [valid V2 fixtures](compat/wires.json). When every tested non-experimental build fails to read every fixture, the overall score is the smaller of the source subtotal and 40, the highest ten-point step below moderate. Lean checks the subtotal, cap and grade. The JSON fields `source_score` and `v2_failure` preserve the uncapped total and tested versions for these rows.
+The five source checks contribute **up to 70 points**. A pass contributes 14, partial evidence 7 and a failure 0. A pass can mean the scanner found nothing to flag. The CLI and JSON preserve the raw source subtotal out of 100 for branch comparisons.
 
-This rule covers SDK and wallet decoders and the Firedancer and Ledger parsers. Solflare’s test runs its installed web3.js decoder. Experimental builds, transitive dependency lists, stream conversion tests and unrelated benchmarks do not affect this cap. The tested release may differ from the scanned commit.
+**30 points require a complete V2 test pass.** The [runtime check](verification/runtime.py) selects the highest stable version tested for each mapped parser, using the [saved outcomes](compat/results.json) and [valid V2 fixtures](compat/wires.json). It never combines results from different builds. Missing or duplicate outcomes for a mapped build stop the refresh.
+
+| V2 status | Evidence | Overall score |
+| --- | --- | --- |
+| PASSED | The selected build passed every fixture | Source points + 30 |
+| PARTIAL | The build read at least one fixture but did not pass the full suite | Source points |
+| FAILED | The build read none of the fixtures | Source points, capped at 40 |
+| UNTESTED | No comparable test for this repository | Source points |
+
+SDK probes require an exact byte round trip. The Firedancer and Ledger probes test their source-built parsers. Solflare’s test reads signed transactions through the SDK’s installed web3.js decoder. Experimental builds, transitive dependency lists, stream conversions and unrelated benchmarks earn no points. A program without a transaction parser may have no applicable test. Untested means the index lacks evidence, and does not imply a failed test. A tested build can differ from the scanned commit.
+
+Readiness is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). The feed exposes `source_score` (raw), `source_points`, `runtime_points`, `runtime_status`, `score` and `grade`. Tested rows include `runtime_evidence` with the selected version, date and fixture counts. Failed rows retain `v2_failure` for existing consumers.
 
 ## Check your branch
 
@@ -28,7 +39,7 @@ python3 solpq.py check ../agave --repo anza-xyz/agave --base HEAD
 python3 solpq.py check ../agave --repo anza-xyz/agave --base origin/main --fail-on-regression --json
 ```
 
-Use a full target checkout. Replace `origin/main` with the actual base ref or commit available locally. The first command reads the bundled report. The next two compare source checks against the working tree, including non-ignored new files. A point loss on any individual check triggers exit 1 with the gate enabled. Exit 2 means the scan failed. Local checks leave both repositories unchanged and omit the published runtime cap. Add `--lean` to cross-check the local scan after installing Lean.
+Use a full target checkout. Replace `origin/main` with the actual base ref or commit available locally. The first command reads the bundled report. The next two compare source checks against the working tree, including non-ignored new files. A point loss on any individual check triggers exit 1 with the gate enabled. Exit 2 means the scan failed. Local checks leave both repositories unchanged and compare only source subtotals. Add `--lean` to cross-check the local scan after installing Lean.
 
 ## Verify the published scores
 
@@ -39,7 +50,7 @@ elan toolchain install leanprover/lean4:v4.36.0
 python3 verification/check.py
 ```
 
-[Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean also checks the points, total and grade and proves the score cannot exceed 100.
+[Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean also checks the points, total and grade and proves that a perfect PQ score requires both a perfect source subtotal and a complete runtime pass.
 
 ### Reproduce a source check
 

@@ -2,6 +2,10 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Runtime evidence on December 23
+
+The PQ index now reserves 30 points for passing the full V2 fixture set. The 13 entries that previously scored 100 on source alone now score 70. Of 101 repositories, 92 lack a comparable parser test and nine failed all four valid V2 fixtures. None qualifies for Broad readiness. The average changed from 70.4 to 50.3 under the [new rubric](README.md#how-readiness-is-scored). The source commits and five underlying checks stayed the same.
+
 ## Release tests on December 23
 
 Nine parsers could not read any of the four valid V2 fixtures in any tested non-experimental build. Applying the [release cap](README.md) to the same source snapshots moved the PQ average from 74.0 to 70.4. Solflare SDK scored 100 on source, web3.js scored 80 and Kit scored 70. All three now score 40 overall. The [full table](AUDIT_SUMMARY.md) lists the versions and subtotals.

@@ -54,9 +54,11 @@ cd solana-pq-readiness`}</code>
             </dd>
           </dl>
           <p>
-            Local scores cover source only. The published score can be lower
-            when a tested parser failed every V2 fixture. A passing source check
-            can also mean the scanner found nothing to flag.
+            Local comparisons use the raw source subtotal out of 100. In the
+            published score, source contributes up to 70 points and a complete
+            V2 test pass earns 30. A build that reads no fixtures caps the total
+            at 40. A passing source check can also mean the scanner found
+            nothing to flag.
           </p>
           <p>
             Add <code>--lean</code> for the{" "}

@@ -36,7 +36,16 @@ const metrics = [
         <span> / 100</span>
       </>
     ),
-    sub: "5 source checks · V2 failure cap",
+    sub:
+      snapshot.runtime_counts.PASSED +
+      " V2 passed · " +
+      snapshot.runtime_counts.FAILED +
+      " failed · " +
+      snapshot.runtime_counts.UNTESTED +
+      " untested" +
+      (snapshot.runtime_counts.PARTIAL
+        ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
+        : ""),
     bars: { mint: average },
     path: "M3 18a10 10 0 1 1 18 0M12 14l5-6",
   },
