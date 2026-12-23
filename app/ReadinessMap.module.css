@@ -16,6 +16,7 @@
 }
 
 .map {
+  --band: 50px;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 150px;
@@ -47,56 +48,79 @@
   --tone: var(--red);
 }
 
-.lattice {
+.mark {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 22px;
   width: 100%;
-  padding: 10px;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  outline-offset: 4px;
+  max-width: 330px;
+  justify-self: center;
+  padding: 10px calc(var(--band) / 2 + 5px);
+  outline-offset: 6px;
   -webkit-tap-highlight-color: transparent;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
-.lattice > span {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  cursor: pointer;
-}
-.lattice > span::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tone);
-  transition: scale 150ms ease;
-}
-/* The selected repository is the focal node, with hairlines across the lattice. */
-.lattice > [data-selected]::before {
-  z-index: 1;
-  scale: 1.7;
-  background: var(--ink);
-}
-.lattice > [data-selected]::after {
+
+/* Dot lattice behind the three bands. */
+.mark::before {
   content: "";
   position: absolute;
-  inset: 50% auto auto 50%;
-  width: 1600px;
-  height: 1600px;
-  translate: -50% -50%;
+  inset: -20px -10px;
+  z-index: -2;
+  background: radial-gradient(circle, var(--lattice) 1.1px, transparent 1.4px)
+    center / 18px 18px;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
+}
+
+.band {
+  position: relative;
+  display: flex;
+  height: var(--band);
+  transform: skewX(-45deg);
+}
+.band:nth-child(2) {
+  transform: skewX(45deg);
+}
+.band > span {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+.band > span::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.9px;
   pointer-events: none;
-  background:
-    linear-gradient(var(--lattice), var(--lattice)) center / 100% 1px no-repeat,
-    linear-gradient(var(--lattice), var(--lattice)) center / 1px 100% no-repeat;
+  background: var(--tone);
+  border-radius: 1px;
+  transition: inset 150ms ease;
+}
+/* The selected repository is the focal strip: white, with hairlines through it. */
+.band > [data-selected]::before {
+  inset: -5px -0.6px;
+  z-index: 1;
+  background: var(--ink);
+}
+.band > [data-selected]::after,
+.band:has(> [data-selected])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--lattice);
+}
+.band > [data-selected]::after {
+  inset: -14px auto -14px 50%;
+  width: 1px;
+}
+.band:has(> [data-selected])::after {
+  inset: 50% -18px auto;
+  height: 1px;
 }
 @media (hover: hover) {
-  .lattice > span:hover::before {
-    scale: 1.7;
+  .band > span:hover::before {
+    inset-block: -5px;
   }
 }
 .key {
@@ -131,9 +155,9 @@
 }
 .key dt::before {
   content: "";
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
+  height: 10px;
+  width: 7px;
+  transform: skewX(-30deg);
   background: var(--tone);
 }
 .key dd {
@@ -200,8 +224,15 @@
 }
 @media (max-width: 520px) {
   .map {
+    --band: 39px;
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .mark {
+    max-width: 255px;
+    width: 93%;
+    justify-self: center;
+    gap: 19px;
   }
   .key {
     display: contents;
@@ -255,7 +286,7 @@
   cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
-  .lattice > span::before {
+  .band > span::before {
     transition: none;
   }
 }
