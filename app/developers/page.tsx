@@ -11,7 +11,7 @@ import styles from "./guide.module.css";
 const path = "/developers/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#030303" };
+export const viewport = { themeColor: "#09090b" };
 const workflow = readFileSync("public/solpq.yml", "utf8").trimEnd();
 export default function Page() {
   return (

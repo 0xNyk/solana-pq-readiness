@@ -18,26 +18,24 @@
   font-size: 17px;
 }
 .guide p {
-  color: #bcbcc2;
+  color: var(--muted);
   margin: 10px 0;
   max-width: 76ch;
 }
 .guide a {
-  color: var(--mint);
+  color: var(--ink);
   text-underline-offset: 3px;
 }
 .guide code,
 .guide dt {
-  font:
-    14px/1.65 ui-monospace,
-    monospace;
-  color: #e5e5e7;
+  font: 14px/1.65 var(--mono-font);
+  color: var(--ink);
 }
 .guide pre,
 .command {
   padding: 12px 16px;
-  border: 1px solid #2d3230;
-  background: #101312;
+  border: 1px solid var(--control);
+  background: var(--panel);
   border-radius: 8px;
   white-space: pre-wrap;
 }
@@ -58,7 +56,7 @@
 .command code {
   flex: 1;
   min-width: 0;
-  color: var(--mint);
+  color: var(--ink);
 }
 .picker {
   margin-top: 24px;
@@ -76,8 +74,8 @@
 .command button,
 .picker select {
   cursor: pointer;
-  background-color: #1a1e1c;
-  border: 1px solid #39423e;
+  background-color: var(--raised);
+  border: 1px solid var(--control);
   padding: 8px 12px;
   min-height: 44px;
   border-radius: 6px;
@@ -87,7 +85,7 @@
 }
 .command button:hover,
 .picker select:hover {
-  border-color: var(--mint);
+  border-color: var(--ink);
 }
 .guide dl {
   display: grid;
@@ -95,11 +93,11 @@
   gap: 10px 12px;
 }
 .guide dt {
-  color: var(--mint);
+  color: var(--ink);
 }
 .guide dd {
   margin: 0;
-  color: #d4d4d7;
+  color: var(--soft);
 }
 .picker select {
   width: auto;
@@ -150,7 +148,7 @@
 .agents p,
 .agents li {
   max-width: 76ch;
-  color: #bcbcc2;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 .agents p {
@@ -164,13 +162,11 @@
   margin: 6px 0;
 }
 .agents a {
-  color: var(--mint);
+  color: var(--ink);
   text-underline-offset: 3px;
 }
 .agents code {
-  font:
-    14px/1.65 ui-monospace,
-    monospace;
+  font: 14px/1.65 var(--mono-font);
 }
 .agents label {
   display: block;
@@ -180,15 +176,15 @@
   background: none;
   margin-bottom: 8px;
   font-size: 14px;
-  color: #d4d4d7;
+  color: var(--soft);
 }
 .agents input {
   width: min(420px, 100%);
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #39423e;
+  border: 1px solid var(--control);
   border-radius: 8px;
   background: var(--canvas);
-  color: #f6f6f6;
+  color: var(--ink);
   font: 16px var(--ui-font);
 }

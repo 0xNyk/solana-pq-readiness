@@ -10,7 +10,7 @@ import ValidatorClients from "../reports/ValidatorClients";
 const path = "/ecosystem/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#030303" };
+export const viewport = { themeColor: "#09090b" };
 
 export default function Page() {
   return (

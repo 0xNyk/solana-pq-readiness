@@ -1,6 +1,6 @@
 "use client";
 
-import { type PointerEvent, useState } from "react";
+import { type CSSProperties, type PointerEvent, useState } from "react";
 import { checksFor, type Summary } from "../lib/audit";
 import { reportPath } from "../lib/site";
 import Icon from "./Icon";
@@ -62,13 +62,13 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const step = (direction: number) =>
     setIndex((i) => Math.max(0, Math.min(last, Math.min(last, i) + direction)));
 
-  // Touch browsers can redirect clicks to a neighboring slanted strip.
+  // Touch browsers can redirect a tap to a neighboring node.
   // Hit-test the original pointer coordinates before the synthetic click.
   function selectAt(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary) return;
-    const strip = document.elementFromPoint(event.clientX, event.clientY);
-    if (!strip || !event.currentTarget.contains(strip)) return;
-    const repo = strip.getAttribute("data-repo");
+    const node = document.elementFromPoint(event.clientX, event.clientY);
+    if (!node || !event.currentTarget.contains(node)) return;
+    const repo = node.getAttribute("data-repo");
     const next = rows.findIndex((row) => row.repo === repo);
     if (next !== -1) setIndex(next);
   }
@@ -80,7 +80,12 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
       aria-label={isCon ? "Constellation readiness map" : "PQ readiness map"}
     >
       <div
-        className={styles.mark}
+        className={styles.lattice}
+        style={
+          {
+            "--columns": Math.ceil(Math.sqrt(rows.length * 1.8)),
+          } as CSSProperties
+        }
         role="slider"
         tabIndex={0}
         aria-label="Repository"
@@ -129,33 +134,17 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
           event.preventDefault();
         }}
       >
-        {[0, 1, 2].map((band) => {
-          const start = Math.round((rows.length * band) / 3);
-          const end = Math.round((rows.length * (band + 1)) / 3);
-          return (
-            <div key={band} className={styles.band}>
-              {rows.slice(start, end).map((row, offset) => {
-                const i = start + offset;
-                return (
-                  <span
-                    key={row.repo}
-                    data-repo={row.repo}
-                    data-state={states[i]}
-                    data-selected={i === index || undefined}
-                    title={
-                      row.name +
-                      " · " +
-                      labels[states[i]] +
-                      " · " +
-                      row.score +
-                      "/100"
-                    }
-                  />
-                );
-              })}
-            </div>
-          );
-        })}
+        {rows.map((row, i) => (
+          <span
+            key={row.repo}
+            data-repo={row.repo}
+            data-state={states[i]}
+            data-selected={i === index || undefined}
+            title={
+              row.name + " · " + labels[states[i]] + " · " + row.score + "/100"
+            }
+          />
+        ))}
       </div>
       <div className={styles.key}>
         <div className={styles.mode}>
@@ -186,7 +175,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
       <div className={styles.readout}>
         <div>
           <span id={mapId + "-hint"}>
-            Select a strip · Repo {index + 1} of {rows.length}
+            Select a node · Repo {index + 1} of {rows.length}
           </span>
           <a
             href={reportPath(selected.repo) + (isCon ? "#constellation" : "")}
