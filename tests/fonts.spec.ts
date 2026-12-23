@@ -20,15 +20,27 @@ for (const path of ["/", "/developers/", "/research/", "/transactions/"])
       await route.continue();
     });
     await page.goto(path);
-    await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(300);
-    expect(fonts).toBeGreaterThan(0);
-    expect(
-      await page.evaluate(() =>
-        [...document.fonts].some((font) => font.status === "loaded"),
-      ),
-    ).toBe(true);
+    await expect.poll(() => fonts).toBeGreaterThan(0);
+    await page.waitForTimeout(1200); // past the delay, when a swap would move the text
     expect(
       await page.evaluate(() => (window as unknown as { shift: number }).shift),
-    ).toBeLessThan(0.05);
+    ).toBeLessThan(0.02);
   });
+
+test("uses the site fonts once they are cached", async ({ page }) => {
+  await page.goto("/developers/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.goto("/research/");
+  const client = await page.context().newCDPSession(page);
+  await client.send("DOM.enable");
+  await client.send("CSS.enable");
+  const { root } = await client.send("DOM.getDocument");
+  const { nodeId } = await client.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: "h1",
+  });
+  const { fonts } = await client.send("CSS.getPlatformFontsForNode", {
+    nodeId,
+  });
+  expect(fonts.map((font) => font.familyName).join()).toMatch(/Inter/);
+});
