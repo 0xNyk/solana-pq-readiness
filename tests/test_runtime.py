@@ -1,9 +1,13 @@
 import base64
 import json
+import subprocess
+import tempfile
 import unittest
 from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
+import audit
 from compat.run import check_boundaries, check_merchants
 from verification import check, runtime
 
@@ -40,6 +44,107 @@ class ParserScoreTests(unittest.TestCase):
                             runtime.collect(
                                 {**self.results, group: changed}, self.wires
                             )
+
+    def test_project_results_must_be_complete_and_match_the_manifest(self):
+        rows = self.results["projects"]
+        evidence = runtime.collect_projects(self.results, self.wires)
+        self.assertEqual(len(evidence), len(runtime.PROJECTS))
+        for repo in ("apfitzge/agave", "solana-foundation/explorer"):
+            self.assertEqual(evidence[repo]["passed"], 4)
+        self.assertEqual(evidence["anza-xyz/agave"]["unreadable"], 4)
+        formats = {w["transaction"]: w["format"] for w in self.wires}
+        control = next(r for r in rows if formats[r["transaction"]] == "v0")
+        v2 = next(r for r in rows if formats[r["transaction"]] == "v2")
+        for row, replacement, message in (
+            (control, [], "missing outcomes"),
+            (control, [dict(control, result="cannot read")], "format control"),
+            (v2, [v2, v2], "duplicate fixture"),
+            (v2, [dict(v2, transaction="other")], "unknown or duplicate"),
+            (v2, [dict(v2, version="0.0.1")], "build differs"),
+            (v2, [dict(v2, project="other/repo")], "build differs"),
+            (v2, [dict(v2, result="skipped")], "unknown result"),
+            (v2, [dict(v2, result="ok", error="warning")], "has an error"),
+        ):
+            changed = [r for r in rows if r is not row] + replacement
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    runtime.collect_projects(
+                        {**self.results, "projects": changed}, self.wires
+                    )
+
+    def test_every_project_is_pinned_and_probes_use_the_same_commits(self):
+        for repo, project in runtime.PROJECTS.items():
+            with self.subTest(repo=repo):
+                self.assertTrue(project.get("lock") or project.get("objects"))
+        for folder, repo in (
+            ("jet", "rpcpool/yellowstone-jet"),
+            ("edgenet", "apfitzge/agave"),
+        ):
+            cargo = (runtime.COMPAT / folder / "Cargo.toml").read_text()
+            self.assertRegex(
+                cargo, f'rev = "{runtime.PROJECTS[repo]["version"]}[0-9a-f]+"'
+            )
+        self.assertIn(
+            runtime.PROJECTS["rpcpool/yellowstone-jet"]["commit"],
+            (runtime.COMPAT / "jet/Cargo.toml").read_text(),
+        )
+
+    def test_editing_a_pin_without_retesting_is_rejected(self):
+        changed = deepcopy(runtime.PROJECTS)
+        changed["anza-xyz/agave"]["lock"] = ["other"]
+        with patch.object(runtime, "PROJECTS", changed):
+            with self.assertRaisesRegex(ValueError, "projects.json changed"):
+                runtime.collect_projects(self.results, self.wires)
+
+    def test_refresh_checks_the_pins(self):
+        item = ("Core", "example/app", "App", None)
+        with (
+            patch.object(audit, "score_checkout", return_value={"repo": item[1]}),
+            patch.object(audit, "extractor"),
+            patch.object(audit, "verify_sources", return_value={}),
+            patch.object(audit, "verify_pins", side_effect=ValueError("stale")) as pins,
+        ):
+            with self.assertRaisesRegex(ValueError, "stale"):
+                audit.audit_repo(item)
+        self.assertEqual(pins.call_args[0][0], item[1])
+
+    def test_changed_parser_stops_a_refresh(self):
+        lock = 'name = "view"\nversion = "1.0.0"\nsource = "a"\n'
+        entry = "[[package]]\n" + lock + 'dependencies = []\n\n'
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            git = ["git", "-C", folder, "-c", "user.name=t", "-c", "user.email=t@t"]
+            git += ["-c", "commit.gpgsign=false"]
+            (root / "reader.ts").write_text("one")
+            (root / "Cargo.lock").write_text(entry)
+            subprocess.run([*git, "init", "-q"], check=True)
+            subprocess.run([*git, "add", "."], check=True)
+            subprocess.run([*git, "commit", "-qm", "x"], check=True)
+            oid = subprocess.run(
+                [*git, "rev-parse", "HEAD:reader.ts"],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+            project = {"lock": [lock], "objects": {"reader.ts": oid}}
+            with patch.object(runtime, "PROJECTS", {"Example/App": project}):
+                runtime.verify_pins("example/app", root)
+                runtime.verify_pins("example/other", root)
+                for changed in (
+                    entry.replace("1.0.0", "1.0.1"),
+                    entry.replace('source = "a"\n', ""),
+                    entry + entry.replace("1.0.0", "2.0.0"),
+                    entry.replace("dependencies", 'checksum = "b"\ndependencies'),
+                    entry.replace('"view"', '"other"'),
+                ):
+                    (root / "Cargo.lock").write_text(changed)
+                    with self.assertRaisesRegex(ValueError, "Cargo.lock changed"):
+                        runtime.verify_pins("example/app", root)
+                (root / "Cargo.lock").write_text(
+                    entry.replace("1.0.0", "0.9.0") + entry
+                )
+                runtime.verify_pins("example/app", root)
+                project["objects"]["reader.ts"] = "0" * 40
+                with self.assertRaisesRegex(ValueError, "reader.ts changed"):
+                    runtime.verify_pins("Example/App", root)
 
     def test_direct_and_diagnostic_coverage(self):
         evidence = runtime.collect(self.results, self.wires)
@@ -120,7 +225,11 @@ class ParserScoreTests(unittest.TestCase):
                 self.assertNotEqual(row["grade"], "BROAD")
             if row["runtime_status"] != "UNTESTED":
                 measured.add(row["repo"].lower())
-        self.assertEqual(measured, set(runtime.PACKAGES))
+        self.assertEqual(measured, set(runtime.measurements()))
+        self.assertEqual(
+            measured,
+            set(runtime.PACKAGES) | {repo.lower() for repo in runtime.PROJECTS},
+        )
         self.assertEqual(
             runtime.runtime_fields("example/not-in-compat")["runtime_status"],
             "UNTESTED",

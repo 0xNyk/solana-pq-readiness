@@ -62,8 +62,8 @@ export default function ValidatorClients() {
             {failedStake.toFixed(1)}%
           </strong>
           <small>
-            Stake on Firedancer and its forks. We tested one release of each,
-            and some validators run another.
+            Stake on clients whose transaction reader could not read V2. We
+            tested one build of each, and some validators run another.
           </small>
         </div>
         <div className="replay-kpi">
@@ -142,11 +142,10 @@ export default function ValidatorClients() {
         A further{" "}
         {coverage.other.reduce((sum, c) => sum + c.stake_pct, 0).toFixed(2)}% of
         stake reports an ID outside the registry or none at all. Agave and its
-        forks read transactions through the agave-transaction-view crate. We
-        tested version 10.1.0 and it read none of the four V2 transactions, but
-        a client may ship another version, so only the{" "}
-        <a href="/repositories/anza-xyz/agave-sdk/">Agave SDK</a> is scored on
-        that result.
+        forks read transactions through the agave-transaction-view crate. We ran
+        the version in each client’s lockfile at the scanned commit. The{" "}
+        <a href="/transactions/#project-tests">project tests</a> list every
+        result.
       </p>
     </section>
   );

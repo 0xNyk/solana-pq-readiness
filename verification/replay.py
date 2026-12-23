@@ -51,6 +51,7 @@ def replay(index, row, item):
         if index == "scoreboard":
             meta = dict(row, full_name=repo, html_url=row["url"])
             actual = audit.analyze_checkout(item, root, meta, sha)
+            audit.verify_pins(repo, root)
         else:
             actual = dict(
                 repo=repo, head_sha=sha, **constellation.analyze(root, repo, sha)

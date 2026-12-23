@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from verification.check import verify_snapshot
-from verification.runtime import score_fields
+from verification.runtime import score_fields, verify_pins
 from verification.source import extractor, verify_sources
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -219,7 +219,7 @@ REVIEW_NOTES = {
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
-    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.0, which has no V2 format.",
+    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
     "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
     "firedancer-io/agave": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
@@ -488,6 +488,7 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         root = Path(directory)
         result = score_checkout(item, root)
         result["source_check"] = verify_sources(extractor(), root, "scoreboard", result)
+        verify_pins(result["repo"], root)
         return result
 
 NON_CODE = re.compile(

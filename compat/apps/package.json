@@ -1,0 +1,24 @@
+{
+  "name": "pq-compat-apps",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@metaplex-foundation/beet": "0.7.2",
+    "@noble/curves": "1.8.0",
+    "@noble/hashes": "1.7.2",
+    "@okxweb3/crypto-lib": "2.0.6",
+    "@scure/base": "1.2.6",
+    "@solana/kit": "8.6.0",
+    "@streamflow/common": "13.5.0",
+    "@trezor/network-solana": "10.0.1",
+    "@x402/svm": "2.35.0",
+    "bignumber.js": "9.1.2",
+    "bn.js": "4.12.3",
+    "borsh": "0.7.0",
+    "long": "5.2.4",
+    "protobufjs": "7.5.5",
+    "randombytes": "2.1.0",
+    "typeforce": "1.18.0",
+    "typescript": "5.9.3"
+  }
+}

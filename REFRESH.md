@@ -2,6 +2,20 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## V2 tests for 18 more projects on December 23
+
+We tested 18 more projects through the function each one uses to decode raw transaction bytes. They are eight Agave-based validators, x402, Streamflow, Trezor, Helius SDK, Kora, Surfpool, Yellowstone Jet, OKX, Keystone and Solana Explorer. All 18 read the legacy and v0 controls. Of 116 repositories, 32 now have a V2 result.
+
+Two read all four V2 transactions. Solana Explorer has its own V2 decoder, and the bytes matched when we joined its parts again. `apfitzge/agave` is the Edgenet reference branch, which patches its parser to read V2. Both rose from 63 to 93.
+
+The other 16 read none of them. Fourteen lost points to the 40-point cap that already applied to other failed parsers. Keystone and OKX already scored below 40. Paladin, Streamflow and OKX could not read V1 either. The index average moved from 50.3 to 49.6. No source result or scanned commit changed.
+
+Surfpool refused all four on size, because it applies the 1,232-byte limit to any version it does not know. Its decoder never saw them.
+
+BitGo and Anchor stay unscored because their readers accept a single format or fail the v0 control. Turnkey, Reown, Mobile Wallet Adapter and Raydium decode what a signer returns. Solana Pay, Helium, marginfi’s web apps, Marinade, Mango, Solayer CLI, LazorKit, Carbon, the Metaplex indexer and Jito’s ShredStream proxy also decode transactions, but only inside a server, a network request, a command-line tool or a wallet session. We found no function to call directly with raw bytes. They keep their source score without a cap, so they can rank above a tested project that fails. The list may be incomplete.
+
+[compat/projects.json](compat/projects.json) records the function, the build and the pinned source or lock entry behind each result. A refresh stops when a scanned commit carries a different reader.
+
 ## Transaction inspector and migration time on December 23
 
 The [transaction inspector](https://solpq.xyz/transactions/#inspector) sizes any mainnet signature or pasted transaction as V2 under Ed25519, FN-DSA-512 and ML-DSA-44. Its TypeScript rebuild matched the Python replay on all 7,998 non-vote transactions in 16 recent blocks.

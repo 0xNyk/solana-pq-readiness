@@ -80,6 +80,8 @@ export type Repository = {
       size_probes?: SizeProbes;
     }[];
     decoder?: string;
+    entry?: string;
+    source_built?: boolean;
     tested_at: string;
   };
   source_check?: { files: number; manifests: number; sha256: string };
