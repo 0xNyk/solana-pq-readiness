@@ -22,6 +22,10 @@ type Group = {
   fee_payers: number;
   multi_signer: Share;
   structural_limit: Share;
+  examples: Record<
+    "rescued" | "over",
+    { bytes: number; signature: string } | null
+  >;
   schemes: Record<
     "ml_dsa_44" | "fn_dsa_512",
     Record<"payer" | "sponsored" | "funded" | "wallets" | "all", Scenario>
@@ -83,10 +87,32 @@ const kpis = [
   },
 ];
 
-function Rate({ share }: { share: Share }) {
+function Examples({ examples }: Pick<Group, "examples">) {
+  const links = [
+    { label: "Needs 12 KiB", example: examples.rescued },
+    { label: "Over 12 KiB", example: examples.over },
+  ].filter((link) => link.example);
+  if (!links.length) return "None to show";
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+      {links.map(({ label, example }) => (
+        <a
+          key={label}
+          href={"/transactions/?sig=" + example!.signature}
+          title={example!.signature}
+          style={{ margin: 0 }}
+        >
+          {label}, {fmt(example!.bytes)} B
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Rate({ share, good = false }: { share: Share; good?: boolean }) {
   return (
     <>
-      <span className={share.count ? "tag-red" : "tag-mint"}>
+      <span className={share.count && !good ? "tag-red" : "tag-mint"}>
         {pct(share.pct)}
       </span>{" "}
       {share.count > 0 && (
@@ -323,7 +349,7 @@ export default function Replay() {
           .
         </p>
       </div>
-      <div className="replay-block">
+      <div className="replay-block" id="by-program">
         <div className="replay-block-head">
           <h3>Results by program</h3>
           <span className="replay-meta-note">
@@ -338,12 +364,12 @@ export default function Replay() {
             <thead>
               <tr>
                 <th>Transactions that reference</th>
-                <th className="num">Over 8,192 B</th>
-                <th className="num">Over 12,288 B</th>
+                <th className="num">Over 8 KiB</th>
+                <th className="num">Rescued by 12 KiB</th>
+                <th className="num">Still over 12 KiB</th>
                 <th className="num">Sampled</th>
                 <th className="num">Fee payers</th>
-                <th className="num">Multiple signers</th>
-                <th className="num">Median / max</th>
+                <th>Check a real one</th>
               </tr>
             </thead>
             <tbody>
@@ -357,20 +383,23 @@ export default function Replay() {
                     <td>
                       <strong>{name}</strong>
                     </td>
-                    {(["8192", "12288"] as const).map((cap) => (
-                      <td className="num" key={cap}>
+                    {[
+                      size.over["8192"],
+                      size.fixed_by_12288,
+                      size.over["12288"],
+                    ].map((share, i) => (
+                      <td className="num" key={i}>
                         {group.transactions < MIN_SAMPLE ? (
-                          `${size.over[cap].count} of ${group.transactions}`
+                          `${share.count} of ${group.transactions}`
                         ) : (
-                          <Rate share={size.over[cap]} />
+                          <Rate share={share} good={i === 1} />
                         )}
                       </td>
                     ))}
                     <td className="num">{fmt(group.transactions)}</td>
                     <td className="num">{fmt(group.fee_payers)}</td>
-                    <td className="num">{fmt(group.multi_signer.count)}</td>
-                    <td className="num">
-                      {fmt(size.p50)} / {fmt(size.max)} B
+                    <td className="tx-links">
+                      <Examples examples={group.examples} />
                     </td>
                   </tr>
                 );
@@ -380,8 +409,9 @@ export default function Replay() {
         </TableScroll>
         <p className="replay-footnote">
           Programs with fewer than {MIN_SAMPLE} sampled transactions show counts
-          only. A transaction counts for every program it lists. One fee payer
-          sent{" "}
+          only. A transaction counts for every program it lists. “Jito tips”
+          means the transaction lists a Jito tip account, which does not prove
+          it landed in a bundle. One fee payer sent{" "}
           {groups[
             "Jupiter v6"
           ].schemes.ml_dsa_44.wallets.largest_payer_share_over_8192.toFixed(0)}
@@ -409,6 +439,9 @@ export default function Replay() {
           {squads.schemes.ml_dsa_44.wallets.over["12288"].count} exceed 12,288
           B.
         </p>
+        <div className="replay-footnote">
+          <Examples examples={squads.examples} />
+        </div>
       </div>
       <div className="replay-block">
         <div className="replay-block-head">

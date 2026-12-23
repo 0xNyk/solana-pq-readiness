@@ -1,0 +1,349 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  EDGENET_LIMIT,
+  fromBase64,
+  MODEL_LIMIT,
+  newAccountSigners,
+  readInput,
+  rebuild,
+  SCHEMES,
+  structuralLimits,
+  wireSize,
+  type Rebuilt,
+} from "../lib/inspect";
+import styles from "./Inspector.module.css";
+import TableScroll from "./TableScroll";
+
+const RPC = "https://solana-rpc.publicnode.com";
+const fmt = (n: number) => n.toLocaleString("en-US");
+const plural = (n: number, word: string) =>
+  `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
+
+type Fetched = {
+  transaction: string;
+  preBalances: number[];
+  postBalances: number[];
+};
+type Result = {
+  tx: Rebuilt;
+  created: number;
+  source: string;
+  signature?: string;
+};
+
+async function savedExample(signature: string) {
+  try {
+    const response = await fetch("/replay-examples.json");
+    const saved: Record<string, Fetched> = await response.json();
+    return saved[signature];
+  } catch {
+    return undefined; // The RPC node may still have it.
+  }
+}
+
+async function fromRpc(signature: string, rpc: string): Promise<Fetched> {
+  let body;
+  try {
+    const response = await fetch(rpc, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "getTransaction",
+        params: [
+          signature,
+          {
+            encoding: "base64",
+            maxSupportedTransactionVersion: 1,
+            commitment: "confirmed",
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    body = await response.json();
+  } catch {
+    throw new Error(
+      "The RPC node did not answer. Try another node, or paste the transaction as base64.",
+    );
+  }
+  if (body.error)
+    throw new Error("The RPC node returned an error: " + body.error.message);
+  if (!body.result)
+    throw new Error(
+      rpc === RPC
+        ? "PublicNode does not have this transaction. It keeps about 30 hours of history, so use an RPC node with full history for older ones."
+        : "This RPC node does not have the transaction.",
+    );
+  const { transaction, meta } = body.result;
+  return {
+    transaction: transaction[0],
+    preBalances: meta?.preBalances ?? [],
+    postBalances: meta?.postBalances ?? [],
+  };
+}
+
+function verdict(tx: Rebuilt, bytes: number) {
+  if (structuralLimits(tx).length)
+    return { text: "Breaks a V2 limit at any size", tone: "tag-red" };
+  if (bytes <= EDGENET_LIMIT) return { text: "Fits 8 KiB", tone: "tag-mint" };
+  if (bytes <= MODEL_LIMIT) return { text: "Needs 12 KiB", tone: "tag-gold" };
+  return { text: "Over 12 KiB", tone: "tag-red" };
+}
+
+function Reasons({ tx, created }: { tx: Rebuilt; created: number }) {
+  const mldsa = SCHEMES[2];
+  const bytes = wireSize(tx, mldsa.slot);
+  const limits = structuralLimits(tx);
+  const keys = tx.signers * mldsa.slot;
+  const lead =
+    bytes > EDGENET_LIMIT
+      ? `With ML-DSA-44 on every signer, this transaction is ${fmt(bytes - EDGENET_LIMIT)} B over 8 KiB${bytes > MODEL_LIMIT ? ` and ${fmt(bytes - MODEL_LIMIT)} B over 12 KiB` : ""}.`
+      : `With ML-DSA-44 on every signer, ${fmt(EDGENET_LIMIT - bytes)} B remain under 8 KiB.`;
+  return (
+    <ul className={styles.reasons}>
+      <li>{lead}</li>
+      <li>
+        {plural(tx.signers, "signer")} at {fmt(mldsa.slot)} B each take{" "}
+        {fmt(keys)} B, {Math.round((100 * keys) / bytes)}% of the total.
+      </li>
+      {tx.fromTables > 0 && (
+        <li>
+          V2 has no lookup tables, so {plural(tx.fromTables, "table account")}{" "}
+          {tx.fromTables === 1 ? "moves" : "move"} into the message at 32 B
+          each.
+        </li>
+      )}
+      {limits.map(({ label, value, max }) => (
+        <li key={label}>
+          It has {value} {label}. V2 allows {max}, and a larger packet does not
+          change that.
+        </li>
+      ))}
+      {created > 0 && (
+        <li>
+          {plural(created, "signer")} only {created === 1 ? "signs" : "sign"} to
+          create {created === 1 ? "its" : "their"} own account and could stay on
+          Ed25519. That gives{" "}
+          {fmt(wireSize(tx, mldsa.slot, tx.signers - created))} B.
+        </li>
+      )}
+    </ul>
+  );
+}
+
+export default function Inspector({ sample }: { sample: string }) {
+  const [input, setInput] = useState("");
+  const [rpc, setRpc] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<Result>();
+  const [copied, setCopied] = useState("Copy link");
+  const latest = useRef(0);
+
+  const inspect = useCallback(async (text: string, node: string) => {
+    const run = ++latest.current;
+    setBusy(true);
+    setError("");
+    setResult(undefined);
+    setCopied("Copy link");
+    try {
+      const { signature, raw } = readInput(text);
+      let next: Result;
+      if (raw) next = { tx: rebuild(raw), created: 0, source: "Pasted bytes" };
+      else {
+        const saved = await savedExample(signature);
+        if (!saved && node && !/^https?:\/\/\S+$/.test(node))
+          throw new Error("Enter the RPC address as a full https:// URL.");
+        const found = saved ?? (await fromRpc(signature, node || RPC));
+        const tx = rebuild(fromBase64(found.transaction));
+        next = {
+          tx,
+          created: newAccountSigners(tx, found.preBalances, found.postBalances),
+          source: saved
+            ? "Saved with the mainnet sample"
+            : "Fetched from " + new URL(node || RPC).host,
+          signature,
+        };
+      }
+      if (run !== latest.current) return;
+      setResult(next);
+      const url = new URL(location.href);
+      // A pasted transaction may be unsent, so only signatures go in the address.
+      if (next.signature) url.searchParams.set("sig", next.signature);
+      else url.searchParams.delete("sig");
+      history.replaceState(history.state, "", url);
+    } catch (problem) {
+      if (run === latest.current)
+        setError(
+          problem instanceof Error
+            ? problem.message
+            : "This transaction could not be read.",
+        );
+    } finally {
+      if (run === latest.current) setBusy(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const shared = new URLSearchParams(location.search).get("sig");
+    if (!shared) return;
+    setInput(shared);
+    inspect(shared, "");
+  }, [inspect]);
+
+  async function copyLink() {
+    const url = `${location.origin}/transactions/?sig=${result!.signature}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied("Copied");
+    } catch {
+      setCopied("Copy the page address");
+    }
+  }
+
+  return (
+    <section
+      id="inspector"
+      className="sim-section"
+      aria-labelledby="inspector-heading"
+    >
+      <div className="sim-head">
+        <div>
+          <h2 id="inspector-heading">Will your transaction fit?</h2>
+          <p className="sim-sub">
+            Paste a mainnet signature or a base64 transaction. We rebuild it as
+            V2 in your browser and show its exact size with each signature
+            scheme.
+          </p>
+        </div>
+      </div>
+      <form
+        className={styles.form}
+        onSubmit={(event) => {
+          event.preventDefault();
+          inspect(input, rpc.trim());
+        }}
+      >
+        <label htmlFor="inspect-input">Signature or base64 transaction</label>
+        <div className={styles.row}>
+          <textarea
+            id="inspect-input"
+            rows={2}
+            spellCheck={false}
+            autoComplete="off"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                event.currentTarget.form!.requestSubmit();
+              }
+            }}
+          />
+          <button type="submit" disabled={busy}>
+            {busy ? "Checking…" : "Check size"}
+          </button>
+        </div>
+        <div className={styles.hint}>
+          <button
+            type="button"
+            onClick={() => {
+              setInput(sample);
+              inspect(sample, "");
+            }}
+          >
+            Try a Jupiter swap from our sample
+          </button>
+          <details>
+            <summary>Use another RPC node</summary>
+            <label htmlFor="inspect-rpc">RPC address</label>
+            <input
+              id="inspect-rpc"
+              type="url"
+              placeholder="https://"
+              spellCheck={false}
+              autoComplete="off"
+              value={rpc}
+              onChange={(event) => setRpc(event.target.value)}
+            />
+          </details>
+        </div>
+        <p className={styles.privacy}>
+          Signatures are looked up through PublicNode unless you choose another
+          node. Pasted transactions and your RPC address stay in this page.
+        </p>
+      </form>
+      <div aria-live="polite">
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+        {result && (
+          <div className={styles.result} data-testid="inspection">
+            <div className={styles.facts}>
+              <span>
+                {result.tx.format}, {fmt(result.tx.originalBytes)} B today
+              </span>
+              <span>{plural(result.tx.signers, "signer")}</span>
+              <span>{plural(result.tx.accounts, "account")}</span>
+              <span>{plural(result.tx.instructions, "instruction")}</span>
+              <span>{result.source}</span>
+              {result.signature && (
+                <button type="button" onClick={copyLink}>
+                  {copied}
+                </button>
+              )}
+            </div>
+            <TableScroll>
+              <table
+                className="replay-table"
+                aria-label="Size of this transaction as V2"
+                style={{ minWidth: 0 }}
+              >
+                <thead>
+                  <tr>
+                    <th>Signatures</th>
+                    <th className="num">Every signer</th>
+                    <th>Result</th>
+                    <th className="num">Fee payer only</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SCHEMES.map(({ key, name, slot }) => {
+                    const bytes = wireSize(result.tx, slot);
+                    const { text, tone } = verdict(result.tx, bytes);
+                    return (
+                      <tr key={key}>
+                        <td>
+                          <strong>{name}</strong>
+                        </td>
+                        <td className="num">{fmt(bytes)} B</td>
+                        <td>
+                          <span className={tone}>{text}</span>
+                        </td>
+                        <td className="num">
+                          {fmt(wireSize(result.tx, slot, 1))} B
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </TableScroll>
+            <Reasons tx={result.tx} created={result.created} />
+          </div>
+        )}
+      </div>
+      <p className="replay-footnote">
+        V2 is not active on mainnet. Edgenet accepts ML-DSA-44 up to 8,192 B.
+        FN-DSA-512 sizes assume the same slot format, and 12,288 B is a roadmap
+        target. We measure size only, so a transaction that fits can still fail
+        to run.
+      </p>
+    </section>
+  );
+}

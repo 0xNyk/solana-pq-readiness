@@ -2,6 +2,8 @@
 
 Use this guide to review a specific Solana change with the [SolPQ index](https://solpq.xyz/). The [developer guide](https://solpq.xyz/developers/) generates commands for each indexed project.
 
+To add these checks to another repository, copy the short [AGENTS.md block](https://solpq.xyz/#add-to-your-repo) instead of this whole guide.
+
 ## Start with the evidence
 
 Use Git and Python 3.11 or newer. Run the following from a reviewed checkout of [solana-pq-readiness](https://github.com/0xNyk/solana-pq-readiness). Replace `anza-xyz/agave` with the upstream repository and `../agave` with the full local checkout. Use the upstream name for forks so validator rules and monorepo filters stay consistent.

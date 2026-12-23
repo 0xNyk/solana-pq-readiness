@@ -213,7 +213,7 @@ test.describe("readiness dashboard", () => {
       expect(v.node === "ok", `${v.format} ${v.name}`).toBe(v.kind === "valid");
     await page.goto("/transactions/");
     const rows = page.locator("#invalid-tests tbody tr");
-    await expect(rows).toHaveCount(16);
+    await expect(rows).toHaveCount(19);
     const go = rows.filter({ hasText: "solana-go" });
     const missed = sdkResults.invalid.filter(
       (r) =>

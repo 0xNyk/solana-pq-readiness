@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-23T01:08:37+00:00",
+ "collected_at": "2026-12-23T05:04:40+00:00",
  "rpc": "https://api.mainnet-beta.solana.com",
  "seed": 20261223,
  "days": 7,
@@ -1723,6 +1723,16 @@
   ],
   "Token-2022": [
    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+  ],
+  "Jito tips": [
+   "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT",
+   "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+   "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49",
+   "96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5",
+   "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh",
+   "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe",
+   "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY",
+   "DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL"
   ]
  },
  "scenarios": {
@@ -1736,6 +1746,108 @@
   "ml_dsa_44": 3734,
   "fn_dsa_512": 1565
  },
+ "signer_limits": [
+  {
+   "signers": 1,
+   "total": 80478,
+   "over": {
+    "8192": 0,
+    "12000": 0,
+    "12288": 0,
+    "16384": 0
+   }
+  },
+  {
+   "signers": 2,
+   "total": 3013,
+   "over": {
+    "8192": 1626,
+    "12000": 0,
+    "12288": 0,
+    "16384": 0
+   }
+  },
+  {
+   "signers": 3,
+   "total": 1644,
+   "over": {
+    "8192": 1644,
+    "12000": 1312,
+    "12288": 1269,
+    "16384": 0
+   }
+  },
+  {
+   "signers": 4,
+   "total": 124,
+   "over": {
+    "8192": 124,
+    "12000": 124,
+    "12288": 124,
+    "16384": 0
+   }
+  },
+  {
+   "signers": 5,
+   "total": 52,
+   "over": {
+    "8192": 52,
+    "12000": 52,
+    "12288": 52,
+    "16384": 52
+   }
+  },
+  {
+   "signers": 6,
+   "total": 17,
+   "over": {
+    "8192": 17,
+    "12000": 17,
+    "12288": 17,
+    "16384": 17
+   }
+  },
+  {
+   "signers": 7,
+   "total": 2,
+   "over": {
+    "8192": 2,
+    "12000": 2,
+    "12288": 2,
+    "16384": 2
+   }
+  },
+  {
+   "signers": 8,
+   "total": 19,
+   "over": {
+    "8192": 19,
+    "12000": 19,
+    "12288": 19,
+    "16384": 19
+   }
+  },
+  {
+   "signers": 9,
+   "total": 2,
+   "over": {
+    "8192": 2,
+    "12000": 2,
+    "12288": 2,
+    "16384": 2
+   }
+  },
+  {
+   "signers": 12,
+   "total": 1,
+   "over": {
+    "8192": 1,
+    "12000": 1,
+    "12288": 1,
+    "16384": 1
+   }
+  }
+ ],
  "largest_batch": {
   "signers": 3,
   "accounts": 13,
@@ -2470,6 +2582,16 @@
       }
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8944,
+     "signature": "3Fkyaxfv24iLfhMjU6HMp3FKmZnwuuJitbnbUvmhk7VysZXPR4aWibzqSDJEGR661WT3yJfa1vJsPB9tqBTeqsLW"
+    },
+    "over": {
+     "bytes": 12300,
+     "signature": "2cKcvJWt9LnVVP4riVpgiopd2v735BxhMSYkY5CnvPtA45iY8GsSvRo5Q7TH33ypECSmCamWb74KfygysrTieLx7"
+    }
    }
   },
   "Successful transactions": {
@@ -3176,6 +3298,16 @@
        "12": 1
       }
      }
+    }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8961,
+     "signature": "ZrMKqLLQeyWdvJKwognJucstdFLBkJHB36gVMsGFAAuFVqMRJSFHaxaGxFkerxbzL5aTCQz8D5cGng5W719GDiw"
+    },
+    "over": {
+     "bytes": 12300,
+     "signature": "2bmu2CxYo2xu9nw2KEQx383WVWH3wmZucCDujew8S7eMgEmhZxx3dRHQXbFXwYAgvLUs1s1GAWf8BbgSUGLjG3ak"
     }
    }
   },
@@ -3884,6 +4016,16 @@
       }
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8944,
+     "signature": "3Fkyaxfv24iLfhMjU6HMp3FKmZnwuuJitbnbUvmhk7VysZXPR4aWibzqSDJEGR661WT3yJfa1vJsPB9tqBTeqsLW"
+    },
+    "over": {
+     "bytes": 12300,
+     "signature": "2cKcvJWt9LnVVP4riVpgiopd2v735BxhMSYkY5CnvPtA45iY8GsSvRo5Q7TH33ypECSmCamWb74KfygysrTieLx7"
+    }
    }
   },
   "Jupiter v6": {
@@ -4536,6 +4678,16 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 9003,
+     "signature": "PqGikykXzqL8bk5NMaGcrYAmxjAtrPYDtP7b9fonoz8K8PgerFHiXLZdbmWfYm1ZSkcS4H7txSP8y8sBocMy8S1"
+    },
+    "over": {
+     "bytes": 12813,
+     "signature": "23rNqRE9N4jpsFt5UuUCPCs3rk8QfXn3x43hPheY1TwrnpwCkiCrsB7Xvq2uhGP646RPT7mQSVQ2Gbqi87GHNQmj"
+    }
    }
   },
   "Kamino Lending": {
@@ -5176,6 +5328,10 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": null,
+    "over": null
    }
   },
   "Raydium": {
@@ -5828,6 +5984,16 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 9044,
+     "signature": "BVG1sQGRSNCRQsWbwaSCN1WjTEqfJBz2n415UngsMsMCd12dovuDpzayurCJXvLfb5qsd7uvvdFxjGriQFG3qcR"
+    },
+    "over": {
+     "bytes": 12736,
+     "signature": "3Q38usCZ4fVzZZayrfaPds1mghoCErAqHeTDhgZgJDwprxoY89Y4aMGhMDVnWkmF5J6ZTvzwyePBNg1c2TbMoGdP"
+    }
    }
   },
   "Squads v4": {
@@ -6468,6 +6634,10 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": null,
+    "over": null
    }
   },
   "Orca Whirlpools": {
@@ -7120,6 +7290,16 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 9323,
+     "signature": "keJbvc3TN37WAfMF3EubPtQKYPXH7ZwKTsGJ2aUL7kXWHQELC3a1LbruqhQ6xEa5hhq686mtGidCHsSjKWkd7hj"
+    },
+    "over": {
+     "bytes": 12736,
+     "signature": "3Q38usCZ4fVzZZayrfaPds1mghoCErAqHeTDhgZgJDwprxoY89Y4aMGhMDVnWkmF5J6ZTvzwyePBNg1c2TbMoGdP"
+    }
    }
   },
   "Meteora DLMM": {
@@ -7771,6 +7951,16 @@
       "largest_payer_share_over_8192": 0,
       "over_8192_by_pq_signers": {}
      }
+    }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 9248,
+     "signature": "Pp5iTFGhqFbNruK1NezwKLBLLSnTQpVdHArEpe5JS2vvFimyEtUMcwpdqY9kqfZBaYvq7TxTybD6x6fKz8RRisM"
+    },
+    "over": {
+     "bytes": 12731,
+     "signature": "4NNbbyq9grkrvhrh1xhS7mG56TjmF27L7f5vuLHQRGfe5WNF2gDa5auF6tZT1XAtVjTW2a8ia66uj5sK3bm62koJ"
     }
    }
   },
@@ -8436,6 +8626,16 @@
       }
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8788,
+     "signature": "QzeKtjEXdyb8pY1BUhZwLUuGvcuBofHQgH1EtvNNrcQLfCT2sr5H5MPZ4NewH9bKJC29H1Zz4scfJdaWNABb7uK"
+    },
+    "over": {
+     "bytes": 12394,
+     "signature": "5N6ji525mVJR1r2ufd3Z2PisYpdPy9MPQMLC36xJeDMXh4SPNWGDZ5LnEU5y3aVBuK5GCRCJLqqaUQgtnfNocZPR"
+    }
    }
   },
   "marginfi v2": {
@@ -9076,6 +9276,10 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": null,
+    "over": null
    }
   },
   "Drift (Velocity)": {
@@ -9715,6 +9919,10 @@
       "over_8192_by_pq_signers": {}
      }
     }
+   },
+   "examples": {
+    "rescued": null,
+    "over": null
    }
   },
   "Token-2022": {
@@ -10414,109 +10622,676 @@
       }
      }
     }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8972,
+     "signature": "L6mNU6mLr9UVqeWeokEFPor9dVGvwd6XEmrUiRJcJoz5S7HishogNzyboAao1J7CrKjkJEhtcf5YZFPh76okMEG"
+    },
+    "over": {
+     "bytes": 15910,
+     "signature": "9smTuNZHw9uVcDUqTnKtZZfYgWrSLcBLWMqHw7QGcX6rEKwdqkTAHGjGshrX9wXiQ1zNnhabgPFUGhkqgKmTKS5"
+    }
+   }
+  },
+  "Jito tips": {
+   "transactions": 7076,
+   "blocks_present": 240,
+   "fee_payers": 930,
+   "succeeded": 4586,
+   "versions": {
+    "1": 5307,
+    "0": 1139,
+    "legacy": 630
+   },
+   "multi_signer": {
+    "count": 131,
+    "pct": 1.851,
+    "ci95": [
+     1.538,
+     2.212
+    ]
+   },
+   "multi_wallet": {
+    "count": 123,
+    "pct": 1.738,
+    "ci95": [
+     1.413,
+     2.096
+    ]
+   },
+   "structural_limit": {
+    "count": 0,
+    "pct": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "schemes": {
+    "ml_dsa_44": {
+     "payer": {
+      "p50": 4683,
+      "p95": 6283,
+      "p99": 6536,
+      "max": 7236,
+      "over": {
+       "4096": {
+        "count": 5673,
+        "pct": 80.172,
+        "ci95": [
+         76.928,
+         83.345
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     },
+     "sponsored": {
+      "p50": 4683,
+      "p95": 6308,
+      "p99": 6544,
+      "max": 8499,
+      "over": {
+       "4096": {
+        "count": 5673,
+        "pct": 80.172,
+        "ci95": [
+         76.928,
+         83.345
+        ]
+       },
+       "8192": {
+        "count": 2,
+        "pct": 0.028,
+        "ci95": [
+         0.0,
+         0.061
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 2,
+       "pct": 0.028,
+       "ci95": [
+        0.0,
+        0.061
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.108,
+       0.108,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 2,
+      "largest_payer_share_over_8192": 50.0,
+      "over_8192_by_pq_signers": {
+       "2": 2
+      }
+     },
+     "funded": {
+      "p50": 4722,
+      "p95": 6365,
+      "p99": 7805,
+      "max": 12078,
+      "over": {
+       "4096": {
+        "count": 5696,
+        "pct": 80.497,
+        "ci95": [
+         77.306,
+         83.581
+        ]
+       },
+       "8192": {
+        "count": 55,
+        "pct": 0.777,
+        "ci95": [
+         0.54,
+         1.01
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 55,
+       "pct": 0.777,
+       "ci95": [
+        0.54,
+        1.01
+       ]
+      },
+      "over_8192_by_day": [
+       0.291,
+       0.527,
+       0.644,
+       1.075,
+       0.976,
+       1.107,
+       1.027
+      ],
+      "fee_payers_over_8192": 39,
+      "largest_payer_share_over_8192": 21.8,
+      "over_8192_by_pq_signers": {
+       "2": 42,
+       "3": 13
+      }
+     },
+     "wallets": {
+      "p50": 4722,
+      "p95": 6365,
+      "p99": 7805,
+      "max": 12168,
+      "over": {
+       "4096": {
+        "count": 5696,
+        "pct": 80.497,
+        "ci95": [
+         77.306,
+         83.581
+        ]
+       },
+       "8192": {
+        "count": 59,
+        "pct": 0.834,
+        "ci95": [
+         0.629,
+         1.053
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 59,
+       "pct": 0.834,
+       "ci95": [
+        0.629,
+        1.053
+       ]
+      },
+      "over_8192_by_day": [
+       0.436,
+       0.527,
+       0.752,
+       1.075,
+       0.976,
+       1.207,
+       1.027
+      ],
+      "fee_payers_over_8192": 43,
+      "largest_payer_share_over_8192": 20.3,
+      "over_8192_by_pq_signers": {
+       "2": 45,
+       "3": 14
+      }
+     },
+     "all": {
+      "p50": 4722,
+      "p95": 6382,
+      "p99": 7973,
+      "max": 12168,
+      "over": {
+       "4096": {
+        "count": 5696,
+        "pct": 80.497,
+        "ci95": [
+         77.306,
+         83.581
+        ]
+       },
+       "8192": {
+        "count": 65,
+        "pct": 0.919,
+        "ci95": [
+         0.696,
+         1.125
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 65,
+       "pct": 0.919,
+       "ci95": [
+        0.696,
+        1.125
+       ]
+      },
+      "over_8192_by_day": [
+       0.436,
+       0.738,
+       0.859,
+       1.075,
+       1.193,
+       1.207,
+       1.129
+      ],
+      "fee_payers_over_8192": 49,
+      "largest_payer_share_over_8192": 18.5,
+      "over_8192_by_pq_signers": {
+       "2": 50,
+       "3": 15
+      }
+     }
+    },
+    "fn_dsa_512": {
+     "payer": {
+      "p50": 2514,
+      "p95": 4114,
+      "p99": 4367,
+      "max": 5067,
+      "over": {
+       "4096": {
+        "count": 515,
+        "pct": 7.278,
+        "ci95": [
+         5.561,
+         8.484
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     },
+     "sponsored": {
+      "p50": 2514,
+      "p95": 4114,
+      "p99": 4367,
+      "max": 5067,
+      "over": {
+       "4096": {
+        "count": 516,
+        "pct": 7.292,
+        "ci95": [
+         5.566,
+         8.507
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     },
+     "funded": {
+      "p50": 2553,
+      "p95": 4142,
+      "p99": 4375,
+      "max": 5571,
+      "over": {
+       "4096": {
+        "count": 536,
+        "pct": 7.575,
+        "ci95": [
+         5.966,
+         8.743
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     },
+     "wallets": {
+      "p50": 2553,
+      "p95": 4142,
+      "p99": 4397,
+      "max": 5661,
+      "over": {
+       "4096": {
+        "count": 537,
+        "pct": 7.589,
+        "ci95": [
+         5.978,
+         8.756
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     },
+     "all": {
+      "p50": 2553,
+      "p95": 4146,
+      "p99": 4493,
+      "max": 5661,
+      "over": {
+       "4096": {
+        "count": 544,
+        "pct": 7.688,
+        "ci95": [
+         6.087,
+         8.847
+        ]
+       },
+       "8192": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "12288": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "16384": {
+        "count": 0,
+        "pct": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "fixed_by_12288": {
+       "count": 0,
+       "pct": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "over_8192_by_day": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "fee_payers_over_8192": 0,
+      "largest_payer_share_over_8192": 0,
+      "over_8192_by_pq_signers": {}
+     }
+    }
+   },
+   "examples": {
+    "rescued": {
+     "bytes": 8413,
+     "signature": "4MjBjGXeLBRoDQzKZ2ATgjxncFkyWufntfqujnDPv88KPRNTGd5iaGapsofrC2TVHu6gqCytYWQVvMzrSSKbADX8"
+    },
+    "over": null
    }
   }
- },
- "signer_limits": [
-  {
-   "signers": 1,
-   "total": 80478,
-   "over": {
-    "8192": 0,
-    "12000": 0,
-    "12288": 0,
-    "16384": 0
-   }
-  },
-  {
-   "signers": 2,
-   "total": 3013,
-   "over": {
-    "8192": 1626,
-    "12000": 0,
-    "12288": 0,
-    "16384": 0
-   }
-  },
-  {
-   "signers": 3,
-   "total": 1644,
-   "over": {
-    "8192": 1644,
-    "12000": 1312,
-    "12288": 1269,
-    "16384": 0
-   }
-  },
-  {
-   "signers": 4,
-   "total": 124,
-   "over": {
-    "8192": 124,
-    "12000": 124,
-    "12288": 124,
-    "16384": 0
-   }
-  },
-  {
-   "signers": 5,
-   "total": 52,
-   "over": {
-    "8192": 52,
-    "12000": 52,
-    "12288": 52,
-    "16384": 52
-   }
-  },
-  {
-   "signers": 6,
-   "total": 17,
-   "over": {
-    "8192": 17,
-    "12000": 17,
-    "12288": 17,
-    "16384": 17
-   }
-  },
-  {
-   "signers": 7,
-   "total": 2,
-   "over": {
-    "8192": 2,
-    "12000": 2,
-    "12288": 2,
-    "16384": 2
-   }
-  },
-  {
-   "signers": 8,
-   "total": 19,
-   "over": {
-    "8192": 19,
-    "12000": 19,
-    "12288": 19,
-    "16384": 19
-   }
-  },
-  {
-   "signers": 9,
-   "total": 2,
-   "over": {
-    "8192": 2,
-    "12000": 2,
-    "12288": 2,
-    "16384": 2
-   }
-  },
-  {
-   "signers": 12,
-   "total": 1,
-   "over": {
-    "8192": 1,
-    "12000": 1,
-    "12288": 1,
-    "16384": 1
-   }
-  }
- ]
+ }
 }

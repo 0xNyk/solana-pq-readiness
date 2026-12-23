@@ -51,6 +51,11 @@ export default function Overview({
             <a href="#repositories">
               Browse repositories <span aria-hidden="true">↓</span>
             </a>
+            {!paper && (
+              <a href="#add-to-your-repo">
+                Add to your repo <span aria-hidden="true">↓</span>
+              </a>
+            )}
             <Methodology kind={kind} version={version} />
           </div>
         </div>

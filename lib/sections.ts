@@ -3,9 +3,11 @@ export const reportPages = {
     name: "Transactions",
     title: "Post-quantum transactions on Solana",
     description:
-      "Random mainnet blocks rebuilt as V2 transactions with ML-DSA-44 signatures, tests of published Solana SDKs and a size simulator.",
+      "Check any mainnet transaction as V2, see which programs outgrow 8 and 12 KiB, and compare tests of published Solana SDKs.",
     sections: {
+      inspector: "Check a transaction",
       replay: "Mainnet transactions",
+      "by-program": "Results by program",
       "sdk-tests": "SDK tests",
       "wire-boundaries": "12 KiB probes",
       "provider-tests": "Provider SDKs",
@@ -18,8 +20,9 @@ export const reportPages = {
     name: "Ecosystem",
     title: "Post-quantum work across Solana",
     description:
-      "Wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
+      "Validator client coverage, wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
     sections: {
+      "validator-clients": "Validator clients",
       "wallet-custody-matrix": "Wallets and custody",
       "cross-chain-pq": "Other networks",
       "mainnet-exposure": "Mainnet exposure",
@@ -31,8 +34,10 @@ export const reportPages = {
     name: "Research",
     title: "Solana post-quantum research",
     description:
-      "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, the migration roadmap and benchmarks for Solana.",
+      "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, migration time under current block limits and benchmarks for Solana.",
     sections: {
+      "benchmark-index": "Benchmark data",
+      "migration-time": "Migration time",
       "dec22-receipts": "Dec 22 receipts",
       "beyond-signatures": "Beyond signatures",
       "qday-velocity": "Q-Day scenarios",
@@ -50,6 +55,7 @@ export const reportPages = {
       "Find the source lines behind a score, compare your branch with a base commit and test how your build handles V2 transactions.",
     sections: {
       "local-check": "Local CLI",
+      "agent-setup": "Agent setup",
       "ci-check": "CI checks",
       "runtime-tests": "Runtime tests",
     },

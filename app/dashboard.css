@@ -109,6 +109,11 @@ label:focus-within {
   font-weight: 650;
   border-radius: 8px;
 }
+.hero-actions a + a {
+  background: none;
+  color: var(--mint);
+  border: 1px solid rgba(102, 239, 191, 0.4);
+}
 #methodology-btn {
   padding: 0;
   color: #d5d5d5;

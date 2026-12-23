@@ -143,12 +143,12 @@ export default function InvalidTests() {
         program for the instruction. We used each SDK’s reader and its own
         validator where it has one. The Rust crate leaves size, heap, duplicate
         accounts and the limits on accounts, instructions and signatures to the
-        node. Kit 8.7.0, sava and Firedancer still apply the V1 limit of 4,096
-        bytes from SIMD-0385, while Edgenet accepts 8,192. SDKs that cannot read
-        a format are left out. For Firedancer we ran only the parser. The
-        validator checks for duplicate accounts later. The Ledger app counts as
-        refusing when it falls back to blind signing. It sees only the message,
-        so we cut or added the byte there.
+        node. Kit 8.7.0, sava, Firedancer and its forks still apply the V1 limit
+        of 4,096 bytes from SIMD-0385, while Edgenet accepts 8,192. SDKs that
+        cannot read a format are left out. For the validators we ran only the
+        parser. Agave and Firedancer apply further V1 limits later. The Ledger
+        app counts as refusing when it falls back to blind signing. It sees only
+        the message, so we cut or added the byte there.
       </p>
     </section>
   );

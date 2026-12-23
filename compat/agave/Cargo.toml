@@ -1,0 +1,8 @@
+[package]
+name = "pq-compat-agave"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+agave-transaction-view = "=10.1.0"
+serde_json = "=1.0.157"
+base64 = "=0.22.1"

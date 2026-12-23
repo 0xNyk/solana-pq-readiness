@@ -9,6 +9,7 @@ import Overview from "./Overview";
 
 import ConstellationDataset from "./constellation/Dataset";
 import Dashboard from "./Dashboard";
+import AgentSetup from "./AgentSetup";
 import Findings from "./Findings";
 import MovedSections from "./MovedSections";
 import Metrics from "./Metrics";
@@ -57,6 +58,7 @@ export default function Home() {
       <MovedSections />
       <SiteHeader page="pq" />
       <Dashboard rows={rows} intro={<Intro />}>
+        <AgentSetup repos={repos.map((r) => r.repo).sort()} />
         <RatumFeed />
       </Dashboard>
       <SiteFooter kind="pq" />

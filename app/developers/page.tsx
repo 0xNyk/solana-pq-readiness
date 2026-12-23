@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import ReportPage from "../ReportPage";
 import { pageMetadata, source } from "../../lib/site";
 import { reportPages } from "../../lib/sections";
 import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
+import Command from "../CopyCommand";
 import Commands from "./Commands";
 import styles from "./guide.module.css";
 
@@ -10,6 +12,7 @@ const path = "/developers/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
 export const viewport = { themeColor: "#030303" };
+const workflow = readFileSync("public/solpq.yml", "utf8").trimEnd();
 export default function Page() {
   return (
     <ReportPage path={path}>
@@ -30,13 +33,28 @@ cd solana-pq-readiness`}</code>
             repos={snapshot.repos.map((r) => r.repo).sort()}
           />
         </section>
+        <section id="agent-setup">
+          <h2>Set up your coding agent</h2>
+          <p>
+            <a href="/#add-to-your-repo">Copy the AGENTS.md block</a> for your
+            repository. It pins the scanner, gives the exact command and tells
+            the agent to confirm each finding before changing code.
+          </p>
+        </section>
         <section id="ci-check">
           <h2>Catch regressions in CI</h2>
           <p>
-            Pin the scanner to a reviewed commit. Set <code>BASE_SHA</code> to
-            the PR base commit and make sure it exists in the target checkout.
-            Use a full checkout with enough history for both revisions. Save
-            stdout as a JSON artifact.
+            Save this as <code>.github/workflows/solpq.yml</code>. It fails a
+            pull request when any check loses points. Every action and the
+            scanner are pinned to a commit. You can also{" "}
+            <a href="/solpq.yml">download the file</a>.
+          </p>
+          <Command text={workflow} block />
+          <p>
+            In a fork, set <code>REPO</code> to the upstream name so the scanner
+            applies the same rules. To run the gate elsewhere, set{" "}
+            <code>BASE_SHA</code> to the PR base commit and make sure the
+            checkout contains it. The exit code tells you the result.
           </p>
           <dl>
             <dt>0</dt>
@@ -54,7 +72,8 @@ cd solana-pq-readiness`}</code>
             <dt>2</dt>
             <dd>
               The command failed. Check the revision, checkout path and scanner
-              diagnostics on stderr.
+              diagnostics on stderr. This also happens when either commit has no
+              source files the scanner reads.
             </dd>
           </dl>
           <p>
