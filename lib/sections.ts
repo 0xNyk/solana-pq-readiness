@@ -34,9 +34,10 @@ export const reportPages = {
     name: "Research",
     title: "Solana post-quantum research",
     description:
-      "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, migration time under current block limits and benchmarks for Solana.",
+      "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, block capacity, migration time and benchmarks for Solana.",
     sections: {
       "benchmark-index": "Benchmark data",
+      "block-capacity": "Block capacity",
       "migration-time": "Migration time",
       "dec22-receipts": "Dec 22 receipts",
       "beyond-signatures": "Beyond signatures",

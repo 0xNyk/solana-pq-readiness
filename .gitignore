@@ -42,6 +42,7 @@ venv/
 
 # Compatibility builds. Preserve lockfiles, fixtures and measured results.
 /compat/*/target/
+/replay/shred-count/target/
 /compat/crates/*/target/
 /compat/*/.src/
 /compat/dotnet/bin/

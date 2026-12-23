@@ -5,6 +5,7 @@ import squads from "../replay/squads-v4.json";
 import study from "../replay/blocks.json";
 import wires from "../compat/wires.json";
 import migration from "../data/migration.json";
+import capacity from "../replay/capacity.json";
 import saved from "../public/replay-examples.json";
 import { encodeBase58 } from "../lib/sdk/pda";
 import {
@@ -254,6 +255,25 @@ test("migration times follow the chosen share of each block", async ({
   await expect(row).toContainText(days("25"));
   await section.getByRole("button", { name: "Whole block" }).click();
   await expect(row).toContainText(days("100"));
+});
+
+test("block capacity follows the chosen data limit", async ({ page }) => {
+  await page.goto("/research/#block-capacity");
+  const section = page.locator("#block-capacity");
+  const row = section.getByRole("row", { name: /^ML-DSA-44/ });
+  const { kept } = capacity.schemes["ML-DSA-44"];
+  const cell = (id: keyof typeof kept) => Math.round(kept[id][5]) + "%";
+  await expect(row.getByRole("cell").last()).toContainText(cell("agave"));
+  await section.getByRole("img").hover();
+  const tip = section.getByText(/^\d+M compute units/);
+  expect((await tip.boundingBox())!.width).toBeLessThan(260);
+  await expect(section).toContainText("M compute units");
+  for (const [i, value] of kept.agave.entries())
+    await expect(row.getByRole("cell").nth(i + 1)).toContainText(
+      Math.round(value) + "%",
+    );
+  await section.getByRole("button", { name: /^Firedancer/ }).click();
+  await expect(row.getByRole("cell").last()).toContainText(cell("firedancer"));
 });
 
 test("tells V2 fixtures apart and reads every older format", () => {
