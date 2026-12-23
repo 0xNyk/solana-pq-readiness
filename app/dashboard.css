@@ -1904,7 +1904,21 @@ input.sim-num:focus {
   line-height: 1.5;
   margin: 8px 0;
 }
+.qd-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.qd-list li + li {
+  margin-top: 8px;
+}
+.qd-list strong {
+  color: var(--text, #f4f4f5);
+}
 .qd-note a,
+.qd-list a,
 .qd-card h3 a,
 .sim-sub a {
   color: var(--mint);
@@ -3477,7 +3491,7 @@ input.sim-num {
 
 .ratum-rubric a {
   color: #ccc;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .ratum-rubric a:hover {
@@ -3615,6 +3629,11 @@ input.sim-num {
 .code-matrix small {
   display: block;
   margin-top: 4px;
+}
+.code-matrix td small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .code-matrix-none {
   color: var(--muted);

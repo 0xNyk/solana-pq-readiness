@@ -393,7 +393,7 @@ fn log() { println!("old 1232-byte cap"); }
         check = self.score_fixture({"src/lib.rs": source})["checks"]["wire_limit"]
         self.assertEqual(check["points"], 20)
         self.assertEqual(check["evidence"], [])
-        source += "const PACKET_DATA_SIZE: usize = 1232;\n"
+        source += "const MAX_TX_SIZE: usize = 1232;\n"
         check = self.score_fixture({"src/lib.rs": source})["checks"]["wire_limit"]
         self.assertEqual(check["points"], 0)
         self.assertEqual(check["evidence"][0]["line"], 9)
@@ -534,10 +534,92 @@ fn log() { println!("old 1232-byte cap"); }
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):
             with self.subTest(suffix=suffix):
-                source = "export const TX_SIZE_LIMIT = PACKET_DATA_SIZE;" + suffix
+                source = "export const TX_SIZE_LIMIT = packetSize;" + suffix
                 check = self.score_fixture({"src/constants.ts": source})["checks"]["wire_limit"]
                 self.assertEqual(check["points"], 20)
                 self.assertEqual(check["evidence"], [])
+
+    def test_packet_constant_counts_only_where_it_limits_a_transaction(self):
+        limits = {
+            "src/inline.ts": "const PACKET_DATA_SIZE = 1232; if (serialized.length > PACKET_DATA_SIZE) throw Error();",
+            "src/a.ts": "if (serialized.length > PACKET_DATA_SIZE) throw new Error('too large');",
+            "src/b.ts": "export const TX_SIZE_LIMIT = PACKET_DATA_SIZE;",
+            "src/c.rs": "let size_max = (PACKET_DATA_SIZE - serialized_size) / size_per_ix;",
+            "src/d.rs": "let too_big = bytes.len() >= solana_sdk::packet::PACKET_DATA_SIZE;",
+        }
+        for path, source in limits.items():
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({path: source})["checks"]["wire_limit"]["points"], 0)
+        harmless = {
+            "src/a.ts": "import { PACKET_DATA_SIZE } from '@solana/web3.js';",
+            "src/b.rs": "pub const PACKET_DATA_SIZE: usize = 1280 - 40 - 8;",
+            "src/c.rs": "const WRITE_CHUNK_SIZE: usize = PACKET_DATA_SIZE - HEADER;",
+            "src/d.rs": "let c = config().with_limit::<PACKET_DATA_SIZE>();",
+            "offchain-message/src/lib.rs": "pub const MAX_LEN: usize = PACKET_DATA_SIZE - HEADER_LEN;",
+        }
+        for path, source in harmless.items():
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({path: source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_version_switch_between_named_limits_is_partial(self):
+        files = {
+            "src/limits.ts": "export const OLD_LIMIT = 1_232;\nexport const NEW_LIMIT = 4096;",
+            "src/build.ts": "import { NEW_LIMIT, OLD_LIMIT } from './limits';\nconst size = (version: number) => version === 1 ? NEW_LIMIT : OLD_LIMIT;",
+        }
+        files["src/limits.ts"] = files["src/limits.ts"].replace("OLD_LIMIT", "OLD_TX_SIZE_LIMIT")
+        files["src/build.ts"] = files["src/build.ts"].replace("OLD_LIMIT", "OLD_TX_SIZE_LIMIT")
+        check = self.score_fixture(files)["checks"]["wire_limit"]
+        self.assertEqual((check["points"], check["evidence"][0]["file"]), (10, "src/build.ts"))
+        files["src/other.ts"] = "if (size > OLD_TX_SIZE_LIMIT) throw new Error('too large');"
+        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 0)
+        del files["src/other.ts"]
+        files["src/limits.ts"] = files["src/limits.ts"].replace("4096", "8192")
+        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 20)
+
+    def test_c_comments_are_not_evidence(self):
+        comment = "/* The only format with a transaction\n   size above 1232 bytes. */\nint x;"
+        self.assertEqual(self.score_fixture({"src/txn.h": comment})["checks"]["wire_limit"]["points"], 20)
+        code = "#define MAX_TX_SIZE 1232"
+        self.assertEqual(self.score_fixture({"src/txn.h": code})["checks"]["wire_limit"]["points"], 0)
+
+    def test_local_pda_helper_accepts_every_owner(self):
+        helper = """export async function getAssociatedTokenAddress(mint, owner) {
+  const [ata] = await findAssociatedTokenPda({ mint, owner, tokenProgram });
+  return ata;
+}"""
+        files = {
+            "src/utils/ata.ts": helper,
+            "src/utils/index.ts": "export * from './ata';",
+            "src/lib.ts": "export * from './utils';",
+            "src/vault.ts": "import {\n  getAssociatedTokenAddress,\n} from './lib';\nconst a = await getAssociatedTokenAddress(mint, owner, program);",
+        }
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
+        files["src/utils/ata.ts"] = helper.replace("const [ata]", "if (!isOnCurve(owner)) throw new Error('no');\n  const [ata]")
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 0)
+
+        for unsafe in (
+            helper.replace("return ata;", "if (!isOnCurve(owner)) throw Error(); return ata;"),
+            "function getAssociatedTokenAddress(mint, owner) { return spl(mint, owner); }"
+            " const other = () => findAssociatedTokenPda({ mint, owner });",
+            "function getAssociatedTokenAddress(mint, owner) { /* findAssociatedTokenPda() */ return spl(mint, owner); }",
+        ):
+            with self.subTest(helper=unsafe):
+                files["src/utils/ata.ts"] = unsafe
+                self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 0)
+
+    def test_base58_length_range_is_not_a_signature_size(self):
+        source = "if (\n  signature.length < 64 ||\n  signature.length > 88\n) throw new Error('bad');"
+        self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["crypto_assumptions"]["points"], 20)
+        source = "return signatureBytes.byteLength === 64;"
+        self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["crypto_assumptions"]["points"], 0)
+
+    def test_reviewed_limit_covers_only_the_exact_line(self):
+        repo = "solana-foundation/solana-web3.js"
+        path, line = next(iter(audit.REVIEWED_LIMITS[repo][1]))
+        with patch.dict(audit.REVIEWED_LIMITS, {"example/repo": audit.REVIEWED_LIMITS[repo]}):
+            self.assertEqual(self.score_fixture({path: line})["checks"]["wire_limit"]["points"], 20)
+            changed = line.replace("wireTransaction", "anyTransaction")
+            self.assertEqual(self.score_fixture({path: changed})["checks"]["wire_limit"]["points"], 0)
 
     def test_javascript_wire_limit_ignores_comments_and_string_literals(self):
         source = """

@@ -357,7 +357,8 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
       <div className="sim-head">
         <div>
           <div className="sim-eyebrow">
-            SIMD-0385 layout · SIMD-0759 typed signatures (proposed)
+            SIMD-0385 layout · SIMD-0759 typed signatures (not active on
+            mainnet)
           </div>
           <h2 id="sim-heading">PQ TxV2 Size Simulator</h2>
           <p className="sim-sub">

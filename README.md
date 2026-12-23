@@ -1,6 +1,6 @@
 # Solana Post-Quantum Readiness Index
 
-[Open the index](https://pq.vardek.xyz/) · [Browser workbench](https://pq.vardek.xyz/demo/) · [Full audit results](AUDIT_SUMMARY.md)
+[Open the index](https://solpq.xyz/) · [Browser workbench](https://solpq.xyz/demo/) · [Full audit results](AUDIT_SUMMARY.md)
 
 The index scores Solana repositories against the Edgenet `5.0.0-alpha.2` baseline. Search by project, category or language, open a row for commit-pinned evidence, or export the filtered results as CSV.
 
@@ -14,9 +14,13 @@ Each repository earns up to 20 points for each of five checks.
 
 A pass earns 20 points, a partial earns 10, and a failure earns 0. Source coverage is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). These are static source checks. A high score alone cannot establish runtime compatibility or security.
 
+## Verify the published scores
+
+With [Elan](https://lean-lang.org/install/) installed, run `python3 verification/check.py`. Lean 4.36.0 checks the five point values, total and grade of every row in both JSON snapshots. [Scores.lean](verification/Scores.lean) also proves that five checks cannot exceed 100 points. The proof assumes the recorded scanner classifications. It does not evaluate the underlying repositories.
+
 ## Constellation readiness
 
-The [Constellation index](https://pq.vardek.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://solpq.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |
@@ -28,7 +32,7 @@ The [Constellation index](https://pq.vardek.xyz/constellation/) scores 77 of the
 
 The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. This rubric measures source coverage, without testing actual delivery, ordering or network support.
 
-Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://pq.vardek.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
+Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
 
 ## Local development
 
@@ -70,7 +74,7 @@ The probe only reads public data. It requires no wallet and cannot establish whe
 The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commits and any repositories whose branch tips we could not verify.
 
 - [data/scoreboard.json](data/scoreboard.json) supplies the index and the public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
-- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. A repository that GitHub no longer serves keeps its last verified result and a note. For repositories that cover many chains, `SOLANA_PATHS` limits the scan to their Solana folders. The PR list and its verification date are maintained separately in the JSON file.
+- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. A repository that GitHub no longer serves keeps its last verified result and a note. For repositories that cover many chains, `SOLANA_PATHS` limits the scan to their Solana folders. `REVIEWED_LIMITS` lists the size limits that a person traced to the legacy format or found unused. It matches exact lines, so an edited line counts again. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/blocks.py](replay/blocks.py) measures which mainnet transactions fit TxV2 with post-quantum signers. It samples whole blocks at random over seven days, then writes the site's figures to `blocks.json` and one row per transaction to `blocks.csv.gz`. A row's block and index locate the transaction. Rows that exceed 8,192 bytes also carry the signature. The older per-protocol sample from `replay.py` covers only seconds of traffic for some programs, so the site no longer quotes it. [replay/program.py](replay/program.py) samples one rarely used program across the same span. [replay/edgenet_shapes.mjs](replay/edgenet_shapes.mjs) signs rebuilt mainnet messages with real ML-DSA-44 keys and simulates them on Edgenet. [mainnet.py](mainnet.py) reads the program table and the facts under “Beyond signatures” from mainnet, and writes [public/mainnet-exposure.json](public/mainnet-exposure.json) and [public/mainnet-cryptography.json](public/mainnet-cryptography.json). The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 - [compat/](compat/) runs finalized transactions through published SDK releases in TypeScript, Rust, Go, Python, Java, Kotlin and C#, and through the parsers of Firedancer and the Ledger Solana app, built from pinned source. `python3 compat/run.py --check` repeats the tests with the locked versions and compares them with `compat/results.json`. The same run gives every SDK the transactions in `compat/invalid.json`: 34 that each break one rule and 12 valid ones, most at a limit. `compat/providers/resolve.py` records which Solana library a fresh install of each provider SDK brings in. `compat/invalid.mjs` builds and signs them and records the answer of an Edgenet node. `python3 compat/matrix.py` fetches every line of code cited in `compat/matrix.json` at its pinned version and checks the test results it refers to.
 - The Dec 22, 2026 receipts record five primary-source runs: Jito bundle breakage, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor fanout, Quantumglow STARK aggregation, and the SIMD-0772 ML-DSA-44 QUIC datagram verifier (`0xNyk/simd-0772-verifier` at `008d6ffe`). Measured results and modeled results are labeled separately. They do not change repository scores. Jito-Solana, Firedancer, Squads v4, and both Agave rows link to the matching receipt. The SIMD-0772 verifier is also listed under Community and Research Prototypes as an unscored conformance suite.
@@ -102,6 +106,6 @@ The TypeScript modules in [lib/sdk/](lib/sdk/) come from the original demo sourc
 
 ## Search and analytics
 
-Each repository has a shareable HTML report at `/repositories/<owner>/<name>/` using the lowercase GitHub path. The build generates the sitemap, robots file, structured data and social cards from the same snapshot. To host a fork, set `NEXT_PUBLIC_SITE_URL` to its public origin before building. The default is `https://pq.vardek.xyz`. This variable is visible to browsers. Never put credentials in it.
+Each repository has a shareable HTML report at `/repositories/<owner>/<name>/` using the lowercase GitHub path. The build generates the sitemap, robots file, structured data and social cards from the same snapshot. To host a fork, set `NEXT_PUBLIC_SITE_URL` to its public origin before building. The default is `https://solpq.xyz`. This variable is visible to browsers. Never put credentials in it.
 
-The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on both indexes and the repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.
+The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on both indexes and the repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. `pq.vardek.xyz`, the first address, serves the same pages, names `solpq.xyz` as the canonical address and counts views the same way. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.

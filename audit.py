@@ -141,12 +141,28 @@ REPOS = CORE + [
 SOLANA_PATHS = {
     "Mythic-Project/solana-program-library": ["governance"],
     "smartcontractkit/chainlink-ccip": ["chains/solana"],
-    "hyperlane-xyz/hyperlane-monorepo": ["rust/sealevel", "typescript/svm-sdk"],
+    "hyperlane-xyz/hyperlane-monorepo": [
+        "rust/sealevel", "rust/main/chains/hyperlane-sealevel", "rust/main/lander/src/adapter/chains/sealevel",
+        "typescript/svm-sdk", "typescript/sdk/package.json", "typescript/sdk/src/signers/svm",
+        "typescript/sdk/src/core/adapters/SealevelCoreAdapter.ts",
+        "typescript/sdk/src/gas/adapters/SealevelIgpAdapter.ts",
+        "typescript/sdk/src/ism/adapters/SealevelMultisigAdapter.ts",
+        "typescript/sdk/src/quoted-calls/SealevelQuotedTransferProvider.ts",
+        "typescript/sdk/src/quoted-calls/composeSealevelTx.ts",
+        "typescript/sdk/src/router/adapters/SealevelRouterAdapter.ts",
+        "typescript/sdk/src/token/adapters/SealevelTokenAdapter.ts",
+        "typescript/sdk/src/token/adapters/SealevelCrossCollateralAdapter.ts",
+    ],
     "KeystoneHQ/keystone3-firmware": ["rust/apps/solana"],
     "trezor/trezor-suite": [
         "networks/solana",
         "packages/connect-core/package.json", "packages/connect-core/src/api/solana",
         "packages/blockchain-link/package.json", "packages/blockchain-link/src/workers/solana",
+        "packages/blockchain-link-utils/src/solana.ts",
+        "suite-common/wallet-core/src/send/sendFormSolanaThunks.ts", "suite-common/wallet-core/src/staking/solana",
+        "suite-common/connect-popup/src/popupFlows/solanaComposeTransaction.ts",
+        "suite-common/connect-popup/src/popupFlows/solanaSignTransaction.ts",
+        "suite-common/walletconnect/src/adapters/solana.ts",
     ],
     "BitGo/BitGoJS": ["modules/sdk-coin-sol"],
     "coinbase/cdp-sdk": [
@@ -164,7 +180,7 @@ SKIP_DIRS = {
     ".git", "node_modules", "dist", "build", "target", "out", "coverage",
     ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks", "__mocks__",
     "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
-    "doc", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
+    "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
     "target_test", ".github", "migrations", "idl"
 }
 
@@ -179,7 +195,28 @@ REVIEW_NOTES = {
     "trezor/trezor-suite": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
+    "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
     "kevinheavey/solders": "Our tests confirm that Solders reads V1 and refuses V2.",
+}
+
+# Size limits that a person traced to the legacy or v0 format, or found unused. The scanner skips only
+# these exact lines, so an edited line counts again until someone checks it.
+_LEGACY_CLASS = "Only the legacy Transaction class applies the 1,232-byte limit, which is correct for that format."
+REVIEWED_LIMITS = {
+    "solana-foundation/solana-web3.js": (_LEGACY_CLASS, {
+        ("packages/web3.js/src/transaction/legacy.ts", "wireTransaction.length <= PACKET_DATA_SIZE,"),
+    }),
+    "okx/js-wallet-sdk": (_LEGACY_CLASS + " The SDK builds no newer format.", {
+        ("bu-packages/coin-solana/src/lib/web3/transaction/legacy.ts", "wireTransaction.length <= PACKET_DATA_SIZE,"),
+    }),
+    "anza-xyz/solana-sdk": (
+        "Only the JavaScript bindings for legacy transactions apply the 1,232-byte limit, which is correct for that format.", {
+            ("sdk-wasm-js/src/transaction.rs", "const MAX_TRANSACTION_SIZE: usize = PACKET_DATA_SIZE;"),
+            ("sdk-wasm-js/src/instruction.rs", "const MAX_INSTRUCTION_DATA_LEN: usize = PACKET_DATA_SIZE;"),
+        }),
+    "BitGo/BitGoJS": ("The SDK declares a 1,232-byte limit but only a benchmark script uses it.", {
+        ("modules/sdk-coin-sol/src/lib/constants.ts", "export const SOLANA_TRANSACTION_MAX_SIZE = 1232;"),
+    }),
 }
 
 VALIDATOR_RUNTIME_REPOS = {
@@ -195,14 +232,14 @@ VALIDATOR_RUNTIME_NOTES = {
         "wire_limit": (
             "Version-aware RPC wire sizing (MAX_BASE64_SIZE + solana_message::v1::MAX_TRANSACTION_SIZE) "
             "with MAX_BASE64_LEGACY_SIZE = 1644 scoped strictly to legacy/v0 backwards compatibility; "
-            "8 KiB TxV1 (#103, #104, #130) merged on SIMD_0742_transaction_8kib_limit, TPU QUIC 8 KiB (#106) open."
+            "8 KiB TxV1 (#103, #104, #130) and TPU QUIC 8 KiB (#106) merged on SIMD_0742_transaction_8kib_limit."
         ),
         "crypto_assumptions": (
             "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; "
-            "PQ signature pre-sigverify (#105), TPU QUIC 8 KiB (#106), and TxV2 (#131) are in active open PRs."
+            "TxV2 with typed signers is in open PR #131."
         ),
         "crypto_fix": (
-            "Merge active PQ/TxV2 PRs (#105 pre-sigverify, #106 TPU QUIC 8 KiB, #131 feat(txv2)) "
+            "Merge PR #131 (feat(txv2)) "
             "while keeping ed25519_program::id() scoped to legacy/v0 execution."
         ),
         "txv2_config": (
@@ -235,7 +272,7 @@ def is_source_file(rel_path: str) -> bool:
     fname = parts[-1].lower()
     if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
         return False
-    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", "mock", "fixture", "_test.rs", "_tests.rs")):
+    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs")):
         return False
     for p in parts[:-1]:
         pl = p.lower()
@@ -344,7 +381,7 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
     """Resolve explicit opt-in defaults in local helpers and relative imports.
 
     SPL itself defaults to false. Only follow named imports of a matching
-    local declaration, including a single barrel re-export.
+    local declaration, including re-exports through barrels.
     """
     sources = {rel: path for rel, path in src_files if path.suffix in {".ts", ".tsx", ".js"}}
     helpers, imports, exports = set(), {}, {}
@@ -352,6 +389,22 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
         r"\bfunction\s+getAssociatedTokenAddress\s*\([^,]*,[^,]*,"
         r"\s*allowOwnerOffCurve\s*(?::\s*boolean\s*)?=\s*true\b"
     )
+    # Kit's findAssociatedTokenPda has no curve check, so a local helper around it accepts PDA owners.
+    pda_helper = re.compile(
+        r"\bfunction\s+getAssociatedTokenAddress\s*\([^(){};]*\)\s*"
+        r"(?::\s*[\w.<>]+\s*)?\{"
+    )
+
+    def accepts_pda(code):
+        for match in pda_helper.finditer(code):
+            end = closing_delimiter(code, match.end(), "{", "}")
+            body = code[match.end():end]
+            if (body.endswith("}") and body.count("{") + 1 == body.count("}")
+                    and re.search(r"\bfindAssociatedTokenPda\s*\(", body)
+                    and not re.search(r"\bisOnCurve\b", body)):
+                return True
+        return False
+
     named = re.compile(r"""import\s*\{[^}]*\bgetAssociatedTokenAddress\s*(?:,[^}]*)?\}\s*from\s*["'](\.[^"']+)["']""")
     barrel = re.compile(r"""export\s*\*\s*from\s*["'](\.[^"']+)["']""")
 
@@ -365,16 +418,17 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
     for rel, path in sources.items():
         text = path.read_text(encoding="utf-8", errors="ignore")
         if "getAssociatedTokenAddress" in text:
-            if declaration.search(text):
+            code = mask_non_code(text)
+            if declaration.search(code) or accepts_pda(code):
                 helpers.add(rel)
             if match := named.search(text):
                 imports[rel] = resolve(rel, match[1])
         if "export" in text:
             exports[rel] = {resolve(rel, spec) for spec in barrel.findall(text)}
-    return helpers | {
-        rel for rel, target in imports.items()
-        if target in helpers or helpers.intersection(exports.get(target, set()))
-    }
+    reaches = set(helpers)
+    while more := {rel for rel, targets in exports.items() if rel not in reaches and targets & reaches}:
+        reaches |= more
+    return helpers | {rel for rel, target in imports.items() if target in reaches}
 
 
 def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
@@ -601,6 +655,42 @@ def js_size_use(code):
     return selector, message, "LEGACY_TRANSACTION_SIZE_LIMIT" in remaining
 
 
+_JS_CONST_1232 = re.compile(r"\bconst\s+(\w+)\s*=\s*1232\s*;")
+_JS_CONST_NEW = re.compile(r"\bconst\s+(\w+)\s*=\s*(4096|8192)\s*;")
+_JS_TERNARY = re.compile(r"\bversion\s*===\s*1\s*\?\s*(\w+)\s*:\s*(\w+)\b")
+
+
+def js_version_selectors(src_files, full_name, sha):
+    """Map each 1,232-byte constant used only as the fallback of a version switch to (evidence, 8,192-byte path)."""
+    sources = {}
+    for rel, path in src_files:
+        if path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if "version" in text or "1232" in text or "1_232" in text or "4096" in text or "4_096" in text:
+                sources[rel] = (text.split("\n"), _DIGIT_GROUPS.sub("", mask_non_code(text)))
+    legacy = {m[1] for _, code in sources.values() for m in _JS_CONST_1232.finditer(code)}
+    newer = {m[1]: m[2] for _, code in sources.values() for m in _JS_CONST_NEW.finditer(code)}
+    found = {}
+    for rel, (lines, code) in sources.items():
+        for m in _JS_TERNARY.finditer(code):
+            if m[1] in newer and m[2] in legacy:
+                lno = code.count("\n", 0, m.start(1)) + 1
+                found[m[2]] = (make_evidence(full_name, sha, rel, lno, lines[lno - 1]), newer[m[1]] == "8192")
+    for name in list(found):
+        for rel, path in src_files:
+            if path.suffix.lower() not in {".ts", ".tsx", ".js", ".mjs", ".cjs"}:
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if name not in text:
+                continue
+            rest = _DIGIT_GROUPS.sub("", mask_non_code(text))
+            rest = re.sub(r"\b(?:import|export)\s*(?:type\s*)?\{[^}]*\}", "", _JS_TERNARY.sub("", _JS_CONST_1232.sub("", rest)))
+            if re.search(rf"\b{name}\b", rest):
+                del found[name]
+                break
+    return found
+
+
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
     paths = SOLANA_PATHS.get(item[1])
@@ -635,6 +725,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     js_switches = {}
     other_js_size_use = False
     wire_txv2_support = []
+    selectors = js_version_selectors(src_files, full_name, sha)
+    reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
+    reviewed_seen = False
 
     crypto_hard_ed25519 = []
     fixed_signature = None
@@ -717,11 +810,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         r"|\blimited_deserialize::<[^\n]{0,40}\b1232\b",
         re.I,
     )
+    # The packet constant itself says nothing. Comparing a transaction with it, or budgeting from it, does.
+    # Sizing the chunks of an upload is a choice and refuses nothing.
+    re_packet_cap = re.compile(
+        r"(?:[<>]=?\s|(?<![=!<>])=|(?<!\?)\?\s*\w+\s*:|\bunwrap_or\s*\()\s*(?:\w+::)*PACKET_DATA_SIZE\b|\bPACKET_DATA_SIZE\s+(?:-|[<>]=?)"
+    )
+    re_packet_definition = re.compile(r"(?:\bPACKET_DATA_SIZE\b\s*(?::\s*\w+\s*)?=(?!=)|\bconst_assert\w*!\s*\(\s*PACKET_DATA_SIZE\b)[^;]*")
     re_wire_txv2 = re.compile(
         r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b"
         r"|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b"
         r"|(?:[<>]=?|===?\s*1\s*\?)\s*V1_(?:MAX_TRANSACTION_SIZE|TRANSACTION_SIZE_LIMIT)\b(?![^\n]*\bLEGACY_TRANSACTION_SIZE_LIMIT\b)"
-        r"|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b",
+        r"|\bFD_TXN_MTU_V0\b|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b",
         re.I,
     )
 
@@ -731,7 +830,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         r"|@noble/ed25519|\balgorithms::ed25519\b|\bED25519_SHA_512\b|\b(?:generateKey|importKey|sign|verify)\(\s*['\"]Ed25519\b"
         r"|\bnum_?(?:required_?)?sign\w*(?:\s+as\s+usize)?\s*\*\s*64\b|\b64\s*\*\s*num_?(?:required_?)?sign\w*"
         r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
-        r"|(?:signature|sig)\.length\s*(?:!==|===|!=|==|<|>)\s*64\b"
+        r"|(?:signature|sig)\w*\.(?:byteLength|length)\s*(?:!==|===|!=|==|<|>)\s*64\b"
         r"|\b\[u8;\s*64\]\b[^\n]{0,30}(?:sig|signature)"
         r"|(?:sig|signature)[^\n]{0,30}\b\[u8;\s*64\]\b",
         re.I,
@@ -785,8 +884,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         branch = re.search(r"\?\s*(V1_TRANSACTION_SIZE_LIMIT)\s*:\s*LEGACY_TRANSACTION_SIZE_LIMIT", code)
                         lno = code.count("\n", 0, branch.start(1)) + 1
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
+        elif full_path.suffix in {".c", ".h"}:
+            code_lines = mask_non_code(text).split("\n")
         elif full_path.suffix == ".rs" and (
-            "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
+            "MAX_TRANSACTION_SIZE" in text or "PACKET_DATA_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
             or re_cb_call.search(text) or re_txv2_cfg.search(text) or "TransactionConfig" in text or "1_232" in text
         ):
             code = mask_rust_test_blocks(mask_non_code(text))
@@ -800,6 +901,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     lno = code.count("\n", 0, switch.start("version")) + 1
                     size_switches[crate] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
                 other_size_use = other_size_use or has_other_size_use(code)
+        is_c = full_path.suffix in {".c", ".h"}
         is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
 
         if not is_bn and len(on_curve_rejects) < 5:
@@ -811,7 +913,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         for i, line in enumerate(lines):
             lno = i + 1
             stripped = line.strip()
-            skip_line = not stripped or stripped.startswith(("//", "*", "/*"))
+            skip_line = not stripped or stripped.startswith(("//", "*", "/*")) or (is_c and not code_lines[i].strip())
             if skip_line and not is_js:
                 continue
 
@@ -820,7 +922,15 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 wire_line = ""
             if is_js and "1232" in wire_line and "offchain-messages" in Path(rel).parts:
                 wire_line = _OFFCHAIN_LIMIT.sub("", wire_line)
-            if re_wire_1232.search(wire_line):
+            wire_line = re_packet_definition.sub("", wire_line)
+            packet_cap = (
+                re_packet_cap.search(wire_line)
+                and not re.search(r"chunk", wire_line, re.I)
+                and not re.search(r"off_?-?chain", rel, re.I)
+            )
+            reviewed = (rel, stripped) in reviewed_limits
+            reviewed_seen |= reviewed
+            if not reviewed and (packet_cap or re_wire_1232.search(wire_line)):
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
                     fallback = None
                     if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
@@ -829,6 +939,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     elif is_js and _JS_LEGACY_LIMIT.search(wire_line):
                         if not re_wire_1232.search(_JS_LEGACY_LIMIT.sub("", wire_line)):
                             fallback = ("js", Path(rel).parent)
+                    elif is_js and (name := _JS_CONST_1232.search(wire_line)):
+                        fallback = ("selector", name[1])
                     wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
             if len(wire_txv2_support) < 3 and re_wire_txv2.search(wire_line):
                 wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
@@ -842,11 +954,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     idx_call = re_ata_call.search(chunk)
                     args = count_top_level_args(chunk[idx_call.start():]) if idx_call else []
                     local_default = (
-                        rel in local_defaults and len(args) == 2
+                        rel in local_defaults and len(args) >= 2
+                        and not (len(args) >= 3 and re.fullmatch(r"false|undefined", args[2]))
                         and idx_call and idx_call.group().startswith("getAssociatedTokenAddress(")
                         and not chunk[:idx_call.start()].rstrip().endswith(".")
                     )
-                    if local_default or (len(args) >= 3 and re.search(r"\btrue\b|allowOwnerOffCurve", args[2])):
+                    if local_default or (len(args) >= 3 and re.search(r"\btrue\b|\ballow\w*(?:OffCurve|PDA)\w*", args[2])):
                         if len(ata_safe) < 3:
                             ata_safe.append(make_evidence(full_name, sha, rel, lno, line))
                     else:
@@ -854,12 +967,15 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
             if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
-            match = re_crypto_hard.search(line)
+            match = re_crypto_hard.search(code_lines[i] if is_c else line)
             # P-256 and secp256k1 signatures are 64 bytes too. Passkey checks say nothing about Solana signatures.
             if match and "64" in match[0]:
                 nearby = rel + "\n" + "\n".join(lines[max(0, i - 12) : i + 13])
                 if _OTHER_CURVE.search(nearby) and "ed25519" not in nearby.lower():
                     match = None
+            # Base58 text of a 64-byte signature has 64 to 88 characters. A range check on it is not a byte length.
+            if match and "64" in match[0] and re.search(r"length\s*>\s*88\b", "\n".join(code_lines[i : i + 5])):
+                match = None
             if match:
                 # Scoring must not depend on the first few displayed examples,
                 # unrelated numbers in a line, or snippet truncation.
@@ -925,6 +1041,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     guarded = set() if other_size_use else set(size_switches)
     if not other_js_size_use:
         guarded.update(("js", folder) for folder in js_switches)
+    selected = {name: value for name, value in selectors.items() if any(s == ("selector", name) for s, _ in wire_hardcaps)}
+    guarded.update(("selector", name) for name in selected)
     wire_hardcaps = [evidence for scope, evidence in wire_hardcaps if scope not in guarded]
     wire_txv2_support = list(size_switches.values()) + wire_txv2_support
     wire_txv2_support.extend(js_switches.values())
@@ -948,6 +1066,22 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
             "evidence": [js_switches[incomplete], js_limits[incomplete]],
         }
+    elif selected and not wire_hardcaps and not all(full for _, full in selected.values()):
+        checks["wire_limit"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
+            "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
+            "evidence": [ev for ev, _ in selected.values()][:2],
+        }
+    elif reviewed_seen and not wire_hardcaps:
+        checks["wire_limit"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": reviewed_reason,
+            "fix": "",
+            "evidence": wire_txv2_support[:1],
+        }
     elif wire_txv2_support and not wire_hardcaps:
         checks["wire_limit"] = {
             "status": "PASS",
@@ -963,6 +1097,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "points": 10,
                 "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
                 "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
+                "evidence": wire_hardcaps[:3],
+            }
+        elif all(re.search(r"\blimited_deserialize\b|\bMAX_INPUT_LEN\b", e["snippet"]) for e in wire_hardcaps):
+            checks["wire_limit"] = {
+                "status": "FAIL",
+                "points": 0,
+                "summary": "Refuses instruction data above 1,232 bytes, which larger transactions can carry.",
+                "fix": "Raise the instruction data limit for v1 and v2 transactions.",
                 "evidence": wire_hardcaps[:3],
             }
         else:

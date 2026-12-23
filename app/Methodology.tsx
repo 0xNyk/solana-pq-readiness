@@ -86,9 +86,17 @@ export default function Methodology({
             are not scored. The scanner reads TypeScript, JavaScript, Rust and
             C. Libraries in Go, Python, C#, Java and Kotlin are in the SDK tests
             instead. In repositories that cover many chains, we scan only the
-            Solana folders.
+            Solana folders. A few size limits that belong to the legacy format
+            were checked by hand and do not count.
           </p>
         )}
+        <p>
+          <a href={source + "/tree/main/verification"}>
+            Check the scores with Lean
+          </a>
+          . The check covers points, totals and grades. It cannot tell whether
+          the scanner interpreted the source correctly.
+        </p>
         <small>
           Found a mistake in the index? Report it on{" "}
           <a href={source} target="_blank" rel="noopener noreferrer">

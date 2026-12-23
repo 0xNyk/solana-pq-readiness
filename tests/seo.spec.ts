@@ -3,9 +3,8 @@ import { reportPages } from "../lib/sections";
 import snapshot from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 
-const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://pq.vardek.xyz",
-).origin;
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://solpq.xyz")
+  .origin;
 
 function reportPath(repo: string): string {
   const [owner, name] = repo.split("/");

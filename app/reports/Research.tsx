@@ -1,65 +1,70 @@
-const ROADMAP: { date: string; text: string; shipped: boolean }[] = [
+type Status = "Shipped" | "Tested" | "Running" | "Planned";
+const ROADMAP: { date: string; text: string; status: Status }[] = [
   {
     date: "Jan 2025",
     text: "Blueshift Winternitz Vault, a quantum-resistant vault",
-    shipped: true,
+    status: "Shipped",
   },
   {
     date: "Jul 2026",
-    text: "Quantumglow published, the design for PQ consensus",
-    shipped: true,
+    text: "Quantumglow design for post-quantum consensus published",
+    status: "Shipped",
   },
   {
     date: "Sep 2026",
-    text: "Transaction v1 raises max transaction size to 4 KB",
-    shipped: true,
+    text: "V1 transactions raise the maximum size to 4 KB",
+    status: "Shipped",
   },
   {
     date: "Oct 2026",
     text: "Alpenglow consensus live on mainnet",
-    shipped: true,
-  },
-  {
-    date: "Oct 2026",
-    text: "Agave PQ prototype cluster running",
-    shipped: true,
+    status: "Shipped",
   },
   {
     date: "Dec 2026",
-    text: "Squads PQ multisig live on mainnet (ML-DSA-44, Falcon-512)",
-    shipped: true,
+    text: "Squads approves a multisig transaction on mainnet with ML-DSA-44 and Falcon-512 keys. No public release yet",
+    status: "Tested",
   },
   {
     date: "Dec 2026",
-    text: "Agave PQ public testnet cluster open for teams",
-    shipped: false,
+    text: "Edgenet, a public test cluster that runs V2 transactions",
+    status: "Running",
   },
   {
     date: "Dec 2026",
-    text: "PQ signature registry for backup keys",
-    shipped: false,
+    text: "Registry for post-quantum backup keys. The code is still marked as a demo",
+    status: "Planned",
   },
   {
     date: "Jan 2027",
-    text: "Transaction sizes increase to 8 KB (SIMD-0742)",
-    shipped: false,
+    text: "8 KB transactions (SIMD-0742)",
+    status: "Planned",
+  },
+  { date: "Feb 2027", text: "12 KB transactions", status: "Planned" },
+  {
+    date: "Feb 2027",
+    text: "ML-DSA-44 signatures on mainnet (SIMD-0759)",
+    status: "Planned",
   },
   {
     date: "Feb 2027",
-    text: "Transaction sizes increase to 12 KB",
-    shipped: false,
+    text: "Finality that survives a break of elliptic curves (SIMD-0772)",
+    status: "Planned",
   },
   {
-    date: "Feb 2027",
-    text: "PQ signatures live on mainnet, starting with ML-DSA-44",
-    shipped: false,
+    date: "End of 2027",
+    text: "Quantumglow replaces the remaining consensus cryptography",
+    status: "Planned",
   },
-  {
-    date: "Feb 2027",
-    text: "PQ finality and consensus safety on mainnet (SIMD-0772)",
-    shipped: false,
-  },
-  { date: "End of 2027", text: "Quantumglow", shipped: false },
+];
+
+// Read from the feature accounts on each cluster. Edgenet starts with its features on.
+const GATES = [
+  ["4 KB V1 transactions", "Active", "Active", "Active", "Active"],
+  ["96 account locks (SIMD-0596)", "Off", "Off", "Off", "No account"],
+  ["128 account locks", "Off", "Off", "Off", "No account"],
+  ["8 KB V1 transactions (SIMD-0742)", "Off", "Off", "Off", "Active"],
+  ["V2 transactions (SIMD-0759)", "Off", "Off", "Off", "Active"],
 ];
 
 export default function Research() {
@@ -76,15 +81,17 @@ export default function Research() {
             <div className="sim-eyebrow">
               Q-Day Threat Model · arXiv:2612.13694 + arXiv:2603.28846
             </div>
-            <h2 id="qday-heading">Q-Day Attack Velocity vs Solana Cutover</h2>
+            <h2 id="qday-heading">
+              How fast could a quantum computer break a key?
+            </h2>
             <p className="sim-sub">
-              Google Quantum AI + KTH (Dec 8, 2026) split Shor's ECDLP into a
-              curve-only priming phase and a reusable target phase of 1 windowed
-              point addition (~21 s per key). That opens mempool races on slower
-              chains. Solana's 200ms Alpenglow slots (5 slots/sec, 105x faster
-              than 21 s) block standard on-spend races, but Solana's real
-              exposure is at rest: raw Ed25519 pubkeys and PDA upgrade
-              authorities are visible from creation.
+              No machine can do this today. A paper by Google Quantum AI and KTH
+              (Dec 8, 2026) estimates that a fleet of future quantum computers
+              could find a private key about 21 seconds after seeing the public
+              key. The estimate is for secp256k1, the curve of Bitcoin and
+              Ethereum. The authors expect similar speed for Solana’s curve.
+              Solana wallet addresses are public keys, so an attacker would not
+              have to wait for a transaction.
             </p>
           </div>
           <a
@@ -98,38 +105,32 @@ export default function Research() {
         </div>
         <div className="replay-kpis">
           <div className="replay-kpi">
-            <span className="replay-kpi-label">Post-Key Latency (Fleet)</span>
+            <span className="replay-kpi-label">Time per key</span>
             <strong className="replay-kpi-val is-red">~21 s</strong>
             <small>
-              1 windowed point addition · 1,457 logical qubits/machine
+              Estimate for a fleet, 1,457 logical qubits per machine
             </small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">Solana Slot (Alpenglow)</span>
-            <strong className="replay-kpi-val is-mint">200ms</strong>
-            <small>5 slots/sec · 105x faster than 21 s</small>
+            <span className="replay-kpi-label">Solana target slot time</span>
+            <strong className="replay-kpi-val is-mint">200 ms</strong>
+            <small>About 105 slots pass in 21 s</small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">At-Rest Ed25519 Harvest</span>
-            <strong className="replay-kpi-val is-red">~4,114/day</strong>
-            <small>n=37 classical fleet · zero quantum networking</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Cutover Window</span>
-            <strong className="replay-kpi-val ">Hours</strong>
-            <small>
-              SIMD-0782 emergency cutover must assume reusable fleets
-            </small>
+            <span className="replay-kpi-label">Keys per day</span>
+            <strong className="replay-kpi-val is-red">~4,114</strong>
+            <small>Our calculation, if one fleet ran nonstop</small>
           </div>
         </div>
         <div className="qd-grid">
           <div className="qd-card">
-            <h3>On-spend attack success at 21 s (Table 1)</h3>
+            <h3>Chance to steal a payment before it lands</h3>
             <p className="qd-note">
-              Single primed machine (~272-292 s) vs 21 s fleet.
+              Modeled in Table 1 of the paper for one machine (292 s) and a
+              fleet (21 s).{" "}
               <span className="qd-legend">
-                <i className="is-old"></i>before<i className="is-new"></i>21 s
-                fleet
+                <i className="is-old"></i>one machine
+                <i className="is-new"></i>fleet
               </span>
             </p>
             <div className="qd-bar-row">
@@ -203,27 +204,26 @@ export default function Research() {
                 0.0% -&gt; <strong>9.8%</strong>
               </span>
             </div>
-            <div className="qd-bar-row is-sol">
-              <span className="qd-bar-label">SOL</span>
-              <div className="qd-bar-track"></div>
-              <span className="qd-bar-val">
-                Mempool race blocked (200ms slots)
-              </span>
-            </div>
             <p className="qd-note">
-              Solana's risk is not the mempool. It is at-rest harvesting of
-              EOAs, PDA upgrade authorities, multisig signers, and bridge or
-              stablecoin admin keys. arXiv:2612.13694 explicitly generalizes the
-              method to Curve25519 and Ed25519.
+              The Ethereum figure is the share of transactions that waited 21
+              seconds or longer over the past year. The paper does not cover
+              Solana. We think short slots make this attack much harder there,
+              but a delayed transaction could still be exposed.
+            </p>
+            <p className="qd-note">
+              The larger risk on Solana is keys that are already visible: wallet
+              addresses, multisig signers, and upgrade or mint authorities held
+              by ordinary keys. An address without a private key, such as a PDA,
+              has nothing to recover.
             </p>
           </div>
           <div className="qd-card">
-            <h3>Fleet comparison: keys harvested per day</h3>
+            <h3>How many keys per day?</h3>
             <div className="replay-table-wrap">
               <table className="qd-table">
                 <thead>
                   <tr>
-                    <th>Preset</th>
+                    <th>Machines</th>
                     <th>Setup</th>
                     <th>Per key</th>
                     <th>Keys/day</th>
@@ -232,13 +232,13 @@ export default function Research() {
                 <tbody>
                   <tr>
                     <td>
-                      <strong>n=37 classical</strong>
+                      <strong>37, normal network</strong>
                       <br />
                       <small>2612.13694</small>
                     </td>
                     <td>
-                      37 classically networked machines (Ekerå multi-run + 38D
-                      lattice CVP), zero quantum networking
+                      Each solves part of the problem. A classical computer
+                      combines the results
                     </td>
                     <td>~21 s</td>
                     <td className="is-red">
@@ -247,13 +247,13 @@ export default function Research() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>n=13 quantum</strong>
+                      <strong>13, quantum network</strong>
                       <br />
                       <small>2612.13694</small>
                     </td>
                     <td>
-                      13 machines entangled pre-key, no quantum link needed once
-                      the key appears
+                      Entangled in advance. They need no quantum link once the
+                      key appears
                     </td>
                     <td>~21 s</td>
                     <td className="is-red">
@@ -262,13 +262,13 @@ export default function Research() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>Babbush2026</strong>
+                      <strong>1 machine</strong>
                       <br />
                       <small>2603.28846</small>
                     </td>
                     <td>
-                      Single primed machine, 1,450 logical qubits, 70M Toffolis,
-                      &lt;500k physical qubits
+                      1,450 logical and under 500,000 physical qubits, prepared
+                      in advance
                     </td>
                     <td>~9 min</td>
                     <td className="is-orange">
@@ -277,11 +277,13 @@ export default function Research() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>100x slow-clock</strong>
+                      <strong>Slower hardware</strong>
                       <br />
                       <small>2612.13694</small>
                     </td>
-                    <td>Neutral-atom or ion-trap fleet</td>
+                    <td>
+                      Neutral atoms or trapped ions, assumed 100 times slower
+                    </td>
                     <td>~2,100 s</td>
                     <td className="is-gold">
                       <strong>~41</strong>
@@ -291,8 +293,9 @@ export default function Research() {
               </table>
             </div>
             <p className="qd-note">
-              Keys/day = 86,400 s / per-key latency, with the primed state
-              reused across target keys.
+              Keys per day is our calculation, not the papers’: 86,400 seconds
+              divided by the time per key. It assumes that the machines run
+              nonstop and reuse their prepared state for every key.
             </p>
           </div>
         </div>
@@ -308,11 +311,11 @@ export default function Research() {
               PQ Signature Cost · arXiv:2611.34229 (Newcastle University, Nov
               25, 2026)
             </div>
-            <h2 id="storage-heading">Solana PQ Storage &amp; Slot Payload</h2>
+            <h2 id="storage-heading">How much data would signatures add?</h2>
             <p className="sim-sub">
-              CPU verify is not the bottleneck: Falcon-512 verifies faster than
-              ECDSA. The migration cost is bytes: signature storage, ledger
-              growth, and transaction size (Tables 6, 9, 13 and Section 5).
+              In this study, Falcon-512 verified about as fast as ECDSA. The
+              authors expect storage to be the greater challenge. Figures come
+              from Tables 6, 9 and 13.
             </p>
           </div>
           <a
@@ -326,7 +329,7 @@ export default function Research() {
         </div>
         <div className="qd-grid">
           <div className="qd-card">
-            <h3>Median verify time (us)</h3>
+            <h3>Median time to verify (µs)</h3>
             <div className="qd-bar-row">
               <span className="qd-bar-label">Falcon-512</span>
               <div className="qd-bar-track">
@@ -370,23 +373,27 @@ export default function Research() {
               <span className="qd-bar-val">300.08</span>
             </div>
             <p className="qd-note">
-              Benchmark caveats: single-threaded Python on Windows, ML-DSA
-              without AVX2, 1 sig/tx.
+              Laptop benchmark in Python on Windows with one signature per
+              transaction. Falcon used code optimized for AVX2, ML-DSA did not.
+              Ed25519, which Solana uses today, was not tested.
             </p>
           </div>
           <div className="qd-card">
-            <h3>Solana annual signature storage</h3>
+            <h3>Solana signature storage (modeled)</h3>
             <p className="qd-note">
-              Counterfactual at 283.89M daily txs on a ~400 TB baseline ledger.
+              Based on 283.89M transactions a day in August 2026, including
+              validator votes that Alpenglow has since removed. The authors say
+              this probably overstates future storage. Public keys are not
+              included, and the ledger size of 400 TB is approximate.
             </p>
             <div className="replay-table-wrap">
               <table className="qd-table">
                 <thead>
                   <tr>
                     <th>Scheme</th>
-                    <th>Sigs/yr</th>
-                    <th>Ledger growth</th>
-                    <th>Sig payload/slot</th>
+                    <th>Signatures per year</th>
+                    <th>Ledger, if all past transactions had used it</th>
+                    <th>Signatures per slot, before 200 ms slots</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -415,7 +422,7 @@ export default function Research() {
             </div>
           </div>
           <div className="qd-card qd-wide">
-            <h3>Tx-size cliff (one signer, pk + sig)</h3>
+            <h3>Size of one signer (public key and signature)</h3>
             <div className="qd-bar-row">
               <span className="qd-bar-label">Legacy / v0 limit</span>
               <div className="qd-bar-track">
@@ -463,7 +470,7 @@ export default function Research() {
               </span>
             </div>
             <div className="qd-bar-row">
-              <span className="qd-bar-label">SIMD-0784 limit</span>
+              <span className="qd-bar-label">Planned limit</span>
               <div className="qd-bar-track">
                 <span
                   className="qd-bar is-mint"
@@ -473,23 +480,8 @@ export default function Research() {
               <span className="qd-bar-val">12 KiB (12,288 B)</span>
             </div>
             <p className="qd-note">
-              Proposed fixes:{" "}
-              <a
-                href="https://github.com/solana-foundation/solana-improvement-documents/pull/781"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                SIMD-0781
-              </a>{" "}
-              (witness separation &amp; byte-weighted fees) and{" "}
-              <a
-                href="https://github.com/solana-foundation/solana-improvement-documents/pull/784"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                SIMD-0784
-              </a>{" "}
-              (12 KiB transaction limit).
+              The roadmap plans 12 KB for February 2027. No accepted SIMD
+              specifies it yet.
             </p>
           </div>
         </div>
@@ -504,15 +496,13 @@ export default function Research() {
             <div className="sim-eyebrow">
               Solana Foundation · Updated Dec 17, 2026 · SIMD-0742 · SIMD-0772
             </div>
-            <h2 id="pq-roadmap-heading">
-              Accelerated PQ Roadmap: Mainnet PQ Safe by Feb 2027
-            </h2>
+            <h2 id="pq-roadmap-heading">What is planned for February 2027?</h2>
             <p className="sim-sub">
-              Core developers moved post-quantum asset security up by a month
-              and consensus safety up by about nine months. The transaction size
-              ramp goes 4 KB (live) to 8 KB in Jan 2027 to 12 KB in Feb 2027,
-              alongside native ML-DSA-44 signatures and post-quantum finality on
-              mainnet.
+              On December 17 the Solana Foundation moved its targets for
+              post-quantum signatures and finality to February 2027. These are
+              targets. SIMD-0759 is merged but not active on mainnet, SIMD-0772
+              is still under review, and no accepted proposal covers 12 KB
+              transactions.
             </p>
           </div>
           <a
@@ -538,12 +528,12 @@ export default function Research() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Feb 2027</span>
             <strong className="replay-kpi-val is-mint">ML-DSA-44</strong>
-            <small>Native PQ signatures live on mainnet</small>
+            <small>Signatures on mainnet (SIMD-0759)</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">Feb 2027</span>
             <strong className="replay-kpi-val is-mint">PQ finality</strong>
-            <small>Consensus safety on mainnet (SIMD-0772)</small>
+            <small>Safe finality on mainnet (SIMD-0772)</small>
           </div>
         </div>
         <div className="qd-grid">
@@ -565,7 +555,7 @@ export default function Research() {
                         <strong>{m.date}</strong>
                       </td>
                       <td>{m.text}</td>
-                      <td>{m.shipped ? "Shipped" : "Upcoming"}</td>
+                      <td>{m.status}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -573,17 +563,95 @@ export default function Research() {
             </div>
           </div>
           <div className="qd-card">
-            <h3>What it means for builders</h3>
+            <h3>What to watch</h3>
+            <ul className="qd-list">
+              <li>
+                <strong>8 KB may come later.</strong> On December 22 the Agave
+                team replaced the feature key with a placeholder and wrote that
+                SIMD-0742{" "}
+                <a
+                  href="https://github.com/anza-xyz/agave-block-production/pull/136"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  “should wait two more releases”
+                </a>
+                . We found no change to the official January target.
+              </li>
+              <li>
+                <strong>Validators need a new key.</strong> Under{" "}
+                <a
+                  href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SIMD-0772
+                </a>
+                , a vote account without a registered ML-DSA-44 key would lose
+                its place in consensus once the second feature gate is active.
+              </li>
+              <li>
+                <strong>Durable nonces will go.</strong>{" "}
+                <a
+                  href="https://github.com/solana-foundation/solana-improvement-documents/pull/723"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SIMD-0723
+                </a>{" "}
+                merged on December 22. Custody and offline signing need a
+                replacement. No removal date is set.
+              </li>
+              <li>
+                <strong>V2 needs new clients.</strong> The Foundation names{" "}
+                <a
+                  href="https://github.com/solana-foundation/solana-com/blob/main/apps/media/content/upgrades/post-quantum-transaction-signing.mdx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Agave v5.0 and Firedancer v27.01
+                </a>
+                . Self-custody users will move funds in their wallet. Exchanges
+                and custodians are expected to migrate balances for their users.
+              </li>
+            </ul>
+          </div>
+          <div className="qd-card qd-wide">
+            <h3>Feature gates on December 23, 2026</h3>
+            <div className="replay-table-wrap">
+              <table className="qd-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Mainnet</th>
+                    <th>Testnet</th>
+                    <th>Devnet</th>
+                    <th>Edgenet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {GATES.map(([name, ...states]) => (
+                    <tr key={name}>
+                      <td>
+                        <strong>{name}</strong>
+                      </td>
+                      {states.map((state, i) => (
+                        <td key={i}>
+                          {state === "Active" ? (
+                            <span className="tag-mint">Active</span>
+                          ) : (
+                            state
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="qd-note">
-              The 8 KB step ships in Jan 2027 and 12 KB follows one month later,
-              so TPU chunk limits, wallet signers, and SDKs have one window to
-              absorb both. Self-custody users migrate from Ed25519 to ML-DSA-44
-              with a wallet button; exchange and custodian balances migrate
-              automatically. Quantumglow, which swaps consensus cryptography for
-              hash-based signatures to keep liveness, stays targeted for the end
-              of 2027. A Dec 22 measurement on an 8-core Xeon already spends
-              231.1 ms on one leanVM 2-to-1 merge.{" "}
-              <a href="#quantumglow-stark-receipt">Open the STARK receipt</a>.
+              We read the feature accounts through each cluster’s public RPC. V1
+              has been active on mainnet since slot 447,120,000.
             </p>
           </div>
         </div>
@@ -596,20 +664,16 @@ export default function Research() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Validator Operator Advisory · SIMD-0742 · agave-block-production
-              #106
+              SIMD-0742 · agave-block-production #106 · merged Dec 21, 2026
             </div>
             <h2 id="tpu-operator-heading">
-              8 KiB TPU Validator Operator Requirements
+              What do 8 KiB transactions change for validators?
             </h2>
             <p className="sim-sub">
-              Raising TPU and TPU-forward QUIC stream caps from 4,096 B to 8,192
-              B (SIMD-0742, PR #106) doubles validator receive-buffer and
-              bandwidth envelopes. Core review on Dec 21, 2026 confirmed the
-              diff is functionally ready to merge with{" "}
-              <code>MAX_EXPECTED_TRANSACTION_CHUNKS = 8</code> unchanged, with
-              three deployment requirements for operators ahead of feature
-              activation.
+              PR #106 raises the size limit of incoming transaction streams from
+              4,096 B to 8,192 B. It merged into the SIMD-0742 branch, and its
+              author plans it for the 5.1 release. The points below come from
+              the review by <code>alexpyattaev</code>.
             </p>
           </div>
           <a
@@ -618,126 +682,70 @@ export default function Research() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read PR #106 review
+            Read the review
           </a>
         </div>
-        <div className="replay-kpis">
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Allowable TPU Bandwidth</span>
-            <strong className="replay-kpi-val is-gold">~2x</strong>
-            <small>Doubled ingress ceiling once 8 KiB v1 txs activate</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Free RAM (Non-Leader)</span>
-            <strong className="replay-kpi-val is-red">~20 GB</strong>
-            <small>Up from ~10 GB (~2x TPU receive-buffer peak memory)</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">BAM / Relay Rollout</span>
-            <strong className="replay-kpi-val is-gold">Pre-FG</strong>
-            <small>Deploy before activation or large-tx streams drop</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">QUIC Chunk Prealloc</span>
-            <strong className="replay-kpi-val is-mint">8 chunks</strong>
-            <small>Merge as-is; trivial backport if bumped to 10-12</small>
-          </div>
-        </div>
-        <div className="qd-grid">
-          <div className="qd-card">
-            <h3>Pre-activation operator checklist</h3>
-            <div className="replay-table-wrap">
-              <table className="qd-table">
-                <thead>
-                  <tr>
-                    <th>Requirement</th>
-                    <th>Impact</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <strong>TPU bandwidth (~2x)</strong>
-                    </td>
-                    <td>
-                      8 KiB streams effectively double allowable TPU bandwidth.
-                      Validator docs and CHANGELOG updates are queued in a
-                      follow-up PR.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong>Spare RAM (~20 GB)</strong>
-                    </td>
-                    <td>
-                      TPU peak memory roughly doubles (~2x) because QUIC
-                      connections legitimately hold larger receive buffers. Keep
-                      ~20 GB of free RAM available at all times when not leader
-                      (up from ~10 GB).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <strong>BAM / Jito nodes</strong>
-                    </td>
-                    <td>
-                      Deploy the 8 KiB stream-cap update on BAM nodes before the
-                      SIMD-0742 feature gate activates, or those nodes will kill
-                      connections sending large transactions. Separately, BAM at
-                      jito-solana 4e860363 hard-rejects every SIMD-0759 v2
-                      ML-DSA-44 transaction.{" "}
-                      <a href="#jito-bundle-receipt">
-                        Open the bundle receipt.
-                      </a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div className="qd-card">
-            <h3>Chunk preallocation &amp; review receipts</h3>
-            <p className="qd-note">
-              In his Dec 21, 2026 review of{" "}
-              <a
-                href="https://github.com/anza-xyz/agave-block-production/pull/106#pullrequestreview-6438152023"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                anza-xyz/agave-block-production#106
-              </a>
-              , <code>alexpyattaev</code> noted that valid 8 KiB senders should
-              fit in the 8 preallocated chunks and later recommended{" "}
-              <a
-                href="https://github.com/anza-xyz/agave-block-production/pull/106#issuecomment-7913695834"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                merging into master as-is
-              </a>{" "}
-              with <code>MAX_EXPECTED_TRANSACTION_CHUNKS = 8</code>, observing
-              in production, and backporting a constant bump to 10 or 12 only if
-              needed.
-            </p>
-            <p className="qd-note">
-              Primary sources:{" "}
-              <a
-                href="https://github.com/anza-xyz/agave-block-production/pull/106#pullrequestreview-6438152023"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                PR #106 review (Dec 21, 2026)
-              </a>{" "}
-              ·{" "}
-              <a
-                href="https://github.com/anza-xyz/agave-block-production/pull/106#issuecomment-7913695834"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                merge as-is comment (Dec 21, 2026)
-              </a>
-            </p>
-          </div>
+        <div className="replay-table-wrap">
+          <table className="qd-table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>What to expect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Bandwidth</strong>
+                </td>
+                <td>
+                  The change doubles the bandwidth that the TPU may accept, so
+                  the advice for operators has to go up.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Memory</strong>
+                </td>
+                <td>
+                  Peak TPU memory about doubles. The reviewer advises 20 GB of
+                  free RAM whenever the node is not the leader, up from about 10
+                  GB.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Jito BAM nodes</strong>
+                </td>
+                <td>
+                  They need the change before the feature gate activates.
+                  Otherwise they close connections that send large transactions.
+                  The version we tested also{" "}
+                  <a href="#jito-bundle-receipt">
+                    rejects every V2 transaction signed with ML-DSA-44
+                  </a>
+                  .
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Stream chunks</strong>
+                </td>
+                <td>
+                  Space for 8 chunks per transaction stays reserved, which is
+                  enough for valid senders. The reviewer suggested{" "}
+                  <a
+                    href="https://github.com/anza-xyz/agave-block-production/pull/106#issuecomment-7913695834"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    raising it later if production shows a need
+                  </a>
+                  .
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </>

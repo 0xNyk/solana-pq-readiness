@@ -1,7 +1,7 @@
 "use client";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
-import { origin } from "../lib/site";
+import { officialOrigin, officialOrigins, origin } from "../lib/site";
 
 // Only mount on static public pages. The demo has no analytics component.
 export default function PageViews({ path }: { path: string }) {
@@ -10,8 +10,8 @@ export default function PageViews({ path }: { path: string }) {
     const browser = navigator as Navigator & { globalPrivacyControl?: boolean };
     setEnabled(
       process.env.NODE_ENV === "production" &&
-        origin === "https://pq.vardek.xyz" &&
-        location.origin === origin &&
+        origin === officialOrigin &&
+        officialOrigins.includes(location.origin) &&
         location.pathname === path &&
         browser.doNotTrack !== "1" &&
         !browser.globalPrivacyControl,

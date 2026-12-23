@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 const RATUM_SITE_URL = "https://ratum.xyz";
 const RATUM_FEED_URL = "https://ratum.xyz/index.json";
 const JOE_X_URL = "https://x.com/JoeStrangeQ";
-const CACHE_KEY = "pq-vardek:ratum-index-v3";
+const CACHE_KEY = "solpq:ratum-index-v3";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 8000;
 

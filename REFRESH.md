@@ -2,6 +2,35 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Second review, new address and corrected claims on December 23
+
+The site now lives at [solpq.xyz](https://solpq.xyz/). The old address, `pq.vardek.xyz`, serves the same pages.
+
+An independent reviewer checked the published results against the source code. The average moved from 73.6 to 73.9, and the original 77 average 74.5. Fourteen repositories changed score. None of them because of a new commit.
+
+| Repository | Before | After | Reason |
+| --- | ---: | ---: | --- |
+| Firedancer | 60 | 80 | The evidence was three comments. The code sets a separate limit per version. |
+| Solana Web3.js, Anza Solana SDK | 60 | 80 | Only legacy transactions use the 1,232 B limit. |
+| OKX Solana Wallet SDK | 10 | 30 | Same as above. |
+| Metaplex Umi | 70 | 80 | It picks the limit by version, but has no 8,192 B path for V2. |
+| Kamino Lend SDK | 60 | 80 | Its own token account helper accepts PDA owners. |
+| Kamino Liquidity SDK | 50 | 70 | Same as above. |
+| BitGo Solana SDK | 40 | 50 | Only a benchmark script uses the 1,232 B constant. |
+| Orca Whirlpools, Mango v4, Jito StakeNet | 60 | 40 | They limit transactions through `PACKET_DATA_SIZE`, which the scanner missed. |
+| Mayan Swap SDK | 50 | 30 | Same as above. |
+| Pyth Crosschain | 40 | 30 | Same as above, next to a separate V1 limit. |
+| Hyperlane Solana | 60 | 40 | The scan now covers its relayer and token adapters. |
+
+We also checked the research and ecosystem pages against their sources:
+
+- SIMD-0781, SIMD-0782 and SIMD-0784 are gone from the site. The author of this index wrote them and closed all three without a merge.
+- Quantum attack times are now marked as estimates for future machines. The 21 second figure is for secp256k1, the curve of Bitcoin and Ethereum.
+- The Squads multisig on mainnet is listed as a test. Ethereum's choice of PQ Orbit, Phantom's key exchange figure and Solana's February 2027 targets are up to date.
+- The roadmap now shows which features are active on each cluster. The Agave team wants SIMD-0742 (8 KB transactions) to wait two more releases, although the official target is still January.
+- A SIMD-0772 vote takes 2,552 B in the current draft. We had 2,648 B from an older one.
+- The author's own tools are labeled as unreviewed. Five that relied on closed proposals or a withdrawn sample are no longer listed.
+
 ## 24 more repositories and stricter scanner rules on December 23
 
 The index now scores 101 repositories. The average moved from 75.5 to 73.6. The original 77 average 74.3 under the new rules.

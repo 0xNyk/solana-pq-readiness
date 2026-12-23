@@ -1,62 +1,76 @@
 import { expect, test } from "@playwright/test";
 import snapshot from "../data/scoreboard.json";
-import { origin, reportPath } from "../lib/site";
+import {
+  officialOrigin,
+  officialOrigins,
+  origin,
+  reportPath,
+} from "../lib/site";
 
-const production = "https://pq.vardek.xyz";
 const report = reportPath(snapshot.repos[0].repo);
 
-test("only queues canonical production page views, without user input", async ({
-  page,
-  baseURL,
-}) => {
-  // Route every request to the local export. Never send test traffic to Vercel.
-  const scripts: string[] = [];
-  await page.route("**/*", async (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin !== production) return route.abort();
-    if (url.pathname.startsWith("/_vercel/")) {
-      scripts.push(url.pathname);
-      return route.fulfill({ contentType: "application/javascript", body: "" });
+for (const production of officialOrigins)
+  test(`only queues canonical page views on ${production}, without user input`, async ({
+    page,
+    baseURL,
+  }) => {
+    // Route every request to the local export. Never send test traffic to Vercel.
+    const scripts: string[] = [];
+    await page.route("**/*", async (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== production) return route.abort();
+      if (url.pathname.startsWith("/_vercel/")) {
+        scripts.push(url.pathname);
+        return route.fulfill({
+          contentType: "application/javascript",
+          body: "",
+        });
+      }
+      const response = await page.request.get(
+        new URL(url.pathname, baseURL).href,
+      );
+      await route.fulfill({ response });
+    });
+    for (const path of [
+      "/",
+      "/constellation/",
+      "/research/",
+      report,
+      "/demo/",
+    ]) {
+      scripts.length = 0;
+      await page.goto(production + path + "?ignore=private#sensitive", {
+        waitUntil: "networkidle",
+      });
+      if (path === "/demo/" || origin !== officialOrigin) {
+        expect(scripts).toEqual([]);
+        continue;
+      }
+      expect(scripts).toEqual(["/_vercel/insights/script.js"]);
+      if (path === "/")
+        await page.locator("#search-input").fill("never include this term");
+      const events = await page.evaluate(() => {
+        const queue = window.vaq ?? [];
+        const filter = queue.find(
+          ([name]) => name === "beforeSend",
+        )?.[1] as (event: { type: string; url: string }) => unknown;
+        return {
+          views: queue.filter(
+            ([name]) => name === "pageview" || name === "event",
+          ),
+          sanitized: filter({ type: "pageview", url: location.href }),
+          custom: filter({ type: "event", url: location.href }),
+        };
+      });
+      expect(events).toEqual({
+        views: [["pageview", { route: path, path }]],
+        sanitized: { type: "pageview", url: officialOrigin + path },
+        custom: null,
+      });
     }
-    const response = await page.request.get(
-      new URL(url.pathname, baseURL).href,
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "globalPrivacyControl", { value: true }),
     );
-    await route.fulfill({ response });
+    await page.goto(production + "/", { waitUntil: "networkidle" });
+    expect(scripts).toEqual([]);
   });
-  for (const path of ["/", "/constellation/", "/research/", report, "/demo/"]) {
-    scripts.length = 0;
-    await page.goto(production + path + "?ignore=private#sensitive", {
-      waitUntil: "networkidle",
-    });
-    if (path === "/demo/" || origin !== production) {
-      expect(scripts).toEqual([]);
-      continue;
-    }
-    expect(scripts).toEqual(["/_vercel/insights/script.js"]);
-    if (path === "/")
-      await page.locator("#search-input").fill("never include this term");
-    const events = await page.evaluate(() => {
-      const queue = window.vaq ?? [];
-      const filter = queue.find(
-        ([name]) => name === "beforeSend",
-      )?.[1] as (event: { type: string; url: string }) => unknown;
-      return {
-        views: queue.filter(
-          ([name]) => name === "pageview" || name === "event",
-        ),
-        sanitized: filter({ type: "pageview", url: location.href }),
-        custom: filter({ type: "event", url: location.href }),
-      };
-    });
-    expect(events).toEqual({
-      views: [["pageview", { route: path, path }]],
-      sanitized: { type: "pageview", url: production + path },
-      custom: null,
-    });
-  }
-  await page.addInitScript(() =>
-    Object.defineProperty(navigator, "globalPrivacyControl", { value: true }),
-  );
-  await page.goto(production + "/", { waitUntil: "networkidle" });
-  expect(scripts).toEqual([]);
-});

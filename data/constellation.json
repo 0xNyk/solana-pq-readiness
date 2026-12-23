@@ -1045,7 +1045,7 @@
           "evidence": []
         }
       },
-      "source_note": "GitHub returned 404 during this scan. Both indexes use the last verified commit, 2121341f."
+      "source_note": "GitHub returned 404 during this scan. Switchboard no longer publishes this repository on GitHub, so both indexes use the last verified commit, 2121341f. Its npm and Rust packages are still available."
     },
     {
       "name": "Wormhole TS SDK",
