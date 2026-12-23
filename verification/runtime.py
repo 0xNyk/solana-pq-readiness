@@ -169,11 +169,61 @@ def collect(results, wires):
     return evidence
 
 
+def attach_boundaries(evidence, profile):
+    """Match offline size tests to exact builds. Never feed these into runtime_points."""
+    from compat.run import check_boundaries
+
+    tests = profile["tests"]
+    check_boundaries(tests)
+    if datetime.fromisoformat(profile["tested_at"]).tzinfo is None:
+        raise ValueError("Missing boundary timezone")
+    builds = {}
+    for row in tests:
+        builds.setdefault((row["sdk"], row["version"]), []).append(row)
+    for proof in evidence.values():
+        versions = [
+            *proof["versions"],
+            *(v["version"] for v in proof.get("experimental", [])),
+        ]
+        for version in versions:
+            rows = builds.pop((proof["package"], version), None)
+            if rows is None or (
+                version != proof["version"] and STABLE.fullmatch(version)
+            ):
+                continue
+            target = (
+                proof
+                if version == proof["version"]
+                else next(
+                    item for item in proof["experimental"] if item["version"] == version
+                )
+            )
+            target["size_probes"] = {
+                "tested_at": profile["tested_at"],
+                "exact_at_limit": {
+                    str(limit): {
+                        "passed": sum(
+                            r["bytes"] == limit and r["boundary"] == "exact"
+                            for r in rows
+                        ),
+                        "tested": sum(r["bytes"] == limit for r in rows),
+                    }
+                    for limit in (8192, 12288)
+                },
+            }
+    if builds:
+        raise ValueError(f"Unmatched boundary builds: {sorted(builds)}")
+    return evidence
+
+
 @cache
 def measurements():
-    return collect(
+    evidence = collect(
         json.loads((COMPAT / "results.json").read_text()),
         json.loads((COMPAT / "wires.json").read_text()),
+    )
+    return attach_boundaries(
+        evidence, json.loads((COMPAT / "boundaries.json").read_text())
     )
 
 
@@ -191,7 +241,9 @@ def runtime_fields(repo):
     if status == "FAILED":
         # Preserve the original feed field for clients that consume decoder failures.
         fields["v2_failure"] = {
-            k: v for k, v in evidence.items() if k not in {"outcomes", "experimental"}
+            k: v
+            for k, v in evidence.items()
+            if k not in {"outcomes", "experimental", "size_probes"}
         }
     return fields
 

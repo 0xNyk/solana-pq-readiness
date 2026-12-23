@@ -423,7 +423,7 @@ export default function Research() {
             </TableScroll>
           </div>
           <div className="qd-card qd-wide">
-            <h3>Size of one signer (public key and signature)</h3>
+            <h3>V2 signer slots and message budgets</h3>
             <div className="qd-bar-row">
               <span className="qd-bar-label">Legacy / v0 limit</span>
               <div className="qd-bar-track">
@@ -435,16 +435,14 @@ export default function Research() {
               <span className="qd-bar-val">1,232 B</span>
             </div>
             <div className="qd-bar-row">
-              <span className="qd-bar-label">Falcon-512</span>
+              <span className="qd-bar-label">FN-DSA-512 model</span>
               <div className="qd-bar-track">
                 <span
                   className="qd-bar is-gold"
-                  style={{ width: "12.6%" }}
+                  style={{ width: "12.7%" }}
                 ></span>
               </div>
-              <span className="qd-bar-val">
-                1,552 B (does not fit legacy/v0)
-              </span>
+              <span className="qd-bar-val">1,565 B (modeled typed slot)</span>
             </div>
             <div className="qd-bar-row">
               <span className="qd-bar-label">ML-DSA-44</span>
@@ -455,11 +453,11 @@ export default function Research() {
                 ></span>
               </div>
               <span className="qd-bar-val">
-                3,732 B (does not fit legacy/v0)
+                3,734 B including scheme and bump
               </span>
             </div>
             <div className="qd-bar-row">
-              <span className="qd-bar-label">TxV1 limit</span>
+              <span className="qd-bar-label">4 KiB model</span>
               <div className="qd-bar-track">
                 <span
                   className="qd-bar is-orange"
@@ -467,11 +465,11 @@ export default function Research() {
                 ></span>
               </div>
               <span className="qd-bar-val">
-                4,096 B: <strong>364 B</strong> left after one ML-DSA-44 signer
+                4,096 B: <strong>362 B</strong> left after one ML-DSA-44 signer
               </span>
             </div>
             <div className="qd-bar-row">
-              <span className="qd-bar-label">Planned limit</span>
+              <span className="qd-bar-label">12 KiB model</span>
               <div className="qd-bar-track">
                 <span
                   className="qd-bar is-mint"
@@ -481,8 +479,18 @@ export default function Research() {
               <span className="qd-bar-val">12 KiB (12,288 B)</span>
             </div>
             <p className="qd-note">
-              The roadmap plans 12 KB for February 2027. No accepted SIMD
-              specifies it yet.
+              Each ML-DSA-44 slot includes a 1,312 B key, a 2,420 B signature
+              and two framing bytes. The message still needs a header and
+              addresses. At 8 KiB, one slot leaves 4,458 B. The roadmap says 12
+              KB.{" "}
+              <a href="https://github.com/solana-foundation/solana-improvement-documents/discussions/787">
+                Discussion #787
+              </a>{" "}
+              proposes 12,288 B.{" "}
+              <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/784">
+                PR #784
+              </a>{" "}
+              closed without merging.
             </p>
           </div>
         </div>

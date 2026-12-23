@@ -354,6 +354,15 @@ class ScannerRegressionTest(unittest.TestCase):
         """,
     }
 
+    def test_validator_name_cannot_clear_an_unresolved_wire_cap(self):
+        for repo in audit.VALIDATOR_RUNTIME_REPOS:
+            row = self.score_fixture({
+                "src/rpc.rs": "const MAX_BASE64_SIZE: usize = 5464;\nif size > 1232 { return; }"
+            }, full_name=repo)
+            self.assertTrue(row["scanner_inputs"]["hardCap"])
+            self.assertTrue(row["scanner_inputs"]["sizeSupport"])
+            self.assertEqual(row["checks"]["wire_limit"]["status"], "PARTIAL")
+
     def test_version_aware_legacy_size_constant_is_not_a_wire_hardcap(self):
         check = self.score_fixture(self.VERSIONED_SIZING)["checks"]["wire_limit"]
         self.assertEqual(check["points"], 20)

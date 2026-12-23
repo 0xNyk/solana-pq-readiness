@@ -47,6 +47,8 @@ Keep local experiments in `.scratch/`. Commit any fixtures and lockfile changes 
 
 ## How readiness is scored
 
+[Read the 8 and 12 KiB score review and performance test plan](PQ_PERFORMANCE.md). The wire check flags legacy limits. Validators receive partial credit when size handling and an unresolved cap appear together. The scored V2 fixtures stop at 8,192 B. Even a perfect score cannot certify network acceptance at 12 KiB.
+
 The scanner checks off-curve account handling, transaction size limits, signature formats, TxV2 compute budgets and priority fees, and SDK compatibility.
 
 The five source checks contribute **up to 70 points**. A pass contributes 14, partial evidence 7 and a failure 0. A pass can mean the scanner found nothing to flag. The CLI and JSON preserve the raw source subtotal out of 100 for branch comparisons.
@@ -161,9 +163,9 @@ npm ci --prefix compat/js --ignore-scripts --no-audit --no-fund
 python3 compat/run.py --boundaries
 ```
 
-Seven JavaScript builds each receive nine synthetic transactions. One ML-DSA-44 signer covers both limits at −1, 0 and +1 byte. Three signers cover the same three sizes around 12 KiB. The [generator](compat/js/boundaries.mjs) verifies each signature locally. It uses public test seeds and a dummy blockhash. Never fund those addresses.
+Seven JavaScript builds each receive 15 synthetic transactions. One and two ML-DSA-44 signers cover both limits at −1, 0 and +1 byte. Three signers cover the same three sizes around 12 KiB. The [generator](compat/js/boundaries.mjs) verifies each signature locally. It uses public test seeds and a dummy blockhash. Never fund those addresses.
 
-An exact result requires V2 recognition, any available size check and a byte-for-byte round trip. [Saved outcomes](compat/boundaries.json) distinguish read errors, wrong versions, size refusals and serialization failures. Refusal above 8 KiB is consistent with the Edgenet limit. The full compatibility run checks these outcomes on each PQ refresh. The synthetic probes do not establish network acceptance or earn runtime points.
+An exact result requires V2 recognition, any available size check and a byte-for-byte round trip. [Saved outcomes](compat/boundaries.json) distinguish read errors, wrong versions, size refusals and serialization failures. Refusal above 8 KiB is consistent with the Edgenet limit. The full compatibility run checks these outcomes on each PQ refresh. The synthetic probes do not establish network acceptance or earn runtime points. For tested builds, `runtime_evidence.size_probes.exact_at_limit` reports the number of signer counts that round-trip at each exact limit. Preview builds carry their own results under `experimental`. Missing size probes mean untested.
 
 ### Edgenet validator compatibility
 

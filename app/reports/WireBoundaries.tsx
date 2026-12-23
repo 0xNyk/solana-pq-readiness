@@ -7,7 +7,7 @@ const builds = Array.from(
 );
 const outcomes: Record<string, string> = {
   exact: "Exact",
-  read: "Read failed",
+  read: "Read or decode failed",
   check: "Size refused",
   write: "Write failed",
   changed: "Bytes changed",
@@ -18,7 +18,7 @@ export default function WireBoundaries() {
   return (
     <div id="wire-boundaries" className="replay-block">
       <div className="replay-block-head">
-        <h3>Can SDKs round-trip a 12 KiB V2 transaction?</h3>
+        <h3>Can SDKs round-trip V2 at 8 and 12 KiB?</h3>
         <a
           className="replay-repo-btn"
           href={source + "/raw/main/compat/boundaries.json"}
@@ -30,7 +30,8 @@ export default function WireBoundaries() {
         We ran {profile.tests.length} offline checks on{" "}
         {profile.tested_at.slice(0, 10)} UTC. Each column tests a signed
         ML-DSA-44 transaction one byte below, at or one byte above a size limit.
-        The second row for each build uses three signers.
+        Each build gets one and two signers at both limits, plus three signers
+        at 12 KiB.
       </p>
       <TableScroll>
         <table className="replay-table" aria-label="Signed V2 size boundaries">
@@ -45,11 +46,11 @@ export default function WireBoundaries() {
           </thead>
           {builds.map((rows) => (
             <tbody key={rows[0].sdk + rows[0].version}>
-              {[1, 3].map((n) => (
+              {[1, 2, 3].map((n) => (
                 <tr key={n}>
                   {n === 1 && (
                     <th
-                      rowSpan={2}
+                      rowSpan={3}
                       scope="rowgroup"
                       style={{
                         whiteSpace: "normal",

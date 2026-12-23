@@ -233,11 +233,6 @@ VALIDATOR_RUNTIME_REPOS = {
 
 VALIDATOR_RUNTIME_NOTES = {
     "anza-xyz/agave-block-production": {
-        "wire_limit": (
-            "Version-aware RPC wire sizing (MAX_BASE64_SIZE + solana_message::v1::MAX_TRANSACTION_SIZE) "
-            "with MAX_BASE64_LEGACY_SIZE = 1644 scoped strictly to legacy/v0 backwards compatibility; "
-            "8 KiB TxV1 (#103, #104, #130) and TPU QUIC 8 KiB (#106) merged on SIMD_0742_transaction_8kib_limit."
-        ),
         "crypto_assumptions": (
             "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; "
             "TxV2 with typed signers is in open PR #131."
@@ -1099,16 +1094,13 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "legacySdk": has_web3_v1_dep,
         "jsManifest": has_js_manifest,
     }
-    if is_validator_runtime and wire_txv2_support:
+    if is_validator_runtime and wire_txv2_support and wire_hardcaps:
         checks["wire_limit"] = {
-            "status": "PASS",
-            "points": 20,
-            "summary": vr_notes.get(
-                "wire_limit",
-                "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-            ),
-            "fix": "",
-            "evidence": wire_txv2_support[:2],
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+            "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
+            "evidence": [wire_hardcaps[0], wire_txv2_support[0]],
         }
     elif incomplete is not None and not wire_hardcaps:
         checks["wire_limit"] = {
@@ -1457,7 +1449,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
     ]
     labels = {
         "off_curve": "Off-Curve ML-DSA-44 ATA/PDA",
-        "wire_limit": "TxV2 8 KB Wire Cap (vs 1,232 B)",
+        "wire_limit": "Legacy wire cap review (1,232 B)",
         "crypto_assumptions": "Ed25519 vs PQ Crypto Coupling",
         "txv2_config": "ComputeBudget vs TxV2 Header Config",
         "sdk_readiness": "Web3.js v2+ / Kit / ML-DSA Readiness",

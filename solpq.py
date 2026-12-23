@@ -263,6 +263,14 @@ def render(result):
                 print(f"  {item['bytes']:,} B · {item['result']} · {item['transaction'][:12]}")
             for build in f.get("experimental", []):
                 print(f"Experimental {build['version']} · {build['passed']}/{f['fixtures']} · unscored")
+            for build in [f, *f.get("experimental", [])]:
+                if probes := build.get("size_probes"):
+                    counts = probes["exact_at_limit"]
+                    summary = " · ".join(
+                        f"{int(limit) // 1024} KiB {item['passed']}/{item['tested']}"
+                        for limit, item in counts.items()
+                    )
+                    print(f"Offline exact round trips · {build['version']} · {summary} · unscored")
             print(
                 "https://solpq.xyz/transactions/#"
                 + ("code-matrix" if f.get("decoder") else "sdk-tests")

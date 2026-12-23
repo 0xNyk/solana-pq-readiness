@@ -1,5 +1,5 @@
 {
- "tested_at": "2026-12-23T03:42+00:00",
+ "tested_at": "2026-12-23T04:15+00:00",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -11,8 +11,22 @@
   {
    "sdk": "@solana/web3.js",
    "version": "1.99.0",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
    "bytes": 8192,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
+   "bytes": 8192,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -25,8 +39,22 @@
   {
    "sdk": "@solana/web3.js",
    "version": "1.99.0",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -41,6 +69,13 @@
    "version": "1.99.0",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -55,6 +90,13 @@
    "version": "1.99.0",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "1.99.0",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -74,8 +116,22 @@
   {
    "sdk": "@solana/web3.js",
    "version": "3.2.1",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
    "bytes": 8192,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
+   "bytes": 8192,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -88,8 +144,22 @@
   {
    "sdk": "@solana/web3.js",
    "version": "3.2.1",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -104,6 +174,13 @@
    "version": "3.2.1",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -118,6 +195,13 @@
    "version": "3.2.1",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "3.2.1",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -132,6 +216,13 @@
    "version": "4.0.0-experimental-20261218223435",
    "bytes": 8191,
    "signers": 1,
+   "boundary": "exact"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
+   "bytes": 8191,
+   "signers": 2,
    "boundary": "exact"
   },
   {
@@ -144,6 +235,13 @@
   {
    "sdk": "@solana/web3.js",
    "version": "4.0.0-experimental-20261218223435",
+   "bytes": 8192,
+   "signers": 2,
+   "boundary": "exact"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
    "bytes": 8193,
    "signers": 1,
    "boundary": "read"
@@ -151,8 +249,22 @@
   {
    "sdk": "@solana/web3.js",
    "version": "4.0.0-experimental-20261218223435",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -167,6 +279,13 @@
    "version": "4.0.0-experimental-20261218223435",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -181,6 +300,13 @@
    "version": "4.0.0-experimental-20261218223435",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/web3.js",
+   "version": "4.0.0-experimental-20261218223435",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -200,8 +326,22 @@
   {
    "sdk": "@solana/kit",
    "version": "8.7.0",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
    "bytes": 8192,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
+   "bytes": 8192,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -214,8 +354,22 @@
   {
    "sdk": "@solana/kit",
    "version": "8.7.0",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -230,6 +384,13 @@
    "version": "8.7.0",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -244,6 +405,13 @@
    "version": "8.7.0",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -263,8 +431,22 @@
   {
    "sdk": "@solana/kit",
    "version": "8.7.0-experimental-20261222145545",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "exact"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
    "bytes": 8192,
    "signers": 1,
+   "boundary": "exact"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
+   "bytes": 8192,
+   "signers": 2,
    "boundary": "exact"
   },
   {
@@ -277,8 +459,22 @@
   {
    "sdk": "@solana/kit",
    "version": "8.7.0-experimental-20261222145545",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "check"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "check"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "check"
   },
   {
@@ -293,6 +489,13 @@
    "version": "8.7.0-experimental-20261222145545",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "check"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "check"
   },
   {
@@ -307,6 +510,13 @@
    "version": "8.7.0-experimental-20261222145545",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "check"
+  },
+  {
+   "sdk": "@solana/kit",
+   "version": "8.7.0-experimental-20261222145545",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "check"
   },
   {
@@ -326,8 +536,22 @@
   {
    "sdk": "gill",
    "version": "0.14.0",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
    "bytes": 8192,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
+   "bytes": 8192,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -340,8 +564,22 @@
   {
    "sdk": "gill",
    "version": "0.14.0",
+   "bytes": 8193,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
    "bytes": 12287,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
+   "bytes": 12287,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -356,6 +594,13 @@
    "version": "0.14.0",
    "bytes": 12288,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
+   "bytes": 12288,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -370,6 +615,13 @@
    "version": "0.14.0",
    "bytes": 12289,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "gill",
+   "version": "0.14.0",
+   "bytes": 12289,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -389,6 +641,13 @@
   {
    "sdk": "@metaplex-foundation/umi-bundle-defaults",
    "version": "1.6.0",
+   "bytes": 8191,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
    "bytes": 8192,
    "signers": 1,
    "boundary": "read"
@@ -396,8 +655,22 @@
   {
    "sdk": "@metaplex-foundation/umi-bundle-defaults",
    "version": "1.6.0",
+   "bytes": 8192,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
    "bytes": 8193,
    "signers": 1,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
+   "bytes": 8193,
+   "signers": 2,
    "boundary": "read"
   },
   {
@@ -411,6 +684,13 @@
    "sdk": "@metaplex-foundation/umi-bundle-defaults",
    "version": "1.6.0",
    "bytes": 12287,
+   "signers": 2,
+   "boundary": "read"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
+   "bytes": 12287,
    "signers": 3,
    "boundary": "read"
   },
@@ -420,6 +700,13 @@
    "bytes": 12288,
    "signers": 1,
    "boundary": "wrong format"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
+   "bytes": 12288,
+   "signers": 2,
+   "boundary": "read"
   },
   {
    "sdk": "@metaplex-foundation/umi-bundle-defaults",
@@ -434,6 +721,13 @@
    "bytes": 12289,
    "signers": 1,
    "boundary": "wrong format"
+  },
+  {
+   "sdk": "@metaplex-foundation/umi-bundle-defaults",
+   "version": "1.6.0",
+   "bytes": 12289,
+   "signers": 2,
+   "boundary": "read"
   },
   {
    "sdk": "@metaplex-foundation/umi-bundle-defaults",

@@ -83,10 +83,10 @@ export default function Methodology({
             release may differ from the scanned commit. Checks for missing
             dependencies may have no source line to cite. Readiness is broad at
             80-100 points, moderate at 50-79, limited at 25-49 and minimal below
-            25. A pass can mean the scanner found nothing to flag. For example,
-            a pass on transaction size means it found no hardcoded 1,232 B
-            limit. It does not prove that larger transactions work. The{" "}
-            <a href="/transactions/#wire-boundaries">12 KiB probes</a> are
+            25. A pass can mean the scanner found nothing to flag. The wire
+            check looks for unresolved legacy limits. A V1 constant cannot clear
+            a flagged cap. A pass does not prove larger transactions work. The{" "}
+            <a href="/transactions/#wire-boundaries">8 and 12 KiB probes</a> are
             separate from the scored Edgenet tests. The SDK check only shows
             which library a repository uses. For results from running the code,
             see <a href="/transactions/#sdk-tests">the SDK tests</a>. The index

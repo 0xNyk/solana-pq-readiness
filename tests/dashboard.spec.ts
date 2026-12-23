@@ -692,8 +692,24 @@ test("compares the exact 12 KiB boundary with Edgenet and the encoder", async ({
     await expect(page.locator("#sim-snippet")).toContainText("12 KiB model");
   }
   const probes = page.getByRole("table", { name: "Signed V2 size boundaries" });
-  await expect(probes.locator("tbody tr")).toHaveCount(14);
-  await expect(probes.getByText("Exact", { exact: true })).toHaveCount(4);
+  await expect(probes.locator("tbody tr")).toHaveCount(21);
+  const twoSigners = probes.locator("tbody tr:nth-child(2)");
+  await expect(twoSigners).toHaveCount(7);
+  await expect(twoSigners.locator("td[data-result=exact]")).toHaveCount(4);
+  const signerTable = page.getByRole("table", {
+    name: "Modeled transaction counts by signer count",
+  });
+  await expect(signerTable.locator("tbody tr")).toHaveCount(
+    study.signer_limits.length,
+  );
+  for (const [i, row] of study.signer_limits.entries()) {
+    await expect(
+      signerTable.locator("tbody tr").nth(i).locator("td").nth(2),
+    ).toHaveText(
+      (row.over["8192"] - row.over["12288"]).toLocaleString("en-US"),
+    );
+  }
+  await expect(probes.getByText("Exact", { exact: true })).toHaveCount(8);
   await expect(
     probes.getByText("Wrong format", { exact: true }).first(),
   ).toBeVisible();

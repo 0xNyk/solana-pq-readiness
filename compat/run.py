@@ -80,21 +80,26 @@ def check_boundaries(rows):
         (size, n)
         for cap in (8192, 12288)
         for size in range(cap - 1, cap + 2)
-        for n in ((1, 3) if cap == 12288 else (1,))
+        for n in ((1, 2, 3) if cap == 12288 else (1, 2))
     }
     builds = {}
     for row in rows:
         key = (row["sdk"], row["version"])
         pair = (row["bytes"], row["signers"])
         cases = builds.setdefault(key, set())
-        if pair in cases or row["boundary"] not in {
-            "read",
-            "wrong format",
-            "check",
-            "write",
-            "changed",
-            "exact",
-        }:
+        if (
+            any(type(n) is not int for n in pair)
+            or pair in cases
+            or row["boundary"]
+            not in {
+                "read",
+                "wrong format",
+                "check",
+                "write",
+                "changed",
+                "exact",
+            }
+        ):
             raise ValueError(f"Invalid boundary outcome for {key} {pair}")
         cases.add(pair)
     lock = json.loads((HERE / "js/package-lock.json").read_text())["packages"]
