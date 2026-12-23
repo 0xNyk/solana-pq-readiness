@@ -1,6 +1,7 @@
 import ReportPage from "../ReportPage";
 import { pageMetadata, source } from "../../lib/site";
 import { reportPages } from "../../lib/sections";
+import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
 import Commands from "./Commands";
 import styles from "./guide.module.css";
@@ -24,7 +25,10 @@ export default function Page() {
             <code>{`git clone ${source}.git
 cd solana-pq-readiness`}</code>
           </pre>
-          <Commands repos={snapshot.repos.map((r) => r.repo).sort()} />
+          <Commands
+            clients={clients.repos.map((r) => r.repo)}
+            repos={snapshot.repos.map((r) => r.repo).sort()}
+          />
         </section>
         <section id="ci-check">
           <h2>Catch regressions in CI</h2>
@@ -55,10 +59,12 @@ cd solana-pq-readiness`}</code>
           </dl>
           <p>
             Local comparisons use the raw source subtotal out of 100. In the
-            published score, source contributes up to 70 points and a complete
-            V2 test pass earns 30. A build that reads no fixtures caps the total
-            at 40. A passing source check can also mean the scanner found
-            nothing to flag.
+            published PQ score, source contributes up to 70 points and a
+            complete V2 test pass earns 30. A build that reads no fixtures caps
+            the total at 40. A passing source check can also mean the scanner
+            found nothing to flag. The{" "}
+            <a href="/constellation/#scoring">Constellation index</a> uses only
+            source checks. Its five signals each contribute up to 20 points.
           </p>
           <p>
             Add <code>--lean</code> for the{" "}
@@ -72,6 +78,19 @@ cd solana-pq-readiness`}</code>
         </section>
         <section id="runtime-tests">
           <h2>Test the behavior you changed</h2>
+          <h3>12 KiB transaction sizes</h3>
+          <p>
+            Compare the <a href="/transactions/#simulator">size estimate</a>{" "}
+            with the{" "}
+            <a href="/transactions/#wire-boundaries">signed SDK probes</a>.
+            After{" "}
+            <a href={source + "#test-the-12-kib-target"}>
+              installing the locked packages
+            </a>
+            , run <code>python3 compat/run.py --boundaries</code> locally. The
+            probe checks the 8 KiB Edgenet boundary and the proposed 12 KiB size
+            offline.
+          </p>
           <h3>Validator and RPC</h3>
           <p>
             Compare the <a href="/transactions/#replay">mainnet replay</a> with

@@ -12,6 +12,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 import audit
+import constellation
 from verification.check import verify_snapshot
 from verification.source import extractor, verify_sources
 
@@ -96,9 +97,11 @@ def committed_files(root, dest, paths, sha):
                 raise ValueError("Could not read base commit")
 
 
-def scan(root, item, sha, lean, base=False):
+def scan(root, item, sha, lean, index, base=False):
     repo = item[1]
-    paths = audit.SOLANA_PATHS.get(repo)
+    con = index == "constellation"
+    dataset = "constellation" if con else "scoreboard"
+    paths = None if con else audit.SOLANA_PATHS.get(repo)
     with tempfile.TemporaryDirectory(prefix="solpq-") as tmp:
         dest = Path(tmp)
         if base:
@@ -117,17 +120,22 @@ def scan(root, item, sha, lean, base=False):
             "default_branch": "",
             "pushed_at": "",
         }
-        row = audit.analyze_checkout(item, dest, meta, sha)
+        if con:
+            row = dict(
+                repo=repo, head_sha=sha, **constellation.analyze(dest, repo, sha)
+            )
+        else:
+            row = audit.analyze_checkout(item, dest, meta, sha)
         if not row["files_scanned"]:
             raise ValueError(
                 "No eligible source files in "
                 + ("base commit" if base else "working tree")
             )
         if lean:
-            row["source_check"] = verify_sources(extractor(), dest, "scoreboard", row)
+            row["source_check"] = verify_sources(extractor(), dest, dataset, row)
             with redirect_stdout(sys.stderr):
                 verify_snapshot(
-                    "scoreboard",
+                    dataset,
                     {"repos": [row], "total_repos": 1, "avg_score": row["score"]},
                 )
         # An edited file does not have a permalink. Never emit source lines into CI logs.
@@ -184,12 +192,17 @@ def compare(args):
             raise ValueError(
                 f"Base commit {args.base!r} is unavailable. Fetch the base revision in the target checkout."
             ) from error
-    current = scan(root, item, sha, args.lean)
+    current = scan(root, item, sha, args.lean, args.index)
     result = dict(
-        kind="working-tree", repo=item[1], head_sha=sha, lean=args.lean, **current
+        kind="working-tree",
+        index=args.index,
+        repo=item[1],
+        head_sha=sha,
+        lean=args.lean,
+        **current,
     )
     if base_sha:
-        base = scan(root, item, base_sha, args.lean, True)
+        base = scan(root, item, base_sha, args.lean, args.index, True)
         diff = {
             key: c["points"] - base["checks"][key]["points"]
             for key, c in current["checks"].items()
@@ -204,17 +217,22 @@ def compare(args):
 
 
 def report(args):
-    snapshot = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())
+    con = args.index == "constellation"
+    filename = "constellation.json" if con else "scoreboard.json"
+    snapshot = json.loads((audit.DATA_DIR / filename).read_text())
     for row in snapshot["repos"]:
         if row["repo"].lower() == args.repo.lower():
             return dict(
                 kind="snapshot",
+                index=args.index,
                 generated_at=snapshot["generated_at"],
-                report_url=f"https://solpq.xyz/repositories/{row['repo'].lower()}/",
+                report_url=f"https://solpq.xyz/repositories/{row['repo'].lower()}/"
+                + ("#constellation" if con else ""),
+                **({"source_score": row["score"]} if con else {}),
                 **row,
             )
     raise ValueError(
-        "Repository missing from bundled PQ index. Use check for a local project."
+        "Repository missing from selected bundled index. Use check for a local project."
     )
 
 
@@ -225,10 +243,13 @@ def render(result):
     print(
         f"Raw source subtotal {result['source_score']}/100 · {result['files_scanned']} files"
     )
+    if result["index"] == "constellation":
+        print("Constellation · source evidence only")
     if result["kind"] == "snapshot":
         print(
             f"Published {result['score']}/100 · {result['generated_at']} · {result['report_url']}"
         )
+    if result["kind"] == "snapshot" and result["index"] == "pq":
         print(
             f"Source {result['source_points']}/70 · Runtime {result['runtime_points']}/30 · V2 {result['runtime_status']}"
         )
@@ -242,7 +263,7 @@ def render(result):
                 "https://solpq.xyz/transactions/#"
                 + ("code-matrix" if f.get("decoder") else "sdk-tests")
             )
-    else:
+    elif result["kind"] != "snapshot":
         print(
             "Source only. No local runtime test. Lean cross-check "
             + ("passed" if result["lean"] else "off")
@@ -265,7 +286,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     published = commands.add_parser(
-        "report", help="Show a report from this clone's PQ snapshot"
+        "report", help="Show a report from this clone's bundled snapshot"
     )
     published.add_argument("repo", metavar="OWNER/REPO")
     local = commands.add_parser(
@@ -294,6 +315,7 @@ def main():
         help="Cross-check extraction and verdicts with pinned Lean",
     )
     for command in [local, published]:
+        command.add_argument("--index", choices=("pq", "constellation"), default="pq")
         command.add_argument(
             "--json", action="store_true", help="Write one JSON document to stdout"
         )

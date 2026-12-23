@@ -4,49 +4,165 @@
 Needs Node, uv, Cargo, Go, .NET 11, Gradle and a C compiler. Versions come from the lockfiles in this folder.
 --check compares a fresh run with results.json instead of replacing it.
 """
-import json, subprocess, sys
+
+import argparse
+import json
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROBES = [
-    ("js", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs && node limits.mjs && node invalid.mjs"]),
-    ("wallets", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    (
+        "js",
+        [
+            "sh",
+            "-c",
+            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs && node limits.mjs && node invalid.mjs",
+        ],
+    ),
+    (
+        "wallets",
+        [
+            "sh",
+            "-c",
+            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
+        ],
+    ),
     ("rust", ["cargo", "run", "--quiet", "--locked"]),
     ("go", ["go", "run", "-mod=readonly", "."]),
-    ("providers", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    (
+        "providers",
+        [
+            "sh",
+            "-c",
+            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
+        ],
+    ),
     ("trust", ["cargo", "run", "--quiet", "--locked"]),
     ("yellowstone", ["cargo", "run", "--quiet", "--locked"]),
     ("jvm", ["gradle", "--console=plain", "--quiet", "probe"]),
-    ("dotnet", ["sh", "-c", "dotnet restore --locked-mode >&2 && dotnet run --no-restore"]),
+    (
+        "dotnet",
+        ["sh", "-c", "dotnet restore --locked-mode >&2 && dotnet run --no-restore"],
+    ),
     ("c", ["python3", "probe.py"]),
-    (".", ["uv", "run", "--no-project", "--with", "solders==0.29.0", "python", "probe.py"]),
+    (
+        ".",
+        [
+            "uv",
+            "run",
+            "--no-project",
+            "--with",
+            "solders==0.29.0",
+            "python",
+            "probe.py",
+        ],
+    ),
 ]
 
 
 def run(probe):
     folder, command = probe
     done = subprocess.run(command, cwd=HERE / folder, capture_output=True, text=True)
-    if done.returncode: raise SystemExit(f"{folder} probe failed:\n{done.stderr[-2000:]}")
+    if done.returncode:
+        raise SystemExit(f"{folder} probe failed:\n{done.stderr[-2000:]}")
     # Solnet prints account keys while it reads, so skip lines that are not results.
-    return [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
+    return [
+        json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")
+    ]
+
+
+def check_boundaries(rows):
+    expected = {
+        (size, n)
+        for cap in (8192, 12288)
+        for size in range(cap - 1, cap + 2)
+        for n in ((1, 3) if cap == 12288 else (1,))
+    }
+    builds = {}
+    for row in rows:
+        key = (row["sdk"], row["version"])
+        pair = (row["bytes"], row["signers"])
+        cases = builds.setdefault(key, set())
+        if pair in cases or row["boundary"] not in {
+            "read",
+            "wrong format",
+            "check",
+            "write",
+            "changed",
+            "exact",
+        }:
+            raise ValueError(f"Invalid boundary outcome for {key} {pair}")
+        cases.add(pair)
+    lock = json.loads((HERE / "js/package-lock.json").read_text())["packages"]
+    aliases = (
+        "web3js-v1",
+        "web3js-latest",
+        "web3js-experimental",
+        "kit",
+        "kit-experimental",
+        "gill",
+        "@metaplex-foundation/umi-bundle-defaults",
+    )
+    pinned = set()
+    for alias in aliases:
+        package = lock["node_modules/" + alias]
+        pinned.add((package.get("name", alias), package["version"]))
+    if builds.keys() != pinned or any(cases != expected for cases in builds.values()):
+        raise ValueError("Incomplete SDK boundary matrix")
 
 
 def main():
-    with ThreadPoolExecutor() as pool: rows = [row for part in pool.map(run, PROBES) for row in part]
-    out = {"tests": [r for r in rows if "transaction" in r and "sdk" in r], "dependents": [r for r in rows if "requires" in r],
-           "limits": [r for r in rows if "outcome" in r], "wallets": [r for r in rows if "check" in r],
-           "invalid": [r for r in rows if "vector" in r],
-           "libraries": [r for r in rows if "library" in r], "streams": [r for r in rows if "stream" in r]}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="Compare against saved results"
+    )
+    parser.add_argument(
+        "--boundaries",
+        action="store_true",
+        help="Check only the signed JavaScript size probes without changing saved results",
+    )
+    args = parser.parse_args()
+    if args.boundaries:
+        rows = run(("js", ["node", "invalid.mjs", "--boundaries"]))
+    else:
+        with ThreadPoolExecutor() as pool:
+            rows = [row for part in pool.map(run, PROBES) for row in part]
+    out = {
+        "tests": [r for r in rows if "transaction" in r and "sdk" in r],
+        "dependents": [r for r in rows if "requires" in r],
+        "limits": [r for r in rows if "outcome" in r],
+        "wallets": [r for r in rows if "check" in r],
+        "invalid": [r for r in rows if "vector" in r],
+        "libraries": [r for r in rows if "library" in r],
+        "streams": [r for r in rows if "stream" in r],
+    }
+    boundaries = [r for r in rows if "boundary" in r]
+    check_boundaries(boundaries)
+    profile = HERE / "boundaries.json"
     path = HERE / "results.json"
-    if "--check" in sys.argv:
+    if args.check or args.boundaries:
+        if json.loads(profile.read_text())["tests"] != boundaries:
+            raise SystemExit("12 KiB probes differ from boundaries.json")
+        print(f"verified {len(boundaries)} signed boundary results")
+        if args.boundaries:
+            return
         saved = json.loads(path.read_text())
-        if {k: saved.get(k) for k in out} != out: raise SystemExit("results differ from results.json")
+        if {k: saved.get(k) for k in out} != out:
+            raise SystemExit("results differ from results.json")
         print(f"verified {sum(map(len, out.values()))} results")
         return
-    from datetime import datetime, timezone
-    path.write_text(json.dumps({"tested_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), **out}, indent=1) + "\n")
-    print(f"saved {sum(map(len, out.values()))} results")
+    stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    profile.write_text(
+        json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
+    )
+    path.write_text(json.dumps({"tested_at": stamp, **out}, indent=1) + "\n")
+    print(
+        f"saved {sum(map(len, out.values()))} results and {len(boundaries)} signed boundary results"
+    )
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()

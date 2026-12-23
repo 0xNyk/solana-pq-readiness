@@ -108,7 +108,17 @@ export default async function Report(props: Props) {
               This independent score measures transaction handling in source
               code. An unobserved signal earns zero points.{" "}
               <a href="/constellation/#scoring">Read the five rules</a> or{" "}
-              <a href="/constellation/#repositories">compare repositories</a>.
+              <a href="/constellation/#repositories">compare repositories</a>.{" "}
+              <a
+                href={
+                  "/developers/?index=constellation&repo=" +
+                  encodeURIComponent(client.repo) +
+                  "#local-check"
+                }
+              >
+                Check a Constellation branch
+              </a>
+              .
             </p>
             <Evidence repo={client} kind="constellation" />
           </section>

@@ -26,6 +26,7 @@ Look for the scanned commit, published score and V2 status. If the status is `UN
 | Run the Next.js dashboard | [Local development](#local-development) |
 | Understand a score | [Scoring rules](#how-readiness-is-scored) and [Lean verification](#verify-the-published-scores) |
 | Reproduce a finding | [Replay the pinned checkout](#reproduce-a-source-check) |
+| Check the 12 KiB target | [Signed SDK probes](#test-the-12-kib-target) and [size simulator](https://solpq.xyz/transactions/#simulator) |
 | Inspect transaction measurements | [Transaction tests](https://solpq.xyz/transactions/) and [data sources](#data-and-reports) |
 | Integrate the CLI into CI | [Agent and maintainer guide](AGENTS.md) |
 
@@ -105,6 +106,15 @@ Both scanners and the PR refresh scripts check the staged JSON before replacing 
 
 ## Constellation readiness
 
+Use the same CLI for Constellation. Choose a repository from the [index](https://solpq.xyz/constellation/) for a bundled report or scan a local checkout. The report URL points to the Constellation section.
+
+```sh
+python3 solpq.py report anza-xyz/kit --index constellation
+python3 solpq.py check ../kit --repo anza-xyz/kit --index constellation --base HEAD --lean --fail-on-regression --json
+```
+
+A limit set before an estimate earns no adjustment credit. A confirmation check must follow a bundle signal in the same scope. The CLI reports a regression if any check loses points. On the dashboard, select a check and evidence level to export just the matching rows.
+
 The [Constellation index](https://solpq.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
@@ -138,6 +148,22 @@ pnpm exec playwright test
 ```
 
 Playwright uses Python 3.11+ to serve the static export on port 4189. For the combined Python, build and browser suite, [install Lean](#verify-the-published-scores) and run `pnpm test`. The block replay tests skip when NumPy or Requests is missing. To include them in an isolated environment, run `uv run --no-project --with numpy --with requests pnpm test`. To preview that build, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
+
+## Test the 12 KiB target
+
+[SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/pull/742) sets an 8,192-byte limit. We model the [roadmap’s 12 KB target](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) as 12,288 bytes. The [simulator](https://solpq.xyz/transactions/#simulator) shows the space left at both sizes. The default SDK serializer still enforces 8,192 bytes.
+
+Run the [signed wire checks](https://solpq.xyz/transactions/#wire-boundaries) from the project root using Node.js 22, pnpm 9 and Python 3.11+. Once the packages are installed the probe runs offline.
+
+```sh
+pnpm install --frozen-lockfile
+npm ci --prefix compat/js --ignore-scripts --no-audit --no-fund
+python3 compat/run.py --boundaries
+```
+
+Seven JavaScript builds each receive nine synthetic transactions. One ML-DSA-44 signer covers both limits at −1, 0 and +1 byte. Three signers cover the same three sizes around 12 KiB. The [generator](compat/js/boundaries.mjs) verifies each signature locally. It uses public test seeds and a dummy blockhash. Never fund those addresses.
+
+An exact result requires V2 recognition, any available size check and a byte-for-byte round trip. [Saved outcomes](compat/boundaries.json) distinguish read errors, wrong versions, size refusals and serialization failures. Refusal above 8 KiB is consistent with the Edgenet limit. The full compatibility run checks these outcomes on each PQ refresh. The synthetic probes do not establish network acceptance or earn runtime points.
 
 ### Edgenet validator compatibility
 

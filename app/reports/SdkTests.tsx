@@ -1,3 +1,4 @@
+import WireBoundaries from "./WireBoundaries";
 import { source } from "../../lib/site";
 import wires from "../../compat/wires.json";
 import results from "../../compat/results.json";
@@ -191,6 +192,7 @@ export default function SdkTests() {
           is off by default.
         </p>
       </div>
+      <WireBoundaries />
     </section>
   );
 }

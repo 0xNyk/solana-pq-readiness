@@ -5,9 +5,11 @@ import { useMemo, useState } from "react";
 const LEGACY_CAP = 1_232;
 const V1_CAP = 4_096;
 const TX_V2_CAP = 8_192;
+const TARGET = 12_288;
+const limits = [LEGACY_CAP, V1_CAP, TX_V2_CAP, TARGET];
 const LOADED_ACCOUNTS_DATA_LIMIT = 64 * 1024 * 1024;
 
-type PresetName = "transfer" | "jupiter" | "multisig" | "hybrid";
+type PresetName = "transfer" | "jupiter" | "multisig" | "hybrid" | "target";
 
 type SimulatorValues = {
   pqSigners: number;
@@ -28,6 +30,16 @@ type SimulatorProps = {
 // The swap and multisig shapes are single sampled transactions from replay/results.json:
 // 3avwQwwq... (Jupiter v6) and 5NKZ5Dws... (Squads v4).
 const PRESETS: Record<PresetName, SimulatorValues> = {
+  target: {
+    pqSigners: 3,
+    edSigners: 0,
+    accounts: 4,
+    instructions: 1,
+    accountRefs: 2,
+    dataBytes: 902,
+    computeUnits: 200_000,
+    priorityFee: 0,
+  },
   transfer: {
     pqSigners: 1,
     edSigners: 0,
@@ -71,6 +83,13 @@ const PRESETS: Record<PresetName, SimulatorValues> = {
 };
 
 const formatBytes = (value: number) => `${value.toLocaleString("en-US")} B`;
+
+function margin(limit: number, bytes: number) {
+  return bytes === limit
+    ? "exact fit"
+    : formatBytes(Math.abs(limit - bytes)) +
+        (bytes > limit ? " over" : " free");
+}
 
 function ConfigInput({
   id,
@@ -138,29 +157,35 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
       header + config + pqSignatures + edSignatures + accounts + instructions;
 
     const status =
-      wireBytes > TX_V2_CAP
+      wireBytes > TARGET
         ? {
-            label: "Exceeds 8,192 B limit",
+            label: "Exceeds 12 KiB target",
             className: "is-red",
             color: "var(--red)",
           }
-        : wireBytes > V1_CAP
+        : wireBytes > TX_V2_CAP
           ? {
-              label: "Needs the 8,192 B limit",
+              label: "Exceeds 8,192 B · fits 12 KiB",
               className: "is-orange",
               color: "var(--orange)",
             }
-          : wireBytes > LEGACY_CAP
+          : wireBytes > V1_CAP
             ? {
-                label: "Exceeds 1,232 B legacy limit",
-                className: "is-gold",
-                color: "var(--gold)",
+                label: "Needs the 8,192 B limit",
+                className: "is-orange",
+                color: "var(--orange)",
               }
-            : {
-                label: "Fits every limit",
-                className: "is-mint",
-                color: "var(--mint)",
-              };
+            : wireBytes > LEGACY_CAP
+              ? {
+                  label: "Exceeds 1,232 B legacy limit",
+                  className: "is-gold",
+                  color: "var(--gold)",
+                }
+              : {
+                  label: "Fits every limit",
+                  className: "is-mint",
+                  color: "var(--mint)",
+                };
 
     return {
       header,
@@ -175,7 +200,8 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
   }, [values]);
 
   const snippet = [
-    `// Estimated wire size: ${formatBytes(calculation.wireBytes)} of 8,192 B`,
+    `// Estimated wire size: ${formatBytes(calculation.wireBytes)}`,
+    `// 8 KiB Edgenet: ${margin(TX_V2_CAP, calculation.wireBytes)}. 12 KiB model: ${margin(TARGET, calculation.wireBytes)}.`,
     "// Requires a Kit build from the experimental/tx-v2 branch",
     'import { type Address, createTransactionMessage, pipe, setTransactionMessageConfig, setTransactionMessageFeePayer } from "@solana/kit";',
     "",
@@ -247,28 +273,37 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
   const isBeyondLegacy = calculation.wireBytes > LEGACY_CAP;
   const isBeyondV1 = calculation.wireBytes > V1_CAP;
   const isBeyondTxV2 = calculation.wireBytes > TX_V2_CAP;
-  const impact = isBeyondTxV2 ? (
-    <>
-      <strong>
-        {formatBytes(calculation.wireBytes - TX_V2_CAP)} over the 8,192 B limit.
-      </strong>{" "}
-      Reduce ML-DSA-44 signers or accounts, or split the transaction. V1 and V2
-      transactions cannot use address lookup tables.
-    </>
-  ) : isBeyondLegacy ? (
-    <>
-      {isBeyondV1
-        ? "This size needs the 8,192 B limit from SIMD-0742. "
-        : "This size fits the original 4,096 B V1 limit. "}
-      <strong>
-        {failCount} of {total} scanned repositories
-      </strong>{" "}
-      contain a hardcoded 1,232 B limit in their source. The scan does not show
-      whether that code would handle this transaction.
-    </>
-  ) : (
-    "This size fits every limit shown. A V2 transaction still needs an SDK that can encode it."
-  );
+  const impact =
+    calculation.wireBytes > TARGET ? (
+      <>
+        Reduce the payload by at least{" "}
+        <strong>{formatBytes(calculation.wireBytes - TARGET)}</strong> to fit
+        the 12 KiB model. V2 has no address lookup tables.
+      </>
+    ) : isBeyondTxV2 ? (
+      <>
+        <strong>
+          {formatBytes(calculation.wireBytes - TX_V2_CAP)} over the 8,192 B
+          limit.
+        </strong>{" "}
+        The 12 KiB model fits this size. Check the{" "}
+        <a href="#wire-boundaries">signed SDK probes</a> before choosing a
+        build.
+      </>
+    ) : isBeyondLegacy ? (
+      <>
+        {isBeyondV1
+          ? "This size needs the 8,192 B limit from SIMD-0742. "
+          : "This size fits the original 4,096 B V1 limit. "}
+        <strong>
+          {failCount} of {total} scanned repositories
+        </strong>{" "}
+        contain a hardcoded 1,232 B limit in their source. The scan does not
+        show whether that code would handle this transaction.
+      </>
+    ) : (
+      "This size fits every limit shown. A V2 transaction still needs an SDK that can encode it."
+    );
 
   const fields: Array<{
     key:
@@ -343,7 +378,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
       label: "Instruction Data",
       unit: "(bytes)",
       min: 0,
-      max: 2_048,
+      max: TARGET,
       step: 1,
     },
   ];
@@ -367,11 +402,13 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
             <a href="https://github.com/firedancer-io/firedancer/blob/ab1ffb9239721f96bd443930058d740bb870fef2/src/ballet/txn/fd_txn.h#L139">
               Firedancer main still uses
             </a>{" "}
-            and the 8,192 B limit in{" "}
+            and the 8,192 B Edgenet limit in{" "}
             <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/742">
               SIMD-0742
             </a>
-            . Each ML-DSA-44 signature carries its 1,312 B public key.
+            . We model the{" "}
+            <a href="/research/#pq-roadmap">12 KB roadmap target</a> as 12 KiB
+            (12,288 B). A size estimate cannot establish network acceptance.
           </p>
         </div>
         <div
@@ -379,27 +416,28 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
           role="group"
           aria-label="Transaction presets"
         >
-          {(["transfer", "jupiter", "multisig", "hybrid"] as const).map(
-            (name) => (
-              <button
-                key={name}
-                data-preset={name}
-                aria-pressed={selectedPreset === name}
-                type="button"
-                className={`sim-preset${selectedPreset === name ? " is-active" : ""}`}
-                onClick={() => applyPreset(name)}
-              >
+          {(
+            ["transfer", "jupiter", "multisig", "hybrid", "target"] as const
+          ).map((name) => (
+            <button
+              key={name}
+              data-preset={name}
+              aria-pressed={selectedPreset === name}
+              type="button"
+              className={`sim-preset${selectedPreset === name ? " is-active" : ""}`}
+              onClick={() => applyPreset(name)}
+            >
+              {
                 {
-                  {
-                    transfer: "Simple Transfer",
-                    jupiter: "Jupiter Swap (sampled)",
-                    multisig: "Squads, 2 PQ signers (sampled)",
-                    hybrid: "Squads, PQ + Ed25519 (sampled)",
-                  }[name]
-                }
-              </button>
-            ),
-          )}
+                  transfer: "Simple Transfer",
+                  jupiter: "Jupiter Swap (sampled)",
+                  multisig: "Squads, 2 PQ signers (sampled)",
+                  hybrid: "Squads, PQ + Ed25519 (sampled)",
+                  target: "12 KiB · 3 PQ signers",
+                }[name]
+              }
+            </button>
+          ))}
         </div>
       </div>
 
@@ -471,7 +509,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
                 <strong id="sim-total-bytes" aria-live="polite">
                   {formatBytes(calculation.wireBytes)}
                 </strong>
-                <span className="sim-cap-note">/ 8,192 B limit</span>
+                <span className="sim-cap-note">/ 12 KiB model</span>
               </div>
             </div>
             <span
@@ -487,36 +525,38 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
                 id="sim-gauge-fill"
                 className="sim-gauge-fill"
                 style={{
-                  width: `${Math.min(100, (calculation.wireBytes / TX_V2_CAP) * 100).toFixed(2)}%`,
+                  width: `${Math.min(100, (calculation.wireBytes / TARGET) * 100).toFixed(2)}%`,
                   background: calculation.status.color,
                 }}
               />
-              <span className="sim-marker" style={{ left: "15.04%" }} />
-              <span className="sim-marker" style={{ left: "50%" }} />
-              <span className="sim-marker is-end" style={{ left: "100%" }} />
+              {limits.map((cap) => (
+                <span
+                  key={cap}
+                  className={
+                    cap === TARGET ? "sim-marker is-end" : "sim-marker"
+                  }
+                  style={{ left: (100 * cap) / TARGET + "%" }}
+                />
+              ))}
             </div>
             <div className="sim-thresholds">
-              <div
-                id="th-legacy"
-                className={`sim-th ${isBeyondLegacy ? "is-exceeded" : "is-ok"}`}
-              >
-                <b>1,232 B</b>
-                <span>Legacy and v0</span>
-              </div>
-              <div
-                id="th-v1"
-                className={`sim-th ${isBeyondV1 ? "is-exceeded" : isBeyondLegacy ? "is-warn" : "is-ok"}`}
-              >
-                <b>4,096 B</b>
-                <span>V1 / Firedancer main</span>
-              </div>
-              <div
-                id="th-txv2"
-                className={`sim-th ${isBeyondTxV2 ? "is-exceeded" : "is-ok"}`}
-              >
-                <b>8,192 B</b>
-                <span>SIMD-0742</span>
-              </div>
+              {limits.map((cap, i) => (
+                <div
+                  key={cap}
+                  id={["th-legacy", "th-v1", "th-txv2", "th-target"][i]}
+                  className={`sim-th ${calculation.wireBytes > cap ? "is-exceeded" : "is-ok"}`}
+                >
+                  <b>{formatBytes(cap)}</b>
+                  <span>
+                    {
+                      ["Legacy / v0", "V1 baseline", "Edgenet", "12 KiB model"][
+                        i
+                      ]
+                    }
+                  </span>
+                  <span>{margin(cap, calculation.wireBytes)}</span>
+                </div>
+              ))}
             </div>
           </div>
           <div id="sim-impact" className="sim-impact">
