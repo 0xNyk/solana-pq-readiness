@@ -43,13 +43,13 @@ const rows: {
   },
   {
     name: "Same check, newer hash library",
-    note: "keccak 0.2.4",
+    note: "keccak 0.2.4, using AVX-512",
     run: edited,
     path: "Agave",
   },
   {
     name: "libcrux-ml-dsa 0.0.13",
-    note: "Proposed by Blueshift",
+    note: "Proposed in a pull request to Blueshift’s SDK",
     run: speed,
     path: libcrux,
   },
@@ -61,7 +61,7 @@ const rows: {
   },
   {
     name: "solana-ml-dsa",
-    note: "Anza’s own library, not merged or audited",
+    note: "Anza’s draft, not merged or audited",
     run: speed,
     path: anza,
   },
@@ -98,15 +98,18 @@ export default function ValidatorSpeed() {
             </a>{" "}
             checks {fmt(agave)} ML-DSA-44 transactions per second on {half}{" "}
             threads, about {Math.round((100 * agave) / ed(half))}% of its
-            Ed25519 rate. The library makes most of the difference. With{" "}
+            Ed25519 rate. The gap depends mostly on the library and its hash
+            code. With{" "}
             <a href="https://github.com/anza-xyz/cryptography/pull/248">
-              Anza’s own ML-DSA code
+              Anza’s draft ML-DSA library
             </a>
             , the same check ran {times(rate(speed, anza, half) / agave)} as
-            fast and passed Ed25519. Even the slowest result here is far above
-            the {fmt(migration.observed.transactions_per_second)} transactions
-            per second mainnet averaged, so the size of these signatures matters
-            more than the time to check them.
+            fast and passed Ed25519. Even the slowest library checked over{" "}
+            {Math.floor(
+              agave / migration.observed.transactions_per_second / 10,
+            ) * 10}{" "}
+            times the {fmt(migration.observed.transactions_per_second)}{" "}
+            transactions per second mainnet averaged.
           </p>
         </div>
         <a
@@ -164,27 +167,32 @@ export default function ValidatorSpeed() {
         threads here. The last three rows run a copy of Agave’s check in which
         only the library changes. Receiving packets, removing duplicates and
         running transactions are left out, so these are not validator speeds.
-        Validators also check transactions that never reach a block, and the
-        mainnet average leaves out votes. A second run differed by at most{" "}
+        The test also doesn’t show what sending and storing larger transactions
+        costs. Validators also check transactions that never reach a block, and
+        the mainnet average leaves out votes. A second run differed by at most{" "}
         {(100 * spread).toFixed(1)}%.
       </p>
       <p className="replay-footnote">
-        Two rows depend on how the code is built. libcrux reached{" "}
-        {fmt(rate(native, libcrux, half))} on {half} threads when compiled for
-        this exact CPU instead of the older level Agave targets. Anza’s code
-        uses AVX-512 instructions here. Limited to AVX2, which more servers
-        have, it reached {fmt(rate(edited, anza, half))}. The keccak 0.2.4 row
-        and that AVX2 figure come from an{" "}
+        Build settings and CPU features change these results, most of all for
+        libcrux. It reached {fmt(rate(native, libcrux, half))} on {half} threads
+        when compiled for this exact CPU instead of the older level Agave
+        targets, and Agave’s own ML-DSA-44 check reached{" "}
+        {fmt(rate(native, "Agave", half))}. Anza’s library and keccak 0.2.4 both
+        use AVX-512 instructions on this CPU. Limited to AVX2, which more
+        servers have, Anza’s library reached {fmt(rate(edited, anza, half))}. We
+        did not measure keccak 0.2.4 that way. The keccak 0.2.4 row and that
+        AVX2 figure come from an{" "}
         <a href={source + "/tree/main/bench#the-edited-build"}>edited build</a>.
       </p>
       <p className="replay-footnote">
         Validators must also agree on which signatures are valid. All four
         ML-DSA-44 libraries gave the same answer on {fmt(search.cases)}{" "}
-        generated signatures, most of them built to break one rule, and on{" "}
-        {search.published_cases} published test cases. That is evidence, not
-        proof. The pull requests from Agave, Anza and{" "}
+        generated signatures, about half of them built to break exactly one
+        rule, and on {search.published_cases} published test cases. That is
+        evidence, not proof. The pull requests to Agave’s block production
+        repository, Anza’s cryptography library and{" "}
         <a href="https://github.com/blueshift-gg/solana-sdk/pull/3">
-          Blueshift
+          Blueshift’s SDK
         </a>{" "}
         were all unmerged on December 23, 2026, and their speed can change.
       </p>

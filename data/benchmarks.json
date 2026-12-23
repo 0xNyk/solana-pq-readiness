@@ -25,6 +25,12 @@
           "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
           "file": "bench/results/epyc-9354-agreement.json",
           "sha256": "489da992a1006a832fe918f80730461068f5657c9d0d3b95aed6a687521a5fb1"
+        },
+        {
+          "repo": "0xNyk/solana-pq-readiness",
+          "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
+          "file": "bench/results/epyc-9354-native.json",
+          "sha256": "5da89a341135a27aaed90e8128199723c7e43183637ff7c154056a6061d894a2"
         }
       ],
       "figures": [
@@ -69,6 +75,19 @@
           "label": "With libcrux-ml-dsa",
           "value": "658,293",
           "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            40,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "With libcrux-ml-dsa compiled for this exact CPU",
+          "value": "1,310,758",
+          "kind": "measured",
+          "source": 3,
           "path": [
             "verify",
             "rows",

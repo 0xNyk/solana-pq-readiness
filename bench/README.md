@@ -52,7 +52,23 @@ Finding no disagreement is evidence, not proof. The search doesn't cover crafted
 The `epyc-9354*` files come from the committed code on a rented AMD EPYC 9354 with 32 cores. The three `avx2-keccak*` files come from the same machine and the same code with two changes, so they carry `"edited": true`:
 
 - `keccak` was updated from 0.2.2 to 0.2.4 with `cargo update -p keccak@0.2.2 --precise 0.2.4`, which also updated `cpufeatures` to 0.3.2. Agave's own ML-DSA-44 check uses this hash library, and version 0.2.4 can use AVX2 and AVX-512 for it.
-- The AVX-512 code in `solana-ml-dsa` was switched off, so the library used AVX2 as it would on servers without AVX-512.
+- The AVX-512 code in `solana-ml-dsa` and its helper `solana-keccak` was switched off, so Anza's library used AVX2 as it would on servers without AVX-512. It stayed on in RustCrypto's `keccak` 0.2.4, so the Agave row in these files is an AVX-512 result. We did not measure it with AVX2 only.
+
+The two changes don't affect each other, because Agave's own check doesn't use Anza's library. To repeat them on Linux, check out [anza-xyz/cryptography](https://github.com/anza-xyz/cryptography) at `f2f45329af5e38f6c5846760500f658e87207681` in `/path/to/cryptography`, then run this in a spare copy of this repository:
+
+```sh
+(cd /path/to/cryptography && sed -i -E 's/^cpufeatures::new!\((has_avx512|avx512f|avx512vl), .*\);/mod \1 { pub fn get() -> bool { false } }/' \
+  lattice-based-sigs/solana-ml-dsa/src/x86/mod.rs hash-functions/solana-keccak/src/x86.rs)
+cd bench
+cat >> Cargo.toml <<'EOF'
+
+[patch."https://github.com/anza-xyz/cryptography"]
+solana-ml-dsa = { path = "/path/to/cryptography/lattice-based-sigs/solana-ml-dsa" }
+solana-keccak = { path = "/path/to/cryptography/hash-functions/solana-keccak" }
+EOF
+cargo update -p keccak@0.2.2 --precise 0.2.4
+python3 run.py avx2-keccak
+```
 
 `epyc-9354-native.json` is the committed code with `--target-cpu native`. `epyc-9354-repeat.json` repeats `epyc-9354.json` to show how much the results vary.
 
