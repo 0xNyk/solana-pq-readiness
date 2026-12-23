@@ -33,6 +33,30 @@ def runtimeStatus (fixtures passed unreadable : Nat) : RuntimeStatus :=
   else if unreadable == fixtures then .failed
   else .incomplete
 
+inductive FixtureResult where
+  | exact | unreadable | partialRead
+  deriving DecidableEq
+
+def matchesEvidence (results : List FixtureResult) (fixtures passed unreadable : Nat) : Bool :=
+  results.length == fixtures &&
+  results.count .exact == passed &&
+  results.count .unreadable == unreadable &&
+  (fixtures == 0 || fixtures >= 4) &&
+  passed + unreadable <= fixtures
+
+theorem credit_requires_full_suite (results : List FixtureResult)
+    (fixtures passed unreadable : Nat)
+    (valid : matchesEvidence results fixtures passed unreadable = true)
+    (pass : runtimeStatus fixtures passed unreadable = .passed) :
+    4 ≤ results.length ∧ results.count .exact = results.length ∧ unreadable = 0 := by
+  simp [matchesEvidence] at valid
+  unfold runtimeStatus at pass
+  split at pass
+  · contradiction
+  · split at pass
+    · simp_all <;> omega
+    · split at pass <;> contradiction
+
 def sourcePoints (source : Nat) := source * 7 / 10
 
 def runtimePoints (status : RuntimeStatus) : Nat :=

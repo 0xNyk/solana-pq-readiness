@@ -12,9 +12,15 @@ for item in json.loads((Path(__file__).parent / "wires.json").read_text()):
     wire = base64.b64decode(item["wire"])
     row = {"sdk": "solders", "version": version("solders"), "transaction": item["transaction"], "result": "ok", "error": ""}
     try:
-        if bytes(VersionedTransaction.from_bytes(wire)) != wire: row["result"] = "different bytes"
+        tx = VersionedTransaction.from_bytes(wire)
     except Exception as error:
         row |= {"result": "cannot read", "error": str(error)}
+    else:
+        try:
+            if bytes(tx) != wire:
+                row["result"] = "different bytes"
+        except Exception as error:
+            row |= {"result": "read only", "error": str(error)}
     print(json.dumps(row))
 
 for item in json.loads((Path(__file__).parent / "invalid.json").read_text())["vectors"]:

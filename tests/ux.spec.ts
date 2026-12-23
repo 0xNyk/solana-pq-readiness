@@ -119,7 +119,9 @@ test("copies the exact verification command for each report index", async ({
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/repositories/anza-xyz/kit/");
   for (const id of ["pq-evidence", "constellation"]) {
-    const area = page.locator("#" + id + " details").first();
+    const area = page
+      .locator("#" + id + " details")
+      .filter({ hasText: "Reproduce the source check" });
     await area.locator("summary").click();
     await area.getByRole("button", { name: "Copy", exact: true }).click();
     await expect
@@ -129,4 +131,29 @@ test("copies the exact verification command for each report index", async ({
           (id === "constellation" ? " --index constellation" : ""),
       );
   }
+});
+
+test("the Kit report separates the scored release from preview builds", async ({
+  page,
+}) => {
+  const kit = pq.repos.find((repo) => repo.repo === "anza-xyz/kit")!;
+  const proof = kit.runtime_evidence!;
+  await page.goto(reportPath(kit.repo));
+  const summary = page.locator(".runtime-summary");
+  await expect(summary).toContainText("Runtime " + kit.runtime_points + "/30");
+  for (const build of proof.experimental ?? []) {
+    await expect(summary).toContainText(
+      `Experimental ${build.version} passed ${build.passed} of ${proof.fixtures}`,
+    );
+  }
+  await summary.locator("summary").click();
+  await expect(summary.locator("li")).toHaveCount(proof.fixtures);
+  for (const item of proof.outcomes) {
+    await expect(
+      summary.locator("li").filter({ hasText: item.transaction.slice(0, 12) }),
+    ).toContainText(item.bytes.toLocaleString("en-US") + " B");
+  }
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
 });

@@ -74,18 +74,18 @@ export default function Methodology({
           <p>
             Each source check contributes 14 points for a pass, 7 for partial
             evidence and 0 for a failure. The highest stable version tested must
-            pass every valid V2 fixture to earn 30 runtime points. SDKs must
-            read and write identical bytes. Wallet decoders and the Firedancer
-            and Ledger parsers must accept the relevant input. Partial results
-            and missing tests earn no runtime points. If the build reads none of
-            the fixtures, the overall score cannot exceed 40. Experimental
-            versions are excluded. Evidence links point to the audited commit.
-            Checks for missing dependencies may have no source line to cite.
-            Readiness is broad at 80-100 points, moderate at 50-79, limited at
-            25-49 and minimal below 25. A pass can mean the scanner found
-            nothing to flag. For example, a pass on transaction size means it
-            found no hardcoded 1,232 B limit. It does not prove that larger
-            transactions work. The{" "}
+            pass every valid V2 fixture to earn 30 runtime points. SDKs and
+            Solflare’s decoder must reproduce the original bytes. Firedancer
+            must parse the transaction. Ledger must parse the message without
+            blind signing. Partial results and missing tests earn no runtime
+            points. If the build reads none of the fixtures, the overall score
+            cannot exceed 40. Experimental builds earn no points. The tested
+            release may differ from the scanned commit. Checks for missing
+            dependencies may have no source line to cite. Readiness is broad at
+            80-100 points, moderate at 50-79, limited at 25-49 and minimal below
+            25. A pass can mean the scanner found nothing to flag. For example,
+            a pass on transaction size means it found no hardcoded 1,232 B
+            limit. It does not prove that larger transactions work. The{" "}
             <a href="/transactions/#wire-boundaries">12 KiB probes</a> are
             separate from the scored Edgenet tests. The SDK check only shows
             which library a repository uses. For results from running the code,

@@ -127,12 +127,23 @@ def propositions(index, row):
             "UNTESTED": ".untested",
         }[expected["runtime_status"]]
         evidence = expected.get("runtime_evidence", {})
+        outcomes = [
+            {
+                "ok": ".exact",
+                "cannot read": ".unreadable",
+                "different bytes": ".partialRead",
+                "read only": ".partialRead",
+                "blind signing": ".partialRead",
+            }[item["result"]]
+            for item in evidence.get("outcomes", [])
+        ]
         counts = " ".join(
             natural(evidence.get(k, 0)) for k in ("fixtures", "passed", "unreadable")
         )
         claims.extend(
             [
                 f"total {' '.join(inputs)} = {source}",
+                f"matchesEvidence [{', '.join(outcomes)}] {counts} = true",
                 f"runtimeStatus {counts} = {status}",
                 f"sourcePoints {source} = {natural(row['source_points'])}",
                 f"runtimePoints {status} = {natural(row['runtime_points'])}",
@@ -227,6 +238,12 @@ def main():
         ("constellation", audit.CORE),
     ):
         data = json.loads((ROOT / "data" / f"{index}.json").read_text())
+        if index == "scoreboard" and not {
+            "check_stats",
+            "grade_counts",
+            "runtime_counts",
+        }.issubset(data):
+            raise ValueError(f"Missing publication totals in {index}")
         if {r["repo"].lower() for r in data["repos"]} != {
             item[1].lower() for item in inventory
         }:

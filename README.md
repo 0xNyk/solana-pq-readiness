@@ -51,7 +51,7 @@ The scanner checks off-curve account handling, transaction size limits, signatur
 
 The five source checks contribute **up to 70 points**. A pass contributes 14, partial evidence 7 and a failure 0. A pass can mean the scanner found nothing to flag. The CLI and JSON preserve the raw source subtotal out of 100 for branch comparisons.
 
-**30 points require a complete V2 test pass.** The [runtime check](verification/runtime.py) selects the highest stable version tested for each mapped parser, using the [saved outcomes](compat/results.json) and [valid V2 fixtures](compat/wires.json). It never combines results from different builds. Missing or duplicate outcomes for a mapped build stop the refresh.
+**30 points require a complete V2 test pass.** The [runtime check](verification/runtime.py) selects the highest stable version tested for each mapped parser, using the [saved outcomes](compat/results.json) and [valid V2 fixtures](compat/wires.json). It never combines results from different builds. The [suite manifest](compat/runtime-suite.json) pins every mapped build and the SHA-256 digest of each decoded V2 fixture. A missing build, changed wire, unknown fixture or duplicate result stops the refresh. When updating a probe, review the new build and wire IDs against the lockfiles and original transaction bytes before updating the manifest. Run `python3 compat/run.py --check` to reproduce the saved results.
 
 | V2 status | Evidence | Overall score |
 | --- | --- | --- |
@@ -60,9 +60,9 @@ The five source checks contribute **up to 70 points**. A pass contributes 14, pa
 | FAILED | The build read none of the fixtures | Source points, capped at 40 |
 | UNTESTED | No comparable test for this repository | Source points |
 
-SDK probes require an exact byte round trip. The Firedancer and Ledger probes test their source-built parsers. Solflare’s test reads signed transactions through the SDK’s installed web3.js decoder. Experimental builds, transitive dependency lists, stream conversions and unrelated benchmarks earn no points. A program without a transaction parser may have no applicable test. Untested means the index lacks evidence, and does not imply a failed test. A tested build can differ from the scanned commit.
+SDK probes require an exact byte round trip. The Firedancer and Ledger probes test their source-built parsers. Solflare’s installed web3.js decoder must identify V2 and serialize the same bytes. A decode-only result earns no runtime points. Experimental builds, transitive dependency lists, stream conversions and unrelated benchmarks earn no points. A program without a transaction parser may have no applicable test. Untested means the index lacks evidence, and does not imply a failed test. A tested build can differ from the scanned commit.
 
-Readiness is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). The feed exposes `source_score` (raw), `source_points`, `runtime_points`, `runtime_status`, `score` and `grade`. Tested rows include `runtime_evidence` with the selected version, date and fixture counts. Failed rows retain `v2_failure` for existing consumers.
+Readiness is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). The feed exposes `source_score` (raw), `source_points`, `runtime_points`, `runtime_status`, `score` and `grade`. Tested rows include `runtime_evidence` with the selected version, date and fixture counts. Each `outcomes` entry includes the transaction ID, byte length and result. The optional `experimental` list shows how preview versions performed on the same fixtures. Use `python3 solpq.py report anza-xyz/kit` to compare builds. Failed rows retain `v2_failure` for existing consumers.
 
 ## Check your branch
 
@@ -85,7 +85,7 @@ elan toolchain install leanprover/lean4:v4.36.0
 python3 verification/check.py
 ```
 
-[Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean also checks the points, total and grade and proves that a perfect PQ score requires both a perfect source subtotal and a complete runtime pass.
+[Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean recounts the per-fixture results, checks the points, total and grade and proves that a perfect PQ score requires both a perfect source subtotal and a complete runtime pass.
 
 ### Reproduce a source check
 
