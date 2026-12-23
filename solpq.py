@@ -104,7 +104,7 @@ def scan(root, item, sha, lean, index, base=False):
     repo = item[1]
     con = index == "constellation"
     dataset = "constellation" if con else "scoreboard"
-    paths = None if con else audit.SOLANA_PATHS.get(repo)
+    paths = audit.SOLANA_PATHS.get(repo)
     with tempfile.TemporaryDirectory(prefix="solpq-") as tmp:
         dest = Path(tmp)
         if base:

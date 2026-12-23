@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Constellation covers all 116 repositories on December 23
+
+The Constellation index left out 39 repositories, although 23 of them show signals it looks for. It now scores the same 116 as the post-quantum index. Paladin and Rakurai enter at 70, the highest scores. None of the 77 earlier scores changed, and the average moves from 15.8 to 16.6. In all, 67 repositories show at least one signal.
+
+We found no released Solana SDK with a call that sends to several proposers. Until one exists, 10 is the most any project earns for routing.
+
 ## Harmonic retested and a wider release watch on December 23
 
 Harmonic Firedancer 26.11.5 reads none of the four V2 transactions, like 26.11.4. The parser source is the same in both releases. The score stays at 40.

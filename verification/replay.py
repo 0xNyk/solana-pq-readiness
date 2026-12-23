@@ -46,7 +46,7 @@ def replay(index, row, item):
     binary = extractor()
     with tempfile.TemporaryDirectory(prefix="replay-source-") as tmp:
         root = Path(tmp)
-        paths = audit.SOLANA_PATHS.get(item[1]) if index == "scoreboard" else None
+        paths = audit.SOLANA_PATHS.get(item[1])
         checkout(root, item[1], sha, paths)
         if index == "scoreboard":
             meta = dict(row, full_name=repo, html_url=row["url"])
@@ -89,8 +89,7 @@ def main():
         "--index", choices=("scoreboard", "constellation"), default="scoreboard"
     )
     args = parser.parse_args()
-    inventory = audit.REPOS if args.index == "scoreboard" else audit.CORE
-    item = next((i for i in inventory if i[1].lower() == args.repo.lower()), None)
+    item = next((i for i in audit.REPOS if i[1].lower() == args.repo.lower()), None)
     if not item:
         parser.error("Repository is not in this index")
     rows = json.loads((ROOT / "data" / f"{args.index}.json").read_text())["repos"]

@@ -245,7 +245,7 @@ def main():
 
     for index, inventory in (
         ("scoreboard", audit.REPOS),
-        ("constellation", audit.CORE),
+        ("constellation", audit.REPOS),
     ):
         data = json.loads((ROOT / "data" / f"{index}.json").read_text())
         if index == "scoreboard" and not {

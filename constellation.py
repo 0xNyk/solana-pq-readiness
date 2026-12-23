@@ -253,12 +253,15 @@ def analyze(root, repo, sha):
 
 def scan_repo(row, checkouts, binary):
     repo = row["repo"]
+    paths = audit.SOLANA_PATHS.get(repo)
     with tempfile.TemporaryDirectory(prefix="newcon-") as temp:
         if checkouts is None:
             root = Path(temp)
-            sha = audit.clone_snapshot(repo, row["default_branch"], root)
+            sha = audit.clone_snapshot(repo, row["default_branch"], root, paths)
         else:
             root = checkouts / repo
+            if paths:
+                raise ValueError(f"{repo} is scanned by folder. Run without --checkouts")
 
             def git(*args):
                 return subprocess.check_output(
@@ -290,6 +293,8 @@ def scan_repo(row, checkouts, binary):
             **metadata, head_sha=sha, short_sha=sha[:8], **analyze(root, repo, sha)
         )
         result["source_check"] = verify_sources(binary, root, "constellation", result)
+        if paths:
+            result["scanned_paths"] = [p for p in paths if not p.endswith(".json")]
         return result
 
 
@@ -364,8 +369,6 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     repositories = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
-    core = {item[1].lower() for item in audit.CORE}
-    repositories = [r for r in repositories if r["repo"].lower() in core]
-    if {r["repo"].lower() for r in repositories} != core:
-        raise ValueError("Missing core repositories in scoreboard.json")
+    if {r["repo"].lower() for r in repositories} != {i[1].lower() for i in audit.REPOS}:
+        raise ValueError("The repository list changed. Run audit.py --missing first.")
     refresh(repositories, audit.DATA_DIR / "constellation.json", args.checkouts)

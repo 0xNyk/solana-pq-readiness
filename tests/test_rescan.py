@@ -130,6 +130,7 @@ class RescanTest(unittest.TestCase):
                 mock.patch.object(rescan, "head", heads),
                 mock.patch.object(rescan, "release", return_value=None),
                 mock.patch.object(rescan, "scan_pq", scan),
+                mock.patch.object(rescan.constellation, "scan_repo", lambda row, checkouts, binary: row),
                 mock.patch.object(rescan.audit, "write_reports", lambda rows, now: saved.append(rows)),
                 mock.patch("sys.argv", ["rescan.py", "--report", str(Path(tmp) / "report.md")]),
                 mock.patch("builtins.print"),
@@ -151,7 +152,6 @@ class RescanTest(unittest.TestCase):
         new["head_sha"] = "0" * 40
         return lambda row: "0" * 40 if row["repo"] == repo else row["head_sha"], new
 
-    # BitGo is outside the Constellation index, so only one scan runs.
     def test_replaces_one_row_and_keeps_the_rest(self):
         repo = "BitGo/BitGoJS"
         heads, new = self.changed_row(repo)
@@ -170,9 +170,8 @@ class RescanTest(unittest.TestCase):
         self.assertEqual(followups, [{"repo": repo, "reason": "reader.ts changed since the V2 test."}])
 
     def test_a_row_whose_limit_covers_one_commit_waits_for_a_person(self):
-        con = {r["repo"].lower() for r in json.loads((ROOT / "data/constellation.json").read_text())["repos"]}
         for claim in ("library_test", "no_reader"):
-            repo = next(name for name, r in ROWS.items() if claim in r and name.lower() not in con)
+            repo = next(name for name, r in ROWS.items() if claim in r)
             heads, new = self.changed_row(repo)
             # A person moved the claim to the new commit, so the row can move too.
             saved, _, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))

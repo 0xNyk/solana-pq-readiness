@@ -87,16 +87,16 @@ test("PQ filters intersect with the selected source check, score and V2 status",
   await expect(page.locator("#rows .row")).toHaveCount(pq.repos.length);
   await expect(page.locator("#search-input")).toBeFocused();
 });
-test("section menu skips Constellation when a repository only has PQ evidence", async ({
+test("section menu links to the Constellation evidence of every repository", async ({
   page,
 }) => {
-  const row = pq.repos.find((r) => !con.repos.some((c) => c.repo === r.repo))!;
-  await page.goto(reportPath(row.repo));
-  await page.getByRole("button", { name: "Sections" }).click();
-  await expect(page.locator('#sections a[href="#constellation"]')).toHaveCount(
-    0,
+  expect(con.repos.map((r) => r.repo).sort()).toEqual(
+    pq.repos.map((r) => r.repo).sort(),
   );
-  await expect(page.locator('#sections a[href="#content"]')).toBeVisible();
+  await page.goto(reportPath("coinbase/cdp-sdk"));
+  await page.getByRole("button", { name: "Sections" }).click();
+  await page.locator('#sections a[href="#constellation"]').click();
+  await expect(page.locator("#constellation")).toBeInViewport();
 });
 test("missing page offers working recovery links", async ({ page }) => {
   await page.goto("/404.html");

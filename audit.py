@@ -27,8 +27,10 @@ DATA_DIR = BASE_DIR / "data"
 BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
-# constellation.py scores CORE. The post-quantum index scores REPOS.
-CORE = [
+# Both indexes score this list.
+# Only repos with TypeScript, JavaScript, Rust or C source belong here, because the scanner reads nothing else.
+# compat/ runs the Go, Python, .NET and JVM libraries instead.
+REPOS = [
     # 1. Core SDKs & Frameworks
     ("Core SDKs & Frameworks", "anza-xyz/kit", "Anza Kit (@solana/kit)", None),
     ("Core SDKs & Frameworks", "solana-foundation/solana-web3.js", "Solana Web3.js", None),
@@ -111,11 +113,6 @@ CORE = [
     ("Wallets, Infra & Core Baseline", "helium/helium-program-library", "Helium Program Library", None),
     ("Wallets, Infra & Core Baseline", "helius-labs/laserstream-sdk", "Helius LaserStream SDK", None),
     ("Wallets, Infra & Core Baseline", "solflare-wallet/solflare-sdk", "Solflare Wallet SDK", None),
-]
-
-# Only repos with TypeScript, JavaScript, Rust or C source belong here, because the scanner reads nothing else.
-# compat/ runs the Go, Python, .NET and JVM libraries instead.
-REPOS = CORE + [
     ("Core SDKs & Frameworks", "kevinheavey/solders", "Solders Python SDK", None),
     ("Core SDKs & Frameworks", "solana-program/system", "System Program Clients", None),
     ("Core SDKs & Frameworks", "solana-program/address-lookup-table", "Address Lookup Table Program", None),
