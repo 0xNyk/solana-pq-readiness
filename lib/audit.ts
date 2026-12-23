@@ -50,6 +50,7 @@ export type Repository = {
   head_sha: string;
   short_sha: string;
   source_note?: string;
+  source_check?: { files: number; manifests: number; sha256: string };
   review_note?: string;
   scanned_paths?: string[];
   score: number;

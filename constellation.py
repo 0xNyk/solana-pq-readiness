@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 import audit
 from verification.check import verify_snapshot
+from verification.source import extractor, verify_sources
 
 PAPER = "https://acrux.computer/paper/new-constellation-v1.0.pdf"
 # Score evidence of client patterns, without inferring runtime behavior.
@@ -151,8 +152,9 @@ def signals(text, rust=False):
             hits.setdefault("adjusted_limit", line)
         hits.setdefault(key, line)
         if match[0].startswith("simulate_and_update_compute_unit_limit"):
+            hits.setdefault("estimate", line)
             hits.setdefault("adjusted_limit", line)
-    return list(scopes.values())
+    return [scope for scope in scopes.values() if scope]
 
 
 def candidates(hits):
@@ -180,10 +182,7 @@ def candidates(hits):
         yield "routing", 10, [hits["fanout"]]
 
 
-def analyze(root, repo, sha):
-    best = {}
-    scopes = set()
-    count = 0
+def source_files(root):
     for rel, path in audit.walk_source_files(root):
         if any(
             part.lower()
@@ -191,8 +190,15 @@ def analyze(root, repo, sha):
             for part in Path(rel).parts
         ):
             continue
-        if rel.endswith((".generated.ts", "_test.c", "_test.h")):
-            continue
+        if not rel.endswith((".generated.ts", "_test.c", "_test.h")):
+            yield rel, path
+
+
+def analyze(root, repo, sha):
+    best = {}
+    scopes = set()
+    count = 0
+    for rel, path in source_files(root):
         count += 1
         text = path.read_text(encoding="utf-8", errors="replace")
         source = None
@@ -245,7 +251,7 @@ def analyze(root, repo, sha):
     )
 
 
-def scan_repo(row, checkouts):
+def scan_repo(row, checkouts, binary):
     repo = row["repo"]
     with tempfile.TemporaryDirectory(prefix="newcon-") as temp:
         if checkouts is None:
@@ -280,17 +286,20 @@ def scan_repo(row, checkouts):
                 "default_branch",
             )
         }
-        return dict(
+        result = dict(
             **metadata, head_sha=sha, short_sha=sha[:8], **analyze(root, repo, sha)
         )
+        result["source_check"] = verify_sources(binary, root, "constellation", result)
+        return result
 
 
 def refresh(rows, output, checkouts=None):
     if not rows or len({r["repo"] for r in rows}) != len(rows):
         raise ValueError("Expected a non-empty list of unique repositories")
     results = []
+    binary = extractor()
     with concurrent.futures.ProcessPoolExecutor(max_workers=5) as pool:
-        jobs = {pool.submit(scan_repo, row, checkouts): row for row in rows}
+        jobs = {pool.submit(scan_repo, row, checkouts, binary): row for row in rows}
         for job in concurrent.futures.as_completed(jobs):
             row = jobs[job]
             try:

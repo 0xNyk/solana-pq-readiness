@@ -106,3 +106,20 @@ test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {
   );
   await expect(page.locator(".receipt-callout")).toContainText("e3869eba");
 });
+
+test("source replay identifies the pinned inputs and excludes archived results", async ({
+  page,
+}) => {
+  const repo = "pyth-network/pyth-crosschain";
+  await page.goto("/repositories/" + repo + "/");
+  const check = page
+    .locator("details")
+    .filter({ hasText: "Reproduce the source check" })
+    .first();
+  await check.locator("summary").click();
+  await expect(check).toContainText("python3 -m verification.replay " + repo);
+  await expect(check).toContainText(scan(repo).source_check!.sha256);
+  await page.goto("/repositories/switchboard-xyz/solana-sdk/");
+  await expect(page.getByText("Reproduce the source check")).toHaveCount(0);
+  await expect(page.locator("body")).toContainText("2121341f");
+});

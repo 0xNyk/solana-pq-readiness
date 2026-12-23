@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from verification.check import verify_snapshot
+from verification.source import extractor, verify_sources
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -436,7 +437,10 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
 def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
     # Each worker gets a clean checkout that is discarded after scoring.
     with tempfile.TemporaryDirectory(prefix="pq-audit-") as directory:
-        return score_checkout(item, Path(directory))
+        root = Path(directory)
+        result = score_checkout(item, root)
+        result["source_check"] = verify_sources(extractor(), root, "scoreboard", result)
+        return result
 
 NON_CODE = re.compile(
     r"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"""
@@ -484,6 +488,17 @@ _V1_CALL = re.compile(r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s
 _NON_KEY_RECEIVER = re.compile(
     r"(?:\bnew\s+BN\s*\([^()]*\)|\bsharp\s*\([^()]*\)(?:\s*\.\w+\s*\([^()]*\))*)\s*$"
 )
+
+
+def audit_literal_is_code(line, start, masked):
+    """Only restore quoted import paths and algorithm names, never a trailing comment."""
+    prefix = line[:start]
+    if not re.search(r"\b(?:import|from|require|importKey|generateKey|sign|verify)\b", masked):
+        return False
+    return bool(re.search(r"""(?:\b(?:import|from)\s*|\brequire\s*\(\s*)['"](?:@noble/curves/)?$|(?:^|[.\s])$""", prefix)) and not any(
+        m.start() <= start < m.end() and m[0].startswith(("//", "/*"))
+        for m in NON_CODE.finditer(line)
+    )
 
 
 def has_legacy_sdk_call(code_lines, i):
@@ -535,11 +550,11 @@ def kit_config_lines(code):
             yield code.count("\n", 0, start.start()) + 1
 
 
-def off_curve_rejections(text: str):
+def off_curve_rejections(text: str, *, masked=False):
     """Require a negative curve test and a rejection in its own branch."""
     if "isOnCurve" not in text:
         return
-    code = mask_non_code(text)
+    code = text if masked else mask_non_code(text)
     for branch in re.finditer(r"\bif\s*\(", code):
         end = closing_delimiter(code, branch.end())
         condition = code[branch.end():end - 1]
@@ -766,28 +781,27 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         has_web3_v1_dep = True
                     if pkg.get("name") == "@solana/kit":
                         has_kit_or_v2_dep = True
-                    deps = {}
+                    deps = []
                     for k in ("dependencies", "peerDependencies", "devDependencies"):
                         if isinstance(pkg.get(k), dict):
-                            deps.update(pkg[k])
-                    if "@solana/kit" in deps:
-                        has_kit_or_v2_dep = True
-                    w3 = deps.get("@solana/web3.js", "")
-                    if isinstance(w3, str) and w3:
-                        if re.search(r"(^|[^\d])(2|3|4)\.", w3) or "experimental" in w3:
+                            deps.extend(pkg[k].items())
+                    for dn, version in deps:
+                        if dn == "@solana/kit":
                             has_kit_or_v2_dep = True
-                        elif re.search(r"(^|[^\d])1\.", w3) or w3 in ("*", "latest"):
-                            has_web3_v1_dep = True
-                            if manifest_v1_evidence is None:
-                                for idx, l in enumerate(raw.splitlines(), 1):
-                                    if "@solana/web3.js" in l:
-                                        manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
-                                        break
-                    for dn in deps:
-                        if "mldsa" in dn.lower() or "ml-dsa" in dn.lower() or "fips204" in dn.lower():
+                        if dn == "@solana/web3.js" and isinstance(version, str):
+                            if re.search(r"(^|[^\d])(2|3|4)\.", version) or "experimental" in version:
+                                has_kit_or_v2_dep = True
+                            elif re.search(r"(^|[^\d])1\.", version) or version in ("*", "latest"):
+                                has_web3_v1_dep = True
+                                if manifest_v1_evidence is None:
+                                    for idx, l in enumerate(raw.splitlines(), 1):
+                                        if "@solana/web3.js" in l:
+                                            manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
+                                            break
+                        if any(name in dn.lower() for name in ("mldsa", "ml-dsa", "fips204")):
                             has_mldsa_dep = True
-                except Exception:
-                    pass
+                except (OSError, ValueError, AttributeError) as error:
+                    raise ValueError(f"Cannot read manifest {rel}") from error
             elif fname == "Cargo.toml":
                 has_rust_manifest = True
                 p = Path(root) / fname
@@ -799,10 +813,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             if "solana-" in l or "[package]" in l or "[workspace]" in l:
                                 cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
                                 break
-                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", raw, re.I):
+                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", re.sub(r"#.*", "", raw), re.I):
                         has_mldsa_dep = True
-                except Exception:
-                    pass
+                except OSError as error:
+                    raise ValueError(f"Cannot read manifest {rel}") from error
 
     re_ata_call = re.compile(r"\bgetAssociatedTokenAddress(?:Sync)?\s*\(")
     re_wire_1232 = re.compile(
@@ -856,18 +870,16 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     )
 
     for rel, full_path in src_files:
-        try:
-            text = full_path.read_text(encoding="utf-8", errors="ignore")
-        except Exception:
-            continue
+        text = full_path.read_text(encoding="utf-8")
         lines = text.split("\n")
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
-        code_lines = lines
+        code = mask_non_code(text)
+        if full_path.suffix == ".rs":
+            code = mask_rust_test_blocks(code)
+        code_lines = code.split("\n")
         kit_config = set()
         offchain_lines = set()
         if is_js:
-            code = mask_non_code(text)
-            code_lines = code.split("\n")
             if "__typetests__" not in full_path.parts:
                 kit_config = set(kit_config_lines(code))
                 if "LEGACY_TRANSACTION_SIZE_LIMIT" in code:
@@ -886,14 +898,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         branch = re.search(r"\?\s*(V1_TRANSACTION_SIZE_LIMIT)\s*:\s*LEGACY_TRANSACTION_SIZE_LIMIT", code)
                         lno = code.count("\n", 0, branch.start(1)) + 1
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
-        elif full_path.suffix in {".c", ".h"}:
-            code_lines = mask_non_code(text).split("\n")
-        elif full_path.suffix == ".rs" and (
-            "MAX_TRANSACTION_SIZE" in text or "PACKET_DATA_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
-            or re_cb_call.search(text) or re_txv2_cfg.search(text) or "TransactionConfig" in text or "1_232" in text
-        ):
-            code = mask_rust_test_blocks(mask_non_code(text))
-            code_lines = code.split("\n")
+        elif full_path.suffix == ".rs":
             offchain_lines = offchain_function_lines(code)
             kit_config = {code.count("\n", 0, m.start("config")) + 1 for m in _RUST_V1_CONFIG.finditer(code)}
             if "MAX_TRANSACTION_SIZE" in code:
@@ -903,11 +908,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     lno = code.count("\n", 0, switch.start("version")) + 1
                     size_switches[crate] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
                 other_size_use = other_size_use or has_other_size_use(code)
-        is_c = full_path.suffix in {".c", ".h"}
         is_bn = any(tok in rel.lower() for tok in ("alt_bn128", "bn254", "curve25519", "secp256"))
 
         if not is_bn and len(on_curve_rejects) < 5:
-            for lno in off_curve_rejections(text):
+            for lno in off_curve_rejections(code, masked=True):
                 on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, lines[lno - 1]))
                 if len(on_curve_rejects) == 5:
                     break
@@ -915,7 +919,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         for i, line in enumerate(lines):
             lno = i + 1
             stripped = line.strip()
-            skip_line = not stripped or stripped.startswith(("//", "*", "/*")) or (is_c and not code_lines[i].strip())
+            skip_line = not code_lines[i].strip()
             if skip_line and not is_js:
                 continue
 
@@ -950,9 +954,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if skip_line:
                 continue
 
-            if re_ata_call.search(line):
+            if re_ata_call.search(code_lines[i]):
                 if not re.match(r"^(?:export\s+)?(?:async\s+)?function\s+getAssociatedTokenAddress", stripped):
-                    chunk = " ".join(lines[i : min(len(lines), i + 6)])
+                    chunk = " ".join(code_lines[i : min(len(lines), i + 6)])
                     idx_call = re_ata_call.search(chunk)
                     args = count_top_level_args(chunk[idx_call.start():]) if idx_call else []
                     local_default = (
@@ -967,9 +971,16 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
+            if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
-            match = re_crypto_hard.search(code_lines[i] if is_c else line)
+            match = re_crypto_hard.search(code_lines[i])
+            if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
+                # Keep quoted module imports and WebCrypto algorithm arguments.
+                for literal in re_crypto_hard.finditer(line):
+                    if literal[0].startswith(("@noble/", "tweetnacl", "importKey(", "generateKey(", "sign(", "verify(")):
+                        if audit_literal_is_code(line, literal.start(), code_lines[i]):
+                            match = literal
+                            break
             # P-256 and secp256k1 signatures are 64 bytes too. Passkey checks say nothing about Solana signatures.
             if match and "64" in match[0]:
                 nearby = rel + "\n" + "\n".join(lines[max(0, i - 12) : i + 13])
@@ -985,7 +996,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     fixed_signature = make_evidence(full_name, sha, rel, lno, line)
                 elif len(crypto_hard_ed25519) < 3:
                     crypto_hard_ed25519.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_crypto_abstract.search(line) and len(crypto_abstracted) < 2:
+            if re_crypto_abstract.search(code_lines[i]) and len(crypto_abstracted) < 2:
                 crypto_abstracted.append(make_evidence(full_name, sha, rel, lno, line))
 
             if (lno in kit_config or re_txv2_cfg.search(code_lines[i])) and len(txv2_header_cfg) < 3:
@@ -1333,6 +1344,7 @@ def main():
     last = {r["repo"].lower(): r for r in json.loads(snapshot.read_text())["repos"]} if snapshot.exists() else {}
     results = []
     errors = []
+    extractor()  # Compile once before starting workers or cloning any repository.
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         fut_map = {ex.submit(audit_repo, item): item for item in REPOS}
         for fut in concurrent.futures.as_completed(fut_map):

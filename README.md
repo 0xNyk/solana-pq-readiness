@@ -25,7 +25,20 @@ python3 verification/check.py
 
 [Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean also checks the points, total and grade and proves the score cannot exceed 100.
 
-The Python scanners still select files, recognize source patterns and group matches. Lean cannot detect missed matches or establish runtime compatibility. The two archived Switchboard rows at `2121341f` predate these inputs. The verifier pins their historical verdicts and checks the arithmetic and grades.
+### Reproduce a source check
+
+Run either command at the dashboard revision containing the snapshot. You need Git, network access to GitHub and the pinned Lean toolchain with `leanc`.
+
+```sh
+python3 -m verification.replay pyth-network/pyth-crosschain
+python3 -m verification.replay anza-xyz/agave --index constellation
+```
+
+Replay fetches the published commit into a temporary directory, runs both extractors and compares the input digest, recorded matches, evidence, scores and grades with the snapshot. Each `source_check.sha256` hashes a compact, sorted JSON map from relative paths to SHA-256 digests of the original file bytes. The offline check above validates the receipt format and source count. Only a source replay can recompute the digest.
+
+On every fresh scan, [Lean](verification/Source.lean) independently walks the checkout and masks comments and strings. Python compares the selected source paths and masked bytes and checks each evidence snippet against its line. [Constellation](verification/Scopes.lean) compares matches within each code block for all five checks. [PQ](verification/PQ.lean) and [dependency extraction](verification/Dependencies.lean) cover eight of 20 PQ inputs, including signer abstractions, PQ references, compute budgets and SDK dependencies.
+
+These are two implementations of static rules. Both can miss code or agree on a false match. They share Python preprocessing for Rust test blocks and quoted RPC methods. Twelve PQ inputs still rely on Python, including off-curve handling, wire limits and transaction headers. The checks cannot establish runtime compatibility. Switchboard’s two archived rows at `2121341f` predate source receipts. The verifier pins their historical verdicts and checks the arithmetic and grades.
 
 Both scanners and the PR refresh scripts check the staged JSON before replacing a report. A mismatch, timeout or missing Lean installation stops the write. GitHub Actions repeats the checks on pull requests and pushes to `main`.
 

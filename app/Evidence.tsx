@@ -75,6 +75,29 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
+      {repo.source_check && (
+        <details className="check-summary" style={{ overflowWrap: "anywhere" }}>
+          <summary>Reproduce the source check</summary>
+          <p>
+            From the dashboard repository, follow the{" "}
+            <a href="https://github.com/0xNyk/solana-pq-readiness#verify-the-published-scores">
+              setup instructions
+            </a>{" "}
+            and run this command to fetch the recorded commit and compare the
+            results.
+          </p>
+          <code>
+            python3 -m verification.replay {repo.repo}
+            {kind === "constellation" ? " --index constellation" : ""}
+          </code>
+          <p>
+            Input digest (SHA-256) for{" "}
+            {repo.source_check.files.toLocaleString("en-US")} source files and{" "}
+            {repo.source_check.manifests.toLocaleString("en-US")} manifests
+          </p>
+          <code>{repo.source_check.sha256}</code>
+        </details>
+      )}
       {repo.review_note && <p className="check-summary">{repo.review_note}</p>}
       {repo.scanned_paths && (
         <p className="check-summary">
