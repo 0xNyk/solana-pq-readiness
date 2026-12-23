@@ -6,7 +6,7 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 The Constellation index left out 39 repositories, although 21 of them show signals it looks for. It now scores the same 116 as the post-quantum index. Paladin and Rakurai enter at 70, the highest scores.
 
-The scanner also counted code that only answers RPC requests or defines their response types. That code never sends a transaction, so those folders are now skipped. Firedancer drops from 10 to 0 and Surfpool from 30 to 20. The other 75 earlier scores stay the same. The average moves from 15.8 to 16.1, and 64 repositories show at least one signal.
+The scanner also counted code that only answers RPC requests or defines their response types. That is server code, not a client, so those folders are now skipped. Firedancer drops from 10 to 0 and Surfpool from 30 to 20. The other 75 earlier scores stay the same. The average moves from 15.8 to 16.1, and 64 repositories show at least one signal.
 
 We found no released Solana SDK with a call that sends to several proposers. Until one exists, 10 is the most any project earns for routing.
 

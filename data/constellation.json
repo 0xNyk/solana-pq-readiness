@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T15:11:23Z",
+  "generated_at": "2026-12-23T15:18:41Z",
   "audit_date": "Dec 23, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "57f731aee2679d57535303bfb20a0e2b65172347650adce4c82b5153e0ffc2e2",
+  "scanner_sha256": "56ac8e85d439af7fd20156d1b38da942bd491c74c7527f5ab9950c37ac2d8869",
   "total_repos": 116,
   "avg_score": 16.1,
   "repos": [

@@ -182,7 +182,7 @@ def candidates(hits):
         yield "routing", 10, [hits["fanout"]]
 
 
-# These folders answer RPC requests or define response types. They never send a transaction.
+# These folders answer RPC requests or define response types. They are server code, not a client.
 # Keep this list equal to serverDir in verification/Source.lean.
 SERVER_CODE = (
     "banks-server/",
