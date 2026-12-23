@@ -85,24 +85,33 @@ export function Evidence({
   repo: Repository;
   kind?: IndexKind;
 }) {
+  // A source note means that GitHub no longer serves this repository, so links into it are dead.
+  const gone = !!repo.source_note;
+  const commit = `${repo.default_branch}@${repo.short_sha}`;
   return (
     <div className="details">
       <div className="flex details-meta">
         <b>{repo.name}</b> · {repo.category} · {repo.language} ·{" "}
         {repo.stars.toLocaleString("en-US")} stars ·{" "}
         {repo.files_scanned.toLocaleString("en-US")} files scanned
-        <a
-          className="mono"
-          target="_blank"
-          rel="noreferrer"
-          href={repo.url + "/commit/" + repo.head_sha}
-        >
-          {repo.default_branch}@{repo.short_sha}
-        </a>
-        <div className="meta-actions">
-          <a target="_blank" rel="noreferrer" href={repo.url}>
-            View on GitHub
+        {gone ? (
+          <span className="mono">{commit}</span>
+        ) : (
+          <a
+            className="mono"
+            target="_blank"
+            rel="noreferrer"
+            href={repo.url + "/commit/" + repo.head_sha}
+          >
+            {commit}
           </a>
+        )}
+        <div className="meta-actions">
+          {!gone && (
+            <a target="_blank" rel="noreferrer" href={repo.url}>
+              View on GitHub
+            </a>
+          )}
           <a
             target="_blank"
             rel="noreferrer"
@@ -312,14 +321,20 @@ export function Evidence({
               <div className="evidence-list">
                 {c.evidence.map((ev, i) => (
                   <div className="evidence-item" key={i}>
-                    <a
-                      className="evidence-link"
-                      href={ev.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {ev.file}:{ev.line}
-                    </a>
+                    {gone ? (
+                      <span className="mono">
+                        {ev.file}:{ev.line}
+                      </span>
+                    ) : (
+                      <a
+                        className="evidence-link"
+                        href={ev.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {ev.file}:{ev.line}
+                      </a>
+                    )}
                     {ev.snippet && (
                       <pre className="evidence-snippet">{ev.snippet}</pre>
                     )}

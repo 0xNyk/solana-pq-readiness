@@ -40,6 +40,56 @@ class RescanTest(unittest.TestCase):
         for latest, tested in (("8.7.0", "8.7.0"), ("8.6.0", "8.7.0"), ("9.0.0-rc.1", "8.7.0"), ("9.0.0", "b60cf5c0")):
             self.assertFalse(rescan.newer(latest, tested))
 
+    def test_reads_the_newest_stable_tag(self):
+        tags = "".join(f"abc\trefs/tags/{t}\n" for t in ("v26.9.5", "v26.11.5-harmonic", "v26.12.1", "v27.0.0-rc.1", "0.29.0"))
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0, tags)):
+            self.assertEqual(rescan.latest_tag("a/b", ""), "26.12.1")
+            self.assertEqual(rescan.latest_tag("a/b", "-harmonic"), "26.11.5")
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0)):
+            self.assertRaises(RuntimeError, rescan.latest_tag, "a/b", "")
+
+    def test_every_tagged_project_reports_a_plain_version(self):
+        for repo in rescan.TAGS:
+            self.assertRegex(ROWS[repo]["runtime_evidence"]["version"], r"^\d+\.\d+\.\d+$")
+
+    def test_finds_library_versions_and_reports_an_upgrade(self):
+        def git(*args):
+            return subprocess.run(
+                ["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+
+        lines = {
+            "package.json": '{"dependencies": {"@solana/kit": "^8.6.0", "@solana/kit-plugin": "9.9.9"}}',
+            "app/pnpm-lock.yaml": "  '@solana/kit@8.6.1(typescript@5.9.3)':\n",
+            "app/package-lock.json": '"node_modules/@solana/kit": {\n  "version": "8.6.2",\n',
+            "Cargo.lock": '[[package]]\nname = "solana-transaction"\nversion = "6.0.0"\n\n[[package]]\nname = "solana-transaction-error"\nversion = "9.0.0"\n',
+            "Cargo.toml": 'solana-transaction = { version = "5.1.0" }\nmy-solana-transaction = "9.0.0"\n',
+            "go.mod": "\tgithub.com/gagliardetto/solana-go v1.13.0\n",
+        }
+        with tempfile.TemporaryDirectory() as root:
+            git("init", "-q")
+            for name, text in lines.items():
+                (Path(root) / name).parent.mkdir(exist_ok=True)
+                (Path(root) / name).write_text(text)
+            git("add", "."), git("commit", "-qm", "a", "--no-gpg-sign")
+            old = git("rev-parse", "HEAD")
+            for package, expected in (
+                ("@solana/kit", {(8, 6, 0), (8, 6, 1), (8, 6, 2)}),
+                ("solana-transaction", {(6, 0, 0), (5, 1, 0)}),
+                ("solana-go", {(1, 13, 0)}),
+                ("@solana/web3.js", set()),
+            ):
+                self.assertEqual(rescan.library_versions(root, old, package), expected)
+            git("remote", "add", "origin", root)
+            claim = {"a/b": {"commit": old, "library": {"package": "@solana/kit", "version": "8.6.2"}}}
+            with mock.patch.object(rescan, "UNTESTED", claim):
+                self.assertIsNone(rescan.library_moved("a/b", root))
+                (Path(root) / "package.json").write_text(lines["package.json"].replace("8.6.0", "8.7.0"))
+                git("commit", "-qam", "b", "--no-gpg-sign")
+                self.assertEqual(rescan.library_moved("A/b", root), "It now uses @solana/kit 8.7.0. We tested 8.6.2")
+                self.assertIsNone(rescan.library_moved("c/d", root))
+
     def run_main(self, heads, scan):
         """Run the script on copies of the data with GitHub and the scanner replaced."""
         with tempfile.TemporaryDirectory() as tmp:

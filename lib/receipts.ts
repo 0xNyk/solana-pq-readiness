@@ -15,7 +15,7 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "jito-foundation/jito-solana",
     summary:
-      "The static wire-limit pass does not cover BAM ingest. At 4e860363, BAM hard-rejects 100% of SIMD-0759 v2 ML-DSA-44 transactions, and measured 5-tx bundle capacity falls from 2,291 Ed25519 bundles to 457 one-signer ML-DSA-44 bundles (5.01x).",
+      "The static wire-limit check does not cover BAM ingest. At 4e860363, BAM hard-rejects 100% of SIMD-0759 v2 ML-DSA-44 transactions, and measured 5-tx bundle capacity falls from 2,291 Ed25519 bundles to 457 one-signer ML-DSA-44 bundles (5.01x).",
     links: [
       {
         href: "/research/#jito-bundle-receipt",

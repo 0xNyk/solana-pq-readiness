@@ -18,6 +18,7 @@ export default function Overview({
   const count = (answer: Answer) =>
     rows.filter((r) => r.support?.pq === answer).length;
   const large = rows.filter((r) => r.support?.kib12 === "YES").length;
+  const unread = count("BLOCKED") + count("NOT_APPLICABLE");
   return (
     <div className="hero">
       <div className={styles.intro}>
@@ -46,10 +47,11 @@ export default function Overview({
                 {count("YES")} do up to 8 KiB
                 {count("PARTIAL") > 0 &&
                   `, ${count("PARTIAL")} do in part`} and {count("NO")} do not.
-                Another {count("BLOCKED")} have a possible blocker in their
-                source,{" "}
-                {count("UNKNOWN") > 0 && `${count("UNKNOWN")} are unknown `}
-                and {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
+                {count("UNKNOWN") > 0 &&
+                  ` ${count("UNKNOWN")} are unknown.`}{" "}
+                The other {unread} never read a raw transaction, though{" "}
+                {count("BLOCKED")} of them have a possible blocker in their
+                source.{" "}
                 {large === 0
                   ? "Nothing we tested reads 12 KiB."
                   : large === 1

@@ -409,7 +409,7 @@ export default function Exposure() {
           Validators can still change core programs such as Stake through a
           feature vote. Download the program records in{" "}
           <a
-            href="./mainnet-exposure.json"
+            href="/mainnet-exposure.json"
             target="_blank"
             rel="noopener noreferrer"
           >

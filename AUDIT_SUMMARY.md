@@ -49,7 +49,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Ledger Solana App (Ledger Solana app 1.18.1) passed 0/4 fixtures.
 - Harmonic Agave (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Marinade TS SDK (@marinade.finance/marinade-ts-sdk 6.1.0) passed 0/4 fixtures.
-- Harmonic Firedancer (Harmonic Firedancer 26.11.4) passed 0/4 fixtures.
+- Harmonic Firedancer (Harmonic Firedancer 26.11.5) passed 0/4 fixtures.
 - Rakurai Validator (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Agave SDK (Transaction View) (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Frankendancer Agave Runtime (agave-transaction-view 10.1.0) passed 0/4 fixtures.
@@ -157,7 +157,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Harmonic Agave | `harmonic/salsa` (`cf34bdc4`) | Validators & Runtime | 42 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | PASS | FAIL |
 | Solflare Wallet SDK | `solflare-wallet/solflare-sdk` (`2a334874`) | Wallets, Infra & Core Baseline | 10 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
-| Harmonic Firedancer | `harmonic/samba` (`26f7cfcc`) | Validators & Runtime | 9 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
+| Harmonic Firedancer | `harmonic/samba` (`8c49d3d0`) | Validators & Runtime | 9 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Rakurai Validator | `rakurai-io/rakurai-validator` (`89cdb021`) | Validators & Runtime | 8 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Agave SDK (Transaction View) | `anza-xyz/agave-sdk` (`fa6de876`) | Validators & Runtime | 7 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Frankendancer Agave Runtime | `firedancer-io/agave` (`b9b952e8`) | Validators & Runtime | 7 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |

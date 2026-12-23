@@ -245,6 +245,17 @@ class SolPQCliTests(unittest.TestCase):
         self.assertIn("untracked.ts", files)
         self.assertNotIn("linked.ts", files)
 
+    def test_an_odd_name_stops_the_scan_only_when_the_scanner_would_read_it(self):
+        self.write("src/client.ts", "export const client = true;\n")
+        self.commit("baseline")
+        self.write("we\\ird.md", "notes\n")
+        done = self.run_cli("check", str(self.root), "--repo", "x/y", "--json")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.write("we\\ird.ts", "const packet = 1232;\n")
+        done = self.run_cli("check", str(self.root), "--repo", "x/y", "--json")
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("Unsupported Git path", done.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
