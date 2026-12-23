@@ -1,6 +1,6 @@
 // Runs the shipped function in each project that decodes a raw transaction. Most of them take the bytes from
-// a server or a wallet, so a local stand-in supplies the saved transactions. Nothing reaches a network.
-import { execFileSync } from "node:child_process";
+// a server or a wallet, so a local stand-in supplies the saved transactions. They never reach a network. The only
+// request fetches one pinned source file for marginfi, whose web app publishes no package.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire, registerHooks } from "node:module";
@@ -70,7 +70,7 @@ await run("solana-foundation/pay", {
     try {
       return await pay.fetchTransaction({}, address, "https://merchant.invalid/");
     } catch (error) {
-      // Signature checks run after decoding, and this release cannot run them in Node.
+      // Signature checks run after decoding. This release imports the key as non-extractable and Kit then refuses it.
       if (error.context?.__code === 3704007) return null;
       throw error;
     }
@@ -108,18 +108,6 @@ await run("helium/helium-program-library", {
     await helium.bulkSendRawTransactions(connection, [bytes]);
     if (!sent) throw new Error("Nothing was sent");
   },
-});
-
-const raydium = require("@raydium-io/raydium-sdk-v2");
-await run("raydium-io/raydium-sdk-V2", {
-  read: async (bytes) =>
-    (
-      await raydium.signAllV1TransactionsWithWallet([], async () => [
-        new Uint8Array(bytes),
-      ])
-    )[0],
-  write: encodeKit,
-  isV2: kitV2,
 });
 
 const { TurnkeySigner } = require("@turnkey/solana");
@@ -262,37 +250,24 @@ await run("velocity-exchange/protocol-v2", {
   },
 });
 
-const squads = await import("@sqds/smart-account-core");
-await run("Squads-Protocol/smart-account-program", {
-  ...decodesOnly,
-  read: (bytes) => {
-    // The control transactions name their own first account. V2 stops before accounts are compared.
-    let account = address;
-    try {
-      const { messageBytes } = getTransactionDecoder().decode(bytes);
-      account = getCompiledTransactionMessageDecoder().decode(messageBytes).staticAccounts[0];
-    } catch {}
-    const response = {
-      transaction: [base64(bytes), "base64"],
-      meta: { err: null, preBalances: [0n], postBalances: [1n] },
-    };
-    return squads.resolveCreatedAccount(
-      { getTransaction: () => ({ send: async () => response }) },
-      address,
-      [account],
-    );
-  },
-});
-
 const bitgo = require("@bitgo/sdk-coin-sol");
 const { coins } = require("@bitgo/statics");
 await run("BitGo/BitGoJS", {
   read: (bytes) => {
     const transaction = new bitgo.Transaction(coins.get("tsol"));
-    transaction.fromRawTransaction(base64(bytes));
+    try {
+      transaction.fromRawTransaction(base64(bytes));
+    } catch (error) {
+      // BitGo decoded these bytes, then found an instruction it has no wallet type for.
+      if (/instruction type not supported/i.test(error.message)) return null;
+      throw error;
+    }
     return transaction;
   },
-  write: (transaction) => Buffer.from(transaction.toBroadcastFormat(), "base64"),
+  write: (transaction) => {
+    if (!transaction) throw new Error("Decoded, then refused an unsupported instruction");
+    return Buffer.from(transaction.toBroadcastFormat(), "base64");
+  },
   isV2: () => true,
 });
 
@@ -327,48 +302,71 @@ await run("lazor-kit/lazor-kit", {
   },
 });
 
-// LiteSVM's native binding aborts the process on bytes it cannot read, so each read gets its own process.
-await run("LiteSVM/litesvm", {
-  ...decodesOnly,
-  read: (bytes) => {
-    const script =
-      'const { LiteSVM } = require("litesvm"); new LiteSVM().inner.sendVersionedTransaction(Buffer.from(process.argv[1], "base64"));';
-    try {
-      execFileSync(process.execPath, ["-e", script, base64(bytes)], {
-        cwd: here,
-        stdio: ["ignore", "ignore", "pipe"],
-      });
-    } catch (error) {
-      const reason = /`Err` value: ([^\n]+)/.exec(error.stderr);
-      if (error.signal !== "SIGABRT" || !reason) throw new Error("Probe failed: " + error.stderr);
-      throw new Error("Process aborted: " + reason[1]);
-    }
-  },
-});
-
-// marginfi's helper lives in an app without a package. Compile that one file from the pinned commit.
+// marginfi's web app takes signed transactions over HTTP and hands them to Jito. Fetch that file from the pinned
+// commit, check its hash, compile it and replace its imports.
 const marginfi = "mrgnlabs/mrgn-ts";
 {
   const { commit, objects } = projects[marginfi];
   const [path] = Object.keys(objects);
-  const file = join(here, ".src/marginfi.cjs");
-  if (!existsSync(file)) {
+  const file = join(here, ".src/sendBundle.ts");
+  const verified = (text) =>
+    createHash("sha1").update(`blob ${text.length}\0`).update(text).digest("hex") === objects[path];
+  if (!existsSync(file) || !verified(readFileSync(file))) {
     const source = await realFetch(
       `https://raw.githubusercontent.com/${marginfi}/${commit}/${path}`,
     );
     const text = Buffer.from(await source.arrayBuffer());
-    const blob = createHash("sha1").update(`blob ${text.length}\0`).update(text).digest("hex");
-    if (blob !== objects[path]) throw new Error("marginfi source differs from projects.json");
-    const { outputText } = ts.transpileModule(text.toString(), {
-      compilerOptions: { module: "commonjs", target: "es2022" },
-    });
+    if (!verified(text)) throw new Error("marginfi source differs from projects.json");
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, outputText);
+    writeFileSync(file, text);
   }
-  const { deserializeTransactions } = require(file);
+  const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
+    compilerOptions: { module: "commonjs", target: "es2022", esModuleInterop: true },
+  });
+  let bundled;
+  const imports = {
+    "./jito/sdk/block-engine/searcher": {
+      searcherClient: () => ({
+        getNextScheduledLeader: async () => ({ nextLeaderSlot: 1, currentSlot: 0 }),
+        sendBundle: async () => "bundle",
+      }),
+    },
+    "./jito/sdk/block-engine/types": {
+      Bundle: class {
+        addTransactions(...transactions) {
+          bundled = transactions;
+        }
+      },
+    },
+    "./jito/sdk/block-engine/utils": { isError: (value) => value instanceof Error },
+    "./jito/gen/block-engine/bundle": {},
+    "@coral-xyz/anchor/dist/cjs/utils/bytes": {
+      bs58: { decode: (text) => new Uint8Array(getBase58Encoder().encode(text)) },
+    },
+    "@mrgnlabs/mrgn-common": {
+      setTimeoutPromise: async () => new Error("stopped"),
+      sleep: async () => {},
+    },
+    "@solana/web3.js": require("web3js-marginfi"),
+  };
+  const compiled = {};
+  new Function("require", "exports", outputText)((name) => {
+    if (!(name in imports)) throw new Error("Unexpected marginfi import " + name);
+    return imports[name];
+  }, compiled);
   await run(marginfi, {
     ...web3js,
-    read: (bytes) => deserializeTransactions([{ data: new Uint8Array(bytes) }])[0],
+    read: async (bytes) => {
+      bundled = undefined;
+      let failure;
+      const response = { status: () => response, json: (body) => (failure = body.error) };
+      await compiled.default(
+        { method: "POST", body: { transactions: [getBase58Decoder().decode(bytes)] } },
+        response,
+      );
+      if (!bundled) throw new Error(failure);
+      return bundled[0];
+    },
   });
 }
 process.exit(0);

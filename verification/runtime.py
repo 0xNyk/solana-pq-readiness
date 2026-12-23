@@ -358,10 +358,13 @@ def measurements():
     return evidence | collect_projects(results, wires)
 
 
-def runtime_fields(repo):
+def runtime_fields(repo, head=None):
     evidence = measurements().get(repo.lower())
     if not evidence:
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
+        # The claim covers only the commit we searched. A newer scan goes back to untested.
+        if head and head != read_at:
+            read_at = None
         return {
             "runtime_status": "UNTESTED",
             **({"no_reader": {"commit": read_at}} if read_at else {}),
@@ -383,9 +386,9 @@ def runtime_fields(repo):
     return fields
 
 
-def score_fields(repo, checks):
+def score_fields(repo, checks, head=None):
     subtotal = sum(c["points"] for c in checks.values())
-    fields = runtime_fields(repo)
+    fields = runtime_fields(repo, head)
     status = fields["runtime_status"]
     source_points = subtotal * 7 // 10
     runtime_points = 30 if status == "PASSED" else 0

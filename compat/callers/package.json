@@ -11,7 +11,6 @@
     "@hyperlane-xyz/sealevel-sdk": "46.0.0",
     "@lazorkit/wallet": "4.0.0-next.1",
     "@marinade.finance/marinade-ts-sdk": "6.1.0",
-    "@raydium-io/raydium-sdk-v2": "0.2.89-alpha",
     "@reown/appkit-adapter-solana": "2.0.0",
     "@reown/appkit-utils": "2.0.0",
     "@solana-mobile/mobile-wallet-adapter-protocol-web3js": "3.0.3",
@@ -30,11 +29,10 @@
     "@solana/rpc-subscriptions-api": "8.6.0",
     "@solana/rpc-subscriptions-spec": "8.6.0",
     "@solana/web3.js": "1.99.0",
-    "@sqds/smart-account-core": "0.1.0",
     "@turnkey/solana": "1.1.53",
-    "litesvm": "1.6.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "web3js-marginfi": "npm:@solana/web3.js@1.98.0"
   }
 }

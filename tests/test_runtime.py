@@ -115,6 +115,9 @@ class ParserScoreTests(unittest.TestCase):
                 runtime.runtime_fields(repo),
                 {"runtime_status": "UNTESTED", "no_reader": {"commit": commit}},
             )
+            self.assertEqual(
+                runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
+            )
 
     def test_editing_a_pin_without_retesting_is_rejected(self):
         changed = deepcopy(runtime.PROJECTS)

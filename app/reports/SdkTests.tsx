@@ -226,8 +226,8 @@ export default function SdkTests() {
           local stand-in supplied them. Some functions decode without returning
           the transaction, so they show “read only” and could not earn a pass.
           Solana Pay decoded the controls and then stopped at a signature check
-          that this release cannot run in Node. BitGo reads only legacy.
-          LiteSVM’s Node binding aborts the process on V2. Surfpool refused V2
+          that rejects the key this release gives it. BitGo’s function refuses
+          v0, so legacy is its only control. Surfpool refused V2
           on size before decoding it. Validators use the exact parser version in
           their lockfile. apfitzge/agave is the Edgenet reference branch, which
           patches that parser to read V2. Validators, Explorer and Keystone only

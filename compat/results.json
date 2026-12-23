@@ -1,6 +1,6 @@
 {
- "tested_at": "2026-12-23T11:58+00:00",
- "manifest": "96359d03e5a5b57464bb3acaa792d963ae7648c65cb695bc6e90594b04746495",
+ "tested_at": "2026-12-23T12:14+00:00",
+ "manifest": "7aa5656c485e46d8548b911e41b413a6f908aeb305c8ec72417b1c8e619a8609",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1587,62 +1587,6 @@
    "error": "Reached end of buffer unexpectedly"
   },
   {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "result": "ok",
-   "error": ""
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "result": "ok",
-   "error": ""
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "result": "ok",
-   "error": ""
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "raydium-io/raydium-sdk-V2",
-   "sdk": "@raydium-io/raydium-sdk-v2",
-   "version": "0.2.89-alpha",
-   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
    "project": "tkhq/sdk",
    "sdk": "@turnkey/solana",
    "version": "1.1.53",
@@ -1979,62 +1923,6 @@
    "error": "Reached end of buffer unexpectedly"
   },
   {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
-   "project": "Squads-Protocol/smart-account-program",
-   "sdk": "@sqds/smart-account-core",
-   "version": "0.1.0",
-   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "result": "cannot read",
-   "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
-  },
-  {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
    "version": "8.22.1",
@@ -2055,8 +1943,8 @@
    "sdk": "@bitgo/sdk-coin-sol",
    "version": "8.22.1",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "result": "cannot read",
-   "error": "Invalid transaction, instruction type not supported: InitializeAssociatedTokenAccount"
+   "result": "read only",
+   "error": "Decoded, then refused an unsupported instruction"
   },
   {
    "project": "BitGo/BitGoJS",
@@ -2147,62 +2035,6 @@
    "error": "Reached end of buffer unexpectedly"
   },
   {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "result": "read only",
-   "error": "Decoded, but the function returns no transaction"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "result": "cannot read",
-   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "result": "cannot read",
-   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "result": "cannot read",
-   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
-  },
-  {
-   "project": "LiteSVM/litesvm",
-   "sdk": "litesvm",
-   "version": "1.6.5",
-   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "result": "cannot read",
-   "error": "Process aborted: Custom(\"invalid transaction discriminator\")"
-  },
-  {
    "project": "mrgnlabs/mrgn-ts",
    "sdk": "marginfi-v2-ui",
    "version": "adcfdae4",
@@ -2223,8 +2055,8 @@
    "sdk": "marginfi-v2-ui",
    "version": "adcfdae4",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "result": "read only",
-   "error": "Serialization of version 1 transaction messages is not supported"
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
   },
   {
    "project": "mrgnlabs/mrgn-ts",
@@ -2873,6 +2705,62 @@
    "sdk": "solana-entry",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "version": "2.2.1"
+  },
+  {
+   "error": "",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "ok",
+   "sdk": "solana-go",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "version": "1.24.0"
+  },
+  {
+   "error": "",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "ok",
+   "sdk": "solana-go",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "version": "1.24.0"
+  },
+  {
+   "error": "",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "ok",
+   "sdk": "solana-go",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "version": "1.24.0"
+  },
+  {
+   "error": "invalid transaction discriminator: 0x82",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "cannot read",
+   "sdk": "solana-go",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "version": "1.24.0"
+  },
+  {
+   "error": "invalid transaction discriminator: 0x82",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "cannot read",
+   "sdk": "solana-go",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "version": "1.24.0"
+  },
+  {
+   "error": "invalid transaction discriminator: 0x82",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "cannot read",
+   "sdk": "solana-go",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "version": "1.24.0"
+  },
+  {
+   "error": "invalid transaction discriminator: 0x82",
+   "project": "smartcontractkit/chainlink-solana",
+   "result": "cannot read",
+   "sdk": "solana-go",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "version": "1.24.0"
   },
   {
    "error": "",

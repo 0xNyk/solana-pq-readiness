@@ -111,7 +111,7 @@ def propositions(index, row):
     else:
         from verification.runtime import runtime_fields
 
-        expected = runtime_fields(row["repo"])
+        expected = runtime_fields(row["repo"], row["head_sha"])
         actual = {
             key: row[key]
             for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader")

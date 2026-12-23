@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-23T11:59:56Z",
+  "generated_at": "2026-12-23T12:15:36Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
-  "avg_score": 48.4,
+  "avg_score": 48.8,
   "grade_counts": {
     "BROAD": 2,
-    "MODERATE": 46,
-    "LIMITED": 63,
+    "MODERATE": 48,
+    "LIMITED": 61,
     "MINIMAL": 5
   },
   "runtime_counts": {
     "PASSED": 2,
     "PARTIAL": 0,
-    "FAILED": 46,
-    "UNTESTED": 68
+    "FAILED": 44,
+    "UNTESTED": 70
   },
   "check_stats": {
     "off_curve": {
@@ -161,7 +161,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -306,7 +306,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -330,6 +330,89 @@
           }
         ]
       }
+    },
+    {
+      "name": "LiteSVM",
+      "repo": "LiteSVM/litesvm",
+      "url": "https://github.com/LiteSVM/litesvm",
+      "category": "Core SDKs & Frameworks",
+      "stars": 653,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "short_sha": "b91f6bdd",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 72,
+      "score": 70,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 72,
+        "manifests": 15,
+        "sha256": "a1cdcd3d0e4aae551780e703d61ee0e407da320f6728a9a833d74f70e0c03549"
+      },
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0
     },
     {
       "name": "Codama IDL",
@@ -2882,10 +2965,7 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0,
-      "no_reader": {
-        "commit": "5b75fb3f62887408ce1be3be35e2b6592e526405"
-      }
+      "runtime_points": 0
     },
     {
       "name": "Sanctum Infinity (S)",
@@ -3876,6 +3956,122 @@
       "no_reader": {
         "commit": "3663416165b9a1af734c451e588b40cacd7091c1"
       }
+    },
+    {
+      "name": "Raydium SDK V2",
+      "repo": "raydium-io/raydium-sdk-V2",
+      "url": "https://github.com/raydium-io/raydium-sdk-V2",
+      "category": "DEXs & Aggregators",
+      "stars": 356,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "short_sha": "50aba7c4",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 130,
+      "score": 56,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "src/common/txTool/txUtils.ts",
+              "line": 31,
+              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/txUtils.ts#L31",
+              "snippet": "export const MAX_BASE64_SIZE = 1644;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "src/common/txTool/buildV1Tx.ts",
+              "line": 116,
+              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/buildV1Tx.ts#L116",
+              "snippet": "setTransactionMessagePriorityFeeLamports("
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "src/common/pda.ts",
+              "line": 15,
+              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/pda.ts#L15",
+              "snippet": "[owner.toBuffer(), (programId ?? TOKEN_PROGRAM_ID).toBuffer(), mint.toBuffer()],"
+            },
+            {
+              "file": "src/common/txTool/buildV1Tx.ts",
+              "line": 245,
+              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/buildV1Tx.ts#L245",
+              "snippet": "programDataKeys.push(PublicKey.findProgramAddressSync([keyList[i].toBuffer()], UPGRADEABLE_LO..."
+            },
+            {
+              "file": "src/common/txTool/txUtils.ts",
+              "line": 207,
+              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/txUtils.ts#L207",
+              "snippet": "const [publicKey, nonce] = PublicKey.findProgramAddressSync(seeds, programId);"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 130,
+        "manifests": 1,
+        "sha256": "fe230f2147e8d2b57e4cd2b41798708aaae31098c605ee9bec177818ed4bb1e1"
+      },
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0
     },
     {
       "name": "Meteora DLMM SDK",
@@ -5499,6 +5695,129 @@
       "runtime_points": 0
     },
     {
+      "name": "Squads Smart Accounts",
+      "repo": "Squads-Protocol/smart-account-program",
+      "url": "https://github.com/Squads-Protocol/smart-account-program",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 46,
+      "language": "HTML",
+      "default_branch": "main",
+      "head_sha": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+      "short_sha": "339f2e28",
+      "pushed_at": "2026-12-14",
+      "files_scanned": 336,
+      "score": 49,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "sdk/smart-account/src/instructions/useSpendingLimit.ts",
+              "line": 44,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/instructions/useSpendingLimit.ts#L44",
+              "snippet": "getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "sdk/smart-account/src/utils.ts",
+              "line": 56,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/utils.ts#L56",
+              "snippet": "const MAX_TX_SIZE_BYTES = 1232;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "sdk/smart-account-core/src/send.ts",
+              "line": 109,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account-core/src/send.ts#L109",
+              "snippet": "(m) => setTransactionMessagePriorityFeeLamports(input.priorityFeeLamports, m),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
+          "evidence": [
+            {
+              "file": "sdk/smart-account/src/pda.ts",
+              "line": 28,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L28",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "sdk/smart-account/src/pda.ts",
+              "line": 41,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L41",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "sdk/smart-account/src/pda.ts",
+              "line": 59,
+              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L59",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 336,
+        "manifests": 5,
+        "sha256": "715d52ad97a26e8326781e7c56bc0d39242163a3f35009cfefb2293720a429ad"
+      },
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0
+    },
+    {
       "name": "Kamino Liquidity SDK",
       "repo": "Kamino-Finance/kliquidity-sdk",
       "url": "https://github.com/Kamino-Finance/kliquidity-sdk",
@@ -6102,7 +6421,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6136,7 +6455,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -6257,7 +6576,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6285,7 +6604,7 @@
             "version": "4.0.0-experimental-20261218223435",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T11:58+00:00",
+              "tested_at": "2026-12-23T12:14+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -6300,7 +6619,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T11:58+00:00",
+          "tested_at": "2026-12-23T12:14+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -6323,7 +6642,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -6464,7 +6783,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6498,7 +6817,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -6632,7 +6951,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6666,7 +6985,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -6792,7 +7111,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6825,7 +7144,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -6951,7 +7270,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6985,7 +7304,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -7126,7 +7445,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7160,7 +7479,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -7293,7 +7612,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7321,7 +7640,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T11:58+00:00",
+              "tested_at": "2026-12-23T12:14+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -7336,7 +7655,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T11:58+00:00",
+          "tested_at": "2026-12-23T12:14+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7358,136 +7677,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
-      }
-    },
-    {
-      "name": "LiteSVM",
-      "repo": "LiteSVM/litesvm",
-      "url": "https://github.com/LiteSVM/litesvm",
-      "category": "Core SDKs & Frameworks",
-      "stars": 653,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
-      "short_sha": "b91f6bdd",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 72,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 72,
-        "manifests": 15,
-        "sha256": "a1cdcd3d0e4aae551780e703d61ee0e407da320f6728a9a833d74f70e0c03549"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "litesvm",
-        "versions": [
-          "1.6.5"
-        ],
-        "version": "1.6.5",
-        "entry": "sendVersionedTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "litesvm",
-        "versions": [
-          "1.6.5"
-        ],
-        "version": "1.6.5",
-        "entry": "sendVersionedTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -7603,7 +7793,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7637,7 +7827,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -7753,7 +7943,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7786,7 +7976,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -7899,7 +8089,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7923,7 +8113,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T11:58+00:00",
+          "tested_at": "2026-12-23T12:14+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7945,169 +8135,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
-      }
-    },
-    {
-      "name": "Raydium SDK V2",
-      "repo": "raydium-io/raydium-sdk-V2",
-      "url": "https://github.com/raydium-io/raydium-sdk-V2",
-      "category": "DEXs & Aggregators",
-      "stars": 356,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
-      "short_sha": "50aba7c4",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 130,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "src/common/txTool/txUtils.ts",
-              "line": 31,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/txUtils.ts#L31",
-              "snippet": "export const MAX_BASE64_SIZE = 1644;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "src/common/txTool/buildV1Tx.ts",
-              "line": 116,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/buildV1Tx.ts#L116",
-              "snippet": "setTransactionMessagePriorityFeeLamports("
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
-          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "src/common/pda.ts",
-              "line": 15,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/pda.ts#L15",
-              "snippet": "[owner.toBuffer(), (programId ?? TOKEN_PROGRAM_ID).toBuffer(), mint.toBuffer()],"
-            },
-            {
-              "file": "src/common/txTool/buildV1Tx.ts",
-              "line": 245,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/buildV1Tx.ts#L245",
-              "snippet": "programDataKeys.push(PublicKey.findProgramAddressSync([keyList[i].toBuffer()], UPGRADEABLE_LO..."
-            },
-            {
-              "file": "src/common/txTool/txUtils.ts",
-              "line": 207,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/txUtils.ts#L207",
-              "snippet": "const [publicKey, nonce] = PublicKey.findProgramAddressSync(seeds, programId);"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 2,
-        "optionalBudget": 2,
-        "modernSdk": false,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 130,
-        "manifests": 1,
-        "sha256": "fe230f2147e8d2b57e4cd2b41798708aaae31098c605ee9bec177818ed4bb1e1"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@raydium-io/raydium-sdk-v2",
-        "versions": [
-          "0.2.89-alpha"
-        ],
-        "version": "0.2.89-alpha",
-        "entry": "signAllV1TransactionsWithWallet",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@raydium-io/raydium-sdk-v2",
-        "versions": [
-          "0.2.89-alpha"
-        ],
-        "version": "0.2.89-alpha",
-        "entry": "signAllV1TransactionsWithWallet",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8221,7 +8249,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8255,7 +8283,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8364,7 +8392,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8398,7 +8426,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8525,7 +8553,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8558,7 +8586,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8660,7 +8688,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8694,7 +8722,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8814,7 +8842,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8838,7 +8866,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T11:58+00:00",
+          "tested_at": "2026-12-23T12:14+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8860,7 +8888,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -8969,7 +8997,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9003,7 +9031,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9111,7 +9139,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9144,7 +9172,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9278,7 +9306,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9312,7 +9340,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9420,7 +9448,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9453,7 +9481,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9561,7 +9589,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9595,7 +9623,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9750,7 +9778,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9785,7 +9813,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -9939,7 +9967,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9973,7 +10001,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -10093,7 +10121,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10126,176 +10154,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
-      }
-    },
-    {
-      "name": "Squads Smart Accounts",
-      "repo": "Squads-Protocol/smart-account-program",
-      "url": "https://github.com/Squads-Protocol/smart-account-program",
-      "category": "Multisigs, Oracles & Bridges",
-      "stars": 46,
-      "language": "HTML",
-      "default_branch": "main",
-      "head_sha": "339f2e281b068afd6d93cb68930f746f8b0aa192",
-      "short_sha": "339f2e28",
-      "pushed_at": "2026-12-14",
-      "files_scanned": 336,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "sdk/smart-account/src/instructions/useSpendingLimit.ts",
-              "line": 44,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/instructions/useSpendingLimit.ts#L44",
-              "snippet": "getAssociatedTokenAddressSync("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "sdk/smart-account/src/utils.ts",
-              "line": 56,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/utils.ts#L56",
-              "snippet": "const MAX_TX_SIZE_BYTES = 1232;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "sdk/smart-account-core/src/send.ts",
-              "line": 109,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account-core/src/send.ts#L109",
-              "snippet": "(m) => setTransactionMessagePriorityFeeLamports(input.priorityFeeLamports, m),"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
-          "evidence": [
-            {
-              "file": "sdk/smart-account/src/pda.ts",
-              "line": 28,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L28",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "sdk/smart-account/src/pda.ts",
-              "line": 41,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L41",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "sdk/smart-account/src/pda.ts",
-              "line": 59,
-              "url": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/sdk/smart-account/src/pda.ts#L59",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": true,
-        "sizeSupport": false,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 336,
-        "manifests": 5,
-        "sha256": "715d52ad97a26e8326781e7c56bc0d39242163a3f35009cfefb2293720a429ad"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@sqds/smart-account-core",
-        "versions": [
-          "0.1.0"
-        ],
-        "version": "0.1.0",
-        "entry": "resolveCreatedAccount",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@sqds/smart-account-core",
-        "versions": [
-          "0.1.0"
-        ],
-        "version": "0.1.0",
-        "entry": "resolveCreatedAccount",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -10436,7 +10295,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10470,7 +10329,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -10584,7 +10443,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10618,7 +10477,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -10712,7 +10571,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10746,7 +10605,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "decoder": "web3.js 1.99.0"
       }
     },
@@ -10873,7 +10732,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10906,7 +10765,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11047,7 +10906,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11081,7 +10940,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11182,7 +11041,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11215,7 +11074,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11357,7 +11216,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11391,7 +11250,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11517,7 +11376,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11550,7 +11409,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11691,7 +11550,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11725,7 +11584,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -11888,7 +11747,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11922,7 +11781,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -12055,7 +11914,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12090,7 +11949,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -12511,7 +12370,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12545,7 +12404,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -13161,7 +13020,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13195,7 +13054,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -13342,7 +13201,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13376,7 +13235,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -13653,10 +13512,56 @@
         "manifests": 23,
         "sha256": "f1001078b55458242571229104b0c455501e4367233d3e76fcac8f6b0bc52041"
       },
-      "runtime_status": "UNTESTED",
+      "runtime_status": "FAILED",
       "source_score": 40,
       "source_points": 28,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "runtime_evidence": {
+        "package": "solana-go",
+        "versions": [
+          "1.24.0"
+        ],
+        "version": "1.24.0",
+        "entry": "solana.TransactionFromBase64",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T12:14+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "solana-go",
+        "versions": [
+          "1.24.0"
+        ],
+        "version": "1.24.0",
+        "entry": "solana.TransactionFromBase64",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T12:14+00:00"
+      }
     },
     {
       "name": "Wormhole TS SDK",
@@ -13974,7 +13879,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14008,7 +13913,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -14292,7 +14197,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14326,7 +14231,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -14501,7 +14406,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14536,7 +14441,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -15030,7 +14935,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15064,7 +14969,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     },
     {
@@ -15250,12 +15155,12 @@
           "adcfdae4"
         ],
         "version": "adcfdae4",
-        "entry": "deserializeTransactions",
+        "entry": "sendBundle handler",
         "source_built": true,
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00",
+        "tested_at": "2026-12-23T12:14+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15285,12 +15190,12 @@
           "adcfdae4"
         ],
         "version": "adcfdae4",
-        "entry": "deserializeTransactions",
+        "entry": "sendBundle handler",
         "source_built": true,
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T11:58+00:00"
+        "tested_at": "2026-12-23T12:14+00:00"
       }
     }
   ],

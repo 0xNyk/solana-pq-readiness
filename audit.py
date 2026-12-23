@@ -1367,7 +1367,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "short_sha": sha[:8],
         "pushed_at": meta["pushed_at"],
         "files_scanned": len(src_files),
-        **score_fields(full_name, checks),
+        **score_fields(full_name, checks, sha),
         "checks": checks,
         "scanner_inputs": scanner_inputs,
     }
@@ -1385,7 +1385,7 @@ def keep_row(row: dict, item: tuple[str, str, str, str | None]) -> dict:
         row["review_note"] = note
     for field in ("runtime_evidence", "v2_failure", "no_reader"):
         row.pop(field, None)
-    row.update(score_fields(row["repo"], row["checks"]))
+    row.update(score_fields(row["repo"], row["checks"], row["head_sha"]))
     return row
 
 
