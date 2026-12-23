@@ -40,6 +40,8 @@ TAGS = {
     "solana-foundation/kora": "",
     "solana-foundation/surfpool": "",
 }
+# Tested with the npm library version they lock. verify_pins notices when that lock changes.
+LOCKED = {"solayer-labs/solayer-cli"}
 MANIFESTS = ("package.json", "Cargo.toml", "Cargo.lock", "go.mod", "pnpm-lock.yaml", "yarn.lock", "package-lock.json", "bun.lock")
 
 
@@ -156,7 +158,7 @@ def latest_tag(repo, suffix):
 def release(row):
     """A stable release newer than the one we tested, if any."""
     test = row.get("runtime_evidence")
-    if not test:
+    if not test or row["repo"] in LOCKED:
         return None
     if crate := CRATES.get(row["repo"]):
         latest = fetch(f"https://crates.io/api/v1/crates/{crate}")["crate"]["max_stable_version"]
