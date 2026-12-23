@@ -206,6 +206,10 @@ NO_READER = json.loads((COMPAT / "no-reader.json").read_text())
 UNSCORED = json.loads((COMPAT / "untested.json").read_text())
 
 
+# Transactions in compat/sizes.json, as (bytes, signers).
+SIZES = [(8192, 1), (8192, 2), (12288, 1), (12288, 2), (12288, 3)]
+
+
 def manifest():
     """Digest of the pins that saved project results were measured with."""
     return sha256(json.dumps(PROJECTS, sort_keys=True).encode()).hexdigest()
@@ -239,10 +243,18 @@ def collect_projects(results, wires):
         if formats[key] in controls and row["result"] not in {"ok", "read only"}:
             raise ValueError(f"{repo}: failed format control")
         observed[repo][key] = row["result"]
+    sizes = {repo: {} for repo in PROJECTS}
+    for row in results["sizes"]:
+        case = (row["bytes"], row["signers"])
+        if row["sized"] not in sizes or case in sizes[row["sized"]] or type(row["ok"]) is not bool:
+            raise ValueError(f"{row['sized']}: invalid size result")
+        sizes[row["sized"]][case] = row["ok"]
     evidence = {}
     for repo, outcomes in observed.items():
         if outcomes.keys() != formats.keys():
             raise ValueError(f"{repo}: missing outcomes")
+        if sizes[repo] and sorted(sizes[repo]) != SIZES:
+            raise ValueError(f"{repo}: incomplete size results")
         if repo.lower() in PACKAGES:
             raise ValueError(f"{repo}: mapped twice")
         project = PROJECTS[repo]
@@ -266,7 +278,55 @@ def collect_projects(results, wires):
                 for w in fixtures
             ],
         }
+        if sizes[repo]:
+            evidence[repo.lower()]["size_probes"] = {
+                "tested_at": results["tested_at"],
+                "exact_at_limit": {
+                    str(limit): {
+                        "passed": sum(ok for (size, _), ok in sizes[repo].items() if size == limit),
+                        "tested": sum(size == limit for size, _ in sizes[repo]),
+                    }
+                    for limit in (8192, 12288)
+                },
+            }
     return evidence
+
+
+def collect_libraries(results, wires):
+    """Test the library behind each unscored project. No V2 read caps the score like a failed reader. A pass earns nothing."""
+    formats = {w["transaction"]: w["format"] for w in wires}
+    builds = {}
+    for row in results["carriers"]:
+        build = builds.setdefault((row["sdk"], row["version"]), {})
+        key = row["transaction"]
+        if key not in formats or key in build:
+            raise ValueError(f"{row['sdk']} {row['version']}: unknown or duplicate fixture")
+        if row["result"] not in {"ok", "cannot read", "different bytes"}:
+            raise ValueError(f"{row['sdk']} {row['version']}: unknown result {row['result']}")
+        if formats[key] in ("legacy", "v0") and row["result"] != "ok":
+            raise ValueError(f"{row['sdk']} {row['version']}: failed format control")
+        build[key] = row["result"]
+    evidence = {}
+    for repo, entry in UNSCORED.items():
+        if library := entry.get("library"):
+            build = builds.get((library["package"], library["version"]), {})
+            if build.keys() != formats.keys():
+                raise ValueError(f"{repo}: missing library outcomes")
+            v2 = [result for key, result in build.items() if formats[key] == "v2"]
+            evidence[repo] = {
+                **library,
+                "fixtures": len(v2),
+                "passed": v2.count("ok"),
+                "tested_at": results["tested_at"],
+            }
+    return evidence
+
+
+@cache
+def libraries():
+    return collect_libraries(
+        json.loads((COMPAT / "results.json").read_text()), json.loads((COMPAT / "wires.json").read_text())
+    )
 
 
 def verify_pins(repo, root):
@@ -370,6 +430,7 @@ def runtime_fields(repo, head=None):
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
         why = next((w for r, w in UNSCORED.items() if r.lower() == repo.lower()), None)
         # Both claims cover only the commit we read. A newer scan drops them.
+        name = next((r for r in UNSCORED if r.lower() == repo.lower()), None)
         if head and head != read_at:
             read_at = None
         if why and head and head != why["commit"]:
@@ -378,6 +439,7 @@ def runtime_fields(repo, head=None):
             "runtime_status": "UNTESTED",
             **({"no_reader": {"commit": read_at}} if read_at else {}),
             **({"untested_reason": why["reason"]} if why else {}),
+            **({"library_test": libraries()[name]} if why and name in libraries() else {}),
         }
     if evidence["passed"] == evidence["fixtures"]:
         status = "PASSED"
@@ -402,11 +464,15 @@ def score_fields(repo, checks, head=None):
     status = fields["runtime_status"]
     source_points = subtotal * 7 // 10
     runtime_points = 30 if status == "PASSED" else 0
-    score = (
-        min(40, source_points) if status == "FAILED" else source_points + runtime_points
-    )
+    # A project whose reader or library reads no V2 transaction cannot score above 40.
+    unread = status == "FAILED" or fields.get("library_test", {}).get("passed") == 0
+    score = min(40, source_points) if unread else source_points + runtime_points
+    # With no reader there is nothing to test, so these rows stay out of the grades and the average.
+    source_only = "no_reader" in fields
     grade = (
-        "BROAD"
+        "SOURCE"
+        if source_only
+        else "BROAD"
         if score >= 80
         else "MODERATE"
         if score >= 50
@@ -420,5 +486,6 @@ def score_fields(repo, checks, head=None):
         "source_points": source_points,
         "runtime_points": runtime_points,
         "score": score,
+        "max_score": 70 if source_only else 100,
         "grade": grade,
     }

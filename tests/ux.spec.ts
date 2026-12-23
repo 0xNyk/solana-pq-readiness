@@ -79,6 +79,7 @@ test("PQ filters intersect with the selected source check, score and V2 status",
     (r) =>
       r.runtime_status === "UNTESTED" &&
       !("no_reader" in r) &&
+      !("library_test" in r) &&
       r.checks.wire_limit.status === "FAIL",
   ).length;
   await expect(page.locator("#rows .row")).toHaveCount(count);

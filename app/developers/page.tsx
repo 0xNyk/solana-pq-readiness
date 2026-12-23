@@ -79,9 +79,10 @@ cd solana-pq-readiness`}</code>
           <p>
             Local comparisons use the raw source subtotal out of 100. In the
             published PQ score, source contributes up to 70 points and a
-            complete V2 test pass earns 30. A build that reads no fixtures caps
-            the total at 40. A passing source check can also mean the scanner
-            found nothing to flag. The{" "}
+            complete V2 test pass earns 30. A build or library that reads no
+            fixtures caps the total at 40. A project with no transaction reader
+            is scored out of 70 and left out of the average. A passing source
+            check can also mean the scanner found nothing to flag. The{" "}
             <a href="/constellation/#scoring">Constellation index</a> uses only
             source checks. Its five signals each contribute up to 20 points.
           </p>

@@ -14,7 +14,7 @@ KEYS = {
     "scoreboard": "off_curve wire_limit crypto_assumptions txv2_config sdk_readiness",
     "constellation": "fee_efficiency dynamic_compute expiry_retry routing bundle_ordering",
 }
-GRADES = {"BROAD", "MODERATE", "LIMITED", "MINIMAL", "UNOBSERVED"}
+GRADES = {"BROAD", "MODERATE", "LIMITED", "MINIMAL", "UNOBSERVED", "SOURCE"}
 FLAGS = (
     "validator reject unsafeAta safeAta sizeSupport hardCap v1Only partialSelector "
     "pqSource pqDependency legacyCrypto fixedSignature abstractSigner header "
@@ -31,6 +31,12 @@ ARCHIVE = {
     "scoreboard": ["PASS", "PASS", "PARTIAL", "FAIL", "PARTIAL"],
     "constellation": ["PASS", "PASS", "UNOBSERVED", "UNOBSERVED", "UNOBSERVED"],
 }
+
+
+def average(rows):
+    """Rows with nothing to test have another maximum, so only the others are averaged."""
+    scored = [r["score"] for r in rows if r["grade"] != "SOURCE"] or [r["score"] for r in rows]
+    return round(sum(scored) / len(scored), 1)
 
 
 def natural(n):
@@ -114,7 +120,7 @@ def propositions(index, row):
         expected = runtime_fields(row["repo"], row["head_sha"])
         actual = {
             key: row[key]
-            for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader", "untested_reason")
+            for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader", "untested_reason", "library_test")
             if key in row
         }
         if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
@@ -140,6 +146,9 @@ def propositions(index, row):
         counts = " ".join(
             natural(evidence.get(k, 0)) for k in ("fixtures", "passed", "unreadable")
         )
+        tested = expected.get("library_test", {})
+        library = f"(libraryUnread {natural(tested.get('fixtures', 0))} {natural(tested.get('passed', 0))})"
+        no_reader = str("no_reader" in expected).lower()
         claims.extend(
             [
                 f"total {' '.join(inputs)} = {source}",
@@ -147,10 +156,11 @@ def propositions(index, row):
                 f"runtimeStatus {counts} = {status}",
                 f"sourcePoints {source} = {natural(row['source_points'])}",
                 f"runtimePoints {status} = {natural(row['runtime_points'])}",
-                f"publishedScore {status} {source} = {score}",
+                f"publishedScore {status} {library} {source} = {score}",
+                f"maxScore {no_reader} = {natural(row['max_score'])}",
             ]
         )
-    claims.append(f"grade {str(con).lower()} {score} = .{row['grade'].lower()}")
+    claims.append(f"grade {str(con).lower()} {'false' if con else no_reader} {score} = .{row['grade'].lower()}")
     return "example : " + " ∧ ".join(claims) + " := by decide"
 
 
@@ -170,7 +180,7 @@ def verify_snapshot(index, data):
             source.append(propositions(index, row))
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError(f"{row['repo']}: {error}") from error
-    if data["avg_score"] != round(sum(r["score"] for r in rows) / len(rows), 1):
+    if data["avg_score"] != average(rows):
         raise ValueError(f"Wrong average in {index}")
     if index == "scoreboard" and "grade_counts" in data:
         runtime_counts = {

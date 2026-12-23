@@ -1,0 +1,17 @@
+[package]
+name = "pq-compat-transaction"
+version = "0.0.0"
+edition = "2021"
+description = "5.1.0"
+[[bin]]
+name = "probe"
+path = "../main.rs"
+[dependencies]
+wincode = "=0.6.3"
+solana-transaction = { version = "=5.1.0", features = ["wincode"] }
+solana-message = "=5.1.0"
+serde_json = "1"
+base64 = "0.22"
+[profile.dev]
+debug = 0
+incremental = false

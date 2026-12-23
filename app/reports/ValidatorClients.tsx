@@ -110,7 +110,7 @@ export default function ValidatorClients() {
                             href={reportPath(r.repo)}
                             style={{ display: "block" }}
                           >
-                            {r.score}/100 {r.repo}
+                            {r.score}/{r.max_score} {r.repo}
                           </a>
                         ))
                       : "Not scanned"}

@@ -2,6 +2,26 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Two scoring changes on December 23
+
+A project that depends on a library which reads no V2 transaction now scores at most 40, the same limit as a project whose own reader fails. Before, it could show 70 points next to three “No” answers.
+
+A repository with no transaction reader has nothing to test, so it could never earn the last 30 points. These 54 repositories are now scored out of 70, labeled “Source checks only” and left out of the average. The feed adds `max_score` and the grade `SOURCE`. The average now covers the other 62 repositories and moves from 49.3 to 38.5. Most of that drop comes from the new method, and no project’s code got worse.
+
+## No more unknown answers on December 23
+
+Sixteen repositories still answered “Unknown” in the V2 columns, and six more were untested behind a “Possible blocker”. We tested what each one relies on.
+
+- [Shipstern](https://github.com/solana-rpc/shipstern) and Solayer’s command line tool decode raw transactions in their own code, and neither reads any of the four V2 transactions. Our earlier note said that Shipstern had no decoder of its own. That was wrong: its published `shipstern-preconf-source` crate has one. Its score drops from 63 to 40, the limit for a decoder that reads no V2 transaction. Solayer stays at 35.
+- Nineteen projects rely on a library for their transactions. We ran the library version each one uses on the same transactions: `@solana/kit`, `@solana/transactions`, `@solana/web3.js`, `solana-transaction` or `solana-go`. All of them read the legacy control and none reads V2, so these projects now answer “No”. The feed reports this as `library_test`.
+- LaserStream’s SDK passes on transactions that the server decoded, so it has nothing to test.
+
+Switchboard’s repository no longer opens, so its web3.js version comes from what its npm package installs today.
+
+Both passing projects now have an answer at 12 KiB. Solana Explorer’s reader handled three signed transactions of exactly 12,288 bytes. The Edgenet validator refuses V2 above 8,192 bytes, so it answers “No”. For the seven repositories that still show a “Possible blocker”, we read the code and now say what it does.
+
+Two display bugs are fixed. Rows marked “No transaction reader” did not open because of a change we made earlier the same day. The Ratum panel said “Live” even when Ratum had not updated its data for days. It now shows the date of the last update.
+
 ## BitGo 8.23.1 retested on December 23
 
 `@bitgo/sdk-coin-sol` 8.23.1 reads none of the four V2 transactions, like 8.22.1. It still reads the legacy control and still refuses the v0 one, and the decoder source is the same in both releases. BitGo’s main branch has since edited the file with the reader. We read that edit: it changes how a transaction is explained, not how it is decoded, so the row now follows the newer commit. The score stays at 35.

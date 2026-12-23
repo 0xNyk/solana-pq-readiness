@@ -12,14 +12,25 @@ import {
 } from "../lib/audit";
 import { sourceBuilt } from "../lib/parsers";
 import { receiptFor } from "../lib/receipts";
-function BoundaryResults({ probes }: { probes?: SizeProbes }) {
+function BoundaryResults({
+  probes,
+  listed = true,
+}: {
+  probes?: SizeProbes;
+  /** The transactions page lists the published SDK builds only. */
+  listed?: boolean;
+}) {
   if (!probes) return null;
   const counts = probes.exact_at_limit;
   return (
     <>
       {" "}
-      <a href="/transactions/#wire-boundaries">Offline round trips</a> at 8 KiB:{" "}
-      {counts["8192"].passed}/{counts["8192"].tested} · at 12 KiB:{" "}
+      {listed ? (
+        <a href="/transactions/#wire-boundaries">Offline round trips</a>
+      ) : (
+        "Offline round trips"
+      )}{" "}
+      at 8 KiB: {counts["8192"].passed}/{counts["8192"].tested} · at 12 KiB:{" "}
       {counts["12288"].passed}/{counts["12288"].tested}. These signer tests are
       unscored.
     </>
@@ -133,11 +144,17 @@ export function Evidence({
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>
-            {runtimeLabels[runtimeState(repo)]} · {repo.score}/100 overall
+            {runtimeLabels[runtimeState(repo)]} · {repo.score}/
+            {repo.max_score ?? 100}{" "}
+            {repo.no_reader ? "from source checks only" : "overall"}
           </strong>
           <p>
-            Source {repo.source_points}/70 · Runtime {repo.runtime_points}/30
-            {repo.runtime_status === "FAILED" &&
+            Source {repo.source_points}/70 ·{" "}
+            {repo.no_reader
+              ? "Not counted in the average"
+              : `Runtime ${repo.runtime_points}/30`}
+            {(repo.runtime_status === "FAILED" ||
+              repo.library_test?.passed === 0) &&
               " · Overall score capped at 40"}
           </p>
           {repo.runtime_evidence ? (
@@ -177,7 +194,10 @@ export function Evidence({
                 >
                   See compatibility tests
                 </a>
-                <BoundaryResults probes={repo.runtime_evidence.size_probes} />
+                <BoundaryResults
+                  probes={repo.runtime_evidence.size_probes}
+                  listed={!repo.runtime_evidence.entry}
+                />
               </p>
               {repo.runtime_evidence.experimental?.map((build) => (
                 <p key={build.version} style={{ overflowWrap: "anywhere" }}>
@@ -216,8 +236,9 @@ export function Evidence({
                 </>
               ) : (
                 <>
-                  We have no comparable V2 test for this project.{" "}
-                  {repo.untested_reason}
+                  We have no scored V2 test for this project.{" "}
+                  {repo.untested_reason}{" "}
+                  {repo.library_test && <>We tested its library instead.</>}
                 </>
               )}{" "}
               Source checks alone can earn up to 70 points.{" "}

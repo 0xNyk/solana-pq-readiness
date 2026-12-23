@@ -119,7 +119,7 @@ test.describe("readiness dashboard", () => {
         .map((r) => r.score),
     );
     await expect(page.locator("#rows .score").first()).toContainText(
-      best + "/100",
+      new RegExp(best + "/(100|70)"),
     );
     await expect(page.locator("#rows button.row").first()).toBeVisible();
   });
@@ -631,15 +631,25 @@ test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({
         "NO",
       ]);
     if (!repo.runtime_evidence)
-      expect(["BLOCKED", "UNKNOWN", "NOT_APPLICABLE"]).toContain(pq.answer);
+      expect(
+        repo.library_test?.passed === 0
+          ? ["NO"]
+          : ["BLOCKED", "UNKNOWN", "NOT_APPLICABLE"],
+      ).toContain(pq.answer);
     for (const item of [pq, kib8, kib12]) expect(item.why).toMatch(/\.$/);
   }
   await page.goto("/");
   const row = (name: string) =>
     page.locator("#rows button.row").filter({ hasText: name });
   await expect(row("solana-foundation/explorer").locator(".answer")).toHaveText(
-    [/Yes$/, /Yes$/, /Unknown$/],
+    [/Yes$/, /Yes$/, /Yes$/],
   );
+  // The parser reads 12 KiB, but the validator around it refuses the size.
+  await expect(row("apfitzge/agave").locator(".answer")).toHaveText([
+    /Yes$/,
+    /Yes$/,
+    /No$/,
+  ]);
   await expect(row("anza-xyz/kit").locator(".answer")).toHaveText([
     /No$/,
     /No$/,
@@ -656,6 +666,24 @@ test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
+});
+test("opens a row of every V2 state", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator("#rows > div");
+  const states = new Set(
+    await page
+      .locator("#rows .runtime-state")
+      .evaluateAll((all) => all.map((e) => e.getAttribute("data-runtime"))),
+  );
+  expect(states.size).toBeGreaterThan(3);
+  for (const state of states) {
+    const row = rows
+      .filter({ has: page.locator(`[data-runtime="${state}"]`) })
+      .first();
+    await row.locator("button.row").click();
+    await expect(row.locator(".support")).toBeVisible();
+    await expect(row.locator(".runtime-summary")).toBeVisible();
+  }
 });
 test("serves the repository list without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
@@ -700,48 +728,53 @@ test("failed released V2 decoder caps the score and exposes both measurements", 
   );
 });
 
-test("untested repositories cannot earn runtime credit in the map, table or export", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const filter = page.getByRole("combobox", { name: "V2 runtime status" });
-  await filter.selectOption("UNTESTED");
-  const count = snapshot.repos.filter(
-    (r) => r.runtime_status === "UNTESTED" && !("no_reader" in r),
-  ).length;
-  await expect(page.locator("#repo-count")).toHaveText(String(count));
-  await expect(page.locator("#rows .runtime-state")).toHaveCount(count);
-  const row = page.locator("#rows button.row").first();
-  await expect(
-    page
-      .locator("#rows .runtime-state")
-      .filter({ hasText: /^V2 not tested · \S/ }),
-  ).toHaveCount(count);
-  await expect(row).toContainText("V2 not tested");
-  await expect(row).toContainText("70/100");
-  await row.click();
-  await expect(page.locator("#rows .runtime-summary")).toContainText(
-    "Source 70/70 · Runtime 0/30",
-  );
-  await page
-    .getByRole("combobox", { name: "Color by" })
-    .selectOption("runtime");
-  await expect(
-    page.locator('#pq-map dl [data-state="UNTESTED"] dd'),
-  ).toHaveText(String(count));
-  const saved = page.waitForEvent("download");
-  await page.locator("#export").click();
-  const data = await readFile(await (await saved).path(), "utf8");
-  expect(data).toContain('"V2 status"');
-  expect(
-    data
-      .split("\r\n")
-      .slice(1)
-      .every((line) => line.includes('"UNTESTED"')),
-  ).toBeTruthy();
-  await page.locator("#reset-repositories").click();
-  await expect(filter).toHaveValue("");
-});
+for (const [state, label] of [
+  ["UNTESTED", "V2 not tested"],
+  ["LIBRARY", "Library cannot read V2"],
+])
+  test(`${state} repositories cannot earn runtime credit in the map, table or export`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const filter = page.getByRole("combobox", { name: "V2 runtime status" });
+    await filter.selectOption(state);
+    const count = snapshot.repos.filter(
+      (r) =>
+        r.runtime_status === "UNTESTED" &&
+        !("no_reader" in r) &&
+        "library_test" in r === (state === "LIBRARY"),
+    ).length;
+    await expect(page.locator("#repo-count")).toHaveText(String(count));
+    await expect(page.locator("#rows .runtime-state")).toHaveCount(count);
+    await expect(
+      page.locator("#rows .runtime-state").filter({ hasText: label }),
+    ).toHaveCount(count);
+    // Every repository can have an answer, so this state can be empty.
+    if (!count) return;
+    const row = page.locator("#rows button.row").first();
+    await row.click();
+    await expect(page.locator("#rows .runtime-summary")).toContainText(
+      "Runtime 0/30",
+    );
+    await page
+      .getByRole("combobox", { name: "Color by" })
+      .selectOption("runtime");
+    await expect(
+      page.locator(`#pq-map dl [data-state="${state}"] dd`),
+    ).toHaveText(String(count));
+    const saved = page.waitForEvent("download");
+    await page.locator("#export").click();
+    const data = await readFile(await (await saved).path(), "utf8");
+    expect(data).toContain('"V2 status"');
+    expect(
+      data
+        .split("\r\n")
+        .slice(1)
+        .every((line) => line.includes(`"${state}"`)),
+    ).toBeTruthy();
+    await page.locator("#reset-repositories").click();
+    await expect(filter).toHaveValue("");
+  });
 
 test("compares the exact 12 KiB boundary with Edgenet and the encoder", async ({
   page,

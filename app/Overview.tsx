@@ -17,6 +17,7 @@ export default function Overview({
   const kind = paper ? "constellation" : "pq";
   const count = (answer: Answer) =>
     rows.filter((r) => r.support?.pq === answer).length;
+  const large = rows.filter((r) => r.support?.kib12 === "YES").length;
   return (
     <div className="hero">
       <div className={styles.intro}>
@@ -43,13 +44,17 @@ export default function Overview({
                 Do Solana projects read V2, the transaction format that carries
                 post-quantum signatures? Of {rows.length} repositories,{" "}
                 {count("YES")} do up to 8 KiB
-                {count("PARTIAL") > 0 && `, ${count("PARTIAL")} do in part`} and{" "}
-                {count("NO")} do not. Another {count("BLOCKED")} have a possible
-                blocker in their source, {count("UNKNOWN")} are unknown and{" "}
-                {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
-                {rows.some((r) => r.support?.kib12 === "YES")
-                  ? ""
-                  : "Nothing we tested works at 12 KiB."}
+                {count("PARTIAL") > 0 &&
+                  `, ${count("PARTIAL")} do in part`} and {count("NO")} do not.
+                Another {count("BLOCKED")} have a possible blocker in their
+                source,{" "}
+                {count("UNKNOWN") > 0 && `${count("UNKNOWN")} are unknown `}
+                and {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
+                {large === 0
+                  ? "Nothing we tested reads 12 KiB."
+                  : large === 1
+                    ? "One reads 12 KiB, a size that Edgenet still refuses."
+                    : `${large} read 12 KiB, a size that Edgenet still refuses.`}
               </>
             )}
           </p>

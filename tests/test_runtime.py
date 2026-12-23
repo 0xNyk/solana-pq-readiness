@@ -112,11 +112,40 @@ class ParserScoreTests(unittest.TestCase):
             self.assertNotIn(repo, runtime.NO_READER)
             self.assertEqual(
                 runtime.runtime_fields(repo, why["commit"]),
-                {"runtime_status": "UNTESTED", "untested_reason": why["reason"]},
+                {
+                    "runtime_status": "UNTESTED",
+                    "untested_reason": why["reason"],
+                    **({"library_test": runtime.libraries()[repo]} if "library" in why else {}),
+                },
             )
             self.assertEqual(
                 runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
             )
+
+    def test_a_library_test_needs_every_fixture_and_never_scores(self):
+        self.assertEqual(
+            set(runtime.libraries()), {r for r, why in runtime.UNSCORED.items() if "library" in why}
+        )
+        for repo in runtime.libraries():
+            status = runtime.runtime_fields(repo, runtime.UNSCORED[repo]["commit"])
+            self.assertEqual(status["runtime_status"], "UNTESTED")
+            self.assertNotIn("runtime_evidence", status)
+        rows = self.results["carriers"]
+        for changed in (rows[1:], [dict(rows[0], result="maybe"), *rows[1:]], [*rows, rows[0]]):
+            with self.assertRaises(ValueError):
+                runtime.collect_libraries({**self.results, "carriers": changed}, self.wires)
+
+    def test_size_results_stay_out_of_the_score_and_must_be_complete(self):
+        proof = runtime.measurements()["solana-foundation/explorer"]
+        self.assertEqual(
+            proof["size_probes"]["exact_at_limit"],
+            {"8192": {"passed": 2, "tested": 2}, "12288": {"passed": 3, "tested": 3}},
+        )
+        self.assertEqual(proof["fixtures"], 4)
+        rows = self.results["sizes"]
+        for changed in (rows[1:], [*rows, rows[0]], [dict(rows[0], sized="a/b"), *rows[1:]]):
+            with self.assertRaises(ValueError):
+                runtime.collect_projects({**self.results, "sizes": changed}, self.wires)
 
     def test_repositories_without_a_reader_keep_the_untested_score(self):
         tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)
@@ -282,7 +311,21 @@ class ParserScoreTests(unittest.TestCase):
         )
         self.assertEqual(fields["source_score"], 100)
         self.assertEqual(fields["score"], 70)
-        self.assertEqual(fields["grade"], "MODERATE")
+        self.assertEqual((fields["grade"], fields["max_score"]), ("MODERATE", 100))
+
+    def test_library_and_no_reader_rows_follow_their_own_limits(self):
+        checks = {name: {"points": 20} for name in range(5)}
+        library = runtime.score_fields("LiteSVM/litesvm", checks)
+        self.assertEqual((library["score"], library["grade"], library["max_score"]), (40, "LIMITED", 100))
+        self.assertEqual(library["runtime_status"], "UNTESTED")
+        nothing = runtime.score_fields("codama-idl/codama", checks)
+        self.assertEqual((nothing["score"], nothing["grade"], nothing["max_score"]), (70, "SOURCE", 70))
+        self.assertEqual(check.average([library, nothing]), 40)
+        self.assertEqual(check.average([nothing]), 70)
+        # A library that reads V2 lifts the limit but earns nothing.
+        read = {"LiteSVM/litesvm": {**runtime.libraries()["LiteSVM/litesvm"], "passed": 4}}
+        with patch.object(runtime, "libraries", return_value=read):
+            self.assertEqual(runtime.score_fields("LiteSVM/litesvm", checks)["score"], 70)
 
     def test_newest_stable_build_must_pass_on_its_own(self):
         versions = [

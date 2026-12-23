@@ -17,6 +17,7 @@ const labels: Record<string, string> = {
   PASSED: "Passed",
   FAILED: "Failed",
   UNTESTED: "Not tested",
+  LIBRARY: "Library failed",
   NO_READER: "No reader",
   BROAD: "Broad",
   MODERATE: "Moderate",
@@ -24,6 +25,7 @@ const labels: Record<string, string> = {
   UNOBSERVED: "Unobserved",
   PARTIAL: "Partial",
   MINIMAL: "Minimal",
+  SOURCE: "Source only",
   PASS: "Pass",
   FAIL: "Fail",
 };
@@ -49,15 +51,16 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   );
   const grades = isCon
     ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
-    : ["BROAD", "MODERATE", "LIMITED", "MINIMAL"];
+    : ["BROAD", "MODERATE", "LIMITED", "MINIMAL", "SOURCE"];
   const legend = runtime
-    ? ["PASSED", "FAILED", "UNTESTED", "NO_READER"]
+    ? ["PASSED", "FAILED", "LIBRARY", "UNTESTED", "NO_READER"]
     : overall
       ? grades
       : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
   const selected = rows[index];
   const value =
-    labels[states[index]] + (overall ? " · " + selected.score + "/100" : "");
+    labels[states[index]] +
+    (overall ? ` · ${selected.score}/${selected.max_score}` : "");
   const description = selected.name + " " + value;
   const last = rows.length - 1;
   const step = (direction: number) =>
@@ -149,7 +152,8 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
                       labels[states[i]] +
                       " · " +
                       row.score +
-                      "/100"
+                      "/" +
+                      row.max_score
                     }
                   />
                 );
@@ -175,7 +179,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
             ))}
           </select>
         </div>
-        <dl className={isCon && overall ? styles.coverage : undefined}>
+        <dl className={overall ? styles.coverage : undefined}>
           {legend.map((state) => (
             <div key={state} data-state={state}>
               <dt>{labels[state]}</dt>

@@ -42,6 +42,7 @@ venv/
 
 # Compatibility builds. Preserve lockfiles, fixtures and measured results.
 /compat/*/target/
+/compat/crates/*/target/
 /compat/*/.src/
 /compat/dotnet/bin/
 /compat/dotnet/obj/

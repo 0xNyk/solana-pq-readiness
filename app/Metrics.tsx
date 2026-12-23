@@ -6,7 +6,11 @@ const {
   avg_score: average,
   total_repos: total,
 } = snapshot;
+const library = snapshot.repos.filter(
+  (r) => "library_test" in r && r.library_test?.passed === 0,
+).length;
 const noReader = snapshot.repos.filter((r) => "no_reader" in r).length;
+const untested = snapshot.runtime_counts.UNTESTED - noReader - library;
 function counts(stat: typeof s.off_curve) {
   return stat.fail_count + " failed · " + stat.partial_count + " partial";
 }
@@ -20,12 +24,15 @@ const metrics = [
       g.MODERATE +
       " moderate · " +
       (g.LIMITED + g.MINIMAL) +
-      " limited or minimal",
+      " limited or minimal · " +
+      g.SOURCE +
+      " source checks only",
     bars: {
       mint: (g.BROAD / total) * 100,
       gold: (g.MODERATE / total) * 100,
       orange: (g.LIMITED / total) * 100,
       muted: (g.MINIMAL / total) * 100,
+      soft: (g.SOURCE / total) * 100,
     },
     path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
   },
@@ -38,14 +45,16 @@ const metrics = [
       </>
     ),
     sub:
+      "Over the " +
+      (total - g.SOURCE) +
+      " with something to test: " +
       snapshot.runtime_counts.PASSED +
       " V2 passed · " +
       snapshot.runtime_counts.FAILED +
       " failed · " +
-      noReader +
-      " no reader · " +
-      (snapshot.runtime_counts.UNTESTED - noReader) +
-      " not tested" +
+      library +
+      " library failed" +
+      (untested ? " · " + untested + " not tested" : "") +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
         : ""),

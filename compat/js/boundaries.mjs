@@ -1,5 +1,6 @@
 // Offline only. Synthetic lifetime and disposable signers, no wallet or RPC.
 import { postQuantum } from "../../replay/edgenet.mjs";
+import { readFileSync } from "node:fs";
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa";
 
 // Public test inputs make all SDKs see identical signatures across reruns.
@@ -58,3 +59,16 @@ export const boundaries = [8191, 8192, 8193, 12287, 12288, 12289].flatMap(
       wire: wire(bytes, signers),
     })),
 );
+
+// Probes outside this folder read these files instead of signing again. They must match byte for byte.
+const saved = JSON.parse(
+  readFileSync(new URL("../sizes.json", import.meta.url), "utf8"),
+);
+const expected = boundaries
+  .filter(({ bytes }) => bytes === 8192 || bytes === 12288)
+  .map(({ wire, ...rest }) => ({
+    ...rest,
+    wire: Buffer.from(wire).toString("base64"),
+  }));
+if (JSON.stringify(saved) !== JSON.stringify(expected))
+  throw new Error("compat/sizes.json differs from the generated transactions");
