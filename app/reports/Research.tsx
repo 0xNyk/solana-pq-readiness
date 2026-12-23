@@ -509,9 +509,9 @@ export default function Research() {
             <p className="sim-sub">
               On December 17 the Solana Foundation moved its targets for
               post-quantum signatures and finality to February 2027. These are
-              targets. SIMD-0759 is merged but not active on mainnet, SIMD-0772
-              is still under review, and no accepted proposal covers 12 KB
-              transactions.
+              targets. The proposals for both, SIMD-0759 and SIMD-0772, are now
+              merged, SIMD-0772 on December 23. Neither is active on mainnet,
+              and no accepted proposal covers 12 KB transactions.
             </p>
           </div>
           <a
