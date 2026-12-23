@@ -12,7 +12,7 @@ export async function GET(
   const repo = findReport(await context.params);
   return shareCard(repo.name, auditLabel, [
     [repo.score + "/100", "Readiness score"],
-    [repo.grade, "Source coverage"],
+    [repo.grade, "Readiness grade"],
     [repo.short_sha, "Commit"],
   ]);
 }

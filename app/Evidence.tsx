@@ -26,8 +26,8 @@ function ReceiptNote({ repo }: { repo: Repository }) {
   return (
     <div className="receipt-callout">
       <p>
-        The static scan scored {repo.score}/100 at <code>{repo.short_sha}</code>
-        . {receipt.summary}
+        The static scan scored {repo.source_score ?? repo.score}/100 at{" "}
+        <code>{repo.short_sha}</code>. {receipt.summary}
       </p>
       <p className="receipt-callout-links">
         {receipt.links.map((link) => (
@@ -75,6 +75,41 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
+      {repo.v2_failure && (
+        <div className="receipt-callout">
+          <p>
+            <strong>V2 read failed · {repo.score}/100 overall</strong>
+          </p>
+          <p>
+            {["Firedancer", "Ledger Solana app"].includes(
+              repo.v2_failure.package,
+            ) && <>This test used a parser built from pinned source. </>}
+            On {repo.v2_failure.tested_at.slice(0, 10)},{" "}
+            {repo.v2_failure.package} ({repo.v2_failure.versions.join(", ")})
+            read 0 of {repo.v2_failure.fixtures} valid V2 fixtures.{" "}
+            {repo.v2_failure.decoder && (
+              <>
+                The test used the SDK’s installed {repo.v2_failure.decoder}{" "}
+                decoder.{" "}
+              </>
+            )}
+            The source checks earned {repo.source_score}/100 at{" "}
+            <code>{repo.short_sha}</code>. The parser test caps the overall
+            score at 40.
+          </p>
+          <p>
+            <a
+              href={
+                repo.v2_failure.package === "@solflare-wallet/sdk"
+                  ? "/transactions/#code-matrix"
+                  : "/transactions/#sdk-tests"
+              }
+            >
+              See compatibility tests
+            </a>
+          </p>
+        </div>
+      )}
       {repo.source_check && (
         <details className="check-summary" style={{ overflowWrap: "anywhere" }}>
           <summary>Reproduce the source check</summary>

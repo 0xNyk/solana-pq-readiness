@@ -28,7 +28,7 @@ const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 
 export async function generate() {
   const t0 = performance.now();
-  const wallet = ReferencePqWallet.create({ name: "Vardek Browser PQ Wallet" });
+  const wallet = ReferencePqWallet.create({ name: "SolPQ Browser Wallet" });
   const { accounts } = await wallet.features[StandardConnect].connect();
   const elapsed = performance.now() - t0;
 

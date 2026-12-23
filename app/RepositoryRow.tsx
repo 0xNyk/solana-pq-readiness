@@ -25,6 +25,8 @@ function matchesRow(data: Repository, row: Summary) {
     data.category === row.category &&
     data.language === row.language &&
     data.score === row.score &&
+    data.source_score === row.source_score &&
+    JSON.stringify(data.v2_failure) === JSON.stringify(row.v2_failure) &&
     data.grade === row.grade &&
     typeof data.stars === "number" &&
     typeof data.files_scanned === "number" &&
@@ -143,6 +145,9 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span>
               {row.name}
               <small>{row.repo}</small>
+              {row.v2_failure && (
+                <small style={{ color: "var(--red)" }}>V2 read failed</small>
+              )}
             </span>
           </span>
           {checksFor(row.kind).map(({ key, label }, i) => (

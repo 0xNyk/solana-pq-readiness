@@ -73,21 +73,25 @@ export default function Methodology({
         ) : (
           <p>
             Each pass earns 20 points, a partial earns 10, and a failure earns
-            0. The total score is out of 100. Evidence links point to the
-            audited commit. Checks for missing dependencies may have no source
-            line to cite. Coverage is broad at 80-100 points, moderate at 50-79,
-            limited at 25-49 and minimal below 25. A pass can mean the scanner
-            found nothing to flag. For example, a pass on transaction size means
-            it found no hardcoded 1,232 B limit. It does not prove that larger
-            transactions work. The SDK check only shows which library a
-            repository uses. For results from running the code, see{" "}
-            <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
-            covers public repositories, so the Phantom and Backpack wallet apps
-            are not scored. The scanner reads TypeScript, JavaScript, Rust and
-            C. Libraries in Go, Python, C#, Java and Kotlin are in the SDK tests
-            instead. In repositories that cover many chains, we scan only the
-            Solana folders. A few size limits that belong to the legacy format
-            were checked by hand and do not count.
+            0. If every tested build of a mapped parser failed to read every
+            valid V2 fixture, we cap its score at 40, the highest ten-point
+            score below moderate. We use stable packages and the Firedancer and
+            Ledger parsers built from pinned source. We exclude experimental
+            builds. Untested repositories keep their source score. Evidence
+            links point to the audited commit. Checks for missing dependencies
+            may have no source line to cite. Readiness is broad at 80-100
+            points, moderate at 50-79, limited at 25-49 and minimal below 25. A
+            pass can mean the scanner found nothing to flag. For example, a pass
+            on transaction size means it found no hardcoded 1,232 B limit. It
+            does not prove that larger transactions work. The SDK check only
+            shows which library a repository uses. For results from running the
+            code, see <a href="/transactions/#sdk-tests">the SDK tests</a>. The
+            index covers public repositories, so the Phantom and Backpack wallet
+            apps are not scored. The scanner reads TypeScript, JavaScript, Rust
+            and C. Libraries in Go, Python, C#, Java and Kotlin are in the SDK
+            tests instead. In repositories that cover many chains, we scan only
+            the Solana folders. A few size limits that belong to the legacy
+            format were checked by hand and do not count.
           </p>
         )}
         <p>

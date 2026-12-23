@@ -66,8 +66,7 @@ class ReceiptCopyTest(unittest.TestCase):
             "008d6ffe",
             "96.6 us",
             "late-proof-across-rotation",
-            "QAVVI_FIXTURES_DIR",
-            "f9087295",
+            "Round 3 Falcon",
             "simd-0772-verifier",
         ):
             self.assertIn(snippet, text, snippet)
@@ -81,7 +80,6 @@ class ReceiptCopyTest(unittest.TestCase):
             "13/13 tests",
             "008d6ffe",
             "late-proof-across-rotation",
-            "QAVVI_FIXTURES_DIR",
             "fips204 v0.4.6",
         ):
             self.assertIn(snippet, text, snippet)

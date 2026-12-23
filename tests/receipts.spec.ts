@@ -85,10 +85,12 @@ test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {
   ).toHaveAttribute("href", "/research/#jito-bundle-receipt");
 
   await page.goto("/repositories/firedancer-io/firedancer/");
-  await expect(page.locator(".receipt-callout")).toContainText(
-    scan("firedancer-io/firedancer").short_sha,
-  );
-  await expect(page.locator(".receipt-callout")).toContainText("f37f01eb");
+  await expect(
+    page.locator(".receipt-callout").filter({ hasText: "Dec 22 QUIC" }),
+  ).toContainText(scan("firedancer-io/firedancer").short_sha);
+  await expect(
+    page.locator(".receipt-callout").filter({ hasText: "Dec 22 QUIC" }),
+  ).toContainText("f37f01eb");
 
   await page.goto("/repositories/squads-protocol/v4/");
   await expect(page.locator(".receipt-callout")).toContainText("150,000");

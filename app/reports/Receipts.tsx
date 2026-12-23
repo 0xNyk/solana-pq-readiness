@@ -72,8 +72,8 @@ export default function Receipts() {
               marked modeled. <strong>Source</strong> rows are line-pinned reads
               of the named commit. <strong>Exact</strong> rows are arithmetic on
               those measurements. The SIMD-0772 verifier receipt records a Rust
-              test suite and 3-way interop run. Repository scores on this index
-              are unchanged static scans.
+              test suite and 3-way interop run. These research results do not
+              affect repository scores.
             </p>
           </div>
         </div>
@@ -124,8 +124,8 @@ export default function Receipts() {
             </h3>
             <p className="qd-note">
               <Kind kind="measured" /> <strong>13/13</strong> tests passing at{" "}
-              <code>008d6ffe</code>. 0 divergences across 7 qavvi cases. About
-              96.6 us/verify.
+              <code>008d6ffe</code>. 0 divergences across 7 interoperability
+              cases. About 96.6 us/verify.
             </p>
           </div>
         </div>
@@ -353,8 +353,8 @@ export default function Receipts() {
               Falcon-512 Differential Fuzzing and NIST FN-DSA
             </h2>
             <p className="sim-sub">
-              Blueshift / Squads verification versus PQClean, and versus
-              NIST&apos;s post-Sep-28 fixed-point FN-DSA. The{" "}
+              Blueshift / Squads verification versus PQClean, and versus the
+              experimental fixed-point FN-DSA implementation. The{" "}
               <a href="/repositories/squads-protocol/v4/">Squads v4</a> score is
               a separate static scan. Closed Firedancer PR #9446 is not on
               Firedancer main.
@@ -427,13 +427,15 @@ export default function Receipts() {
               </tr>
               <tr>
                 <td>
-                  <strong>NIST fixed-point FN-DSA</strong>
+                  <strong>Experimental fixed-point FN-DSA</strong>
                 </td>
                 <td>
                   <Kind kind="measured" />
                 </td>
                 <td>
-                  100% wire-incompatible (0/100) with{" "}
+                  100% wire-incompatible in this sample (0/100). The formats
+                  differ by design between Round 3 Falcon and the experimental
+                  FN-DSA implementation targeting FIPS 206,{" "}
                   <code>pornin/c-fn-dsa-fx32.64</code> <code>10e9c031</code>{" "}
                   (BUFF, domain separation, <code>B_INF = 840</code>).
                 </td>
@@ -500,10 +502,11 @@ export default function Receipts() {
               <a href="/repositories/firedancer-io/firedancer/">
                 Firedancer Validator
               </a>{" "}
-              score is the static scan of <code>{firedancer.short_sha}</code>.
-              This receipt pins <code>f37f01eb</code>. Shred counts are exact
-              geometry. WAN handshake delay and 2-hop Rotor propagation latency
-              are modeled. Reed-Solomon CPU times are measured means.
+              score combines the source scan at{" "}
+              <code>{firedancer.short_sha}</code> with the separate V2 parser
+              test. This receipt pins <code>f37f01eb</code>. Shred counts are
+              exact geometry. WAN handshake delay and 2-hop Rotor propagation
+              latency are modeled. Reed-Solomon CPU times are measured means.
             </p>
           </div>
           <Links
@@ -915,17 +918,8 @@ export default function Receipts() {
               >
                 SIMD-0772
               </a>
-              . The crate depends on <code>fips204</code> v0.4.6. qavvi&apos;s
-              7-fixture vector set from{" "}
-              <a
-                href="https://github.com/qavvi/qavvi-agent-kit/commit/f90872956d7c8968acb36af8ce23d6f4069e48a4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                qavvi/qavvi-agent-kit@f9087295
-              </a>{" "}
-              (MIT) is vendored under <code>tests/fixtures/qavvi/</code>. This
-              receipt does not change repository scores.
+              . The crate depends on <code>fips204</code> v0.4.6. This receipt
+              does not change repository scores.
             </p>
           </div>
           <Links
@@ -949,7 +943,7 @@ export default function Receipts() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Test suite</span>
             <strong className="replay-kpi-val is-mint">13/13</strong>
-            <small>11 conformance, 2 qavvi interop. Debug and release</small>
+            <small>11 conformance, 2 interop. Debug and release</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">3-way divergences</span>
@@ -957,7 +951,7 @@ export default function Receipts() {
             <small>Noble, OpenSSL, and Rust fips204</small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">qavvi fixture replay</span>
+            <span className="replay-kpi-label">Fixture replay</span>
             <strong className="replay-kpi-val is-mint">7 cases</strong>
             <small>10 steps, 30 raw QUIC datagrams, 9 ML-DSA-44 verifies</small>
           </div>
@@ -1006,8 +1000,8 @@ export default function Receipts() {
                 </td>
                 <td>
                   13/13 tests passing: 11 in <code>tests/conformance.rs</code>{" "}
-                  and 2 in <code>tests/qavvi_interop.rs</code>, in both debug
-                  and release. GitHub Actions CI run{" "}
+                  and 2 interoperability tests, in both debug and release.
+                  GitHub Actions CI run{" "}
                   <a
                     href="https://github.com/0xNyk/simd-0772-verifier/actions/runs/50950464057"
                     target="_blank"
@@ -1020,7 +1014,7 @@ export default function Receipts() {
               </tr>
               <tr>
                 <td>
-                  <strong>qavvi 3-way interop</strong>
+                  <strong>Three-way interoperability</strong>
                 </td>
                 <td>
                   <Kind kind="measured" />
@@ -1031,21 +1025,6 @@ export default function Receipts() {
                   confirms 3-way interop across Noble, OpenSSL, and Rust{" "}
                   <code>fips204</code>, including{" "}
                   <code>late-proof-across-rotation</code>.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Vendored fixtures</strong>
-                </td>
-                <td>
-                  <Kind kind="source" />
-                </td>
-                <td>
-                  qavvi&apos;s 7-fixture vector set from{" "}
-                  <code>qavvi/qavvi-agent-kit</code> at <code>f9087295</code>{" "}
-                  (MIT) is vendored under <code>tests/fixtures/qavvi/</code>.
-                  The interop suite also supports{" "}
-                  <code>QAVVI_FIXTURES_DIR</code>.
                 </td>
               </tr>
               <tr>
@@ -1079,15 +1058,7 @@ export default function Receipts() {
           >
             0xNyk/simd-0772-verifier
           </a>{" "}
-          at <code>008d6ffe</code>. Fixture source{" "}
-          <a
-            href="https://github.com/qavvi/qavvi-agent-kit"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            qavvi/qavvi-agent-kit
-          </a>{" "}
-          at <code>f9087295</code>. Related proposal{" "}
+          at <code>008d6ffe</code>. Related proposal{" "}
           <a
             href="https://github.com/solana-foundation/solana-improvement-documents/pull/772"
             target="_blank"

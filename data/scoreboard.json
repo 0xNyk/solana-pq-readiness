@@ -3,11 +3,11 @@
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 101,
-  "avg_score": 74.0,
+  "avg_score": 70.4,
   "grade_counts": {
-    "BROAD": 60,
-    "MODERATE": 24,
-    "LIMITED": 14,
+    "BROAD": 53,
+    "MODERATE": 22,
+    "LIMITED": 23,
     "MINIMAL": 3
   },
   "check_stats": {
@@ -935,85 +935,6 @@
         "files": 164,
         "manifests": 1,
         "sha256": "42b531763d3ef4a27f198f97b0e821c4a1f3793683aec3fdbb65fe9e9d1504d6"
-      }
-    },
-    {
-      "name": "Solflare Wallet SDK",
-      "repo": "solflare-wallet/solflare-sdk",
-      "url": "https://github.com/solflare-wallet/solflare-sdk",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 10,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
-      "short_sha": "2a334874",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 8,
-      "score": 100,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 8,
-        "manifests": 1,
-        "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
       }
     },
     {
@@ -3556,111 +3477,6 @@
       }
     },
     {
-      "name": "Solana Web3.js",
-      "repo": "solana-foundation/solana-web3.js",
-      "url": "https://github.com/solana-foundation/solana-web3.js",
-      "category": "Core SDKs & Frameworks",
-      "stars": 2780,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "da86db1a8b152700a8b917b8fb0021504575fef7",
-      "short_sha": "da86db1a",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 92,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Only the legacy Transaction class applies the 1,232-byte limit, which is correct for that format.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "packages/web3.js/src/connection.ts",
-              "line": 3970,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/connection.ts#L3970",
-              "snippet": "assert(decodedSignature.length === 64, 'signature has invalid length');"
-            },
-            {
-              "file": "packages/web3.js/src/kit-adapters/signing.ts",
-              "line": 13,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/kit-adapters/signing.ts#L13",
-              "snippet": "import {SIGNATURE_LENGTH_IN_BYTES} from '../transaction/constants';"
-            },
-            {
-              "file": "packages/web3.js/src/kit-adapters/signing.ts",
-              "line": 92,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/kit-adapters/signing.ts#L92",
-              "snippet": "signature.byteLength === SIGNATURE_LENGTH_IN_BYTES,"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "packages/web3.js/src/connection.ts",
-              "line": 182,
-              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/connection.ts#L182",
-              "snippet": "type V1TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 2,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 92,
-        "manifests": 5,
-        "sha256": "a6354c9c297b3ba455fc678ee77ffbdc8852269f6e59bc51ffaf3ce6b05bfeb0"
-      }
-    },
-    {
       "name": "Solana Wallet Adapter",
       "repo": "anza-xyz/wallet-adapter",
       "url": "https://github.com/anza-xyz/wallet-adapter",
@@ -3877,117 +3693,6 @@
         "files": 1136,
         "manifests": 191,
         "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
-      }
-    },
-    {
-      "name": "Firedancer Validator",
-      "repo": "firedancer-io/firedancer",
-      "url": "https://github.com/firedancer-io/firedancer",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 1584,
-      "language": "C",
-      "default_branch": "main",
-      "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
-      "short_sha": "50dbd2ea",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 1553,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "src/ballet/txn/fd_txn.h",
-              "line": 146,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn.h#L146",
-              "snippet": "#define FD_TXN_MTU_V0 (1232UL)"
-            },
-            {
-              "file": "src/ballet/txn/fd_txn_build.c",
-              "line": 288,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn_build.c#L288",
-              "snippet": "uchar out_[ FD_TXN_MTU_V0 ] ) {"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
-          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
-          "evidence": [
-            {
-              "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
-              "line": 207,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
-              "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
-            },
-            {
-              "file": "src/ballet/ed25519/crc/fd_ed25519_verify.c",
-              "line": 16,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_verify.c#L16",
-              "snippet": "fd_ed25519_verify( uchar const msg[], /* msg_sz */"
-            },
-            {
-              "file": "src/ballet/ed25519/crc/fd_ed25519_verify.c",
-              "line": 175,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_verify.c#L175",
-              "snippet": "if( FD_UNLIKELY( n==1UL ) ) { results[0] = fd_ed25519_verify( msgs[0], msg_szs[0], sigs[0], p..."
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "No @solana/kit or ML-DSA dependency detected yet.",
-          "fix": "Adopt @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 1553,
-        "manifests": 1,
-        "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
       }
     },
     {
@@ -4223,205 +3928,6 @@
         "files": 1196,
         "manifests": 199,
         "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
-      }
-    },
-    {
-      "name": "Solders Python SDK",
-      "repo": "kevinheavey/solders",
-      "url": "https://github.com/kevinheavey/solders",
-      "category": "Core SDKs & Frameworks",
-      "stars": 454,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
-      "short_sha": "d16a99f1",
-      "pushed_at": "2026-10-26",
-      "files_scanned": 74,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "crates/signature/src/lib.rs",
-              "line": 6,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/signature/src/lib.rs#L6",
-              "snippet": "use solana_signature::{ParseSignatureError, Signature as SignatureOriginal, SIGNATURE_BYTES};"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "crates/message/src/lib.rs",
-              "line": 21,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/message/src/lib.rs#L21",
-              "snippet": "Message as MessageV1Original, TransactionConfig as TransactionConfigOriginal,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 2,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/Cargo.toml#L2",
-              "snippet": "[package]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 2,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "review_note": "Our tests confirm that Solders reads V1 and refuses V2.",
-      "source_check": {
-        "files": 74,
-        "manifests": 55,
-        "sha256": "4925d19e72c653765b7324f6dcfd20b57e9db0ce0423cd1a475285ffead6e8e6"
-      }
-    },
-    {
-      "name": "Gill SDK",
-      "repo": "gillsdk/gill",
-      "url": "https://github.com/gillsdk/gill",
-      "category": "Core SDKs & Frameworks",
-      "stars": 414,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
-      "short_sha": "b17bcf58",
-      "pushed_at": "2026-12-11",
-      "files_scanned": 175,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "packages/gill/src/core/create-transaction.ts",
-              "line": 116,
-              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/create-transaction.ts#L116",
-              "snippet": "getSetComputeUnitLimitInstruction({ units: Number(computeUnitLimit) }),"
-            },
-            {
-              "file": "packages/gill/src/core/create-transaction.ts",
-              "line": 124,
-              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/create-transaction.ts#L124",
-              "snippet": "getSetComputeUnitPriceInstruction({ microLamports: Number(computeUnitPrice) }),"
-            },
-            {
-              "file": "packages/gill/src/core/prepare-transaction.ts",
-              "line": 84,
-              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/prepare-transaction.ts#L84",
-              "snippet": "const ix = getSetComputeUnitLimitInstruction({"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 3,
-        "optionalBudget": 2,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 175,
-        "manifests": 10,
-        "sha256": "fefbb256144a0fd018c6ee72044e04cda3fea5b242f0ab03864352021556228e"
       }
     },
     {
@@ -4828,223 +4334,6 @@
         "files": 252,
         "manifests": 17,
         "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
-      }
-    },
-    {
-      "name": "Anza Solana SDK",
-      "repo": "anza-xyz/solana-sdk",
-      "url": "https://github.com/anza-xyz/solana-sdk",
-      "category": "Core SDKs & Frameworks",
-      "stars": 270,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "05d5c16dd241989e4b4b273e4658a971da23b680",
-      "short_sha": "05d5c16d",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 309,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Only the JavaScript bindings for legacy transactions apply the 1,232-byte limit, which is correct for that format.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "address/src/lib.rs",
-              "line": 295,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/address/src/lib.rs#L295",
-              "snippet": "solana_ed25519::edwards::CompressedEdwardsY::from_slice(self.as_ref())"
-            },
-            {
-              "file": "bls-signatures/src/secret_key.rs",
-              "line": 19,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/bls-signatures/src/secret_key.rs#L19",
-              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
-            },
-            {
-              "file": "curve25519/src/edwards.rs",
-              "line": 19,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/curve25519/src/edwards.rs#L19",
-              "snippet": "solana_ed25519::{"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "message/src/versions/v1/message.rs",
-              "line": 59,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/message/src/versions/v1/message.rs#L59",
-              "snippet": "v1::{MessageError, TransactionConfig, TransactionConfigMask},"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 309,
-        "manifests": 118,
-        "sha256": "2ca788fff579b3b78fdf3fb4f1dc72d77930f9557c55155e7a59d998eda571fe"
-      }
-    },
-    {
-      "name": "Metaplex Umi",
-      "repo": "metaplex-foundation/umi",
-      "url": "https://github.com/metaplex-foundation/umi",
-      "category": "Core SDKs & Frameworks",
-      "stars": 243,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "f442dabbe69d5e43cdb0e61e9703268b6ec227fe",
-      "short_sha": "f442dabb",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 211,
-      "score": 80,
-      "grade": "BROAD",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
-          "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
-          "evidence": [
-            {
-              "file": "packages/umi/src/TransactionBuilder.ts",
-              "line": 457,
-              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi/src/TransactionBuilder.ts#L457",
-              "snippet": "version === 1 ? TRANSACTION_V1_SIZE_LIMIT : TRANSACTION_SIZE_LIMIT;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts",
-              "line": 15,
-              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts#L15",
-              "snippet": "import { ed25519 } from '@noble/curves/ed25519';"
-            },
-            {
-              "file": "packages/umi-web3js-adapters/src/Transaction.ts",
-              "line": 8,
-              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-web3js-adapters/src/Transaction.ts#L8",
-              "snippet": "SIGNATURE_LENGTH_IN_BYTES,"
-            },
-            {
-              "file": "packages/umi-web3js-adapters/src/Transaction.ts",
-              "line": 71,
-              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-web3js-adapters/src/Transaction.ts#L71",
-              "snippet": "signatures.push(signature ?? new Uint8Array(SIGNATURE_LENGTH_IN_BYTES));"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": true,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 211,
-        "manifests": 31,
-        "sha256": "5230ace9e144d1ca31ed98e3b6d617f869de5e33b804aa78fd5b71f5ff67ae5b"
       }
     },
     {
@@ -6000,124 +5289,6 @@
       }
     },
     {
-      "name": "Anza Kit (@solana/kit)",
-      "repo": "anza-xyz/kit",
-      "url": "https://github.com/anza-xyz/kit",
-      "category": "Core SDKs & Frameworks",
-      "stars": 708,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
-      "short_sha": "eebc6088",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 880,
-      "score": 70,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
-          "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
-          "evidence": [
-            {
-              "file": "packages/transactions/src/transaction-size.ts",
-              "line": 63,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size.ts#L63",
-              "snippet": "return isVersionOne ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
-            },
-            {
-              "file": "packages/transactions/src/transaction-size-limits.ts",
-              "line": 29,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size-limits.ts#L29",
-              "snippet": "export const V1_TRANSACTION_SIZE_LIMIT = 4096;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "packages/keys/src/signatures.ts",
-              "line": 176,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/keys/src/signatures.ts#L176",
-              "snippet": "return putativeSignatureBytes.byteLength === 64;"
-            },
-            {
-              "file": "packages/assertions/src/subtle-crypto.ts",
-              "line": 23,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/assertions/src/subtle-crypto.ts#L23",
-              "snippet": ".generateKey('Ed25519', /* extractable */ false, ['sign', 'verify'])"
-            },
-            {
-              "file": "packages/webcrypto-ed25519-polyfill/src/secrets.ts",
-              "line": 16,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/webcrypto-ed25519-polyfill/src/secrets.ts#L16",
-              "snippet": "import { getPublicKeyAsync, Point, signAsync, utils, verifyAsync } from '@noble/ed25519';"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "packages/transaction-introspection/src/decode-rpc-transaction.ts",
-              "line": 23,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transaction-introspection/src/decode-rpc-transaction.ts#L23",
-              "snippet": "V1TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": false,
-        "v1Only": true,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 4,
-        "optionalBudget": 2,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 880,
-        "manifests": 60,
-        "sha256": "0547f25a96f21c209842b51f8cd1e91d6a330749a8f70d0aa32c81165e7a63ee"
-      }
-    },
-    {
       "name": "Carbon Indexer",
       "repo": "sevenlabs-hq/carbon",
       "url": "https://github.com/sevenlabs-hq/carbon",
@@ -7033,111 +6204,6 @@
         "files": 91,
         "manifests": 4,
         "sha256": "0592c0058f503d2b5d4fed8d84adc7e60aa099106d90d5bfe794666b4cd2fdca"
-      }
-    },
-    {
-      "name": "Ledger Solana App",
-      "repo": "LedgerHQ/app-solana",
-      "url": "https://github.com/LedgerHQ/app-solana",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 48,
-      "language": "C",
-      "default_branch": "master",
-      "head_sha": "b53591062dca08c5440f59d978da44f69291a982",
-      "short_sha": "b5359106",
-      "pushed_at": "2026-12-07",
-      "files_scanned": 195,
-      "score": 70,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "libsol/include/sol/printer.h",
-              "line": 12,
-              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/libsol/include/sol/printer.h#L12",
-              "snippet": "#define SIGNATURE_LENGTH 64"
-            },
-            {
-              "file": "src/ed25519_helpers.c",
-              "line": 13,
-              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/src/ed25519_helpers.c#L13",
-              "snippet": "result = cx_ecpoint_alloc(&point, CX_CURVE_Ed25519);"
-            },
-            {
-              "file": "src/utils.c",
-              "line": 20,
-              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/src/utils.c#L20",
-              "snippet": "CX_CURVE_Ed25519,"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "tools/apdu_generator/Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/tools/apdu_generator/Cargo.toml#L1",
-              "snippet": "[package]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 195,
-        "manifests": 1,
-        "sha256": "7dcddae9b1c18d181c862e0dde5777317066da223ab393eb487c0a3dc61a2e36"
       }
     },
     {
@@ -8486,6 +7552,368 @@
       }
     },
     {
+      "name": "Solana Web3.js",
+      "repo": "solana-foundation/solana-web3.js",
+      "url": "https://github.com/solana-foundation/solana-web3.js",
+      "category": "Core SDKs & Frameworks",
+      "stars": 2780,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "da86db1a8b152700a8b917b8fb0021504575fef7",
+      "short_sha": "da86db1a",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 92,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Only the legacy Transaction class applies the 1,232-byte limit, which is correct for that format.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/web3.js/src/connection.ts",
+              "line": 3970,
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/connection.ts#L3970",
+              "snippet": "assert(decodedSignature.length === 64, 'signature has invalid length');"
+            },
+            {
+              "file": "packages/web3.js/src/kit-adapters/signing.ts",
+              "line": 13,
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/kit-adapters/signing.ts#L13",
+              "snippet": "import {SIGNATURE_LENGTH_IN_BYTES} from '../transaction/constants';"
+            },
+            {
+              "file": "packages/web3.js/src/kit-adapters/signing.ts",
+              "line": 92,
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/kit-adapters/signing.ts#L92",
+              "snippet": "signature.byteLength === SIGNATURE_LENGTH_IN_BYTES,"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "packages/web3.js/src/connection.ts",
+              "line": 182,
+              "url": "https://github.com/solana-foundation/solana-web3.js/blob/da86db1a8b152700a8b917b8fb0021504575fef7/packages/web3.js/src/connection.ts#L182",
+              "snippet": "type V1TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 92,
+        "manifests": 5,
+        "sha256": "a6354c9c297b3ba455fc678ee77ffbdc8852269f6e59bc51ffaf3ce6b05bfeb0"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "@solana/web3.js",
+        "versions": [
+          "1.99.0",
+          "3.2.1"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
+      "name": "Firedancer Validator",
+      "repo": "firedancer-io/firedancer",
+      "url": "https://github.com/firedancer-io/firedancer",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 1584,
+      "language": "C",
+      "default_branch": "main",
+      "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
+      "short_sha": "50dbd2ea",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 1553,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "src/ballet/txn/fd_txn.h",
+              "line": 146,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn.h#L146",
+              "snippet": "#define FD_TXN_MTU_V0 (1232UL)"
+            },
+            {
+              "file": "src/ballet/txn/fd_txn_build.c",
+              "line": 288,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn_build.c#L288",
+              "snippet": "uchar out_[ FD_TXN_MTU_V0 ] ) {"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+          "evidence": [
+            {
+              "file": "src/ballet/ed25519/crc/fd_ed25519_cache.c",
+              "line": 207,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_cache.c#L207",
+              "snippet": "int code = fd_ed25519_verify( msg, msg_sz, sig, public_key, sha );"
+            },
+            {
+              "file": "src/ballet/ed25519/crc/fd_ed25519_verify.c",
+              "line": 16,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_verify.c#L16",
+              "snippet": "fd_ed25519_verify( uchar const msg[], /* msg_sz */"
+            },
+            {
+              "file": "src/ballet/ed25519/crc/fd_ed25519_verify.c",
+              "line": 175,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/ed25519/crc/fd_ed25519_verify.c#L175",
+              "snippet": "if( FD_UNLIKELY( n==1UL ) ) { results[0] = fd_ed25519_verify( msgs[0], msg_szs[0], sigs[0], p..."
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "No @solana/kit or ML-DSA dependency detected yet.",
+          "fix": "Adopt @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 1553,
+        "manifests": 1,
+        "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "Firedancer",
+        "versions": [
+          "26.12.1"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
+      "name": "Anza Kit (@solana/kit)",
+      "repo": "anza-xyz/kit",
+      "url": "https://github.com/anza-xyz/kit",
+      "category": "Core SDKs & Frameworks",
+      "stars": 708,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
+      "short_sha": "eebc6088",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 880,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
+          "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
+          "evidence": [
+            {
+              "file": "packages/transactions/src/transaction-size.ts",
+              "line": 63,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size.ts#L63",
+              "snippet": "return isVersionOne ? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
+            },
+            {
+              "file": "packages/transactions/src/transaction-size-limits.ts",
+              "line": 29,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/transaction-size-limits.ts#L29",
+              "snippet": "export const V1_TRANSACTION_SIZE_LIMIT = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/keys/src/signatures.ts",
+              "line": 176,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/keys/src/signatures.ts#L176",
+              "snippet": "return putativeSignatureBytes.byteLength === 64;"
+            },
+            {
+              "file": "packages/assertions/src/subtle-crypto.ts",
+              "line": 23,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/assertions/src/subtle-crypto.ts#L23",
+              "snippet": ".generateKey('Ed25519', /* extractable */ false, ['sign', 'verify'])"
+            },
+            {
+              "file": "packages/webcrypto-ed25519-polyfill/src/secrets.ts",
+              "line": 16,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/webcrypto-ed25519-polyfill/src/secrets.ts#L16",
+              "snippet": "import { getPublicKeyAsync, Point, signAsync, utils, verifyAsync } from '@noble/ed25519';"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "packages/transaction-introspection/src/decode-rpc-transaction.ts",
+              "line": 23,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transaction-introspection/src/decode-rpc-transaction.ts#L23",
+              "snippet": "V1TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": true,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 4,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 880,
+        "manifests": 60,
+        "sha256": "0547f25a96f21c209842b51f8cd1e91d6a330749a8f70d0aa32c81165e7a63ee"
+      },
+      "source_score": 70,
+      "v2_failure": {
+        "package": "@solana/kit",
+        "versions": [
+          "8.7.0"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
       "name": "Orca Whirlpools",
       "repo": "orca-so/whirlpools",
       "url": "https://github.com/orca-so/whirlpools",
@@ -8629,6 +8057,344 @@
       }
     },
     {
+      "name": "Solders Python SDK",
+      "repo": "kevinheavey/solders",
+      "url": "https://github.com/kevinheavey/solders",
+      "category": "Core SDKs & Frameworks",
+      "stars": 454,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+      "short_sha": "d16a99f1",
+      "pushed_at": "2026-10-26",
+      "files_scanned": 74,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/signature/src/lib.rs",
+              "line": 6,
+              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/signature/src/lib.rs#L6",
+              "snippet": "use solana_signature::{ParseSignatureError, Signature as SignatureOriginal, SIGNATURE_BYTES};"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "crates/message/src/lib.rs",
+              "line": 21,
+              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/message/src/lib.rs#L21",
+              "snippet": "Message as MessageV1Original, TransactionConfig as TransactionConfigOriginal,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 2,
+              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/Cargo.toml#L2",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "review_note": "Our tests confirm that Solders reads V1 and refuses V2.",
+      "source_check": {
+        "files": 74,
+        "manifests": 55,
+        "sha256": "4925d19e72c653765b7324f6dcfd20b57e9db0ce0423cd1a475285ffead6e8e6"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "solders",
+        "versions": [
+          "0.29.0"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
+      "name": "Gill SDK",
+      "repo": "gillsdk/gill",
+      "url": "https://github.com/gillsdk/gill",
+      "category": "Core SDKs & Frameworks",
+      "stars": 414,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+      "short_sha": "b17bcf58",
+      "pushed_at": "2026-12-11",
+      "files_scanned": 175,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "packages/gill/src/core/create-transaction.ts",
+              "line": 116,
+              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/create-transaction.ts#L116",
+              "snippet": "getSetComputeUnitLimitInstruction({ units: Number(computeUnitLimit) }),"
+            },
+            {
+              "file": "packages/gill/src/core/create-transaction.ts",
+              "line": 124,
+              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/create-transaction.ts#L124",
+              "snippet": "getSetComputeUnitPriceInstruction({ microLamports: Number(computeUnitPrice) }),"
+            },
+            {
+              "file": "packages/gill/src/core/prepare-transaction.ts",
+              "line": 84,
+              "url": "https://github.com/gillsdk/gill/blob/b17bcf581a20dcfb2a7f2c3aa0efa0281542609d/packages/gill/src/core/prepare-transaction.ts#L84",
+              "snippet": "const ix = getSetComputeUnitLimitInstruction({"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 175,
+        "manifests": 10,
+        "sha256": "fefbb256144a0fd018c6ee72044e04cda3fea5b242f0ab03864352021556228e"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "gill",
+        "versions": [
+          "0.14.0"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
+      "name": "Anza Solana SDK",
+      "repo": "anza-xyz/solana-sdk",
+      "url": "https://github.com/anza-xyz/solana-sdk",
+      "category": "Core SDKs & Frameworks",
+      "stars": 270,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "05d5c16dd241989e4b4b273e4658a971da23b680",
+      "short_sha": "05d5c16d",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 309,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Only the JavaScript bindings for legacy transactions apply the 1,232-byte limit, which is correct for that format.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "address/src/lib.rs",
+              "line": 295,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/address/src/lib.rs#L295",
+              "snippet": "solana_ed25519::edwards::CompressedEdwardsY::from_slice(self.as_ref())"
+            },
+            {
+              "file": "bls-signatures/src/secret_key.rs",
+              "line": 19,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/bls-signatures/src/secret_key.rs#L19",
+              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
+            },
+            {
+              "file": "curve25519/src/edwards.rs",
+              "line": 19,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/curve25519/src/edwards.rs#L19",
+              "snippet": "solana_ed25519::{"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "message/src/versions/v1/message.rs",
+              "line": 59,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/message/src/versions/v1/message.rs#L59",
+              "snippet": "v1::{MessageError, TransactionConfig, TransactionConfigMask},"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 309,
+        "manifests": 118,
+        "sha256": "2ca788fff579b3b78fdf3fb4f1dc72d77930f9557c55155e7a59d998eda571fe"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "solana-transaction",
+        "versions": [
+          "6.0.0"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
       "name": "Pyth Crosschain",
       "repo": "pyth-network/pyth-crosschain",
       "url": "https://github.com/pyth-network/pyth-crosschain",
@@ -8769,6 +8535,120 @@
         "files": 954,
         "manifests": 99,
         "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
+      }
+    },
+    {
+      "name": "Metaplex Umi",
+      "repo": "metaplex-foundation/umi",
+      "url": "https://github.com/metaplex-foundation/umi",
+      "category": "Core SDKs & Frameworks",
+      "stars": 243,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "f442dabbe69d5e43cdb0e61e9703268b6ec227fe",
+      "short_sha": "f442dabb",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 211,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
+          "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
+          "evidence": [
+            {
+              "file": "packages/umi/src/TransactionBuilder.ts",
+              "line": 457,
+              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi/src/TransactionBuilder.ts#L457",
+              "snippet": "version === 1 ? TRANSACTION_V1_SIZE_LIMIT : TRANSACTION_SIZE_LIMIT;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts",
+              "line": 15,
+              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts#L15",
+              "snippet": "import { ed25519 } from '@noble/curves/ed25519';"
+            },
+            {
+              "file": "packages/umi-web3js-adapters/src/Transaction.ts",
+              "line": 8,
+              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-web3js-adapters/src/Transaction.ts#L8",
+              "snippet": "SIGNATURE_LENGTH_IN_BYTES,"
+            },
+            {
+              "file": "packages/umi-web3js-adapters/src/Transaction.ts",
+              "line": 71,
+              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-web3js-adapters/src/Transaction.ts#L71",
+              "snippet": "signatures.push(signature ?? new Uint8Array(SIGNATURE_LENGTH_IN_BYTES));"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 211,
+        "manifests": 31,
+        "sha256": "5230ace9e144d1ca31ed98e3b6d617f869de5e33b804aa78fd5b71f5ff67ae5b"
+      },
+      "source_score": 80,
+      "v2_failure": {
+        "package": "@metaplex-foundation/umi-bundle-defaults",
+        "versions": [
+          "1.6.0"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
       }
     },
     {
@@ -9760,6 +9640,120 @@
       }
     },
     {
+      "name": "Ledger Solana App",
+      "repo": "LedgerHQ/app-solana",
+      "url": "https://github.com/LedgerHQ/app-solana",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 48,
+      "language": "C",
+      "default_branch": "master",
+      "head_sha": "b53591062dca08c5440f59d978da44f69291a982",
+      "short_sha": "b5359106",
+      "pushed_at": "2026-12-07",
+      "files_scanned": 195,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "libsol/include/sol/printer.h",
+              "line": 12,
+              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/libsol/include/sol/printer.h#L12",
+              "snippet": "#define SIGNATURE_LENGTH 64"
+            },
+            {
+              "file": "src/ed25519_helpers.c",
+              "line": 13,
+              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/src/ed25519_helpers.c#L13",
+              "snippet": "result = cx_ecpoint_alloc(&point, CX_CURVE_Ed25519);"
+            },
+            {
+              "file": "src/utils.c",
+              "line": 20,
+              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/src/utils.c#L20",
+              "snippet": "CX_CURVE_Ed25519,"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "tools/apdu_generator/Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/LedgerHQ/app-solana/blob/b53591062dca08c5440f59d978da44f69291a982/tools/apdu_generator/Cargo.toml#L1",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 195,
+        "manifests": 1,
+        "sha256": "7dcddae9b1c18d181c862e0dde5777317066da223ab393eb487c0a3dc61a2e36"
+      },
+      "source_score": 70,
+      "v2_failure": {
+        "package": "Ledger Solana app",
+        "versions": [
+          "1.18.1"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      }
+    },
+    {
       "name": "SPL Stake Pool",
       "repo": "solana-program/stake-pool",
       "url": "https://github.com/solana-program/stake-pool",
@@ -10018,6 +10012,95 @@
         "files": 178,
         "manifests": 6,
         "sha256": "56fa86ed53ac85e4a6ec9af99d763f5bb4ef37881524c53ad70168d028de3f1a"
+      }
+    },
+    {
+      "name": "Solflare Wallet SDK",
+      "repo": "solflare-wallet/solflare-sdk",
+      "url": "https://github.com/solflare-wallet/solflare-sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 10,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "short_sha": "2a334874",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 8,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 8,
+        "manifests": 1,
+        "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
+      },
+      "source_score": 100,
+      "v2_failure": {
+        "package": "@solflare-wallet/sdk",
+        "versions": [
+          "1.4.3"
+        ],
+        "fixtures": 4,
+        "tested_at": "2026-12-23T01:43+00:00",
+        "decoder": "web3.js 1.99.0"
       }
     },
     {
@@ -11007,8 +11090,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2298",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -11038,8 +11120,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2299",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -11105,8 +11186,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2303",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "otter-sec/anchor",
@@ -11202,8 +11282,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2302",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "tkhq/sdk",
@@ -13561,8 +13640,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2304",
-      "days_open": 3,
-      "impact_reason": "Closed without merging"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -13592,8 +13670,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2301",
-      "days_open": 3,
-      "impact_reason": "Closed without merging"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -13623,8 +13700,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2292",
-      "days_open": 3,
-      "impact_reason": "Closed without merging"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -13654,8 +13730,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2296",
-      "days_open": 3,
-      "impact_reason": "Closed without merging"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -13685,8 +13760,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2300",
-      "days_open": 3,
-      "impact_reason": "Closed without merging"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/agave-block-production",
@@ -13746,8 +13820,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2295",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/kit",
@@ -13777,8 +13850,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/anza-xyz/kit/pull/2297",
-      "days_open": 3,
-      "impact_reason": "Targets a different branch"
+      "days_open": 3
     },
     {
       "repo": "firedancer-io/firedancer",
