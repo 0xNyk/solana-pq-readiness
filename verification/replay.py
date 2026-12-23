@@ -56,8 +56,20 @@ def replay(index, row, item):
                 repo=repo, head_sha=sha, **constellation.analyze(root, repo, sha)
             )
         actual["source_check"] = verify_sources(binary, root, index, actual)
-        for key in ("source_check", "scanner_inputs", "checks", "score", "grade"):
-            if actual[key] != row[key]:
+        keys = ["source_check", "scanner_inputs", "checks", "score", "grade"]
+        if index == "scoreboard":
+            keys.extend(
+                [
+                    "source_score",
+                    "source_points",
+                    "runtime_points",
+                    "runtime_status",
+                    "runtime_evidence",
+                    "v2_failure",
+                ]
+            )
+        for key in keys:
+            if actual.get(key) != row.get(key):
                 raise ValueError(f"{repo} at {sha}: {key} differs from publication")
         verify_snapshot(
             index, {"repos": [actual], "total_repos": 1, "avg_score": actual["score"]}

@@ -23,14 +23,31 @@ const languages: Record<string, string> = {
 // These read transactions too, but apps do not build on them.
 const notSdks = ["Firedancer", "Ledger Solana app"];
 type Test = (typeof results.tests)[number];
-const passes = (tests: Test[]) => tests.every((t) => t.result === "ok");
+const required = new Map<string, string[]>(
+  formats.map(({ key }) => [
+    key,
+    wires.filter((w) => w.format === key).map((w) => w.transaction),
+  ]),
+);
+function complete(tests: Test[]) {
+  const format = formatOf.get(tests[0]?.transaction);
+  const expected = format ? required.get(format) : undefined;
+  const observed = new Set(tests.map((t) => t.transaction));
+  return (
+    !!expected?.length &&
+    tests.length === expected.length &&
+    expected.every((id) => observed.has(id))
+  );
+}
+const passes = (tests: Test[]) =>
+  complete(tests) && tests.every((t) => t.result === "ok");
 const all = [
   ...Map.groupBy(results.tests, (t) => t.sdk + "@" + t.version).values(),
 ].map((tests) => ({
   sdk: tests[0].sdk,
   version: tests[0].version,
   language: languages[tests[0].sdk] ?? "TypeScript",
-  experimental: /experimental|beta/.test(tests[0].version),
+  experimental: !/^\d+\.\d+\.\d+$/.test(tests[0].version),
   cells: formats.map(({ key }) =>
     tests.filter((t) => formatOf.get(t.transaction) === key),
   ),
@@ -45,6 +62,8 @@ const count = (list: typeof sdks, column: number) =>
 const v2 = wires.filter((w) => w.format === "v2");
 
 function Cell({ tests }: { tests: Test[] }) {
+  if (!tests.length) return <span>Untested</span>;
+  if (!complete(tests)) return <span>Incomplete test set</span>;
   const failed = tests.find((t) => t.result !== "ok");
   if (!failed) return <span className="tag-mint">Works</span>;
   return (

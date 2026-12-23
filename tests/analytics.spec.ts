@@ -1,15 +1,10 @@
 import { expect, test } from "@playwright/test";
 import snapshot from "../data/scoreboard.json";
-import {
-  officialOrigin,
-  officialOrigins,
-  origin,
-  reportPath,
-} from "../lib/site";
+import { officialOrigin, origin, reportPath } from "../lib/site";
 
 const report = reportPath(snapshot.repos[0].repo);
 
-for (const production of officialOrigins)
+for (const production of [officialOrigin, "https://pq.vardek.xyz"])
   test(`only queues canonical page views on ${production}, without user input`, async ({
     page,
     baseURL,
@@ -42,7 +37,11 @@ for (const production of officialOrigins)
       await page.goto(production + path + "?ignore=private#sensitive", {
         waitUntil: "networkidle",
       });
-      if (path === "/demo/" || origin !== officialOrigin) {
+      if (
+        path === "/demo/" ||
+        origin !== officialOrigin ||
+        production !== officialOrigin
+      ) {
         expect(scripts).toEqual([]);
         continue;
       }

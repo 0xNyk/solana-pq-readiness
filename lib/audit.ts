@@ -27,6 +27,12 @@ export const constellationChecks = [
     column: "Bundles",
   },
 ] as const;
+export const runtimeLabels: Record<string, string> = {
+  PASSED: "V2 tests passed",
+  FAILED: "V2 read failed",
+  PARTIAL: "V2 tests partial",
+  UNTESTED: "V2 untested",
+};
 export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
   return kind === "pq" ? checks : constellationChecks;
@@ -51,7 +57,13 @@ export type Repository = {
   short_sha: string;
   source_note?: string;
   source_score?: number;
-  v2_failure?: {
+  source_points?: number;
+  runtime_points?: number;
+  runtime_status?: string;
+  runtime_evidence?: {
+    version: string;
+    passed: number;
+    unreadable: number;
     package: string;
     versions: string[];
     fixtures: number;
@@ -75,7 +87,10 @@ export type Summary = Pick<
   | "head_sha"
   | "source_note"
   | "source_score"
-  | "v2_failure"
+  | "source_points"
+  | "runtime_points"
+  | "runtime_status"
+  | "runtime_evidence"
   | "grade"
   | "score"
 > & { statuses: string[]; kind: IndexKind };
@@ -88,7 +103,10 @@ export function summarize(
     head_sha,
     source_note,
     source_score,
-    v2_failure,
+    source_points,
+    runtime_points,
+    runtime_status,
+    runtime_evidence,
     grade,
     score,
     checks: results,
@@ -103,7 +121,10 @@ export function summarize(
     head_sha,
     source_note,
     source_score,
-    v2_failure,
+    source_points,
+    runtime_points,
+    runtime_status,
+    runtime_evidence,
     grade,
     score,
     kind,
@@ -121,7 +142,17 @@ export function csv(rows: Summary[], kind: IndexKind) {
     "Score",
     "Grade",
     ...(kind === "pq"
-      ? ["Source score", "Failed V2 reads (tested builds)"]
+      ? [
+          "Source subtotal /100",
+          "Source points /70",
+          "Runtime points /30",
+          "V2 status",
+          "Tested parser",
+          "Version",
+          "Fixtures passed",
+          "Fixtures tested",
+          "Tested at",
+        ]
       : []),
   ];
   return [
@@ -136,10 +167,15 @@ export function csv(rows: Summary[], kind: IndexKind) {
       r.grade,
       ...(kind === "pq"
         ? [
-            r.source_score ?? r.score,
-            r.v2_failure
-              ? r.v2_failure.package + " " + r.v2_failure.versions.join(", ")
-              : "",
+            r.source_score,
+            r.source_points,
+            r.runtime_points,
+            r.runtime_status,
+            r.runtime_evidence?.package ?? "",
+            r.runtime_evidence?.version ?? "",
+            r.runtime_evidence?.passed ?? "",
+            r.runtime_evidence?.fixtures ?? "",
+            r.runtime_evidence?.tested_at ?? "",
           ]
         : []),
     ]),

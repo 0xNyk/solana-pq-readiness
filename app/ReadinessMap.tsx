@@ -14,6 +14,9 @@ const pqLayers = {
   sdk_readiness: "SDK / Kit",
 };
 const labels: Record<string, string> = {
+  PASSED: "Passed",
+  FAILED: "Failed",
+  UNTESTED: "Untested",
   BROAD: "Broad",
   MODERATE: "Moderate",
   LIMITED: "Limited",
@@ -34,13 +37,22 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const mapId = kind + "-map";
   const check = checks.findIndex(({ key }) => key === layer);
   const overall = check === -1;
-  const states = rows.map((row) => (overall ? row.grade : row.statuses[check]));
+  const runtime = layer === "runtime";
+  const states = rows.map((row) =>
+    runtime
+      ? (row.runtime_status ?? "UNTESTED")
+      : overall
+        ? row.grade
+        : row.statuses[check],
+  );
   const grades = isCon
     ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
     : ["BROAD", "MODERATE", "LIMITED", "MINIMAL"];
-  const legend = overall
-    ? grades
-    : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
+  const legend = runtime
+    ? ["PASSED", "PARTIAL", "FAILED", "UNTESTED"]
+    : overall
+      ? grades
+      : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
   const selected = rows[index];
   const value =
     labels[states[index]] + (overall ? " · " + selected.score + "/100" : "");
@@ -153,6 +165,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
             onChange={(event) => setLayer(event.target.value)}
           >
             <option value="overall">Overall grade</option>
+            {!isCon && <option value="runtime">V2 runtime</option>}
             {checks.map((item) => (
               <option key={item.key} value={item.key}>
                 {"column" in item ? item.column : pqLayers[item.key]}

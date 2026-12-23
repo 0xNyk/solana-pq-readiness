@@ -38,9 +38,10 @@ export default function Overview({
               </>
             ) : (
               <>
-                Five source checks cover {rows.length} Solana repositories. A
-                failed V2 read across all tested builds and fixtures caps the
-                score at 40. An untested repository can still score 100.
+                Source checks account for 70 points. The other 30 require a
+                complete V2 test pass. Of {rows.length} repositories,{" "}
+                {rows.filter((r) => r.runtime_evidence).length} have comparable
+                runtime tests.
               </>
             )}
           </p>

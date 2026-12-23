@@ -8,6 +8,7 @@ import { origin, reportPath, source, pageMetadata } from "../../../../lib/site";
 import constellation from "../../../../data/constellation.json";
 import PageViews from "../../../Analytics";
 import JsonLd from "../../../JsonLd";
+import { runtimeLabels } from "../../../../lib/audit";
 import { Evidence } from "../../../Evidence";
 import "../../../dashboard.css";
 
@@ -26,7 +27,7 @@ async function report({ params }: Props) {
     (client
       ? " | Solana PQ and Constellation Readiness"
       : " | Solana Post-Quantum Readiness");
-  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
+  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness (${runtimeLabels[repo.runtime_status]})${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
   return { repo, client, path, title, description };
 }
 export async function generateMetadata(props: Props) {
@@ -90,10 +91,9 @@ export default async function Report(props: Props) {
           {repo.score}/100 · {repo.grade.toLowerCase()} readiness
         </h2>
         <p>
-          Each check contributes 20 points for a pass, 10 for partial support
-          and 0 for a failure. A pass can mean the scanner found nothing to
-          flag. A failed read across all tested builds and valid V2 fixtures
-          caps the score at 40.
+          Each source check contributes 14, 7 or 0 points. A pass can mean the
+          scanner found nothing to flag. The other 30 points require a complete
+          V2 test pass on the newest stable build tested.
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />

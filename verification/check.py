@@ -106,14 +106,39 @@ def propositions(index, row):
     ):
         raise ValueError("Missing scanner inputs")
     score = natural(row["score"])
-    from verification.runtime import failures
+    if con:
+        claims.append(f"total {' '.join(inputs)} = {score}")
+    else:
+        from verification.runtime import runtime_fields
 
-    failure = None if con else failures().get(row["repo"].lower())
-    if row.get("v2_failure") != failure or ("source_score" in row) != bool(failure):
-        raise ValueError("V2 evidence differs from compatibility results")
-    source = natural(row.get("source_score", row["score"]))
-    claims.append(f"total {' '.join(inputs)} = {source}")
-    claims.append(f"publishedScore {str(bool(failure)).lower()} {source} = {score}")
+        expected = runtime_fields(row["repo"])
+        actual = {
+            key: row[key]
+            for key in ("runtime_status", "runtime_evidence", "v2_failure")
+            if key in row
+        }
+        if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+            raise ValueError("V2 evidence differs from compatibility results")
+        source = natural(row["source_score"])
+        status = {
+            "PASSED": ".passed",
+            "FAILED": ".failed",
+            "PARTIAL": ".incomplete",
+            "UNTESTED": ".untested",
+        }[expected["runtime_status"]]
+        evidence = expected.get("runtime_evidence", {})
+        counts = " ".join(
+            natural(evidence.get(k, 0)) for k in ("fixtures", "passed", "unreadable")
+        )
+        claims.extend(
+            [
+                f"total {' '.join(inputs)} = {source}",
+                f"runtimeStatus {counts} = {status}",
+                f"sourcePoints {source} = {natural(row['source_points'])}",
+                f"runtimePoints {status} = {natural(row['runtime_points'])}",
+                f"publishedScore {status} {source} = {score}",
+            ]
+        )
     claims.append(f"grade {str(con).lower()} {score} = .{row['grade'].lower()}")
     return "example : " + " ∧ ".join(claims) + " := by decide"
 
@@ -136,6 +161,13 @@ def verify_snapshot(index, data):
             raise ValueError(f"{row['repo']}: {error}") from error
     if data["avg_score"] != round(sum(r["score"] for r in rows) / len(rows), 1):
         raise ValueError(f"Wrong average in {index}")
+    if index == "scoreboard" and "grade_counts" in data:
+        runtime_counts = {
+            status: sum(r["runtime_status"] == status for r in rows)
+            for status in ("PASSED", "PARTIAL", "FAILED", "UNTESTED")
+        }
+        if data.get("runtime_counts") != runtime_counts:
+            raise ValueError("Runtime counts disagree with repository rows")
     if "grade_counts" in data:
         counts = {
             g: sum(r["grade"] == g for r in rows) for g in GRADES - {"UNOBSERVED"}

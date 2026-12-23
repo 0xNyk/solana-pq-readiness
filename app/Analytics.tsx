@@ -1,7 +1,7 @@
 "use client";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
-import { officialOrigin, officialOrigins, origin } from "../lib/site";
+import { officialOrigin, origin } from "../lib/site";
 
 // Only mount on static public pages. The demo has no analytics component.
 export default function PageViews({ path }: { path: string }) {
@@ -11,7 +11,7 @@ export default function PageViews({ path }: { path: string }) {
     setEnabled(
       process.env.NODE_ENV === "production" &&
         origin === officialOrigin &&
-        officialOrigins.includes(location.origin) &&
+        location.origin === officialOrigin &&
         location.pathname === path &&
         browser.doNotTrack !== "1" &&
         !browser.globalPrivacyControl,
