@@ -1,3 +1,6 @@
+-- A misspelled name must be an error, not a new variable.
+set_option autoImplicit false
+
 -- Both dashboards use five equally weighted checks.
 inductive Signal where
   | full | partialMatch | absent
@@ -195,3 +198,89 @@ theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
   split at h
   · exact List.any_eq_true.mp (by assumption)
   · split at h <;> contradiction
+
+-- Each theorem applied to real values. `by decide` proves every condition, so no theorem can
+-- hold only because its conditions are impossible. The rows are from December 23, 2026.
+-- tests/test_lean_proofs.py requires an example for every theorem.
+
+-- solana-foundation/explorer: four checks passed and one was partial, four of four V2 tests.
+example : total .full .full .full .full .partialMatch = 90 ∧
+    runtimeStatus 4 4 0 = .passed ∧ publishedScore .passed false 90 = 93 := by decide
+example : points .full = 20 ∧ points .full ≤ 20 := ⟨by decide, points_bound .full⟩
+example : total .full .full .full .full .partialMatch ≤ 100 := score_bound ..
+example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
+    (List.replicate 4 FixtureResult.exact).count .exact =
+      (List.replicate 4 FixtureResult.exact).length ∧ 0 = 0 :=
+  credit_requires_full_suite (List.replicate 4 .exact) 4 4 0 (by decide) (by decide)
+
+-- anza-xyz/agave: 70 source points, but it read none of the four transactions.
+example : publishedScore .failed false 70 = 40 ∧ publishedScore .failed false 70 ≤ 40 :=
+  ⟨by decide, failed_read_ceiling false 70⟩
+-- LiteSVM/litesvm: every source check passed, but its library read none of the four.
+example : publishedScore .untested true 100 = 40 ∧ publishedScore .untested true 100 ≤ 40 :=
+  ⟨by decide, unread_library_ceiling .untested 100⟩
+example : publishedScore .untested false 100 = 70 ∧ publishedScore .untested false 100 ≤ 70 :=
+  ⟨by decide, without_runtime_pass .untested false 100 (by decide) (by decide)⟩
+example : publishedScore .passed false 100 = 100 :=
+  (perfect_requires_both .passed false 100 (by decide)).mpr (by decide)
+
+-- The conditions are needed. Without them these conclusions are false.
+example : runtimeStatus 1 1 0 = .passed ∧ matchesEvidence [.exact] 1 1 0 = false := by decide
+example : publishedScore .untested false 143 = 100 := by decide
+example : publishedScore .passed false 90 > 70 := by decide
+
+-- A repository in which the matcher found nothing, changed one input at a time below.
+def nothingFound : PQFacts :=
+  { validator := false, reject := false, unsafeAta := false, safeAta := false,
+    sizeSupport := false, hardCap := false, v1Only := false, partialSelector := false,
+    pqSource := false, pqDependency := false, legacyCrypto := false, fixedSignature := false,
+    abstractSigner := false, header := false, directBudget := 0, optionalBudget := 0,
+    modernSdk := false, legacyCall := false, legacySdk := false, jsManifest := false }
+
+example : ownerRule { nothingFound with reject := true, safeAta := true } = absent :=
+  rejection_overrides_safe _ (by decide)
+example : ownerRule nothingFound = full ∧
+    ownerRule { nothingFound with unsafeAta := true, safeAta := true } = partialMatch ∧
+    ownerRule { nothingFound with unsafeAta := true } = absent := by decide
+example : wireRule { nothingFound with hardCap := true, sizeSupport := true } ≠ full :=
+  unresolved_cap_no_full_credit _ (by decide)
+example : wireRule nothingFound = full ∧ wireRule { nothingFound with hardCap := true } = absent ∧
+    wireRule { nothingFound with hardCap := true, sizeSupport := true } = partialMatch ∧
+    wireRule { nothingFound with v1Only := true } = partialMatch := by decide
+example : signatureRule nothingFound = full ∧
+    signatureRule { nothingFound with legacyCrypto := true } = absent ∧
+    signatureRule { nothingFound with legacyCrypto := true, abstractSigner := true } = partialMatch ∧
+    signatureRule { nothingFound with
+      legacyCrypto := true, abstractSigner := true, fixedSignature := true } = absent := by decide
+example : budgetRule nothingFound = full ∧
+    budgetRule { nothingFound with directBudget := 2, optionalBudget := 2 } = partialMatch ∧
+    budgetRule { nothingFound with directBudget := 3, optionalBudget := 3 } = absent ∧
+    budgetRule { nothingFound with directBudget := 3, header := true } = full := by decide
+example : sdkRule { nothingFound with legacyCall := true, modernSdk := true } ≠ full :=
+  legacy_calls_prevent_full _ (by decide)
+example : sdkRule { nothingFound with modernSdk := true } = full ∧
+    sdkRule nothingFound = partialMatch ∧
+    sdkRule { nothingFound with legacyCall := true, legacySdk := true } = absent := by decide
+
+-- A price and a limit in the same block get full credit. In two blocks they don't.
+example : ∃ s ∈ [[Hit.price], [.price, .limit]], (s.contains .price && s.contains .limit) = true :=
+  full_requires_one_scope _ _ (fun s => s.contains .price) (by decide)
+example : constellationRules [[.price, .limit], [.estimate, .adjusted_limit],
+      [.expiry, .retry, .send], [.proposers], [.bundle, .confirm]] =
+    [full, full, full, full, full] := by decide
+example : constellationRules [[.price], [.limit], [.estimate], [.expiry], [.retry, .send],
+      [.fanout], [.bundle], [.confirm]] =
+    [partialMatch, partialMatch, partialMatch, partialMatch, partialMatch] := by decide
+example : constellationRules [[.retry], [.send], [.confirm]] =
+    [absent, absent, absent, absent, absent] := by decide
+
+-- Grades on both sides of each limit.
+example : [80, 79, 50, 49, 25, 24].map (grade false false) =
+    [.broad, .moderate, .moderate, .limited, .limited, .minimal] := by decide
+example : [80, 79, 50, 49, 1, 0].map (grade true false) =
+    [.broad, .moderate, .moderate, .limited, .limited, .unobserved] := by decide
+example : grade false true 70 = .source ∧ maxScore true = 70 ∧ maxScore false = 100 := by decide
+example : runtimeStatus 0 0 0 = .untested ∧ runtimeStatus 4 0 4 = .failed ∧
+    runtimeStatus 4 1 3 = .incomplete ∧ runtimeStatus 4 0 0 = .incomplete := by decide
+example : libraryUnread 4 0 = true ∧ libraryUnread 3 0 = false ∧ libraryUnread 4 1 = false := by
+  decide

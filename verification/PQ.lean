@@ -1,5 +1,8 @@
 import Scopes
 
+-- A misspelled name must be an error, not a new variable.
+set_option autoImplicit false
+
 namespace PQ
 
 def signerName (s : String) : Bool :=

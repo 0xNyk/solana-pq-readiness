@@ -3,6 +3,9 @@ import Dependencies
 import Scopes
 import PQ
 
+-- A misspelled name must be an error, not a new variable.
+set_option autoImplicit false
+
 namespace Source
 
 def skipDir (part : String) : Bool :=
@@ -31,6 +34,14 @@ theorem file_size_bound (n : String) (size : Nat) (con : Bool)
 
 theorem ignore_hidden (s : String) (h : s.startsWith "." = true) :
     skipDir s = true := by simp [skipDir, h]
+
+-- file_size_bound is not vacuous: the scanner reads a file at the size limit. Lean's kernel
+-- can't unfold `toLower`, so these run the compiled function instead of proving it.
+#guard includeFile "client.ts" 512000 false
+#guard !includeFile "client.ts" 512001 false
+#guard !includeFile "client.test.ts" 400 false
+example : skipDir ".git" = true := ignore_hidden ".git" (by simp)
+#guard skipDir "vendor" && !skipDir "src"
 
 -- Match the supported lexical subset. An unmatched apostrophe (e.g. a
 -- Rust lifetime) must not consume the remainder of the source.
