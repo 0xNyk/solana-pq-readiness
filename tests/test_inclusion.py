@@ -77,10 +77,11 @@ class FillTests(unittest.TestCase):
         import numpy as np
         from types import SimpleNamespace
         pool = SimpleNamespace(reward=np.array([2500]), allocated=np.array([165]))
-        rank = lambda sized, limit=50_000_000: int(inclusion.Pool.rank(pool, np.array([0]), np.array([10_000]), np.array([1000]), sized, limit)[0])
+        rank = lambda sized, limit=50_000_000, *size: int(inclusion.Pool.rank(pool, np.array([0]), np.array([10_000]), np.array([1000]), sized, limit, *size)[0])
         self.assertEqual(rank(False), 2_500_000_000 // 10_001)
         self.assertEqual(rank(True), 2_500_000_000 // (10_000 + 165 + 9536 + 1))
         self.assertEqual(rank(True, 100_000_000), 2_500_000_000 // (10_000 + 330 + 19073 + 1))
+        self.assertEqual(rank(True, 100_000_000, 2 * inclusion.fees.ENTRY_BYTES), 2_500_000_000 // (10_000 + 330 + 9536 + 1))
 
     def test_one_account_cannot_take_over_20m(self):
         landed, *_ = self.land([3, 2, 1], [10_100_000] * 3, accounts=[[7], [7], [8]])
@@ -90,6 +91,7 @@ class FillTests(unittest.TestCase):
         limit = inclusion.fees.ENTRY_BYTES
         self.assertEqual(self.land([2, 1], [1000] * 2, sizes=[limit - 300, 300])[0], [True, False])
         self.assertEqual(self.land([2, 1], [1000] * 2, allocated=[40_000_000, 20_000_000])[0], [True, False])
+        self.assertEqual(self.land([2, 1], [1000] * 2, sizes=[limit - 300, 300], entry_bytes=2 * limit)[0], [True, True])
         # Only half of the bytes are free at the halfway step, so the second waits and a better one takes its place.
         half = limit // 2 - 100
         self.assertEqual(self.land([2, 1, 3], [1000] * 3, sizes=[half] * 3, arrive=[0.0, 0.0, 1.0], steps=2, pace=1)[0], [True, False, True])
@@ -124,6 +126,14 @@ class FillTests(unittest.TestCase):
         self.assertEqual([(set(r), set(z)) for _, r, z in calls[:2]], [({25_000_000}, {200})] * 2)
         self.assertGreater(calls[0][0][0], calls[1][0][0])
         self.assertEqual(out[2, 1].sum(0).tolist(), [4, 2, 2])
+
+    def test_a_trial_uses_its_own_data_limit(self):
+        pool, limit = self.pool(), inclusion.fees.ENTRY_BYTES
+        pool.requested = pool.charged = pool.less = pool.requested // 25
+        pool.old[:] = pool.new[:] = limit // 2 - 100
+        landed = lambda **o: pool.trial(0, 0.07, 0, waiting=True, **o)[2, 1].sum(0).tolist()
+        self.assertEqual(landed(), [4, 2, 2])
+        self.assertEqual(landed(entry_bytes=2 * limit), [4, 4, 4])
 
     def test_a_redrawn_set_of_blocks_uses_only_those_blocks(self):
         pool, seen, real = self.pool(), [], inclusion.fill_block

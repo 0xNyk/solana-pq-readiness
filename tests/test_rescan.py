@@ -63,8 +63,10 @@ class RescanTest(unittest.TestCase):
             self.assertIn("Jito 4.5.2 is out", rescan.client_release(rule))
             self.assertIsNone(rescan.client_release({**rule, "release": "4.5.2"}))
         with mock.patch.object(rescan.subprocess, "run", return_value=done(0, "release/v4.5.1-rakurai.0\n")):
-            self.assertIn("4.5.1 is out", rescan.client_release({**rule, "release": "4.5.0", "tag_suffix": "-rakurai.0"}))
+            self.assertIn("4.5.1 is out", rescan.client_release({**rule, "release": "4.5.0", "tag_suffix": "-rakurai"}))
             self.assertRaises(RuntimeError, rescan.client_release, rule)
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0, "v4.5.3-jito.1\n")):
+            self.assertIn("Jito 4.5.3 is out", rescan.client_release(rule))
 
     def test_every_tagged_project_reports_a_plain_version(self):
         for repo in rescan.TAGS:

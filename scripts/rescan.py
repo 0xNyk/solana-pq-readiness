@@ -180,7 +180,7 @@ def client_release(rule):
         ["gh", "api", f"repos/{rule['repo']}/releases?per_page=100", "--jq", ".[] | select(.draft or .prerelease | not) | .tag_name"],
         check=True, capture_output=True, text=True, timeout=60,
     )
-    found = re.findall(rf"^(?:release/)?v?(\d+)\.(\d+)\.(\d+){re.escape(rule['tag_suffix'])}$", run.stdout, re.M)
+    found = re.findall(rf"^(?:release/)?v?(\d+)\.(\d+)\.(\d+){re.escape(rule['tag_suffix'])}(?:\.\d+)?$", run.stdout, re.M)
     if not found:
         raise RuntimeError("No stable releases found")
     latest = ".".join(map(str, max(tuple(map(int, f)) for f in found)))
@@ -222,7 +222,7 @@ def report(changed, held, followups, problems, moved, total):
         lines += ["### Not checked", "", *[f"- {p}" for p in sorted(problems)], ""]
     lines.append("Check each change against the source before merging.")
     if run := os.environ.get("GITHUB_RUN_ID"):
-        lines += ["", f"GitHub does not start checks on pull requests that a workflow opens. The scan ran the scanner checks [here](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}). The site checks run after the merge."]
+        lines += ["", f"The repository checks do not run on this pull request. The scan ran the scanner checks [here](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}). The site checks run after the merge."]
     return "\n".join(lines) + "\n"
 
 

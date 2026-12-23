@@ -85,7 +85,7 @@
     ],
     "repo": "rakurai-io/rakurai-validator",
     "release": "4.5.1",
-    "tag_suffix": "-rakurai.0",
+    "tag_suffix": "-rakurai",
     "commit": "89cdb02193c70c342968d8f61da398d9819d8052",
     "path": "core/src/transaction_priority.rs#L61",
     "counts_size": "Unknown",
