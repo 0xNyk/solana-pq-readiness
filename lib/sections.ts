@@ -18,8 +18,9 @@ export const reportPages = {
     name: "Ecosystem",
     title: "Post-quantum work across Solana",
     description:
-      "Wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
+      "Validator client coverage, wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
     sections: {
+      "validator-clients": "Validator clients",
       "wallet-custody-matrix": "Wallets and custody",
       "cross-chain-pq": "Other networks",
       "mainnet-exposure": "Mainnet exposure",
@@ -33,6 +34,7 @@ export const reportPages = {
     description:
       "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, the migration roadmap and benchmarks for Solana.",
     sections: {
+      "benchmark-index": "Benchmark data",
       "dec22-receipts": "Dec 22 receipts",
       "beyond-signatures": "Beyond signatures",
       "qday-velocity": "Q-Day scenarios",

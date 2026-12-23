@@ -2,6 +2,18 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Validator and benchmark coverage on December 23
+
+The index grew from 101 to 116 repositories. The new entries are the Harmonic, FireBAM, Rakurai and Paladin validators, the Agave fork inside Frankendancer, Agave SDK, Anza SVM, Yellowstone Jet, Jito’s ShredStream proxy and Geyser plugin, and four on-chain programs or their clients. The other rows keep their commits and scores. The average rose from 49.9 to 50.3 because of the additions.
+
+We compared the index with the 17 entries in the [client ID registry](https://github.com/solana-foundation/solana-validator-client-ids). At slot 484,870,108, clients whose source we scan reported 99.3% of active mainnet stake. Harmonic’s two clients held 30.3% and were missing before. Sig is written in Zig and Mithril in Go, which the scanner cannot read. We found no public source for Raiku. Solana Labs is archived.
+
+Three more parsers failed all four valid V2 fixtures and passed the legacy and v0 controls. They are Harmonic Firedancer 26.11.4, FireBAM 26.12.1 and agave-transaction-view 10.1.0. Of 116 repositories, 14 have comparable runtime results.
+
+We left out `anza-xyz/agave-runtime`, a staging fork that would count Agave twice, and projects without a commit in the past year such as Lite RPC, the Jito Rust and TypeScript RPC clients and the PostgreSQL Geyser plugin. Paladin is the exception because it has a client ID.
+
+[data/benchmarks.json](data/benchmarks.json) now lists seven benchmarks. Their 30 figures match the raw results at pinned commits. The Jito signature times cover a whole 5-transaction bundle, which the page did not say before.
+
 ## Expanded runtime coverage on December 23
 
 Jito TS 4.2.1 and the Wallet Standard bridge 1.1.7 each reproduced the legacy and v0 controls and failed to read all four V2 transactions. Both scores fell from 49 to 40. The average is 49.9. Of 101 repositories, 11 have comparable runtime results and 90 do not. That second group includes Solana Pay 1.2.0, whose legacy and v0 controls failed during signature verification.

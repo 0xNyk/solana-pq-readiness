@@ -5,6 +5,7 @@ import Community from "../reports/Community";
 import { CrossChain, WalletCustody } from "../reports/EcosystemMatrix";
 import Exposure from "../reports/Exposure";
 import Suite from "../reports/Suite";
+import ValidatorClients from "../reports/ValidatorClients";
 
 const path = "/ecosystem/";
 const { title, description } = reportPages[path];
@@ -14,6 +15,7 @@ export const viewport = { themeColor: "#030303" };
 export default function Page() {
   return (
     <ReportPage path={path}>
+      <ValidatorClients />
       <WalletCustody />
       <CrossChain />
       <Exposure />

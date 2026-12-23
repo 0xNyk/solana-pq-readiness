@@ -180,9 +180,9 @@ export default function Receipts() {
             <small>Measured ingest. SIMD-0759 v2 ML-DSA-44 txs</small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">1-thread sigverify</span>
+            <span className="replay-kpi-label">5-tx bundle sigverify</span>
             <strong className="replay-kpi-val is-gold">2.25x</strong>
-            <small>Measured median. 526.5 us vs 233.7 us Ed25519</small>
+            <small>Measured on 1 thread. 526.5 us vs 233.7 us Ed25519</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">5-tx bundle capacity</span>
@@ -276,8 +276,9 @@ export default function Receipts() {
                   <Kind kind="measured" />
                 </td>
                 <td>
-                  8-core Xeon medians. 1 thread: 526.5 us ML-DSA-44 vs 233.7 us
-                  Ed25519 (2.25x). 8 threads: 175.9 us vs 60.8 us.
+                  8-core Xeon medians for a whole 5-tx bundle, not one
+                  signature. 1 thread: 526.5 us ML-DSA-44 vs 233.7 us Ed25519
+                  (2.25x). 8 threads: 175.9 us vs 60.8 us.
                 </td>
               </tr>
               <tr>

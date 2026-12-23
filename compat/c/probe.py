@@ -1,6 +1,6 @@
-"""Builds the parsers of Firedancer and Ledger's Solana app from pinned source and runs them.
+"""Builds the parsers of Firedancer, two of its forks and Ledger's Solana app from pinned source and runs them.
 
-Both are C programs without a package to install, so this fetches the exact commits into .src/.
+None of these C programs has a package to install, so this fetches the exact commits into .src/.
 """
 import base64, json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -8,11 +8,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / ".src"
+FD_FOLDERS = ["src/ballet/txn", "src/ballet/ed25519", "src/ballet/sha256", "src/ballet/sha512", "src/ballet/bigint", "src/ballet/fiat-crypto", "src/ballet/base58", "src/util"]
 SOURCES = {
-    "firedancer": ("firedancer-io/firedancer", "ba6d899ed8c3a44c241da7b6edea33708d9123a1", ["src/ballet/txn", "src/ballet/ed25519", "src/ballet/sha256", "src/ballet/sha512", "src/ballet/bigint", "src/ballet/fiat-crypto", "src/ballet/base58", "src/util"]),  # v26.12.1
+    "firedancer": ("firedancer-io/firedancer", "ba6d899ed8c3a44c241da7b6edea33708d9123a1", FD_FOLDERS),  # v26.12.1
+    # Forks that ship their own validator binary. Each builds with the same parser harness.
+    "harmonic-samba": ("harmonic/samba", "26f7cfcc22394e59f9684fa587dc0d0185751bff", FD_FOLDERS),  # v26.11.4-harmonic
+    "firebam": ("jito-foundation/firebam", "8d371ad5367815a2487475ebbe01119fdce7e8a1", FD_FOLDERS),  # v26.12.1
     "app-solana": ("LedgerHQ/app-solana", "b53591062dca08c5440f59d978da44f69291a982", ["libsol"]),  # 1.18.1
     "ledger-sdk": ("LedgerHQ/ledger-secure-sdk", "a4e2abd33bebc6c7344f96c51f8b66368c4d2233", ["lib_standard_app", "libraries/data"]),
 }
+# Binary name, reported SDK name and version, in output order.
+PARSERS = (
+    ("firedancer", "Firedancer", "26.12.1"),
+    ("harmonic-samba", "Harmonic Firedancer", "26.11.4"),
+    ("firebam", "FireBAM", "26.12.1"),
+    ("ledger", "Ledger Solana app", "1.18.1"),
+)
+FD_PARSERS = [name for name, _, _ in PARSERS if name != "ledger"]
 # Stand-ins for device headers: logging does nothing, clearing memory is memset.
 SHIM = {
     "os_print.h": "#pragma once\n#define PRINTF(...) ((void) 0)\n",
@@ -43,8 +55,10 @@ def fetch(name):
 def build(work):
     # Ask xcrun for the SDK that belongs to the compiler. The default one can be newer than its linker.
     if sys.platform == "darwin": os.environ.setdefault("SDKROOT", sh("xcrun", "--sdk", "macosx", "--show-sdk-path").strip())
-    fd, sol, sdk = (SRC / n for n in SOURCES)
-    sh("cc", "-std=c17", "-O1", "-w", "-DFD_HAS_HOSTED=1", "-I", fd, HERE / "firedancer.c", fd / "src/ballet/txn/fd_txn_parse.c", "-o", work / "firedancer")
+    sol, sdk = SRC / "app-solana", SRC / "ledger-sdk"
+    for name in FD_PARSERS:
+        fd = SRC / name
+        sh("cc", "-std=c17", "-O1", "-w", "-DFD_HAS_HOSTED=1", "-I", fd, HERE / "firedancer.c", fd / "src/ballet/txn/fd_txn_parse.c", "-o", work / name)
     for name, text in SHIM.items(): (work / name).write_text(text)
     lib = sol / "libsol"
     files = [f for f in [*lib.glob("*.c"), *lib.glob("mock/*.c")] if not f.name.endswith("_test.c")]
@@ -73,8 +87,8 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         build(work)
-        for name, sdk, version in (("firedancer", "Firedancer", "26.12.1"), ("ledger", "Ledger Solana app", "1.18.1")):
-            given = [(i, data if name == "firedancer" else message_of(data, fault)) for i, (_, data, fault) in enumerate(items)]
+        for name, sdk, version in PARSERS:
+            given = [(i, data if name in FD_PARSERS else message_of(data, fault)) for i, (_, data, fault) in enumerate(items)]
             out = sh(work / name, input="".join(f"{i}\t{d.hex()}\n" for i, d in given if d is not None))
             answers = {}
             expected = {i for i, data in given if data is not None}

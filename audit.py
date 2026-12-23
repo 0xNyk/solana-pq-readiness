@@ -7,6 +7,7 @@ runs 5 objective static checks on real production source code, and writes:
   - AUDIT_SUMMARY.md
 """
 
+import argparse
 import concurrent.futures
 import json
 import os
@@ -80,10 +81,10 @@ CORE = [
     ("Wallets, Infra & Core Baseline", "sevenlabs-hq/carbon", "Carbon Indexer", None),
     ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
     ("Wallets, Infra & Core Baseline", "solana-foundation/pay", "Solana Pay", None),
-    ("Wallets, Infra & Core Baseline", "firedancer-io/firedancer", "Firedancer Validator", None),
-    ("Wallets, Infra & Core Baseline", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
-    ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
-    ("Wallets, Infra & Core Baseline", "anza-xyz/agave-block-production", "Agave Block Production", None),
+    ("Validators & Runtime", "firedancer-io/firedancer", "Firedancer Validator", None),
+    ("Validators & Runtime", "anza-xyz/agave", "Agave Validator (Mainnet)", None),
+    ("Validators & Runtime", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
+    ("Validators & Runtime", "anza-xyz/agave-block-production", "Agave Block Production", None),
     ("Wallets, Infra & Core Baseline", "solana-program/pq-key-registry", "PQ Key Registry Program", None),
     ("Core SDKs & Frameworks", "codama-idl/codama", "Codama IDL", None),
     ("Core SDKs & Frameworks", "gillsdk/gill", "Gill SDK", None),
@@ -105,7 +106,7 @@ CORE = [
     ("Perps, Lending & Staking", "solayer-labs/solayer-cli", "Solayer CLI & SDK", None),
     ("Multisigs, Oracles & Bridges", "mayan-finance/swap-sdk", "Mayan Swap SDK", None),
     ("Multisigs, Oracles & Bridges", "solana-foundation/solana-attestation-service", "Solana Attestation Service", None),
-    ("Wallets, Infra & Core Baseline", "jito-foundation/jito-solana", "Jito-Solana Validator", None),
+    ("Validators & Runtime", "jito-foundation/jito-solana", "Jito-Solana Validator", None),
     ("Wallets, Infra & Core Baseline", "solana-foundation/kora", "Kora Relayer", None),
     ("Wallets, Infra & Core Baseline", "helium/helium-program-library", "Helium Program Library", None),
     ("Wallets, Infra & Core Baseline", "helius-labs/laserstream-sdk", "Helius LaserStream SDK", None),
@@ -139,6 +140,23 @@ REPOS = CORE + [
     ("Wallets, Infra & Core Baseline", "x402-foundation/x402", "x402 Solana Payments", None),
     ("Wallets, Infra & Core Baseline", "solana-foundation/explorer", "Solana Explorer", None),
     ("Wallets, Infra & Core Baseline", "metaplex-foundation/digital-asset-rpc-infrastructure", "Metaplex DAS API", None),
+    # Validator clients that report their own ID in gossip. scripts/coverage.py compares this list with
+    # the client ID registry and mainnet stake. Zig and Go clients cannot be scanned.
+    ("Validators & Runtime", "harmonic/salsa", "Harmonic Agave", None),
+    ("Validators & Runtime", "harmonic/samba", "Harmonic Firedancer", None),
+    ("Validators & Runtime", "jito-foundation/firebam", "FireBAM", None),
+    ("Validators & Runtime", "rakurai-io/rakurai-validator", "Rakurai Validator", None),
+    ("Validators & Runtime", "paladin-bladesmith/paladin-solana", "Paladin Validator", None),
+    ("Validators & Runtime", "firedancer-io/agave", "Frankendancer Agave Runtime", None),
+    ("Validators & Runtime", "anza-xyz/agave-sdk", "Agave SDK (Transaction View)", None),
+    ("Validators & Runtime", "anza-xyz/svm", "Anza SVM", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-jet", "Yellowstone Jet", None),
+    ("Wallets, Infra & Core Baseline", "jito-labs/shredstream-proxy", "Jito ShredStream Proxy", None),
+    ("Wallets, Infra & Core Baseline", "jito-foundation/geyser-grpc-plugin", "Jito Geyser gRPC Plugin", None),
+    ("Core SDKs & Frameworks", "solana-program/compute-budget", "Compute Budget Program Clients", None),
+    ("Core SDKs & Frameworks", "solana-program/loader-v3", "Upgradeable Loader v3", None),
+    ("Core SDKs & Frameworks", "solana-program/loader-v4", "Loader v4", None),
+    ("Core SDKs & Frameworks", "solana-program/programmatic-signer", "Programmatic Signer", None),
 ]
 
 # These repos cover many chains. The audit checks out and scores only their Solana code.
@@ -200,6 +218,11 @@ REVIEW_NOTES = {
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
+    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. By default Jet refuses larger transactions, so a V2 transaction with one ML-DSA-44 signer can fit and one with two cannot.",
+    "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
+    "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
+    "firedancer-io/agave": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
+    "paladin-bladesmith/paladin-solana": "The last commit on the default branch dates from December 2025.",
     "kevinheavey/solders": "Our tests confirm that Solders reads V1 and refuses V2.",
 }
 
@@ -218,6 +241,12 @@ REVIEWED_LIMITS = {
             ("sdk-wasm-js/src/transaction.rs", "const MAX_TRANSACTION_SIZE: usize = PACKET_DATA_SIZE;"),
             ("sdk-wasm-js/src/instruction.rs", "const MAX_INSTRUCTION_DATA_LEN: usize = PACKET_DATA_SIZE;"),
         }),
+    "anza-xyz/agave-sdk": (
+        "The transaction parser applies the 1,232-byte limit only to legacy and v0 transactions, which is correct for those formats.", {
+            ("transaction-view/src/address_table_lookup_frame.rs", "((PACKET_DATA_SIZE - MIN_SIZED_PACKET_WITH_ATLS) / MIN_SIZED_ATL) as u8;"),
+            ("transaction-view/src/sanitize.rs", "if view.data().len() > solana_packet::PACKET_DATA_SIZE {"),
+            ("transaction-view/src/sanitize.rs", "if signed_len.wrapping_add(1) > solana_packet::PACKET_DATA_SIZE {"),
+        }),
     "BitGo/BitGoJS": ("The SDK declares a 1,232-byte limit but only a benchmark script uses it.", {
         ("modules/sdk-coin-sol/src/lib/constants.ts", "export const SOLANA_TRANSACTION_MAX_SIZE = 1232;"),
     }),
@@ -229,6 +258,13 @@ VALIDATOR_RUNTIME_REPOS = {
     "apfitzge/agave",
     "firedancer-io/firedancer",
     "jito-foundation/jito-solana",
+    "harmonic/salsa",
+    "harmonic/samba",
+    "jito-foundation/firebam",
+    "rakurai-io/rakurai-validator",
+    "paladin-bladesmith/paladin-solana",
+    "firedancer-io/agave",
+    "anza-xyz/svm",
 }
 
 VALIDATOR_RUNTIME_NOTES = {
@@ -1334,16 +1370,29 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "scanner_inputs": scanner_inputs,
     }
 
-def main():
+def keep_row(row: dict, item: tuple[str, str, str, str | None]) -> dict:
+    """Reuse a verified scan with the current name, category, review note and runtime results."""
+    row["category"], row["name"] = item[0], item[2]
+    row.pop("review_note", None)
+    if note := REVIEW_NOTES.get(item[1]):
+        row["review_note"] = note
+    for field in ("runtime_evidence", "v2_failure"):
+        row.pop(field, None)
+    row.update(score_fields(row["repo"], row["checks"]))
+    return row
+
+
+def main(only_missing: bool = False):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     snapshot = DATA_DIR / "scoreboard.json"
     last = {r["repo"].lower(): r for r in json.loads(snapshot.read_text())["repos"]} if snapshot.exists() else {}
-    results = []
+    known = {item[1]: last[item[1].lower()] for item in REPOS if only_missing and item[1].lower() in last}
+    results = [keep_row(known[item[1]], item) for item in REPOS if item[1] in known]
     errors = []
     extractor()  # Compile once before starting workers or cloning any repository.
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        fut_map = {ex.submit(audit_repo, item): item for item in REPOS}
+        fut_map = {ex.submit(audit_repo, item): item for item in REPOS if item[1] not in known}
         for fut in concurrent.futures.as_completed(fut_map):
             item = fut_map[fut]
             try:
@@ -1355,10 +1404,7 @@ def main():
                 if kept and "HTTP 404" in (getattr(e, "stderr", None) or ""):
                     # A deleted or private repo keeps its last verified result, and the site says so.
                     kept.setdefault("source_note", f"GitHub returned 404 during this scan. This result uses the last verified commit, {kept['short_sha']}.")
-                    for field in ("runtime_evidence", "v2_failure"):
-                        kept.pop(field, None)
-                    kept.update(score_fields(kept["repo"], kept["checks"]))
-                    results.append(kept)
+                    results.append(keep_row(kept, item))
                     print(f"[404] {item[1]} keeps {kept['short_sha']}", flush=True)
                     continue
                 errors.append((item[1], str(e)))
@@ -1503,7 +1549,13 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         print(f"  {k:20s}: FAIL={check_stats[k]['fail_count']:2d} ({check_stats[k]['fail_pct']:5.1f}%) | PARTIAL={check_stats[k]['partial_count']:2d} | PASS={check_stats[k]['pass_count']:2d}")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Refresh the post-quantum index.")
+    parser.add_argument(
+        "--missing", action="store_true",
+        help="Scan only repositories that the snapshot lacks. Existing rows keep their commits and source results.",
+    )
+    options = parser.parse_args()
     # A full publication must reproduce its runtime inputs before cloning repos.
     subprocess.run([sys.executable, BASE_DIR / "compat/run.py", "--check"], check=True)
     subprocess.run([sys.executable, BASE_DIR / "compat/matrix.py"], check=True)
-    main()
+    main(options.missing)

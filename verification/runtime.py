@@ -19,6 +19,9 @@ PACKAGES = {
     "anza-xyz/solana-sdk": "solana-transaction",
     "kevinheavey/solders": "solders",
     "firedancer-io/firedancer": "Firedancer",
+    "harmonic/samba": "Harmonic Firedancer",
+    "jito-foundation/firebam": "FireBAM",
+    "anza-xyz/agave-sdk": "agave-transaction-view",
     "ledgerhq/app-solana": "Ledger Solana app",
     "solflare-wallet/solflare-sdk": "@solflare-wallet/sdk",
 }

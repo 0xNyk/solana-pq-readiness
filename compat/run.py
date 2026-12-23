@@ -39,6 +39,7 @@ PROBES = [
             "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
         ],
     ),
+    ("agave", ["cargo", "run", "--quiet", "--locked"]),
     ("rust", ["cargo", "run", "--quiet", "--locked"]),
     ("go", ["go", "run", "-mod=readonly", "."]),
     (

@@ -1,6 +1,7 @@
 import TableScroll from "../TableScroll";
 import WireBoundaries from "./WireBoundaries";
 import { source } from "../../lib/site";
+import { validatorParsers } from "../../lib/parsers";
 import wires from "../../compat/wires.json";
 import results from "../../compat/results.json";
 
@@ -19,11 +20,11 @@ const languages: Record<string, string> = {
   sava: "Java",
   "web3-solana": "Kotlin",
   Solnet: "C#",
-  Firedancer: "Validator",
+  ...validatorParsers,
   "Ledger Solana app": "Hardware wallet",
 };
 // These read transactions too, but apps do not build on them.
-const notSdks = ["Firedancer", "Ledger Solana app"];
+const notSdks = [...Object.keys(validatorParsers), "Ledger Solana app"];
 type Test = (typeof results.tests)[number];
 const required = new Map<string, string[]>(
   formats.map(({ key }) => [
@@ -182,13 +183,15 @@ export default function SdkTests() {
       </p>
       <div className="replay-block">
         <div className="replay-block-head">
-          <h3>Validator and hardware wallet</h3>
+          <h3>Validators and hardware wallet</h3>
         </div>
         <Table label="Validator and hardware wallet support" rows={others} />
         <p className="replay-footnote">
-          We compiled the transaction parsers of Firedancer 26.12.1 and Ledger’s
-          Solana app 1.18.1 from source. “Blind signing only” means the Ledger
-          app reads the format but cannot show every instruction in this
+          We compiled the transaction parsers of Firedancer, its Harmonic and
+          FireBAM forks and Ledger’s Solana app from source. Agave reads
+          incoming transactions with the published agave-transaction-view crate.
+          The validator tests cover reading only. “Blind signing only” means the
+          Ledger app reads the format but cannot show every instruction in this
           transaction. It refuses to sign unless blind signing is on, and that
           is off by default.
         </p>

@@ -1,0 +1,527 @@
+{
+  "benchmarks": [
+    {
+      "id": "tpu-ingress",
+      "title": "Validator signature checks and packet memory",
+      "section": null,
+      "date": "2026-12-21",
+      "environment": "8-core Intel Xeon",
+      "command": "cargo run --release",
+      "raw": [
+        {
+          "repo": "0xNyk/solana-pq-tpu-bench",
+          "commit": "036947da70de4bc3286cbcc992a11d8abadf738f",
+          "file": "results.json",
+          "sha256": "563b843a2b98ffcf1162d8e5261863b12082d7b9c876361ac54e0ecf476fdfdd"
+        }
+      ],
+      "figures": [
+        {
+          "label": "Transactions checked per second on 8 threads, Ed25519 only",
+          "value": "197,483",
+          "kind": "measured",
+          "path": [
+            "suite_c_mixes",
+            0,
+            "verify_8t_tx_per_sec"
+          ]
+        },
+        {
+          "label": "Same test with a post-quantum mix averaging 3,509 B",
+          "value": "51,854",
+          "kind": "measured",
+          "path": [
+            "suite_c_mixes",
+            4,
+            "verify_8t_tx_per_sec"
+          ]
+        },
+        {
+          "label": "One ML-DSA-44 verification on 1 thread",
+          "value": "100.6 us",
+          "kind": "measured",
+          "path": [
+            "suite_c_schemes",
+            2,
+            "verify_1t_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "Firedancer packet memory at its 4,096 B limit",
+          "value": "1,043 MB",
+          "kind": "modeled",
+          "path": [
+            "suite_d_firedancer",
+            1,
+            "total_tpu_workspace_mb"
+          ],
+          "unit": " MB"
+        },
+        {
+          "label": "Firedancer packet memory at 12,288 B",
+          "value": "2,947 MB",
+          "kind": "modeled",
+          "path": [
+            "suite_d_firedancer",
+            3,
+            "total_tpu_workspace_mb"
+          ],
+          "unit": " MB"
+        }
+      ]
+    },
+    {
+      "id": "vote-verification",
+      "title": "Checking a quorum of ML-DSA-44 votes",
+      "section": null,
+      "date": "2026-12-21",
+      "environment": "8-core Intel Xeon",
+      "command": "cargo run --release -- default_x86_64",
+      "raw": [
+        {
+          "repo": "0xNyk/solana-pq-vote-aggregation-bench",
+          "commit": "1435f9f74818cd2e146ee881f31c0960b4325319",
+          "file": "results.json",
+          "sha256": "1c471c0d87f37e3296e7a9e1197f04ffc84c05ad6ef333929813d398de7419b0"
+        }
+      ],
+      "figures": [
+        {
+          "label": "390 votes on 1 thread, median",
+          "value": "30.8 ms",
+          "kind": "measured",
+          "path": [
+            "measured_local",
+            "default_x86_64",
+            "baseline_1t_ms",
+            "p50"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "390 votes on 8 threads, best median",
+          "value": "4.0 ms",
+          "kind": "measured",
+          "path": [
+            "measured_local",
+            "default_x86_64",
+            "optimized_8t_rayon_ms",
+            "p50"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "Share of a 200 ms slot on 8 threads",
+          "value": "2.0%",
+          "kind": "measured",
+          "path": [
+            "measured_local",
+            "default_x86_64",
+            "optimized_8t_rayon_ms",
+            "slot_pct"
+          ],
+          "digits": 1,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "wallet-signing",
+      "title": "Wallet key generation and signing",
+      "section": null,
+      "date": "2026-12-21",
+      "environment": "Intel Xeon, native Rust (fips204 0.5.2)",
+      "command": "./run-all.sh",
+      "raw": [
+        {
+          "repo": "0xNyk/solana-pq-wallet-bench",
+          "commit": "db1532b18069d68d14dddae7704c359dd2429e7c",
+          "file": "results.json",
+          "sha256": "f8f97019e0a5c237d54f21ee3791ae64e99d6419da1575736dee312c7b984b57"
+        }
+      ],
+      "figures": [
+        {
+          "label": "ML-DSA-44 key generation, median",
+          "value": "0.118 ms",
+          "kind": "measured",
+          "path": [
+            "native_rust_x86_64",
+            1,
+            "keygen",
+            "p50_ms"
+          ],
+          "digits": 3,
+          "unit": " ms"
+        },
+        {
+          "label": "ML-DSA-44 signature over 200 B, median",
+          "value": "0.291 ms",
+          "kind": "measured",
+          "path": [
+            "native_rust_x86_64",
+            1,
+            "sign",
+            "p50_ms"
+          ],
+          "digits": 3,
+          "unit": " ms"
+        },
+        {
+          "label": "Same signature, 99th percentile",
+          "value": "1.469 ms",
+          "kind": "measured",
+          "path": [
+            "native_rust_x86_64",
+            1,
+            "sign",
+            "p99_ms"
+          ],
+          "digits": 3,
+          "unit": " ms"
+        }
+      ]
+    },
+    {
+      "id": "jito-bundles",
+      "title": "Jito bundles and BAM",
+      "section": "jito-bundle-receipt",
+      "date": "2026-12-22",
+      "environment": "8-core Intel Xeon",
+      "command": "cargo run --release",
+      "raw": [
+        {
+          "repo": "0xNyk/jito-pq-bundle-bench",
+          "commit": "12933dcbb6d95b4f46629af212b0cd888bb11da1",
+          "file": "results.json",
+          "sha256": "2a3e26e8b462864e325c15935911e9d36b29b19c3f9d0e7e232aa018e52e679c"
+        }
+      ],
+      "figures": [
+        {
+          "label": "Checking a 5-transaction ML-DSA-44 bundle, 1 thread",
+          "value": "526.5 us",
+          "kind": "measured",
+          "path": [
+            "scenarios",
+            3,
+            "measured_verify_1t_median_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "Checking a 5-transaction Ed25519 bundle, 1 thread",
+          "value": "233.7 us",
+          "kind": "measured",
+          "path": [
+            "scenarios",
+            0,
+            "measured_verify_1t_median_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "ML-DSA-44 bundle, 8 threads",
+          "value": "175.9 us",
+          "kind": "measured",
+          "path": [
+            "scenarios",
+            3,
+            "measured_verify_8t_median_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "Ed25519 bundle, 8 threads",
+          "value": "60.8 us",
+          "kind": "measured",
+          "path": [
+            "scenarios",
+            0,
+            "measured_verify_8t_median_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "Ed25519 bundles per 200 ms slot",
+          "value": "2,291",
+          "kind": "exact",
+          "path": [
+            "scenarios",
+            0,
+            "max_bundles_per_200ms_slot_entry_budget"
+          ]
+        },
+        {
+          "label": "ML-DSA-44 bundles per 200 ms slot",
+          "value": "457",
+          "kind": "exact",
+          "path": [
+            "scenarios",
+            3,
+            "max_bundles_per_200ms_slot_entry_budget"
+          ]
+        },
+        {
+          "label": "Drop in bundles per slot",
+          "value": "5.01x",
+          "kind": "exact",
+          "path": [
+            "scenarios",
+            0,
+            "max_bundles_per_200ms_slot_entry_budget"
+          ],
+          "over": [
+            "scenarios",
+            3,
+            "max_bundles_per_200ms_slot_entry_budget"
+          ],
+          "digits": 2,
+          "unit": "x"
+        }
+      ]
+    },
+    {
+      "id": "falcon-fuzzing",
+      "title": "Falcon-512 verifiers compared by fuzzing",
+      "section": "falcon512-diff-receipt",
+      "date": "2026-12-22",
+      "environment": "x86_64 Linux",
+      "command": "./scripts/fetch-upstream.sh && cargo run --manifest-path harness/Cargo.toml --release",
+      "raw": [
+        {
+          "repo": "0xNyk/falcon512-diff-fuzz",
+          "commit": "c23be7398ad6537787c131b4896b3d6404677587",
+          "file": "results.json",
+          "sha256": "954a08ef72e6b73259bcb37a4821938205cff65e0546c0700dfce734372fb52d"
+        }
+      ],
+      "figures": [
+        {
+          "label": "Fuzz cases",
+          "value": "150,000",
+          "kind": "measured",
+          "path": [
+            "differential_fuzzing",
+            "total_cases"
+          ]
+        },
+        {
+          "label": "Cases where Blueshift and PQClean disagree",
+          "value": "0",
+          "kind": "measured",
+          "path": [
+            "differential_fuzzing",
+            "blueshift_vs_pqclean_padded_divergences"
+          ]
+        },
+        {
+          "label": "Valid compact signatures Firedancer PR #9446 accepts, of 1,000",
+          "value": "832",
+          "kind": "measured",
+          "path": [
+            "valid_corpus",
+            "firedancer_9446_o2_compact_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quic-rotor",
+      "title": "QUIC handshakes and Rotor block propagation",
+      "section": "firedancer-quic-receipt",
+      "date": "2026-12-22",
+      "environment": "8-core Intel Xeon",
+      "command": "cd rust-harness && cargo +1.100.1 run --release",
+      "raw": [
+        {
+          "repo": "0xNyk/rotor-quic-pq-bench",
+          "commit": "57fb597309c0a993a3e7e900e907ed5e6c926a8a",
+          "file": "results.json",
+          "sha256": "600533418baea79eb2478cb37ff0fce5fdfa2cd983eb1baec194a9c347e7082b"
+        }
+      ],
+      "figures": [
+        {
+          "label": "Reed-Solomon 32:32 encode, mean",
+          "value": "353.5 us",
+          "kind": "measured",
+          "path": [
+            "direct_reed_solomon_32_32_cpu_benchmark",
+            "encode_mean_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "Recover 32 lost shreds, mean",
+          "value": "355.0 us",
+          "kind": "measured",
+          "path": [
+            "direct_reed_solomon_32_32_cpu_benchmark",
+            "decode_32_erasures_mean_us"
+          ],
+          "digits": 1,
+          "unit": " us"
+        },
+        {
+          "label": "ML-DSA-44 X.509 handshakes over 200 ms at 80 ms RTT and 5% loss",
+          "value": "37.3%",
+          "kind": "modeled",
+          "path": [
+            "modeled_quic_wan_results",
+            55,
+            "slot_miss_rate_200ms"
+          ],
+          "scale": 100,
+          "digits": 1,
+          "unit": "%"
+        },
+        {
+          "label": "Median Rotor latency for a full 12 KiB block at 80 ms RTT and 2% loss",
+          "value": "225.8 ms",
+          "kind": "modeled",
+          "path": [
+            "modeled_rotor_wan_results",
+            58,
+            "p50_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "Same with losses in bursts",
+          "value": "303.9 ms",
+          "kind": "modeled",
+          "path": [
+            "modeled_rotor_wan_results",
+            67,
+            "p50_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        }
+      ]
+    },
+    {
+      "id": "stark-aggregation",
+      "title": "STARK vote aggregation for Quantumglow",
+      "section": "quantumglow-stark-receipt",
+      "date": "2026-12-22",
+      "environment": "8-core Intel Xeon, AVX-512",
+      "command": null,
+      "raw": [
+        {
+          "repo": "0xNyk/quantumglow-stark-bench",
+          "commit": "66d216ba63dbd31fa7e3cd8d86f19a2bddc43d1a",
+          "file": "results.json",
+          "sha256": "8796d9489f40a23dfaaeb1b86dbf06151c9ba1eeb9bd61f268d762be0dc9070d"
+        }
+      ],
+      "figures": [
+        {
+          "label": "One 2-to-1 leanVM merge, proving",
+          "value": "209.0 ms",
+          "kind": "measured",
+          "path": [
+            "critical_paths_measured_8core_avx512",
+            3,
+            "merge_prove_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "Verifying that merge",
+          "value": "22.1 ms",
+          "kind": "measured",
+          "path": [
+            "critical_paths_measured_8core_avx512",
+            3,
+            "verify_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "1,024 signatures with Plonky3",
+          "value": "636.9 ms",
+          "kind": "measured",
+          "path": [
+            "critical_paths_measured_8core_avx512",
+            0,
+            "compute_only_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        },
+        {
+          "label": "Plonky3 on 64 cores plus 40 ms network",
+          "value": "221.9 ms",
+          "kind": "modeled",
+          "path": [
+            "modeled_validator_projections",
+            "scenarios",
+            1,
+            "total_with_40ms_wan_ms"
+          ],
+          "digits": 1,
+          "unit": " ms"
+        }
+      ]
+    }
+  ],
+  "local": [
+    {
+      "id": "sdk-formats",
+      "title": "Reading and writing V2 transactions",
+      "href": "/transactions/#sdk-tests",
+      "file": "compat/results.json",
+      "command": "python3 compat/run.py --check"
+    },
+    {
+      "id": "wire-boundaries",
+      "title": "Signed transactions at 8 and 12 KiB",
+      "href": "/transactions/#wire-boundaries",
+      "file": "compat/boundaries.json",
+      "command": "python3 compat/run.py --boundaries"
+    },
+    {
+      "id": "mainnet-replay",
+      "title": "Mainnet blocks rebuilt as V2",
+      "href": "/transactions/#replay",
+      "file": "replay/blocks.json",
+      "command": "uv run --with requests --with numpy replay/blocks.py --check"
+    }
+  ],
+  "gaps": [
+    {
+      "area": "Validator under load",
+      "missing": "This index has no slot times, replay speed or vote timing from a validator under a sustained post-quantum workload. The signature and packet tests cover separate stages."
+    },
+    {
+      "area": "RPC and Geyser",
+      "missing": "We have no latency or throughput measurements for V2 transactions through an RPC node, Geyser plugin or ShredStream."
+    },
+    {
+      "area": "Real network",
+      "missing": "The Rotor and wide-area QUIC figures come from simulations. We have not measured between real sites."
+    },
+    {
+      "area": "Confirmation time",
+      "missing": "The Edgenet probes show which transactions are accepted. They do not measure the time from sending to finality."
+    },
+    {
+      "area": "Falcon-512 cost",
+      "missing": "The Dec 21 Falcon-512 compute and CPU figures have no published raw file, so they cannot be checked independently."
+    }
+  ]
+}

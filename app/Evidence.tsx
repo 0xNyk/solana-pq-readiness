@@ -6,6 +6,7 @@ import {
   type Repository,
   type SizeProbes,
 } from "../lib/audit";
+import { sourceBuilt } from "../lib/parsers";
 import { receiptFor } from "../lib/receipts";
 function BoundaryResults({ probes }: { probes?: SizeProbes }) {
   if (!probes) return null;
@@ -120,9 +121,9 @@ export function Evidence({
           {repo.runtime_evidence ? (
             <>
               <p>
-                {["Firedancer", "Ledger Solana app"].includes(
-                  repo.runtime_evidence.package,
-                ) && <>This test used a parser built from pinned source. </>}
+                {sourceBuilt.includes(repo.runtime_evidence.package) && (
+                  <>This test used a parser built from pinned source. </>
+                )}
                 On {repo.runtime_evidence.tested_at.slice(0, 10)},{" "}
                 {repo.runtime_evidence.package} ({repo.runtime_evidence.version}
                 ) passed {repo.runtime_evidence.passed} of{" "}
