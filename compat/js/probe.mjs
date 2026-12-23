@@ -8,6 +8,10 @@ import * as web3Latest from "web3js-latest";
 import * as web3Experimental from "web3js-experimental";
 import * as kitRelease from "kit";
 import * as kitExperimental from "kit-experimental";
+import {
+  deserializeTransactions,
+  serializeTransactions,
+} from "jito-ts/dist/sdk/block-engine/utils.js";
 import * as gill from "gill";
 
 const require = createRequire(import.meta.url);
@@ -56,6 +60,14 @@ const sdks = [
   ["kit", kit(kitRelease)],
   ["kit-experimental", kit(kitExperimental)],
   ["gill", kit(gill)],
+  [
+    "jito-ts",
+    {
+      read: (data) => deserializeTransactions([{ data }])[0],
+      isV2: (tx) => tx.version === 2,
+      write: (tx) => serializeTransactions([tx])[0].data,
+    },
+  ],
   ["@metaplex-foundation/umi-bundle-defaults", umi()],
 ];
 const message = (error) => String(error?.message ?? error).split("\n")[0];
@@ -78,6 +90,12 @@ for (const [alias, { read, write, isV2 }] of sdks) {
     } catch (error) {
       Object.assign(row, { result: "cannot read", error: message(error) });
     }
+    if (
+      name === "jito-ts" &&
+      ["legacy", "v0"].includes(format) &&
+      row.result !== "ok"
+    )
+      throw new Error("Packet codec control failed: " + row.error);
     console.log(JSON.stringify(row));
   }
 }

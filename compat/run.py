@@ -24,6 +24,14 @@ PROBES = [
         ],
     ),
     (
+        "pay",
+        [
+            "sh",
+            "-c",
+            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
+        ],
+    ),
+    (
         "wallets",
         [
             "sh",
@@ -73,6 +81,17 @@ def run(probe):
     return [
         json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")
     ]
+
+
+def check_merchants(rows, wires):
+    expected = sorted((w["transaction"], w["format"]) for w in wires)
+    actual = sorted((r["transaction"], r["format"]) for r in rows)
+    if (
+        not expected
+        or actual != expected
+        or len({(r["merchant"], r["version"]) for r in rows}) != 1
+    ):
+        raise ValueError("Incomplete or mixed merchant fixture results")
 
 
 def check_boundaries(rows):
@@ -143,6 +162,7 @@ def main():
         "wallets": [r for r in rows if "check" in r],
         "invalid": [r for r in rows if "vector" in r],
         "libraries": [r for r in rows if "library" in r],
+        "merchants": [r for r in rows if "merchant" in r],
         "streams": [r for r in rows if "stream" in r],
     }
     boundaries = [r for r in rows if "boundary" in r]
@@ -155,9 +175,9 @@ def main():
         from verification.runtime import collect
 
         stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
-        collect(
-            {"tested_at": stamp, **out}, json.loads((HERE / "wires.json").read_text())
-        )
+        wires = json.loads((HERE / "wires.json").read_text())
+        check_merchants(out["merchants"], wires)
+        collect({"tested_at": stamp, **out}, wires)
     if args.check or args.boundaries:
         if json.loads(profile.read_text())["tests"] != boundaries:
             raise SystemExit("12 KiB probes differ from boundaries.json")

@@ -42,7 +42,8 @@ export default function Overview({
                 complete V2 test pass up to 8 KiB. The 12 KiB model is unscored.
                 Of {rows.length} repositories,{" "}
                 {rows.filter((r) => r.runtime_evidence).length} have comparable
-                runtime tests.
+                runtime tests. “V2 unscored” means we lack a comparable parser
+                result. Some projects only handle instructions.
               </>
             )}
           </p>

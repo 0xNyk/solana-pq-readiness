@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
+import { SolanaWalletAdapterWallet } from "@solana/wallet-standard-wallet-adapter-base";
 import * as phantom from "@phantom/parsers";
 import { PublicKey, SystemProgram } from "@solana/web3.js";
 import * as token from "@solana/spl-token";
@@ -53,9 +54,7 @@ const solflare = createRequire(
 );
 const own = solflare("@solana/web3.js");
 const { version } = solflare("@solana/web3.js/package.json");
-for (const { format, bytes, wire } of wires.filter(
-  (w) => w.format !== "legacy",
-)) {
+for (const { format, bytes, wire } of wires) {
   const raw = Buffer.from(wire, "base64");
   print(
     "@solflare-wallet/sdk",
@@ -95,3 +94,52 @@ const [address] = await program.findAssociatedTokenPda({
 print("@solana-program/token", "off-curve owner", "default arguments", () =>
   address === same ? "derives" : "different address",
 );
+
+// Exercise the published wallet bridge on already signed bytes. The local
+// adapter returns the object unchanged. There are no keys or RPC calls.
+const bridge = "@solana/wallet-standard-wallet-adapter-base";
+let decoded;
+const wallet = new SolanaWalletAdapterWallet(
+  {
+    publicKey: PublicKey.default,
+    supportedTransactionVersions: new Set(["legacy", 0, 1, 2]),
+    on() {},
+    off() {},
+    async signTransaction(tx) {
+      decoded = tx;
+      return tx;
+    },
+  },
+  "solana:devnet",
+  "https://api.devnet.solana.com",
+);
+const sign = wallet.features["solana:signTransaction"].signTransaction;
+for (const { transaction, format, wire } of wires) {
+  const raw = Buffer.from(wire, "base64");
+  const row = {
+    sdk: bridge,
+    version: installed(bridge),
+    transaction,
+    result: "ok",
+    error: "",
+  };
+  decoded = undefined;
+  try {
+    const [out] = await sign({
+      account: wallet.accounts[0],
+      transaction: new Uint8Array(raw),
+    });
+    if (!decoded || (format === "v2" && decoded.version !== 2)) {
+      row.result = "cannot read";
+      row.error = "Unexpected transaction version";
+    } else if (!Buffer.from(out.signedTransaction).equals(raw))
+      row.result = "different bytes";
+  } catch (error) {
+    row.result = decoded ? "read only" : "cannot read";
+    row.error = String(error.message).split("\n")[0];
+  }
+  if (["legacy", "v0"].includes(format) && row.result !== "ok")
+    throw new Error("Bridge control failed: " + row.error);
+  console.log(JSON.stringify(row));
+}
+wallet.destroy();

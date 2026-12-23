@@ -78,6 +78,14 @@ python3 solpq.py check ../agave --repo anza-xyz/agave --base origin/main --fail-
 
 Use a full target checkout. Replace `origin/main` with the actual base ref or commit available locally. The first command reads the bundled report. The next two compare source checks against the working tree, including non-ignored new files. A point loss on any individual check triggers exit 1 with the gate enabled. Exit 2 means the scan failed. Local checks leave both repositories unchanged and compare only source subtotals. Add `--lean` to cross-check the local scan after installing Lean.
 
+## Which branches and releases count?
+
+The scanner scores one commit per repository. It follows the GitHub default branch unless the index pins a different branch. Each report names the branch and commit. Runtime tests use pinned releases, which may differ from that commit.
+
+Run `python3 scripts/upstream.py` with an authenticated GitHub CLI to check public branch names, open PR titles and head names, and open issue titles. Add `--repo anza-xyz/kit` to check one project. The command paginates through each list and reports topic matches, counts and branch drift. It does not read discussion bodies, execute branch code or change scores. The separate PR history covers selected work and can include closed PRs.
+
+The Jito packet codec and Wallet Standard bridge tests use signed bytes without broadcasting. The bridge’s local adapter returns its input unchanged. The Solana Pay probe uses a local merchant response. Its results stay separate because legacy and v0 failed signature verification. Programs that consume instructions need an execution test with a V2 client. A dependency’s parser result cannot establish that the program works.
+
 ## Verify the published scores
 
 Install [Elan](https://lean-lang.org/install/) before refreshing either index or running the Python tests. To check both snapshots without cloning any repositories, run

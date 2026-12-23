@@ -1,11 +1,10 @@
 import base64
-import base64
 import json
 import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from compat.run import check_boundaries
+from compat.run import check_boundaries, check_merchants
 from verification import check, runtime
 
 
@@ -13,6 +12,60 @@ class ParserScoreTests(unittest.TestCase):
     def setUp(self):
         self.results = json.loads((runtime.COMPAT / "results.json").read_text())
         self.wires = json.loads((runtime.COMPAT / "wires.json").read_text())
+
+    def test_scored_builds_require_both_controls(self):
+        for repo, package in runtime.PACKAGES.items():
+            group = "wallets" if package == "@solflare-wallet/sdk" else "tests"
+            rows = self.results[group]
+            for w in self.wires:
+                if w["format"] not in ("legacy", "v0"):
+                    continue
+                with self.subTest(repo=repo, control=w["format"]):
+                    row = next(
+                        r
+                        for r in rows
+                        if r["sdk"] == package
+                        and (
+                            r.get("transaction") == w["transaction"]
+                            or r.get("subject") == f"{w['format']} {w['bytes']} B"
+                        )
+                    )
+                    for replacement in (
+                        [],
+                        [row, row],
+                        [dict(row, result="cannot read")],
+                    ):
+                        changed = [r for r in rows if r is not row] + replacement
+                        with self.assertRaisesRegex(ValueError, "format control"):
+                            runtime.collect(
+                                {**self.results, group: changed}, self.wires
+                            )
+
+    def test_direct_and_diagnostic_coverage(self):
+        evidence = runtime.collect(self.results, self.wires)
+        for repo in ["jito-labs/jito-ts", "anza-xyz/wallet-standard"]:
+            self.assertEqual(evidence[repo]["unreadable"], 4)
+            self.assertEqual(runtime.runtime_fields(repo)["runtime_status"], "FAILED")
+        self.assertNotIn("solana-foundation/pay", evidence)
+        merchants = self.results["merchants"]
+        check_merchants(merchants, self.wires)
+        for changed in [
+            [],
+            merchants[:-1],
+            merchants + merchants,
+            [dict(merchants[0], version="other"), *merchants[1:]],
+        ]:
+            with self.assertRaisesRegex(ValueError, "merchant"):
+                check_merchants(changed, self.wires)
+        self.assertCountEqual(
+            [(r["transaction"], r["format"]) for r in self.results["merchants"]],
+            [(w["transaction"], w["format"]) for w in self.wires],
+        )
+        for row in self.results["merchants"]:
+            self.assertEqual(
+                row["result"],
+                "cannot read" if row["format"] == "v2" else "verification error",
+            )
 
     def test_boundary_matrix_matches_exact_locked_builds_and_sizes(self):
         rows = json.loads((runtime.COMPAT / "boundaries.json").read_text())["tests"]
@@ -91,6 +144,17 @@ class ParserScoreTests(unittest.TestCase):
             for v, result in versions
             for tx in fixtures
         ]
+        self.results["tests"].extend(
+            {
+                "sdk": "example",
+                "version": v,
+                "transaction": w["transaction"],
+                "result": "ok",
+            }
+            for v, _ in versions
+            for w in self.wires
+            if w["format"] in ("legacy", "v0")
+        )
         suite = deepcopy(runtime.SUITE)
         suite["builds"] = {"example": [v for v, _ in versions]}
         with (

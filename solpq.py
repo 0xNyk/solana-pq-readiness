@@ -238,6 +238,8 @@ def report(args):
 
 def render(result):
     print(f"{result['repo']}  {result['kind']}  HEAD {result['head_sha']}")
+    if result.get("default_branch"):
+        print(f"Scanned branch {result['default_branch']}")
     if result.get("source_note"):
         print(result["source_note"])
     print(

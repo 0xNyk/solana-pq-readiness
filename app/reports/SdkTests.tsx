@@ -193,6 +193,23 @@ export default function SdkTests() {
           is off by default.
         </p>
       </div>
+      <p className="replay-footnote">
+        Jito’s packet codec reads and writes block engine packets. The Wallet
+        Standard bridge passes decoded transactions to a local adapter that
+        returns them unchanged. Neither test signs or sends transactions.
+      </p>
+      <p id="pay-control" className="replay-footnote">
+        Solana Pay {results.merchants[0].version} · unscored. We supplied signed
+        transactions through a local merchant response. The SDK could not decode{" "}
+        {
+          results.merchants.filter(
+            (r) => r.format === "v2" && r.result === "cannot read",
+          ).length
+        }{" "}
+        of {v2.length} V2 transactions. Legacy, v0 and v1 reached signature
+        verification, where the library required an extractable public key. The
+        failed controls prevent a V2 score.
+      </p>
       <WireBoundaries />
     </section>
   );

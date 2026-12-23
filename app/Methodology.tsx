@@ -51,7 +51,9 @@ export default function Methodology({
           <p>
             Five static checks score the recorded commit for each repository
             against Solana Edgenet {version} (ML-DSA-44 and Transaction V2). The
-            repository list flags any unavailable branch tips.
+            scanner uses one branch per repository, usually the default. PRs,
+            issues and other branches do not contribute points. The repository
+            list flags unavailable branch tips.
           </p>
         )}
         <ol id="methodology-list">
