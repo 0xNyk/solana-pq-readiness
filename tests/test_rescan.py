@@ -40,6 +40,14 @@ class RescanTest(unittest.TestCase):
         for latest, tested in (("8.7.0", "8.7.0"), ("8.6.0", "8.7.0"), ("9.0.0-rc.1", "8.7.0"), ("9.0.0", "b60cf5c0")):
             self.assertFalse(rescan.newer(latest, tested))
 
+    def test_a_new_release_matters_only_to_the_project_that_publishes_it(self):
+        with mock.patch.object(rescan, "fetch", return_value={"version": "99.0.0"}):
+            self.assertIn("99.0.0 is out", rescan.release(ROWS["solana-foundation/solana-web3.js"]))
+            self.assertIsNone(rescan.release(ROWS["solayer-labs/solayer-cli"]))
+        packages = [r["runtime_evidence"]["package"] for repo, r in ROWS.items() if "runtime_evidence" in r and repo not in rescan.LOCKED]
+        npm = [p for p in packages if p.startswith("@")]
+        self.assertEqual(len(npm), len(set(npm)))
+
     def test_reads_the_newest_stable_tag(self):
         tags = "".join(f"abc\trefs/tags/{t}\n" for t in ("v26.9.5", "v26.11.5-harmonic", "v26.12.1", "v27.0.0-rc.1", "0.29.0"))
         with mock.patch.object(rescan.subprocess, "run", return_value=done(0, tags)):
