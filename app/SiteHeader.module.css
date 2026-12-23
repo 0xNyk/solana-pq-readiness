@@ -140,7 +140,7 @@
 .header .skip:focus {
   transform: none;
 }
-@media (max-width: 980px) {
+@media (max-width: 1130px) {
   .inner {
     gap: 16px;
   }

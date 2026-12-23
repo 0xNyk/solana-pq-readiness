@@ -66,6 +66,15 @@ export default async function Report(props: Props) {
         />
         <div className="report-actions flex">
           <a href="/#repositories">← PQ repositories</a>
+          <a
+            href={
+              "/developers/?repo=" +
+              encodeURIComponent(repo.repo) +
+              "#local-check"
+            }
+          >
+            Check a local branch
+          </a>
           {client && (
             <a href="#constellation">Constellation · {client.score}/100 ↓</a>
           )}

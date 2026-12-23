@@ -1,0 +1,113 @@
+import ReportPage from "../ReportPage";
+import { pageMetadata, source } from "../../lib/site";
+import { reportPages } from "../../lib/sections";
+import snapshot from "../../data/scoreboard.json";
+import Commands from "./Commands";
+import styles from "./guide.module.css";
+
+const path = "/developers/";
+const { title, description } = reportPages[path];
+export const metadata = pageMetadata(path, title, description);
+export const viewport = { themeColor: "#030303" };
+export default function Page() {
+  return (
+    <ReportPage path={path}>
+      <div className={styles.guide}>
+        <section id="local-check">
+          <h2>Check a branch locally</h2>
+          <p>
+            Start beside your project with Git and Python 3.11 or newer. The CLI
+            uses the Python standard library. It reads local files without
+            uploading source, building your project or asking for a wallet.
+          </p>
+          <pre>
+            <code>{`git clone ${source}.git
+cd solana-pq-readiness`}</code>
+          </pre>
+          <Commands repos={snapshot.repos.map((r) => r.repo).sort()} />
+        </section>
+        <section id="ci-check">
+          <h2>Catch regressions in CI</h2>
+          <p>
+            Pin the scanner to a reviewed commit. Set <code>BASE_SHA</code> to
+            the PR base commit and make sure it exists in the target checkout.
+            Use a full checkout with enough history for both revisions. Save
+            stdout as a JSON artifact.
+          </p>
+          <dl>
+            <dt>0</dt>
+            <dd>
+              The scan completed. With the regression flag, no check lost
+              points.
+            </dd>
+            <dt>1</dt>
+            <dd>
+              At least one check lost points with{" "}
+              <code>--fail-on-regression</code>. Inspect{" "}
+              <code>regressions</code> and the file and line evidence, even if
+              the total rose.
+            </dd>
+            <dt>2</dt>
+            <dd>
+              The command failed. Check the revision, checkout path and scanner
+              diagnostics on stderr.
+            </dd>
+          </dl>
+          <p>
+            Local scores cover source only. The published score can be lower
+            when a tested parser failed every V2 fixture. A passing source check
+            can also mean the scanner found nothing to flag.
+          </p>
+          <p>
+            Add <code>--lean</code> for the{" "}
+            <a href={source + "#verify-the-published-scores"}>
+              Lean cross-check
+            </a>{" "}
+            of file selection, supported extraction rules and scoring.{" "}
+            <a href="/AGENTS.md">Read AGENTS.md</a> for the JSON fields and
+            review checklist.
+          </p>
+        </section>
+        <section id="runtime-tests">
+          <h2>Test the behavior you changed</h2>
+          <h3>Validator and RPC</h3>
+          <p>
+            Compare the <a href="/transactions/#replay">mainnet replay</a> with
+            the transaction shapes your client handles. Use the{" "}
+            <a href={source + "#edgenet-validator-compatibility"}>
+              read-only Edgenet probe
+            </a>{" "}
+            to check finalized RPC responses. A successful decode alone says
+            nothing about program execution.
+          </p>
+          <h3>SDK and wallet</h3>
+          <p>
+            Run the{" "}
+            <a href={source + "/blob/main/compat/wires.json"}>
+              saved wire fixtures
+            </a>{" "}
+            through your own build. Check decoding and byte-for-byte
+            serialization separately. Compare the{" "}
+            <a href="/transactions/#sdk-tests">tested releases</a> and{" "}
+            <a href="/transactions/#code-matrix">wallet adapters</a> before
+            attributing a failure to a dependency.
+          </p>
+          <h3>Program and token account</h3>
+          <p>
+            Trace account derivation and owner checks. Test valid off-curve
+            owners where supported and keep invalid account and authority checks
+            in the suite. Review{" "}
+            <a href="/transactions/#invalid-tests">boundary cases</a> alongside
+            successful examples.
+          </p>
+          <p>
+            In your PR, include the base and head commits, affected check, file
+            and line, tested build, and the behavior you reproduced. Link to the{" "}
+            <a href="/data.json">PQ snapshot</a> and distinguish measured
+            results from source findings.
+          </p>
+        </section>
+      </div>
+    </ReportPage>
+  );
+}

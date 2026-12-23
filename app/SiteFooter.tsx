@@ -18,6 +18,7 @@ export default function SiteFooter({ kind }: { kind: IndexKind }) {
           Scoring source
         </a>
         {pq && <a href="https://ratum.xyz">Ratum ELF Index</a>}
+        <a href="/developers/">Developer guide</a>
         <a href={source}>Contribute on GitHub</a>
         <a href="https://vardek.xyz">Vardek</a>
         <a href="https://x.com/nykdotdev">@nykdotdev</a>
