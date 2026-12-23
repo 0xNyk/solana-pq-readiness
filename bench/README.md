@@ -1,0 +1,36 @@
+# Validator benchmark
+
+This times two jobs that larger post-quantum transactions make heavier for a Solana validator: checking signatures and cutting a block into shreds. Signature checks are compared by scheme. Shredding depends on block size, not on the scheme inside, so it is timed by size. The benchmark builds and calls Agave's own code at one pinned commit.
+
+The commit comes from [an open pull request](https://github.com/anza-xyz/agave-block-production/pull/131) that adds Transaction V2 and ML-DSA-44. It isn't a released validator, and its speed can change before release.
+
+## Run it
+
+You need Git, rustup, Python 3.11 or newer, a C compiler, Clang with libclang, CMake, Perl and about 5 GB of free disk space. On Ubuntu:
+
+```sh
+sudo apt-get install build-essential clang libclang-dev cmake perl pkg-config protobuf-compiler
+python3 bench/run.py my-machine
+```
+
+On a Mac with Homebrew's LLVM, put `LIBCLANG_PATH=/opt/homebrew/opt/llvm/lib DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/opt/llvm/lib` before the command.
+
+The script measures three times and saves `bench/results/my-machine.json`. Before each run it waits for other programs to use 10% of the machine or less, and stops if they don't. It can't see programs that start during a run. `--allow-busy` measures anyway and saves `"idle": false`. Don't cite those results, or results with `"virtual_machine": true`, as validator speed.
+
+## What each part measures
+
+**`check`** is one signature check on one thread, in nanoseconds. All schemes sign the same transfer messages with 1,024 different keys. The `includes` field matters when you compare rows:
+
+- Agave's ML-DSA-44 check also hashes the public key and derives the sender's address from it. The "address check only" row shows that part alone.
+- Rows with `"in_agave": false` are other libraries, included for comparison. They skip the address check.
+- `Falcon-512` is the original Falcon scheme. `FN-DSA-512 (draft)` follows the unfinished FIPS 206 draft, which hashes the message differently. Agave has neither.
+
+**`verify`** sends whole signed transactions through `ed25519_verify_serial`, the function that Agave's signature stage calls for every scheme. As in Agave, each worker thread takes the next batch from one channel, and a batch holds one transaction, which is how Agave's QUIC server delivers them. We fill the channel first, so no thread waits for the network. Agave's own channel type may cost slightly more or less than ours. The figure includes parsing. It leaves out receiving packets, removing duplicates, dropping low-priority packets and passing results to the next stage. Agave uses half of the logical cores for this job by default.
+
+**`shred`** cuts 1, 5 and 10 MiB of random data into data and coding shreds on one thread, as Agave's broadcast stage does. It includes the Merkle trees and the leader's Ed25519 signatures. It leaves out serializing the entries, writing to disk and sending. The data goes in as batches of two full sets of 32 shreds. That size is our choice, since real batches vary. A last batch that is only partly full is padded to a whole set. A leader does this work bit by bit during its slot, so read the time as total work, not as one long pause.
+
+## Reading a result
+
+`median` is the middle of the three run medians, all listed in `run_medians`. `p10` and `p90` show the spread within a run. The file also records the CPU, compiler, build flags and how busy the machine was before each run.
+
+The build uses Agave's flags, its memory allocator and its default release profile. Agave's `release-with-lto` profile optimizes further and may be faster.

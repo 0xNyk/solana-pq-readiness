@@ -1,0 +1,63 @@
+[package]
+name = "validator-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+exclude = [".src"]
+
+[dependencies]
+solana-perf = { path = ".src/agave/perf", features = ["agave-unstable-api"] }
+solana-ledger = { path = ".src/agave/ledger", features = ["agave-unstable-api"] }
+solana-ml-dsa-keypair = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+solana-typed-signature = { version = "0.1", features = ["verify"] }
+solana-message = "6"
+solana-transaction = { version = "6", features = ["wincode"] }
+solana-hash = "4"
+solana-keypair = "4"
+solana-pubkey = "4"
+solana-signer = "4"
+solana-system-interface = "3"
+wincode = "0.6"
+rayon = "1"
+crossbeam-channel = "0.5"
+serde_json = "1"
+fn-dsa = "=0.4.0"
+aws-lc-rs = { version = "=1.20.0", features = ["unstable"] }
+pqcrypto-falcon = "=0.4.1"
+pqcrypto-traits = "0.3"
+jemallocator = { package = "tikv-jemallocator", version = "0.6.0", features = ["unprefixed_malloc_on_supported_platforms", "stats"] }
+
+[profile.release]
+lto = "thin"
+incremental = false
+
+[patch.crates-io]
+agave-transaction-view = { git = "https://github.com/blueshift-gg/agave-sdk", rev = "c166a83aac9916df582248527c81256b0e2aec05" }
+solana-message = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+solana-svm-transaction = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+solana-transaction = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+solana-typed-signature = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+# for details, see https://github.com/anza-xyz/crossbeam/commit/5ee1c6ec671d94db14ed9238eb99e59a84555aad
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+librocksdb-sys = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+
+# Use the workspace's SDK versions for the fork's unchanged dependencies.
+[patch."https://github.com/blueshift-gg/solana-sdk"]
+solana-address = { version = "2.9.1", registry = "crates-io" }
+solana-frozen-abi = { version = "3.9.1", registry = "crates-io" }
+solana-frozen-abi-macro = { version = "3.7.0", registry = "crates-io" }
+solana-hash = { version = "4.7.0", registry = "crates-io" }
+solana-instruction = { version = "4.0.0", registry = "crates-io" }
+solana-instruction-error = { version = "3.1.0", registry = "crates-io" }
+solana-pubkey = { version = "4.4.0", registry = "crates-io" }
+solana-sanitize = { version = "3.0.1", registry = "crates-io" }
+solana-sdk-ids = { version = "3.1.0", registry = "crates-io" }
+solana-sha256-hasher = { version = "3.1.0", registry = "crates-io" }
+solana-short-vec = { version = "3.3.0", registry = "crates-io" }
+solana-signature = { version = "3.6.0", registry = "crates-io" }
+solana-signer = { version = "4.0.0", registry = "crates-io" }
+solana-transaction-error = { version = "4.1.0", registry = "crates-io" }
