@@ -4,8 +4,13 @@
   "outputDirectory": ".next",
   "redirects": [
     {
-      "source": "/repositories/otter-sec/anchor/:path*",
-      "destination": "/repositories/solana-foundation/anchor/:path*",
+      "source": "/repositories/otter-sec/anchor/",
+      "destination": "/repositories/solana-foundation/anchor/",
+      "permanent": true
+    },
+    {
+      "source": "/repositories/otter-sec/anchor/og.png",
+      "destination": "/repositories/solana-foundation/anchor/og.png",
       "permanent": true
     }
   ],
