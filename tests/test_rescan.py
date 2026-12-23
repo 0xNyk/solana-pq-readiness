@@ -100,6 +100,15 @@ class RescanTest(unittest.TestCase):
         for claim in ("library_test", "no_reader"):
             repo = next(name for name, r in ROWS.items() if claim in r and name.lower() not in con)
             heads, new = self.changed_row(repo)
+            # A person moved the claim to the new commit, so the row can move too.
+            saved, _, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
+            self.assertEqual((len(saved), followups), (1, []))
+            # So can a row whose claim a person replaced with a V2 test of its own code.
+            tested = {k: v for k, v in new.items() if k != claim} | {"runtime_evidence": {"passed": 4}}
+            saved, _, followups = self.run_main(heads, lambda item, binary, new=tested: (new, None))
+            self.assertEqual((len(saved), followups), (1, []))
+            del new[claim]
+            new.pop("untested_reason", None)  # It covers the same commit as the claim.
             saved, error, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
             self.assertEqual((saved, error), ([], None))
             self.assertEqual([f["repo"] for f in followups], [repo])

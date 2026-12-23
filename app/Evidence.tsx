@@ -10,6 +10,7 @@ import {
   type Repository,
   type SizeProbes,
 } from "../lib/audit";
+import PathToMax from "./PathToMax";
 import { sourceBuilt } from "../lib/parsers";
 import { receiptFor } from "../lib/receipts";
 function BoundaryResults({
@@ -141,6 +142,7 @@ export function Evidence({
           })}
         </dl>
       )}
+      {kind === "pq" && <PathToMax repo={repo} />}
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>

@@ -5,6 +5,7 @@ import { reportPages } from "../../lib/sections";
 import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
 import Command from "../CopyCommand";
+import { rescoreUrl } from "../../lib/path";
 import Commands from "./Commands";
 import styles from "./guide.module.css";
 
@@ -17,6 +18,53 @@ export default function Page() {
   return (
     <ReportPage path={path}>
       <div className={styles.guide}>
+        <section id="raise-your-score">
+          <h2>Raise your score</h2>
+          <p>
+            A score of 100 means that your code passes every source check and
+            reads real V2 transactions. It does not certify that a project is
+            safe from quantum attacks. Each{" "}
+            <a href="/#repositories">repository report</a> lists the steps that
+            are left and what each one is worth.
+          </p>
+          <h3>1. Read V2 first</h3>
+          <p>
+            Passing the V2 test is worth 30 points. If your reader or its
+            library reads no V2, the score also cannot go above 40, so other
+            fixes may not show yet. Run the four V2 transactions in{" "}
+            <a href={source + "/blob/main/compat/wires.json"}>wires.json</a>{" "}
+            through your own code. If your code also writes transactions, each
+            one must come back byte for byte.
+          </p>
+          <h3>2. Fix the source checks</h3>
+          <p>
+            There are five, worth 14 points each. Open your report, copy the
+            steps for your coding agent and let it confirm each finding before
+            it changes anything. A partial result already counts for 7. If a
+            size limit is correct but still flagged, send us the lines and a
+            person reviews them.
+          </p>
+          <h3>3. Check before you merge</h3>
+          <p>
+            <a href="#local-check">Run the scanner on your branch</a>, then{" "}
+            <a href="#ci-check">add the CI check</a> so a later change cannot
+            undo your work.
+          </p>
+          <h3>4. Get the new score</h3>
+          <p>
+            We rescan the published branch every day, and a person reviews each
+            changed result before it goes live. A V2 test needs a stable
+            release. <a href={rescoreUrl()}>Ask for a new score</a> when yours
+            is out.
+          </p>
+          <p>
+            Projects that read no raw transactions have nothing to test, so
+            their full score is 70. No stable library release we tested reads V2
+            yet, including @solana/kit and @solana/web3.js. Projects that rely
+            on a library to read transactions cannot reach 100 today. Fix the
+            source checks now and you are ready when one ships.
+          </p>
+        </section>
         <section id="local-check">
           <h2>Check a branch locally</h2>
           <p>

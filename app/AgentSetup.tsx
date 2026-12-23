@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { agentBlock, firstPrompt } from "../lib/agents";
-import { source } from "../lib/site";
 import Command from "./CopyCommand";
 import styles from "./developers/guide.module.css";
 
@@ -70,10 +69,11 @@ export default function AgentSetup({ repos }: { repos: string[] }) {
           <a href="/developers/#ci-check">GitHub Actions workflow</a>.
         </li>
         <li>
-          If your project is in the index, its published score changes when we
-          next scan the branch named in its report. If it looks wrong or out of
-          date, <a href={source + "/issues/new"}>open an issue</a> with the
-          commit and the source lines.
+          To see what is left and what each fix is worth, open your report or{" "}
+          <a href="/developers/#raise-your-score">
+            read how to raise your score
+          </a>
+          . We rescan every day.
         </li>
       </ul>
     </section>

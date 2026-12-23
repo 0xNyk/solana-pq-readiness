@@ -1,0 +1,37 @@
+name: Ask for a new score
+description: Your project reads V2 transactions now, or its published result is out of date.
+title: "Rescore owner/repo"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Source checks are rescanned every day. Use this form when a V2 test needs to run again or a result looks wrong.
+        Please leave out credentials, private paths and private code.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Release or commit
+      description: The stable release to test, or the commit if you publish no package.
+      placeholder: "@example/sdk 2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: reader
+    attributes:
+      label: Code that reads a raw transaction
+      description: The public function, with a link to the line. Leave empty if only source checks changed.
+      placeholder: "decodeTransaction, https://github.com/owner/repo/blob/<commit>/src/decode.ts#L10"
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: Link the pull request. If you ran the V2 transactions from compat/wires.json, paste the result.
+    validations:
+      required: true
