@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
+import results from "../compat/results.json";
+import wires from "../compat/wires.json";
 import snapshot from "../data/scoreboard.json";
 import type { Repository } from "../lib/audit";
-import { agentPrompt, pathToMax, previews, rescoreUrl } from "../lib/path";
+import {
+  agentPrompt,
+  pathToMax,
+  previews,
+  readOnly,
+  rescoreUrl,
+} from "../lib/path";
 import { reportPath } from "../lib/site";
 
 const repos = snapshot.repos as unknown as Repository[];
@@ -12,12 +20,41 @@ test("the steps of every repository add up to its maximum", () => {
     const total = steps.reduce((sum, step) => sum + step.gain, repo.score);
     expect(total, repo.repo).toBe(max);
     for (const step of steps) {
-      expect(step.gain, repo.repo).toBeGreaterThan(0);
+      if (step.key === "v2-read")
+        expect(step.gain, repo.repo).toBeGreaterThanOrEqual(0);
+      else expect(step.gain, repo.repo).toBeGreaterThan(0);
       expect(step.detail, repo.repo).toMatch(/\.$/);
     }
-    if (capped) expect(steps[0].key).toBe("v2");
+    if (capped) expect(steps[0].key).toMatch(/^v2/);
     expect(agentPrompt(repo)).toContain(repo.repo.toLowerCase());
   }
+});
+
+test("offers no V2 points for a function that can only read", () => {
+  const format = new Map(
+    wires.map((w) => [w.transaction, w.format] as [string, string]),
+  );
+  const found = repos.flatMap(({ runtime_evidence: t }) =>
+    t &&
+    results.projects.some(
+      (r) =>
+        r.sdk === t.package &&
+        r.version === t.version &&
+        format.get(r.transaction) === "legacy" &&
+        r.result === "read only",
+    )
+      ? [t.package]
+      : [],
+  );
+  expect(found.sort()).toEqual([...readOnly].sort());
+});
+
+// The developer guide says so in plain text. Change it when this fails.
+test("no stable Kit or web3.js release reads V2 yet", () => {
+  for (const repo of ["anza-xyz/kit", "solana-foundation/solana-web3.js"])
+    expect(repos.find((r) => r.repo === repo)!.runtime_evidence!.passed).toBe(
+      0,
+    );
 });
 
 test("names only preview builds that passed every V2 fixture", () => {
@@ -42,7 +79,7 @@ test("a report shows what is left, what it is worth and how to be rescored", asy
   await expect(path.locator("li")).toHaveCount(pathToMax(kit).steps.length);
   await expect(path.locator("li").first()).toContainText("V2");
   await expect(
-    path.getByRole("link", { name: "Ask for a new score" }),
+    path.getByRole("link", { name: "Ask for a new score on GitHub" }),
   ).toHaveAttribute("href", rescoreUrl(kit));
   await path.getByText("Copy these steps").click();
   await expect(

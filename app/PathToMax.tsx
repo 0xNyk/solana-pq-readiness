@@ -1,5 +1,5 @@
 import type { Repository } from "../lib/audit";
-import { agentPrompt, pathToMax, rescoreUrl } from "../lib/path";
+import { agentPrompt, pathToMax, rescoreUrl, worth } from "../lib/path";
 import CopyCommand from "./CopyCommand";
 import styles from "./PathToMax.module.css";
 
@@ -27,15 +27,15 @@ export default function PathToMax({ repo }: { repo: Repository }) {
       </h3>
       {capped && (
         <p>
-          Start with V2. Until it passes, the score stays at 40 or below, even
-          if you fix everything else.
+          Start with V2. The score cannot go above 40 until your project reads
+          V2 transactions, so other fixes may not show yet.
         </p>
       )}
       <ol>
         {steps.map((step) => (
           <li key={step.key}>
             <b>
-              {step.title} <span>+{step.gain}</span>
+              {step.title} <span>{worth(step)}</span>
             </b>
             <p>{step.detail}</p>
           </li>
@@ -52,7 +52,7 @@ export default function PathToMax({ repo }: { repo: Repository }) {
       <p>
         We rescan every day.{" "}
         <a href={rescoreUrl(repo)} target="_blank" rel="noreferrer">
-          Ask for a new score
+          Ask for a new score on GitHub
         </a>{" "}
         when a release reads V2 or a result looks out of date.{" "}
         <a href="/developers/#raise-your-score">How scoring works</a>

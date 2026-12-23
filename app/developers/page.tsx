@@ -22,23 +22,27 @@ export default function Page() {
           <h2>Raise your score</h2>
           <p>
             A score of 100 means that your code passes every source check and
-            reads real V2 transactions. Each{" "}
+            reads real V2 transactions. It does not certify that a project is
+            safe from quantum attacks. Each{" "}
             <a href="/#repositories">repository report</a> lists the steps that
             are left and what each one is worth.
           </p>
           <h3>1. Read V2 first</h3>
           <p>
             Passing the V2 test is worth 30 points. If your reader or its
-            library cannot read V2, the score also stops at 40, so other fixes
-            do not show yet. Run the four V2 transactions in{" "}
+            library reads no V2, the score also cannot go above 40, so other
+            fixes may not show yet. Run the four V2 transactions in{" "}
             <a href={source + "/blob/main/compat/wires.json"}>wires.json</a>{" "}
-            through your own code. Each one must come back byte for byte.
+            through your own code. If your code also writes transactions, each
+            one must come back byte for byte.
           </p>
           <h3>2. Fix the source checks</h3>
           <p>
             There are five, worth 14 points each. Open your report, copy the
             steps for your coding agent and let it confirm each finding before
-            it changes anything. A partial result already counts for 7.
+            it changes anything. A partial result already counts for 7. If a
+            size limit is correct but still flagged, send us the lines and a
+            person reviews them.
           </p>
           <h3>3. Check before you merge</h3>
           <p>
@@ -55,9 +59,10 @@ export default function Page() {
           </p>
           <p>
             Projects that read no raw transactions have nothing to test, so
-            their full score is 70. If a library you use has no stable release
-            that reads V2, you cannot reach 100 yet. Fix the source checks now
-            and you are ready when it ships.
+            their full score is 70. No stable release of @solana/kit or
+            @solana/web3.js reads V2 yet, so projects that rely on them to read
+            transactions cannot reach 100 today. Fix the source checks now and
+            you are ready when one ships.
           </p>
         </section>
         <section id="local-check">

@@ -4,9 +4,9 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 ## A path to the top score on December 23
 
-Every repository report now lists the steps left to its highest score and the points each one adds. V2 comes first, because a project that reads no V2 transaction stays at 40 whatever else it fixes. The steps can be copied for a coding agent. The [developer guide](https://solpq.xyz/developers/#raise-your-score) explains the order, and a new issue form asks for a retest.
+Every repository report now lists the steps left to its highest score and the points each one adds. V2 comes first, because a project that reads no V2 transaction cannot score above 40. Where we have no code of the project’s own to test, the report says so and gives the reason. The steps can be copied for a coding agent. The [developer guide](https://solpq.xyz/developers/#raise-your-score) explains the order, and a new issue form asks for a retest.
 
-The daily rescan now lets a held row move once a new review or library test covers the newer commit. No score changed.
+The daily rescan now lets a held row move once a new review, library test or V2 test covers the newer commit. No score changed.
 
 ## Two scoring changes on December 23
 

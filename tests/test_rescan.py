@@ -103,6 +103,10 @@ class RescanTest(unittest.TestCase):
             # A person moved the claim to the new commit, so the row can move too.
             saved, _, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
             self.assertEqual((len(saved), followups), (1, []))
+            # So can a row whose claim a person replaced with a V2 test of its own code.
+            tested = {k: v for k, v in new.items() if k != claim} | {"runtime_evidence": {"passed": 4}}
+            saved, _, followups = self.run_main(heads, lambda item, binary, new=tested: (new, None))
+            self.assertEqual((len(saved), followups), (1, []))
             del new[claim]
             saved, error, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
             self.assertEqual((saved, error), ([], None))
