@@ -4,6 +4,7 @@ import ReportPage from "../ReportPage";
 import BenchmarkIndex from "../reports/BenchmarkIndex";
 import Benchmarks from "../reports/Benchmarks";
 import BeyondSignatures from "../reports/BeyondSignatures";
+import MigrationTime from "../reports/MigrationTime";
 import Receipts from "../reports/Receipts";
 import Research from "../reports/Research";
 
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <ReportPage path={path}>
       <BenchmarkIndex />
+      <MigrationTime />
       <Receipts />
       <BeyondSignatures />
       <Research />

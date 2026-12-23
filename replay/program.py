@@ -29,6 +29,7 @@ def summary(rows):
     out = blocks.summarize(rows, len(rows), len(rows))
     for scenarios in out["schemes"].values():
         for scenario in scenarios.values(): del scenario["over_8192_by_day"]
+    out["examples"] = blocks.examples(rows)
     return out
 
 

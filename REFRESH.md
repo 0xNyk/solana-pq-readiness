@@ -2,6 +2,18 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Transaction inspector and migration time on December 23
+
+The [transaction inspector](https://solpq.xyz/transactions/#inspector) sizes any mainnet signature or pasted transaction as V2 under Ed25519, FN-DSA-512 and ML-DSA-44. Its TypeScript rebuild matched the Python replay on all 7,998 non-vote transactions in 16 recent blocks.
+
+The program table now separates transactions that a 12 KiB limit rescues from those still too large, links to real examples and has a row for transactions that list a Jito tip account. We measured the same 240 blocks again to add that row. The saved figures for the other groups did not change.
+
+[Migration time](https://solpq.xyz/research/#migration-time) divides wallet counts by the block limits in Agave 4.5.1, which are 50,000,000 CU and 5,242,880 B of entries per 200 ms slot. That release halved the entry limit, so the Jito bundle counts, which assume 10 MiB, would halve under it.
+
+The homepage now has an [AGENTS.md block](https://solpq.xyz/#add-to-your-repo) that maintainers can paste into their own repository, and the developer page has a GitHub Action. Both pin the scanner to the same commit. Update `lib/agents.ts` and `public/solpq.yml` together when the scanner changes.
+
+A review corrected the two Harmonic rows. They had scanned stale default branches and now follow v4.5-harmonic and v26.11-harmonic, which validators run. Neither score changed. The review also corrected the description of the Rotor figure, the Plonky3 figure and the Yellowstone Jet size note.
+
 ## Validator and benchmark coverage on December 23
 
 The index grew from 101 to 116 repositories. The new entries are the Harmonic, FireBAM, Rakurai and Paladin validators, the Agave fork inside Frankendancer, Agave SDK, Anza SVM, Yellowstone Jet, Jito’s ShredStream proxy and Geyser plugin, and four on-chain programs or their clients. The other rows keep their commits and scores. The average rose from 49.9 to 50.3 because of the additions.

@@ -46,6 +46,8 @@ PROGRAMS = {
     "marginfi v2": ["MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA"],
     "Drift (Velocity)": ["vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P", "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH"],
     "Token-2022": ["TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"],
+    # The tip accounts getTipAccounts returns. A listed account does not prove the transaction landed in a bundle.
+    "Jito tips": ["3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT", "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt", "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49", "96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5", "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh", "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe", "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY", "DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL"],
 }
 IDS = {b58decode(a): name for name, addrs in PROGRAMS.items() for a in addrs}
 FIELDS = ["block", "version", "bytes", "signers", "one_off_signers", "accounts", "instructions", "message_bytes", "succeeded", "payer", "programs", "index", "signature", "unfunded_signers", "invoked"]
@@ -256,12 +258,45 @@ def signer_limits(rows):
     ]
 
 
+def examples(rows):
+    """Pick a typical transaction that a 12 KiB limit would rescue and one it would not, with every wallet on ML-DSA-44."""
+    rescued, over = [], []
+    for r in rows:
+        signers, one_off, accounts, ixs = (int(r[i]) for i in (3, 4, 5, 6))
+        size = int(r[7]) + (signers - one_off) * SLOTS["ml_dsa_44"] + one_off * ED25519_SLOT
+        # Skip rows the inspector would show differently: it sizes every signer and reports count limits first.
+        if size <= 8192 or one_off or accounts > MAX_ACCOUNTS or ixs > MAX_INSTRUCTIONS or signers > MAX_SIGNATURES: continue
+        (over if size > 12288 else rescued).append((size, r[12]))
+    typical = lambda found: dict(zip(("bytes", "signature"), sorted(found)[len(found) // 2])) if found else None
+    return {"rescued": typical(rescued), "over": typical(over)}
+
+
 def report(sample, rows):
     blocks = len(sample["blocks"])
     if sum(b["transactions"] for b in sample["blocks"]) != len(rows): raise ValueError("block counts do not match the rows")
     groups = {"All non-vote transactions": rows, "Successful transactions": [r for r in rows if r[8] == "1"], "Multi-signer transactions": [r for r in rows if int(r[3]) > 1]}
     for name in PROGRAMS: groups[name] = [r for r in rows if name in r[10].split("|")]
-    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "signer_limits": signer_limits(rows), "largest_batch": largest_batch(rows, int(sample["days"]), blocks), "groups": {k: summarize(v, blocks, int(sample["days"])) for k, v in groups.items() if v}}
+    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "signer_limits": signer_limits(rows), "largest_batch": largest_batch(rows, int(sample["days"]), blocks), "groups": {k: {**summarize(v, blocks, int(sample["days"])), "examples": examples(v)} for k, v in groups.items() if v}}
+
+
+def save_examples():
+    """Keep the raw bytes of every example, so the site can open them after RPC nodes drop the history."""
+    groups = [*json.loads((HERE / "blocks.json").read_text())["groups"].values(), json.loads((HERE / "squads-v4.json").read_text())["summary"]]
+    wanted = sorted({e["signature"] for g in groups for e in g["examples"].values() if e})
+    # A legacy transaction and one with a new-account signer keep the site's tests honest.
+    with gzip.open(HERE / "blocks.csv.gz", "rt", newline="") as f: rows = [r for r in csv.DictReader(f) if r["signature"]]
+    wanted += [next(r["signature"] for r in reversed(rows) if test(r)) for test in (lambda r: r["version"] == "legacy", lambda r: int(r["one_off_signers"]) > 0)]
+    out = {}
+    for signature in dict.fromkeys(wanted):
+        tx = rpc("getTransaction", [signature, {"encoding": "base64", "maxSupportedTransactionVersion": 1, "commitment": "finalized"}])["result"]
+        row = measure(0, 0, tx)
+        n = row[3]
+        out[signature] = {"slot": tx["slot"], "transaction": tx["transaction"][0], "err": tx["meta"]["err"] is not None,
+                          "preBalances": tx["meta"]["preBalances"][:n], "postBalances": tx["meta"]["postBalances"][:n],
+                          "expected": dict(zip(("signers", "one_off_signers", "accounts", "instructions", "message_bytes"), row[3:8]))}
+        time.sleep(0.4)
+    (HERE.parent / "public/replay-examples.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"saved {len(out)} example transactions")
 
 
 def main():
@@ -269,8 +304,10 @@ def main():
     p.add_argument("--blocks", type=int, default=240); p.add_argument("--days", type=float, default=7)
     p.add_argument("--check", action="store_true", help="recompute the summary from the saved rows")
     p.add_argument("--same-blocks", action="store_true", help="measure the saved blocks again instead of drawing new ones")
+    p.add_argument("--examples", action="store_true", help="save the raw bytes of the example transactions")
     p.add_argument("--out", type=Path, default=HERE)
     a = p.parse_args()
+    if a.examples: save_examples(); return
     data, result = a.out / "blocks.csv.gz", a.out / "blocks.json"
     if a.check:
         saved = json.loads(result.read_text())

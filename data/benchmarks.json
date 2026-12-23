@@ -251,7 +251,7 @@
           "unit": " us"
         },
         {
-          "label": "Ed25519 bundles per 200 ms slot",
+          "label": "Ed25519 bundles per 200 ms slot, by entry byte limit alone",
           "value": "2,291",
           "kind": "exact",
           "path": [
@@ -261,7 +261,7 @@
           ]
         },
         {
-          "label": "ML-DSA-44 bundles per 200 ms slot",
+          "label": "ML-DSA-44 bundles per 200 ms slot, by entry byte limit alone",
           "value": "457",
           "kind": "exact",
           "path": [
@@ -271,7 +271,7 @@
           ]
         },
         {
-          "label": "Drop in bundles per slot",
+          "label": "Drop in bundles per slot, by entry byte limit alone",
           "value": "5.01x",
           "kind": "exact",
           "path": [
@@ -324,7 +324,7 @@
           ]
         },
         {
-          "label": "Valid compact signatures Firedancer PR #9446 accepts, of 1,000",
+          "label": "Valid compact signatures accepted by Firedancer PR #9446 (closed, never merged), of 1,000",
           "value": "832",
           "kind": "measured",
           "path": [
@@ -386,7 +386,7 @@
           "unit": "%"
         },
         {
-          "label": "Median Rotor latency for a full 12 KiB block at 80 ms RTT and 2% loss",
+          "label": "Median Rotor latency for a block of 500 transactions of 12,288 B at 80 ms RTT and 2% loss",
           "value": "225.8 ms",
           "kind": "modeled",
           "path": [
@@ -452,7 +452,7 @@
           "unit": " ms"
         },
         {
-          "label": "1,024 signatures with Plonky3",
+          "label": "Proving and verifying 1,024 XMSS signatures with Plonky3",
           "value": "636.9 ms",
           "kind": "measured",
           "path": [
@@ -522,6 +522,10 @@
     {
       "area": "Falcon-512 cost",
       "missing": "The Dec 21 Falcon-512 compute and CPU figures have no published raw file, so they cannot be checked independently."
+    },
+    {
+      "area": "SIMD-0772 verifier",
+      "missing": "The 96.6 us per verification figure for the SIMD-0772 verifier has no published raw file either."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:45:17Z",
+  "generated_at": "2026-12-23T04:53:59Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
@@ -1154,12 +1154,12 @@
         "legacySdk": false,
         "jsManifest": true
       },
-      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
       "source_check": {
         "files": 70,
         "manifests": 8,
         "sha256": "1a7eda9a63dcde3e17ce4d16a0e9b5eb43cb00900c0618f63117cbc0a95d230d"
-      }
+      },
+      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own."
     },
     {
       "name": "PQ Key Registry Program",
@@ -5321,12 +5321,12 @@
         "legacySdk": false,
         "jsManifest": true
       },
-      "review_note": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
       "source_check": {
         "files": 28,
         "manifests": 4,
         "sha256": "e15a3f7ba5e8f633c6d864c40981d61daeb674855229c11aa12b638cfc1f1d2e"
-      }
+      },
+      "review_note": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead."
     },
     {
       "name": "Anza SVM",
@@ -6929,11 +6929,11 @@
       "category": "Validators & Runtime",
       "stars": 42,
       "language": "Rust",
-      "default_branch": "master-harmonic",
-      "head_sha": "07ca7751e83fb3c5c01aebafae5539cfb723ccf3",
-      "short_sha": "07ca7751",
+      "default_branch": "v4.5-harmonic",
+      "head_sha": "cf34bdc4f0c4d4e4bed614f59290c47413c23c31",
+      "short_sha": "cf34bdc4",
       "pushed_at": "2026-12-16",
-      "files_scanned": 1166,
+      "files_scanned": 1207,
       "runtime_status": "UNTESTED",
       "source_score": 70,
       "source_points": 49,
@@ -6957,14 +6957,14 @@
             {
               "file": "banking-stage-ingress-types/src/lib.rs",
               "line": 25,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/banking-stage-ingress-types/src/lib.rs#L25",
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/banking-stage-ingress-types/src/lib.rs#L25",
               "snippet": "assert!(buffer.len() <= PACKET_DATA_SIZE);"
             },
             {
-              "file": "core/src/validator.rs",
-              "line": 629,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/core/src/validator.rs#L629",
-              "snippet": "stream_receive_window_size: solana_message::v1::MAX_TRANSACTION_SIZE as u32,"
+              "file": "conformance/src/cost.rs",
+              "line": 50,
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/conformance/src/cost.rs#L50",
+              "snippet": "VersionedMessage::V1(_) => solana_message::v1::MAX_TRANSACTION_SIZE,"
             }
           ]
         },
@@ -6977,20 +6977,20 @@
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 11,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/builtins-default-costs/src/lib.rs#L11",
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/builtins-default-costs/src/lib.rs#L11",
               "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
             },
             {
               "file": "builtins-default-costs/src/lib.rs",
               "line": 119,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/builtins-default-costs/src/lib.rs#L119",
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/builtins-default-costs/src/lib.rs#L119",
               "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
             },
             {
-              "file": "core/src/repair/serve_repair.rs",
-              "line": 57,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/core/src/repair/serve_repair.rs#L57",
-              "snippet": "solana_signature::{SIGNATURE_BYTES, Signature},"
+              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+              "line": 34,
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L34",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
             }
           ]
         },
@@ -7001,10 +7001,10 @@
           "fix": "",
           "evidence": [
             {
-              "file": "runtime-transaction/src/runtime_transaction/transaction_view.rs",
-              "line": 246,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/runtime-transaction/src/runtime_transaction/transaction_view.rs#L246",
-              "snippet": "let config = solana_message::v1::TransactionConfig {"
+              "file": "cli-output/src/display.rs",
+              "line": 533,
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/cli-output/src/display.rs#L533",
+              "snippet": "config: &v1::TransactionConfig,"
             }
           ]
         },
@@ -7017,7 +7017,7 @@
             {
               "file": "Cargo.toml",
               "line": 1,
-              "url": "https://github.com/harmonic/salsa/blob/07ca7751e83fb3c5c01aebafae5539cfb723ccf3/Cargo.toml#L1",
+              "url": "https://github.com/harmonic/salsa/blob/cf34bdc4f0c4d4e4bed614f59290c47413c23c31/Cargo.toml#L1",
               "snippet": "[workspace]"
             }
           ]
@@ -7038,17 +7038,17 @@
         "fixedSignature": false,
         "abstractSigner": true,
         "header": true,
-        "directBudget": 4,
-        "optionalBudget": 1,
+        "directBudget": 1,
+        "optionalBudget": 0,
         "modernSdk": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
       },
       "source_check": {
-        "files": 1166,
-        "manifests": 197,
-        "sha256": "39583043c075f82c8bac9c8fc92ed212170f3f03d25569f6354c12dc814eea0d"
+        "files": 1207,
+        "manifests": 201,
+        "sha256": "cf083f0e8da2a6050cb72c509ea253db7fe88e2aa4ab71a797f7e198b7ad3440"
       }
     },
     {
@@ -7425,12 +7425,12 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
       "source_check": {
         "files": 1143,
         "manifests": 196,
         "sha256": "13b6d6ded0d90902134413f35320e8e3adb9719f3fd53da0898f866abdfd55fa"
-      }
+      },
+      "review_note": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry."
     },
     {
       "name": "Agave Block Production",
@@ -7920,12 +7920,12 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. By default Jet refuses larger transactions, so a V2 transaction with one ML-DSA-44 signer can fit and one with two cannot.",
       "source_check": {
         "files": 61,
         "manifests": 4,
         "sha256": "4d92091afcc3451b79c0c2cd8b9904503180de7e3cb3db776f6f8e9898c53067"
-      }
+      },
+      "review_note": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.0, which has no V2 format."
     },
     {
       "name": "Jito Restaking",
@@ -8165,12 +8165,12 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "The last commit on the default branch dates from December 2025.",
       "source_check": {
         "files": 1217,
         "manifests": 212,
         "sha256": "944ec77f21cf80ec8e4f72eef391d06a5dcf2c0a06c85c92d025397131ecc518"
-      }
+      },
+      "review_note": "The last commit on the default branch dates from December 2025."
     },
     {
       "name": "MagicBlock Ephemeral Rollups",
@@ -10061,11 +10061,11 @@
       "category": "Validators & Runtime",
       "stars": 9,
       "language": "C",
-      "default_branch": "v26.08-harmonic",
-      "head_sha": "33079cea336d5d8534cd1a3fa7a209d306ea7bd1",
-      "short_sha": "33079cea",
+      "default_branch": "v26.11-harmonic",
+      "head_sha": "26f7cfcc22394e59f9684fa587dc0d0185751bff",
+      "short_sha": "26f7cfcc",
       "pushed_at": "2026-12-14",
-      "files_scanned": 1545,
+      "files_scanned": 1520,
       "runtime_status": "FAILED",
       "runtime_evidence": {
         "package": "Harmonic Firedancer",
@@ -10131,16 +10131,16 @@
           "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
           "evidence": [
             {
-              "file": "src/discof/repair/fd_rserve_tile.c",
-              "line": 27,
-              "url": "https://github.com/harmonic/samba/blob/33079cea336d5d8534cd1a3fa7a209d306ea7bd1/src/discof/repair/fd_rserve_tile.c#L27",
+              "file": "src/disco/repair/fd_rserve_tile.c",
+              "line": 34,
+              "url": "https://github.com/harmonic/samba/blob/26f7cfcc22394e59f9684fa587dc0d0185751bff/src/disco/repair/fd_rserve_tile.c#L34",
               "snippet": "#define FD_RSERVE_MAX_PACKET_SIZE 1232"
             },
             {
-              "file": "src/app/firedancer/topology.c",
-              "line": 476,
-              "url": "https://github.com/harmonic/samba/blob/33079cea336d5d8534cd1a3fa7a209d306ea7bd1/src/app/firedancer/topology.c#L476",
-              "snippet": "/**/ fd_topob_link( topo, \"txsend_sign\", \"txsend_sign\", 128UL, FD_TXN_MTU_V0, 1UL ); /* TODO:..."
+              "file": "src/ballet/txn/fd_txn.h",
+              "line": 132,
+              "url": "https://github.com/harmonic/samba/blob/26f7cfcc22394e59f9684fa587dc0d0185751bff/src/ballet/txn/fd_txn.h#L132",
+              "snippet": "#define FD_TXN_MTU_V0 (1232UL)"
             }
           ]
         },
@@ -10152,20 +10152,20 @@
           "evidence": [
             {
               "file": "src/ballet/ed25519/fd_ed25519.h",
-              "line": 97,
-              "url": "https://github.com/harmonic/samba/blob/33079cea336d5d8534cd1a3fa7a209d306ea7bd1/src/ballet/ed25519/fd_ed25519.h#L97",
-              "snippet": "fd_ed25519_verify( uchar const msg[], /* msg_sz */"
-            },
-            {
-              "file": "src/ballet/ed25519/fd_ed25519_user.c",
               "line": 136,
-              "url": "https://github.com/harmonic/samba/blob/33079cea336d5d8534cd1a3fa7a209d306ea7bd1/src/ballet/ed25519/fd_ed25519_user.c#L136",
+              "url": "https://github.com/harmonic/samba/blob/26f7cfcc22394e59f9684fa587dc0d0185751bff/src/ballet/ed25519/fd_ed25519.h#L136",
               "snippet": "fd_ed25519_verify( uchar const msg[], /* msg_sz */"
             },
             {
               "file": "src/ballet/ed25519/fd_ed25519_user.c",
-              "line": 246,
-              "url": "https://github.com/harmonic/samba/blob/33079cea336d5d8534cd1a3fa7a209d306ea7bd1/src/ballet/ed25519/fd_ed25519_user.c#L246",
+              "line": 269,
+              "url": "https://github.com/harmonic/samba/blob/26f7cfcc22394e59f9684fa587dc0d0185751bff/src/ballet/ed25519/fd_ed25519_user.c#L269",
+              "snippet": "fd_ed25519_verify( uchar const msg[], /* msg_sz */"
+            },
+            {
+              "file": "src/ballet/ed25519/fd_ed25519_user.c",
+              "line": 365,
+              "url": "https://github.com/harmonic/samba/blob/26f7cfcc22394e59f9684fa587dc0d0185751bff/src/ballet/ed25519/fd_ed25519_user.c#L365",
               "snippet": "int res = fd_ed25519_verify( msg, msg_sz, &signatures[ i*64 ], &pubkeys[ i*32 ], shas[0] );"
             }
           ]
@@ -10208,9 +10208,9 @@
         "jsManifest": true
       },
       "source_check": {
-        "files": 1545,
+        "files": 1520,
         "manifests": 1,
-        "sha256": "c5e4301c5849b476b5612d93b7df6e6d626686f9575efb7d4522c04be5094520"
+        "sha256": "8ae10550d46b92702ee297a820c94b9ba9367b085b8e9bc1b11055be488e675f"
       }
     },
     {
@@ -10226,50 +10226,6 @@
       "pushed_at": "2026-12-21",
       "files_scanned": 42,
       "runtime_status": "FAILED",
-      "runtime_evidence": {
-        "package": "agave-transaction-view",
-        "versions": [
-          "10.1.0"
-        ],
-        "version": "10.1.0",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T04:43+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "agave-transaction-view",
-        "versions": [
-          "10.1.0"
-        ],
-        "version": "10.1.0",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T04:43+00:00"
-      },
       "source_score": 90,
       "source_points": 63,
       "runtime_points": 0,
@@ -10345,27 +10301,13 @@
         "files": 42,
         "manifests": 7,
         "sha256": "83158217a7734ee6e205326211c4b569491b69250e33fccf7ce8b2ad481d4a3e"
-      }
-    },
-    {
-      "name": "FireBAM",
-      "repo": "jito-foundation/firebam",
-      "url": "https://github.com/jito-foundation/firebam",
-      "category": "Validators & Runtime",
-      "stars": 5,
-      "language": "C",
-      "default_branch": "main",
-      "head_sha": "d6879384ae6d08590fae0b92acf1565136a763f2",
-      "short_sha": "d6879384",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 1601,
-      "runtime_status": "FAILED",
+      },
       "runtime_evidence": {
-        "package": "FireBAM",
+        "package": "agave-transaction-view",
         "versions": [
-          "26.12.1"
+          "10.1.0"
         ],
-        "version": "26.12.1",
+        "version": "10.1.0",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
@@ -10394,16 +10336,30 @@
         ]
       },
       "v2_failure": {
-        "package": "FireBAM",
+        "package": "agave-transaction-view",
         "versions": [
-          "26.12.1"
+          "10.1.0"
         ],
-        "version": "26.12.1",
+        "version": "10.1.0",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
         "tested_at": "2026-12-23T04:43+00:00"
-      },
+      }
+    },
+    {
+      "name": "FireBAM",
+      "repo": "jito-foundation/firebam",
+      "url": "https://github.com/jito-foundation/firebam",
+      "category": "Validators & Runtime",
+      "stars": 5,
+      "language": "C",
+      "default_branch": "main",
+      "head_sha": "d6879384ae6d08590fae0b92acf1565136a763f2",
+      "short_sha": "d6879384",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 1601,
+      "runtime_status": "FAILED",
       "source_score": 70,
       "source_points": 49,
       "runtime_points": 0,
@@ -10504,6 +10460,50 @@
         "files": 1601,
         "manifests": 1,
         "sha256": "fc7891ead767fb83a390c54d4a0e36b7f6a2ea8bbfa6370e72ff324c90b7dec1"
+      },
+      "runtime_evidence": {
+        "package": "FireBAM",
+        "versions": [
+          "26.12.1"
+        ],
+        "version": "26.12.1",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T04:43+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "FireBAM",
+        "versions": [
+          "26.12.1"
+        ],
+        "version": "26.12.1",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T04:43+00:00"
       }
     },
     {

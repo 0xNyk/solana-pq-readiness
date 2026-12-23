@@ -1,12 +1,14 @@
 import { reportPages } from "../../lib/sections";
 import { pageMetadata } from "../../lib/site";
 import ReportPage from "../ReportPage";
+import study from "../../replay/blocks.json";
 import snapshot from "../../data/scoreboard.json";
 import Replay from "../reports/Replay";
 import CodeMatrix from "../reports/CodeMatrix";
 import SdkTests from "../reports/SdkTests";
 import InvalidTests from "../reports/InvalidTests";
 import ProviderTests from "../reports/ProviderTests";
+import Inspector from "../Inspector";
 import Simulator from "../Simulator";
 
 const path = "/transactions/";
@@ -20,6 +22,9 @@ const failCount = snapshot.repos.filter(
 export default function Page() {
   return (
     <ReportPage path={path}>
+      <Inspector
+        sample={study.groups["Jupiter v6"].examples.rescued.signature}
+      />
       <Replay />
       <SdkTests />
       <ProviderTests />

@@ -1,0 +1,27 @@
+name: SolPQ
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # GitHub checks out the PR merged into its base, so HEAD^1 is the base.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: target
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: 0xNyk/solana-pq-readiness
+          ref: 1d0e4e7534d8da551a8c0fcf7cd10c9dfa876119
+          path: solpq
+          persist-credentials: false
+      - name: Fail if a readiness check loses points
+        env:
+          REPO: ${{ github.repository }} # use the upstream name in a fork
+        run: python3 solpq/solpq.py check target --repo "$REPO" --base HEAD^1 --fail-on-regression --json

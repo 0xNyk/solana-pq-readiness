@@ -61,14 +61,17 @@ export default function ValidatorClients() {
           <strong className="replay-kpi-val is-red">
             {failedStake.toFixed(1)}%
           </strong>
-          <small>Stake on Firedancer and its forks, tested directly</small>
+          <small>
+            Stake on Firedancer and its forks. We tested one release of each,
+            and some validators run another.
+          </small>
         </div>
         <div className="replay-kpi">
           <span className="replay-kpi-label">Largest client</span>
           <strong className="replay-kpi-val">
             {largest.stake_pct.toFixed(1)}%
           </strong>
-          <small>{largest.name}, built from Jito-Solana</small>
+          <small>{largest.name}</small>
         </div>
       </div>
       <TableScroll>

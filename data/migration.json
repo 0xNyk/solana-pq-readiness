@@ -1,0 +1,203 @@
+{
+  "checked_at": "2026-12-23T05:14:28+00:00",
+  "limits": {
+    "compute_units": 50000000,
+    "account_compute_units": 20000000,
+    "entry_bytes": 5242880
+  },
+  "observed": {
+    "hours": 5.8,
+    "slot_ms": 216.7,
+    "transactions_per_second": 1713
+  },
+  "deposit_lamports": 520150,
+  "sources": {
+    "limits": "https://github.com/anza-xyz/agave/blob/71c3b6a03aa6cb829635b3a1b57c5be3a4352250/runtime/src/slot_params.rs",
+    "registry": "https://github.com/solana-program/pq-key-registry/blob/c9fedb9979a0d928b78c2cc9db03fadb90734958/program/benches/compute_units.md"
+  },
+  "wallets": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "shares": [
+    100,
+    50,
+    25,
+    10
+  ],
+  "verify_compute_units": {
+    "ML-DSA-44": 1277217,
+    "FN-DSA-512": 221085
+  },
+  "registry_update_compute_units": 1337419,
+  "agave": "4.5.1",
+  "sponsored_per_slot": 4387,
+  "paths": [
+    {
+      "id": "register",
+      "label": "Register a key commitment",
+      "scheme": "Either",
+      "compute_units": 3838,
+      "bytes": 286,
+      "limited_by": "compute",
+      "seconds": {
+        "100": [
+          15.4,
+          153.6,
+          1535.4
+        ],
+        "50": [
+          30.8,
+          307.2,
+          3070.8
+        ],
+        "25": [
+          61.6,
+          614.4,
+          6142.6
+        ],
+        "10": [
+          153.8,
+          1536.2,
+          15361.0
+        ]
+      },
+      "per_slot": 13027
+    },
+    {
+      "id": "prove",
+      "label": "Register and prove the new key on chain",
+      "scheme": "ML-DSA-44",
+      "compute_units": 1281988,
+      "bytes": 4018,
+      "limited_by": "compute",
+      "seconds": {
+        "100": [
+          5128.4,
+          51282.2,
+          512820.6
+        ],
+        "50": [
+          10526.4,
+          105263.2,
+          1052631.6
+        ],
+        "25": [
+          22222.4,
+          222222.4,
+          2222222.4
+        ],
+        "10": [
+          66666.8,
+          666666.8,
+          6666666.8
+        ]
+      },
+      "per_slot": 39
+    },
+    {
+      "id": "prove",
+      "label": "Register and prove the new key on chain",
+      "scheme": "FN-DSA-512",
+      "compute_units": 225313,
+      "bytes": 1849,
+      "limited_by": "compute",
+      "seconds": {
+        "100": [
+          905.0,
+          9049.8,
+          90497.8
+        ],
+        "50": [
+          1818.2,
+          18182.0,
+          181818.2
+        ],
+        "25": [
+          3636.4,
+          36363.8,
+          363636.4
+        ],
+        "10": [
+          9091.0,
+          90909.2,
+          909091.0
+        ]
+      },
+      "per_slot": 221
+    },
+    {
+      "id": "transfer",
+      "label": "Send one V2 transfer from a post-quantum key",
+      "scheme": "ML-DSA-44",
+      "compute_units": null,
+      "bytes": 3898,
+      "limited_by": "bytes",
+      "seconds": {
+        "100": [
+          148.8,
+          1487.0,
+          14870.0
+        ],
+        "50": [
+          297.8,
+          2976.2,
+          29762.0
+        ],
+        "25": [
+          595.4,
+          5952.4,
+          59524.0
+        ],
+        "10": [
+          1492.6,
+          14925.4,
+          149253.8
+        ]
+      },
+      "per_slot": 1345
+    },
+    {
+      "id": "transfer",
+      "label": "Send one V2 transfer from a post-quantum key",
+      "scheme": "FN-DSA-512",
+      "compute_units": null,
+      "bytes": 1729,
+      "limited_by": "bytes",
+      "seconds": {
+        "100": [
+          66.0,
+          659.8,
+          6596.4
+        ],
+        "50": [
+          132.0,
+          1319.4,
+          13192.8
+        ],
+        "25": [
+          264.0,
+          2638.6,
+          26385.4
+        ],
+        "10": [
+          660.2,
+          6600.8,
+          66006.8
+        ]
+      },
+      "per_slot": 3032
+    }
+  ],
+  "at_observed_rate_seconds": [
+    584,
+    5838,
+    58377
+  ],
+  "deposit_sol": [
+    520,
+    5202,
+    52015
+  ]
+}

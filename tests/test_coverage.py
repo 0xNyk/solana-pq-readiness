@@ -1,7 +1,9 @@
 import copy
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import audit
 from scripts import coverage
@@ -88,6 +90,37 @@ class BenchmarkTests(unittest.TestCase):
 
 
 class KeepRowTests(unittest.TestCase):
+    def test_a_kept_row_drops_stale_labels_and_runtime(self):
+        rows = {r["repo"]: r for r in json.loads((ROOT / "data/scoreboard.json").read_text())["repos"]}
+        for repo in ("rpcpool/yellowstone-jet", "harmonic/samba", "anza-xyz/agave"):
+            stale = copy.deepcopy(rows[repo])
+            stale.update(category="Old", name="Old", review_note="Old", v2_failure="Old", runtime_evidence=["Old"], runtime_status="PASSED", score=100)
+            item = next(i for i in audit.REPOS if i[1] == repo)
+            self.assertEqual(audit.keep_row(stale, item), rows[repo])
+
+    def test_a_new_branch_forces_a_rescan(self):
+        row = {"default_branch": "main"}
+        self.assertTrue(audit.reusable(row, ("", "a/b", "", None)))
+        self.assertTrue(audit.reusable(row, ("", "a/b", "", "main")))
+        self.assertFalse(audit.reusable(row, ("", "a/b", "", "v2")))
+        self.assertFalse(audit.reusable(None, ("", "a/b", "", None)))
+
+    def test_missing_only_rescans_new_repos_and_changed_branches(self):
+        items = [i for i in audit.REPOS if i[1] in ("harmonic/samba", "harmonic/salsa", "anza-xyz/agave")]
+        rows = [r for r in json.loads((ROOT / "data/scoreboard.json").read_text())["repos"] if r["repo"] in ("harmonic/samba", "anza-xyz/agave")]
+        next(r for r in rows if r["repo"] == "harmonic/samba")["default_branch"] = "old"
+        scanned = []
+
+        def scan(item):
+            scanned.append(item[1])
+            return {"repo": item[1], "score": 0, "grade": "MINIMAL", "files_scanned": 1}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "scoreboard.json").write_text(json.dumps({"repos": rows}))
+            with patch.multiple(audit, DATA_DIR=Path(tmp), REPOS=items, audit_repo=scan, extractor=lambda: None, write_reports=lambda *_: None):
+                audit.main(only_missing=True)
+        self.assertEqual(sorted(scanned), ["harmonic/salsa", "harmonic/samba"])
+
     def test_a_kept_row_changes_only_labels_and_runtime(self):
         rows = json.loads((ROOT / "data/scoreboard.json").read_text())["repos"]
         items = {i[1].lower(): i for i in audit.REPOS}

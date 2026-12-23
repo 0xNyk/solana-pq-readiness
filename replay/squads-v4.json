@@ -567,6 +567,16 @@
      "over_8192_by_pq_signers": {}
     }
    }
+  },
+  "examples": {
+   "rescued": {
+    "bytes": 12133,
+    "signature": "3wPNsoKSwVWjzkfwwvgQTZMKFduhQw5uFQ7wpv2hEFzuF13FhuP6K4tmvJdnsYVDZxCurnZyYCo1QhioFn67pgVb"
+   },
+   "over": {
+    "bytes": 15861,
+    "signature": "4NdXi2RGuwaoMRzuPgcp16xP2Uca1FmFVYV1r6rxShasrA5eJe9NTyQ4ZvQUw3AZMr3rikEzpbwCKyG7cN2aDTAB"
+   }
   }
  }
 }

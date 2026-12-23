@@ -1,0 +1,265 @@
+import { expect, test, type Page } from "@playwright/test";
+import { ed25519 } from "@noble/curves/ed25519";
+import { readFile } from "node:fs/promises";
+import squads from "../replay/squads-v4.json";
+import study from "../replay/blocks.json";
+import wires from "../compat/wires.json";
+import migration from "../data/migration.json";
+import saved from "../public/replay-examples.json";
+import { encodeBase58 } from "../lib/sdk/pda";
+import {
+  fromBase64,
+  newAccountSigners,
+  readInput,
+  rebuild,
+  structuralLimits,
+  wireSize,
+} from "../lib/inspect";
+
+type Example = {
+  transaction: string;
+  preBalances: number[];
+  postBalances: number[];
+  expected: Record<string, number>;
+};
+const examples = Object.entries(saved as Record<string, Example>);
+const groups = [...Object.values(study.groups), squads.summary];
+const jupiter = study.groups["Jupiter v6"].examples.rescued!;
+
+/** Fail loudly if the page asks the network for anything we did not plan. */
+async function blockRpc(page: Page) {
+  const calls: string[] = [];
+  await page.route(/publicnode|rpc\.example/, (route) => {
+    calls.push(route.request().postData() ?? "");
+    return route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: { jsonrpc: "2.0", id: 1, result: null },
+    });
+  });
+  return calls;
+}
+
+test("rebuilds every example to the size the Python replay measured", () => {
+  const all = examples.map(([, e]) => rebuild(fromBase64(e.transaction)));
+  expect(new Set(all.map((tx) => tx.format))).toEqual(
+    new Set(["legacy", "v0", "V1"]),
+  );
+  expect(examples.some(([, e]) => e.expected.one_off_signers > 0)).toBe(true);
+  for (const [signature, example] of examples) {
+    const tx = rebuild(fromBase64(example.transaction));
+    expect(
+      {
+        signers: tx.signers,
+        one_off_signers: newAccountSigners(
+          tx,
+          example.preBalances,
+          example.postBalances,
+        ),
+        accounts: tx.accounts,
+        instructions: tx.instructions,
+        message_bytes: tx.messageBytes,
+      },
+      signature,
+    ).toEqual(example.expected);
+  }
+  for (const group of groups)
+    for (const example of Object.values(group.examples))
+      if (example)
+        expect(saved).toHaveProperty([example.signature, "transaction"]);
+});
+
+test("rejects input that is not one whole transaction", () => {
+  const raw = fromBase64(examples[0][1].transaction);
+  expect(() => rebuild(raw.subarray(0, raw.length - 1))).toThrow(/ends early/);
+  expect(() => rebuild(Uint8Array.from([...raw, 0]))).toThrow(/extra bytes/);
+  expect(() => rebuild(new Uint8Array(200))).toThrow();
+  expect(() => rebuild(Uint8Array.of(0x82))).toThrow(/already a V2/);
+  expect(() => readInput(" ")).toThrow(/Paste/);
+  expect(() => readInput("not a transaction!")).toThrow(/neither/);
+  expect(readInput(` ${examples[0][0]}\n`)).toEqual({
+    signature: examples[0][0],
+  });
+});
+
+test("refuses a secret key and sends nothing", async ({ page }) => {
+  // A throwaway key: 32 ones, then the public key they derive.
+  const seed = new Uint8Array(32).fill(1);
+  const key = encodeBase58(
+    Uint8Array.from([...seed, ...ed25519.getPublicKey(seed)]),
+  );
+  await page.goto("/transactions/", { waitUntil: "networkidle" });
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(request.url()));
+  await page.getByLabel("Signature or base64 transaction").fill(key);
+  await page.getByRole("button", { name: "Check size" }).click();
+  await expect(page.locator("#inspector [role=alert]")).toContainText(
+    "secret key",
+  );
+  expect(sent).toEqual([]);
+  await expect(page).not.toHaveURL(/sig=/);
+});
+
+test("reports V2 limits that a larger packet cannot lift", () => {
+  const tx = rebuild(fromBase64(examples[0][1].transaction));
+  expect(structuralLimits({ ...tx, accounts: 64, signers: 12 })).toEqual([]);
+  expect(
+    structuralLimits({
+      ...tx,
+      accounts: 65,
+      signers: 13,
+      instructions: 65,
+    }).map((l) => l.label),
+  ).toEqual(["accounts", "instructions", "signatures"]);
+  expect(wireSize(tx, 3734, 1) - wireSize(tx, 65)).toBe(3734 - 65);
+});
+
+test("opens a shared link without asking an RPC node", async ({ page }) => {
+  const calls = await blockRpc(page);
+  await page.goto("/transactions/?sig=" + jupiter.signature);
+  const table = page.getByRole("table", {
+    name: "Size of this transaction as V2",
+  });
+  const row = table.getByRole("row", { name: /^ML-DSA-44/ });
+  const tx = rebuild(
+    fromBase64(
+      (saved as Record<string, Example>)[jupiter.signature].transaction,
+    ),
+  );
+  await expect(row).toContainText(
+    wireSize(tx, 3734).toLocaleString("en-US") + " B",
+  );
+  await expect(row).toContainText("Needs 12 KiB");
+  await expect(page.locator("#inspect-input")).toHaveValue(jupiter.signature);
+  expect(calls).toEqual([]);
+});
+
+test("explains missing history and never sends pasted bytes", async ({
+  page,
+}) => {
+  const calls = await blockRpc(page);
+  await page.goto("/transactions/");
+  const box = page.getByLabel("Signature or base64 transaction");
+  const missing = "1".repeat(64);
+  await box.fill(missing);
+  await box.press("Enter");
+  await expect(page.locator("#inspector [role=alert]")).toContainText(
+    "about 30 hours",
+  );
+  expect(calls).toHaveLength(1);
+  await expect(page).not.toHaveURL(/sig=/);
+
+  const [signature, example] = examples[0];
+  await page.goto("/transactions/?sig=" + signature);
+  await expect(page.getByTestId("inspection")).toBeVisible();
+  const sent: string[] = [];
+  await page.waitForLoadState("networkidle");
+  page.on("request", (request) => sent.push(request.url()));
+  await box.fill(example.transaction);
+  await page.getByRole("button", { name: "Check size" }).click();
+  await expect(page.getByTestId("inspection")).toContainText("Pasted bytes");
+  await expect(page).not.toHaveURL(/sig=/);
+  await expect(page.getByRole("button", { name: "Copy link" })).toHaveCount(0);
+  expect(sent).toEqual([]);
+  expect(calls).toHaveLength(1);
+});
+
+test("uses the chosen RPC node and shows its error", async ({ page }) => {
+  await page.route("https://rpc.example/key", (route) =>
+    route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: { error: { message: "rate limited" } },
+    }),
+  );
+  await page.goto("/transactions/");
+  await page.getByText("Use another RPC node").click();
+  await page.getByLabel("RPC address").fill("https://rpc.example/key");
+  await page.getByLabel("Signature or base64 transaction").fill("1".repeat(64));
+  await page.getByRole("button", { name: "Check size" }).click();
+  await expect(page.locator("#inspector [role=alert]")).toContainText(
+    "rate limited",
+  );
+  await expect(page).not.toHaveURL(/rpc/);
+});
+
+test("every program row splits its results and links to a real transaction", async ({
+  page,
+}) => {
+  await page.goto("/transactions/#by-program");
+  const rows = page.locator("#by-program tbody tr");
+  await expect(rows).toHaveCount(Object.keys(study.groups).length);
+  for (const [i, [name, group]] of Object.entries(study.groups).entries()) {
+    const wallets = group.schemes.ml_dsa_44.wallets;
+    expect(wallets.fixed_by_12288.count + wallets.over["12288"].count).toBe(
+      wallets.over["8192"].count,
+    );
+    await expect(rows.nth(i)).toContainText(name);
+    const links = Object.values(group.examples).filter(Boolean);
+    await expect(rows.nth(i).locator("a")).toHaveCount(links.length);
+    for (const [kind, label] of [
+      ["rescued", "Needs 12 KiB"],
+      ["over", "Over 12 KiB"],
+    ] as const) {
+      const link = group.examples[kind];
+      if (!link) continue;
+      await expect(
+        rows.nth(i).locator(`a[href="/transactions/?sig=${link.signature}"]`),
+      ).toHaveText(`${label}, ${link.bytes.toLocaleString("en-US")} B`);
+      const { transaction } = (saved as Record<string, Example>)[
+        link.signature
+      ];
+      expect(wireSize(rebuild(fromBase64(transaction)), 3734)).toBe(link.bytes);
+    }
+    const columns = [
+      wallets.over["8192"],
+      wallets.fixed_by_12288,
+      wallets.over["12288"],
+    ];
+    for (const [column, share] of columns.entries())
+      await expect(
+        rows
+          .nth(i)
+          .locator("td")
+          .nth(column + 1),
+      ).toContainText(
+        group.transactions < 100
+          ? `${share.count} of ${group.transactions}`
+          : share.pct.toFixed(2) + "%",
+      );
+  }
+});
+
+test("the CI workflow on the page is the file people download", async ({
+  page,
+  request,
+}) => {
+  const file = await readFile("public/solpq.yml", "utf8");
+  await page.goto("/developers/#ci-check");
+  await expect(page.locator("#ci-check code").nth(1)).toHaveText(
+    file.trimEnd(),
+    { useInnerText: true },
+  );
+  expect(await (await request.get("/solpq.yml")).text()).toBe(file);
+  for (const [, ref] of file.matchAll(/(?:uses: \S+@|ref: )(\S+)/g))
+    expect(ref).toMatch(/^[0-9a-f]{40}$/);
+});
+
+test("migration times follow the chosen share of each block", async ({
+  page,
+}) => {
+  await page.goto("/research/#migration-time");
+  const section = page.locator("#migration-time");
+  const row = section.getByRole("row", { name: /prove.*ML-DSA-44/i });
+  const days = (share: "100" | "25") =>
+    (migration.paths[1].seconds[share][2] / 86400).toFixed(1) + " days";
+  await expect(row).toContainText(days("25"));
+  await section.getByRole("button", { name: "Whole block" }).click();
+  await expect(row).toContainText(days("100"));
+});
+
+test("tells V2 fixtures apart and reads every older format", () => {
+  for (const { format, wire, bytes } of wires) {
+    const read = () => rebuild(fromBase64(wire));
+    if (format === "v2") expect(read).toThrow(/already a V2/);
+    else expect(read().originalBytes).toBe(bytes);
+  }
+});

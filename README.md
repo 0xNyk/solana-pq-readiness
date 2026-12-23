@@ -78,6 +78,10 @@ python3 solpq.py check ../agave --repo anza-xyz/agave --base origin/main --fail-
 
 Use a full target checkout. Replace `origin/main` with the actual base ref or commit available locally. The first command reads the bundled report. The next two compare source checks against the working tree, including non-ignored new files. A point loss on any individual check triggers exit 1 with the gate enabled. Exit 2 means the scan failed. Local checks leave both repositories unchanged and compare only source subtotals. Add `--lean` to cross-check the local scan after installing Lean.
 
+To let coding agents run these checks in your own repository, copy the [AGENTS.md block](https://solpq.xyz/#add-to-your-repo).
+
+To run this gate on every pull request, copy [public/solpq.yml](public/solpq.yml) to `.github/workflows/solpq.yml`.
+
 ## Which branches and releases count?
 
 The scanner scores one commit per repository. It follows the GitHub default branch unless the index pins a different branch. Each report names the branch and commit. Runtime tests use pinned releases, which may differ from that commit.
@@ -200,6 +204,8 @@ The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commit
 - [replay/blocks.py](replay/blocks.py) measures which mainnet transactions fit TxV2 with post-quantum signers. It samples whole blocks at random over seven days, then writes the site's figures to `blocks.json` and one row per transaction to `blocks.csv.gz`. A row's block and index locate the transaction. Rows that exceed 8,192 bytes also carry the signature. The older per-protocol sample from `replay.py` covers only seconds of traffic for some programs, so the site no longer quotes it. [replay/program.py](replay/program.py) samples one rarely used program across the same span. [replay/edgenet_shapes.mjs](replay/edgenet_shapes.mjs) signs rebuilt mainnet messages with real ML-DSA-44 keys and simulates them on Edgenet. [mainnet.py](mainnet.py) reads the program table and the facts under “Beyond signatures” from mainnet, and writes [public/mainnet-exposure.json](public/mainnet-exposure.json) and [public/mainnet-cryptography.json](public/mainnet-cryptography.json). The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 - [compat/](compat/) runs finalized transactions through published SDK releases in TypeScript, Rust, Go, Python, Java, Kotlin and C#, through the crate that Agave uses to read transactions, and through the parsers of Firedancer, two of its forks and the Ledger Solana app, built from pinned source. `python3 compat/run.py --check` repeats the tests with the locked versions and compares them with `compat/results.json`. The same run gives every SDK the transactions in `compat/invalid.json`: 34 that each break one rule and 12 valid ones, most at a limit. `compat/providers/resolve.py` records which Solana library a fresh install of each provider SDK brings in. `compat/invalid.mjs` builds and signs them and records the answer of an Edgenet node. `python3 compat/matrix.py` fetches every line of code cited in `compat/matrix.json` at its pinned version and checks the test results it refers to.
 - [data/clients.json](data/clients.json) compares the index with the registry of validator client IDs and the stake each client reports on mainnet. [data/benchmarks.json](data/benchmarks.json) lists each benchmark with its raw file, commit and digest. `python3 scripts/coverage.py` checks the registry and every benchmark figure. Add `--record` to update the stake shares.
+- [data/migration.json](data/migration.json) holds the migration time estimate. `python3 scripts/migration.py` recomputes it from the saved inputs, and `--record` reads the block limits, costs and traffic again.
+- [lib/inspect.ts](lib/inspect.ts) sizes a transaction as V2 for the [inspector](https://solpq.xyz/transactions/#inspector). [public/replay-examples.json](public/replay-examples.json) keeps the raw bytes of the linked examples, because public RPC nodes drop old transactions. After collecting a new block sample, run `replay/blocks.py --examples`.
 - The Dec 22, 2026 receipts record five primary-source runs: Jito bundle breakage, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor fanout, Quantumglow STARK aggregation, and the SIMD-0772 ML-DSA-44 QUIC datagram verifier (`0xNyk/simd-0772-verifier` at `008d6ffe`). Measured results and modeled results are labeled separately. They do not change repository scores. Jito-Solana, Firedancer, Squads v4, and both Agave rows link to the matching receipt. The SIMD-0772 verifier is also listed under Community and Research Prototypes as an unscored conformance suite.
 
 ### Tracked pull requests
@@ -214,6 +220,7 @@ python3 scripts/refresh_prs.py data/constellation.json
 python3 scripts/measure_prs.py data/scoreboard.json data/constellation.json
 python3 scripts/verify_snapshot.py --record
 uv run --with requests --with numpy replay/blocks.py --check
+python3 scripts/migration.py
 uv run --with requests --with numpy replay/replay.py --check
 ```
 

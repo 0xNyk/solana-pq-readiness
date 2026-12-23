@@ -142,8 +142,9 @@ REPOS = CORE + [
     ("Wallets, Infra & Core Baseline", "metaplex-foundation/digital-asset-rpc-infrastructure", "Metaplex DAS API", None),
     # Validator clients that report their own ID in gossip. scripts/coverage.py compares this list with
     # the client ID registry and mainnet stake. Zig and Go clients cannot be scanned.
-    ("Validators & Runtime", "harmonic/salsa", "Harmonic Agave", None),
-    ("Validators & Runtime", "harmonic/samba", "Harmonic Firedancer", None),
+    # Harmonic's default branches lag behind its releases, so these two follow the branch validators run.
+    ("Validators & Runtime", "harmonic/salsa", "Harmonic Agave", "v4.5-harmonic"),
+    ("Validators & Runtime", "harmonic/samba", "Harmonic Firedancer", "v26.11-harmonic"),
     ("Validators & Runtime", "jito-foundation/firebam", "FireBAM", None),
     ("Validators & Runtime", "rakurai-io/rakurai-validator", "Rakurai Validator", None),
     ("Validators & Runtime", "paladin-bladesmith/paladin-solana", "Paladin Validator", None),
@@ -218,7 +219,7 @@ REVIEW_NOTES = {
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
-    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. By default Jet refuses larger transactions, so a V2 transaction with one ML-DSA-44 signer can fit and one with two cannot.",
+    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.0, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
     "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
     "firedancer-io/agave": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
@@ -1370,6 +1371,11 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "scanner_inputs": scanner_inputs,
     }
 
+def reusable(row: dict | None, item: tuple[str, str, str, str | None]) -> bool:
+    """A saved scan still counts unless the index now follows another branch."""
+    return row is not None and item[3] in (None, row["default_branch"])
+
+
 def keep_row(row: dict, item: tuple[str, str, str, str | None]) -> dict:
     """Reuse a verified scan with the current name, category, review note and runtime results."""
     row["category"], row["name"] = item[0], item[2]
@@ -1387,7 +1393,7 @@ def main(only_missing: bool = False):
 
     snapshot = DATA_DIR / "scoreboard.json"
     last = {r["repo"].lower(): r for r in json.loads(snapshot.read_text())["repos"]} if snapshot.exists() else {}
-    known = {item[1]: last[item[1].lower()] for item in REPOS if only_missing and item[1].lower() in last}
+    known = {item[1]: last[item[1].lower()] for item in REPOS if only_missing and reusable(last.get(item[1].lower()), item)}
     results = [keep_row(known[item[1]], item) for item in REPOS if item[1] in known]
     errors = []
     extractor()  # Compile once before starting workers or cloning any repository.

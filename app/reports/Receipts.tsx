@@ -153,7 +153,9 @@ export default function Receipts() {
               uses the source scan of the same commit. This receipt is the
               bundle bench. Sigverify times are measured medians. Slot packing
               uses the measured transaction sizes against the 10 MiB entry
-              budget (10,485,760 B) for a 200 ms slot.
+              budget (10,485,760 B) for a 200 ms slot. Agave 4.5.1 later cut
+              that budget to 5 MiB, which halves the bundle counts and leaves
+              the ratio unchanged.
             </p>
           </div>
           <Links

@@ -2,7 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./developers/guide.module.css";
 
-export default function Command({ text }: { text: string }) {
+export default function Command({
+  text,
+  block = false,
+  label = "Workflow file",
+}: {
+  text: string;
+  block?: boolean;
+  label?: string;
+}) {
   const [state, setState] = useState("Copy");
   const code = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -12,7 +20,15 @@ export default function Command({ text }: { text: string }) {
   }, [state]);
   return (
     <div className={styles.command}>
-      <code ref={code}>{text}</code>
+      <code
+        ref={code}
+        className={block ? styles.block : undefined}
+        tabIndex={block ? 0 : undefined}
+        role={block ? "group" : undefined}
+        aria-label={block ? label : undefined}
+      >
+        {text}
+      </code>
       <button
         type="button"
         aria-live="polite"

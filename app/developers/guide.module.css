@@ -49,6 +49,12 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+.command code.block {
+  flex-basis: 100%;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
 .command code {
   flex: 1;
   min-width: 0;
@@ -130,4 +136,59 @@
   .command code {
     font-size: 13px;
   }
+}
+.agents {
+  line-height: 1.55;
+}
+.agents h2 {
+  margin: 0 0 8px;
+}
+.agents h3 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+}
+.agents p,
+.agents li {
+  max-width: 76ch;
+  color: #bcbcc2;
+  overflow-wrap: anywhere;
+}
+.agents p {
+  margin: 8px 0 14px;
+}
+.agents ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.agents li {
+  margin: 6px 0;
+}
+.agents a {
+  color: var(--mint);
+  text-underline-offset: 3px;
+}
+.agents code {
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+}
+.agents label {
+  display: block;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #d4d4d7;
+}
+.agents input {
+  width: min(420px, 100%);
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #39423e;
+  border-radius: 8px;
+  background: var(--canvas);
+  color: #f6f6f6;
+  font: 16px var(--ui-font);
 }
