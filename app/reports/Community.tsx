@@ -289,26 +289,27 @@ export default function Community() {
             </h3>
             <div className="cp-repo-slug">0xNyk/simd-0772-verifier</div>
             <p className="cp-card-desc">
-              Standalone Rust (fips204 v0.4.6) SIMD-0772 ML-DSA-44 QUIC datagram
-              verifier with seven interoperability cases.
+              Standalone Rust (fips204 v0.4.6) ML-DSA-44 QUIC datagram verifier
+              for an earlier SIMD-0772 draft, with seven interoperability cases.
+              Version 0.2.0 follows the format merged on December 23.
             </p>
             <div
               className="cp-metrics"
               aria-label="Recorded SIMD-0772 verifier results"
             >
               <span className="cp-metric-chip">13/13 tests</span>
-              <span className="cp-metric-chip">0 divergences</span>
+              <span className="cp-metric-chip">0 mismatches</span>
               <span className="cp-metric-chip">96.6 us/verify</span>
             </div>
             <div className="cp-boundary">
               <span className="cp-boundary-label">Verification boundary</span>
               <p>
                 Recorded Dec 22, 2026 at 008d6ffe. All 13 tests passed in debug
-                and release builds. 0 divergences across 7 cases, 10 steps, 30
-                raw QUIC datagrams, and 9 ML-DSA-44 verifies. Confirms 3-way
-                interop across Noble, OpenSSL, and Rust fips204, including
-                late-proof-across-rotation. Off-chain suite only. Does not
-                change scored repository results.
+                and release builds. 0 mismatches with the expected results in 7
+                cases from qavvi, including late-proof-across-rotation: 10
+                steps, 30 raw QUIC datagrams and 9 ML-DSA-44 verifies. These
+                results are from before version 0.2.0. Off-chain suite only.
+                Does not change scored repository results.
               </p>
             </div>
             <div className="cp-links">

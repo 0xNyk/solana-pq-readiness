@@ -27,7 +27,7 @@ for (const path of ["/", "/developers/", "/research/", "/transactions/"])
     ).toBeLessThan(0.02);
   });
 
-test("uses the site fonts once they are cached", async ({ page }) => {
+test("uses the site fonts on the second page", async ({ page }) => {
   await page.goto("/developers/");
   await page.evaluate(() => document.fonts.ready);
   await page.goto("/research/");
