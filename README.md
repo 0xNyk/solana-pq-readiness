@@ -12,11 +12,11 @@ Each repository earns up to 20 points for each of five checks.
 - TxV2 compute budget and priority fee configuration
 - SDK compatibility
 
-A pass earns 20 points, a partial earns 10, and a failure earns 0. Grades are Ready (80-100), Partial (50-79), At risk (25-49) and Broken (0-24). These are static source checks. A high score alone cannot establish runtime compatibility or security.
+A pass earns 20 points, a partial earns 10, and a failure earns 0. Source coverage is broad (80-100), moderate (50-79), limited (25-49) or minimal (0-24). These are static source checks. A high score alone cannot establish runtime compatibility or security.
 
 ## Constellation readiness
 
-The [Constellation index](https://pq.vardek.xyz/constellation/) scores the same repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://pq.vardek.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |
@@ -69,24 +69,15 @@ The probe only reads public data. It requires no wallet and cannot establish whe
 
 The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commits and any repositories whose branch tips we could not verify.
 
-- [data/scoreboard.json](data/scoreboard.json) supplies the index, PR feed and public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
-- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. The PR list and its verification date are maintained separately in the JSON file.
-- [replay/](replay/) contains the separate Python replay study and its results. [public/mainnet-exposure.json](public/mainnet-exposure.json) supplies the program table. The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
+- [data/scoreboard.json](data/scoreboard.json) supplies the index and the public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
+- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git and an authenticated GitHub CLI. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. A repository that GitHub no longer serves keeps its last verified result and a note. For repositories that cover many chains, `SOLANA_PATHS` limits the scan to their Solana folders. The PR list and its verification date are maintained separately in the JSON file.
+- [replay/blocks.py](replay/blocks.py) measures which mainnet transactions fit TxV2 with post-quantum signers. It samples whole blocks at random over seven days, then writes the site's figures to `blocks.json` and one row per transaction to `blocks.csv.gz`. A row's block and index locate the transaction. Rows that exceed 8,192 bytes also carry the signature. The older per-protocol sample from `replay.py` covers only seconds of traffic for some programs, so the site no longer quotes it. [replay/program.py](replay/program.py) samples one rarely used program across the same span. [replay/edgenet_shapes.mjs](replay/edgenet_shapes.mjs) signs rebuilt mainnet messages with real ML-DSA-44 keys and simulates them on Edgenet. [mainnet.py](mainnet.py) reads the program table and the facts under “Beyond signatures” from mainnet, and writes [public/mainnet-exposure.json](public/mainnet-exposure.json) and [public/mainnet-cryptography.json](public/mainnet-cryptography.json). The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
+- [compat/](compat/) runs finalized transactions through published SDK releases in TypeScript, Rust, Go, Python, Java, Kotlin and C#, and through the parsers of Firedancer and the Ledger Solana app, built from pinned source. `python3 compat/run.py --check` repeats the tests with the locked versions and compares them with `compat/results.json`. The same run gives every SDK the transactions in `compat/invalid.json`: 34 that each break one rule and 12 valid ones, most at a limit. `compat/providers/resolve.py` records which Solana library a fresh install of each provider SDK brings in. `compat/invalid.mjs` builds and signs them and records the answer of an Edgenet node. `python3 compat/matrix.py` fetches every line of code cited in `compat/matrix.json` at its pinned version and checks the test results it refers to.
 - The Dec 22, 2026 receipts record five primary-source runs: Jito bundle breakage, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor fanout, Quantumglow STARK aggregation, and the SIMD-0772 ML-DSA-44 QUIC datagram verifier (`0xNyk/simd-0772-verifier` at `008d6ffe`). Measured results and modeled results are labeled separately. They do not change repository scores. Jito-Solana, Firedancer, Squads v4, and both Agave rows link to the matching receipt. The SIMD-0772 verifier is also listed under Community and Research Prototypes as an unscored conformance suite.
 
-### Contribution history
+### Tracked pull requests
 
-The [PQ dashboard](https://pq.vardek.xyz/#open-prs) and [Constellation dashboard](https://pq.vardek.xyz/constellation/#open-prs) track a curated set of public GitHub PRs from multiple authors. Each snapshot stores active PRs in `open_prs` and resolved PRs in `closed_prs`. A refresh checks both lists so a reopened PR returns to the active list. **Open PRs and drafts add zero points to the published scores.** Each scanner reads its configured branch, including `pq_tx_sdk_integration` for the Agave Edgenet baseline.
-
-Search by repository, PR title, `@author`, `#number` or `owner/repo#number`. Choose **+20 repo points or more** and **Reviewed** to find large changes with a maintainer review. Choose **All** to include resolved PRs. **No change** means the scanner measured zero points. **Unmeasured** means there is no comparison. The filters leave the summary totals unchanged.
-
-- **Merge rate** is the share of resolved PRs that merged. The median time to merge measures elapsed time from opening to merge. Both metrics describe the tracked sample.
-- **Merged impact** compares each verified merge with its first parent under the same rubric. The merge must belong to the scanned commit’s history. Each merge SHA counts once per repository. These historical changes never get added to the published score a second time.
-- **Pending potential** compares GitHub’s proposed merge with the scanned commit. Both the base and the PR head must match the preview’s parents. The projection takes the largest positive change per repository, including drafts, adds those changes to the sum of scanned scores and divides by the repository count. This avoids counting overlapping proposals twice. Unverified changes are excluded. A measured zero means the scanner found no change in points.
-
-GitHub’s owner, member and collaborator labels approximate maintainer involvement. These labels can miss maintainers or include other team members. **All people** includes other public contributors. Both views exclude the author and GitHub bot accounts. A submitted review counts even if it requested changes or was later dismissed.
-
-The refresh reads all pages of public reviews, inline comments and discussion comments. The repository breakdown shows the share of tracked PRs with a maintainer response and the median time to first reply among those that received one. Active PRs show UTC calendar days since the latest response or, if unanswered, since opening. Resolved PRs show time to closure and exclude later activity. Pushes and comment edits leave response times unchanged.
+`data/scoreboard.json` and `data/constellation.json` also store the pull requests used in past research. The site and its public JSON files leave them out. Pull requests never change a score. `scripts/refresh_prs.py` and `scripts/measure_prs.py` maintain the lists.
 
 Use the following commands to refresh the curated pull requests, recheck public deployment records and benchmark receipts, and validate the saved replay offline. The PR refresh requires an authenticated GitHub CLI. The program check stops if deployment metadata has changed.
 
@@ -95,12 +86,13 @@ python3 scripts/refresh_prs.py data/scoreboard.json
 python3 scripts/refresh_prs.py data/constellation.json
 python3 scripts/measure_prs.py data/scoreboard.json data/constellation.json
 python3 scripts/verify_snapshot.py --record
+uv run --with requests --with numpy replay/blocks.py --check
 uv run --with requests --with numpy replay/replay.py --check
 ```
 
-Run the measurement command after a PR or repository refresh. It reads source files from temporary Git repositories without running upstream code. The public JSON includes the commit IDs and both scores for each measurement. A changed baseline or PR revision clears the previous measurement.
+Run the measurement command after a PR or repository refresh. It reads source files from temporary Git repositories without running upstream code. The files in `data/` store the commit IDs and both scores for each measurement. A changed baseline or PR revision clears the previous measurement.
 
-To collect a new sample, run the replay command without `--check`. The collector uses read-only public RPC calls. Run `pnpm test` after refreshing the data to verify the generated reports and rebuild the site.
+To collect a new sample, run `replay/blocks.py` without `--check`. The collector uses read-only public RPC calls. Run `pnpm test` after refreshing the data to verify the generated reports and rebuild the site.
 
 ## Browser workbench
 

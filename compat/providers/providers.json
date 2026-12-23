@@ -1,0 +1,189 @@
+{
+ "resolved_at": "2026-12-23T01:18+00:00",
+ "packages": [
+  {
+   "name": "helius-sdk",
+   "version": "5.0.0",
+   "libraries": [
+    {
+     "name": "@solana/kit",
+     "range": "^6.9.0",
+     "version": "6.10.0"
+    }
+   ]
+  },
+  {
+   "name": "@triton-one/yellowstone-grpc",
+   "version": "10.1.0",
+   "libraries": []
+  },
+  {
+   "name": "@turnkey/solana",
+   "version": "1.1.53",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "1.98.4",
+     "version": "1.98.4"
+    }
+   ]
+  },
+  {
+   "name": "@privy-io/server-auth",
+   "version": "1.32.5",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.95.8",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "@dynamic-labs/solana",
+   "version": "5.27.1",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "1.98.1",
+     "version": "1.98.1"
+    }
+   ]
+  },
+  {
+   "name": "@crossmint/wallets-sdk",
+   "version": "1.28.0",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "1.98.1",
+     "version": "1.98.1"
+    }
+   ]
+  },
+  {
+   "name": "@orca-so/whirlpools",
+   "version": "8.0.1",
+   "libraries": [
+    {
+     "name": "@solana/kit",
+     "range": "^5.0.0",
+     "version": "5.5.1"
+    }
+   ]
+  },
+  {
+   "name": "@raydium-io/raydium-sdk-v2",
+   "version": "0.2.89-alpha",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.95.3",
+     "version": "1.99.0"
+    },
+    {
+     "name": "@solana/transactions",
+     "range": "^8.5.0",
+     "version": "8.7.0"
+    }
+   ]
+  },
+  {
+   "name": "@meteora-ag/dlmm",
+   "version": "1.9.17",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.91.6",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "@pump-fun/pump-sdk",
+   "version": "4.3.2",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.98.2",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "@solana/spl-token",
+   "version": "0.4.15",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.95.5",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "@solana/client",
+   "version": "1.7.0",
+   "libraries": [
+    {
+     "name": "@solana/kit",
+     "range": "^5.0.0",
+     "version": "5.5.1"
+    }
+   ]
+  },
+  {
+   "name": "@lightprotocol/stateless.js",
+   "version": "0.23.3",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": ">=1.73.5",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "jito-ts",
+   "version": "4.2.1",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "~1.77.3",
+     "version": "1.77.4"
+    }
+   ]
+  },
+  {
+   "name": "jito-js-rpc",
+   "version": "0.2.2",
+   "libraries": [
+    {
+     "name": "@solana/web3.js",
+     "range": "^1.95.3",
+     "version": "1.99.0"
+    }
+   ]
+  },
+  {
+   "name": "@privy-io/node",
+   "version": "0.43.0",
+   "libraries": []
+  },
+  {
+   "name": "@quicknode/sdk",
+   "version": "3.10.2",
+   "libraries": []
+  },
+  {
+   "name": "@jup-ag/api",
+   "version": "6.0.48",
+   "libraries": []
+  },
+  {
+   "name": "helius-laserstream",
+   "version": "2.1.0",
+   "libraries": []
+  }
+ ]
+}

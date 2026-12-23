@@ -1,13 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
+import { movedSections, reportPages } from "../lib/sections";
 
 const indexes = [
   {
     path: "/",
-    sections: ["#repositories", "#open-prs", "#simulator"],
+    sections: ["#repositories", "/transactions/#simulator"],
   },
   {
     path: "/constellation/",
-    sections: ["#repositories", "#scoring", "#open-prs"],
+    sections: ["#repositories", "#scoring"],
   },
 ] as const;
 
@@ -74,8 +75,8 @@ test.describe("dashboard navigation", () => {
   }
 
   for (const [path, destination] of [
-    ["/", "#falcon512-bench"],
-    ["/constellation/", "#open-prs"],
+    ["/research/", "#falcon512-bench"],
+    ["/constellation/", "#scoring"],
   ]) {
     test(
       path + " reaches the lower section links without JavaScript",
@@ -103,18 +104,49 @@ test.describe("dashboard navigation", () => {
     );
   }
 
-  test("skips long result lists and returns to PR filters", async ({
+  for (const [path, report] of Object.entries(reportPages)) {
+    test(`${path} has its own metadata, contents and mobile layout`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(path);
+      await expect(page).toHaveTitle(report.title);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        report.title,
+      );
+      await expect(
+        page.locator('header nav a[aria-current="page"]'),
+      ).toHaveText(report.name);
+      const contents = page.getByRole("navigation", { name: "On this page" });
+      for (const [id, label] of Object.entries(report.sections)) {
+        await expect(page.locator("#" + id)).toHaveCount(1);
+        await expect(contents.getByRole("link", { name: label })).toBeVisible();
+      }
+      for (const width of [320, 1000])
+        await assertNoHorizontalOverflow(page, width);
+      const image = await request.get(path + "og.png");
+      expect(image.headers()["content-type"]).toBe("image/png");
+    });
+  }
+
+  test("old home page links still reach every moved section", async ({
     page,
   }) => {
+    for (const [id, path] of Object.entries(movedSections)) {
+      // Leave the page first, so each link opens as a new visit.
+      await page.goto("about:blank");
+      await page.goto("/#" + id);
+      await expect(page).toHaveURL(path + "#" + id);
+      await expect(page.locator("#" + id)).toBeInViewport();
+    }
+  });
+
+  test("skips to the main content", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Tab");
     await expect(page.getByText("Skip to content")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
-    await page.getByText("Skip pull request results").press("Enter");
-    await expect(page.locator("#after-prs")).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#open-prs")).toBeFocused();
   });
 
   for (const path of ["/", "/constellation/"]) {
@@ -133,9 +165,7 @@ test.describe("dashboard navigation", () => {
       await reset.click();
       await expect(page.locator("#search-input")).toHaveValue("");
       await expect(page.locator("#category")).toHaveValue("");
-      await expect(page.locator("#sort")).toHaveValue(
-        path === "/" ? "risk" : "high",
-      );
+      await expect(page.locator("#sort")).toHaveValue("high");
       await expect(page.locator("#export")).toBeEnabled();
       await expect(page.locator("#search-input")).toBeFocused();
     });

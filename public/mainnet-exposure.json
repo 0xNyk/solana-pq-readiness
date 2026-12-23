@@ -5,18 +5,18 @@
   "mainnet_slot": 484388464,
   "slot_time_ms": 200,
   "summary": {
-    "total_programs_audited": 30,
-    "immutable_count": 5,
-    "immutable_pct": 16.7,
-    "pda_or_multisig_count": 24,
-    "pda_or_multisig_pct": 80,
-    "eoa_on_curve_count": 1,
-    "eoa_on_curve_pct": 3.3,
-    "mutable_total_count": 25,
-    "mutable_total_pct": 83.3,
     "oracles_with_mainnet_pq": 0,
     "oracles_tracked_global": 17,
-    "oracles_source": "pqtracker.xyz/oracles/ (Dec 21, 2026)"
+    "oracles_source": "pqtracker.xyz/oracles/ (Dec 21, 2026)",
+    "total_programs_audited": 33,
+    "immutable_count": 5,
+    "immutable_pct": 15.2,
+    "pda_or_multisig_count": 27,
+    "pda_or_multisig_pct": 81.8,
+    "eoa_on_curve_count": 1,
+    "eoa_on_curve_pct": 3.0,
+    "mutable_total_count": 28,
+    "mutable_total_pct": 84.8
   },
   "programs": [
     {
@@ -163,6 +163,17 @@
       "classification": "PDA_OR_MULTISIG"
     },
     {
+      "name": "Meteora DAMM v2",
+      "category": "DEX & AMM",
+      "program_id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "AUh8bm2XsMfex3KjYGcM3G4uBqUNSDw6HEhWaWMYnyPH",
+      "last_deployed_slot": 457080014,
+      "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
       "name": "Phoenix DEX",
       "category": "DEX & AMM",
       "program_id": "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY",
@@ -185,7 +196,29 @@
       "classification": "PDA_OR_MULTISIG"
     },
     {
-      "name": "Drift v2",
+      "name": "PumpSwap",
+      "category": "DEX & AMM",
+      "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "6naEzKeUuFh1Jeeu51NXQgr5qkXgXtc9WKNct4xynVJc",
+      "last_deployed_slot": 477469907,
+      "upgrade_authority": "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Velocity (formerly Drift)",
+      "category": "Perps & Lending",
+      "program_id": "vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HkRf36jvUB32dnHjHqpMnPcKJhUP2TUKJTH7RDTifJm7",
+      "last_deployed_slot": 474089752,
+      "upgrade_authority": "8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG"
+    },
+    {
+      "name": "Drift v2 (old program)",
       "category": "Perps & Lending",
       "program_id": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
       "loader": "LoaderV3 Upgradeable",
@@ -440,6 +473,6 @@
       "starkraft": "Requires the original 32-byte seed. The prototype records a key commitment. Programs must opt in to honor it."
     }
   ],
-  "programs_verified_at_utc": "2026-12-22T18:50:59Z",
-  "programs_verified_slot": 484705731
+  "programs_verified_at_utc": "2026-12-23T01:41:03Z",
+  "programs_verified_slot": 484819155
 }

@@ -1,5 +1,5 @@
 import snapshot from "../../data/constellation.json";
-import { constellationChecks, summarize, summarizePr } from "../../lib/audit";
+import { constellationChecks, summarize } from "../../lib/audit";
 import { pageMetadata, source } from "../../lib/site";
 import PageViews from "../Analytics";
 import Dashboard from "../Dashboard";
@@ -7,7 +7,6 @@ import SiteHeader from "../SiteHeader";
 import SiteFooter from "../SiteFooter";
 import Overview from "../Overview";
 
-import PullRequests from "../PullRequests";
 import Dataset, { description } from "./Dataset";
 import "../dashboard.css";
 
@@ -40,7 +39,6 @@ function Intro() {
         version="v1.0"
         paper={snapshot.paper}
         date={snapshot.audit_date}
-        active={snapshot.open_prs.length}
       />
       <div className="con-overview">
         <div>
@@ -121,13 +119,6 @@ export default function Constellation() {
             <a href={source + "/blob/main/constellation.py"}>scanner source</a>.
           </p>
         </section>
-        <PullRequests
-          kind="constellation"
-          prs={snapshot.open_prs.map(summarizePr)}
-          history={snapshot.closed_prs.map(summarizePr)}
-          date={snapshot.open_prs_updated_at}
-          scores={repos.map((repo) => repo.score)}
-        />
       </Dashboard>
       <SiteFooter kind="constellation" />
     </>

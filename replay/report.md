@@ -1,5 +1,7 @@
 # Solana mainnet replay under TxV2 and ML-DSA-44
 
+> Superseded by the random block sample in `blocks.json`. This sample took the most recent transactions of five programs, so some rows cover only seconds of traffic. Do not quote its percentages as network rates.
+
 Collected 2026-12-21 UTC from slots 483,092,132 through 484,133,734. The sample contains 1,000 distinct confirmed transactions, including 800 successful and 200 failed transactions. The model uses Agave 5.0.0-alpha.2 TxV2 + ML-DSA-44.
 
 At 8,192 bytes, 0 transactions (0.0%) exceed the limit when only the fee payer uses ML-DSA-44. Converting every signer puts 140 (14.0%) over that limit. At 12,288 bytes the latter count falls to 2 (0.2%).

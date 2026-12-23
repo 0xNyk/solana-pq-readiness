@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { reportPages } from "../lib/sections";
 import snapshot from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 
@@ -36,10 +37,15 @@ test.describe("technical SEO", () => {
     const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     );
-    expect(urls).toHaveLength(snapshot.repos.length + 3);
+    expect(urls).toHaveLength(
+      snapshot.repos.length + 3 + Object.keys(reportPages).length,
+    );
     expect(urls).toContain(`${siteUrl}/`);
     expect(urls).toContain(`${siteUrl}/demo/`);
     expect(urls).toContain(`${siteUrl}/constellation/`);
+    for (const path of Object.keys(reportPages)) {
+      expect(urls).toContain(siteUrl + path);
+    }
     for (const repo of snapshot.repos) {
       expect(urls).toContain(`${siteUrl}${reportPath(repo.repo)}`);
     }
@@ -96,7 +102,9 @@ test.describe("technical SEO", () => {
   test("exposes a canonical report and Report structured data for every repository", async ({
     page,
   }) => {
-    const repo = snapshot.repos[0];
+    const repo = snapshot.repos.find((r) =>
+      constellation.repos.some((c) => c.repo === r.repo),
+    )!;
     await page.goto(reportPath(repo.repo));
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
@@ -107,7 +115,6 @@ test.describe("technical SEO", () => {
     ).toBeVisible();
     await expect(page.locator("#pq-evidence .check")).toHaveCount(5);
     await expect(page.locator("#constellation .check")).toHaveCount(5);
-    expect(constellation.repos).toHaveLength(snapshot.repos.length);
     const graph = await jsonLd(page).evaluateAll((scripts) =>
       scripts.map(
         (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,

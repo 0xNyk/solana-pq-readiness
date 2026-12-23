@@ -7,13 +7,11 @@ export default function Overview({
   rows,
   version,
   date,
-  active,
   paper,
 }: {
   rows: Summary[];
   version: string;
   date: string;
-  active: number;
   paper?: string;
 }) {
   const kind = paper ? "constellation" : "pq";
@@ -40,14 +38,15 @@ export default function Overview({
               </>
             ) : (
               <>
-                Compare post-quantum readiness across {rows.length} Solana
-                protocols, wallets, SDKs and core repositories.
+                A static source scan of {rows.length} Solana protocols, wallets,
+                SDKs and core repositories. It shows what the code contains. It
+                does not test whether transactions work.
               </>
             )}
           </p>
           <div className="hero-actions flex">
-            <a href="#open-prs">
-              {active} active PRs <span aria-hidden="true">↓</span>
+            <a href="#repositories">
+              Browse repositories <span aria-hidden="true">↓</span>
             </a>
             <Methodology kind={kind} version={version} />
           </div>

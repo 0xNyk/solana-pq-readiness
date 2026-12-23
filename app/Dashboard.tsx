@@ -32,7 +32,7 @@ export default function Dashboard({
 }) {
   const isCon = kind === "constellation";
   const input = useRef<HTMLInputElement>(null);
-  const initialSort = isCon ? "high" : "risk";
+  const initialSort = "high";
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState(initialSort);
@@ -121,9 +121,7 @@ export default function Dashboard({
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort"
           >
-            <option value="risk">
-              {isCon ? "Lowest score" : "Most at risk"}
-            </option>
+            <option value="low">Lowest score</option>
             <option value="high">Highest score</option>
             <option value="name">Name A-Z</option>
           </select>
@@ -149,7 +147,7 @@ export default function Dashboard({
         <a
           id="skip-repos"
           className="skip-results"
-          href={isCon ? "#scoring" : "#open-prs"}
+          href={isCon ? "#scoring" : "#mainnet-elf-layer"}
         >
           Skip repository results
         </a>

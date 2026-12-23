@@ -1,0 +1,882 @@
+{
+ "sdks": {
+  "columns": [
+   "V2 transactions",
+   "Signature size",
+   "Size limit",
+   "More than 64 accounts"
+  ],
+  "rows": [
+   {
+    "name": "@solana/web3.js",
+    "version": "1.99.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "@solana/web3.js",
+        "version": "1.99.0",
+        "format": "v2",
+        "expect": "cannot read"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/web3.js@1.99.0",
+        "file": "lib/index.cjs.js",
+        "line": 400,
+        "text": "SIGNATURE_LENGTH_IN_BYTES = 64"
+       }
+      ]
+     },
+     {
+      "status": "1,232 B, V1 4,096 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/web3.js@1.99.0",
+        "file": "lib/index.cjs.js",
+        "line": 398,
+        "text": "PACKET_DATA_SIZE = 1280 - 40 - 8"
+       },
+       {
+        "npm": "@solana/web3.js@1.99.0",
+        "file": "lib/index.cjs.js",
+        "line": 406,
+        "text": "V1_TRANSACTION_SIZE_LIMIT = 4096"
+       }
+      ]
+     },
+     {
+      "status": "Cannot build V1",
+      "tone": "none",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "@solana/web3.js",
+        "version": "1.99.0",
+        "format": "v1",
+        "expect": "refused"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@solana/web3.js",
+    "version": "3.2.1",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "@solana/web3.js",
+        "version": "3.2.1",
+        "format": "v2",
+        "expect": "cannot read"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/web3.js@3.2.1",
+        "file": "lib/index.cjs.js",
+        "line": 458,
+        "text": "SIGNATURE_LENGTH_IN_BYTES = 64"
+       }
+      ]
+     },
+     {
+      "status": "1,232 B for legacy",
+      "tone": "none",
+      "evidence": [
+       {
+        "npm": "@solana/web3.js@3.2.1",
+        "file": "lib/index.cjs.js",
+        "line": 452,
+        "text": "PACKET_DATA_SIZE = 1232"
+       }
+      ]
+     },
+     {
+      "status": "Builds 65",
+      "tone": "warn",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "@solana/web3.js",
+        "version": "3.2.1",
+        "format": "v1",
+        "expect": "built"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@solana/kit",
+    "version": "8.7.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "@solana/kit",
+        "version": "8.7.0",
+        "format": "v2",
+        "expect": "cannot read"
+       },
+       {
+        "npm": "@solana/transaction-messages@8.7.0",
+        "file": "dist/index.node.mjs",
+        "line": 30,
+        "text": "MAX_SUPPORTED_TRANSACTION_VERSION = 1"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/transactions@8.7.0",
+        "file": "dist/index.node.mjs",
+        "line": 142,
+        "text": "fixDecoderSize(getBytesDecoder(), 64)"
+       }
+      ]
+     },
+     {
+      "status": "1,232 B, V1 4,096 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/transactions@8.7.0",
+        "file": "dist/index.node.mjs",
+        "line": 419,
+        "text": "LEGACY_TRANSACTION_SIZE_LIMIT = 1232"
+       },
+       {
+        "npm": "@solana/transactions@8.7.0",
+        "file": "dist/index.node.mjs",
+        "line": 420,
+        "text": "V1_TRANSACTION_SIZE_LIMIT = 4096"
+       }
+      ]
+     },
+     {
+      "status": "Refuses 65",
+      "tone": "ok",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "@solana/kit",
+        "version": "8.7.0",
+        "format": "v1",
+        "expect": "refused"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "gill",
+    "version": "0.14.0",
+    "cells": [
+     {
+      "status": "Cannot read V2 or V1",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "gill",
+        "version": "0.14.0",
+        "format": "v2",
+        "expect": "cannot read"
+       },
+       {
+        "test": "read",
+        "sdk": "gill",
+        "version": "0.14.0",
+        "format": "v1",
+        "expect": "cannot read"
+       },
+       {
+        "npm": "@solana/transaction-messages@5.5.1",
+        "file": "dist/index.node.cjs",
+        "line": 209,
+        "text": "MAX_SUPPORTED_TRANSACTION_VERSION = 0"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@solana/transactions@5.5.1",
+        "file": "dist/index.node.cjs",
+        "line": 43,
+        "text": "fixDecoderSize(codecsDataStructures.getBytesDecoder(), 64)"
+       }
+      ]
+     },
+     null,
+     {
+      "status": "Cannot build V1",
+      "tone": "none",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "gill",
+        "version": "0.14.0",
+        "format": "v1",
+        "expect": "refused"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@metaplex-foundation/umi-bundle-defaults",
+    "version": "1.6.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "@metaplex-foundation/umi-bundle-defaults",
+        "version": "1.6.0",
+        "format": "v2",
+        "expect": "cannot read"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@metaplex-foundation/umi@1.6.0",
+        "file": "dist/cjs/TransactionSerializers.cjs",
+        "line": 50,
+        "text": "size: 64"
+       }
+      ]
+     },
+     {
+      "status": "1,232 B, V1 4,096 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@metaplex-foundation/umi@1.6.0",
+        "file": "dist/cjs/Transaction.cjs",
+        "line": 11,
+        "text": "TRANSACTION_SIZE_LIMIT = 1232"
+       },
+       {
+        "npm": "@metaplex-foundation/umi@1.6.0",
+        "file": "dist/cjs/Transaction.cjs",
+        "line": 17,
+        "text": "TRANSACTION_V1_SIZE_LIMIT = 4096"
+       }
+      ]
+     },
+     {
+      "status": "Builds 65",
+      "tone": "warn",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "@metaplex-foundation/umi-bundle-defaults",
+        "version": "1.6.0",
+        "format": "v1",
+        "expect": "built"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "solana-transaction",
+    "version": "6.0.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "solana-transaction",
+        "version": "6.0.0",
+        "format": "v2",
+        "expect": "cannot read"
+       },
+       {
+        "repo": "anza-xyz/solana-sdk",
+        "commit": "3904641b3dbc94221bf7dc84042bb9acf2b0280a",
+        "file": "message/src/versions/mod.rs",
+        "line": 449,
+        "text": "invalid_tag_encoding(version as usize)"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "anza-xyz/solana-sdk",
+        "commit": "3225ab13d82f74ae1ed773b082de8e41bb61754b",
+        "file": "signature/src/lib.rs",
+        "line": 31,
+        "text": "SIGNATURE_BYTES: usize = 64"
+       }
+      ]
+     },
+     {
+      "status": "V1 4,096 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "anza-xyz/solana-sdk",
+        "commit": "3904641b3dbc94221bf7dc84042bb9acf2b0280a",
+        "file": "message/src/versions/v1/mod.rs",
+        "line": 27,
+        "text": "MAX_TRANSACTION_SIZE: usize = 4096"
+       }
+      ]
+     },
+     {
+      "status": "Builds 65",
+      "tone": "warn",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "solana-transaction",
+        "version": "6.0.0",
+        "format": "v1",
+        "expect": "built"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "solana-go",
+    "version": "1.27.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "solana-go",
+        "version": "1.27.0",
+        "format": "v2",
+        "expect": "cannot read"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "gagliardetto/solana-go",
+        "commit": "d02e55218a07136ac47b66e832caadaab9b0cb39",
+        "file": "keys.go",
+        "line": 623,
+        "text": "SignatureLength = 64"
+       }
+      ]
+     },
+     {
+      "status": "V1 4,096 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "gagliardetto/solana-go",
+        "commit": "d02e55218a07136ac47b66e832caadaab9b0cb39",
+        "file": "message_v1.go",
+        "line": 48,
+        "text": "MaxTransactionSizeV1 = 4096"
+       }
+      ]
+     },
+     {
+      "status": "Refuses 65",
+      "tone": "ok",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "solana-go",
+        "version": "1.27.0",
+        "format": "v1",
+        "expect": "refused"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "solders",
+    "version": "0.29.0",
+    "cells": [
+     {
+      "status": "Cannot read V2",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "read",
+        "sdk": "solders",
+        "version": "0.29.0",
+        "format": "v2",
+        "expect": "cannot read"
+       }
+      ]
+     },
+     null,
+     null,
+     {
+      "status": "Builds 65",
+      "tone": "warn",
+      "evidence": [
+       {
+        "test": "65 accounts",
+        "sdk": "solders",
+        "version": "0.29.0",
+        "format": "v1",
+        "expect": "built"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@anchor-lang/core",
+    "version": "1.2.2",
+    "cells": [
+     {
+      "status": "Uses web3.js 1.x",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@anchor-lang/core@1.2.2",
+        "file": "package.json",
+        "line": 39,
+        "text": "\"@solana/web3.js\": \"^1.69.1\""
+       }
+      ]
+     },
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "name": "@sqds/multisig",
+    "version": "2.1.4",
+    "cells": [
+     {
+      "status": "Uses web3.js 1.x, builds V0",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@sqds/multisig@2.1.4",
+        "file": "package.json",
+        "line": 32,
+        "text": "\"@solana/web3.js\": \"^1.70.3\""
+       },
+       {
+        "npm": "@sqds/multisig@2.1.4",
+        "file": "lib/index.js",
+        "line": 6728,
+        "text": "compileToV0Message()"
+       }
+      ]
+     },
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "name": "@velocity-exchange/sdk (Drift)",
+    "version": "0.27.0",
+    "cells": [
+     {
+      "status": "Uses web3.js 1.x",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@velocity-exchange/sdk@0.27.0",
+        "file": "package.json",
+        "line": 62,
+        "text": "\"@solana/web3.js\": \"1.99.0\""
+       },
+       {
+        "npm": "@velocity-exchange/sdk@0.27.0",
+        "file": "lib/node/tx/forwardOnlyTxSender.js",
+        "line": 100,
+        "text": "VersionedTransaction.deserialize"
+       }
+      ]
+     },
+     {
+      "status": "Confirmation expects 64 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@velocity-exchange/sdk@0.27.0",
+        "file": "lib/node/tx/baseTxSender.js",
+        "line": 198,
+        "text": "decodedSignature.length === 64"
+       }
+      ]
+     },
+     {
+      "status": "1,232 B",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@velocity-exchange/sdk@0.27.0",
+        "file": "lib/node/tx/utils.js",
+        "line": 6,
+        "text": "MAX_TX_BYTE_SIZE = 1232"
+       }
+      ]
+     },
+     null
+    ]
+   }
+  ]
+ },
+ "wallets": {
+  "columns": [
+   "V2 transactions",
+   "Signature size"
+  ],
+  "rows": [
+   {
+    "name": "Wallet Standard",
+    "version": "c4d06f9",
+    "cells": [
+     {
+      "status": "Type allows legacy, V0 and V1",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "anza-xyz/wallet-standard",
+        "commit": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+        "file": "packages/core/features/src/signTransaction.ts",
+        "line": 31,
+        "text": "SolanaTransactionVersion = 'legacy' | 0 | 1"
+       }
+      ]
+     },
+     null
+    ]
+   },
+   {
+    "name": "Wallet Adapter",
+    "version": "0.9.28",
+    "cells": [
+     {
+      "status": "Refuses to send versions the wallet does not list",
+      "tone": "warn",
+      "evidence": [
+       {
+        "npm": "@solana/wallet-adapter-base@0.9.28",
+        "file": "lib/esm/signer.js",
+        "line": 11,
+        "text": "supportedTransactionVersions.has(transaction.version)"
+       }
+      ]
+     },
+     null
+    ]
+   },
+   {
+    "name": "Mobile Wallet Adapter",
+    "version": "6dd6f87",
+    "cells": [
+     {
+      "status": "The web3.js adapter lists legacy and V0 only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "solana-mobile/mobile-wallet-adapter",
+        "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+        "file": "js/packages/wallet-adapter-mobile/src/adapter.ts",
+        "line": 111,
+        "text": "['legacy', 0]"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "solana-mobile/mobile-wallet-adapter",
+        "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+        "file": "js/packages/wallet-standard-mobile/src/wallet.ts",
+        "line": 84,
+        "text": "SIGNATURE_LENGTH_IN_BYTES = 64"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Phantom parsers",
+    "version": "2.0.5",
+    "cells": [
+     {
+      "status": "Encodes raw V2 bytes unchanged, returns null for signed V2 and V1",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "forwards bytes",
+        "sdk": "@phantom/parsers",
+        "format": "v2",
+        "expect": "unchanged"
+       },
+       {
+        "test": "reads signed transaction",
+        "sdk": "@phantom/parsers",
+        "format": "v2",
+        "expect": "returns null"
+       },
+       {
+        "test": "reads signed transaction",
+        "sdk": "@phantom/parsers",
+        "format": "v1",
+        "expect": "returns null"
+       }
+      ]
+     },
+     null
+    ]
+   },
+   {
+    "name": "Solflare SDK",
+    "version": "1.4.3",
+    "cells": [
+     {
+      "status": "Cannot read a signed V2 transaction",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "reads signed transaction (web3.js 1.99.0)",
+        "sdk": "@solflare-wallet/sdk",
+        "format": "v2",
+        "expect": "error"
+       },
+       {
+        "npm": "@solflare-wallet/sdk@1.4.3",
+        "file": "lib/esm/index.js",
+        "line": 397,
+        "text": "VersionedTransaction.deserialize"
+       }
+      ]
+     },
+     null
+    ]
+   },
+   {
+    "name": "Ledger Solana app",
+    "version": "b535910",
+    "cells": [
+     {
+      "status": "Rejects V2, reads V1",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "LedgerHQ/app-solana",
+        "commit": "b53591062dca08c5440f59d978da44f69291a982",
+        "file": "libsol/parser.c",
+        "line": 9,
+        "text": "MessageVersionByte1 = 0x81"
+       },
+       {
+        "repo": "LedgerHQ/app-solana",
+        "commit": "b53591062dca08c5440f59d978da44f69291a982",
+        "file": "libsol/parser.c",
+        "line": 167,
+        "text": "unsupported version byte"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "LedgerHQ/app-solana",
+        "commit": "b53591062dca08c5440f59d978da44f69291a982",
+        "file": "libsol/include/sol/printer.h",
+        "line": 12,
+        "text": "SIGNATURE_LENGTH     64"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Keystone 3 firmware",
+    "version": "1df3d22",
+    "cells": [
+     {
+      "status": "Rejects V2, reads V1",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "KeystoneHQ/keystone3-firmware",
+        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "file": "rust/apps/solana/src/message.rs",
+        "line": 76,
+        "text": "Some(&0x81)"
+       },
+       {
+        "repo": "KeystoneHQ/keystone3-firmware",
+        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "file": "rust/apps/solana/src/message.rs",
+        "line": 84,
+        "text": "unsupported message version"
+       }
+      ]
+     },
+     {
+      "status": "64 B only",
+      "tone": "bad",
+      "evidence": [
+       {
+        "repo": "KeystoneHQ/keystone3-firmware",
+        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "file": "rust/apps/solana/src/lib.rs",
+        "line": 213,
+        "text": "[u8; 64]"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Backpack",
+    "version": "",
+    "cells": [
+     {
+      "status": "Not checked: no public wallet source",
+      "tone": "none",
+      "evidence": []
+     },
+     null
+    ]
+   }
+  ]
+ },
+ "tokens": {
+  "columns": [
+   "ML-DSA-44 wallet as token owner"
+  ],
+  "rows": [
+   {
+    "name": "@solana/spl-token",
+    "version": "0.4.15",
+    "cells": [
+     {
+      "status": "Throws unless allowOwnerOffCurve is set",
+      "tone": "bad",
+      "evidence": [
+       {
+        "test": "off-curve owner",
+        "sdk": "@solana/spl-token",
+        "format": null,
+        "expect": "error: TokenOwnerOffCurveError"
+       },
+       {
+        "npm": "@solana/spl-token@0.4.15",
+        "file": "lib/cjs/state/mint.js",
+        "line": 150,
+        "text": "allowOwnerOffCurve = false"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@solana-program/token",
+    "version": "0.19.0",
+    "cells": [
+     {
+      "status": "Works",
+      "tone": "ok",
+      "evidence": [
+       {
+        "test": "off-curve owner",
+        "sdk": "@solana-program/token",
+        "format": null,
+        "expect": "derives"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@anchor-lang/core",
+    "version": "1.2.2",
+    "cells": [
+     {
+      "status": "Works: no curve check",
+      "tone": "ok",
+      "evidence": [
+       {
+        "npm": "@anchor-lang/core@1.2.2",
+        "file": "dist/cjs/utils/token.js",
+        "line": 8,
+        "text": "findProgramAddressSync([owner.toBuffer()"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "@velocity-exchange/sdk (Drift)",
+    "version": "0.27.0",
+    "cells": [
+     {
+      "status": "getAssociatedTokenAccount refuses off-curve owners by default",
+      "tone": "bad",
+      "evidence": [
+       {
+        "npm": "@velocity-exchange/sdk@0.27.0",
+        "file": "lib/node/velocityClient.js",
+        "line": 2508,
+        "text": "allowOwnerOffCurve = false"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

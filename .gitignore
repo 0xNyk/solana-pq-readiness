@@ -31,3 +31,10 @@ playwright-report/
 .env*
 !.env.example
 .devgod/
+
+compat/*/target/
+compat/c/.src/
+compat/dotnet/bin/
+compat/dotnet/obj/
+compat/jvm/build/
+compat/jvm/.gradle/

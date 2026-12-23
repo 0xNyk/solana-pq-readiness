@@ -52,7 +52,7 @@ const custodyRows = [
     statusClass: "tag-mint",
     scope:
       "Completed 2-of-3 PQ multisig test on Solana mainnet (Dec 14, 2026); early Q1 2027 rollout",
-    sourceLabel: "Mainnet test",
+    sourceLabel: "News report",
     sourceHref:
       "https://cryptobriefing.com/squads-post-quantum-multisig-solana-mainnet/",
   },
@@ -143,147 +143,149 @@ const custodyRows = [
   },
 ] as const;
 
-export default function EcosystemMatrix() {
+export function CrossChain() {
   return (
-    <>
-      <section
-        id="cross-chain-pq"
-        className="replay-section bench-section"
-        aria-labelledby="cross-chain-pq-heading"
-      >
-        <div className="replay-head">
-          <div>
-            <div className="sim-eyebrow">
-              Dec 22, 2026 · Cross-chain PQ benchmark
-            </div>
-            <h2 id="cross-chain-pq-heading">
-              Cross-Chain Post-Quantum Comparison
-            </h2>
-            <p className="sim-sub">
-              Primary-source L1 post-quantum deployment status as of Dec 22,
-              2026. Repository scores in the main table remain Solana-only
-              static scans; this matrix tracks external L1 shipping pressure
-              alongside Solana&apos;s PQ Working Group milestones.
-            </p>
+    <section
+      id="cross-chain-pq"
+      className="replay-section bench-section"
+      aria-labelledby="cross-chain-pq-heading"
+    >
+      <div className="replay-head">
+        <div>
+          <div className="sim-eyebrow">
+            Dec 22, 2026 · Cross-chain PQ benchmark
           </div>
+          <h2 id="cross-chain-pq-heading">
+            Cross-Chain Post-Quantum Comparison
+          </h2>
+          <p className="sim-sub">
+            Primary-source L1 post-quantum deployment status as of Dec 22, 2026.
+            Repository scores in the main table remain Solana-only static scans;
+            this matrix tracks external L1 shipping pressure alongside
+            Solana&apos;s PQ Working Group milestones.
+          </p>
         </div>
-        <div className="replay-kpis">
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Mainnet opt-in PQ</span>
-            <strong className="replay-kpi-val is-mint">Aptos</strong>
-            <small>AIP-137 live Dec 21, SLH-DSA-128s</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Testnet precompiles</span>
-            <strong className="replay-kpi-val is-gold">BNB Chain</strong>
-            <small>Hooke / BEP-736 Chapel Dec 21</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Solana asset target</span>
-            <strong className="replay-kpi-val is-gold">Mar 31, 2027</strong>
-            <small>Consensus target end of 2027</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Ethereum target</span>
-            <strong className="replay-kpi-val is-gold">H1 2027</strong>
-            <small>ACDC Dec 22: PQ Gasper vs PQ Orbit</small>
-          </div>
+      </div>
+      <div className="replay-kpis">
+        <div className="replay-kpi">
+          <span className="replay-kpi-label">Mainnet opt-in PQ</span>
+          <strong className="replay-kpi-val is-mint">Aptos</strong>
+          <small>AIP-137 live Dec 21, SLH-DSA-128s</small>
         </div>
-        <div className="replay-table-wrap">
-          <table className="replay-table bench-table">
-            <thead>
-              <tr>
-                <th>Network</th>
-                <th>Status</th>
-                <th>Timeline</th>
-                <th>Schemes &amp; Primitives</th>
-                <th>Source</th>
+        <div className="replay-kpi">
+          <span className="replay-kpi-label">Testnet precompiles</span>
+          <strong className="replay-kpi-val is-gold">BNB Chain</strong>
+          <small>Hooke / BEP-736 Chapel Dec 21</small>
+        </div>
+        <div className="replay-kpi">
+          <span className="replay-kpi-label">Solana asset target</span>
+          <strong className="replay-kpi-val is-gold">Mar 31, 2027</strong>
+          <small>Consensus target end of 2027</small>
+        </div>
+        <div className="replay-kpi">
+          <span className="replay-kpi-label">Ethereum target</span>
+          <strong className="replay-kpi-val is-gold">H1 2027</strong>
+          <small>ACDC Dec 22: PQ Gasper vs PQ Orbit</small>
+        </div>
+      </div>
+      <div className="replay-table-wrap">
+        <table className="replay-table bench-table">
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th>Status</th>
+              <th>Timeline</th>
+              <th>Schemes &amp; Primitives</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {crossChainRows.map((row) => (
+              <tr key={row.network}>
+                <td>
+                  <strong>{row.network}</strong>
+                </td>
+                <td>
+                  <span className={row.statusClass}>{row.status}</span>
+                </td>
+                <td>{row.timeline}</td>
+                <td>{row.schemes}</td>
+                <td>
+                  <a
+                    href={row.sourceHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {row.sourceLabel}
+                  </a>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {crossChainRows.map((row) => (
-                <tr key={row.network}>
-                  <td>
-                    <strong>{row.network}</strong>
-                  </td>
-                  <td>
-                    <span className={row.statusClass}>{row.status}</span>
-                  </td>
-                  <td>{row.timeline}</td>
-                  <td>{row.schemes}</td>
-                  <td>
-                    <a
-                      href={row.sourceHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {row.sourceLabel}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
-      <section
-        id="wallet-custody-matrix"
-        className="replay-section bench-section"
-        aria-labelledby="wallet-custody-matrix-heading"
-      >
-        <div className="replay-head">
-          <div>
-            <div className="sim-eyebrow">
-              Dec 22, 2026 · Wallets, custody &amp; hardware
-            </div>
-            <h2 id="wallet-custody-matrix-heading">
-              Solana Wallet &amp; Institutional Custody PQ Matrix
-            </h2>
-            <p className="sim-sub">
-              Verified post-quantum signing, MPC custody, and hardware wallet
-              progress across the Solana ecosystem. Entries distinguish live
-              Edgenet or mainnet tests from roadmap commitments.
-            </p>
+export function WalletCustody() {
+  return (
+    <section
+      id="wallet-custody-matrix"
+      className="replay-section bench-section"
+      aria-labelledby="wallet-custody-matrix-heading"
+    >
+      <div className="replay-head">
+        <div>
+          <div className="sim-eyebrow">
+            Dec 22, 2026 · Wallets, custody &amp; hardware
           </div>
+          <h2 id="wallet-custody-matrix-heading">
+            Solana Wallet &amp; Institutional Custody PQ Matrix
+          </h2>
+          <p className="sim-sub">
+            Public progress on post-quantum signing, custody and hardware
+            wallets. Each row links to its source, often the company’s own
+            announcement. We have not tested these products.
+          </p>
         </div>
-        <div className="replay-table-wrap">
-          <table className="replay-table bench-table">
-            <thead>
-              <tr>
-                <th>Provider</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Verified PQ Scope &amp; Constraints</th>
-                <th>Source</th>
+      </div>
+      <div className="replay-table-wrap">
+        <table className="replay-table bench-table">
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Reported scope</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {custodyRows.map((row) => (
+              <tr key={row.provider}>
+                <td>
+                  <strong>{row.provider}</strong>
+                </td>
+                <td>{row.category}</td>
+                <td>
+                  <span className={row.statusClass}>{row.status}</span>
+                </td>
+                <td>{row.scope}</td>
+                <td>
+                  <a
+                    href={row.sourceHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {row.sourceLabel}
+                  </a>
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {custodyRows.map((row) => (
-                <tr key={row.provider}>
-                  <td>
-                    <strong>{row.provider}</strong>
-                  </td>
-                  <td>{row.category}</td>
-                  <td>
-                    <span className={row.statusClass}>{row.status}</span>
-                  </td>
-                  <td>{row.scope}</td>
-                  <td>
-                    <a
-                      href={row.sourceHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {row.sourceLabel}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

@@ -1,21 +1,83 @@
 import { expect, test } from "@playwright/test";
-import type { PullRequest } from "../lib/audit";
 import snapshot from "../data/scoreboard.json";
+import sdkResults from "../compat/results.json";
+import invalid from "../compat/invalid.json";
+import providers from "../compat/providers/providers.json";
+import wires from "../compat/wires.json";
+import study from "../replay/blocks.json";
+import matrix from "../compat/matrix.json";
 import { transactions } from "../replay/results.json";
 import {
-  mainnet_slot,
   programs_verified_slot,
   programs,
-  generated_at_utc,
+  programs_verified_at_utc,
+  summary as exposureSummary,
 } from "../public/mainnet-exposure.json";
+import cryptography from "../public/mainnet-cryptography.json";
 import { readFile } from "node:fs/promises";
+import { serializeMessageV2 } from "../lib/sdk/txv2";
+import {
+  ED25519_TYPED_SLOT_BYTES,
+  ML_DSA_44_TYPED_SLOT_BYTES,
+} from "../lib/sdk/constants";
+
+// Encode each preset with the repository's TxV2 serializer instead of
+// repeating the simulator's arithmetic.
+function encodedSize(
+  accounts: number,
+  accountRefs: number[],
+  dataBytes: number,
+  priorityFee: bigint | undefined,
+  pqSigners: number,
+  edSigners: number,
+) {
+  const message = serializeMessageV2({
+    header: {
+      numRequiredSignatures: pqSigners + edSigners,
+      numReadonlySignedAccounts: 0,
+      numReadonlyUnsignedAccounts: 1,
+    },
+    config: {
+      computeUnitLimit: 200_000,
+      loadedAccountsDataSizeLimit: 64 * 1024 * 1024,
+      priorityFee,
+    },
+    lifetimeSpecifier: new Uint8Array(32),
+    accountKeys: Array.from({ length: accounts }, () => new Uint8Array(32)),
+    instructions: accountRefs.map((refs, index) => ({
+      programIdIndex: accounts - 1,
+      accountKeyIndexes: new Uint8Array(refs),
+      data: new Uint8Array(index === 0 ? dataBytes : 0),
+    })),
+  });
+  return (
+    message.length +
+    pqSigners * ML_DSA_44_TYPED_SLOT_BYTES +
+    edSigners * ED25519_TYPED_SLOT_BYTES
+  );
+}
+const presetSizes = {
+  transfer: encodedSize(3, [2], 12, undefined, 1, 0),
+  jupiter: encodedSize(27, [55, 0, 0, 0, 0, 0, 0, 0], 197, 1n, 1, 0),
+  multisig: encodedSize(7, [5, 0], 21, 1n, 2, 0),
+  hybrid: encodedSize(7, [5, 0], 21, 1n, 1, 1),
+};
+
+test("simulator presets match the sampled mainnet transactions", () => {
+  const sampled = (prefix: string) =>
+    transactions.find((tx) => tx.signature.startsWith(prefix))!;
+  expect(presetSizes.transfer).toBe(3898);
+  expect(presetSizes.jupiter).toBe(sampled("3avwQwwq").wire_a);
+  expect(presetSizes.multisig).toBe(sampled("5NKZ5Dws").wire_b);
+  expect(presetSizes.hybrid).toBe(sampled("5NKZ5Dws").wire_a);
+});
 
 test.describe("readiness dashboard", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
 
-  test("renders the canonical snapshot and corrects low-score grade labels", async ({
+  test("renders the canonical snapshot and labels low scores as source coverage", async ({
     page,
   }) => {
     await expect(
@@ -28,7 +90,7 @@ test.describe("readiness dashboard", () => {
     await page.locator("#search-input").fill("Drift Protocol v2");
     const row = page.locator("#rows button.row").first();
     await expect(row).toContainText("Drift Protocol v2");
-    await expect(row).toContainText("Broken");
+    await expect(row).toContainText("Minimal");
   });
 
   test("filters, sorts, and expands repository evidence", async ({ page }) => {
@@ -41,7 +103,7 @@ test.describe("readiness dashboard", () => {
       "marginfi TS SDK",
     );
     await expect(page.locator("#rows .details")).toContainText(
-      "@solana/kit compatibility",
+      "@solana/kit usage",
     );
 
     await page.locator("#search-input").fill("");
@@ -72,42 +134,171 @@ test.describe("readiness dashboard", () => {
   test("shows the recorded mainnet verification and replay sample", async ({
     page,
   }) => {
+    await page.goto("/ecosystem/");
     await expect(page.locator("#mainnet-exposure")).toContainText(
       programs_verified_slot.toLocaleString("en-US"),
     );
     const exposure = page.locator("#mainnet-exposure");
     await expect(exposure.locator(".sim-eyebrow")).toContainText(
-      mainnet_slot.toLocaleString("en-US"),
+      programs_verified_slot.toLocaleString("en-US"),
     );
     await expect(exposure.locator(".sim-eyebrow")).toContainText(
-      generated_at_utc.slice(0, 16).replace("T", " "),
+      programs_verified_at_utc.slice(0, 16).replace("T", " "),
     );
     const newest = Math.max(
       ...programs.map((program) => program.last_deployed_slot ?? 0),
     );
-    expect(newest).toBeLessThanOrEqual(mainnet_slot);
-    expect(programs_verified_slot).toBeGreaterThanOrEqual(mainnet_slot);
+    expect(newest).toBeLessThanOrEqual(programs_verified_slot);
+    for (const [type, count] of [
+      ["IMMUTABLE", exposureSummary.immutable_count],
+      ["PDA_OR_MULTISIG", exposureSummary.pda_or_multisig_count],
+      ["EOA_ON_CURVE", exposureSummary.eoa_on_curve_count],
+    ] as const) {
+      expect(programs.filter((p) => p.classification === type)).toHaveLength(
+        count,
+      );
+      await expect(exposure.locator(".replay-kpis")).toContainText(
+        `${count} / ${programs.length}`,
+      );
+    }
+    for (const name of ["PumpSwap", "Meteora DAMM v2", "Velocity"])
+      await expect(exposure.locator("#exposure-programs-table")).toContainText(
+        name,
+      );
     await expect(exposure.locator("#exposure-programs-table")).toContainText(
       newest.toLocaleString("en-US"),
     );
-    const overLimit = transactions.filter((tx) => tx.wire_b > 8192).length;
+    await page.goto("/transactions/");
     const replay = page.locator("#replay");
-    await expect(replay).toContainText(
-      `${overLimit} of ${transactions.length.toLocaleString("en-US")} above 8,192 B`,
+    const all = study.groups["All non-vote transactions"];
+    const wallets = all.schemes.ml_dsa_44.wallets;
+    expect(all.transactions).toBe(
+      study.blocks.reduce((sum, block) => sum + block.transactions, 0),
     );
-    for (const protocol of new Set(transactions.map((tx) => tx.protocol))) {
-      const group = transactions.filter((tx) => tx.protocol === protocol);
-      if (group.every((tx) => !tx.succeeded)) {
-        await expect(replay).toContainText(
-          `All ${group.length} sampled ${protocol} transactions failed on-chain.`,
-        );
-      }
+    await expect(replay).toContainText(
+      `all ${all.transactions.toLocaleString("en-US")} non-vote transactions`,
+    );
+    await expect(replay).toContainText(
+      `${wallets.over["8192"].count.toLocaleString("en-US")} transactions · 95% interval`,
+    );
+    const batch = study.largest_batch;
+    expect(batch.without["8192"].count + batch.count).toBe(
+      wallets.over["8192"].count,
+    );
+    await expect(replay).toContainText(
+      `${batch.without["8192"].pct.toFixed(2)}% without the largest batch`,
+    );
+    await expect(replay).toContainText(
+      `${batch.over_12288.toLocaleString("en-US")} of the ${wallets.over["12288"].count.toLocaleString("en-US")} transactions over 12,288 B`,
+    );
+    await expect(
+      replay.getByRole("row", { name: /^Jupiter v6/ }),
+    ).toContainText(
+      study.groups["Jupiter v6"].transactions.toLocaleString("en-US"),
+    );
+  });
+
+  test("lists the invalid transactions each SDK lets through", async ({
+    page,
+  }) => {
+    // The node refused every invalid transaction and accepted every valid one.
+    for (const v of invalid.vectors)
+      expect(v.node === "ok", `${v.format} ${v.name}`).toBe(v.kind === "valid");
+    await page.goto("/transactions/");
+    const rows = page.locator("#invalid-tests tbody tr");
+    await expect(rows).toHaveCount(16);
+    const go = rows.filter({ hasText: "solana-go" });
+    const missed = sdkResults.invalid.filter(
+      (r) =>
+        r.sdk === "solana-go" &&
+        r.format === "v1" &&
+        r.refused_by === "nothing" &&
+        invalid.vectors.some(
+          (v) => v.format === "v1" && v.name === r.vector && v.kind !== "valid",
+        ),
+    );
+    await go.locator("summary").click();
+    await expect(go.locator("li")).toHaveText(missed.map((r) => r.vector));
+    // Kit shows the fee payer as the program when an unknown config bit is set.
+    const kit = sdkResults.invalid.filter(
+      (r) => r.sdk === "@solana/kit" && r.format === "v1" && "program" in r,
+    );
+    const shown = (name: string) =>
+      new Set(kit.filter((r) => r.vector === name).map((r) => r.program));
+    expect(shown("One signer, one instruction")).toEqual(
+      new Set(["11111111111111111111111111111111"]),
+    );
+    expect(shown("Unknown config bit set")).toEqual(
+      shown("Fee payer used as the program"),
+    );
+  });
+
+  test("lists what each provider SDK installs", async ({ page }) => {
+    await page.goto("/transactions/");
+    const rows = page.locator("#provider-tests tbody tr");
+    const listed = providers.packages.filter((p) => p.libraries.length);
+    await expect(rows).toHaveCount(listed.length);
+    for (const { name, libraries } of listed)
+      for (const { version } of libraries)
+        await expect(
+          rows.filter({ has: page.getByText(name, { exact: true }) }),
+        ).toContainText(version);
+    // Helius installs a Kit release that reads and writes V1 but not V2.
+    const helius = rows.filter({ hasText: "helius-sdk" });
+    await expect(helius.locator("td").nth(1)).toHaveText("Works");
+    await expect(helius.locator("td").nth(2)).toHaveText("No");
+  });
+
+  test("shows what each SDK did with real transactions", async ({ page }) => {
+    await page.goto("/transactions/");
+    const table = page.locator("#sdk-tests");
+    for (const { sdk, version } of sdkResults.tests) {
+      const tests = sdkResults.tests.filter(
+        (t) => t.sdk === sdk && t.version === version,
+      );
+      const row = table
+        .getByRole("row")
+        .filter({ hasText: sdk })
+        .filter({ has: page.getByText(version, { exact: true }) });
+      const formats = ["legacy", "v0", "v1", "v2"].map((format) => {
+        const own = wires
+          .filter((w) => w.format === format)
+          .map((w) => w.transaction);
+        return tests
+          .filter((t) => own.includes(t.transaction))
+          .every((t) => t.result === "ok");
+      });
+      await expect(row.getByText("Works", { exact: true })).toHaveCount(
+        formats.filter(Boolean).length,
+      );
     }
   });
 
-  test("keeps merged registry work in the recovery report and out of the open PR feed", async ({
+  test("links every matrix result to its evidence", async ({ page }) => {
+    await page.goto("/transactions/");
+    const section = page.locator("#code-matrix");
+    const cells = Object.values(matrix).flatMap((table) =>
+      table.rows.flatMap(
+        (row) => row.cells as ({ evidence: unknown[] } | null)[],
+      ),
+    );
+    const rows = section.locator("tbody td:not(:first-child)");
+    await expect(rows).toHaveCount(cells.length);
+    for (const [i, cell] of cells.entries())
+      if (cell?.evidence.length)
+        await expect(rows.nth(i).locator("a").first()).toBeAttached();
+    await expect(section.getByText("Not checked", { exact: true })).toHaveCount(
+      cells.filter((cell) => !cell).length,
+    );
+    await expect(
+      section.getByRole("row", { name: /^Phantom parsers/ }),
+    ).toContainText("returns null");
+  });
+
+  test("keeps merged registry work in the recovery report", async ({
     page,
   }) => {
+    await page.goto("/ecosystem/");
     const registry = "https://github.com/solana-program/pq-key-registry/pull/";
     const report = page.locator("#mainnet-exposure .recovery-table");
     await expect(report.locator(`a[href="${registry}68"]`)).toContainText(
@@ -118,16 +309,12 @@ test.describe("readiness dashboard", () => {
     );
     await expect(report).toContainText("74 bytes");
     await expect(report).toContainText("4,056 of 4,096 bytes");
-    for (const number of [67, 68]) {
-      await expect(
-        page.locator(`#pr-feed-list a[href="${registry}${number}"]`),
-      ).toHaveCount(0);
-    }
   });
 
   test("connects the unscored Starkraft prototype to recovery evidence and its tracked PR", async ({
     page,
   }) => {
+    await page.goto("/ecosystem/");
     const repo = "blueshift-gg/starkraft";
     const url = `https://github.com/${repo}/pull/7`;
     const tracked = [...snapshot.open_prs, ...snapshot.closed_prs].filter(
@@ -142,28 +329,48 @@ test.describe("readiness dashboard", () => {
       `PR #7 · ${tracked[0].status.toLowerCase()}`,
     );
     await card.getByRole("link", { name: "Compare recovery paths" }).click();
-    await expect(page).toHaveURL("/#wallet-recovery");
+    await expect(page).toHaveURL("/ecosystem/#wallet-recovery");
     await page.getByRole("link", { name: "View prototype and PR #7" }).click();
-    await expect(page).toHaveURL("/#starkraft");
-    if (!tracked[0].closed_at) {
-      await expect(page.locator(`#pr-feed-list a[href="${url}"]`)).toHaveCount(
-        1,
-      );
-    }
+    await expect(page).toHaveURL("/ecosystem/#starkraft");
   });
 
-  test("filters open PRs and mainnet exposure rows", async ({ page }) => {
-    const prFilter = page.locator(
-      '#pr-scope-filters button[data-pr-scope="Core Client"]',
-    );
-    await prFilter.click();
-    await expect(page.locator("#pr-summary")).toContainText("Core Client");
-    await expect(page.locator("#pr-feed-list .pr-row")).toHaveCount(
-      (snapshot.open_prs as PullRequest[]).filter(
-        (p) => p.scope === "Core Client",
-      ).length,
-    );
+  test("leads with the measured results", async ({ page }) => {
+    const { ml_dsa_44 } = study.groups["All non-vote transactions"].schemes;
+    await expect(
+      page.getByRole("heading", {
+        name: `${ml_dsa_44.wallets.over["8192"].pct.toFixed(1)}% of sampled mainnet transactions`,
+      }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /SDK tests/ }).click();
+    await expect(page).toHaveURL("/transactions/#sdk-tests");
+    await expect(page.locator("#sdk-tests")).toBeInViewport();
+  });
 
+  test("lists quantum risks beyond wallet signatures", async ({ page }) => {
+    await page.goto("/research/#beyond-signatures");
+    const table = page.locator(".beyond-table");
+    await expect(table.locator("tbody tr")).toHaveCount(3);
+    const { with_bls_key, with_stake } = cryptography.validators;
+    await expect(table).toContainText(
+      `${with_bls_key} of ${with_stake} validators`,
+    );
+    for (const link of await table.locator("a").all())
+      await expect(link).toHaveAttribute("href", /\/blob\/[0-9a-f]{40}\//);
+  });
+
+  test("shows which folders of a multi-chain repository were scanned", async ({
+    page,
+  }) => {
+    const repo = snapshot.repos.find((r) => r.repo === "BitGo/BitGoJS")!;
+    await page.goto("/repositories/bitgo/bitgojs/");
+    await expect(page.locator("#pq-evidence")).toContainText(
+      (repo as { scanned_paths?: string[] }).scanned_paths![0],
+    );
+    await expect(page.locator("#constellation")).toHaveCount(0);
+  });
+
+  test("filters mainnet exposure rows", async ({ page }) => {
+    await page.goto("/ecosystem/");
     const exposureRows = page.locator("#exposure-programs-table tbody tr");
     const allCount = await exposureRows.count();
     await page
@@ -175,21 +382,32 @@ test.describe("readiness dashboard", () => {
     expect(allCount).toBeGreaterThan(1);
   });
 
-  test("updates the TxV2 simulator and opens methodology", async ({ page }) => {
+  test("shows wire sizes that match the TxV2 encoder", async ({ page }) => {
+    await page.goto("/transactions/");
+    const total = page.locator("#sim-total-bytes");
+    for (const [preset, bytes] of Object.entries(presetSizes)) {
+      await page.locator(`[data-preset="${preset}"]`).click();
+      await expect(total).toHaveText(`${bytes.toLocaleString("en-US")} B`);
+    }
+    await page.locator('[data-preset="transfer"]').click();
     await page.locator("#sim-pq-signers").press("End");
     await expect(page.locator("#val-pq-signers")).toHaveText("3");
-    await expect(page.locator("#sim-total-bytes")).toContainText("7,420");
-    await expect(page.locator("#sim-status-pill")).toContainText("4 KB");
-
-    await page.locator('[data-pk-mode="inline"]').click();
-    await expect(page.locator("#sim-status-pill")).toContainText("8,192 B");
-    await page.locator('[data-preset="transfer"]').click();
-    await expect(page.locator("#sim-total-bytes")).toHaveText("2,580 B");
+    // Three signers and one program need a fourth account.
+    await expect(page.locator("#val-accounts")).toHaveText("4");
+    await expect(total).toHaveText("11,398 B");
+    await expect(page.locator("#sim-status-pill")).toContainText(
+      "Exceeds 8,192 B",
+    );
+    await page.locator("#sim-pq-signers").press("Home");
+    await expect(page.locator("#val-ed-signers")).toHaveText("1");
     await page.locator("#sim-fee").fill("9999999");
     await page.locator("#sim-fee").blur();
     await expect(page.locator("#sim-snippet")).toContainText(
-      "priorityFeeMicroLamports: 1000000n",
+      "priorityFeeLamports: 1000000n",
     );
+  });
+
+  test("opens and closes the methodology", async ({ page }) => {
     await page.locator("#methodology-btn").click();
     await expect(page.locator("#info")).toBeVisible();
     await expect(page.locator("#methodology-list li")).toHaveCount(5);
@@ -215,13 +433,13 @@ test.describe("readiness dashboard", () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await expect(page.locator("#rows .row").first()).toHaveAccessibleName(
-      /Off-curve.*TxV2.*kit compatibility.*\/100/,
+      /Off-curve.*TxV2.*kit usage.*\/100/,
     );
     await page.locator("#sort").focus();
     await page.keyboard.press("Tab");
     await expect(page.locator("#skip-repos")).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page.locator("#open-prs")).toBeFocused();
+    await expect(page.locator("#mainnet-elf-layer")).toBeFocused();
   });
 
   test("keeps repository identities inside their rows at tablet width", async ({
@@ -345,7 +563,8 @@ test("exports one consistent snapshot and all pinned evidence", async ({
   request,
 }) => {
   const response = await request.get("/data.json");
-  expect(await response.json()).toEqual(snapshot);
+  const { open_prs, closed_prs, open_prs_updated_at, ...published } = snapshot;
+  expect(await response.json()).toEqual(published);
   for (const repo of snapshot.repos) {
     const evidence = await request.get("/evidence/" + repo.head_sha + ".json");
     expect(await evidence.json()).toEqual(repo);

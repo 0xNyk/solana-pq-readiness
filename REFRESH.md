@@ -1,6 +1,26 @@
-# Readiness refresh, December 22, 2026
+# Readiness refresh, December 23, 2026
 
-## SIMD-0723 merge and programmatic-signer PRs at 20:30 UTC
+The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
+
+## 24 more repositories and stricter scanner rules on December 23
+
+The index now scores 101 repositories. The average moved from 75.5 to 73.6. The original 77 average 74.3 under the new rules.
+
+We searched each new repository separately from the scanner and read the code behind doubtful results. An independent review then found three wrong results. Both steps turned up gaps in the scanner, so these rules changed for all repositories:
+
+- Kit's `getSetComputeUnitPriceInstruction` and `getSetComputeUnitLimitInstruction` now count as legacy compute budget instructions. Gill, Kamino Lend and Kamino Liquidity lost 20 points each.
+- Sizes written as `1_232` are now found. Solana Pay lost 20 points.
+- More ways to depend on Ed25519 are now found: Curve25519 libraries, the fixed `SIGNATURE_BYTES` constant, `@noble/ed25519`, Web Crypto keys and sizes computed as signers times 64 bytes. Carbon, Jito TS and Light Protocol lost 20 points each. Token-2022, Surfpool and the Helius SDK lost 10.
+- A 64-byte check on a P-256 or secp256k1 signature no longer counts as Ed25519. Turnkey gained 10 points.
+- Importing the V1 `TransactionConfig` now counts as header configuration. Anchor gained 20 points. Agave, Agave Edgenet, Agave Block Production and Jito-Solana gained 10.
+- A repository that picks a V1 size limit by version now gets partial credit. Helium gained 10 points.
+- Fixtures, stories, Jest settings and files ending in `-test` no longer count as evidence. The 1,232 B limit of off-chain messages no longer counts as a transaction limit.
+
+GitHub still returns 404 for Switchboard, so it keeps its last verified result under the old rules. The Constellation index keeps its 77 repositories.
+
+The mainnet program table now has 33 programs. It adds PumpSwap, Meteora DAMM v2 and Velocity, the program that replaced Drift v2. The other 30 records did not change.
+
+## SIMD-0723 merge and programmatic-signer PRs at 20:30 UTC on December 22
 
 The [PQ feed](https://pq.vardek.xyz/#open-prs) now records four more items. Scores stay at 75.5 because open PRs and SIMDs outside the scored repositories contribute zero points.
 

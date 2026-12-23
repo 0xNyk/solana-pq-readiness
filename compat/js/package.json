@@ -1,0 +1,19 @@
+{
+  "name": "pq-compat",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "web3js-v1": "npm:@solana/web3.js@1.99.0",
+    "web3js-latest": "npm:@solana/web3.js@3.2.1",
+    "web3js-experimental": "npm:@solana/web3.js@4.0.0-experimental-20261218223435",
+    "kit": "npm:@solana/kit@8.7.0",
+    "kit-experimental": "npm:@solana/kit@8.7.0-experimental-20261222145545",
+    "@anchor-lang/core": "1.2.2",
+    "@coral-xyz/anchor": "0.32.1",
+    "gill": "0.14.0",
+    "@metaplex-foundation/umi-bundle-defaults": "1.6.0",
+    "@metaplex-foundation/umi": "1.6.0",
+    "@sqds/multisig": "2.1.4",
+    "jito-ts": "4.2.1"
+  }
+}

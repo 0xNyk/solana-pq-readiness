@@ -240,6 +240,7 @@ export default function RatumFeed() {
   return (
     <section
       id="mainnet-elf-layer"
+      tabIndex={-1}
       className="replay-section ratum-section"
       aria-labelledby="ratum-heading"
     >

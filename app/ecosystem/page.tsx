@@ -1,0 +1,24 @@
+import { reportPages } from "../../lib/sections";
+import { pageMetadata } from "../../lib/site";
+import ReportPage from "../ReportPage";
+import Community from "../reports/Community";
+import { CrossChain, WalletCustody } from "../reports/EcosystemMatrix";
+import Exposure from "../reports/Exposure";
+import Suite from "../reports/Suite";
+
+const path = "/ecosystem/";
+const { title, description } = reportPages[path];
+export const metadata = pageMetadata(path, title, description);
+export const viewport = { themeColor: "#030303" };
+
+export default function Page() {
+  return (
+    <ReportPage path={path}>
+      <WalletCustody />
+      <CrossChain />
+      <Exposure />
+      <Suite />
+      <Community />
+    </ReportPage>
+  );
+}

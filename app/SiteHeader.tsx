@@ -1,76 +1,73 @@
 import "./navigation.css";
 import type { IndexKind } from "../lib/audit";
+import { reportPages, type ReportPath } from "../lib/sections";
 import { source, siteName } from "../lib/site";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 import SectionMenu from "./SectionMenu";
 import styles from "./SiteHeader.module.css";
 
-const research = {
-  "Developer tools": {
+type Page = IndexKind | "report" | "demo" | ReportPath;
+const reports = Object.entries(reportPages);
+const pages = {
+  "More pages": {
+    ...Object.fromEntries(reports.map(([path, { name }]) => [name, path])),
     "Wallet demo": "/demo/",
-    "TxV2 simulator": "#simulator",
-    "Engineering suite": "#engineering-suite",
-    "Community prototypes": "#community-prototypes",
-  },
-  "Network data": {
-    "Mainnet programs": "#mainnet-elf-layer",
-    "Transaction replay": "#replay",
-    "Mainnet exposure": "#mainnet-exposure",
-    "Edgenet probes": "#edgenet-probes",
-  },
-  Research: {
-    "Dec 22 receipts": "#dec22-receipts",
-    "Cross-chain PQ": "#cross-chain-pq",
-    "Wallet & custody": "#wallet-custody-matrix",
-    "Q-Day scenarios": "#qday-velocity",
-    "Storage and payloads": "#pq-storage",
-    "Migration roadmap": "#pq-roadmap",
-    "TPU requirements": "#tpu-operator-reqs",
-    "Signature benchmarks": "#falcon512-bench",
   },
 };
-
-type Page = IndexKind | "report" | "demo";
-const sections: Record<Page, Record<string, Record<string, string>>> = {
-  pq: {
-    Index: {
-      Overview: "#content",
-      Repositories: "#repositories",
-      "PR history": "#open-prs",
-      "Audit JSON": "/data.json",
-      "Contribute on GitHub": source,
-    },
-    ...research,
+const everySection = (page: Page) => ({
+  Index: {
+    Overview: page === "pq" ? "#content" : "/",
+    Repositories: (page === "pq" ? "" : "/") + "#repositories",
+    "Mainnet programs": (page === "pq" ? "" : "/") + "#mainnet-elf-layer",
+    "Wallet demo": "/demo/",
+    "Audit JSON": "/data.json",
+    "Contribute on GitHub": source,
   },
-  constellation: {
-    Constellation: {
-      Overview: "#content",
-      Repositories: "#repositories",
-      "Scoring rules": "#scoring",
-      "PR history": "#open-prs",
-      "Constellation JSON": "/constellation.json",
-      "Contribute on GitHub": source,
+  ...Object.fromEntries(
+    reports.map(([path, { name, sections }]) => [
+      name,
+      Object.fromEntries(
+        Object.entries(sections).map(([id, label]) => [
+          label,
+          (page === path ? "" : path) + "#" + id,
+        ]),
+      ),
+    ]),
+  ),
+});
+const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
+  {
+    constellation: {
+      Constellation: {
+        Overview: "#content",
+        Repositories: "#repositories",
+        "Scoring rules": "#scoring",
+        "Constellation JSON": "/constellation.json",
+        "Contribute on GitHub": source,
+      },
+      ...pages,
     },
-  },
-  report: {
-    "Repository report": {
-      "Post-quantum checks": "#content",
-      "Constellation checks": "#constellation",
-      "PQ repositories": "/#repositories",
-      "Constellation repositories": "/constellation/#repositories",
+    report: {
+      "Repository report": {
+        "Post-quantum checks": "#content",
+        "Constellation checks": "#constellation",
+        "PQ repositories": "/#repositories",
+        "Constellation repositories": "/constellation/#repositories",
+      },
+      ...pages,
     },
-  },
-  demo: {
-    "Wallet demo": {
-      "Generate a wallet": "#wallet",
-      "Derive an ATA": "#ata",
-      "Sign in": "#sign-in",
-      "Inspect a transaction": "#transaction",
-      "SDK on GitHub": "https://github.com/0xNyk/solana-pq-sdk-stack",
+    demo: {
+      "Wallet demo": {
+        "Generate a wallet": "#wallet",
+        "Derive an ATA": "#ata",
+        "Sign in": "#sign-in",
+        "Inspect a transaction": "#transaction",
+        "SDK on GitHub": "https://github.com/0xNyk/solana-pq-sdk-stack",
+      },
+      ...pages,
     },
-  },
-};
+  };
 
 export default function SiteHeader({ page }: { page: Page }) {
   return (
@@ -108,32 +105,30 @@ export default function SiteHeader({ page }: { page: Page }) {
             Constellation <b>{constellation.avg_score}</b>
           </a>
         </nav>
-        {(page === "pq" || page === "constellation") && (
-          <>
-            <a className={styles.shortcut} href="#repositories">
-              Repositories
+        <nav className={styles.pages} aria-label="Reports">
+          {reports.map(([path, { name }]) => (
+            <a
+              key={path}
+              href={path}
+              aria-current={page === path ? "page" : undefined}
+            >
+              {name}
             </a>
-            <a className={styles.shortcut} href="#open-prs">
-              PR history
-            </a>
-            {page === "pq" && (
-              <a className={styles.shortcut} href="#dec22-receipts">
-                Dec 22 receipts
-              </a>
-            )}
-          </>
-        )}
-        <SectionMenu>
-          {Object.entries(sections[page]).map(([title, links]) => (
-            <div key={title}>
-              <b>{title}</b>
-              {Object.entries(links).map(([label, href]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-            </div>
           ))}
+        </nav>
+        <SectionMenu>
+          {Object.entries(sections[page] ?? everySection(page)).map(
+            ([title, links]) => (
+              <div key={title}>
+                <b>{title}</b>
+                {Object.entries(links).map(([label, href]) => (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ))}
+              </div>
+            ),
+          )}
         </SectionMenu>
       </div>
     </header>

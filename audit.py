@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic, reproducible Solana Post-Quantum Readiness Auditor.
-Clones 77 verified public Solana GitHub repos at their live HEAD,
+Clones every public Solana repo in REPOS at its live HEAD,
 runs 5 objective static checks on real production source code, and writes:
   - data/scoreboard.json
   - AUDIT_SUMMARY.md
@@ -22,7 +22,8 @@ DATA_DIR = BASE_DIR / "data"
 BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
-REPOS = [
+# constellation.py scores CORE. The post-quantum index scores REPOS.
+CORE = [
     # 1. Core SDKs & Frameworks
     ("Core SDKs & Frameworks", "anza-xyz/kit", "Anza Kit (@solana/kit)", None),
     ("Core SDKs & Frameworks", "solana-foundation/solana-web3.js", "Solana Web3.js", None),
@@ -80,7 +81,6 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "apfitzge/agave", "Agave Edgenet (PQ Baseline)", "pq_tx_sdk_integration"),
     ("Wallets, Infra & Core Baseline", "anza-xyz/agave-block-production", "Agave Block Production", None),
     ("Wallets, Infra & Core Baseline", "solana-program/pq-key-registry", "PQ Key Registry Program", None),
-    # Expanded 25 verified active Solana ecosystem repos (total: 77)
     ("Core SDKs & Frameworks", "codama-idl/codama", "Codama IDL", None),
     ("Core SDKs & Frameworks", "gillsdk/gill", "Gill SDK", None),
     ("Core SDKs & Frameworks", "regolith-labs/steel", "Steel Framework", None),
@@ -108,15 +108,79 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "solflare-wallet/solflare-sdk", "Solflare Wallet SDK", None),
 ]
 
+# Only repos with TypeScript, JavaScript, Rust or C source belong here, because the scanner reads nothing else.
+# compat/ runs the Go, Python, .NET and JVM libraries instead.
+REPOS = CORE + [
+    ("Core SDKs & Frameworks", "kevinheavey/solders", "Solders Python SDK", None),
+    ("Core SDKs & Frameworks", "solana-program/system", "System Program Clients", None),
+    ("Core SDKs & Frameworks", "solana-program/address-lookup-table", "Address Lookup Table Program", None),
+    ("Core SDKs & Frameworks", "solana-program/program-metadata", "Program Metadata Program", None),
+    ("Core SDKs & Frameworks", "solana-program/zk-elgamal-proof", "ZK ElGamal Proof SDK", None),
+    ("Perps, Lending & Staking", "solana-program/stake-pool", "SPL Stake Pool", None),
+    ("Multisigs, Oracles & Bridges", "Squads-Protocol/smart-account-program", "Squads Smart Accounts", None),
+    ("Multisigs, Oracles & Bridges", "Mythic-Project/solana-program-library", "SPL Governance", None),
+    ("Multisigs, Oracles & Bridges", "smartcontractkit/chainlink-solana", "Chainlink Solana", None),
+    ("Multisigs, Oracles & Bridges", "smartcontractkit/chainlink-ccip", "Chainlink CCIP Solana", None),
+    ("Multisigs, Oracles & Bridges", "hyperlane-xyz/hyperlane-monorepo", "Hyperlane Solana", None),
+    ("Multisigs, Oracles & Bridges", "axelarnetwork/axelar-amplifier-solana", "Axelar Solana", None),
+    ("Wallets, Infra & Core Baseline", "anagrambuild/swig-wallet", "Swig Smart Wallet", None),
+    ("Wallets, Infra & Core Baseline", "lazor-kit/lazor-kit", "LazorKit Passkey Wallet", None),
+    ("Wallets, Infra & Core Baseline", "KeystoneHQ/keystone3-firmware", "Keystone Solana App", None),
+    ("Wallets, Infra & Core Baseline", "trezor/trezor-suite", "Trezor Suite Solana", None),
+    ("Wallets, Infra & Core Baseline", "BitGo/BitGoJS", "BitGo Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "fireblocks/solana-web3-adapter", "Fireblocks Web3 Adapter", None),
+    ("Wallets, Infra & Core Baseline", "coinbase/cdp-sdk", "Coinbase CDP Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "okx/js-wallet-sdk", "OKX Solana Wallet SDK", None),
+    ("Wallets, Infra & Core Baseline", "reown-com/appkit", "Reown AppKit Solana", None),
+    ("Wallets, Infra & Core Baseline", "x402-foundation/x402", "x402 Solana Payments", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/explorer", "Solana Explorer", None),
+    ("Wallets, Infra & Core Baseline", "metaplex-foundation/digital-asset-rpc-infrastructure", "Metaplex DAS API", None),
+]
+
+# These repos cover many chains. The audit checks out and scores only their Solana code.
+SOLANA_PATHS = {
+    "Mythic-Project/solana-program-library": ["governance"],
+    "smartcontractkit/chainlink-ccip": ["chains/solana"],
+    "hyperlane-xyz/hyperlane-monorepo": ["rust/sealevel", "typescript/svm-sdk"],
+    "KeystoneHQ/keystone3-firmware": ["rust/apps/solana"],
+    "trezor/trezor-suite": [
+        "networks/solana",
+        "packages/connect-core/package.json", "packages/connect-core/src/api/solana",
+        "packages/blockchain-link/package.json", "packages/blockchain-link/src/workers/solana",
+    ],
+    "BitGo/BitGoJS": ["modules/sdk-coin-sol"],
+    "coinbase/cdp-sdk": [
+        "typescript/packages/cdp-sdk/package.json",
+        "typescript/packages/cdp-sdk/src/accounts/solana",
+        "typescript/packages/cdp-sdk/src/actions/solana",
+        "typescript/packages/cdp-sdk/src/client/solana",
+    ],
+    "okx/js-wallet-sdk": ["bu-packages/coin-solana"],
+    "reown-com/appkit": ["packages/adapters/solana"],
+    "x402-foundation/x402": ["typescript/packages/mechanisms/svm"],
+}
+
 SKIP_DIRS = {
     ".git", "node_modules", "dist", "build", "target", "out", "coverage",
-    ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "mocks", "__mocks__",
+    ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks", "__mocks__",
     "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
     "target_test", ".github", "migrations", "idl"
 }
 
 CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
+
+# What a person reading the code would add to the score. Shown with the evidence.
+REVIEW_NOTES = {
+    "solana-program/zk-elgamal-proof": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
+    "anagrambuild/swig-wallet": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
+    "fireblocks/solana-web3-adapter": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
+    "coinbase/cdp-sdk": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
+    "trezor/trezor-suite": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
+    "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
+    "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
+    "kevinheavey/solders": "Our tests confirm that Solders reads V1 and refuses V2.",
+}
 
 VALIDATOR_RUNTIME_REPOS = {
     "anza-xyz/agave-block-production",
@@ -171,7 +235,7 @@ def is_source_file(rel_path: str) -> bool:
     fname = parts[-1].lower()
     if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
         return False
-    if any(tok in fname for tok in (".test.", ".spec.", ".d.ts", ".min.", "mock", "fixture", "_test.rs", "_tests.rs")):
+    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", "mock", "fixture", "_test.rs", "_tests.rs")):
         return False
     for p in parts[:-1]:
         pl = p.lower()
@@ -192,12 +256,19 @@ def gh_meta(slug: str, branch_override: str | None) -> dict:
         "html_url": d["html_url"],
     }
 
-def clone_snapshot(full_name: str, branch: str, dest: Path) -> str:
-    subprocess.run(
-        ["git", "clone", "--depth", "1", "--branch", branch, "--quiet",
-         f"https://github.com/{full_name}.git", str(dest)],
-        check=True, capture_output=True, text=True, timeout=300,
-    )
+def clone_snapshot(full_name: str, branch: str, dest: Path, paths: list[str] | None = None) -> str:
+    def git(*args):
+        subprocess.run(["git", *args], check=True, capture_output=True, text=True, timeout=300)
+
+    partial = ["--filter=blob:none", "--no-checkout"] if paths else []
+    git("clone", "--depth", "1", "--branch", branch, "--quiet", *partial,
+        f"https://github.com/{full_name}.git", str(dest))
+    if paths:
+        git("-C", str(dest), "sparse-checkout", "set", "--no-cone", *(f"/{p}" for p in paths))
+        git("-C", str(dest), "checkout", "--quiet")
+        missing = [p for p in paths if not (dest / p).exists()]
+        if missing:
+            raise FileNotFoundError(f"{full_name} no longer has {', '.join(missing)}")
     return subprocess.run(
         ["git", "-C", str(dest), "rev-parse", "HEAD"],
         check=True, capture_output=True, text=True, timeout=15,
@@ -480,6 +551,21 @@ def has_other_size_use(code):
 
 
 _OFFCHAIN_LIMIT = re.compile(r"\bconst\s+MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES\s*=\s*1232\s*;")
+_OTHER_CURVE = re.compile(r"secp256|\bp-?256\b|webauthn", re.I)
+_RUST_V1_CONFIG = re.compile(r"\bv1::(?:\{[^{};]*?)?(?<!\w)(?P<config>TransactionConfig)\b")
+_DIGIT_GROUPS = re.compile(r"(?<=\d)_(?=\d{3}\b)")
+_RUST_OFFCHAIN_FN = re.compile(r"\bfn\s+\w*off_?chain\w*[^{};]*\{")
+
+
+def offchain_function_lines(code: str) -> set[int]:
+    """Lines of Rust functions about off-chain messages. Their 1,232-byte format limit is not a transaction cap."""
+    found = set()
+    for match in _RUST_OFFCHAIN_FN.finditer(code):
+        end = closing_delimiter(code, match.end(), "{", "}")
+        found.update(range(code.count("\n", 0, match.start()) + 1, code.count("\n", 0, end) + 2))
+    return found
+
+
 _JS_LEGACY_LIMIT = re.compile(r"\bexport\s+const\s+LEGACY_TRANSACTION_SIZE_LIMIT\s*=\s*1232\s*;")
 _JS_VERSION_LIMIT = re.compile(r"\bexport\s+const\s+V1_TRANSACTION_SIZE_LIMIT\s*=\s*(4096|8192)\s*;")
 _JS_SIZE_SWITCH = re.compile(
@@ -517,8 +603,16 @@ def js_size_use(code):
 
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
-    sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir)
-    return analyze_checkout(item, repo_dir, meta, sha)
+    paths = SOLANA_PATHS.get(item[1])
+    sha = clone_snapshot(meta["full_name"], meta["default_branch"], repo_dir, paths)
+    result = analyze_checkout(item, repo_dir, meta, sha)
+    if not result["files_scanned"]:
+        raise ValueError(f"{meta['full_name']} has no source the scanner can read")
+    if note := REVIEW_NOTES.get(item[1]):
+        result["review_note"] = note
+    if paths:
+        result["scanned_paths"] = [p for p in paths if not p.endswith(".json")]
+    return result
 
 
 def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
@@ -619,18 +713,23 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     re_wire_1232 = re.compile(
         r"\b(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|MAX_TX_SIZE|maxTxSize|maxTransactionSize|TX_SIZE_LIMIT|TRANSACTION_SIZE_LIMIT|FD_TXN_MTU|MAX_RAW_TX)\b[^\n]{0,40}\b(?:1232|1280)\b"
         r"|(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)[^\n]{0,40}\b1232\b"
-        r"|\b1232\b[^\n]{0,40}(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)",
+        r"|\b1232\b[^\n]{0,40}(?:packet|tx|transaction|mtu|wire|serialized|message|size|length|bytes)"
+        r"|\blimited_deserialize::<[^\n]{0,40}\b1232\b",
         re.I,
     )
     re_wire_txv2 = re.compile(
         r"(?:PACKET_DATA_SIZE|MAX_TRANSACTION_SIZE|TX_V2|TransactionV2|V2_TRANSACTION)[^\n]{0,40}\b8192\b"
         r"|\bTransactionV2\b|\bv2_transaction\b|\bMAX_V2_TRANSACTION_SIZE\b|\btransaction_v2\b"
+        r"|(?:[<>]=?|===?\s*1\s*\?)\s*V1_(?:MAX_TRANSACTION_SIZE|TRANSACTION_SIZE_LIMIT)\b(?![^\n]*\bLEGACY_TRANSACTION_SIZE_LIMIT\b)"
         r"|\bMAX_V1_TRANSACTION_SIZE_SIMD_0742\b|\bMAX_BASE64_SIZE\b|\bsolana_message::v1::MAX_TRANSACTION_SIZE\b",
         re.I,
     )
 
     re_crypto_hard = re.compile(
         r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519|\bfd_ed25519_verify\b|\bCX_CURVE_Ed25519\b|\bFD_TXN_SIGNATURE_SZ\b|\bSIGNATURE_LENGTH\s+64\b"
+        r"|\b(?:solana_ed25519|curve25519_dalek(?!::edwards::CompressedEdwardsY\b))\b|\bsolana_signature::[^\n;]*\bSIGNATURE_BYTES\b"
+        r"|@noble/ed25519|\balgorithms::ed25519\b|\bED25519_SHA_512\b|\b(?:generateKey|importKey|sign|verify)\(\s*['\"]Ed25519\b"
+        r"|\bnum_?(?:required_?)?sign\w*(?:\s+as\s+usize)?\s*\*\s*64\b|\b64\s*\*\s*num_?(?:required_?)?sign\w*"
         r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
         r"|(?:signature|sig)\.length\s*(?:!==|===|!=|==|<|>)\s*64\b"
         r"|\b\[u8;\s*64\]\b[^\n]{0,30}(?:sig|signature)"
@@ -641,15 +740,16 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         r"\b(?:TransactionSigner|KeypairSigner|MessageSigner|WalletAdapter|Signer)\b"
     )
     re_crypto_pq = re.compile(
-        r"\b(?:ml_dsa|mldsa|ML_DSA|MLDSA|MlDsa|fips204|post_quantum|PostQuantum|SignatureScheme::MlDsa|pq_tx)\b"
+        r"\b(?:\w*(?:ml_dsa|mldsa|ML_DSA|MLDSA|MlDsa|mlDsa)_?(?:44|65|87)\w*|ml_dsa|mldsa|ML_DSA|MLDSA|MlDsa|fips204|post_quantum|PostQuantum|SignatureScheme::MlDsa|pq_tx)\b"
     )
 
     re_cb_call = re.compile(
         r"\bComputeBudgetProgram\.(?:setComputeUnitPrice|setComputeUnitLimit)\s*\("
+        r"|\bgetSetComputeUnit(?:Price|Limit)Instruction\s*\("
         r"|\bComputeBudgetInstruction::(?:set_compute_unit_price|set_compute_unit_limit)\s*\("
     )
     re_txv2_cfg = re.compile(
-        r"\bTransactionV2\.setConfig\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
+        r"\bTransactionV2\.setConfig\b|\b\w*V1TransactionConfig\w*\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
         r"|\bTransactionConfigMask::from\(\s*&?\w+\.config\b"
         r"|\bv1_message\.config\.(?:priority_fee|compute_unit_limit)\b"
     )
@@ -663,6 +763,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         code_lines = lines
         kit_config = set()
+        offchain_lines = set()
         if is_js:
             code = mask_non_code(text)
             code_lines = code.split("\n")
@@ -686,10 +787,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
         elif full_path.suffix == ".rs" and (
             "MAX_TRANSACTION_SIZE" in text or "1232" in text or "1280" in text or re_wire_txv2.search(text)
-            or re_cb_call.search(text) or re_txv2_cfg.search(text)
+            or re_cb_call.search(text) or re_txv2_cfg.search(text) or "TransactionConfig" in text or "1_232" in text
         ):
             code = mask_rust_test_blocks(mask_non_code(text))
             code_lines = code.split("\n")
+            offchain_lines = offchain_function_lines(code)
+            kit_config = {code.count("\n", 0, m.start("config")) + 1 for m in _RUST_V1_CONFIG.finditer(code)}
             if "MAX_TRANSACTION_SIZE" in code:
                 crate = rust_source_root(rel)
                 switch = _RUST_SIZE_SWITCH.search(code)
@@ -712,7 +815,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if skip_line and not is_js:
                 continue
 
-            wire_line = code_lines[i]
+            wire_line = _DIGIT_GROUPS.sub("", code_lines[i])
+            if lno in offchain_lines:
+                wire_line = ""
             if is_js and "1232" in wire_line and "offchain-messages" in Path(rel).parts:
                 wire_line = _OFFCHAIN_LIMIT.sub("", wire_line)
             if re_wire_1232.search(wire_line):
@@ -749,7 +854,13 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
             if re_crypto_pq.search(line) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
-            if match := re_crypto_hard.search(line):
+            match = re_crypto_hard.search(line)
+            # P-256 and secp256k1 signatures are 64 bytes too. Passkey checks say nothing about Solana signatures.
+            if match and "64" in match[0]:
+                nearby = rel + "\n" + "\n".join(lines[max(0, i - 12) : i + 13])
+                if _OTHER_CURVE.search(nearby) and "ed25519" not in nearby.lower():
+                    match = None
+            if match:
                 # Scoring must not depend on the first few displayed examples,
                 # unrelated numbers in a line, or snippet truncation.
                 if fixed_signature is None and re.search(r"\b64\b|nacl", match[0], re.I):
@@ -850,7 +961,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["wire_limit"] = {
                 "status": "PARTIAL",
                 "points": 10,
-                "summary": "Found wire sizing support alongside a possible unconditional legacy size cap.",
+                "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
                 "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
                 "evidence": wire_hardcaps[:3],
             }
@@ -858,7 +969,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["wire_limit"] = {
                 "status": "FAIL",
                 "points": 0,
-                "summary": "Hardcodes legacy 1,232-byte packet/transaction size cap (blocks 3,962+ B ML-DSA-44 TxV2 transactions).",
+                "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
                 "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
                 "evidence": wire_hardcaps[:3],
             }
@@ -907,7 +1018,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             checks["crypto_assumptions"] = {
                 "status": "FAIL",
                 "points": 0,
-                "summary": "Couples directly to 64-byte Ed25519 signatures, Ed25519Program, or tweetnacl/ed25519_dalek without PQ abstraction.",
+                "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
                 "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
                 "evidence": crypto_hard_ed25519[:3],
             }
@@ -974,7 +1085,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         checks["sdk_readiness"] = {
             "status": "PASS",
             "points": 20,
-            "summary": "Uses @solana/kit, web3.js v2+/v4, or ML-DSA crates with no legacy web3.js v1 breaking calls.",
+            "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
             "fix": "",
             "evidence": [],
         }
@@ -984,15 +1095,15 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "status": "PARTIAL",
                 "points": 10,
                 "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-                "fix": "Remove remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls to avoid web3.js v4 runtime crashes.",
+                "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
                 "evidence": v1_breaking_calls[:3],
             }
         else:
             checks["sdk_readiness"] = {
                 "status": "FAIL",
                 "points": 0,
-                "summary": "Locked to legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that crash on web3.js v4.",
-                "fix": "Migrate to @solana/kit or web3.js v4 using Uint8Array (.toBytes()) and async PDA derivation.",
+                "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+                "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
                 "evidence": v1_breaking_calls[:3],
             }
     elif has_web3_v1_dep:
@@ -1000,14 +1111,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "status": "PARTIAL",
             "points": 10,
             "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
-            "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js v4 for native TxV2 and ML-DSA support.",
+            "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
             "evidence": [manifest_v1_evidence] if manifest_v1_evidence else [],
         }
     elif has_rust_manifest:
         checks["sdk_readiness"] = {
             "status": "PARTIAL",
             "points": 10,
-            "summary": "Rust codebase without legacy JS web3.js v1 crash surface, but no ML-DSA / PQ crate integration yet.",
+            "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
             "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
             "evidence": [cargo_manifest_evidence] if cargo_manifest_evidence else [],
         }
@@ -1016,19 +1127,19 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "status": "PARTIAL",
             "points": 10,
             "summary": "No @solana/kit or ML-DSA dependency detected yet.",
-            "fix": "Adopt @solana/kit or web3.js v4 with TxV2 support.",
+            "fix": "Adopt @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
             "evidence": [],
         }
 
     score = sum(c["points"] for c in checks.values())
     if score >= 80:
-        grade = "READY"
+        grade = "BROAD"
     elif score >= 50:
-        grade = "PARTIAL"
+        grade = "MODERATE"
     elif score >= 25:
-        grade = "AT RISK"
+        grade = "LIMITED"
     else:
-        grade = "BROKEN"
+        grade = "MINIMAL"
 
     return {
         "name": sanitize_dashes(display_name),
@@ -1050,6 +1161,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+    snapshot = DATA_DIR / "scoreboard.json"
+    last = {r["repo"].lower(): r for r in json.loads(snapshot.read_text())["repos"]} if snapshot.exists() else {}
     results = []
     errors = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
@@ -1061,6 +1174,13 @@ def main():
                 results.append(res)
                 print(f"[OK] {res['repo']:40s} score={res['score']:3d} ({res['grade']:7s}) files={res['files_scanned']}", flush=True)
             except Exception as e:
+                kept = last.get(item[1].lower())
+                if kept and "HTTP 404" in (getattr(e, "stderr", None) or ""):
+                    # A deleted or private repo keeps its last verified result, and the site says so.
+                    kept.setdefault("source_note", f"GitHub returned 404 during this scan. This result uses the last verified commit, {kept['short_sha']}.")
+                    results.append(kept)
+                    print(f"[404] {item[1]} keeps {kept['short_sha']}", flush=True)
+                    continue
                 errors.append((item[1], str(e)))
                 print(f"[ERR] {item[1]}: {e}", file=sys.stderr, flush=True)
 
@@ -1108,7 +1228,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
 
     grade_counts = {
         g: sum(1 for r in results if r["grade"] == g)
-        for g in ("READY", "PARTIAL", "AT RISK", "BROKEN")
+        for g in ("BROAD", "MODERATE", "LIMITED", "MINIMAL")
     }
 
     snapshot = DATA_DIR / "scoreboard.json"
@@ -1135,7 +1255,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         f"- **Audit Date:** {audit_date} (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
         f"- **Average Score:** {avg_score} / 100",
-        f"- **Grades:** READY ({grade_counts['READY']}), PARTIAL ({grade_counts['PARTIAL']}), AT RISK ({grade_counts['AT RISK']}), BROKEN ({grade_counts['BROKEN']})",
+        f"- **Source coverage:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']})",
         "",
         "## Failure Rates Across the 5 Checks",
         "",
@@ -1147,7 +1267,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "wire_limit": "TxV2 8 KB Wire Cap (vs 1,232 B)",
         "crypto_assumptions": "Ed25519 vs PQ Crypto Coupling",
         "txv2_config": "ComputeBudget vs TxV2 Header Config",
-        "sdk_readiness": "Web3.js v4 / Kit / ML-DSA Readiness",
+        "sdk_readiness": "Web3.js v2+ / Kit / ML-DSA Readiness",
     }
     for k in check_keys:
         st = check_stats[k]
@@ -1159,7 +1279,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## Full Scoreboard",
         "",
-        "| Protocol | Repo | Category | Stars | Score | Grade | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "| Protocol | Repo | Category | Stars | Score | Coverage | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
         "|---|---|---|---:|---:|---|---|---|---|---|---|",
     ]
     for r in results:

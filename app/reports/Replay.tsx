@@ -1,111 +1,102 @@
 import { source } from "../../lib/site";
-import { metadata, summary, transactions } from "../../replay/results.json";
+import finalized from "../../replay/edgenet-finalized.json";
+import edgenet from "../../replay/edgenet-shapes.json";
+import study from "../../replay/blocks.json";
+import squadsStudy from "../../replay/squads-v4.json";
 
-const fmt = (n: number) => n.toLocaleString("en-US");
-const pct = (n: number) => n.toFixed(1) + "%";
-const overall = summary[summary.length - 1];
-const groups = summary.slice(0, -1);
-const largest = [...transactions]
-  .sort((a, b) => b.wire_b - a.wire_b)
-  .slice(0, 5);
-const single = transactions
-  .filter((row) => row.num_signers === 1)
-  .sort((a, b) => b.wire_a - a.wire_a)[0];
-const successes = transactions.filter((row) => row.succeeded).length;
-const failedGroups = groups.filter(
-  ({ group }) =>
-    !transactions.some((row) => row.protocol === group && row.succeeded),
+type Share = { count: number; pct: number; ci95: number[] };
+type Scenario = {
+  p50: number;
+  max: number;
+  over: Record<string, Share>;
+  fixed_by_12288: Share;
+  over_8192_by_day: (number | null)[];
+  fee_payers_over_8192: number;
+  largest_payer_share_over_8192: number;
+};
+type Group = {
+  transactions: number;
+  succeeded: number;
+  blocks_present: number;
+  fee_payers: number;
+  multi_signer: Share;
+  structural_limit: Share;
+  schemes: Record<
+    "ml_dsa_44" | "fn_dsa_512",
+    Record<"payer" | "sponsored" | "funded" | "wallets" | "all", Scenario>
+  >;
+};
+
+// Below this a percentage would say more about the sample than the program.
+const MIN_SAMPLE = 100;
+const groups = study.groups as unknown as Record<string, Group>;
+export const overall = groups["All non-vote transactions"];
+const mldsa = overall.schemes.ml_dsa_44;
+const falcon = overall.schemes.fn_dsa_512;
+export const batch = study.largest_batch;
+const [batchProgram] = batch.programs;
+const squads = squadsStudy.summary as unknown as Group;
+const fits = edgenet.results.filter((r) => r.bytes <= 8192);
+const oversized = edgenet.results.filter((r) => r.bytes > 8192);
+const accepted = fits.filter((r) => r.refused === null);
+const refused = oversized.filter((r) => r.refused !== null);
+const missing = accepted.filter(
+  (r) => r.simulation === "ProgramAccountNotFound",
 );
+const fmt = (n: number) => n.toLocaleString("en-US");
+const pct = (n: number) => n.toFixed(2) + "%";
+// Resampling cannot bound a rate when no transaction was seen.
+const range = ({ count, ci95 }: Share) =>
+  count
+    ? `95% interval ${pct(ci95[0])} to ${pct(ci95[1])}`
+    : "no cases in the sample";
+const day = (time: number) => new Date(time * 1000).toISOString().slice(0, 10);
 const limits = [4096, 8192, 12288, 16384] as const;
+const scenarios = [
+  { key: "payer", label: "Fee payer only", tone: "is-mint" },
+  { key: "sponsored", label: "Sponsored", tone: "is-gold" },
+  { key: "wallets", label: "Every wallet", tone: "is-gold" },
+  { key: "all", label: "Every signer", tone: "is-red" },
+] as const;
+const kpis = [
+  {
+    label: "Fee payer only · over 8,192 B",
+    share: mldsa.payer.over["8192"],
+    note: "",
+  },
+  {
+    label: "Every wallet · over 8,192 B",
+    share: mldsa.wallets.over["8192"],
+    note: `${pct(batch.without["8192"].pct)} without the largest batch`,
+  },
+  {
+    label: "Every wallet · over 12,288 B",
+    share: mldsa.wallets.over["12288"],
+    note: `${pct(batch.without["12288"].pct)} without the largest batch`,
+  },
+];
 
-function Sources({ signature }: { signature: string }) {
+function Rate({ share }: { share: Share }) {
   return (
     <>
-      <a
-        href={"https://solscan.io/tx/" + signature}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Solscan
-      </a>{" "}
-      <a
-        href={"https://explorer.solana.com/tx/" + signature}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Explorer
-      </a>
+      <span className={share.count ? "tag-red" : "tag-mint"}>
+        {pct(share.pct)}
+      </span>{" "}
+      {share.count > 0 && (
+        <small>
+          ({pct(share.ci95[0])} to {pct(share.ci95[1])})
+        </small>
+      )}
     </>
-  );
-}
-function Rate({ value }: { value: number }) {
-  return (
-    <span
-      className={value === 0 ? "tag-mint" : value < 1 ? "tag-gold" : "tag-red"}
-    >
-      {pct(value)}
-    </span>
-  );
-}
-
-function SizeChart() {
-  return (
-    <figure className="replay-chart-card">
-      <div className="replay-block-head">
-        <h3>Share of transactions above each wire limit</h3>
-        <span className="replay-meta-note">
-          A · Fee payer only &nbsp; B · All signers
-        </span>
-      </div>
-      {limits.map((cap) => (
-        <div key={cap} style={{ marginBlock: 16 }}>
-          {(["A", "B"] as const).map((scenario) => {
-            const rates =
-              scenario === "A" ? overall.wire_a_breaks : overall.wire_b_breaks;
-            const rate = rates[cap].pct;
-            return (
-              <div
-                key={scenario}
-                className="qd-bar-row"
-                style={{ gridTemplateColumns: "85px minmax(0, 1fr) 58px" }}
-              >
-                <span className="qd-bar-label">
-                  {cap / 1024} KiB · {scenario}
-                </span>
-                <div className="qd-bar-track" aria-hidden="true">
-                  <span
-                    className={
-                      "qd-bar " + (scenario === "A" ? "is-mint" : "is-gold")
-                    }
-                    style={{ width: rate + "%" }}
-                  />
-                </div>
-                <span
-                  className="qd-bar-val"
-                  style={{ textAlign: "right", gridColumn: "auto" }}
-                >
-                  {pct(rate)}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      <figcaption>
-        In A, only the fee payer uses ML-DSA-44. Other signers keep Ed25519. In
-        B, every signer uses ML-DSA-44. Both scenarios inline address lookup
-        table (ALT) entries and move compute budget settings into the
-        transaction header. {overall.exceeds_64_accts_count} transactions exceed
-        64 accounts and {overall.exceeds_64_ixs_count} exceed 64 instructions.
-      </figcaption>
-    </figure>
   );
 }
 
 export default function Replay() {
-  const a8 = overall.wire_a_breaks["8192"];
-  const b8 = overall.wire_b_breaks["8192"];
-  const b12 = overall.wire_b_breaks["12288"];
+  const blocks = study.blocks;
+  const over = mldsa.wallets.over["8192"];
+  const fixed = mldsa.wallets.fixed_by_12288;
+  const others = batch.without;
+  const byDay = mldsa.wallets.over_8192_by_day.filter((n) => n !== null);
   return (
     <section
       id="replay"
@@ -115,26 +106,21 @@ export default function Replay() {
       <div className="replay-head">
         <div>
           <div className="sim-eyebrow">
-            Mainnet DeFi replay · {metadata.generated_at_utc.slice(0, 10)} UTC
+            Modeled from mainnet blocks · {day(blocks[0].time)} to{" "}
+            {day(blocks[blocks.length - 1].time)} UTC
           </div>
           <h2 id="replay-heading">
-            {fmt(metadata.total_transactions)} mainnet transactions under TxV2
-            and ML-DSA-44
+            Which mainnet transactions fit TxV2 with ML-DSA-44?
           </h2>
           <p className="sim-sub">
-            We decoded {fmt(metadata.distinct_signatures)} distinct confirmed
-            transactions from slots {fmt(metadata.slot_range[0])} to{" "}
-            {fmt(metadata.slot_range[1])} and modeled their wire sizes under{" "}
-            {metadata.edgenet_version}. The sample includes {fmt(successes)}{" "}
-            successful and {fmt(transactions.length - successes)} failed
-            transactions.{" "}
-            {failedGroups.map(({ group, count }) => (
-              <span key={group}>
-                All {fmt(count)} sampled {group} transactions failed
-                on-chain.{" "}
-              </span>
-            ))}
-            The percentages below measure size limits only.
+            We drew {fmt(blocks.length)} finalized blocks at random across{" "}
+            {study.days} days and counted all {fmt(overall.transactions)}{" "}
+            non-vote transactions in them, including{" "}
+            {fmt(overall.transactions - overall.succeeded)} that failed. Each
+            one is rebuilt as a V2 message, with lookup table addresses moved
+            into the account list. Signature sizes come from SIMD-0759 and the
+            8,192 B limit from SIMD-0742, which is live on Edgenet. We did not
+            run the rebuilt transactions on mainnet.
           </p>
         </div>
         <a
@@ -143,7 +129,7 @@ export default function Replay() {
           target="_blank"
           rel="noreferrer"
         >
-          Replay script and dataset
+          Script and dataset
         </a>
       </div>
       <div
@@ -153,191 +139,263 @@ export default function Replay() {
             "repeat(auto-fit, minmax(min(100%, 135px), 1fr))",
         }}
       >
-        <div className="replay-kpi" style={{ padding: 12 }}>
-          <span className="replay-kpi-label">Mainnet transactions</span>
-          <strong className="replay-kpi-val">{fmt(overall.count)}</strong>
-          <small>
-            {groups[0].count} per protocol · {pct(overall.v1_pct)} TxV1
-          </small>
-        </div>
-        <div className="replay-kpi" style={{ padding: 12 }}>
-          <span className="replay-kpi-label">Fee payer only · over 8 KiB</span>
-          <strong
-            className={"replay-kpi-val " + (a8.count ? "is-red" : "is-mint")}
-          >
-            {pct(a8.pct)}
-          </strong>
-          <small>
-            Median {fmt(overall.wire_a.p50)} B · max {fmt(overall.wire_a.max)} B
-          </small>
-        </div>
-        {[
-          { cap: 8, data: b8 },
-          { cap: 12, data: b12 },
-        ].map(({ cap, data }) => (
-          <div className="replay-kpi" style={{ padding: 12 }} key={cap}>
-            <span className="replay-kpi-label">
-              All signers · over {cap} KiB
-            </span>
+        {kpis.map(({ label, share, note }) => (
+          <div className="replay-kpi" style={{ padding: 12 }} key={label}>
+            <span className="replay-kpi-label">{label}</span>
             <strong
               className={
-                "replay-kpi-val " + (data.count ? "is-red" : "is-mint")
+                "replay-kpi-val " + (share.count ? "is-red" : "is-mint")
               }
             >
-              {pct(data.pct)}
+              {pct(share.pct)}
             </strong>
             <small>
-              {fmt(data.count)} of {fmt(overall.count)} above {fmt(cap * 1024)}{" "}
-              B
+              {share.count > 0 && fmt(share.count) + " transactions · "}
+              {range(share)}
+              {note && " · " + note}
             </small>
           </div>
         ))}
+        <div className="replay-kpi" style={{ padding: 12 }}>
+          <span className="replay-kpi-label">Fixed by a 12,288 B limit</span>
+          <strong className="replay-kpi-val">
+            {over.count
+              ? ((100 * fixed.count) / over.count).toFixed(0) + "%"
+              : "None"}
+          </strong>
+          <small>
+            {fmt(fixed.count)} of the {fmt(over.count)} every-wallet
+            transactions over 8,192 B. Without the largest batch,{" "}
+            {(100 * (1 - others["12288"].count / others["8192"].count)).toFixed(
+              0,
+            )}
+            %.
+          </small>
+        </div>
       </div>
-      <SizeChart />
       <div className="replay-block">
         <div className="replay-block-head">
-          <h3>Results by protocol</h3>
-          <span className="replay-meta-note">
-            Equal sample sizes across {groups.length} protocols
-          </span>
+          <h3>One repeated batch shifts these results</h3>
+          <span className="replay-meta-note">Every wallet scenario</span>
         </div>
-        <div className="replay-table-wrap">
-          <table
-            className="replay-table"
-            aria-label="Modeled transaction sizes by protocol"
+        <p className="sim-sub">
+          {fmt(batch.over_12288)} of the{" "}
+          {fmt(mldsa.wallets.over["12288"].count)} transactions over 12,288 B
+          share one shape and call{" "}
+          <a
+            href={"https://explorer.solana.com/address/" + batchProgram}
+            target="_blank"
+            rel="noreferrer"
           >
-            <thead>
-              <tr>
-                <th>Protocol</th>
-                <th className="num">n</th>
-                <th className="center">Legacy / v0 / v1</th>
-                <th className="num">Uses ALT</th>
-                <th className="num">Multi-signer</th>
-                <th className="num">Original p50 / max</th>
-                <th className="num">A p50 / max</th>
-                <th className="num">A &gt;4 / &gt;8 KiB</th>
-                <th className="num">B p50 / max</th>
-                <th className="num">B &gt;8 / &gt;12 KiB</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.map((s) => (
-                <tr
-                  key={s.group}
-                  className={s === overall ? "is-overall" : undefined}
+            the same program
+          </a>
+          . Each has {batch.signers} signers, {batch.accounts} accounts and{" "}
+          {batch.instructions} instructions, and models at {fmt(batch.min)} to{" "}
+          {fmt(batch.max)} B. Most of its co-signers never hold SOL, so they may
+          be services rather than people. The margin over 12,288 B is small
+          enough to depend on which compute budget fields a transaction sets.
+          They fall in {batch.blocks} of the {blocks.length} blocks, on{" "}
+          {batch.days} {batch.days === 1 ? "day" : "days"}. By day, the share
+          over 8,192 B runs from {pct(Math.min(...byDay))} to{" "}
+          {pct(Math.max(...byDay))}.
+        </p>
+      </div>
+      <figure className="replay-chart-card">
+        <div className="replay-block-head">
+          <h3>Share of transactions above each size limit</h3>
+          <span className="replay-meta-note">ML-DSA-44 signatures</span>
+        </div>
+        {limits.map((cap) => (
+          <div key={cap} style={{ marginBlock: 16 }}>
+            {scenarios.map(({ key, label, tone }) => {
+              const rate = mldsa[key].over[cap].pct;
+              return (
+                <div
+                  key={key}
+                  className="qd-bar-row"
+                  style={{ gridTemplateColumns: "150px minmax(0, 1fr) 62px" }}
                 >
-                  <td>
-                    <strong>{s === overall ? "Overall" : s.group}</strong>
-                  </td>
-                  <td className="num">{fmt(s.count)}</td>
-                  <td className="center">
-                    {s.legacy_count} / {s.v0_count} / {s.v1_count}
-                  </td>
-                  <td className="num">{pct(s.uses_alt_pct)}</td>
-                  <td className="num">
-                    {pct(s.multi_signer_pct)} (max {s.max_signers})
-                  </td>
-                  <td className="num">
-                    {fmt(s.orig_wire.p50)} / {fmt(s.orig_wire.max)} B
-                  </td>
-                  <td className="num">
-                    {fmt(s.wire_a.p50)} / {fmt(s.wire_a.max)} B
-                  </td>
-                  <td className="num">
-                    {pct(s.wire_a_breaks["4096"].pct)} /{" "}
-                    <Rate value={s.wire_a_breaks["8192"].pct} />
-                  </td>
-                  <td className="num">
-                    {fmt(s.wire_b.p50)} / {fmt(s.wire_b.max)} B
-                  </td>
-                  <td className="num">
-                    <Rate value={s.wire_b_breaks["8192"].pct} /> /{" "}
-                    <Rate value={s.wire_b_breaks["12288"].pct} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                  <span className="qd-bar-label">
+                    {fmt(cap)} B · {label}
+                  </span>
+                  <div className="qd-bar-track" aria-hidden="true">
+                    <span
+                      className={"qd-bar " + tone}
+                      style={{ width: rate + "%" }}
+                    />
+                  </div>
+                  <span
+                    className="qd-bar-val"
+                    style={{ textAlign: "right", gridColumn: "auto" }}
+                  >
+                    {pct(rate)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+        <figcaption>
+          “Sponsored” keeps the fee payer on Ed25519 when another wallet signs.
+          “Every wallet” means every signer except keys that only sign to create
+          their own account. Some of those signers never hold SOL and may be
+          services rather than people. Leaving them on Ed25519 too gives{" "}
+          {pct(mldsa.funded.over["8192"].pct)} over 8,192 B. Signers that stay
+          on Ed25519 take 65 B each. {fmt(overall.structural_limit.count)}{" "}
+          transactions exceed 64 accounts, 64 instructions or 12 signatures.
+          Intervals resample {study.days} days, so treat them as rough.
+        </figcaption>
+      </figure>
       <div className="replay-block">
         <div className="replay-block-head">
-          <h3>Five largest modeled transactions in scenario B</h3>
+          <h3>Results by program</h3>
           <span className="replay-meta-note">
-            Links open the original mainnet records
+            Every wallet uses ML-DSA-44 · 95% intervals in parentheses
           </span>
         </div>
         <div className="replay-table-wrap">
           <table
             className="replay-table"
-            aria-label="Largest modeled transactions"
+            aria-label="Modeled transaction sizes by program"
           >
             <thead>
               <tr>
-                <th className="num">#</th>
-                <th>Protocol</th>
-                <th className="num">Slot</th>
-                <th className="center">Version</th>
-                <th className="num">Signers</th>
-                <th className="center">Static + ALT − removed</th>
-                <th className="num">Original</th>
-                <th className="num">A</th>
-                <th className="num">B</th>
-                <th>Source</th>
+                <th>Transactions that reference</th>
+                <th className="num">Over 8,192 B</th>
+                <th className="num">Over 12,288 B</th>
+                <th className="num">Sampled</th>
+                <th className="num">Fee payers</th>
+                <th className="num">Multiple signers</th>
+                <th className="num">Median / max</th>
               </tr>
             </thead>
             <tbody>
-              {largest.map((r, i) => (
-                <tr key={r.signature}>
-                  <td className="num">{i + 1}</td>
-                  <td>
-                    <strong>{r.protocol}</strong>
-                  </td>
-                  <td className="num">{fmt(r.slot)}</td>
-                  <td className="center">
-                    {r.tx_version === "legacy" ? "Legacy" : "v" + r.tx_version}
-                  </td>
-                  <td className="num">{r.num_signers}</td>
-                  <td className="center">
-                    {r.num_static_keys} + {r.alt_resolved_accounts} −{" "}
-                    {Number(r.cb_key_stripped)} = {r.total_accounts_stripped}
-                  </td>
-                  <td className="num">{fmt(r.original_wire_bytes)} B</td>
-                  <td className="num">{fmt(r.wire_a)} B</td>
-                  <td className="num">
-                    <span className={r.wire_b > 8192 ? "tag-red" : "tag-mint"}>
-                      {fmt(r.wire_b)} B
-                    </span>
-                  </td>
-                  <td className="tx-links">
-                    <Sources signature={r.signature} />
-                  </td>
-                </tr>
-              ))}
+              {Object.entries(groups).map(([name, group]) => {
+                const size = group.schemes.ml_dsa_44.wallets;
+                return (
+                  <tr
+                    key={name}
+                    className={group === overall ? "is-overall" : undefined}
+                  >
+                    <td>
+                      <strong>{name}</strong>
+                    </td>
+                    {(["8192", "12288"] as const).map((cap) => (
+                      <td className="num" key={cap}>
+                        {group.transactions < MIN_SAMPLE ? (
+                          `${size.over[cap].count} of ${group.transactions}`
+                        ) : (
+                          <Rate share={size.over[cap]} />
+                        )}
+                      </td>
+                    ))}
+                    <td className="num">{fmt(group.transactions)}</td>
+                    <td className="num">{fmt(group.fee_payers)}</td>
+                    <td className="num">{fmt(group.multi_signer.count)}</td>
+                    <td className="num">
+                      {fmt(size.p50)} / {fmt(size.max)} B
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
         <p className="replay-footnote">
-          {single && (
-            <>
-              The largest single-signer transaction in scenario A (
-              {single.protocol}, slot {fmt(single.slot)}) grows from{" "}
-              {fmt(single.original_wire_bytes)} B to {fmt(single.wire_a)} B.{" "}
-              <Sources signature={single.signature} />{" "}
-            </>
-          )}
-          {["replay.py", "summary.csv", "results.json", "report.md"].map(
-            (file) => (
-              <a
-                key={file}
-                href={source + "/blob/main/replay/" + file}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {file}
-              </a>
-            ),
-          )}
+          Programs with fewer than {MIN_SAMPLE} sampled transactions show counts
+          only. A transaction counts for every program it lists. One fee payer
+          sent{" "}
+          {groups[
+            "Jupiter v6"
+          ].schemes.ml_dsa_44.wallets.largest_payer_share_over_8192.toFixed(0)}
+          % of the Jupiter transactions over 8,192 B.
+        </p>
+      </div>
+      <div className="replay-block">
+        <div className="replay-block-head">
+          <h3>Squads multisig</h3>
+          <span className="replay-meta-note">
+            Separate sample · {fmt(squads.transactions)} of{" "}
+            {fmt(squadsStudy.listed)} transactions in {squadsStudy.days} days
+          </span>
+        </div>
+        <p className="sim-sub">
+          Random blocks held only {groups["Squads v4"].transactions} Squads
+          transactions, so we drew these from every transaction that mentions
+          the program. {pct(squads.multi_signer.pct)} have more than one signer.
+          With ML-DSA-44, {pct(squads.schemes.ml_dsa_44.payer.over["8192"].pct)}{" "}
+          exceed 8,192 B when only the fee payer switches,{" "}
+          {pct(squads.schemes.ml_dsa_44.sponsored.over["8192"].pct)} when a
+          sponsor pays with Ed25519 and{" "}
+          {pct(squads.schemes.ml_dsa_44.wallets.over["8192"].pct)} when every
+          wallet switches.{" "}
+          {squads.schemes.ml_dsa_44.wallets.over["12288"].count} exceed 12,288
+          B.
+        </p>
+      </div>
+      <div className="replay-block">
+        <div className="replay-block-head">
+          <h3>If signatures were smaller</h3>
+          <span className="replay-meta-note">
+            FN-DSA-512 · hypothetical {fmt(study.slot_bytes.fn_dsa_512)} B per
+            signer
+          </span>
+        </div>
+        <p className="sim-sub">
+          With FN-DSA-512 keys and signatures in the same typed format,{" "}
+          {pct(falcon.wallets.over["8192"].pct)} of transactions would exceed
+          8,192 B when every wallet uses it (
+          {range(falcon.wallets.over["8192"])}
+          ). SIMD-0759 does not define this signature type.
+        </p>
+      </div>
+      <div className="replay-block">
+        <div className="replay-block-head">
+          <h3>What we confirmed on Edgenet</h3>
+          <span className="replay-meta-note">
+            Live test · December 23, 2026 UTC
+          </span>
+        </div>
+        <p className="sim-sub">
+          We drew {fits.length} rebuilt mainnet transactions that fit in 8,192 B
+          and {oversized.length} larger ones at random from 8 of the blocks,
+          replaced their signers, blockhash and compute limits, signed them with
+          real ML-DSA-44 keys and simulated them on Edgenet. It accepted the
+          format and signatures of {accepted.length} of the {fits.length} that
+          fit, and refused {refused.length} of the {oversized.length} larger
+          ones for their size. It also refused a copy with a changed signature.{" "}
+          {missing.length} of the accepted ones then stopped because the mainnet
+          program is not on Edgenet, so this tests size and signing, not the
+          outcome of each trade. Only {fits.filter((r) => r.signers > 1).length}{" "}
+          of those that fit have more than one signer.
+        </p>
+        <p className="sim-sub">
+          An 8,192 B ML-DSA-44 transaction padded to size also finalized without
+          errors, in slot {fmt(finalized.slot)}.
+        </p>
+        <p className="replay-footnote">
+          Edgenet transaction{" "}
+          <code style={{ overflowWrap: "anywhere" }}>
+            {finalized.transaction}
+          </code>
+        </p>
+        <p className="replay-footnote">
+          {[
+            "blocks.py",
+            "blocks.json",
+            "blocks.csv.gz",
+            "squads-v4.json",
+            "edgenet-shapes.json",
+          ].map((file) => (
+            <a
+              key={file}
+              href={source + "/blob/main/replay/" + file}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {file}
+            </a>
+          ))}
         </p>
       </div>
     </section>

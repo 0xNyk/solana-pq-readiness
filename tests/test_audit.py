@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -50,6 +51,26 @@ class ReportsTest(unittest.TestCase):
             audit.main()
         self.assertEqual(json.loads(self.snapshot.read_text()), self.original)
         self.assertEqual(self.summary.read_text(), "unchanged")
+
+
+class MissingRepositoryTest(unittest.TestCase):
+    def test_only_a_404_keeps_the_last_verified_result(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            row = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"][0]
+            (root / "scoreboard.json").write_text(json.dumps({"repos": [row]}))
+            item = ("Core SDKs & Frameworks", row["repo"], row["name"], None)
+            for stderr, kept in (("gh: Not Found (HTTP 404)", True), ("gh: Server Error (HTTP 502)", False)):
+                error = subprocess.CalledProcessError(1, "gh", stderr=stderr)
+                with patch.multiple(audit, DATA_DIR=root, REPOS=[item]), patch.object(
+                    audit, "audit_repo", side_effect=error
+                ), patch.object(audit, "write_reports") as write, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    if kept:
+                        audit.main()
+                        self.assertIn("404", write.call_args.args[0][0]["source_note"])
+                    else:
+                        with self.assertRaises(SystemExit):
+                            audit.main()
 
 
 class ScannerRegressionTest(unittest.TestCase):
@@ -451,6 +472,64 @@ fn log() { println!("old 1232-byte cap"); }
             {"src/transaction.ts": declaration},
         ):
             self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 0)
+
+    def test_rust_offchain_limit_does_not_hide_instruction_caps(self):
+        offchain = "fn parse_offchain_message(len: usize) { let message_len = len; if message_len > 1232 { return; } }"
+        for source, points in ((offchain, 20), (offchain + "\nfn parse(size: usize) { check(size > 1232); }", 0),
+                               ("fn parse() { limited_deserialize::<T, 1232>(data); }", 0)):
+            check = self.score_fixture({"src/lib.rs": source})["checks"]["wire_limit"]
+            self.assertEqual(check["points"], points, source)
+
+    def test_own_v1_limit_beside_a_grouped_legacy_limit_is_partial(self):
+        source = "const V0_MAX_TRANSACTION_SIZE = 1_232;\n"
+        self.assertEqual(self.score_fixture({"src/size.ts": source})["checks"]["wire_limit"]["points"], 0)
+        source += "const V1_MAX_TRANSACTION_SIZE = 4_096;\n"
+        self.assertEqual(self.score_fixture({"src/size.ts": source})["checks"]["wire_limit"]["points"], 0)
+        source += "const limit = version === 1 ? V1_MAX_TRANSACTION_SIZE : V0_MAX_TRANSACTION_SIZE;\n"
+        self.assertEqual(self.score_fixture({"src/size.ts": source})["checks"]["wire_limit"]["points"], 10)
+
+    def test_kit_compute_budget_instructions_count_as_legacy_fees(self):
+        source = "add(getSetComputeUnitPriceInstruction({ microLamports }));\n" * 3
+        self.assertEqual(self.score_fixture({"src/fees.ts": source})["checks"]["txv2_config"]["points"], 0)
+
+    def test_v1_config_import_is_header_configuration(self):
+        source = "use solana_message::v1::{\n  Message, TransactionConfig as Config,\n};\nfn f() { ComputeBudgetInstruction::set_compute_unit_price(1); }"
+        check = self.score_fixture({"src/lib.rs": source})["checks"]["txv2_config"]
+        self.assertEqual((check["points"], check["evidence"][0]["line"]), (20, 2))
+        source = source.replace("v1::{", "rpc::{").replace("TransactionConfig", "RpcTransactionConfig")
+        self.assertEqual(self.score_fixture({"src/lib.rs": source})["checks"]["txv2_config"]["points"], 0)
+
+    def test_curve25519_encryption_is_not_quantum_safe(self):
+        for source in ("use solana_ed25519::scalar::Scalar;", "use curve25519_dalek::scalar::Scalar;",
+                       "use solana_signature::{Signature, SIGNATURE_BYTES};"):
+            self.assertEqual(self.score_fixture({"src/lib.rs": source})["checks"]["crypto_assumptions"]["points"], 0, source)
+
+    def test_ed25519_use_through_other_libraries_is_found(self):
+        for path, source in (
+            ("src/a.ts", "import * as ed from '@noble/ed25519';"),
+            ("src/a.ts", "const keys = await crypto.subtle.generateKey('Ed25519', true, ['sign']);"),
+            ("src/a.ts", "const size = compiled.header.numSignerAccounts * 64;"),
+            ("src/a.ts", "const size = 1 + 64 * numSigners;"),
+            ("src/a.ts", "send({ SigningAlgorithm: SigningAlgorithmSpec.ED25519_SHA_512 });"),
+            ("src/a.rs", "keystore::algorithms::ed25519::sign(seed);"),
+            ("src/a.rs", "let end = header.num_required_signatures as usize * 64;"),
+        ):
+            self.assertEqual(self.score_fixture({path: source})["checks"]["crypto_assumptions"]["points"], 0, source)
+
+    def test_passkey_signature_length_is_not_a_solana_signature(self):
+        check = "if (signature.length !== 64) return false;\n"
+        for source, points in ((check + "return p256.verify(signature, hash, key);", 20), (check, 0),
+                               (check + "return p256.verify(s) || ed25519.verify(s);", 0)):
+            result = self.score_fixture({"src/a.ts": source})
+            self.assertEqual(result["checks"]["crypto_assumptions"]["points"], points, source)
+
+    def test_ml_dsa_44_names_count_but_fixtures_and_stories_do_not(self):
+        source = "const SIGNATURE_BYTES = 64;\n"
+        support = "if (isMlDsa44Signature(signature)) return scheme.mlDsa44;"
+        self.assertEqual(self.score_fixture({"src/a.ts": source + support})["checks"]["crypto_assumptions"]["points"], 20)
+        for path in ("src/__fixtures__/b.ts", "src/__stories__/b.ts", "src/b.stories.tsx"):
+            files = {"src/a.ts": source, path: support}
+            self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
 
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):

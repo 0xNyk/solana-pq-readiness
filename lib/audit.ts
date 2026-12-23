@@ -6,7 +6,7 @@ export const checks = [
   },
   { key: "crypto_assumptions", label: "Post-quantum signature abstraction" },
   { key: "txv2_config", label: "TxV2 header priority fee and CU config" },
-  { key: "sdk_readiness", label: "Web3.js v4 / @solana/kit compatibility" },
+  { key: "sdk_readiness", label: "Web3.js v2+ / @solana/kit usage" },
 ] as const;
 export const constellationChecks = [
   { key: "fee_efficiency", label: "Fee efficiency", column: "Fees & limits" },
@@ -50,70 +50,12 @@ export type Repository = {
   head_sha: string;
   short_sha: string;
   source_note?: string;
+  review_note?: string;
+  scanned_paths?: string[];
   score: number;
   grade: string;
   checks: Record<string, Check>;
 };
-
-export type ReviewActivity = {
-  reviewed: boolean;
-  last_response_at: string | null;
-  days_since_response: number | null;
-  first_response_at?: string | null;
-};
-
-export type PullRequestImpact = {
-  base_sha: string;
-  result_sha: string;
-  before: number;
-  after: number;
-};
-
-export type PullRequest = {
-  repo: string;
-  number: number;
-  title: string;
-  author: string;
-  status: string;
-  scope: string;
-  updated_at: string;
-  created_at: string;
-  closed_at?: string | null;
-  merged_at?: string | null;
-  base_branch?: string | null;
-  base_sha?: string | null;
-  head_sha?: string | null;
-  merge_sha?: string | null;
-  impact?: PullRequestImpact | null;
-  impact_reason?: string | null;
-  maintainers: ReviewActivity;
-  all_respondents: ReviewActivity;
-  days_open: number;
-  url: string;
-};
-
-// The public JSON retains full comparison provenance. The interactive feed
-// only needs a commit ID to count duplicate merges once.
-export function summarizePr({
-  updated_at,
-  base_branch,
-  base_sha,
-  head_sha,
-  merge_sha,
-  impact,
-  ...pr
-}: PullRequest) {
-  return {
-    ...pr,
-    impact: impact && {
-      before: impact.before,
-      after: impact.after,
-      result_sha: pr.status === "MERGED" ? impact.result_sha : undefined,
-    },
-  };
-}
-
-export type PrSummary = ReturnType<typeof summarizePr>;
 
 export type Summary = Pick<
   Repository,
