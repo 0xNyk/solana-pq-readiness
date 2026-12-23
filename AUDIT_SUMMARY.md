@@ -73,7 +73,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | deBridge Solana SDK | `debridge-finance/debridge-solana-sdk` (`e442dd77`) | Multisigs, Oracles & Bridges | 8 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | SPL Governance | `Mythic-Project/solana-program-library` (`5afaf6f5`) | Multisigs, Oracles & Bridges | 8 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Axelar Solana | `axelarnetwork/axelar-amplifier-solana` (`007229e5`) | Multisigs, Oracles & Bridges | 3 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
-| Anchor Framework | `otter-sec/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,176 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
+| Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,176 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Wallet Adapter | `anza-xyz/wallet-adapter` (`36634161`) | Core SDKs & Frameworks | 2,037 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`ef32498a`) | Wallets, Infra & Core Baseline | 2,025 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Trezor Suite Solana | `trezor/trezor-suite` (`c7e0df7a`) | Wallets, Infra & Core Baseline | 1,102 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PASS |

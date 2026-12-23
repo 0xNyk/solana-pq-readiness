@@ -127,15 +127,15 @@ export default function CodeMatrix() {
       <p className="replay-footnote">
         V1 and V2 allow 64 accounts. “Builds 65” means the SDK returns a V1
         message over that limit without an error, so the caller has to check.
-        solders wraps the Rust crates. The Anchor TypeScript package comes from{" "}
+        solders wraps the Rust crates. For the Anchor TypeScript package, see{" "}
         <a
-          href="https://github.com/otter-sec/anchor"
+          href="https://github.com/solana-foundation/anchor"
           target="_blank"
           rel="noreferrer"
         >
-          otter-sec/anchor
+          solana-foundation/anchor
         </a>
-        , where the main Anchor repository now lives.
+        .
       </p>
       <Matrix label="Wallets and signers" table={matrix.wallets as Table} />
       <p className="replay-footnote">

@@ -11,6 +11,26 @@ from unittest.mock import patch
 import audit
 
 
+class RepositoryIdentityTest(unittest.TestCase):
+    def test_anchor_redirect_preserves_public_report_name(self):
+        slug = "solana-foundation/anchor"
+        info = {
+            "id": 325891672,
+            "full_name": "new-owner/anchor",
+            "html_url": "https://github.com/new-owner/anchor",
+            "default_branch": "master",
+            "stargazers_count": 1,
+        }
+        with patch("audit.subprocess.run") as request:
+            request.return_value.stdout = json.dumps(info)
+            meta = audit.gh_meta(slug, None)
+            self.assertEqual(meta["full_name"], slug)
+            self.assertEqual(meta["html_url"], "https://github.com/" + slug)
+            request.return_value.stdout = json.dumps(dict(info, id=1))
+            with self.assertRaisesRegex(ValueError, "repository ID"):
+                audit.gh_meta(slug, None)
+
+
 class ReportsTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
