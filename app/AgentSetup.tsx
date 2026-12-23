@@ -10,7 +10,7 @@ export default function AgentSetup({ repos }: { repos: string[] }) {
   const typed = value.trim();
   const valid = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(typed);
   const known = repos.find((r) => r.toLowerCase() === typed.toLowerCase());
-  const repo = known ?? (valid ? typed : "OWNER/REPO");
+  const repo = known ?? (valid ? typed : "<owner/repo>");
   return (
     <section
       id="add-to-your-repo"
@@ -67,13 +67,13 @@ export default function AgentSetup({ repos }: { repos: string[] }) {
         </li>
         <li>
           To stop regressions in pull requests, add the{" "}
-          <a href="/developers/#ci-check">GitHub Action</a>.
+          <a href="/developers/#ci-check">GitHub Actions workflow</a>.
         </li>
         <li>
-          Your published score changes when we next scan your default branch. If
-          it looks wrong or out of date,{" "}
-          <a href={source + "/issues/new"}>open an issue</a> with the commit and
-          the source lines.
+          If your project is in the index, its published score changes when we
+          next scan the branch named in its report. If it looks wrong or out of
+          date, <a href={source + "/issues/new"}>open an issue</a> with the
+          commit and the source lines.
         </li>
       </ul>
     </section>

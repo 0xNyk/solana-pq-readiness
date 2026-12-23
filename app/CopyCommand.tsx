@@ -5,7 +5,7 @@ import styles from "./developers/guide.module.css";
 export default function Command({
   text,
   block = false,
-  label = "Workflow file",
+  label,
 }: {
   text: string;
   block?: boolean;
@@ -32,6 +32,7 @@ export default function Command({
       <button
         type="button"
         aria-live="polite"
+        aria-label={`${state}: ${label ?? text}`}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text);

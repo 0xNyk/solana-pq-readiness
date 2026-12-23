@@ -49,7 +49,7 @@ cd solana-pq-readiness`}</code>
             scanner are pinned to a commit. You can also{" "}
             <a href="/solpq.yml">download the file</a>.
           </p>
-          <Command text={workflow} block />
+          <Command text={workflow} block label="Workflow file" />
           <p>
             In a fork, set <code>REPO</code> to the upstream name so the scanner
             applies the same rules. To run the gate elsewhere, set{" "}

@@ -1,7 +1,7 @@
 import { officialOrigin, reportPath, source } from "./site";
 
 // Keep this equal to the scanner commit in public/solpq.yml. tests/agents.spec.ts compares them.
-export const scannerCommit = "1d0e4e7534d8da551a8c0fcf7cd10c9dfa876119";
+export const scannerCommit = "55d44992cc1760cfa633a3b496cca55fc797f18a";
 
 /** Short on purpose. Agents follow every line, so each one has to earn its place. */
 export function agentBlock(repo: string, listed: boolean) {
@@ -14,15 +14,17 @@ SolPQ scans source code for patterns that can break with Solana V2 transactions 
 Run it before you commit changes to transaction size limits, signature checks, address validation, compute budgets or Solana SDK versions. It needs Git and Python 3.11+, reads local files and uploads nothing.
 
 \`\`\`sh
-# Once, outside this repository
-git clone ${source}.git ../solpq
-git -C ../solpq checkout ${scannerCommit}
+# From the root of this repository. Set up once, and again when the commit changes.
+[ -d ../solpq ] || git clone ${source}.git ../solpq
+git -C ../solpq fetch -q origin && git -C ../solpq checkout -q --detach ${scannerCommit}
 
-# From the root of this repository
-python3 ../solpq/solpq.py check . --repo ${repo} --base HEAD --json
+# Stops if the scanner is modified or on another commit.
+test "$(git -C ../solpq describe --always --dirty --abbrev=40 --exclude '*')" = ${scannerCommit} &&
+  python3 ../solpq/solpq.py check . --repo ${repo} --base HEAD --json
 \`\`\`
 
-- After committing, use the pull request's base commit for \`--base\`.
+- After committing, use the output of \`git merge-base <base-branch> HEAD\` for \`--base\`.
+- Read \`regressions\` in the JSON. The command exits 0 even when a check lost points.
 - Each finding is a lead. Read the cited file and line, and confirm the problem before you change code.
 - Fix the behavior and add a test. Never rename, move or hide code to raise the score.
 - Keep the 1,232-byte limit where it applies to legacy and v0 transactions.
