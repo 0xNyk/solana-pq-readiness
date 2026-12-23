@@ -1,0 +1,48 @@
+.path {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.path h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+.path p {
+  margin: 6px 0 0;
+  max-width: 76ch;
+}
+.path ol {
+  margin: 14px 0;
+  padding-left: 22px;
+}
+.path li + li {
+  margin-top: 12px;
+}
+.path li::marker,
+.path b {
+  color: var(--ink);
+}
+.path li p {
+  margin-top: 2px;
+}
+.path b span {
+  margin-left: 6px;
+  color: var(--mint);
+  font: 600 13px var(--mono-font);
+}
+.path a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.path summary {
+  min-height: 32px;
+  color: var(--ink);
+  cursor: pointer;
+}

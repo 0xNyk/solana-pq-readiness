@@ -54,6 +54,7 @@ export const reportPages = {
     description:
       "Find the source lines behind a score, compare your branch with a base commit and test how your build handles V2 transactions.",
     sections: {
+      "raise-your-score": "Raise your score",
       "local-check": "Local CLI",
       "agent-setup": "Agent setup",
       "ci-check": "CI checks",

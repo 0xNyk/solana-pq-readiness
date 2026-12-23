@@ -176,8 +176,9 @@ def main():
             if retest:
                 followups.append({"repo": row["repo"], "reason": retest.removeprefix(row["repo"] + ": ") + "."})
             moves = changes(row, new)
-            if moves and not retest and (row.get("no_reader") or row.get("library_test")):
+            if moves and not retest and any(row.get(k) and not new.get(k) for k in ("no_reader", "library_test")):
                 # These claims set the row's limit and cover one commit. Without them the score would jump.
+                # Once a person has moved the claim to the new commit, the new scan carries it.
                 retest = f"A check changed: {', '.join(moves)}. Read the new code and update compat"
                 followups.append({"repo": row["repo"], "reason": retest + "."})
             if moves and retest:
