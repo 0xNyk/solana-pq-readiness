@@ -20,7 +20,7 @@
 | Protocol | Repo | Category | Stars | Score | Coverage | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |
 |---|---|---|---:|---:|---|---|---|---|---|---|
 | LiteSVM | `LiteSVM/litesvm` (`b91f6bdd`) | Core SDKs & Frameworks | 653 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
-| Codama IDL | `codama-idl/codama` (`2b8b0e4c`) | Core SDKs & Frameworks | 477 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
+| Codama IDL | `codama-idl/codama` (`2b8b0e4c`) | Core SDKs & Frameworks | 478 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
 | Metaplex Token Metadata | `metaplex-foundation/mpl-token-metadata` (`99fe7d18`) | Core SDKs & Frameworks | 256 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
 | SPL Token | `solana-program/token` (`a33cf713`) | Core SDKs & Frameworks | 220 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
 | Coinbase CDP Solana SDK | `coinbase/cdp-sdk` (`91e48a6f`) | Wallets, Infra & Core Baseline | 213 | **100** | BROAD | PASS | PASS | PASS | PASS | PASS |
@@ -69,7 +69,7 @@
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **80** | BROAD | PASS | PASS | PASS | PASS | FAIL |
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **80** | BROAD | PASS | PASS | FAIL | PASS | PASS |
-| Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`08b89df3`) | DEXs & Aggregators | 316 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
+| Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`60a7606d`) | DEXs & Aggregators | 316 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 313 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **80** | BROAD | PASS | PARTIAL | PARTIAL | PASS | PASS |
@@ -84,7 +84,7 @@
 | ORE Protocol | `regolith-labs/ore` (`0dcb5c73`) | Perps, Lending & Staking | 835 | **70** | MODERATE | PASS | PASS | PASS | FAIL | PARTIAL |
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`eebc6088`) | Core SDKs & Frameworks | 708 | **70** | MODERATE | PASS | PARTIAL | FAIL | PASS | PASS |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
-| Surfpool | `solana-foundation/surfpool` (`81dc0ad0`) | Core SDKs & Frameworks | 631 | **70** | MODERATE | PASS | PASS | PARTIAL | FAIL | PASS |
+| Surfpool | `solana-foundation/surfpool` (`ab0d7375`) | Core SDKs & Frameworks | 631 | **70** | MODERATE | PASS | PASS | PARTIAL | FAIL | PASS |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | MODERATE | PASS | PASS | PASS | FAIL | PARTIAL |
 | Mollusk SVM | `anza-xyz/mollusk` (`01995b11`) | Core SDKs & Frameworks | 313 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **70** | MODERATE | PASS | PASS | PASS | PARTIAL | FAIL |

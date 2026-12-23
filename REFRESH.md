@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Scanner verification on December 23
+
+Both indexes now use the same revisions for the 77 shared repositories. We rescanned 100 PQ repositories and 76 Constellation repositories. Switchboard returned 404, so both indexes keep its archived result at `2121341f`. Surfpool and Meteora DLMM advanced in the PQ index. No scores changed in either index.
+
+Lean replayed 880 individual verdicts from the recorded matches and checked the scores and grades of all 178 rows. The [verification instructions](README.md#verify-the-published-scores) explain the scope and the archive exception.
+
 ## Second review, new address and corrected claims on December 23
 
 The site now lives at [solpq.xyz](https://solpq.xyz/). The old address, `pq.vardek.xyz`, serves the same pages.

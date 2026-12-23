@@ -91,11 +91,14 @@ export default function Methodology({
           </p>
         )}
         <p>
-          <a href={source + "/tree/main/verification"}>
-            Check the scores with Lean
+          Before each refresh goes live, Lean recalculates the five verdicts
+          from the matches the scanner recorded, then checks the points, total
+          and grade. It cannot catch a missed match. Switchboard’s archived
+          result predates these records, so Lean checks only its score and
+          grade.{" "}
+          <a href={source + "#verify-the-published-scores"}>
+            Run the Lean checks
           </a>
-          . The check covers points, totals and grades. It cannot tell whether
-          the scanner interpreted the source correctly.
         </p>
         <small>
           Found a mistake in the index? Report it on{" "}

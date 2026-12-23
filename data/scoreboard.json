@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:20:23Z",
+  "generated_at": "2026-12-23T02:48:56Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 101,
@@ -98,6 +98,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -105,7 +127,7 @@
       "repo": "codama-idl/codama",
       "url": "https://github.com/codama-idl/codama",
       "category": "Core SDKs & Frameworks",
-      "stars": 477,
+      "stars": 478,
       "language": "TypeScript",
       "default_branch": "1.x",
       "head_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
@@ -150,6 +172,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -202,6 +246,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -254,6 +320,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -307,12 +395,34 @@
           "evidence": []
         }
       },
-      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
       "scanned_paths": [
         "typescript/packages/cdp-sdk/src/accounts/solana",
         "typescript/packages/cdp-sdk/src/actions/solana",
         "typescript/packages/cdp-sdk/src/client/solana"
-      ]
+      ],
+      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see."
     },
     {
       "name": "Kora Relayer",
@@ -378,6 +488,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -430,6 +562,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -482,6 +636,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -534,6 +710,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -586,6 +784,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -638,6 +858,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -690,6 +932,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -769,6 +1033,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": true,
+        "pqDependency": true,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -835,6 +1121,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": true,
+        "pqDependency": true,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -901,6 +1209,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -960,6 +1290,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -1026,6 +1378,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": true,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1085,6 +1459,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -1151,6 +1547,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -1210,6 +1628,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -1269,6 +1709,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -1328,6 +1790,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -1387,6 +1871,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -1446,6 +1952,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1524,6 +2052,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1583,6 +2133,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -1642,6 +2214,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1707,6 +2301,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1766,6 +2382,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -1825,6 +2463,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -1884,6 +2544,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       },
       "scanned_paths": [
         "chains/solana"
@@ -1946,6 +2628,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -2005,6 +2709,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -2076,6 +2802,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       },
       "review_note": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page."
     },
@@ -2155,6 +2903,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -2215,6 +2985,28 @@
           ]
         }
       },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
       "review_note": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see."
     },
     {
@@ -2274,6 +3066,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -2333,6 +3147,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       },
       "scanned_paths": [
         "governance"
@@ -2395,6 +3231,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -2473,6 +3331,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 5,
+        "optionalBudget": 3,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -2551,6 +3431,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -2617,6 +3519,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       },
       "review_note": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development."
     },
@@ -2716,6 +3640,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -2800,6 +3746,28 @@
           "fix": "Adopt @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -2872,7 +3840,28 @@
           "evidence": []
         }
       },
-      "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 4,
+        "optionalBudget": 4,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
       "scanned_paths": [
         "networks/solana",
         "packages/connect-core/src/api/solana",
@@ -2883,7 +3872,8 @@
         "suite-common/connect-popup/src/popupFlows/solanaComposeTransaction.ts",
         "suite-common/connect-popup/src/popupFlows/solanaSignTransaction.ts",
         "suite-common/walletconnect/src/adapters/solana.ts"
-      ]
+      ],
+      "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read."
     },
     {
       "name": "Jito-Solana Validator",
@@ -2981,6 +3971,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -3055,6 +4067,28 @@
           ]
         }
       },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
       "review_note": "Our tests confirm that Solders reads V1 and refuses V2."
     },
     {
@@ -3126,6 +4160,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -3211,6 +4267,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -3282,6 +4360,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -3292,9 +4392,9 @@
       "stars": 316,
       "language": "TypeScript",
       "default_branch": "main",
-      "head_sha": "08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7",
-      "short_sha": "08b89df3",
-      "pushed_at": "2026-12-22",
+      "head_sha": "60a7606d20dce8235679512a974482cef71836df",
+      "short_sha": "60a7606d",
+      "pushed_at": "2026-12-23",
       "files_scanned": 310,
       "score": 80,
       "grade": "BROAD",
@@ -3329,19 +4429,19 @@
             {
               "file": "cli/src/instructions/add_liquidity.rs",
               "line": 161,
-              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7/cli/src/instructions/add_liquidity.rs#L161",
+              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/60a7606d20dce8235679512a974482cef71836df/cli/src/instructions/add_liquidity.rs#L161",
               "snippet": "let compute_budget_ix = ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);"
             },
             {
               "file": "cli/src/instructions/close_position.rs",
               "line": 36,
-              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7/cli/src/instructions/close_position.rs#L36",
+              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/60a7606d20dce8235679512a974482cef71836df/cli/src/instructions/close_position.rs#L36",
               "snippet": "let compute_budget_ix = ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);"
             },
             {
               "file": "cli/src/instructions/ilm/remove_liquidity_by_price_range.rs",
               "line": 135,
-              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7/cli/src/instructions/ilm/remove_liquidity_by_price_range.rs#L135",
+              "url": "https://github.com/MeteoraAg/dlmm-sdk/blob/60a7606d20dce8235679512a974482cef71836df/cli/src/instructions/ilm/remove_liquidity_by_price_range.rs#L135",
               "snippet": "vec![ComputeBudgetInstruction::set_compute_unit_limit(1_400_000)];"
             }
           ]
@@ -3353,6 +4453,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -3424,6 +4546,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 3,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -3509,6 +4653,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -3587,6 +4753,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -3658,6 +4846,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -3736,6 +4946,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -3810,6 +5042,28 @@
           ]
         }
       },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
       "review_note": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions."
     },
     {
@@ -3869,6 +5123,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       },
       "review_note": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused."
     },
@@ -3941,6 +5217,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -4039,6 +5337,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 4,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -4124,6 +5444,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 5,
+        "optionalBudget": 4,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       },
       "scanned_paths": [
         "typescript/packages/mechanisms/svm"
@@ -4218,6 +5560,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -4296,6 +5660,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 4,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -4387,6 +5773,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": true,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 4,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -4460,6 +5868,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -4470,8 +5900,8 @@
       "stars": 631,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "81dc0ad0eaf652f21dfc2f315129d536e6a37001",
-      "short_sha": "81dc0ad0",
+      "head_sha": "ab0d7375b9de094ddc7a21f8b5f1efe56cc9010e",
+      "short_sha": "ab0d7375",
       "pushed_at": "2026-12-23",
       "files_scanned": 148,
       "score": 70,
@@ -4493,7 +5923,7 @@
             {
               "file": "crates/core/src/rpc/utils.rs",
               "line": 144,
-              "url": "https://github.com/solana-foundation/surfpool/blob/81dc0ad0eaf652f21dfc2f315129d536e6a37001/crates/core/src/rpc/utils.rs#L144",
+              "url": "https://github.com/solana-foundation/surfpool/blob/ab0d7375b9de094ddc7a21f8b5f1efe56cc9010e/crates/core/src/rpc/utils.rs#L144",
               "snippet": "const MAX_BASE64_SIZE: usize = 5464; // Golden, bump if MAX_TRANSACTION_SIZE changes"
             }
           ]
@@ -4507,7 +5937,7 @@
             {
               "file": "crates/core/src/types.rs",
               "line": 19,
-              "url": "https://github.com/solana-foundation/surfpool/blob/81dc0ad0eaf652f21dfc2f315129d536e6a37001/crates/core/src/types.rs#L19",
+              "url": "https://github.com/solana-foundation/surfpool/blob/ab0d7375b9de094ddc7a21f8b5f1efe56cc9010e/crates/core/src/types.rs#L19",
               "snippet": "use solana_signature::{SIGNATURE_BYTES, Signature};"
             }
           ]
@@ -4521,7 +5951,7 @@
             {
               "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
               "line": 489,
-              "url": "https://github.com/solana-foundation/surfpool/blob/81dc0ad0eaf652f21dfc2f315129d536e6a37001/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
+              "url": "https://github.com/solana-foundation/surfpool/blob/ab0d7375b9de094ddc7a21f8b5f1efe56cc9010e/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
               "snippet": "let mut all = vec![ComputeBudgetInstruction::set_compute_unit_limit("
             }
           ]
@@ -4533,6 +5963,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -4611,6 +6063,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -4683,6 +6157,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -4774,6 +6270,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -4840,6 +6358,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -4906,6 +6446,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -4978,6 +6540,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -5062,6 +6646,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -5140,6 +6746,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
       }
     },
     {
@@ -5232,6 +6860,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -5323,6 +6973,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 2,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -5414,6 +7086,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -5584,6 +7278,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -5693,6 +7409,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -5811,6 +7549,28 @@
           ]
         }
       },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
       "scanned_paths": [
         "modules/sdk-coin-sol"
       ]
@@ -5899,10 +7659,32 @@
           ]
         }
       },
-      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
       "scanned_paths": [
         "rust/apps/solana"
-      ]
+      ],
+      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes."
     },
     {
       "name": "SPL Token-2022",
@@ -6030,6 +7812,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 4,
+        "optionalBudget": 1,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6127,6 +7931,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6218,6 +8044,28 @@
           "fix": "",
           "evidence": []
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
       },
       "scanned_paths": [
         "packages/adapters/solana"
@@ -6337,6 +8185,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6441,6 +8311,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6576,6 +8468,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": true,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6680,6 +8594,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -6784,6 +8720,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 4,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
       }
     },
     {
@@ -6894,6 +8852,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7004,6 +8984,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7121,6 +9123,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": false,
+        "jsManifest": true
       },
       "scanned_paths": [
         "rust/sealevel",
@@ -7245,6 +9269,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 4,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7343,6 +9389,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 2,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7472,6 +9540,28 @@
           ]
         }
       },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": false,
+        "jsManifest": true
+      },
       "scanned_paths": [
         "bu-packages/coin-solana"
       ]
@@ -7597,6 +9687,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7713,6 +9825,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7848,6 +9982,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -7983,6 +10139,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     },
     {
@@ -8130,6 +10308,28 @@
             }
           ]
         }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
       }
     }
   ],
@@ -11529,13 +13729,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/MeteoraAg/dlmm-sdk/pull/337",
-      "days_open": 4,
-      "impact": {
-        "base_sha": "d495a3238c740ad40cee668d126efde19a769b8c",
-        "result_sha": "08b89df3bb325bc75fbdb2e97d7a31e206fa9cc7",
-        "before": 50,
-        "after": 80
-      }
+      "days_open": 4
     },
     {
       "repo": "MeteoraAg/damm-v2-sdk",

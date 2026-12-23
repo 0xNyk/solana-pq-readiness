@@ -17,6 +17,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from verification.check import verify_snapshot
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 BT = chr(96)
@@ -1047,6 +1049,29 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = list(size_switches.values()) + wire_txv2_support
     wire_txv2_support.extend(js_switches.values())
     incomplete = next((f for f in js_switches if f in js_v1_only), None)
+    # Record facts before verdicts. Lean independently applies the decision rules.
+    scanner_inputs = {
+        "validator": is_validator_runtime,
+        "reject": bool(on_curve_rejects),
+        "unsafeAta": bool(ata_unsafe),
+        "safeAta": bool(ata_safe),
+        "sizeSupport": bool(wire_txv2_support),
+        "hardCap": bool(wire_hardcaps),
+        "v1Only": incomplete is not None,
+        "partialSelector": any(not full for _, full in selected.values()),
+        "pqSource": bool(crypto_pq_support),
+        "pqDependency": has_mldsa_dep,
+        "legacyCrypto": bool(crypto_hard_ed25519),
+        "fixedSignature": fixed_signature is not None,
+        "abstractSigner": bool(crypto_abstracted),
+        "header": bool(txv2_header_cfg),
+        "directBudget": len(cb_direct),
+        "optionalBudget": len(cb_optional),
+        "modernSdk": has_kit_or_v2_dep,
+        "legacyCall": bool(v1_breaking_calls),
+        "legacySdk": has_web3_v1_dep,
+        "jsManifest": has_js_manifest,
+    }
     if is_validator_runtime and wire_txv2_support:
         checks["wire_limit"] = {
             "status": "PASS",
@@ -1298,6 +1323,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "score": score,
         "grade": grade,
         "checks": checks,
+        "scanner_inputs": scanner_inputs,
     }
 
 def main():
@@ -1440,6 +1466,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         staged_summary = Path(docs) / "AUDIT_SUMMARY.md"
         staged_snapshot.write_text(json_text + "\n", encoding="utf-8")
         staged_summary.write_text(md_text, encoding="utf-8")
+        verify_snapshot("scoreboard", json.loads(staged_snapshot.read_text()))
         staged_snapshot.replace(snapshot)
         staged_summary.replace(BASE_DIR / staged_summary.name)
 

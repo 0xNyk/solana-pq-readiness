@@ -10,10 +10,10 @@ import subprocess
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from itertools import repeat
 from urllib.parse import quote
 
 import audit
+from verification.check import verify_snapshot
 
 PAPER = "https://acrux.computer/paper/new-constellation-v1.0.pdf"
 # Score evidence of client patterns, without inferring runtime behavior.
@@ -182,6 +182,7 @@ def candidates(hits):
 
 def analyze(root, repo, sha):
     best = {}
+    scopes = set()
     count = 0
     for rel, path in audit.walk_source_files(root):
         if any(
@@ -194,11 +195,15 @@ def analyze(root, repo, sha):
             continue
         count += 1
         text = path.read_text(encoding="utf-8", errors="replace")
+        source = None
         for hits in signals(text, rel.endswith(".rs")):
+            # Repeated scopes cannot change the maximum for any check.
+            scopes.add(tuple(sorted(hits)))
             for key, points, lines in candidates(hits):
                 if points <= best.get(key, (0,))[0]:
                     continue
-                source = text.split("\n")
+                if source is None:
+                    source = text.split("\n")
                 evidence = []
                 for n in sorted(set(lines)):
                     item = audit.make_evidence(repo, sha, rel, n, source[n - 1])
@@ -231,7 +236,13 @@ def analyze(root, repo, sha):
         if score
         else "UNOBSERVED"
     )
-    return dict(score=score, grade=grade, files_scanned=count, checks=checks)
+    return dict(
+        score=score,
+        grade=grade,
+        files_scanned=count,
+        checks=checks,
+        scanner_inputs=[list(scope) for scope in sorted(scopes)],
+    )
 
 
 def scan_repo(row, checkouts):
@@ -277,8 +288,35 @@ def scan_repo(row, checkouts):
 def refresh(rows, output, checkouts=None):
     if not rows or len({r["repo"] for r in rows}) != len(rows):
         raise ValueError("Expected a non-empty list of unique repositories")
+    results = []
     with concurrent.futures.ProcessPoolExecutor(max_workers=5) as pool:
-        results = list(pool.map(scan_repo, rows, repeat(checkouts)))
+        jobs = {pool.submit(scan_repo, row, checkouts): row for row in rows}
+        for job in concurrent.futures.as_completed(jobs):
+            row = jobs[job]
+            try:
+                result = job.result()
+            except subprocess.CalledProcessError:
+                # A clone failure alone is not evidence that a repository is gone.
+                if checkouts is not None or not output.exists():
+                    raise
+                try:
+                    audit.gh_meta(row["repo"], row["default_branch"])
+                except subprocess.CalledProcessError as error:
+                    if "HTTP 404" not in (error.stderr or ""):
+                        raise
+                    prior = json.loads(output.read_text())["repos"]
+                    result = next((r for r in prior if r["repo"] == row["repo"]), None)
+                    if result is None:
+                        raise
+                    result.setdefault(
+                        "source_note",
+                        f"GitHub returned 404 during this scan. This result uses the last verified commit, {result['short_sha']}.",
+                    )
+                else:
+                    raise
+            if result["repo"] != row["repo"] or not result["files_scanned"]:
+                raise ValueError(f"Incomplete scan of {row['repo']}")
+            results.append(result)
     write_report(results, output, datetime.now(timezone.utc))
 
 
@@ -298,12 +336,13 @@ def write_report(results, output, now):
     # Keep the independently verified PR feed when refreshing only the score.
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
     audit.retain_pr_history(snapshot, previous)
-    with tempfile.NamedTemporaryFile(
-        mode="w", dir=output.parent, delete=False, encoding="utf-8"
-    ) as file:
-        json.dump(snapshot, file, ensure_ascii=False, indent=2)
-        file.write("\n")
-    Path(file.name).replace(output)
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        staged = Path(directory) / output.name
+        staged.write_text(
+            json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        verify_snapshot("constellation", json.loads(staged.read_text()))
+        staged.replace(output)
     print(f"Scanned {len(results)} repositories, average {snapshot['avg_score']}/100")
 
 
@@ -318,4 +357,6 @@ if __name__ == "__main__":
     repositories = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
     core = {item[1].lower() for item in audit.CORE}
     repositories = [r for r in repositories if r["repo"].lower() in core]
+    if {r["repo"].lower() for r in repositories} != core:
+        raise ValueError("Missing core repositories in scoreboard.json")
     refresh(repositories, audit.DATA_DIR / "constellation.json", args.checkouts)

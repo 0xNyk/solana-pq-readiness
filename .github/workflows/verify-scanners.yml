@@ -1,0 +1,26 @@
+name: Verify scanner decisions
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+      - name: Replay both indexes with Lean
+        run: python3 verification/check.py
+      - name: Test scanner rules and refresh failures
+        run: python3 -m unittest tests.test_audit tests.test_constellation tests.test_verification
