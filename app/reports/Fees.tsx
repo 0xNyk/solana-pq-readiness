@@ -3,13 +3,15 @@ import { useState } from "react";
 import clients from "../../data/clients.json";
 import estimates from "../../replay/fee-estimates.json";
 import model from "../../replay/fees.json";
+import inclusion from "../../replay/inclusion.json";
 import { source } from "../../lib/site";
 import styles from "../Fees.module.css";
 import TableScroll from "../TableScroll";
+import { Choice, kinds } from "./feeParts";
+import OverfullBlocks from "./OverfullBlocks";
 
 type Scheme = keyof typeof model.schemes;
 type Limit = "50" | "100";
-type Kind = keyof typeof model.kinds;
 const schemes = Object.keys(model.schemes) as Scheme[];
 const colors: Record<Scheme, string> = {
   "FN-DSA-512": "#338ced",
@@ -17,16 +19,11 @@ const colors: Record<Scheme, string> = {
   "SLH-DSA-128s": "#00a888",
 };
 const fmt = (n: number) => n.toLocaleString("en-US");
-const kinds: { id: Kind; name: string }[] = [
-  { id: "all", name: "All transactions" },
-  { id: "small", name: "Small program calls" },
-  { id: "sol", name: "SOL transfers" },
-  { id: "swap", name: "Swaps and trades" },
-  { id: "token", name: "Token transfers and accounts" },
-  { id: "other", name: "Everything else" },
-];
 const times = (n: number) => `${n.toFixed(n < 10 ? 1 : 0)}x`;
 const ml = model.schemes["ML-DSA-44"];
+const [getIn, getInAfter] = inclusion.results["2"]["10"].new_rule.all.map(
+  Math.round,
+);
 const gap = Math.max(
   ...estimates.pairs.map(
     ([small, large]) => 100 * Math.abs(large.medium / small.medium - 1),
@@ -133,34 +130,6 @@ const stake = (ids: number[]) =>
     .filter((c) => ids.includes(c.id))
     .reduce((sum, c) => sum + c.stake_pct, 0);
 
-function Choice<T extends string>({
-  label,
-  options,
-  value,
-  pick,
-}: {
-  label: string;
-  options: { id: T; name: string }[];
-  value: T;
-  pick: (id: T) => void;
-}) {
-  return (
-    <div className="sim-presets" role="group" aria-label={label}>
-      {options.map(({ id, name }) => (
-        <button
-          key={id}
-          type="button"
-          className={`sim-preset${id === value ? " is-active" : ""}`}
-          aria-pressed={id === value}
-          onClick={() => pick(id)}
-        >
-          {name}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export default function Fees() {
   const [scheme, setScheme] = useState<Scheme>("ML-DSA-44");
   const [limit, setLimit] = useState<Limit>("50");
@@ -189,10 +158,10 @@ export default function Fees() {
             when it ranks transactions. With ML-DSA-44 on every signer, the
             typical one would have to pay the block producer{" "}
             {ml["50"].all.times[0].toFixed(2)} times as much to keep its rank.
-            Small program calls would need about{" "}
-            {ml["50"].small.times[0].toFixed(1)} times as much, because the
-            signature outweighs the compute they ask for. We found no other
-            client whose public code counts size this way yet.
+            When twice as much is waiting as fits in a block and 10% of accounts
+            switch at the same fee, the share of their transactions that get in
+            falls from {getIn}% to {getInAfter}%. We found no other client whose
+            public code counts size this way yet.
           </p>
         </div>
         <a
@@ -224,8 +193,9 @@ export default function Fees() {
           </strong>
           <small>
             Modeled. They ask for {fmt(model.small_limit)} compute units or
-            fewer and make up {Math.round(model.kinds.small.share_pct)}% of
-            transactions
+            fewer. At the same fee, about as many still get into an overfull
+            block when 10% of accounts switch, because they already pay well
+            above the median
           </small>
         </div>
         <div className="replay-kpi">
@@ -240,14 +210,15 @@ export default function Fees() {
           </small>
         </div>
         <div className="replay-kpi">
-          <span className="replay-kpi-label">Rank lost at the same fee</span>
+          <span className="replay-kpi-label">
+            Chance to get in at the same fee
+          </span>
           <strong className="replay-kpi-val">
-            {Math.round(ml.rank_drop.all[0])} points
+            {getIn}% to {getInAfter}%
           </strong>
           <small>
-            Modeled for {model.full_blocks} nearly full blocks. If one typical
-            transaction switches alone, another{" "}
-            {Math.round(ml.rank_drop.all[0])}% of its block ranks ahead of it
+            Modeled when twice as much is waiting as fits in the block and 10%
+            of accounts switch
           </small>
         </div>
       </div>
@@ -343,7 +314,14 @@ export default function Fees() {
           </tbody>
         </table>
       </TableScroll>
-      <p className={styles.lead}>Does size count toward rank today?</p>
+      <p className="replay-footnote">
+        <strong>Rank lost</strong> is for a transaction that switches alone at
+        the same fee, in the {model.full_blocks} nearly full blocks. A loss of{" "}
+        {Math.round(ml.rank_drop.all[0])} points means another{" "}
+        {Math.round(ml.rank_drop.all[0])}% of its block ranks ahead of it.
+      </p>
+      <OverfullBlocks />
+      <h3>Does size count toward rank today?</h3>
       <TableScroll>
         <table
           className="replay-table bench-table"
@@ -399,7 +377,7 @@ export default function Fees() {
         proposes.
       </p>
       <p className="replay-footnote">
-        Rank is not the same as getting into a block. Most blocks have room to
+        A lower rank matters only when a block fills up. Most have room to
         spare, and in the {model.full_blocks} nearly full ones the order of
         transactions without a Jito tip barely follows fees (typical correlation{" "}
         {model.order_correlation_p50}). Blocks do not show which transactions
