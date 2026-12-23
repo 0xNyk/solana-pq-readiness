@@ -8,7 +8,7 @@ import { origin, reportPath, source, pageMetadata } from "../../../../lib/site";
 import constellation from "../../../../data/constellation.json";
 import PageViews from "../../../Analytics";
 import JsonLd from "../../../JsonLd";
-import { runtimeLabels } from "../../../../lib/audit";
+import { runtimeLabels, runtimeState } from "../../../../lib/audit";
 import { Evidence } from "../../../Evidence";
 import "../../../dashboard.css";
 
@@ -27,7 +27,7 @@ async function report({ params }: Props) {
     (client
       ? " | Solana PQ and Constellation Readiness"
       : " | Solana Post-Quantum Readiness");
-  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness (${runtimeLabels[repo.runtime_status]})${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
+  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness (${runtimeLabels[runtimeState(repo)]})${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
   return { repo, client, path, title, description };
 }
 export async function generateMetadata(props: Props) {

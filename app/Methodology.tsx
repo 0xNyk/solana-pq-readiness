@@ -76,8 +76,8 @@ export default function Methodology({
           <p>
             Each source check contributes 14 points for a pass, 7 for partial
             evidence and 0 for a failure. The highest stable version tested must
-            pass every valid V2 fixture to earn 30 runtime points. SDKs and
-            Solflare’s decoder must reproduce the original bytes. Validator
+            pass every valid V2 fixture to earn 30 runtime points. SDK
+            decoders must reproduce the original bytes. Validator
             parsers must read the transaction. Ledger must parse the message
             without blind signing. Partial results and missing tests earn no
             runtime points. If the build reads none of the fixtures, the overall

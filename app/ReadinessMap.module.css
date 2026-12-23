@@ -40,6 +40,7 @@
 }
 .map [data-state="MINIMAL"],
 .map [data-state="UNTESTED"],
+.map [data-state="NO_READER"],
 .map [data-state="UNOBSERVED"] {
   --tone: var(--muted);
 }

@@ -16,7 +16,8 @@ const pqLayers = {
 const labels: Record<string, string> = {
   PASSED: "Passed",
   FAILED: "Failed",
-  UNTESTED: "Unscored",
+  UNTESTED: "Not tested",
+  NO_READER: "No reader",
   BROAD: "Broad",
   MODERATE: "Moderate",
   LIMITED: "Limited",
@@ -50,7 +51,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
     ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
     : ["BROAD", "MODERATE", "LIMITED", "MINIMAL"];
   const legend = runtime
-    ? ["PASSED", "PARTIAL", "FAILED", "UNTESTED"]
+    ? ["PASSED", "FAILED", "UNTESTED", "NO_READER"]
     : overall
       ? grades
       : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];

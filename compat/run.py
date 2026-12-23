@@ -61,10 +61,15 @@ PROBES = [
     # Projects tested through their own reader. See projects.json.
     ("apps", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
     ("helius", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    # Functions that take their bytes from a server or a wallet, run against a local stand-in.
+    ("callers", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
     ("views", ["cargo", "run", "--quiet", "--locked"]),
     ("edgenet", ["cargo", "run", "--quiet", "--locked"]),
     ("kora", ["cargo", "run", "--quiet", "--locked"]),
     ("surfpool", ["cargo", "run", "--quiet", "--locked"]),
+    ("shredstream", ["cargo", "run", "--quiet", "--locked"]),
+    ("carbon", ["cargo", "run", "--quiet", "--locked"]),
+    ("chainlink", ["go", "run", "-mod=readonly", "."]),
     ("jet", ["cargo", "run", "--quiet", "--locked"]),
     ("keystone", ["python3", "probe.py"]),
     (

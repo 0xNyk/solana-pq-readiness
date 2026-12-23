@@ -221,15 +221,21 @@ export default function SdkTests() {
         </p>
         <Table label="Project support by transaction format" rows={projects} />
         <p className="replay-footnote">
-          Each test calls a public function the project uses to decode raw
-          transaction bytes. Projects that decode only inside a server, a
-          network request or a wallet session are not listed. Surfpool refused
-          V2 on size before decoding it. Validators use the exact parser version
-          in their lockfile. apfitzge/agave is the Edgenet reference branch,
-          which patches that parser to read V2. Validators, Explorer and
-          Keystone only read. For Explorer we joined the decoded parts again and
-          compared the bytes. Keystone signs messages, so it received them
-          without signatures.
+          Each test runs the code a project uses to decode raw transaction
+          bytes. For services that need a full deployment, such as ShredStream,
+          Chainlink and Carbon, we make the same decode call with the library
+          version they lock. Where the code takes its bytes from a server or a wallet, a
+          local stand-in supplied them. Some functions decode without returning
+          the transaction, so they show “read only” and could not earn a pass.
+          Solana Pay decoded the controls and then stopped at a signature check
+          that rejects the key this release gives it. BitGo’s function refuses
+          v0, so legacy is its only control. Surfpool refused V2
+          on size before decoding it. Validators use the exact parser version in
+          their lockfile. apfitzge/agave is the Edgenet reference branch, which
+          patches that parser to read V2. Validators, Explorer and Keystone only
+          read. For Explorer we joined the decoded parts again and compared the
+          bytes. Keystone signs messages, so it received them without
+          signatures.
         </p>
       </div>
       <p className="replay-footnote">
@@ -238,7 +244,7 @@ export default function SdkTests() {
         returns them unchanged. Neither test signs or sends transactions.
       </p>
       <p id="pay-control" className="replay-footnote">
-        Solana Pay {results.merchants[0].version} · unscored. We supplied signed
+        Solana Pay {results.merchants[0].version}. We supplied signed
         transactions through a local merchant response. The SDK could not decode{" "}
         {
           results.merchants.filter(
@@ -246,8 +252,8 @@ export default function SdkTests() {
           ).length
         }{" "}
         of {v2.length} V2 transactions. Legacy, v0 and v1 reached signature
-        verification, where the library required an extractable public key. The
-        failed controls prevent a V2 score.
+        verification, where the library required an extractable public key. That
+        shows its decoder ran, so the V2 result counts.
       </p>
       <WireBoundaries />
     </section>

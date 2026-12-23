@@ -6,6 +6,7 @@ const {
   avg_score: average,
   total_repos: total,
 } = snapshot;
+const noReader = snapshot.repos.filter((r) => "no_reader" in r).length;
 function counts(stat: typeof s.off_curve) {
   return stat.fail_count + " failed · " + stat.partial_count + " partial";
 }
@@ -41,8 +42,10 @@ const metrics = [
       " V2 passed · " +
       snapshot.runtime_counts.FAILED +
       " failed · " +
-      snapshot.runtime_counts.UNTESTED +
-      " unscored" +
+      noReader +
+      " no reader · " +
+      (snapshot.runtime_counts.UNTESTED - noReader) +
+      " not tested" +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
         : ""),

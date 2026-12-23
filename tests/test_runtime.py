@@ -89,6 +89,48 @@ class ParserScoreTests(unittest.TestCase):
             (runtime.COMPAT / "jet/Cargo.toml").read_text(),
         )
 
+    def test_a_reader_that_returns_nothing_can_fail_but_never_pass(self):
+        rows = self.results["projects"]
+        formats = {w["transaction"]: w["format"] for w in self.wires}
+        velocity = [r for r in rows if r["project"] == "velocity-exchange/protocol-v2"]
+        self.assertEqual(
+            {r["result"] for r in velocity if formats[r["transaction"]] in ("legacy", "v0")},
+            {"read only"},
+        )
+        changed = [
+            dict(r, result="read only") if r in velocity and formats[r["transaction"]] == "v2" else r
+            for r in rows
+        ]
+        evidence = runtime.collect_projects(
+            {**self.results, "projects": changed}, self.wires
+        )["velocity-exchange/protocol-v2"]
+        self.assertEqual((evidence["passed"], evidence["unreadable"]), (0, 0))
+
+    def test_untested_reasons_hold_for_one_commit_and_replace_no_result(self):
+        for repo, why in runtime.UNSCORED.items():
+            self.assertNotIn(repo, runtime.PROJECTS)
+            self.assertNotIn(repo, runtime.NO_READER)
+            self.assertEqual(
+                runtime.runtime_fields(repo, why["commit"]),
+                {"runtime_status": "UNTESTED", "untested_reason": why["reason"]},
+            )
+            self.assertEqual(
+                runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
+            )
+
+    def test_repositories_without_a_reader_keep_the_untested_score(self):
+        tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)
+        self.assertFalse(tested & {r.lower() for r in runtime.NO_READER})
+        for repo, commit in runtime.NO_READER.items():
+            self.assertRegex(commit, r"^[0-9a-f]{40}$")
+            self.assertEqual(
+                runtime.runtime_fields(repo),
+                {"runtime_status": "UNTESTED", "no_reader": {"commit": commit}},
+            )
+            self.assertEqual(
+                runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
+            )
+
     def test_editing_a_pin_without_retesting_is_rejected(self):
         changed = deepcopy(runtime.PROJECTS)
         changed["anza-xyz/agave"]["lock"] = ["other"]
@@ -228,7 +270,8 @@ class ParserScoreTests(unittest.TestCase):
         self.assertEqual(measured, set(runtime.measurements()))
         self.assertEqual(
             measured,
-            set(runtime.PACKAGES) | {repo.lower() for repo in runtime.PROJECTS},
+            (set(runtime.PACKAGES) | {repo.lower() for repo in runtime.PROJECTS})
+            - {repo.lower() for repo in runtime.UNSCORED},
         )
         self.assertEqual(
             runtime.runtime_fields("example/not-in-compat")["runtime_status"],
@@ -354,7 +397,7 @@ class ParserScoreTests(unittest.TestCase):
         )
 
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
-        row = next(r for r in rows if r["repo"] == "solflare-wallet/solflare-sdk")
+        row = next(r for r in rows if r["repo"] == "solana-foundation/kora")
         for passed, status, score in [(4, "PASSED", 100), (3, "PARTIAL", 70)]:
             probe = dict(row["runtime_evidence"], passed=passed, unreadable=0)
             probe["outcomes"] = [
@@ -466,7 +509,7 @@ class ParserScoreTests(unittest.TestCase):
 
     def test_snapshot_rejects_missing_evidence_and_uncapped_total(self):
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
-        r = next(r for r in rows if r["repo"] == "solflare-wallet/solflare-sdk")
+        r = next(r for r in rows if r["repo"] == "solana-foundation/kora")
         self.assertEqual((r["source_score"], r["score"]), (100, 40))
         r["score"], r["grade"] = 100, "BROAD"
         with self.assertRaisesRegex(RuntimeError, "Lean rejected"):

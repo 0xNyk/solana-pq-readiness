@@ -2,6 +2,30 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Ten more V2 tests and a reason for every untested project on December 23
+
+We tested ten projects that decode transactions received from a server, a wallet or a caller. A local stand-in supplied the saved transactions, and none were broadcast. None of the ten read V2.
+
+| Project | Code tested | Score |
+| --- | --- | --- |
+| ShredStream proxy | `bincode` decode of block entries | 63 → 40 |
+| Marinade SDK | `getRefNativeStakeSOLTx` | 56 → 40 |
+| Solana Pay | `fetchTransaction` | 49 → 40 |
+| Carbon | `wincode` decode in its Jetstreamer data source | 49 → 40 |
+| BitGo, Helium, Chainlink, Hyperlane, Velocity, marginfi | See `compat/projects.json` | Unchanged, already below 40 |
+
+Solflare moves from 40 to 70. Its earlier test returned V2 bytes from a wallet that had been asked to sign another transaction, which no real wallet does. Solflare keeps its source points and is now untested.
+
+Of 116 repositories, 41 have a V2 result. The index average moved from 49.6 to 49.3. No source result or scanned commit changed.
+
+Velocity is tested through `@drift-labs/sdk` 2.156.0, because the scanned 2.163.0-beta.1 is not on npm. Both decode with `VersionedTransaction.deserialize`. ShredStream, Chainlink and Carbon are tested with the library version they lock and the same decode call, without the service around it. The marginfi result covers its web app’s bundle endpoint.
+
+This replaces the earlier rule that left such projects out. Solana Pay now counts because its decoder reads the controls. It then stops at signature verification, because this release imports the public key as non-extractable and Kit refuses such keys.
+
+We leave out functions that would never receive V2. That covers helpers for one version, private methods, requests that cap the transaction version, and wallet SDKs that only decode their caller’s own signed transaction.
+
+In 53 other repositories we found no shipped code that decodes a raw transaction. Tests and example files do not count. Most are on-chain programs, their clients or tools that only build transactions. [compat/no-reader.json](compat/no-reader.json) lists them. The remaining 22 are untested, and [compat/untested.json](compat/untested.json) gives the reason for each. Both files name the commit we read, and a claim lapses when we scan a newer one. A search can miss code, so please report a mistake.
+
 ## V2 tests for 18 more projects on December 23
 
 We tested 18 more projects through the function each one uses to decode raw transaction bytes. They are eight Agave-based validators, x402, Streamflow, Trezor, Helius SDK, Kora, Surfpool, Yellowstone Jet, OKX, Keystone and Solana Explorer. All 18 read the legacy and v0 controls. Of 116 repositories, 32 now have a V2 result.

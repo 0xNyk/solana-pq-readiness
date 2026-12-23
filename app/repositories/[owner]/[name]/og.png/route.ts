@@ -1,4 +1,4 @@
-import { runtimeLabels } from "../../../../../lib/audit";
+import { runtimeLabels, runtimeState } from "../../../../../lib/audit";
 import { shareCard, auditLabel } from "../../../../../lib/share";
 import { findReport, reportParams } from "../../../../../lib/reports";
 export const dynamic = "force-static";
@@ -13,7 +13,7 @@ export async function GET(
   const repo = findReport(await context.params);
   return shareCard(repo.name, auditLabel, [
     [repo.score + "/100", "Readiness score"],
-    [runtimeLabels[repo.runtime_status], "Runtime evidence"],
+    [runtimeLabels[runtimeState(repo)], "Runtime evidence"],
     [repo.short_sha, "Commit"],
   ]);
 }
