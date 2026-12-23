@@ -8,19 +8,32 @@ html {
   }
 }
 :root {
-  --ui-font: "Geist Variable", system-ui, sans-serif;
-  --canvas: #070a0d;
-  --panel: #0e1319;
-  --link: #96c9ff;
+  --ui-font: "Inter Variable", system-ui, sans-serif;
+  --mono-font: "JetBrains Mono Variable", ui-monospace, monospace;
+  --canvas: #09090b;
+  --panel: #111114;
+  --raised: #1c1c21;
+  --line: #1c1c21;
+  --control: #35353d;
+  --lattice: #52525b;
+  --ink: #fafafa;
+  --soft: #d4d4d8;
+  --muted: #a1a1aa;
+  --link: var(--ink);
+  /* Status only. Never use these for decoration. */
+  --mint: #34d399;
+  --gold: #d9a05b;
+  --orange: #dd8563;
+  --red: #e06c75;
 }
 html:has(.long-report) {
   scroll-padding-top: calc(var(--header-height) + 70px);
 }
 :focus-visible {
-  outline: 2px solid #66efbf;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 ::selection {
-  background: #a6e9d8;
-  color: #071214;
+  background: var(--ink);
+  color: var(--canvas);
 }

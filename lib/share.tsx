@@ -1,8 +1,45 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import Mark from "../app/Mark";
 import { origin } from "./site";
 import { audit } from "./reports";
 
-const mint = "#66efbf";
+const font = (path: string) =>
+  readFileSync(join(process.cwd(), "node_modules/@fontsource", path));
+const fonts = [
+  {
+    name: "Inter",
+    weight: 400 as const,
+    data: font("inter/files/inter-latin-400-normal.woff"),
+  },
+  {
+    name: "Inter",
+    weight: 600 as const,
+    data: font("inter/files/inter-latin-600-normal.woff"),
+  },
+  {
+    name: "JetBrains Mono",
+    weight: 400 as const,
+    data: font("jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff"),
+  },
+];
+
+const focal = { x: 984, y: 256 };
+const nodes = Array.from({ length: 19 * 17 }, (_, i) => ({
+  x: focal.x + ((i % 19) - 12) * 30,
+  y: focal.y + (Math.floor(i / 19) - 8) * 30,
+}));
+const rays = Array.from({ length: 20 }, (_, i) => {
+  const angle = (i * Math.PI) / 10;
+  const length = i % 5 === 0 ? 235 : i % 2 ? 195 : 135;
+  return {
+    x: focal.x + Math.cos(angle) * length,
+    y: focal.y + Math.sin(angle) * length,
+    axis: i % 5 === 0,
+  };
+});
+
 export function shareCard(
   title: string,
   label: string,
@@ -12,73 +49,119 @@ export function shareCard(
     <div
       style={{
         display: "flex",
-        flexDirection: "column",
-        background: "linear-gradient(125deg,#07090b 57%,#12362c)",
-        color: "#f6f6f6",
+        background: "#09090b",
+        color: "#fafafa",
         width: "100%",
         height: "100%",
-        padding: "60px 72px",
-        justifyContent: "space-between",
+        padding: 20,
+        fontFamily: "Inter",
       }}
     >
+      <svg
+        width="1200"
+        height="630"
+        viewBox="0 0 1200 630"
+        style={{ position: "absolute", top: 0, left: 0 }}
+      >
+        {nodes.map(({ x, y }) => (
+          <circle
+            key={x + "," + y}
+            cx={x}
+            cy={y}
+            r="1.2"
+            fill="#71717a"
+            opacity={Math.max(
+              0.12,
+              0.9 - Math.hypot(x - focal.x, y - focal.y) / 400,
+            )}
+          />
+        ))}
+        {rays.map(({ x, y, axis }) => (
+          <line
+            key={x + "," + y}
+            x1={focal.x}
+            y1={focal.y}
+            x2={x}
+            y2={y}
+            stroke={axis ? "#71717a" : "#35353d"}
+            strokeWidth="1"
+          />
+        ))}
+        <circle cx={focal.x} cy={focal.y} r="5" fill="#fafafa" />
+      </svg>
       <div
         style={{
           display: "flex",
-          alignItems: "center",
-          fontSize: 28,
-          color: mint,
+          flexDirection: "column",
+          justifyContent: "space-between",
+          flex: 1,
+          border: "1px solid #1c1c21",
+          borderRadius: 8,
+          padding: "34px 47px",
         }}
       >
-        <svg width="48" height="42" viewBox="0 0 30 26" fill={mint}>
-          <path d="M5 1h25l-5 5H0zM0 10h25l5 5H5zM5 19h25l-5 5H0z" />
-        </svg>
-        <span style={{ marginLeft: 16 }}>Solana PQ Readiness Index</span>
-        <span style={{ marginLeft: "auto", color: "#c1d0cc" }}>
-          {new URL(origin).host}
-        </span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <span style={{ color: "#c1d0cc", fontSize: 30, marginBottom: 12 }}>
-          {label}
-        </span>
-        <span
+        <div
           style={{
-            fontWeight: 700,
-            fontSize: 76,
-            lineHeight: 1.04,
-            letterSpacing: "-3px",
+            display: "flex",
+            alignItems: "center",
+            fontSize: 28,
+            fontWeight: 600,
+            letterSpacing: "-0.6px",
           }}
         >
-          {title}
-        </span>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          borderTop: "2px solid #34463e",
-          paddingTop: 28,
-        }}
-      >
-        {metrics.map(([value, caption]) => (
-          <div
-            key={caption}
+          <Mark size={44} />
+          <span style={{ marginLeft: 14 }}>{new URL(origin).host}</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
+          <span
             style={{
-              display: "flex",
-              flexDirection: "column",
-              width: "33.33%",
+              fontFamily: "JetBrains Mono",
+              color: "#a1a1aa",
+              fontSize: 20,
+              marginBottom: 18,
             }}
           >
-            <span style={{ fontSize: 44, fontWeight: 700, color: mint }}>
-              {value}
-            </span>
-            <span style={{ fontSize: 24, marginTop: 4, color: "#c1d0cc" }}>
-              {caption}
-            </span>
-          </div>
-        ))}
+            {label}
+          </span>
+          <span
+            style={{
+              fontWeight: 600,
+              fontSize: title.length > 40 ? 52 : 62,
+              lineHeight: 1.06,
+              letterSpacing: "-2.2px",
+            }}
+          >
+            {title}
+          </span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            borderTop: "1px solid #35353d",
+            paddingTop: 24,
+          }}
+        >
+          {metrics.map(([value, caption]) => (
+            <div
+              key={caption}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                width: "33.33%",
+              }}
+            >
+              <span style={{ fontFamily: "JetBrains Mono", fontSize: 36 }}>
+                {value}
+              </span>
+              <span style={{ fontSize: 22, marginTop: 4, color: "#a1a1aa" }}>
+                {caption}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>,
-    { width: 1200, height: 630 },
+    { width: 1200, height: 630, fonts },
   );
 }
 

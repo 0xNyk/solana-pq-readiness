@@ -19,7 +19,7 @@ const { repos, edgenet_version: version, audit_date: date } = snapshot;
 const title = "Solana Post-Quantum Readiness Index | ML-DSA-44 & TxV2";
 const description = `Compare ${repos.length} Solana repositories on five post-quantum checks. See ML-DSA-44 and TxV2 signals found in source code, with evidence and suggested fixes for Edgenet ${version}.`;
 export const metadata = pageMetadata("/", title, description);
-export const viewport = { themeColor: "#030303" };
+export const viewport = { themeColor: "#09090b" };
 const rows = repos.map((repo) => summarize(repo));
 function Intro() {
   return (

@@ -224,12 +224,12 @@ export default function SdkTests() {
           Each test calls a public function the project uses to decode raw
           transaction bytes. Projects that decode only inside a server, a
           network request or a wallet session are not listed. Surfpool refused
-          V2 on size before decoding it. Validators use the exact parser version in their
-          lockfile. apfitzge/agave is the Edgenet reference branch, which
-          patches that parser to read V2. Validators, Explorer and Keystone only
-          read. For Explorer we joined the decoded parts again and compared the
-          bytes. Keystone signs messages, so it received them without
-          signatures.
+          V2 on size before decoding it. Validators use the exact parser version
+          in their lockfile. apfitzge/agave is the Edgenet reference branch,
+          which patches that parser to read V2. Validators, Explorer and
+          Keystone only read. For Explorer we joined the decoded parts again and
+          compared the bytes. Keystone signs messages, so it received them
+          without signatures.
         </p>
       </div>
       <p className="replay-footnote">

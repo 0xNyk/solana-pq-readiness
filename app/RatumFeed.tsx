@@ -242,7 +242,7 @@ export default function RatumFeed() {
           id: "P5",
           label: "PQC-Native",
           count: s.pqcCounts.p5,
-          color: "#69b7ff",
+          color: "var(--soft)",
         },
       ]
     : [];

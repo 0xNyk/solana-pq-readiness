@@ -4,6 +4,7 @@ import { reportPages, type ReportPath } from "../lib/sections";
 import { source, siteName } from "../lib/site";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
+import Mark from "./Mark";
 import SectionMenu from "./SectionMenu";
 import styles from "./SiteHeader.module.css";
 
@@ -83,17 +84,13 @@ export default function SiteHeader({
         Skip to content
       </a>
       <div className={styles.inner}>
-        <a className={styles.brand} href="/" aria-label={siteName}>
-          <svg
-            width="28"
-            height="25"
-            viewBox="0 0 30 26"
-            fill="#66efbf"
-            aria-hidden="true"
-          >
-            <path d="M5 1h25l-5 5H0zM0 10h25l5 5H5zM5 19h25l-5 5H0z" />
-          </svg>
-          <span>Solana PQ</span>
+        <a
+          className={styles.brand}
+          href="/"
+          aria-label={"solpq.xyz, " + siteName}
+        >
+          <Mark size={30} />
+          <span>solpq.xyz</span>
         </a>
         <nav className={styles.indexes} aria-label="Readiness indexes">
           <a href="/" aria-current={page === "pq" ? "page" : undefined}>
