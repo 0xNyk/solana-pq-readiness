@@ -470,6 +470,46 @@ fn log() { println!("old 1232-byte cap"); }
                 result = self.score_fixture({**v2, path: original})
                 self.assertEqual(result["checks"]["wire_limit"]["points"], 10)
 
+    JS_CASES = """
+                switch (version) {
+                    case 'legacy':
+                    case 0:
+                        return LEGACY_TRANSACTION_SIZE_LIMIT;
+                    case 1:
+                        return V1_TRANSACTION_SIZE_LIMIT;
+                    default:
+                        throw new SolanaError(NOT_SUPPORTED, { unsupportedVersion: version satisfies never });
+                }
+            }
+    """
+    JS_SWITCH = {
+        **JS_LIMITS,
+        "client/src/transaction-size.ts": """
+            import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from './transaction-size-limits';
+            export function getTransactionSizeLimit(transaction: Transaction): number {
+                const version = getTransactionVersionDecoder().decode(transaction.messageBytes);
+        """ + JS_CASES + "const sizeLimit = getTransactionSizeLimit(transaction);",
+        "client/src/transaction-message-size.ts": """
+            import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from './transaction-size-limits';
+            export function getTransactionMessageSizeLimit(transactionMessage: TransactionMessage): number {
+                const { version } = transactionMessage;
+        """ + JS_CASES,
+    }
+
+    def test_js_switch_statement_scores_like_the_older_selector(self):
+        check = self.score_fixture(self.JS_SWITCH)["checks"]["wire_limit"]
+        self.assertEqual(check["points"], 10)
+        self.assertIn("return V1_TRANSACTION_SIZE_LIMIT", check["evidence"][0]["snippet"])
+        v2 = {path: source.replace("4096", "8192").replace("case 1:", "case 1: case 2:")
+              for path, source in self.JS_SWITCH.items()}
+        self.assertEqual(self.score_fixture(v2)["checks"]["wire_limit"]["points"], 20)
+        for path, original in self.JS_SWITCH.items():
+            with self.subTest(path=path):
+                self.assertEqual(self.score_fixture({**v2, path: original})["checks"]["wire_limit"]["points"], 10)
+        path = "client/src/transaction-size.ts"
+        unsafe = self.JS_SWITCH[path].replace("throw new SolanaError(NOT_SUPPORTED, { unsupportedVersion: version satisfies never });", "return LEGACY_TRANSACTION_SIZE_LIMIT;")
+        self.assertEqual(self.score_fixture({**self.JS_SWITCH, path: unsafe})["checks"]["wire_limit"]["points"], 0)
+
     def test_js_legacy_limit_requires_real_same_package_dispatch(self):
         path = "client/src/transaction-size.ts"
         for source in (
