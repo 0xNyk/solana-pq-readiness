@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import pq from "../data/scoreboard.json";
+import projects from "../compat/projects.json";
 import con from "../data/constellation.json";
 import { reportPath } from "../lib/site";
 import { reportPages } from "../lib/sections";
@@ -156,4 +157,34 @@ test("the Kit report separates the scored release from preview builds", async ({
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(375);
+});
+
+test("project tests list every result and link from the report", async ({
+  page,
+}) => {
+  await page.goto("/transactions/");
+  const section = page.locator("#project-tests");
+  const manifest = Object.keys(projects);
+  await expect(section.locator("tbody tr")).toHaveCount(manifest.length);
+  const passing = pq.repos
+    .filter((r) => manifest.includes(r.repo) && r.runtime_status === "PASSED")
+    .map((r) => r.repo);
+  expect(passing.length).toBeGreaterThan(0);
+  await expect(section).toContainText(
+    `${passing.length} of ${manifest.length} read every V2 transaction`,
+  );
+  for (const repo of passing)
+    await expect(
+      section
+        .getByRole("row")
+        .filter({ has: page.getByText(repo, { exact: true }) })
+        .getByRole("cell")
+        .nth(1),
+    ).toHaveText("Works");
+  await page.goto("/repositories/solana-foundation/explorer/");
+  const proof = page.locator(".runtime-summary");
+  await expect(proof).toContainText("decodeWireTransaction");
+  await expect(
+    proof.getByRole("link", { name: "See compatibility tests" }),
+  ).toHaveAttribute("href", "/transactions/#project-tests");
 });

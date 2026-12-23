@@ -1,0 +1,186 @@
+{
+  "anza-xyz/agave": {
+    "package": "agave-transaction-view",
+    "version": "10.1.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+    ]
+  },
+  "jito-foundation/jito-solana": {
+    "package": "agave-transaction-view",
+    "version": "10.1.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+    ]
+  },
+  "harmonic/salsa": {
+    "package": "agave-transaction-view",
+    "version": "10.1.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+    ]
+  },
+  "firedancer-io/agave": {
+    "package": "agave-transaction-view",
+    "version": "10.1.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"22fa8b40a3761cd849cfe800c59f6413cbb22dcaf506bf3495f6f67acd3a125f\"\n"
+    ]
+  },
+  "rakurai-io/rakurai-validator": {
+    "package": "agave-transaction-view",
+    "version": "10.1.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\n"
+    ],
+    "objects": {
+      "solana-sdk": "66b1d6be952f60cab04b97f46e3fe3c8793d7699"
+    }
+  },
+  "anza-xyz/agave-block-production": {
+    "package": "agave-transaction-view",
+    "version": "7.0.0",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"7.0.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"1b8c52171e8afbe9c1f32996b71fa12fed24cf4c061651198f2d861886405a76\"\n"
+    ]
+  },
+  "paladin-bladesmith/paladin-solana": {
+    "package": "agave-transaction-view",
+    "version": "3.1.4",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"3.1.4\"\n"
+    ],
+    "objects": {
+      "transaction-view/src": "48ce60d8e4a5dab567201583c39d7e7ba5198376"
+    }
+  },
+  "apfitzge/agave": {
+    "package": "agave-transaction-view",
+    "version": "c166a83a",
+    "entry": "TransactionView::try_new_sanitized",
+    "used_at": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+    "source_built": true,
+    "lock": [
+      "name = \"agave-transaction-view\"\nversion = \"10.1.0\"\nsource = \"git+https://github.com/blueshift-gg/agave-sdk?rev=c166a83aac9916df582248527c81256b0e2aec05#c166a83aac9916df582248527c81256b0e2aec05\"\n"
+    ]
+  },
+  "x402-foundation/x402": {
+    "package": "@x402/svm",
+    "version": "2.35.0",
+    "entry": "decodeTransactionFromPayload",
+    "objects": {
+      "typescript/packages/mechanisms/svm/src/utils.ts": "a07210bba336ff3cc1593e52183d46239191e907",
+      "typescript/packages/mechanisms/svm/package.json": "005c3e4d9fc775b6e6959168c09a59fcb1112a8b"
+    }
+  },
+  "streamflow-finance/js-sdk": {
+    "package": "@streamflow/common",
+    "version": "13.5.0",
+    "entry": "deserializeRawTransaction",
+    "objects": {
+      "packages/common/solana/lib/deserialize-raw-transaction.ts": "51e8f29aef1a0355bad6a2629ce6526f31360417",
+      "packages/common/package.json": "588ab083d918b16bc8273a515c866754201e3410"
+    }
+  },
+  "trezor/trezor-suite": {
+    "package": "@trezor/network-solana",
+    "version": "10.0.1",
+    "entry": "createTransactionShimFromHex",
+    "objects": {
+      "networks/solana/network-solana/src/runtime/shim.ts": "d4d58d85aec96803721c23c824d6231deb855607",
+      "networks/solana/network-solana/package.json": "2ed40ecf2c776a1b17c7afdfa5e6d9eb0edccb74"
+    }
+  },
+  "helius-labs/helius-sdk": {
+    "package": "helius-sdk",
+    "version": "5.0.0",
+    "entry": "decodePreconfFrame",
+    "objects": {
+      "src/websockets/preconfWs.ts": "140682f567ca58c6f2ae375b56bcd0b1f1e1a9ab",
+      "package.json": "3f40e82147e19ba859621991e8f8263360ab4d72"
+    }
+  },
+  "solana-foundation/kora": {
+    "package": "kora-lib",
+    "version": "3.1.0",
+    "entry": "TransactionUtil::decode_b64_transaction",
+    "objects": {
+      "crates/lib/src/transaction/transaction.rs": "680ea905087229957eb31866c9821ea1dcb82676"
+    },
+    "lock": [
+      "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+      "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+    ]
+  },
+  "solana-foundation/surfpool": {
+    "package": "surfpool-core",
+    "version": "1.11.0",
+    "entry": "decode_and_deserialize",
+    "objects": {
+      "crates/core/src/rpc/utils.rs": "fd25bd16ae5c87976b5238aa76a7536266852232"
+    },
+    "lock": [
+      "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+      "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+    ]
+  },
+  "solana-foundation/explorer": {
+    "package": "Solana Explorer parsers",
+    "version": "b60cf5c0",
+    "entry": "decodeWireTransaction",
+    "source_built": true,
+    "commit": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
+    "objects": {
+      "packages/parsers/src/transaction": "3b65e1da1a1152fc0f7130260405b9949014e46f",
+      "packages/parsers/package.json": "83d6dd94b97db43443e0ffec03d0115bec5e91da"
+    }
+  },
+  "okx/js-wallet-sdk": {
+    "package": "@okxweb3/coin-solana",
+    "version": "2.4.12",
+    "entry": "web3.VersionedTransaction.deserialize",
+    "source_built": true,
+    "commit": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+    "objects": {
+      "bu-packages/coin-solana/src/lib": "b635a330f91a8bb2c6f27a8a89cc4b2cd3c36c69"
+    }
+  },
+  "KeystoneHQ/keystone3-firmware": {
+    "package": "Keystone Solana app",
+    "version": "1df3d22d",
+    "entry": "message::Message::read_exact",
+    "source_built": true,
+    "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+    "objects": {
+      "rust/apps/solana/src": "6f17de86f0c8204370e774397ecc394861fd968e"
+    }
+  },
+  "rpcpool/yellowstone-jet": {
+    "package": "yellowstone-jet",
+    "version": "4773928c",
+    "entry": "solana::decode_and_deserialize",
+    "source_built": true,
+    "commit": "4773928cda91885ffd4179b8276f96c25ffdd1f8",
+    "lock": [
+      "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+      "name = \"solana-message\"\nversion = \"4.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"ef4b58f6d685adebefc945f28cf051cf3c11e295233e6dd3adfc0a71c3c6fb76\"\n"
+    ],
+    "objects": {
+      "apps/jet/src/solana.rs": "92d763f6fbaeaab40b1d3cd0ac4a1a38ea3dd7c4"
+    }
+  }
+}

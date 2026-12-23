@@ -25,7 +25,10 @@ const languages: Record<string, string> = {
 };
 // These read transactions too, but apps do not build on them.
 const notSdks = [...Object.keys(validatorParsers), "Ledger Solana app"];
-type Test = (typeof results.tests)[number];
+type Test = Pick<
+  (typeof results.tests)[number],
+  "transaction" | "result" | "error"
+>;
 const required = new Map<string, string[]>(
   formats.map(({ key }) => [
     key,
@@ -55,6 +58,18 @@ const all = [
     tests.filter((t) => formatOf.get(t.transaction) === key),
   ),
 }));
+const projects = [
+  ...Map.groupBy(results.projects, (t) => t.project).entries(),
+].map(([project, tests]) => ({
+  sdk: project,
+  version: tests[0].version,
+  language: tests[0].sdk,
+  experimental: false,
+  cells: formats.map(({ key }) =>
+    tests.filter((t) => formatOf.get(t.transaction) === key),
+  ),
+}));
+const readers = projects.filter((p) => passes(p.cells[0]));
 const sdks = all.filter((s) => !notSdks.includes(s.sdk));
 const others = all.filter((s) => notSdks.includes(s.sdk));
 export const released = sdks
@@ -194,6 +209,27 @@ export default function SdkTests() {
           Ledger app reads the format but cannot show every instruction in this
           transaction. It refuses to sign unless blind signing is on, and that
           is off by default.
+        </p>
+      </div>
+      <div className="replay-block" id="project-tests">
+        <div className="replay-block-head">
+          <h3>Projects tested through their own reader</h3>
+        </div>
+        <p className="sim-sub">
+          {readers.length} of {projects.length} read every V2 transaction:{" "}
+          {readers.map((p) => p.sdk).join(" and ")}.
+        </p>
+        <Table label="Project support by transaction format" rows={projects} />
+        <p className="replay-footnote">
+          Each test calls a public function the project uses to decode raw
+          transaction bytes. Projects that decode only inside a server, a
+          network request or a wallet session are not listed. Surfpool refused
+          V2 on size before decoding it. Validators use the exact parser version in their
+          lockfile. apfitzge/agave is the Edgenet reference branch, which
+          patches that parser to read V2. Validators, Explorer and Keystone only
+          read. For Explorer we joined the decoded parts again and compared the
+          bytes. Keystone signs messages, so it received them without
+          signatures.
         </p>
       </div>
       <p className="replay-footnote">

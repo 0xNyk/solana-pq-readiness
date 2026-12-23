@@ -2,6 +2,7 @@
 
 import json
 import re
+import subprocess
 from base64 import b64decode
 from datetime import datetime
 from functools import cache
@@ -27,6 +28,8 @@ PACKAGES = {
 }
 
 
+# Projects tested through their own transaction reader. Several can share one parser package.
+PROJECTS = json.loads((COMPAT / "projects.json").read_text())
 SUITE = json.loads((COMPAT / "runtime-suite.json").read_text())
 STABLE = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
 
@@ -196,6 +199,101 @@ def collect(results, wires):
     return evidence
 
 
+def manifest():
+    """Digest of the pins that saved project results were measured with."""
+    return sha256(json.dumps(PROJECTS, sort_keys=True).encode()).hexdigest()
+
+
+def collect_projects(results, wires):
+    """Score each project's own reader. Call after collect() has validated the fixtures."""
+    formats = {w["transaction"]: w["format"] for w in wires}
+    fixtures = sorted(
+        (w for w in wires if w["format"] == "v2"), key=lambda w: w["bytes"]
+    )
+    if results["manifest"] != manifest():
+        raise ValueError("compat/projects.json changed. Rerun compat/run.py")
+    observed = {repo: {} for repo in PROJECTS}
+    for row in results["projects"]:
+        repo, key = row["project"], row["transaction"]
+        project = PROJECTS.get(repo)
+        if not project or (row["sdk"], row["version"]) != (
+            project["package"],
+            project["version"],
+        ):
+            raise ValueError(f"{repo}: build differs from projects.json")
+        if key not in formats or key in observed[repo]:
+            raise ValueError(f"{repo}: unknown or duplicate fixture")
+        if row["result"] not in {"ok", "cannot read", "read only", "different bytes"}:
+            raise ValueError(f"{repo}: unknown result {row['result']}")
+        if row["result"] == "ok" and row["error"]:
+            raise ValueError(f"{repo}: passing outcome has an error")
+        if formats[key] in ("legacy", "v0") and row["result"] != "ok":
+            raise ValueError(f"{repo}: failed format control")
+        observed[repo][key] = row["result"]
+    evidence = {}
+    for repo, outcomes in observed.items():
+        if outcomes.keys() != formats.keys():
+            raise ValueError(f"{repo}: missing outcomes")
+        if repo.lower() in PACKAGES:
+            raise ValueError(f"{repo}: mapped twice")
+        project = PROJECTS[repo]
+        v2 = [outcomes[w["transaction"]] for w in fixtures]
+        evidence[repo.lower()] = {
+            "package": project["package"],
+            "versions": [project["version"]],
+            "version": project["version"],
+            "entry": project["entry"],
+            **({"source_built": True} if project.get("source_built") else {}),
+            "fixtures": len(v2),
+            "passed": v2.count("ok"),
+            "unreadable": v2.count("cannot read"),
+            "tested_at": results["tested_at"],
+            "outcomes": [
+                {
+                    "transaction": w["transaction"],
+                    "bytes": w["bytes"],
+                    "result": outcomes[w["transaction"]],
+                }
+                for w in fixtures
+            ],
+        }
+    return evidence
+
+
+def verify_pins(repo, root):
+    """Refuse a saved result when the scanned commit carries another parser."""
+    project = next((p for r, p in PROJECTS.items() if r.lower() == repo.lower()), {})
+    changed = []
+    if pins := project.get("lock"):
+        entries = (Path(root) / "Cargo.lock").read_text().split("[[package]]\n")
+        for pin in pins:
+            # Other dependencies may lock an older release. A newer one needs a retest.
+            found = {
+                tuple(map(int, re.findall(r"\d+", e.split("\n")[1])[:3])): e
+                for e in entries
+                if e.startswith(pin.split("\n", 1)[0] + "\n")
+            }
+            newest = found[max(found)] if found else ""
+            if not newest.startswith(pin) or newest[len(pin) :].startswith(
+                ("source", "checksum")
+            ):
+                changed.append("Cargo.lock")
+                break
+    for path, expected in project.get("objects", {}).items():
+        actual = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "HEAD:" + path],
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if actual != expected:
+            changed.append(path)
+    if changed:
+        raise ValueError(
+            f"{repo}: {', '.join(changed)} changed since the V2 test. "
+            "Update compat/projects.json and rerun compat/run.py"
+        )
+
+
 def attach_boundaries(evidence, profile):
     """Match offline size tests to exact builds. Never feed these into runtime_points."""
     from compat.run import check_boundaries
@@ -245,13 +343,13 @@ def attach_boundaries(evidence, profile):
 
 @cache
 def measurements():
-    evidence = collect(
-        json.loads((COMPAT / "results.json").read_text()),
-        json.loads((COMPAT / "wires.json").read_text()),
+    results = json.loads((COMPAT / "results.json").read_text())
+    wires = json.loads((COMPAT / "wires.json").read_text())
+    evidence = attach_boundaries(
+        collect(results, wires),
+        json.loads((COMPAT / "boundaries.json").read_text()),
     )
-    return attach_boundaries(
-        evidence, json.loads((COMPAT / "boundaries.json").read_text())
-    )
+    return evidence | collect_projects(results, wires)
 
 
 def runtime_fields(repo):

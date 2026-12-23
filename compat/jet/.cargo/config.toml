@@ -1,0 +1,3 @@
+# Shares most dependencies with Surfpool, so one build folder saves about 2 GB.
+[build]
+target-dir = "../surfpool/target"

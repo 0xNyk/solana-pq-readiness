@@ -1,0 +1,22 @@
+[package]
+name = "pq-compat-keystone"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+app_solana = { path = ".src/rust/apps/solana" }
+keystore = { path = ".src/rust/keystore", features = ["multi_coins"] }
+serde_json = "1"
+base64 = "0.22"
+[profile.dev]
+debug = 0
+incremental = false
+# The firmware workspace's own patches.
+[patch.crates-io]
+f4jumble = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+pczt = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_address = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_encoding = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_keys = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_primitives = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_protocol = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }
+zcash_transparent = { git = "https://github.com/valargroup/librustzcash.git", rev = "a134d69c2f1a63fd845dc3e0b49ed60ce9569caa" }

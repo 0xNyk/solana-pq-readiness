@@ -1,0 +1,10 @@
+[package]
+name = "pq-compat-views"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+view10 = { package = "agave-transaction-view", version = "=10.1.0" }
+view7 = { package = "agave-transaction-view", version = "=7.0.0" }
+view3 = { package = "agave-transaction-view", version = "=3.1.4", features = ["agave-unstable-api"] }
+serde_json = "=1.0.157"
+base64 = "=0.22.1"

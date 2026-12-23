@@ -121,7 +121,8 @@ export function Evidence({
           {repo.runtime_evidence ? (
             <>
               <p>
-                {sourceBuilt.includes(repo.runtime_evidence.package) && (
+                {(repo.runtime_evidence.source_built ||
+                  sourceBuilt.includes(repo.runtime_evidence.package)) && (
                   <>This test used a parser built from pinned source. </>
                 )}
                 On {repo.runtime_evidence.tested_at.slice(0, 10)},{" "}
@@ -134,11 +135,22 @@ export function Evidence({
                     decoder.{" "}
                   </>
                 )}
+                {repo.runtime_evidence.entry && (
+                  <>
+                    The test called{" "}
+                    <code style={{ overflowWrap: "anywhere" }}>
+                      {repo.runtime_evidence.entry}
+                    </code>
+                    .{" "}
+                  </>
+                )}
                 <a
                   href={
-                    repo.runtime_evidence.decoder
-                      ? "/transactions/#code-matrix"
-                      : "/transactions/#sdk-tests"
+                    repo.runtime_evidence.entry
+                      ? "/transactions/#project-tests"
+                      : repo.runtime_evidence.decoder
+                        ? "/transactions/#code-matrix"
+                        : "/transactions/#sdk-tests"
                   }
                 >
                   See compatibility tests

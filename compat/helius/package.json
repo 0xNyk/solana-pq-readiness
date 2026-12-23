@@ -1,0 +1,9 @@
+{
+  "name": "pq-compat-helius",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@solana/kit": "6.10.0",
+    "helius-sdk": "5.0.0"
+  }
+}

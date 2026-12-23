@@ -58,6 +58,15 @@ PROBES = [
         ["sh", "-c", "dotnet restore --locked-mode >&2 && dotnet run --no-restore"],
     ),
     ("c", ["python3", "probe.py"]),
+    # Projects tested through their own reader. See projects.json.
+    ("apps", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    ("helius", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    ("views", ["cargo", "run", "--quiet", "--locked"]),
+    ("edgenet", ["cargo", "run", "--quiet", "--locked"]),
+    ("kora", ["cargo", "run", "--quiet", "--locked"]),
+    ("surfpool", ["cargo", "run", "--quiet", "--locked"]),
+    ("jet", ["cargo", "run", "--quiet", "--locked"]),
+    ("keystone", ["python3", "probe.py"]),
     (
         ".",
         [
@@ -157,7 +166,10 @@ def main():
         with ThreadPoolExecutor() as pool:
             rows = [row for part in pool.map(run, PROBES) for row in part]
     out = {
-        "tests": [r for r in rows if "transaction" in r and "sdk" in r],
+        "tests": [
+            r for r in rows if "transaction" in r and "sdk" in r and "project" not in r
+        ],
+        "projects": [r for r in rows if "project" in r],
         "dependents": [r for r in rows if "requires" in r],
         "limits": [r for r in rows if "outcome" in r],
         "wallets": [r for r in rows if "check" in r],
@@ -173,12 +185,14 @@ def main():
     if not args.boundaries:
         # Validate before either saved report can be replaced.
         sys.path.insert(0, str(HERE.parent))
-        from verification.runtime import collect
+        from verification.runtime import collect, collect_projects, manifest
 
+        digest = {"manifest": manifest()}
         stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
         wires = json.loads((HERE / "wires.json").read_text())
         check_merchants(out["merchants"], wires)
         collect({"tested_at": stamp, **out}, wires)
+        collect_projects({"tested_at": stamp, **digest, **out}, wires)
     if args.check or args.boundaries:
         if json.loads(profile.read_text())["tests"] != boundaries:
             raise SystemExit("12 KiB probes differ from boundaries.json")
@@ -186,14 +200,14 @@ def main():
         if args.boundaries:
             return
         saved = json.loads(path.read_text())
-        if {k: saved.get(k) for k in out} != out:
+        if {k: saved.get(k) for k in [*digest, *out]} != {**digest, **out}:
             raise SystemExit("results differ from results.json")
         print(f"verified {sum(map(len, out.values()))} results")
         return
     profile.write_text(
         json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
     )
-    path.write_text(json.dumps({"tested_at": stamp, **out}, indent=1) + "\n")
+    path.write_text(json.dumps({"tested_at": stamp, **digest, **out}, indent=1) + "\n")
     print(
         f"saved {sum(map(len, out.values()))} results and {len(boundaries)} signed boundary results"
     )

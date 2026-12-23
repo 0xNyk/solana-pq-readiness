@@ -258,7 +258,10 @@ test.describe("readiness dashboard", () => {
 
   test("shows what each SDK did with real transactions", async ({ page }) => {
     await page.goto("/transactions/");
-    const table = page.locator("#sdk-tests");
+    // The project table repeats some of these parsers.
+    const table = page.locator("#sdk-tests table").filter({
+      hasNot: page.getByText("anza-xyz/agave", { exact: true }),
+    });
     for (const { sdk, version } of sdkResults.tests) {
       const tests = sdkResults.tests.filter(
         (t) => t.sdk === sdk && t.version === version,
