@@ -1,1 +1,6 @@
-[]
+[
+  {
+    "repo": "solayer-labs/solayer-cli",
+    "reason": "@solana/web3.js 3.2.1 is out. We tested 1.95.3."
+  }
+]
