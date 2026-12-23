@@ -6,7 +6,7 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 Every repository now answers three questions: does it work with post-quantum V2 transactions, up to 8 KiB, and up to 12 KiB? Only a passed test earns a yes. A “Possible blocker” comes from the source scan and still needs a person to read the code. The answers and their reasons are in `support` in the public feed. They do not change any score.
 
-A workflow now rescans the index every day and opens a pull request when a result changes. Its first run covered 11 repositories with new commits and changed no score. BitGo released 8.23.1 and edited the reader we tested in 8.22.1, so [data/followups.json](data/followups.json) lists it for a new V2 test.
+A workflow now rescans the index every day and opens a pull request when a result changes. Its first run covered 11 repositories with new commits and changed no score. BitGo released 8.23.1 and edited the reader we tested in 8.22.1, so it needs a new V2 test. The workflow keeps that list in [data/followups.json](data/followups.json).
 
 ## Kit’s new size check on December 23
 

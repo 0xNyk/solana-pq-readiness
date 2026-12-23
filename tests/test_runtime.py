@@ -260,7 +260,7 @@ class ParserScoreTests(unittest.TestCase):
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
         measured = set()
         for row in rows:
-            expected = runtime.score_fields(row["repo"], row["checks"])
+            expected = runtime.score_fields(row["repo"], row["checks"], row["head_sha"])
             self.assertEqual({key: row[key] for key in expected}, expected)
             if row["runtime_status"] != "PASSED":
                 self.assertLessEqual(row["score"], 70)
