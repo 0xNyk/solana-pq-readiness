@@ -1,3 +1,5 @@
+import untested from "../compat/untested.json";
+
 export const checks = [
   { key: "off_curve", label: "Off-curve ML-DSA-44 PDA / ATA support" },
   {
@@ -114,7 +116,7 @@ export type Summary = Pick<
   | "runtime_evidence"
   | "grade"
   | "score"
-> & { statuses: string[]; kind: IndexKind };
+> & { statuses: string[]; kind: IndexKind; untested_label?: string };
 export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
   const {
     repo,
@@ -142,6 +144,10 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     source_points,
     runtime_points,
     runtime_status: kind === "pq" ? runtimeState(row) : undefined,
+    untested_label:
+      kind === "pq" && row.untested_reason
+        ? (untested as Record<string, { label: string }>)[row.repo]?.label
+        : undefined,
     runtime_evidence,
     grade,
     score,

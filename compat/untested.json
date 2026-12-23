@@ -1,90 +1,112 @@
 {
- "blockworks-foundation/mango-v4": {
-  "commit": "ee671d24bb4f9386adc2d146f5180d4760838222",
-  "reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves."
- },
- "coinbase/cdp-sdk": {
-  "commit": "91e48a6f775d14d0f45292583829e39b59596c21",
-  "reason": "It reads a signature out of the bytes without decoding the transaction."
- },
- "Ellipsis-Labs/phoenix-sdk": {
-  "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
-  "reason": "An outside crate does the decoding."
- },
- "helius-labs/laserstream-sdk": {
-  "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
-  "reason": "It passes on transactions that the server decoded."
- },
- "jito-foundation/geyser-grpc-plugin": {
-  "commit": "c9a99618303ccbbea32989088fa3b1523b43979b",
-  "reason": "It passes on transactions that the validator decoded."
- },
- "lazor-kit/lazor-kit": {
-  "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
-  "reason": "Its wallet tells apps that it supports only legacy and v0 transactions."
- },
- "Lightprotocol/light-protocol": {
-  "commit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
-  "reason": "Its client asks the RPC server for legacy transactions only."
- },
- "LiteSVM/litesvm": {
-  "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
-  "reason": "Its public Node method takes a decoded transaction."
- },
- "metaplex-foundation/digital-asset-rpc-infrastructure": {
-  "commit": "2474d84bec0c0297ebadca4da6bf6c596950208d",
-  "reason": "Its indexer asks the RPC server for transactions up to v1 only."
- },
- "raydium-io/raydium-sdk-V2": {
-  "commit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
-  "reason": "Its decoder is a helper for v1 transactions."
- },
- "reown-com/appkit": {
-  "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
-  "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
- },
- "rpcpool/yellowstone-grpc": {
-  "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
-  "reason": "It passes on transactions that the validator decoded."
- },
- "smartcontractkit/chainlink-ccip": {
-  "commit": "5b75fb3f62887408ce1be3be35e2b6592e526405",
-  "reason": "It only decodes output from the solana-verify tool during deployment."
- },
- "solana-foundation/anchor": {
-  "commit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
-  "reason": "Its decoder is a helper for v1 transactions."
- },
- "solana-mobile/mobile-wallet-adapter": {
-  "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
-  "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
- },
- "solana-program/programmatic-signer": {
-  "commit": "09b85cfb15144ef1db7db4f968ac05db3137da39",
-  "reason": "It decodes messages for its own v1 payloads."
- },
- "solana-rpc/shipstern": {
-  "commit": "8646ee67f5132172edd02e4427e207f2fa1152d4",
-  "reason": "It passes on transactions that an outside library decoded."
- },
- "solayer-labs/solayer-cli": {
-  "commit": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
-  "reason": "Its command needs a wallet key to run."
- },
- "solflare-wallet/solflare-sdk": {
-  "commit": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
-  "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
- },
- "Squads-Protocol/smart-account-program": {
-  "commit": "339f2e281b068afd6d93cb68930f746f8b0aa192",
-  "reason": "Its SDK asks the RPC server for transactions up to v1 only."
- },
- "switchboard-xyz/solana-sdk": {
-  "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
-  "reason": "The repository no longer opens on GitHub."
- },
- "tkhq/sdk": {
-  "commit": "2b124645504b506d349432277d2c6f2a9dcb49d4",
-  "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
- }
+  "blockworks-foundation/mango-v4": {
+    "commit": "ee671d24bb4f9386adc2d146f5180d4760838222",
+    "reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
+    "label": "quote server gone"
+  },
+  "coinbase/cdp-sdk": {
+    "commit": "91e48a6f775d14d0f45292583829e39b59596c21",
+    "reason": "It reads a signature out of the bytes without decoding the transaction.",
+    "label": "only reads the signature"
+  },
+  "Ellipsis-Labs/phoenix-sdk": {
+    "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+    "reason": "An outside crate does the decoding.",
+    "label": "outside crate decodes"
+  },
+  "helius-labs/laserstream-sdk": {
+    "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+    "reason": "It passes on transactions that the server decoded.",
+    "label": "server decodes"
+  },
+  "jito-foundation/geyser-grpc-plugin": {
+    "commit": "c9a99618303ccbbea32989088fa3b1523b43979b",
+    "reason": "It passes on transactions that the validator decoded.",
+    "label": "validator decodes"
+  },
+  "lazor-kit/lazor-kit": {
+    "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+    "reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
+    "label": "accepts legacy and v0 only"
+  },
+  "Lightprotocol/light-protocol": {
+    "commit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+    "reason": "Its client asks the RPC server for legacy transactions only.",
+    "label": "requests legacy only"
+  },
+  "LiteSVM/litesvm": {
+    "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+    "reason": "Its public Node method takes a decoded transaction.",
+    "label": "takes decoded transactions"
+  },
+  "metaplex-foundation/digital-asset-rpc-infrastructure": {
+    "commit": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+    "reason": "Its indexer asks the RPC server for transactions up to v1 only.",
+    "label": "requests up to v1 only"
+  },
+  "raydium-io/raydium-sdk-V2": {
+    "commit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+    "reason": "Its decoder is a helper for v1 transactions.",
+    "label": "v1-only decoder"
+  },
+  "reown-com/appkit": {
+    "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+    "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+    "label": "wallet replies only"
+  },
+  "rpcpool/yellowstone-grpc": {
+    "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+    "reason": "It passes on transactions that the validator decoded.",
+    "label": "validator decodes"
+  },
+  "smartcontractkit/chainlink-ccip": {
+    "commit": "5b75fb3f62887408ce1be3be35e2b6592e526405",
+    "reason": "It only decodes output from the solana-verify tool during deployment.",
+    "label": "deploy tool only"
+  },
+  "solana-foundation/anchor": {
+    "commit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+    "reason": "Its decoder is a helper for v1 transactions.",
+    "label": "v1-only decoder"
+  },
+  "solana-mobile/mobile-wallet-adapter": {
+    "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+    "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+    "label": "wallet replies only"
+  },
+  "solana-program/programmatic-signer": {
+    "commit": "09b85cfb15144ef1db7db4f968ac05db3137da39",
+    "reason": "It decodes messages for its own v1 payloads.",
+    "label": "v1-only decoder"
+  },
+  "solana-rpc/shipstern": {
+    "commit": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+    "reason": "It passes on transactions that an outside library decoded.",
+    "label": "outside library decodes"
+  },
+  "solayer-labs/solayer-cli": {
+    "commit": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+    "reason": "Its command needs a wallet key to run.",
+    "label": "needs a wallet key"
+  },
+  "solflare-wallet/solflare-sdk": {
+    "commit": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+    "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+    "label": "wallet replies only"
+  },
+  "Squads-Protocol/smart-account-program": {
+    "commit": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+    "reason": "Its SDK asks the RPC server for transactions up to v1 only.",
+    "label": "requests up to v1 only"
+  },
+  "switchboard-xyz/solana-sdk": {
+    "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+    "reason": "The repository no longer opens on GitHub.",
+    "label": "repository removed"
+  },
+  "tkhq/sdk": {
+    "commit": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+    "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+    "label": "wallet replies only"
+  }
 }

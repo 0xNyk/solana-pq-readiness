@@ -6,6 +6,7 @@ import {
   programs_verified_at_utc,
   programs_verified_slot,
   recovery_comparison,
+  sbpf_v3_only,
 } from "../../public/mainnet-exposure.json";
 
 const slot = programs_verified_slot.toLocaleString("en-US");
@@ -14,6 +15,11 @@ const captured =
 const total = summary.total_programs_audited;
 const share = (count: number, percent: number) =>
   `${count} / ${total} (${percent.toFixed(1)}%)`;
+
+const v3Since = new Date(sbpf_v3_only.active_since_utc).toLocaleDateString(
+  "en-US",
+  { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" },
+);
 
 export default function Exposure() {
   return (
@@ -31,11 +37,12 @@ export default function Exposure() {
             </div>
             <h2 id="exposure-heading">Solana Mainnet Quantum Exposure</h2>
             <p className="sim-sub">
-              The table shows who can upgrade each program. An off-curve
-              authority alone tells us little about the signers behind it. Drift
-              now runs as Velocity under a new program ID. The old program is
-              still deployed, but its latest 1,000 transactions all failed when
-              we checked on December 23, 2026.
+              The table shows who can upgrade each program and what its deployed
+              bytecode contains. An off-curve authority alone tells us little
+              about the signers behind it. Drift now runs as Velocity under a
+              new program ID. The old program is still deployed, but its latest
+              1,000 transactions all failed when we checked on December 23,
+              2026.
             </p>
           </div>
           <span className="bench-cluster-pill">
@@ -43,14 +50,14 @@ export default function Exposure() {
           </span>
         </div>
 
-        <div className="replay-kpis">
+        <div className="replay-kpis exposure-kpis">
           <div className="replay-kpi">
             <span className="replay-kpi-label">Immutable Programs</span>
             <strong className="replay-kpi-val is-mint">
               {share(summary.immutable_count, summary.immutable_pct)}
             </strong>
             <small>
-              SPL Token, ATA (BPF Loader 2), Metaplex, Squads v3 &amp; v4
+              Including SPL Token, Metaplex Token Metadata, Squads v3 &amp; v4
             </small>
           </div>
           <div className="replay-kpi">
@@ -66,12 +73,30 @@ export default function Exposure() {
             </small>
           </div>
           <div className="replay-kpi">
-            <span className="replay-kpi-label">On-Curve EOA (High Risk)</span>
+            <span className="replay-kpi-label">On-Curve Key</span>
             <strong className="replay-kpi-val is-red">
               {share(summary.eoa_on_curve_count, summary.eoa_on_curve_pct)}
             </strong>
+            <small>A single Ed25519 public key controls upgrades</small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Built for sBPF v3</span>
+            <strong className="replay-kpi-val is-gold">
+              {summary.sbpf_v3_count} / {summary.deployed_count}
+            </strong>
             <small>
-              Save (Solend) exposes raw Ed25519 pubkey RY93CZ...mJfh
+              {summary.needs_v3_rebuild_count} need a v3 rebuild before their
+              next upgrade
+            </small>
+          </div>
+          <div className="replay-kpi">
+            <span className="replay-kpi-label">Classical Crypto Found</span>
+            <strong className="replay-kpi-val is-gold">
+              {summary.classical_crypto_count} / {summary.deployed_count}
+            </strong>
+            <small>
+              System calls or verifier addresses for secp256k1, Curve25519,
+              Ed25519, P-256, pairings or ElGamal proofs
             </small>
           </div>
           <div className="replay-kpi">
@@ -86,9 +111,23 @@ export default function Exposure() {
         <Programs>
           <div>
             <h3 className="exposure-subhead">
-              1. Mainnet LoaderV3 / V2 Upgrade Authority Audit (
-              {programs.length} Programs)
+              1. Mainnet program check ({programs.length} Programs)
             </h3>
+            <p className="exp-sub-note">
+              Since {v3Since}, mainnet refuses every deploy and upgrade built
+              for sBPF v0, v1 or v2, except core program upgrades that
+              validators vote in. Programs already on chain keep running. Of{" "}
+              {summary.deployed_count} deployed programs here,{" "}
+              {summary.sbpf_v3_count} run v3 and{" "}
+              {summary.needs_v3_rebuild_count} must be rebuilt before they can
+              ship any change, including a post-quantum one.
+            </p>
+            <p className="exp-sub-note">
+              Validators decode transactions, so programs have no V2 decoder to
+              pass or fail. The {summary.reads_instructions_count} programs that
+              carry the address of the instructions sysvar can look at the
+              transaction around them. Test those with V2 first.
+            </p>
             <p className="exp-sub-note">
               Both Squads v3 and Squads v4 are frozen, giving protocols an
               immutable multisig base to rotate underlying signers to PQ.
@@ -363,8 +402,12 @@ export default function Exposure() {
         <p className="replay-footnote">
           We read the program records at finalized slot <code>{slot}</code> (
           {captured}). On-curve classification uses Ed25519 curve decompression
-          on each <code>ProgramData</code> upgrade authority pubkey. Download
-          the program records in{" "}
+          on each <code>ProgramData</code> upgrade authority pubkey. We list
+          classical cryptography when the bytecode calls one of its system calls
+          or holds the address of a verification program. The code may never use
+          it, and we can miss cryptography that is compiled into the program.
+          Validators can still change core programs such as Stake through a
+          feature vote. Download the program records in{" "}
           <a
             href="./mainnet-exposure.json"
             target="_blank"

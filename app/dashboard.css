@@ -1526,6 +1526,12 @@ input.sim-num:focus {
   margin-top: 22px;
 }
 
+@media (min-width: 981px) {
+  .replay-kpis.exposure-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .replay-kpi {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -2486,6 +2492,7 @@ input.sim-num:focus {
 }
 
 .tag-mint,
+.tag-muted,
 .tag-gold {
   display: inline-flex;
   align-items: center;
@@ -2792,6 +2799,15 @@ input.sim-num:focus {
   .recovery-table {
     min-width: 720px;
   }
+}
+
+.exposure-table {
+  min-width: 1180px;
+}
+
+.tag-muted {
+  color: var(--muted);
+  border: 1px solid var(--control);
 }
 
 :focus-visible {

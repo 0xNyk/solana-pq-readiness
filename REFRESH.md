@@ -2,6 +2,16 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## 96 mainnet programs checked for sBPF v3 on December 23
+
+[mainnet.py](mainnet.py) now covers 96 programs, up from 33. It adds the validator built-ins, programs that ran often in our seven-day block sample and could be named, and programs that scanned repositories declare in their source. Names come from the program’s own security notice, its on-chain interface or that source.
+
+The script also reads the deployed bytecode. Since December 10, 2026 at 21:33 UTC (slot 479,952,000), mainnet refuses deploys and upgrades built for sBPF v0, v1 or v2. Core program upgrades that validators vote in are exempt. Of 88 deployed programs, 26 run v3, 53 must be rebuilt before their next upgrade and 9 cannot be upgraded. None of the listed programs with older bytecode was deployed after that slot, which agrees with the rule. Eleven of the v3 programs were deployed before it.
+
+We found system calls or verifier addresses for classical cryptography in 22 programs and the address of the instructions sysvar in 28. Programs get no V2 score, because validators decode transactions for them. These records do not change any repository score.
+
+Each untested repository in the index now shows a short reason in its row.
+
 ## Ten more V2 tests and a reason for every untested project on December 23
 
 We tested ten projects that decode transactions received from a server, a wallet or a caller. A local stand-in supplied the saved transactions, and none were broadcast. None of the ten read V2.

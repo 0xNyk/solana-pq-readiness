@@ -8,17 +8,192 @@
     "oracles_with_mainnet_pq": 0,
     "oracles_tracked_global": 17,
     "oracles_source": "pqtracker.xyz/oracles/ (Dec 21, 2026)",
-    "total_programs_audited": 33,
-    "immutable_count": 5,
-    "immutable_pct": 15.2,
-    "pda_or_multisig_count": 27,
-    "pda_or_multisig_pct": 81.8,
-    "eoa_on_curve_count": 1,
-    "eoa_on_curve_pct": 3.0,
-    "mutable_total_count": 28,
-    "mutable_total_pct": 84.8
+    "total_programs_audited": 96,
+    "immutable_count": 9,
+    "immutable_pct": 9.4,
+    "pda_or_multisig_count": 70,
+    "pda_or_multisig_pct": 72.9,
+    "eoa_on_curve_count": 9,
+    "eoa_on_curve_pct": 9.4,
+    "runtime_count": 8,
+    "runtime_pct": 8.3,
+    "mutable_total_count": 79,
+    "mutable_total_pct": 82.3,
+    "deployed_count": 88,
+    "sbpf_v3_count": 26,
+    "needs_v3_rebuild_count": 53,
+    "classical_crypto_count": 22,
+    "reads_instructions_count": 28
   },
   "programs": [
+    {
+      "name": "System Program",
+      "category": "Runtime",
+      "program_id": "11111111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Vote Program",
+      "category": "Runtime",
+      "program_id": "Vote111111111111111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Compute Budget",
+      "category": "Runtime",
+      "program_id": "ComputeBudget111111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Upgradeable Loader v3",
+      "category": "Runtime",
+      "program_id": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Ed25519 Verify",
+      "category": "Runtime",
+      "program_id": "Ed25519SigVerify111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [
+        "Ed25519"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Secp256k1 Verify",
+      "category": "Runtime",
+      "program_id": "KeccakSecp256k11111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Secp256r1 Verify",
+      "category": "Runtime",
+      "program_id": "Secp256r1SigVerify1111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [
+        "P-256"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "ZK ElGamal Proof",
+      "category": "Runtime",
+      "program_id": "ZkE1Gama1Proof11111111111111111111111111111",
+      "loader": "Built into validators",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "RUNTIME",
+      "sbpf_version": null,
+      "elf_bytes": null,
+      "elf_sha256": null,
+      "classical_crypto": [
+        "ElGamal proofs"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Stake Program",
+      "category": "Runtime",
+      "program_id": "Stake11111111111111111111111111111111111111",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "6WU8Nxarf9fudRK5atWwjLY4vFaw5UrrWhL88qz7iCMJ",
+      "last_deployed_slot": 443232000,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 212041,
+      "elf_sha256": "be260eeb07e6a7e8732065f31fa3efadd3c394572b4db7e82c028f0315c5c5ac",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Address Lookup Table",
+      "category": "Runtime",
+      "program_id": "AddressLookupTab1e1111111111111111111111111",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4zSpbk5jGQyMmUrqCSjFZbRKwsrMXBPsyTzjhJEAsefG",
+      "last_deployed_slot": 329184000,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 170129,
+      "elf_sha256": "35a9a482e693027b6625be7497d493ead1bf30e46ae3db0108c67bdececd3c77",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
     {
       "name": "SPL Token",
       "category": "Token & Infra",
@@ -28,7 +203,12 @@
       "last_deployed_slot": 419472000,
       "upgrade_authority": null,
       "authority_on_curve": null,
-      "classification": "IMMUTABLE"
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 108585,
+      "elf_sha256": "435df1e70f1ca6258eb01a4507701688c7f1a22656e3e4ef361db473bf478075",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "SPL Token-2022",
@@ -39,7 +219,15 @@
       "last_deployed_slot": 460497271,
       "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 611041,
+      "elf_sha256": "5e888b294bd1941bfc47107a73d5e40bb24fde0d639f69099e7920ad8b6413d9",
+      "classical_crypto": [
+        "Curve25519",
+        "ElGamal proofs"
+      ],
+      "reads_instructions": true
     },
     {
       "name": "Associated Token Account",
@@ -50,7 +238,12 @@
       "last_deployed_slot": null,
       "upgrade_authority": null,
       "authority_on_curve": null,
-      "classification": "IMMUTABLE"
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 105017,
+      "elf_sha256": "e93ab1ff110697630b0814bd49980a3b85f8890fa5a574c439eace3120522b5c",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Metaplex Token Metadata",
@@ -61,7 +254,226 @@
       "last_deployed_slot": 380725176,
       "upgrade_authority": null,
       "authority_on_curve": null,
-      "classification": "IMMUTABLE"
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 707433,
+      "elf_sha256": "8fdb14984e4756f3157881754fdc9444646b15cad27a5c78fa249dc5f507e3a7",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Memo v2",
+      "category": "Token & Infra",
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "loader": "BPF Loader 2",
+      "programdata_address": null,
+      "last_deployed_slot": null,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 74785,
+      "elf_sha256": "68d9bbae7023f8f51d32d0f6ff8a7003921c97c99e77921ccd0f51adcf6295db",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Metaplex Core",
+      "category": "Token & Infra",
+      "program_id": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9ZC25KLUrfgSoFVgjE1rrydZBbZns58UXi8A8ZhTdGfr",
+      "last_deployed_slot": 455005931,
+      "upgrade_authority": "bfQVv6niKVgEURYqQ1beJmiEQQN7MrvLRvk3mZGFubb",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 810273,
+      "elf_sha256": "af40bd111c783e4c4bf28fa1d36297db012cfcc3838a75a3a5a8361546742eb4",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Metaplex Bubblegum",
+      "category": "Token & Infra",
+      "program_id": "BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "BuBmqo7ehiQf5svTpw54air9bveqqFZQV9BjX277rqm7",
+      "last_deployed_slot": 463294550,
+      "upgrade_authority": "bfQVv6niKVgEURYqQ1beJmiEQQN7MrvLRvk3mZGFubb",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1337361,
+      "elf_sha256": "8d8b3432caed8dfb06d20fa3c884038312508b440f0d80aeab8b9531241ed2c1",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "SPL Account Compression",
+      "category": "Token & Infra",
+      "program_id": "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4VTQredsAmr1yzRJugLV6Mt6eu6XMeCwdkZ73wwVMWHv",
+      "last_deployed_slot": 296189225,
+      "upgrade_authority": "F3S4PD17Eo3FyCMropzDLCpBFuQuBmufUVBBdKEHbQFT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 2180297,
+      "elf_sha256": "eb33bd677303ebf636141c457caa24bc3128156bf7cf9d239502efa0e136b0ab",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "SPL Noop",
+      "category": "Token & Infra",
+      "program_id": "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "3RHkdjCwWyK2firrwFQGvXCxbUpBky1GTmb9EDK9hUnX",
+      "last_deployed_slot": 154177312,
+      "upgrade_authority": "F3S4PD17Eo3FyCMropzDLCpBFuQuBmufUVBBdKEHbQFT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 20513,
+      "elf_sha256": "1bec855d4c66b38f2852d73944bd9b459759745f3864d040927c471444f34818",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "SPL Name Service",
+      "category": "Token & Infra",
+      "program_id": "namesLPneVptA9Z5rqUDD9tMTWEJwofgaYwp8cawRkX",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "78Rc4MEoSPTGgNebYAtht9nBA5MZQS8zZuGeZbVHUMPz",
+      "last_deployed_slot": 229889779,
+      "upgrade_authority": "NAMESwRMGCgyHhZoMZHXz1jNt4VhGUQ69FBiEKPZTSr",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 118241,
+      "elf_sha256": "dc2f6dbe79bf4032de734b240cefe1438507d5c43ab4622cec2ad54b23e0f0fc",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "SPL ElGamal Registry",
+      "category": "Token & Infra",
+      "program_id": "regVYJW7tcT8zipN5YiBvHsvR5jXW1uLFxaHSbugABg",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9WwvcoSkas75fVUycCrSfv4NL46q9JqgwDcdMWmAAhFc",
+      "last_deployed_slot": 457033301,
+      "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 75417,
+      "elf_sha256": "1420ebd133e5016c2331ad48b2aca5bc8889bb1bbaebc0f48fcfdcfd51a3c055",
+      "classical_crypto": [
+        "ElGamal proofs"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Program Metadata",
+      "category": "Token & Infra",
+      "program_id": "ProgM6JCCvbYkfKqJYHePx4xxSUSqJp7rh8Lyv7nk7S",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "F8hZ6cQFCNZ3UdNkhUfjgxxRnUD8HiYPobpk2qRVD7aB",
+      "last_deployed_slot": 431987340,
+      "upgrade_authority": "7M7wSLFM65js7NamVhXnBBb8ooop1MHuracJbQNHuXWT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 42049,
+      "elf_sha256": "eaca0fc8d9fa5bde9419116009bc7462f18e2699e4af34c48ba9ffa13b14bc9a",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Attestation Service",
+      "category": "Token & Infra",
+      "program_id": "22zoJMtdu4tQc2PzL74ZUT7FrwgB1Udec8DdW4yw4BdG",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HqaxR5hg8yYyuM5QPiWMhSAvXGWwfDBbvthvYpqMQ73v",
+      "last_deployed_slot": 345635788,
+      "upgrade_authority": "8b9gfG1UTVxaANPdrC19jnmd5XFeHFYei96eEjjFfiDP",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 135665,
+      "elf_sha256": "3faa9f8aa14dc7ba8704e0592e5a6eb4606d2875be8ea6b9bc8b73797585a980",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Lighthouse",
+      "category": "Token & Infra",
+      "program_id": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CJ5WEjifs4d77pEA9DpewppByFjHcAkNv3YYSuSoDk7c",
+      "last_deployed_slot": 294179293,
+      "upgrade_authority": null,
+      "authority_on_curve": null,
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 424233,
+      "elf_sha256": "b70084e0d1de4a551c2bf9740a9b5012600edb98b56fd84065f0e8f47762529a",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Light System Program",
+      "category": "Token & Infra",
+      "program_id": "SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Hohi6858RKfUZaS3BGTgKyX2Qt2wEDNey2aPZTXUChQz",
+      "last_deployed_slot": 482833996,
+      "upgrade_authority": "7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 579449,
+      "elf_sha256": "9480c210b78e17a26e8c653d54661a078f7234d5ae995e68a91aeecc787f09e4",
+      "classical_crypto": [
+        "BN254"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Light Account Compression",
+      "category": "Token & Infra",
+      "program_id": "compr6CUsB5m2jS4Y3831ztGSTnDpnKJTKS95d64XVq",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CyXYH8FjQgDnW32c5FiJrKsP5gwoqpaEPL6nHt5GGMMz",
+      "last_deployed_slot": 482833230,
+      "upgrade_authority": "7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 554529,
+      "elf_sha256": "5a43e74ffca4e5f4b3dff020e0504a1d88a86dbd40381fd6cc21bf43354e3dda",
+      "classical_crypto": [
+        "BN254"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Light Compressed Token",
+      "category": "Token & Infra",
+      "program_id": "cTokenmWW8bLPjZEBAUgYy3zKxQZW6VKi7bqNFEVv3m",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "GZ569jyYVcXnC6CLhA1ahfgNVZfSLtcMzrbcpjR438fy",
+      "last_deployed_slot": 482834153,
+      "upgrade_authority": "7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 761953,
+      "elf_sha256": "107b9f376a797813ec321b7cb1f09f3ed26a34ce604b381ff8f53af1d3897443",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Squads Multisig v3",
@@ -72,7 +484,12 @@
       "last_deployed_slot": 178977035,
       "upgrade_authority": null,
       "authority_on_curve": null,
-      "classification": "IMMUTABLE"
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 392481,
+      "elf_sha256": "72da599d9ee14b2a03a23ccfa6f06d53eea4a00825ad2191929cbd78fb69205c",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Squads Multisig v4",
@@ -83,7 +500,12 @@
       "last_deployed_slot": 302582236,
       "upgrade_authority": null,
       "authority_on_curve": null,
-      "classification": "IMMUTABLE"
+      "classification": "IMMUTABLE",
+      "sbpf_version": 0,
+      "elf_bytes": 980161,
+      "elf_sha256": "d48660833989ecea3145ff726164fe640bd90696f03ce00dfd0cda258cbf2fac",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "SPL Governance",
@@ -94,7 +516,48 @@
       "last_deployed_slot": 468575556,
       "upgrade_authority": "HF7gCq7BMB6cFfhharTGGm31sqDdpmvLTgF4WEoW8y9n",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 771473,
+      "elf_sha256": "6474049d682c9ca719b585246be73c254396b2543c1294dda87c6fd14a206d16",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Squads Smart Account",
+      "category": "Multisig & Gov",
+      "program_id": "SMRTzfY6DfH5ik3TKiyLFfXexV8uSG3d2UksSCYdunG",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "2g3u9qgz4adKQVN1TUoh7bbBKqaSsjXtz1yX2ptagW5T",
+      "last_deployed_slot": 443245754,
+      "upgrade_authority": "HT3JknwuufXdtVJggz5Z9JcnYtanPpLzTCqLWsVX1Vu2",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1648665,
+      "elf_sha256": "1cacfe2080faabf33a02ea285b6f8c8182358d3c6e40e3e7375ad0d7baa58cd4",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Swig Wallet",
+      "category": "Multisig & Gov",
+      "program_id": "swigypWHEksbC64pWKwah1WTeh9JXwx8H1rJHLdbQMB",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Bb6gN8CtkMXf7cfXKnWysmdBg5B8EZfP5kus5TsyH5Es",
+      "last_deployed_slot": 482286033,
+      "upgrade_authority": "8o2ZThbZ5Bky4RcPVBYjyWuzVtqfwfqPMbsboTkFf3aQ",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 485665,
+      "elf_sha256": "c326833aaa77d69bade07c8104759f3fafde5467eeb98f78ffd2c5974607d89b",
+      "classical_crypto": [
+        "Curve25519",
+        "P-256",
+        "secp256k1"
+      ],
+      "reads_instructions": true
     },
     {
       "name": "Jupiter v6 Aggregator",
@@ -105,7 +568,14 @@
       "last_deployed_slot": 484256245,
       "upgrade_authority": "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 2189777,
+      "elf_sha256": "4a6a014a18a10bd0c32f00647444b1462fd2402ce364ec2e8ec06ed7ca465348",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
     },
     {
       "name": "Raydium AMM v4",
@@ -116,7 +586,12 @@
       "last_deployed_slot": 445763204,
       "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 308601,
+      "elf_sha256": "d4cee0cd4f78f69d05f5d645fc6d120dff830f231162d35cf2b2dae1df7b2c9f",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Raydium CLMM",
@@ -127,7 +602,12 @@
       "last_deployed_slot": 459932378,
       "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1498401,
+      "elf_sha256": "4b96e92b8705b24efe621d75ba4aebb208d708e91ab2aaa66e21d3d7965cb16b",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Raydium CPMM",
@@ -138,7 +618,12 @@
       "last_deployed_slot": 463522946,
       "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 749833,
+      "elf_sha256": "7e691824f591590ed44f5716ffc5e1040914e3aaa9ee4effdc47f50951a4f83e",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Orca Whirlpools",
@@ -149,7 +634,12 @@
       "last_deployed_slot": 457152296,
       "upgrade_authority": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1495881,
+      "elf_sha256": "75d0cbf14e39949d50656d581b2e0065ac9543588da96a1dc4c1091a939c605c",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Meteora DLMM",
@@ -157,10 +647,15 @@
       "program_id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
       "loader": "LoaderV3 Upgradeable",
       "programdata_address": "HZcJwcJ2njPDxZtpPoKnF8v2w9QAx2rS7TdJPSRkbEhu",
-      "last_deployed_slot": 423977638,
+      "last_deployed_slot": 484841302,
       "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 1769001,
+      "elf_sha256": "c78f876096326e1088caf85c1dee234171ee4da1a70a6d43b2017a72a2e5353f",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Meteora DAMM v2",
@@ -168,10 +663,15 @@
       "program_id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
       "loader": "LoaderV3 Upgradeable",
       "programdata_address": "AUh8bm2XsMfex3KjYGcM3G4uBqUNSDw6HEhWaWMYnyPH",
-      "last_deployed_slot": 457080014,
+      "last_deployed_slot": 484841442,
       "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 1253833,
+      "elf_sha256": "da87d7952442448c2b2375bf5ddbd2d9d47e5bda35e0b706fa79abdeb3bc922a",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Phoenix DEX",
@@ -182,7 +682,12 @@
       "last_deployed_slot": 231433470,
       "upgrade_authority": "8mv7G3fJq5a5ej7E14vgcSGeQKH79emjU9fVfuhyitEq",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1344457,
+      "elf_sha256": "6877a5b732b3494b828a324ec846d526d962223959534dbaf4209e0da3b2d6a9",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Pump.fun",
@@ -193,7 +698,12 @@
       "last_deployed_slot": 477469970,
       "upgrade_authority": "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1955881,
+      "elf_sha256": "386832bbab2077afbf30cdb842322e06566a95c92f3ea32a947c08630f0b1787",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "PumpSwap",
@@ -204,7 +714,160 @@
       "last_deployed_slot": 477469907,
       "upgrade_authority": "7gZufwwAo17y5kg8FMyJy2phgpvv9RSdzWtdXiWHjFr8",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1274249,
+      "elf_sha256": "6f7e06de9bfa20525e01fdd2e52f057383dcc7970e6fd1936aa9be4b91b8e53d",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "OKX DEX Router",
+      "category": "DEX & AMM",
+      "program_id": "proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "D1igAa8jmx8d1bFCK52Vb74etsVj9DiVLpXcb4WGPAvT",
+      "last_deployed_slot": 484916026,
+      "upgrade_authority": "CjoV5B96reuCfPh2rRK11G1QptG97jZdyZArTn3EN1Mj",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 3,
+      "elf_bytes": 3369329,
+      "elf_sha256": "1b18f21587bbdc369192465c4de26a57e4b5802e8594ad9c232cfcd50ee5fbe6",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Swap Orchestrator",
+      "category": "DEX & AMM",
+      "program_id": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HKHbVGGPJCbEkbY8Lg5kqdda3Mo8BJqUYaXqyPBaxy3m",
+      "last_deployed_slot": 484726056,
+      "upgrade_authority": "9uo2iJKJkmiYwy5MrkrbGQXbPqwHXqvQaUqxhCkowgsh",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 2832609,
+      "elf_sha256": "d256c90fe6df5330a9ac3ce585558590ce15ad8789f8680aa3c7ee2b93a0b4ab",
+      "classical_crypto": [
+        "Curve25519"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Titan Swap",
+      "category": "DEX & AMM",
+      "program_id": "T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "AJ6kePYqAgcFaYcNTYepy7y69HBHVaW3oGrVRSnSkwVC",
+      "last_deployed_slot": 484730327,
+      "upgrade_authority": "H92mY1R6CYDPpHjisrE3C7xqfgp7751f2R13aRoT4SbB",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 3541649,
+      "elf_sha256": "d790ddad8114892207554db9a740801daa0921d22b483ddb12d9fcd24bd8b513",
+      "classical_crypto": [
+        "Curve25519"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Raydium Launchpad",
+      "category": "DEX & AMM",
+      "program_id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "D2QX47Tv2uhNNwFcnLCyJtLMZ4WGmc7eXxvyEmD6zNUh",
+      "last_deployed_slot": 484231613,
+      "upgrade_authority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 999225,
+      "elf_sha256": "68a710d61e7524203220e00e11df8eebace881903a4f94eccc369ae163613c2b",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Dynamic Bonding Curve",
+      "category": "DEX & AMM",
+      "program_id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "HUfnSSiJxgspQm6C1rkqv6L3XgVtn7AESApgCQpCXCYh",
+      "last_deployed_slot": 457502600,
+      "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1693313,
+      "elf_sha256": "4c1433047f0260817fa6b3376e166b2e3503a7b54718caf54a92941da5404613",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Manifest",
+      "category": "DEX & AMM",
+      "program_id": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "G92J4ZFggKZ9LbsQ2zBpajRvRto7ed7uRuJJqWsX4BhJ",
+      "last_deployed_slot": 479472220,
+      "upgrade_authority": "CDFU8tEWsVU2ZMiek57Sgk3Huha2yBNcSHLAts3V3Cbf",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 361585,
+      "elf_sha256": "454080a079294d3ced955fc749ebc64adb718d9c99a906391041eb4fc70ee8b5",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "OpenBook v2",
+      "category": "DEX & AMM",
+      "program_id": "opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "DktN5HJ9uHKVRZ7FXGap4PEGVnEdc2VNBCXTt1AqJQYB",
+      "last_deployed_slot": 250859864,
+      "upgrade_authority": "CZoAmQErbMwhSNA5WtbWLcwGE1mhXEv4hTvyvvHXGkrr",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1035945,
+      "elf_sha256": "44a1bb9b185c77288955fbe1193a38eaaa7624564deec9459f828064704e44fa",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "OpenBook DEX",
+      "category": "DEX & AMM",
+      "program_id": "srmqPvymJeFKQ4zGQed1GFppgkRHL9kaELCbyksJtPX",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9K32VSPTg4PHY7Hb2QZq26e5CujwMgt8Bqq4kJrp5zp8",
+      "last_deployed_slot": 168006653,
+      "upgrade_authority": "8xYs2tGXPayMtgsqs4NuMy7bnWr7DM9tnnkbY2SHVbys",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 241073,
+      "elf_sha256": "6e5a2e550025191fc77de71cd390e55e5621858a3a082f9da3e18c6e8eba8e49",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Tensor Marketplace",
+      "category": "DEX & AMM",
+      "program_id": "TCMPhJdwDryooaGtiocG1u3xcYbRpiJzb283XfCZsDp",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "FKDbtRVDvxhzubDub6PKqu9kAAHtNm6VZ1zES55VKkAh",
+      "last_deployed_slot": 382037338,
+      "upgrade_authority": "BsumKVhbu2uDUtabgUKPcA9apw2NAyyZuu52Z3aJRHkv",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1842921,
+      "elf_sha256": "9fc434e1e0c1190408435cbc1a88aaaf01acbd01bfb8550c6a30de930c93a4f0",
+      "classical_crypto": [],
+      "reads_instructions": true
     },
     {
       "name": "Velocity (formerly Drift)",
@@ -215,7 +878,14 @@
       "last_deployed_slot": 474089752,
       "upgrade_authority": "8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 3930481,
+      "elf_sha256": "ada0f672dbf744630c7396f2e2a201c623635b9ff05f9eebbfa1c0120d693123",
+      "classical_crypto": [
+        "Ed25519"
+      ],
+      "reads_instructions": true
     },
     {
       "name": "Drift v2 (old program)",
@@ -226,7 +896,12 @@
       "last_deployed_slot": 429731225,
       "upgrade_authority": "8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 193713,
+      "elf_sha256": "8299a9b8554010b96b9e09ee6cf1c884870d626d623a617cf56424017215e81f",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Kamino Lending",
@@ -237,7 +912,12 @@
       "last_deployed_slot": 478596751,
       "upgrade_authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 2554009,
+      "elf_sha256": "7d2fde77a15cfc4554f3f970219ff21413acfd99b2db462c54a6ac8abb7224c4",
+      "classical_crypto": [],
+      "reads_instructions": true
     },
     {
       "name": "Marginfi v2",
@@ -248,7 +928,12 @@
       "last_deployed_slot": 483802343,
       "upgrade_authority": "J3oBkTkDXU3TcAggJEa3YeBZE5om5yNAdTtLVNXFD47",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 3168577,
+      "elf_sha256": "c704eb7680892ddcd5ce16beb03421bf0d21c18fa33657f27b6ff2208855dd54",
+      "classical_crypto": [],
+      "reads_instructions": true
     },
     {
       "name": "Jupiter Perpetuals",
@@ -259,7 +944,12 @@
       "last_deployed_slot": 477642367,
       "upgrade_authority": "5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 2520417,
+      "elf_sha256": "23c07f01a08b828abc77e29cd1020c2b20cf2d3d407828f6c4e9cb576b2605e9",
+      "classical_crypto": [],
+      "reads_instructions": true
     },
     {
       "name": "Save (Solend)",
@@ -270,7 +960,44 @@
       "last_deployed_slot": 350614570,
       "upgrade_authority": "RY93CZYe5g6drtG7W9PmHRPzaBLZ1uwihTzayQTmJfh",
       "authority_on_curve": true,
-      "classification": "EOA_ON_CURVE"
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 603425,
+      "elf_sha256": "ef621872c5b7c3fdef61fed1e042609f433cff1c408457b526ff665ef5df33f9",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Mango v4",
+      "category": "Perps & Lending",
+      "program_id": "4MangoMjqJ2firMokCjjGgoK8d4MXcrgL7XJaL3w6fVg",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CaUGsxZNhTFSuDkJPRM2dNeUvDDdySvyLXqLcitoL14V",
+      "last_deployed_slot": 330008833,
+      "upgrade_authority": "FP4PxqHTVzeG2c6eZd7974F9WvKUSdBeduUK3rjYyvBw",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 3584553,
+      "elf_sha256": "71b464be3bdb5619d01c21b1f5df3ca0d6653e9071eaf7fd6a5d4772aad9aebf",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "GMX Solana Store",
+      "category": "Perps & Lending",
+      "program_id": "Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CSp2sB68THdrJP6N7Au4Y5u89VJ1E1ebaqZ2soHhQvav",
+      "last_deployed_slot": 459556802,
+      "upgrade_authority": "6qp7veALWas5rxXJRQXUEbffRtDyhB8koxenBpS51SrA",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 4360809,
+      "elf_sha256": "ae4fd7d186bf141f886f7cf4a9146abbe57caac7a2f81f3105be86475535c79e",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Marinade Finance",
@@ -281,7 +1008,12 @@
       "last_deployed_slot": 433290841,
       "upgrade_authority": "551FBXSXdhcRDDkdcb3ThDRg84Mwe5Zs6YjJ1EEoyzBp",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1254137,
+      "elf_sha256": "db89efca1670f85397f978e9a02f6c2806a9adaa17ebb5783e7e99eddcb26be3",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "SPL Stake Pool (Jito/Blaze)",
@@ -292,7 +1024,12 @@
       "last_deployed_slot": 469669929,
       "upgrade_authority": "dPpFfahSWhm5M2RB3nVaHsXfnh9ooz5bWtR3WeUguDH",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 328249,
+      "elf_sha256": "d18a2cdc0e0a52f55cb363cf517a4e72e9fca4fd6950c12897ee13c2385c52ac",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Jito Tip Distribution",
@@ -303,7 +1040,12 @@
       "last_deployed_slot": 482298596,
       "upgrade_authority": "4ivLcnNLhe4cKdpV9b4jyEmxgbYWFgktHcTyyBvYavsD",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 403545,
+      "elf_sha256": "72c8840051a567eebfcdbfcf1f2a5188696ca195ab6f4b653df99ca864aed35c",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Sanctum Infinity",
@@ -314,7 +1056,62 @@
       "last_deployed_slot": 411884877,
       "upgrade_authority": "47SND7bGKvNXrqfP1bjsLCbwTgZhFBzAgmZ42QSkRScz",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 158505,
+      "elf_sha256": "25d3ade9efe70e40df16a1553c2cceac511a96e5a305046d273d884065e6e6e4",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "SPL Single-Validator Pool",
+      "category": "LST & MEV",
+      "program_id": "SVSPxpvHdN29nkVg9rPapPNDddN5DipNLRUFhyjFThE",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CnA41uYcs8X64x4PAhoPooN1yo1vabvbb64eJe9H8SZJ",
+      "last_deployed_slot": 462954258,
+      "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 227705,
+      "elf_sha256": "292da00a3957ef51d08727df0859c55fa3b6759b1bc5b56b9465e8284c462da3",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Jito Validator History",
+      "category": "LST & MEV",
+      "program_id": "HistoryJTGbKQD2mRgLZ3XhqHnN811Qpez8X9kCcGHoa",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "A54TJzmBSCBvZ2oKRpX86y8ewNzTWewYtvJSRR8U25hg",
+      "last_deployed_slot": 476335264,
+      "upgrade_authority": "8EP3VommYzMRSdnSn88GnQpxjRwxg6nroTeUNJoqu9b8",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 470073,
+      "elf_sha256": "402108d385c17431e30d73d4cc34d3b5f565025ee738d92fe0551a9d1f9c483b",
+      "classical_crypto": [
+        "Ed25519"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Jito Steward",
+      "category": "LST & MEV",
+      "program_id": "Stewardf95sJbmtcZsyagb2dg4Mo8eVQho8gpECvLx8",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "7ycbHcvn2nJmFQ54UbGAuFcHvGQ7uF1ETusiGv1QTMvQ",
+      "last_deployed_slot": 476335525,
+      "upgrade_authority": "8EP3VommYzMRSdnSn88GnQpxjRwxg6nroTeUNJoqu9b8",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 805065,
+      "elf_sha256": "341f7a3cab81f37dba376af23a072f80bde6d1930e189a74dece269b65b11377",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Wormhole Core Bridge",
@@ -325,7 +1122,14 @@
       "last_deployed_slot": 425583168,
       "upgrade_authority": "2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 345993,
+      "elf_sha256": "94d4d752753562ef389fd52e32e95dcb3006874b7a537da0c1960ed688689963",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": true
     },
     {
       "name": "Wormhole Token Bridge",
@@ -336,7 +1140,12 @@
       "last_deployed_slot": 377952237,
       "upgrade_authority": "DHyAcRbFpRWTkcsAsfwQpbABXvtjs6bQ1dq5ScNhRDoQ",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 515897,
+      "elf_sha256": "0c7644b8a6d965f0e2c0d1e44e79acd3bd28dce4ec51d1367d68c914397b419e",
+      "classical_crypto": [],
+      "reads_instructions": false
     },
     {
       "name": "Pyth Solana Receiver",
@@ -347,7 +1156,14 @@
       "last_deployed_slot": 327047637,
       "upgrade_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 481489,
+      "elf_sha256": "c4f7e05b1d9264719be62bedbb53aa4cdb4563e94134c6199df4a732462dc1c7",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
     },
     {
       "name": "Switchboard On-Demand",
@@ -358,7 +1174,14 @@
       "last_deployed_slot": 420822344,
       "upgrade_authority": "DREcTwxxuehtUVgnGwDpTcKT9zTK5uDmdLbnRY7cijEx",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1065833,
+      "elf_sha256": "ab59c70a8a17a224342eb23ee26985acc088fde26f80d40b6b07ddd1223503df",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": true
     },
     {
       "name": "deBridge DLN Source",
@@ -369,7 +1192,12 @@
       "last_deployed_slot": 482607415,
       "upgrade_authority": "6EhmrJSgwCwRrF6aBAQ3ZJV3fWcJJbZLwQwyk96azAhj",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 563753,
+      "elf_sha256": "14697d560702686596beb8112982d93be3343b3b9cc9c51bb48f698c4ddafa0b",
+      "classical_crypto": [],
+      "reads_instructions": true
     },
     {
       "name": "LayerZero Endpoint v2",
@@ -380,7 +1208,415 @@
       "last_deployed_slot": 268607546,
       "upgrade_authority": "4QMpxbFQpupw6QzteuYnjgnfaP6BGZx4fW3PZTfBzTuY",
       "authority_on_curve": false,
-      "classification": "PDA_OR_MULTISIG"
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 819929,
+      "elf_sha256": "9012552d8a15d230791e2582e6320eff872a651fb110d2198020ed12e5547e74",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Circle CCTP v1 Transmitter",
+      "category": "Bridge & Oracle",
+      "program_id": "CCTPmbSD7gX1bxKPAmg77w8oFzNFpaQiQUWD43TKaecd",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "AqT6GNqtiEpTjYhAeTwA1orjryPiFFTZ9REGqE93gpnx",
+      "last_deployed_slot": 312515728,
+      "upgrade_authority": "1379k2eqx8wEZpZzY9esCU1aRu9K5t9BpRC2tDNueErZ",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 616249,
+      "elf_sha256": "1655f20b38de2a2fa914412b66d09ea24245ae96ccfb0c1f7edf53dce18dfcaf",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Circle CCTP v1 Minter",
+      "category": "Bridge & Oracle",
+      "program_id": "CCTPiPYPc6AsJuwueEnWgSgucamXDZwBd53dQ11YiKX3",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Es2E4JZuFwA5gcCs1ubmAegekraPnUxFNpxHfWfWFcqk",
+      "last_deployed_slot": 262177984,
+      "upgrade_authority": "2GXyj7EKxhS2Ryig2Kv7f39VDvBMidHE2shNDtYusTeB",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 809017,
+      "elf_sha256": "b839179c3344c9107ccb0d2aacd9f66c59f3b246349a5a14bfa622c36d649d03",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Circle CCTP v2 Transmitter",
+      "category": "Bridge & Oracle",
+      "program_id": "CCTPV2Sm4AdWt5296sk4P66VBZ7bEhcARwFaaS9YPbeC",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "2w2zCf9f5iyr7qcuWQH4DFNNahBZHgYkL4UVU3p5T1iS",
+      "last_deployed_slot": 343321624,
+      "upgrade_authority": "9SxKDZRge2ianVfwP1MxzwREMHCn28gdGbrvhTNRGWRq",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 493497,
+      "elf_sha256": "d129c1b651da8dfb068f237a36b74f13d2dc3052def85295a8d7cc182915f8c2",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Circle CCTP v2 Minter",
+      "category": "Bridge & Oracle",
+      "program_id": "CCTPV2vPZJS2u2BBsUoscuikbYjnpFmbFsvVuJdgUMQe",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "9ZEnLvCp3weopBnSaoSSjn7hoVk6zMXMpfH3LjNzBFFF",
+      "last_deployed_slot": 343322709,
+      "upgrade_authority": "HaxwvTGZFT7K8yvQKaUNZxyD593jr4gXCppu4uqQhyXK",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 716217,
+      "elf_sha256": "26fbafbdc2bfdced2b7311ed0c1ab8ccaaf4523a1058bf9caabc3d55fa1db169",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Chainlink CCIP Router",
+      "category": "Bridge & Oracle",
+      "program_id": "Ccip842gzYHhvdDkSyi2YVCoAWPbYJoApMFzSxQroE9C",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4TiMyw3HEBuKRVQEC5pkCUQknmhEMRTvMFoL5K9urvEB",
+      "last_deployed_slot": 470542742,
+      "upgrade_authority": "GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 1216161,
+      "elf_sha256": "93cc89eded32c8cd4ee10df037b8df5f3d98506c602f5768e927f617ead6b3a7",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Chainlink CCIP Offramp",
+      "category": "Bridge & Oracle",
+      "program_id": "offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CQXcbRShpZz2eLqLLr5ShBc4Cw9VdQRSchFTcF7JBv3y",
+      "last_deployed_slot": 424444714,
+      "upgrade_authority": "GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 890649,
+      "elf_sha256": "37f6a577600d6b377d053ac96beab1261a93c1a5fd70762251cd27890957dd17",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Chainlink CCIP Fee Quoter",
+      "category": "Bridge & Oracle",
+      "program_id": "FeeQPGkKDeRV1MgoYfMH6L8o3KeuYjwUZrgn4LRKfjHi",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "nfuV6WLjqmk6qm2gLHSeDqbS1s7YfQLekKHawpLrG6e",
+      "last_deployed_slot": 470542725,
+      "upgrade_authority": "GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 570729,
+      "elf_sha256": "c7341b514fab515489997b14a7d3ca43b4a3d2e86a410d1f7b89b72032cc449f",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Chainlink CCIP RMN Remote",
+      "category": "Bridge & Oracle",
+      "program_id": "RmnXLft1mSEwDgMKu2okYuHkiazxntFFcZFrrcXxYg7",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "13ni72iRr8n5uhvQdFtMhxrQJfWsjJhmbWXvGRDJqug4",
+      "last_deployed_slot": 470542711,
+      "upgrade_authority": "GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 270537,
+      "elf_sha256": "8522874d624cc5e74b2fb222c4553aeb9fe36bf5d614a6f74cdb2c066ec36eb5",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Pyth Push Oracle",
+      "category": "Bridge & Oracle",
+      "program_id": "pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "8xAeURaAWExxyHUXJSgjsg5r96Ydr3G4cek2if7imQmz",
+      "last_deployed_slot": 261073328,
+      "upgrade_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 277177,
+      "elf_sha256": "1930dbc2dbea6471c1adb10df33b5f5dc3ffaca5c16f611574b74976941a7869",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Pyth Lazer",
+      "category": "Bridge & Oracle",
+      "program_id": "pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Bvr6VWREUEvwef1VoFJm6sjL4tXmg35N9rbW3YttkMhb",
+      "last_deployed_slot": 330575503,
+      "upgrade_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 285065,
+      "elf_sha256": "b790774609fcb6ca5d37bb205ab7e1371a5082aa6770d1d143a0dd44f9f314f9",
+      "classical_crypto": [
+        "Ed25519",
+        "secp256k1"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Wormhole Core Bridge (Pyth receiver)",
+      "category": "Bridge & Oracle",
+      "program_id": "HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "CmumsQAU6TvqW2VLFVySBjQYKqKDeUPMBVdrxJ2YoK1",
+      "last_deployed_slot": 441901675,
+      "upgrade_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 426849,
+      "elf_sha256": "35dd1e5c4f06ef77baa6685ac5fc5c048e286a4b917c7b67be78ed62a994fde2",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Switchboard v2",
+      "category": "Bridge & Oracle",
+      "program_id": "SW1TCH7qEPTdLsDHRgPuMQjbQxKdH2aBStViMFnt64f",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "7nYabs9dUhvxYwdTnrWVBL9MYviKSfrEbdWCUbcnwkpF",
+      "last_deployed_slot": 318815164,
+      "upgrade_authority": "2NvGRFswVx3GXxURNSfjbsWY4iP1ufj8LvAKJWGXSm4D",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 391705,
+      "elf_sha256": "8950f117a3df3dc113a2de50a6b31bc08d04b54764f1be7ebbf86e93ed618fcc",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Doves Oracle",
+      "category": "Bridge & Oracle",
+      "program_id": "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D",
+      "last_deployed_slot": 477638233,
+      "upgrade_authority": "5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 381201,
+      "elf_sha256": "6e02c275173339df2f85354daa211f12d25e00ab5f2c3097a732d4973d408258",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Axelar Gateway",
+      "category": "Bridge & Oracle",
+      "program_id": "gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "6mBX5sfLLdXeUseKzcTQi5v2cuWLTGawzvs2bzBCftfL",
+      "last_deployed_slot": 414500148,
+      "upgrade_authority": "upasKKwjeYapRCgP98S4zmUJmPRi9qcmRyr6ji8xHQd",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 493833,
+      "elf_sha256": "2e22cf6893fd01b63e348999fe1434b3c57b3605c541ba91e7ae2674c7b2ed8d",
+      "classical_crypto": [
+        "secp256k1"
+      ],
+      "reads_instructions": false
+    },
+    {
+      "name": "Axelar Token Service",
+      "category": "Bridge & Oracle",
+      "program_id": "itsAUdHnV2K99ppbM6d6WUDac8MD54RAE7dUKHnw1Eg",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "GFSGv4JZxW2juGFWFJ4Taq65QK5bPpGuomH6RUuTMDLV",
+      "last_deployed_slot": 414668004,
+      "upgrade_authority": "upasKKwjeYapRCgP98S4zmUJmPRi9qcmRyr6ji8xHQd",
+      "authority_on_curve": true,
+      "classification": "EOA_ON_CURVE",
+      "sbpf_version": 0,
+      "elf_bytes": 1232369,
+      "elf_sha256": "07fdeab11298a728c28877efef9c209ad6acc2f5872af601e6fc7f10f22216cf",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Clearing House",
+      "category": "Apps & Networks",
+      "program_id": "dammHkt7jmytvbS3nHTxQNEcP59aE57nxwV21YdqEDN",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "BAwuiM5RM6GomgGsNRFH2q5HGgMiSpQVYccgc5kArbQM",
+      "last_deployed_slot": 134493573,
+      "upgrade_authority": "FdtiepBtP98oU2uPNgAzUoGwggUDdRXwJH2KJo3oUaix",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 1656881,
+      "elf_sha256": "2d61bee0f2b7e47a526578716b0caf669bd6a283023477ab37ac9acc40e2a511",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Coinflow",
+      "category": "Apps & Networks",
+      "program_id": "FD1amxhTsDpwzoVX41dxp2ygAESURV2zdUACzxM1Dfw9",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "25V4gCuC42YJK9SEt6AsDmoUXoSgGarPUJwrpCgX3kUi",
+      "last_deployed_slot": 484782777,
+      "upgrade_authority": "6zD6BAcY5xoSvPhbFz9sxPtGeMPTBFtRcjJUoegXsSMd",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 664265,
+      "elf_sha256": "bcbf3010d4019088a5433198314826d8c2a583bae772a29a9fbe73e1eed855c2",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "ORE",
+      "category": "Apps & Networks",
+      "program_id": "oreV3EG1i9BEgiAJ8b177Z2S2rMarzak4NMv1kULvWv",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "GXa6JV9AwsccP3hxvKFcZGp4w3MMtf7PJ6HYuTSyokfJ",
+      "last_deployed_slot": 477546227,
+      "upgrade_authority": "J5K5tWj3nKfxuSkAJ25WTMf4u5EsxJRfUoRKKxgrfFGV",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 354673,
+      "elf_sha256": "d9b06bae9910a382b0499642d8588bf915e133ec4a04f170133316b06238fe65",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Helium Entity Manager",
+      "category": "Apps & Networks",
+      "program_id": "hemjuPXBpNvggtaUnN1MwT3wrdhttKEfosTcc2P9Pg8",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "8td3HJeaXoUpW7y7ghf3b5VPPNq1KFy6Dc7ipzxNM1Kb",
+      "last_deployed_slot": 479911001,
+      "upgrade_authority": "pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 1197369,
+      "elf_sha256": "8cbf5f0c8d4d79ee8f829f6045d83924aa1d54ac90f56d480cd90dd8887ee18e",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Helium Sub-DAOs",
+      "category": "Apps & Networks",
+      "program_id": "hdaoVTCqhfHHo75XdAMxBKdUqvq1i5bF23sisBqVgGR",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "5pW4TFoaHszXUHLK6AnLcv3peYTvHiu8ExKeMtGeLho8",
+      "last_deployed_slot": 479913167,
+      "upgrade_authority": "pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 1032753,
+      "elf_sha256": "2fd62fbbd10ab868060f2b1b39a0f1d467c1c8ee679792ffffa041f2330e9c39",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Helium Data Credits",
+      "category": "Apps & Networks",
+      "program_id": "credMBJhYFzfn7NxBMdU4aUqFggAjgztaCcv2Fo6fPT",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "ec5NgrYWhZBjoWracq3WQca6jDEAwDWibgDDSFWrwww",
+      "last_deployed_slot": 479910472,
+      "upgrade_authority": "pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 513513,
+      "elf_sha256": "29d8848456cea38e93a466582863db539fcfa6e44aa6b9161f65af130b16f6d0",
+      "classical_crypto": [],
+      "reads_instructions": false
+    },
+    {
+      "name": "Helium Lazy Distributor",
+      "category": "Apps & Networks",
+      "program_id": "1azyuavdMyvsivtNxPoz6SucD18eDHeXzFCUPq5XU7w",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "FBXYw85yzxyghiyAUpedouWNLWooraC799BUqQ99HgtT",
+      "last_deployed_slot": 477494622,
+      "upgrade_authority": "pULUgsYtKvT7qhsL8QJ2oJXYQUeCCdjtfawPnBqEr3U",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 3,
+      "elf_bytes": 461089,
+      "elf_sha256": "6d01628d9588b884148ffd4f1482581e085bef02dcd750178ea597256c3d03db",
+      "classical_crypto": [
+        "Ed25519"
+      ],
+      "reads_instructions": true
+    },
+    {
+      "name": "Star Atlas SAGE",
+      "category": "Apps & Networks",
+      "program_id": "SAGE2HAwep459SNq61LHvjxPk4pLPEJLoMETef7f7EE",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "BdFGXDzSiDm4qZhr5GBDV7PGrP1ZAKLiHMYimonzeAEk",
+      "last_deployed_slot": 448117202,
+      "upgrade_authority": "BVJESvrDeXZcSX5UVdK2Tt57Lur9gyakgCfdX45pVQ1V",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 2960425,
+      "elf_sha256": "ebcf05f6fed90147daa9a57440a36988ef0e9614a3a24792d1596387d85695b3",
+      "classical_crypto": [],
+      "reads_instructions": true
+    },
+    {
+      "name": "Bags Fee Share v2",
+      "category": "Apps & Networks",
+      "program_id": "FEE2tBhCKAt7shrod19QttSVREUYPiyMzoku1mL1gqVK",
+      "loader": "LoaderV3 Upgradeable",
+      "programdata_address": "Cds77kQ1iSCzgCoGBY1ZmHgFkjpBX1ukN8t5bdgW2KNr",
+      "last_deployed_slot": 476304155,
+      "upgrade_authority": "VVHQDNX8iJQJD5aBJwywhTKxXRJvbCHxn3fwvsR5ixh",
+      "authority_on_curve": false,
+      "classification": "PDA_OR_MULTISIG",
+      "sbpf_version": 0,
+      "elf_bytes": 2274809,
+      "elf_sha256": "e99fdaeea1ed4be6f96d83220c947f175bb999a3cf811410aeb2f54cc324a054",
+      "classical_crypto": [],
+      "reads_instructions": false
     }
   ],
   "oracle_bridge_audit": [
@@ -473,6 +1709,12 @@
       "starkraft": "Requires the original 32-byte seed. The prototype records a key commitment. Programs must opt in to honor it."
     }
   ],
-  "programs_verified_at_utc": "2026-12-23T01:41:03Z",
-  "programs_verified_slot": 484819155
+  "programs_verified_at_utc": "2026-12-23T12:36:00Z",
+  "programs_verified_slot": 485000902,
+  "sbpf_v3_only": {
+    "feature": "disable_sbpf_v0_v1_v2_deployment",
+    "account": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+    "active_since_slot": 479952000,
+    "active_since_utc": "2026-12-10T21:33:15Z"
+  }
 }

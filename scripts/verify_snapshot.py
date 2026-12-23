@@ -34,17 +34,23 @@ def address_bytes(value):
 def verify_programs(programs):
     # Compare one finalized snapshot to the records already in this repository.
     keys = [p[key] for p in programs for key in ("program_id", "programdata_address") if p[key]]
-    result = rpc(MAINNET, "getMultipleAccounts", [keys, {
-        "commitment": "finalized", "encoding": "base64", "dataSlice": {"offset": 0, "length": 45}
-    }])
-    accounts = dict(zip(keys, result["value"], strict=True))
+    accounts, slots = {}, []
+    for i in range(0, len(keys), 100):
+        batch = keys[i:i + 100]
+        result = rpc(MAINNET, "getMultipleAccounts", [batch, {
+            "commitment": "finalized", "encoding": "base64", "dataSlice": {"offset": 0, "length": 45}
+        }])
+        accounts.update(zip(batch, result["value"], strict=True))
+        slots.append(result["context"]["slot"])
     for p in programs:
         program = accounts[p["program_id"]]
         if not program or not program["executable"]:
             raise ValueError("Program status changed")
         address = p["programdata_address"]
         if not address:
-            if program["owner"] != "BPFLoader2111111111111111111111111111111111":
+            loader = {"RUNTIME": "NativeLoader1111111111111111111111111111111"}.get(
+                p["classification"], "BPFLoader2111111111111111111111111111111111")
+            if program["owner"] != loader:
                 raise ValueError("Loader changed")
             continue
         data = accounts[address]
@@ -57,7 +63,7 @@ def verify_programs(programs):
         prefix += b"\x01" + address_bytes(authority) if authority else b"\x00"
         if not record.startswith(prefix):
             raise ValueError("Deployment metadata changed. Review before updating the snapshot.")
-    return result["context"]["slot"]
+    return min(slots)
 
 
 def verify_receipts():

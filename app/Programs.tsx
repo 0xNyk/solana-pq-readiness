@@ -8,12 +8,43 @@ const labels: Record<string, string> = {
   EOA_ON_CURVE: "On-Curve EOA",
   PDA_OR_MULTISIG: "PDA / Multisig",
   IMMUTABLE: "Immutable",
+  RUNTIME: "Validator Built-in",
 };
 const tags: Record<string, string> = {
   EOA_ON_CURVE: "tag-red",
   PDA_OR_MULTISIG: "tag-gold",
   IMMUTABLE: "tag-mint",
+  RUNTIME: "tag-muted",
 };
+/** Since the v3-only rule, a program on older bytecode must be rebuilt before its next upgrade. */
+function Bytecode({
+  version,
+  frozen,
+}: {
+  version: number | null;
+  frozen: boolean;
+}) {
+  if (version === null) return "Native";
+  return (
+    <>
+      <span
+        className={
+          version >= 3 ? "tag-mint" : frozen ? "tag-muted" : "tag-gold"
+        }
+      >
+        V{version}
+      </span>
+      {version < 3 && (
+        <>
+          <br />
+          <small className="exp-cell-note">
+            {frozen ? "Frozen, still runs" : "Rebuild to upgrade"}
+          </small>
+        </>
+      )}
+    </>
+  );
+}
 function Address({ value }: { value: string | null }) {
   return value ? (
     <a
@@ -78,10 +109,12 @@ export default function Programs({ children }: { children: React.ReactNode }) {
             <tr>
               <th>Program</th>
               <th>Category</th>
-              <th>Classification</th>
+              <th>Upgrade Control</th>
+              <th>sBPF</th>
+              <th>Classical Crypto Found</th>
+              <th>Reads Instructions</th>
               <th>Program ID</th>
               <th>Upgrade Authority</th>
-              <th>Loader</th>
               <th className="num">Last Deployed Slot</th>
             </tr>
           </thead>
@@ -101,16 +134,33 @@ export default function Programs({ children }: { children: React.ReactNode }) {
                     {labels[p.classification].toUpperCase()}
                   </span>
                 </td>
+                <td>
+                  <Bytecode
+                    version={p.sbpf_version}
+                    frozen={p.classification === "IMMUTABLE"}
+                  />
+                </td>
+                <td>
+                  {p.classical_crypto.join(", ") ||
+                    (p.sbpf_version === null ? "Not checked" : "None found")}
+                </td>
+                <td>
+                  {p.reads_instructions
+                    ? "Yes"
+                    : p.sbpf_version === null
+                      ? "Not checked"
+                      : "Not found"}
+                </td>
                 <td className="tx-links">
                   <Address value={p.program_id} />
                 </td>
                 <td className="tx-links">
                   <Address value={p.upgrade_authority} />
                 </td>
-                <td>{p.loader}</td>
                 <td className="num">
                   <code>
-                    {p.last_deployed_slot?.toLocaleString("en-US") ?? "Unknown"}
+                    {p.last_deployed_slot?.toLocaleString("en-US") ??
+                      (p.classification === "RUNTIME" ? "None" : "Unknown")}
                   </code>
                 </td>
               </tr>
