@@ -3,6 +3,7 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
+from compat.run import check_boundaries
 from verification import check, runtime
 
 
@@ -10,6 +11,19 @@ class ParserScoreTests(unittest.TestCase):
     def setUp(self):
         self.results = json.loads((runtime.COMPAT / "results.json").read_text())
         self.wires = json.loads((runtime.COMPAT / "wires.json").read_text())
+
+    def test_boundary_matrix_matches_exact_locked_builds_and_sizes(self):
+        rows = json.loads((runtime.COMPAT / "boundaries.json").read_text())["tests"]
+        check_boundaries(rows)
+        for invalid in [
+            rows[:-1],
+            rows + [rows[0]],
+            [dict(r, version="0.0.0") for r in rows],
+            [dict(rows[0], boundary="unrecognized"), *rows[1:]],
+            [dict(rows[0], bytes=8189), *rows[1:]],
+        ]:
+            with self.assertRaises(ValueError):
+                check_boundaries(invalid)
 
     def test_all_rows_have_verified_breakdowns(self):
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]

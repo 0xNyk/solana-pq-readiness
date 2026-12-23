@@ -27,6 +27,11 @@ python3 solpq.py check ../agave --repo anza-xyz/agave \
 
 Read `checks.<key>.status`, `points`, `summary`, `fix` and `evidence`. A comparison includes `base_sha`, `base_source_score`, signed `point_changes` and `regressions`. The gate returns 1 for any check that loses points, even if another check improves. A successful scan returns 0 unless the gate fires. Usage and scan errors return 2. Keep stderr separate from JSON. Treat local paths as private when sharing artifacts.
 
+## Choose the evidence for your change
+
+- For 12 KiB work, [install the locked dependencies](https://github.com/0xNyk/solana-pq-readiness#test-the-12-kib-target) and run `python3 compat/run.py --boundaries`. Record the SDK build, signer count, byte length and first failing step. Distinguish the 8,192 B Edgenet limit from the 12,288 B model. An offline round trip gives no evidence of validator acceptance.
+- For Constellation, add `--index constellation` to `report` or `check`. Use `--base HEAD --lean --fail-on-regression --json` on a working tree or supply the PR base commit in CI. Inspect source order for compute adjustments and bundle confirmations. The five source checks measure code patterns. They cannot establish delivery or ordering under multiple proposers.
+
 ## Verify the affected behavior
 
 | Work area | Evidence to collect |

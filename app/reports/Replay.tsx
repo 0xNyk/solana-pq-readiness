@@ -55,6 +55,7 @@ const limits = [4096, 8192, 12288, 16384] as const;
 const scenarios = [
   { key: "payer", label: "Fee payer only", tone: "is-mint" },
   { key: "sponsored", label: "Sponsored", tone: "is-gold" },
+  { key: "funded", label: "Funded wallets", tone: "is-gold" },
   { key: "wallets", label: "Every wallet", tone: "is-gold" },
   { key: "all", label: "Every signer", tone: "is-red" },
 ] as const;
@@ -157,7 +158,7 @@ export default function Replay() {
           </div>
         ))}
         <div className="replay-kpi" style={{ padding: 12 }}>
-          <span className="replay-kpi-label">Fixed by a 12,288 B limit</span>
+          <span className="replay-kpi-label">Fit the 12,288 B model</span>
           <strong className="replay-kpi-val">
             {over.count
               ? ((100 * fixed.count) / over.count).toFixed(0) + "%"
@@ -239,11 +240,12 @@ export default function Replay() {
           “Sponsored” keeps the fee payer on Ed25519 when another wallet signs.
           “Every wallet” means every signer except keys that only sign to create
           their own account. Some of those signers never hold SOL and may be
-          services rather than people. Leaving them on Ed25519 too gives{" "}
-          {pct(mldsa.funded.over["8192"].pct)} over 8,192 B. Signers that stay
-          on Ed25519 take 65 B each. {fmt(overall.structural_limit.count)}{" "}
-          transactions exceed 64 accounts, 64 instructions or 12 signatures.
-          Intervals resample {study.days} days, so treat them as rough.
+          services rather than people. The “Funded wallets” scenario leaves them
+          on Ed25519 too and gives {pct(mldsa.funded.over["8192"].pct)} over
+          8,192 B. Signers that stay on Ed25519 take 65 B each.{" "}
+          {fmt(overall.structural_limit.count)} transactions exceed 64 accounts,
+          64 instructions or 12 signatures. Intervals resample {study.days}{" "}
+          days, so treat them as rough.
         </figcaption>
       </figure>
       <div className="replay-block">
@@ -346,7 +348,9 @@ export default function Replay() {
           {pct(falcon.wallets.over["8192"].pct)} of transactions would exceed
           8,192 B when every wallet uses it (
           {range(falcon.wallets.over["8192"])}
-          ). SIMD-0759 does not define this signature type.
+          ). At 12,288 B, {fmt(falcon.wallets.over["12288"].count)} would still
+          exceed the limit ({pct(falcon.wallets.over["12288"].pct)}). SIMD-0759
+          does not define this signature type.
         </p>
       </div>
       <div className="replay-block">

@@ -167,3 +167,28 @@ test("both dashboards disclose any unavailable upstream revisions", async ({
     }
   }
 });
+
+test("filters source evidence by Constellation check and match level", async ({
+  page,
+}) => {
+  await page.goto("/constellation/");
+  await page
+    .getByLabel("Constellation check", { exact: true })
+    .selectOption("dynamic_compute");
+  for (const status of ["PARTIAL", "UNOBSERVED", "PASS"]) {
+    await page
+      .getByLabel("Evidence level", { exact: true })
+      .selectOption(status);
+    const expected = constellation.repos.filter(
+      (r) => r.checks.dynamic_compute.status === status,
+    );
+    await expect(page.locator("#repo-count")).toHaveText(
+      String(expected.length),
+    );
+    await expect(page.locator("#rows .row")).toHaveCount(expected.length);
+  }
+  await page.locator("#reset-repositories").click();
+  await expect(page.locator("#repo-count")).toHaveText(
+    String(constellation.repos.length),
+  );
+});

@@ -37,11 +37,18 @@ export default function Dashboard({
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [runtime, setRuntime] = useState("");
+  const [signal, setSignal] = useState("");
+  const [coverage, setCoverage] = useState("");
   const [sort, setSort] = useState(initialSort);
+  const signalIndex = constellationChecks.findIndex((c) => c.key === signal);
   const query = search.trim().toLowerCase();
   const visible = rows
     .filter(
       (r) =>
+        (!signal ||
+          (coverage
+            ? r.statuses[signalIndex] === coverage
+            : r.statuses[signalIndex] !== "PASS")) &&
         (!runtime || runtime === r.runtime_status) &&
         (!category || category === r.category) &&
         (!query ||
@@ -68,7 +75,11 @@ export default function Dashboard({
             </span>
           </h2>
           <div className="repo-actions flex">
-            {(search || category || runtime || sort !== initialSort) && (
+            {(search ||
+              category ||
+              runtime ||
+              signal ||
+              sort !== initialSort) && (
               <button
                 id="reset-repositories"
                 type="button"
@@ -76,6 +87,8 @@ export default function Dashboard({
                   setSearch("");
                   setCategory("");
                   setRuntime("");
+                  setSignal("");
+                  setCoverage("");
                   setSort(initialSort);
                   input.current?.focus();
                 }}
@@ -134,7 +147,37 @@ export default function Dashboard({
           <span id="legend-summary" role="status">
             Showing {visible.length} of {rows.length} audited repositories
           </span>
-          {!isCon && (
+          {isCon ? (
+            <>
+              <select
+                aria-label="Constellation check"
+                value={signal}
+                onChange={(e) => {
+                  setSignal(e.target.value);
+                  setCoverage("");
+                }}
+              >
+                <option value="">All checks</option>
+                {constellationChecks.map((c) => (
+                  <option key={c.key} value={c.key}>
+                    {c.column}
+                  </option>
+                ))}
+              </select>
+              {signal && (
+                <select
+                  aria-label="Evidence level"
+                  value={coverage}
+                  onChange={(e) => setCoverage(e.target.value)}
+                >
+                  <option value="">Partial or unobserved</option>
+                  <option value="UNOBSERVED">Unobserved</option>
+                  <option value="PARTIAL">Partial</option>
+                  <option value="PASS">Full match</option>
+                </select>
+              )}
+            </>
+          ) : (
             <select
               aria-label="V2 runtime status"
               value={runtime}
@@ -156,7 +199,7 @@ export default function Dashboard({
             </div>
           ))}
         </div>
-        {rows.map((row) =>
+        {visible.map((row) =>
           row.source_note ? (
             <p className="source-note" key={row.repo}>
               <strong>{row.name}</strong> · {row.source_note}

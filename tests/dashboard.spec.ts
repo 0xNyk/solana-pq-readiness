@@ -662,3 +662,35 @@ test("untested repositories cannot earn runtime credit in the map, table or expo
   await page.locator("#reset-repositories").click();
   await expect(filter).toHaveValue("");
 });
+
+test("compares the exact 12 KiB boundary with Edgenet and the encoder", async ({
+  page,
+}) => {
+  await page.goto("/transactions/#simulator");
+  await page.locator('[data-preset="target"]').click();
+  for (const delta of [0, 1, -1]) {
+    if (delta)
+      await page
+        .locator("#sim-data")
+        .press(delta === 1 ? "ArrowRight" : "ArrowLeft");
+    if (delta === -1) await page.locator("#sim-data").press("ArrowLeft");
+    const bytes = encodedSize(4, [2], 902 + delta, undefined, 3, 0);
+    expect(bytes).toBe(12288 + delta);
+    await expect(page.locator("#sim-total-bytes")).toHaveText(
+      bytes.toLocaleString("en-US") + " B",
+    );
+    await expect(page.locator("#th-target")).toContainText(
+      delta === 0 ? "exact fit" : delta === 1 ? "1 B over" : "1 B free",
+    );
+    await expect(page.locator("#th-txv2")).toContainText(
+      (4096 + delta).toLocaleString("en-US") + " B over",
+    );
+    await expect(page.locator("#sim-snippet")).toContainText("12 KiB model");
+  }
+  const probes = page.getByRole("table", { name: "Signed V2 size boundaries" });
+  await expect(probes.locator("tbody tr")).toHaveCount(14);
+  await expect(probes.getByText("Exact", { exact: true })).toHaveCount(4);
+  await expect(
+    probes.getByText("Wrong format", { exact: true }).first(),
+  ).toBeVisible();
+});

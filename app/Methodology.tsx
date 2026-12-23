@@ -85,9 +85,11 @@ export default function Methodology({
             25-49 and minimal below 25. A pass can mean the scanner found
             nothing to flag. For example, a pass on transaction size means it
             found no hardcoded 1,232 B limit. It does not prove that larger
-            transactions work. The SDK check only shows which library a
-            repository uses. For results from running the code, see{" "}
-            <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
+            transactions work. The{" "}
+            <a href="/transactions/#wire-boundaries">12 KiB probes</a> are
+            separate from the scored Edgenet tests. The SDK check only shows
+            which library a repository uses. For results from running the code,
+            see <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
             are not scored. The scanner reads TypeScript, JavaScript, Rust and
             C. Libraries in Go, Python, C#, Java and Kotlin are in the SDK tests

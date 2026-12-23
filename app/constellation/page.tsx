@@ -77,6 +77,10 @@ function Intro() {
             a wallet or another SDK.
           </p>
           <a href="#scoring">How scoring works ↓</a>
+          {" · "}
+          <a href="/developers/?index=constellation#local-check">
+            Check a branch
+          </a>
         </div>
       </div>
     </>

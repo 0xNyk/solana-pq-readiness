@@ -58,6 +58,75 @@ class SolPQCliTests(unittest.TestCase):
         self.assertIn("checks", report)
         self.assertIn("v2_failure", report)
 
+    def test_constellation_report_uses_its_snapshot_and_url(self):
+        done = self.run_cli(
+            "report", "anza-xyz/kit", "--index", "constellation", "--json"
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = json.loads(done.stdout)
+        self.assertEqual(report["repo"], "anza-xyz/kit")
+        self.assertEqual(report["index"], "constellation")
+        self.assertIsInstance(report["source_score"], int)
+        self.assertIn("checks", report)
+        self.assertTrue(
+            report["report_url"].endswith("/repositories/anza-xyz/kit/#constellation")
+        )
+        self.assertNotIn("runtime_status", report)
+
+    def test_constellation_check_preserves_ordered_dynamic_compute_evidence(self):
+        self.write(
+            "src/client.ts",
+            "setComputeUnitLimit(200_000);\nestimateComputeUnits(message);\n",
+        )
+        base = self.commit("limit before estimate")
+        self.write(
+            "src/client.ts",
+            "estimateComputeUnits(message);\nsetComputeUnitLimit(200_000);\n",
+        )
+        done = self.run_cli(
+            "check",
+            str(self.root),
+            "--repo",
+            "example/local",
+            "--index",
+            "constellation",
+            "--base",
+            "HEAD",
+            "--lean",
+            "--fail-on-regression",
+            "--json",
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = json.loads(done.stdout)
+        self.assertEqual(report["index"], "constellation")
+        self.assertEqual(report["base_sha"], base)
+        self.assertGreater(report["checks"]["dynamic_compute"]["points"], 10)
+        self.assertEqual(report["point_changes"]["dynamic_compute"], 10)
+        self.assertNotIn("runtime_status", report)
+        self.assertEqual(report["regressions"], [])
+
+        self.commit("estimation first")
+        self.write(
+            "src/client.ts",
+            "setComputeUnitLimit(200_000); estimateComputeUnits(message);",
+        )
+        regressed = self.run_cli(
+            "check",
+            str(self.root),
+            "--repo",
+            "example/local",
+            "--index",
+            "constellation",
+            "--base",
+            "HEAD",
+            "--fail-on-regression",
+            "--json",
+        )
+        self.assertEqual(regressed.returncode, 1, regressed.stderr)
+        self.assertEqual(
+            json.loads(regressed.stdout)["regressions"], ["dynamic_compute"]
+        )
+
     def test_check_json_compares_clean_working_tree_to_head(self):
         self.write("src/client.ts", "export const client = true;\n")
         base = self.commit("baseline")
