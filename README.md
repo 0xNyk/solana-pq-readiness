@@ -1,18 +1,52 @@
 # Solana Post-Quantum Readiness Index
 
-[Open the index](https://solpq.xyz/) · [Browser workbench](https://solpq.xyz/demo/) · [Full audit results](AUDIT_SUMMARY.md)
+[![Verify scanner decisions](https://github.com/0xNyk/solana-pq-readiness/actions/workflows/verify-scanners.yml/badge.svg?branch=main)](https://github.com/0xNyk/solana-pq-readiness/actions/workflows/verify-scanners.yml)
 
-The index scores Solana repositories against the Edgenet `5.0.0-alpha.2` baseline. Search by project, category or language, open a row for commit-pinned evidence, or export the filtered results as CSV.
+[Dashboard](https://solpq.xyz/) · [Developer guide](https://solpq.xyz/developers/) · [JSON feed](https://solpq.xyz/data.json) · [Audit summary](AUDIT_SUMMARY.md) · [Contributing](#contributing)
 
-Each repository earns up to 20 points for each of five checks.
+SolPQ helps Solana maintainers find code that may need to change for post-quantum transactions. Each report links source findings to a Git commit and lists any V2 parser tests by package version. The scanner uses Solana Edgenet `5.0.0-alpha.2` as its baseline.
 
-- Off-curve PDA and associated token account support
-- Transaction size limits
-- Signature format assumptions
-- TxV2 compute budget and priority fee configuration
-- SDK compatibility
+**Source checks alone can earn at most 70/100.** A score describes the evidence collected for a project. It cannot certify that a wallet, program or validator is quantum-safe.
+
+## Quick start
+
+With Git and Python 3.11 or newer, read a bundled report without installing packages or connecting a wallet.
+
+```sh
+git clone https://github.com/0xNyk/solana-pq-readiness.git
+cd solana-pq-readiness
+python3 solpq.py report anza-xyz/agave
+```
+
+Look for the scanned commit, published score and V2 status. If the status is `UNTESTED`, the index has no comparable runtime result for that repository.
+
+| I want to… | Start here |
+| --- | --- |
+| Check a patch before opening a PR | [Compare a working tree with its base](#check-your-branch) |
+| Run the Next.js dashboard | [Local development](#local-development) |
+| Understand a score | [Scoring rules](#how-readiness-is-scored) and [Lean verification](#verify-the-published-scores) |
+| Reproduce a finding | [Replay the pinned checkout](#reproduce-a-source-check) |
+| Inspect transaction measurements | [Transaction tests](https://solpq.xyz/transactions/) and [data sources](#data-and-reports) |
+| Integrate the CLI into CI | [Agent and maintainer guide](AGENTS.md) |
+
+## Contributing
+
+For a questionable score, [open an issue](https://github.com/0xNyk/solana-pq-readiness/issues/new) with the report URL, scanned commit, check name and a link to the relevant source lines. For a runtime discrepancy, include the package version, fixture and observed result. Remove credentials and private paths from logs.
+
+For a code change, fork the repository, create a branch and open a pull request against `main`. Describe the behavior before and after the change and list the checks you ran. Small reproductions are especially useful for scanner false positives.
+
+| Change | Files and checks |
+| --- | --- |
+| CLI | Edit [solpq.py](solpq.py) and run `python3 -m unittest tests.test_cli`. |
+| Scanner or scoring | Add a regression case in [tests/](tests/), update the matching [Lean rules](verification/) and [verify both snapshots](#verify-the-published-scores). |
+| Dashboard | Edit [app/](app/) or [lib/](lib/), then run the [web checks](#local-development). |
+| Runtime compatibility | Include the tested version and fixture in [compat/](compat/). Follow the [refresh procedure](#data-and-reports) when changing recorded outcomes. |
+
+Keep local experiments in `.scratch/`. Commit any fixtures and lockfile changes your patch needs. A documentation or UI change can use the existing snapshots.
 
 ## How readiness is scored
+
+The scanner checks off-curve account handling, transaction size limits, signature formats, TxV2 compute budgets and priority fees, and SDK compatibility.
 
 The five source checks contribute **up to 70 points**. A pass contributes 14, partial evidence 7 and a failure 0. A pass can mean the scanner found nothing to flag. The CLI and JSON preserve the raw source subtotal out of 100 for branch comparisons.
 
@@ -87,7 +121,7 @@ Run `python3 constellation.py` to scan the core repositories listed in the PQ sn
 
 ## Local development
 
-Use Node.js 22, pnpm 9 and Python 3.11 or later. The site builds from the checked-in snapshot without RPC credentials or GitHub access.
+Use Node.js 22 and pnpm 9.15.9 from [package.json](package.json). The site builds from the checked-in snapshot without RPC credentials or GitHub access.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -99,10 +133,11 @@ Open [localhost:3000](http://localhost:3000). Next.js generates a static export 
 ```sh
 pnpm typecheck
 pnpm exec playwright install chromium --only-shell
-pnpm test
+pnpm build
+pnpm exec playwright test
 ```
 
-The test command runs the offline audit checks, builds the site and runs Chromium against the export. To preview that build, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
+Playwright uses Python 3.11+ to serve the static export on port 4189. For the combined Python, build and browser suite, [install Lean](#verify-the-published-scores) and run `pnpm test`. The block replay tests skip when NumPy or Requests is missing. To include them in an isolated environment, run `uv run --no-project --with numpy --with requests pnpm test`. To preview that build, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
 
 ### Edgenet validator compatibility
 
@@ -125,7 +160,7 @@ The probe only reads public data. It requires no wallet and cannot establish whe
 The [refresh log](REFRESH.md) lists the latest scores, changes to scanned commits and any repositories whose branch tips we could not verify.
 
 - [data/scoreboard.json](data/scoreboard.json) supplies the index and the public `/data.json` download. The build writes evidence to `/evidence/<commit>.json`. Opening a row loads only that repository’s details. The dashboard reuses successful responses while the page remains open.
-- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git, an authenticated GitHub CLI and the [compatibility toolchains](compat/run.py). Before scanning, it runs `python3 compat/run.py --check` and `python3 compat/matrix.py`. A mismatch stops publication. When updating pinned packages, regenerate the saved outcomes with `python3 compat/run.py` and review the matrix before refreshing the index. CI checks the saved fixtures and scoring rules offline. It clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. A repository that GitHub no longer serves keeps its last verified result and a note. For repositories that cover many chains, `SOLANA_PATHS` limits the scan to their Solana folders. `REVIEWED_LIMITS` lists the size limits that a person traced to the legacy format or found unused. It matches exact lines, so an edited line counts again. The PR list and its verification date are maintained separately in the JSON file.
+- [audit.py](audit.py) refreshes the scoreboard and [AUDIT_SUMMARY.md](AUDIT_SUMMARY.md). Run `python3 audit.py` with Git, an authenticated GitHub CLI and the [compatibility toolchains](compat/run.py). Before scanning, it runs `python3 compat/run.py --check` and `python3 compat/matrix.py`. A mismatch stops publication. When updating pinned packages, regenerate the saved outcomes with `python3 compat/run.py` and review the matrix before refreshing the index. CI checks the saved fixtures and scoring rules offline. The refresh script clones the configured branches into temporary directories and retains the previous snapshot if a repository fails. A repository that GitHub no longer serves keeps its last verified result and a note. For repositories that cover many chains, `SOLANA_PATHS` limits the scan to their Solana folders. `REVIEWED_LIMITS` lists the size limits that a person traced to the legacy format or found unused. It matches exact lines, so an edited line counts again. The PR list and its verification date are maintained separately in the JSON file.
 - [replay/blocks.py](replay/blocks.py) measures which mainnet transactions fit TxV2 with post-quantum signers. It samples whole blocks at random over seven days, then writes the site's figures to `blocks.json` and one row per transaction to `blocks.csv.gz`. A row's block and index locate the transaction. Rows that exceed 8,192 bytes also carry the signature. The older per-protocol sample from `replay.py` covers only seconds of traffic for some programs, so the site no longer quotes it. [replay/program.py](replay/program.py) samples one rarely used program across the same span. [replay/edgenet_shapes.mjs](replay/edgenet_shapes.mjs) signs rebuilt mainnet messages with real ML-DSA-44 keys and simulates them on Edgenet. [mainnet.py](mainnet.py) reads the program table and the facts under “Beyond signatures” from mainnet, and writes [public/mainnet-exposure.json](public/mainnet-exposure.json) and [public/mainnet-cryptography.json](public/mainnet-cryptography.json). The other dated reports live in [app/reports/](app/reports/). A scoreboard refresh leaves these studies unchanged.
 - [compat/](compat/) runs finalized transactions through published SDK releases in TypeScript, Rust, Go, Python, Java, Kotlin and C#, and through the parsers of Firedancer and the Ledger Solana app, built from pinned source. `python3 compat/run.py --check` repeats the tests with the locked versions and compares them with `compat/results.json`. The same run gives every SDK the transactions in `compat/invalid.json`: 34 that each break one rule and 12 valid ones, most at a limit. `compat/providers/resolve.py` records which Solana library a fresh install of each provider SDK brings in. `compat/invalid.mjs` builds and signs them and records the answer of an Edgenet node. `python3 compat/matrix.py` fetches every line of code cited in `compat/matrix.json` at its pinned version and checks the test results it refers to.
 - The Dec 22, 2026 receipts record five primary-source runs: Jito bundle breakage, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor fanout, Quantumglow STARK aggregation, and the SIMD-0772 ML-DSA-44 QUIC datagram verifier (`0xNyk/simd-0772-verifier` at `008d6ffe`). Measured results and modeled results are labeled separately. They do not change repository scores. Jito-Solana, Firedancer, Squads v4, and both Agave rows link to the matching receipt. The SIMD-0772 verifier is also listed under Community and Research Prototypes as an unscored conformance suite.
