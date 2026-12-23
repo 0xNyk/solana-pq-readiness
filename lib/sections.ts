@@ -42,6 +42,17 @@ export const reportPages = {
       "edgenet-probes": "Edgenet probes",
     },
   },
+  "/developers/": {
+    name: "Developers",
+    title: "Check Solana PQ readiness in your checkout",
+    description:
+      "Find the source lines behind a score, compare your branch with a base commit and test how your build handles V2 transactions.",
+    sections: {
+      "local-check": "Local CLI",
+      "ci-check": "CI checks",
+      "runtime-tests": "Runtime tests",
+    },
+  },
 } as const;
 export type ReportPath = keyof typeof reportPages;
 

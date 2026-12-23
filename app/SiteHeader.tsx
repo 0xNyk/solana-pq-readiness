@@ -21,6 +21,7 @@ const everySection = (page: Page) => ({
     Repositories: (page === "pq" ? "" : "/") + "#repositories",
     "Mainnet programs": (page === "pq" ? "" : "/") + "#mainnet-elf-layer",
     "Wallet demo": "/demo/",
+    "Developer guide": "/developers/",
     "Audit JSON": "/data.json",
     "Contribute on GitHub": source,
   },

@@ -1,0 +1,96 @@
+.guide {
+  max-width: 860px;
+  padding-bottom: 36px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.guide section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--header-height);
+}
+.guide h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.03em;
+}
+.guide h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+.guide p {
+  color: #bcbcc2;
+  margin: 10px 0;
+  max-width: 76ch;
+}
+.guide a {
+  color: var(--mint);
+  text-underline-offset: 3px;
+}
+.guide code,
+.guide dt {
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+  color: #e5e5e7;
+}
+.guide pre,
+.command {
+  padding: 12px 16px;
+  border: 1px solid #2d3230;
+  background: #101312;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.command,
+.picker,
+.picker label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.command code {
+  flex: 1;
+  min-width: 0;
+  color: var(--mint);
+}
+.picker {
+  margin-top: 24px;
+  justify-content: space-between;
+}
+.picker label {
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 600;
+}
+.command button,
+.picker select {
+  cursor: pointer;
+  background: #1a1e1c;
+  border: 1px solid #39423e;
+  padding: 8px 12px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: #fff;
+  max-width: 100%;
+  font:
+    14px Arial,
+    sans-serif;
+}
+.command button:hover,
+.picker select:hover {
+  border-color: var(--mint);
+}
+.guide dl {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px 12px;
+}
+.guide dt {
+  color: var(--mint);
+}
+.guide dd {
+  margin: 0;
+  color: #d4d4d7;
+}

@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Read a bundled SolPQ report or compare a local Git checkout with a commit."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+import audit
+from verification.check import verify_snapshot
+from verification.source import extractor, verify_sources
+
+
+def git(root, *args):
+    return subprocess.check_output(
+        ["git", "-C", root, *args],
+        stderr=subprocess.PIPE,
+        timeout=120,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
+    )
+
+
+def selected(name, paths):
+    path = Path(name)
+    if path.is_absolute() or ".." in path.parts or "\\" in name:
+        raise ValueError(f"Unsupported Git path {name!r}")
+    if paths and not any(name == p or name.startswith(p + "/") for p in paths):
+        return False
+    if path.name in {"package.json", "Cargo.toml"}:
+        return not any(
+            p.startswith(".") or p.lower() in audit.SKIP_DIRS for p in path.parts[:-1]
+        )
+    return audit.is_source_file(name)
+
+
+def save(dest, name, data):
+    path = dest / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as f:
+        f.write(data)
+
+
+def working_files(root, dest, paths):
+    names = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    for raw in sorted(set(names.split(b"\0"))):
+        name = os.fsdecode(raw)
+        if not name or not selected(name, paths):
+            continue
+        path = root / name
+        if not path.is_file() or path.resolve() != path:
+            continue
+        if (
+            path.name not in {"package.json", "Cargo.toml"}
+            and path.stat().st_size > 512000
+        ):
+            continue
+        save(dest, name, path.read_bytes())
+
+
+def committed_files(root, dest, paths, sha):
+    # Read regular blobs in a single batch. Never switch branches or run a checkout filter.
+    files = []
+    for entry in git(root, "ls-tree", "-rlz", sha).split(b"\0"):
+        if not entry:
+            continue
+        meta, raw = entry.split(b"\t", 1)
+        mode, _, oid, size = meta.split()
+        name = os.fsdecode(raw)
+        if mode not in (b"100644", b"100755") or not selected(name, paths):
+            continue
+        if Path(name).name in {"package.json", "Cargo.toml"} or int(size) <= 512000:
+            files.append((name, oid))
+    with tempfile.TemporaryFile() as batch:
+        batch.writelines(oid + b"\n" for _, oid in files)
+        batch.seek(0)
+        with subprocess.Popen(
+            ["git", "-C", root, "cat-file", "--batch"],
+            stdin=batch,
+            stdout=subprocess.PIPE,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
+        ) as proc:
+            for name, oid in files:
+                header = proc.stdout.readline().split()
+                if len(header) != 3 or header[:2] != [oid, b"blob"]:
+                    raise ValueError(f"Missing Git blob for {name}")
+                data = proc.stdout.read(int(header[2]))
+                if proc.stdout.read(1) != b"\n":
+                    raise ValueError(f"Incomplete Git blob for {name}")
+                save(dest, name, data)
+            if proc.wait():
+                raise ValueError("Could not read base commit")
+
+
+def scan(root, item, sha, lean, base=False):
+    repo = item[1]
+    paths = audit.SOLANA_PATHS.get(repo)
+    with tempfile.TemporaryDirectory(prefix="solpq-") as tmp:
+        dest = Path(tmp)
+        if base:
+            committed_files(root, dest, paths, sha)
+        else:
+            working_files(root, dest, paths)
+        if paths and any(not (dest / p).exists() for p in paths):
+            raise ValueError(
+                "Missing configured Solana paths. Check the repository and checkout scope."
+            )
+        meta = {
+            "full_name": repo,
+            "html_url": "https://github.com/" + repo,
+            "stars": 0,
+            "language": "",
+            "default_branch": "",
+            "pushed_at": "",
+        }
+        row = audit.analyze_checkout(item, dest, meta, sha)
+        if not row["files_scanned"]:
+            raise ValueError(
+                "No eligible source files in "
+                + ("base commit" if base else "working tree")
+            )
+        if lean:
+            row["source_check"] = verify_sources(extractor(), dest, "scoreboard", row)
+            with redirect_stdout(sys.stderr):
+                verify_snapshot(
+                    "scoreboard",
+                    {"repos": [row], "total_repos": 1, "avg_score": row["score"]},
+                )
+        # An edited file does not have a permalink. Never emit source lines into CI logs.
+        for check in row["checks"].values():
+            check["evidence"] = [
+                {"file": e["file"], "line": e["line"]} for e in check["evidence"]
+            ]
+        result = {
+            "source_score": sum(c["points"] for c in row["checks"].values()),
+            "files_scanned": row["files_scanned"],
+            "checks": row["checks"],
+        }
+        if lean:
+            result["source_check"] = row["source_check"]
+        return result
+
+
+def compare(args):
+    root = args.path.resolve()
+    if (
+        Path(
+            os.fsdecode(git(root, "rev-parse", "--show-toplevel")).rstrip("\n")
+        ).resolve()
+        != root
+    ):
+        raise ValueError("Pass the root of the Git working tree")
+    entries = git(root, "ls-files", "-t", "-z").split(b"\0")
+    if any(entry.startswith((b"S ", b"M ")) for entry in entries):
+        raise ValueError("Use a full checkout with no unresolved merges")
+    sha = git(root, "rev-parse", "--verify", "HEAD").decode().strip()
+    if not re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", args.repo):
+        raise ValueError("Expected --repo OWNER/REPOSITORY")
+    item = next(
+        (i for i in audit.REPOS if i[1].lower() == args.repo.lower()),
+        ("Local", args.repo, args.repo, None),
+    )
+    base_sha = None
+    if args.base is not None:
+        if not args.base.strip():
+            raise ValueError("Expected a non-empty --base ref")
+        try:
+            base_sha = (
+                git(
+                    root,
+                    "rev-parse",
+                    "--verify",
+                    "--end-of-options",
+                    args.base + "^{commit}",
+                )
+                .decode()
+                .strip()
+            )
+        except subprocess.CalledProcessError as error:
+            raise ValueError(
+                f"Base commit {args.base!r} is unavailable. Fetch the base revision in the target checkout."
+            ) from error
+    current = scan(root, item, sha, args.lean)
+    result = dict(
+        kind="working-tree", repo=item[1], head_sha=sha, lean=args.lean, **current
+    )
+    if base_sha:
+        base = scan(root, item, base_sha, args.lean, True)
+        diff = {
+            key: c["points"] - base["checks"][key]["points"]
+            for key, c in current["checks"].items()
+        }
+        result.update(
+            base_sha=base_sha,
+            base_source_score=base["source_score"],
+            point_changes=diff,
+            regressions=[k for k, d in diff.items() if d < 0],
+        )
+    return result
+
+
+def report(args):
+    snapshot = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())
+    for row in snapshot["repos"]:
+        if row["repo"].lower() == args.repo.lower():
+            return dict(
+                kind="snapshot",
+                generated_at=snapshot["generated_at"],
+                report_url=f"https://solpq.xyz/repositories/{row['repo'].lower()}/",
+                source_score=row.get("source_score", row["score"]),
+                **{k: v for k, v in row.items() if k != "source_score"},
+            )
+    raise ValueError(
+        "Repository missing from bundled PQ index. Use check for a local project."
+    )
+
+
+def render(result):
+    print(f"{result['repo']}  {result['kind']}  HEAD {result['head_sha']}")
+    if result.get("source_note"):
+        print(result["source_note"])
+    print(f"Source {result['source_score']}/100 · {result['files_scanned']} files")
+    if result["kind"] == "snapshot":
+        print(
+            f"Published {result['score']}/100 · {result['generated_at']} · {result['report_url']}"
+        )
+        if f := result.get("v2_failure"):
+            print(
+                f"V2 read failed · {f['package']} {', '.join(f['versions'])} · 0/{f['fixtures']} · {f['tested_at']}"
+            )
+            print(
+                "https://solpq.xyz/transactions/#"
+                + ("code-matrix" if f.get("decoder") else "sdk-tests")
+            )
+    else:
+        print(
+            "Source only. No local runtime test. Lean cross-check "
+            + ("passed" if result["lean"] else "off")
+        )
+    if "base_sha" in result:
+        print(f"Base {result['base_sha']} · {result['base_source_score']}/100")
+    for key, c in result["checks"].items():
+        delta = f" ({result['point_changes'][key]:+d})" if "base_sha" in result else ""
+        print(f"\n{c['status']:7} {key} {c['points']}/20{delta}")
+        print("  " + c["summary"])
+        for e in c["evidence"]:
+            print("  " + e.get("url", f"{e['file']}:{e['line']}"))
+        if c["fix"] and c["status"] != "PASS":
+            print("  Next: " + c["fix"])
+    if "regressions" in result:
+        print("\nRegressions: " + (", ".join(result["regressions"]) or "none"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    published = commands.add_parser(
+        "report", help="Show a report from this clone's PQ snapshot"
+    )
+    published.add_argument("repo", metavar="OWNER/REPO")
+    local = commands.add_parser(
+        "check", help="Scan a Git working tree without publishing"
+    )
+    local.add_argument(
+        "path",
+        type=Path,
+        metavar="PATH",
+        help="Root of a full Git checkout with a commit",
+    )
+    local.add_argument(
+        "--repo",
+        required=True,
+        help="Upstream OWNER/REPO for scope and validator rules",
+    )
+    local.add_argument("--base", help="Compare with a local commit or ref, e.g. HEAD")
+    local.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="Exit 1 if any check loses points against --base",
+    )
+    local.add_argument(
+        "--lean",
+        action="store_true",
+        help="Cross-check extraction and verdicts with pinned Lean",
+    )
+    for command in [local, published]:
+        command.add_argument(
+            "--json", action="store_true", help="Write one JSON document to stdout"
+        )
+    args = parser.parse_args()
+    if args.command == "check" and args.fail_on_regression and not args.base:
+        parser.error("--fail-on-regression requires --base")
+    try:
+        result = report(args) if args.command == "report" else compare(args)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        parser.error(str(error))
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        render(result)
+    return int(
+        bool(getattr(args, "fail_on_regression", False) and result["regressions"])
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

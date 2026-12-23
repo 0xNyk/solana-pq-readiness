@@ -18,6 +18,18 @@ The [release check](verification/runtime.py) matches named parsers to [saved tes
 
 This rule covers SDK and wallet decoders and the Firedancer and Ledger parsers. Solflare’s test runs its installed web3.js decoder. Experimental builds, transitive dependency lists, stream conversion tests and unrelated benchmarks do not affect this cap. The tested release may differ from the scanned commit.
 
+## Check your branch
+
+Use Python 3.11+ and Git from this repository. The [developer guide](https://solpq.xyz/developers/) generates project-specific commands. [AGENTS.md](AGENTS.md) covers the JSON fields, CI setup and review checklist.
+
+```sh
+python3 solpq.py report anza-xyz/agave
+python3 solpq.py check ../agave --repo anza-xyz/agave --base HEAD
+python3 solpq.py check ../agave --repo anza-xyz/agave --base origin/main --fail-on-regression --json
+```
+
+Use a full target checkout. Replace `origin/main` with the actual base ref or commit available locally. The first command reads the bundled report. The next two compare source checks against the working tree, including non-ignored new files. A point loss on any individual check triggers exit 1 with the gate enabled. Exit 2 means the scan failed. Local checks leave both repositories unchanged and omit the published runtime cap. Add `--lean` to cross-check the local scan after installing Lean.
+
 ## Verify the published scores
 
 Install [Elan](https://lean-lang.org/install/) before refreshing either index or running the Python tests. To check both snapshots without cloning any repositories, run
