@@ -1,0 +1,989 @@
+{
+ "measured_at": "2026-12-23",
+ "benchmark": {
+  "commit": "1a282daf0c02a3b8d49debdb0a76de25709fae40",
+  "edited": false
+ },
+ "agave": {
+  "repo": "https://github.com/anza-xyz/agave-block-production",
+  "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+  "pull": "refs/pull/131/head"
+ },
+ "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+ "rustflags": "-Ctarget-cpu=native",
+ "machine": {
+  "cpu": "AMD EPYC 9354 32-Core Processor",
+  "physical_cores": 32,
+  "logical_cores": 64,
+  "virtual_machine": false,
+  "system": "Linux 7.0.0-48-generic x86_64",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+ },
+ "part": "speed",
+ "idle": true,
+ "machine_in_use_before_each_run": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "runs": 3,
+ "check": {
+  "message_bytes": 156,
+  "rows": [
+   {
+    "in_agave": true,
+    "includes": "signature check",
+    "library": "solana-signature 3.6.0",
+    "ns": {
+     "median": 36100.0,
+     "run_medians": [
+      34710.0,
+      36100.0,
+      37490.0
+     ],
+     "p10": 35840.0,
+     "p90": 36400.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "Ed25519"
+   },
+   {
+    "in_agave": true,
+    "includes": "address check, key decoding and signature check",
+    "library": "ml-dsa 0.1.3",
+    "ns": {
+     "median": 104180.0,
+     "run_medians": [
+      104000.0,
+      104180.0,
+      104180.0
+     ],
+     "p10": 103860.0,
+     "p90": 107640.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "ML-DSA-44"
+   },
+   {
+    "in_agave": true,
+    "includes": "address check only",
+    "library": "solana-typed-signature 0.1",
+    "ns": {
+     "median": 1470.0,
+     "run_medians": [
+      1470.0,
+      1470.0,
+      1480.0
+     ],
+     "p10": 1440.0,
+     "p90": 1500.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "ML-DSA-44"
+   },
+   {
+    "in_agave": false,
+    "includes": "key decoding and signature check",
+    "library": "aws-lc-rs 1.20.0",
+    "ns": {
+     "median": 21880.0,
+     "run_medians": [
+      21880.0,
+      21880.0,
+      21910.0
+     ],
+     "p10": 21731.0,
+     "p90": 22110.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "ML-DSA-44"
+   },
+   {
+    "in_agave": false,
+    "includes": "key decoding and signature check",
+    "library": "solana-ml-dsa f2f4532",
+    "ns": {
+     "median": 14000.0,
+     "run_medians": [
+      13860.0,
+      14000.0,
+      14060.0
+     ],
+     "p10": 13880.0,
+     "p90": 14160.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "ML-DSA-44"
+   },
+   {
+    "in_agave": false,
+    "includes": "key decoding and signature check",
+    "library": "libcrux-ml-dsa 0.0.13",
+    "ns": {
+     "median": 19190.0,
+     "run_medians": [
+      19180.0,
+      19190.0,
+      19220.0
+     ],
+     "p10": 19070.0,
+     "p90": 19370.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "ML-DSA-44"
+   },
+   {
+    "in_agave": false,
+    "includes": "key decoding and signature check",
+    "library": "pqcrypto-falcon 0.4.1",
+    "ns": {
+     "median": 36300.0,
+     "run_medians": [
+      36280.0,
+      36300.0,
+      36310.0
+     ],
+     "p10": 36100.0,
+     "p90": 36550.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "Falcon-512"
+   },
+   {
+    "in_agave": false,
+    "includes": "key decoding and signature check",
+    "library": "fn-dsa 0.4.0",
+    "ns": {
+     "median": 15700.0,
+     "run_medians": [
+      15700.0,
+      15700.0,
+      15730.0
+     ],
+     "p10": 15310.0,
+     "p90": 15920.0,
+     "samples_per_run": 20480
+    },
+    "scheme": "FN-DSA-512 (draft)"
+   }
+  ]
+ },
+ "shred": [
+  {
+   "coding_shreds": 1120,
+   "data_shreds": 1120,
+   "mib": 1,
+   "ms": {
+    "median": 4.021489,
+    "run_medians": [
+     4.017863,
+     4.021489,
+     4.079991
+    ],
+    "p10": 4.017708,
+    "p90": 4.0770290000000005,
+    "samples_per_run": 20
+   },
+   "shred_bytes": 2722720
+  },
+  {
+   "coding_shreds": 5472,
+   "data_shreds": 5472,
+   "mib": 5,
+   "ms": {
+    "median": 19.739725,
+    "run_medians": [
+     19.715157,
+     19.739725,
+     20.062422
+    ],
+    "p10": 19.722934000000002,
+    "p90": 20.443672,
+    "samples_per_run": 20
+   },
+   "shred_bytes": 13302432
+  },
+  {
+   "coding_shreds": 10912,
+   "data_shreds": 10912,
+   "mib": 10,
+   "ms": {
+    "median": 39.53995,
+    "run_medians": [
+     39.433214,
+     39.53995,
+     40.054943
+    ],
+    "p10": 39.525089,
+    "p90": 39.58021,
+    "samples_per_run": 20
+   },
+   "shred_bytes": 26527072
+  }
+ ],
+ "verify": {
+  "rows": [
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 28546.605609268612,
+     "run_medians": [
+      28525.73486499444,
+      28546.605609268612,
+      28548.64342436294
+     ],
+     "p10": 28526.28159195149,
+     "p90": 28556.4414195315,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 1,
+    "transaction_bytes": 220,
+    "transactions": 4096
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 56610.39053450498,
+     "run_medians": [
+      56557.490274624724,
+      56610.39053450498,
+      56674.4861591662
+     ],
+     "p10": 56402.648316399194,
+     "p90": 56740.74117787102,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 2,
+    "transaction_bytes": 220,
+    "transactions": 8192
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 112909.31928257346,
+     "run_medians": [
+      112906.93832362705,
+      112909.31928257346,
+      112911.53771083408
+     ],
+     "p10": 112775.45615104555,
+     "p90": 113302.53109791072,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 4,
+    "transaction_bytes": 220,
+    "transactions": 16384
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 225592.57585627816,
+     "run_medians": [
+      225587.17119463312,
+      225592.57585627816,
+      225687.7884943969
+     ],
+     "p10": 225288.0532030718,
+     "p90": 225814.65472468617,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 8,
+    "transaction_bytes": 220,
+    "transactions": 32768
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 451677.9882752014,
+     "run_medians": [
+      451342.6289648926,
+      451677.9882752014,
+      451811.82740586885
+     ],
+     "p10": 451075.3121015317,
+     "p90": 451928.97251021484,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 16,
+    "transaction_bytes": 220,
+    "transactions": 65536
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 814284.7988294656,
+     "run_medians": [
+      813731.4500214912,
+      814284.7988294656,
+      832604.013964183
+     ],
+     "p10": 783306.9140359209,
+     "p90": 844009.6803799502,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 32,
+    "transaction_bytes": 220,
+    "transactions": 131072
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 1087923.5353899335,
+     "run_medians": [
+      1083480.4169792635,
+      1087923.5353899335,
+      1095533.3920411696
+     ],
+     "p10": 1046464.4064479506,
+     "p90": 1137401.1716120662,
+     "samples_per_run": 12
+    },
+    "scheme": "Ed25519",
+    "threads": 64,
+    "transaction_bytes": 220,
+    "transactions": 262144
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 9523.85660276957,
+     "run_medians": [
+      9520.639076617017,
+      9523.85660276957,
+      9524.30987783059
+     ],
+     "p10": 9511.966188155628,
+     "p90": 9527.225750200645,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 1,
+    "transaction_bytes": 3890,
+    "transactions": 2048
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 18977.284486989145,
+     "run_medians": [
+      18968.769601920594,
+      18977.284486989145,
+      18982.053460191535
+     ],
+     "p10": 18814.533712833258,
+     "p90": 18986.23331676874,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 2,
+    "transaction_bytes": 3890,
+    "transactions": 4096
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 37940.292122927975,
+     "run_medians": [
+      37931.318495038635,
+      37940.292122927975,
+      37946.07669806285
+     ],
+     "p10": 37827.67886264065,
+     "p90": 37959.20437377889,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 4,
+    "transaction_bytes": 3890,
+    "transactions": 8192
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 75874.81276452015,
+     "run_medians": [
+      75871.92559631472,
+      75874.81276452015,
+      75906.25027696353
+     ],
+     "p10": 75761.817700244,
+     "p90": 75903.51473578438,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 8,
+    "transaction_bytes": 3890,
+    "transactions": 16384
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 151728.49585894836,
+     "run_medians": [
+      151713.68379506038,
+      151728.49585894836,
+      151759.5441900608
+     ],
+     "p10": 151563.7934818984,
+     "p90": 151820.48458274285,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 16,
+    "transaction_bytes": 3890,
+    "transactions": 32768
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 279101.10229603923,
+     "run_medians": [
+      275990.44039459695,
+      279101.10229603923,
+      279296.3460634468
+     ],
+     "p10": 270051.3231023154,
+     "p90": 281934.55389393494,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 32,
+    "transaction_bytes": 3890,
+    "transactions": 65536
+   },
+   {
+    "path": "Agave",
+    "per_second": {
+     "median": 377611.6117414417,
+     "run_medians": [
+      374422.2813342897,
+      377611.6117414417,
+      380191.32315000985
+     ],
+     "p10": 359490.0002211432,
+     "p90": 389369.5876091494,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 64,
+    "transaction_bytes": 3890,
+    "transactions": 131072
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 9523.062124630405,
+     "run_medians": [
+      9521.124579075522,
+      9523.062124630405,
+      9529.705098203774
+     ],
+     "p10": 9468.695454875922,
+     "p90": 9529.17495802987,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 1,
+    "transaction_bytes": 3890,
+    "transactions": 2048
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 18988.032440237534,
+     "run_medians": [
+      18982.10738494207,
+      18988.032440237534,
+      18995.738879193716
+     ],
+     "p10": 18970.471668867267,
+     "p90": 18998.90687173253,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 2,
+    "transaction_bytes": 3890,
+    "transactions": 4096
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 37962.74046924941,
+     "run_medians": [
+      37943.99323937347,
+      37962.74046924941,
+      37971.814688181155
+     ],
+     "p10": 37764.04614611548,
+     "p90": 37978.24693914198,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 4,
+    "transaction_bytes": 3890,
+    "transactions": 8192
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 75951.65795645537,
+     "run_medians": [
+      75941.79259980326,
+      75951.65795645537,
+      75957.73693714222
+     ],
+     "p10": 75835.70095409588,
+     "p90": 75969.73049520176,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 8,
+    "transaction_bytes": 3890,
+    "transactions": 16384
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 151867.48012539558,
+     "run_medians": [
+      151818.2175142987,
+      151867.48012539558,
+      151903.13916357528
+     ],
+     "p10": 151731.56189945282,
+     "p90": 151962.8023923772,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 16,
+    "transaction_bytes": 3890,
+    "transactions": 32768
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 281005.9271257505,
+     "run_medians": [
+      280505.3638668319,
+      281005.9271257505,
+      281343.39185757557
+     ],
+     "p10": 269797.3222953338,
+     "p90": 282341.88827330474,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 32,
+    "transaction_bytes": 3890,
+    "transactions": 65536
+   },
+   {
+    "path": "our copy, same library",
+    "per_second": {
+     "median": 380514.30023904424,
+     "run_medians": [
+      376574.81366503786,
+      380514.30023904424,
+      382552.36990378855
+     ],
+     "p10": 368940.977206855,
+     "p90": 392379.98265280045,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 64,
+    "transaction_bytes": 3890,
+    "transactions": 131072
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 41739.49849095816,
+     "run_medians": [
+      41599.26252307408,
+      41739.49849095816,
+      41840.69816108089
+     ],
+     "p10": 41185.446663911454,
+     "p90": 41924.22703639359,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 1,
+    "transaction_bytes": 3890,
+    "transactions": 2048
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 81848.12098015523,
+     "run_medians": [
+      81818.65613975904,
+      81848.12098015523,
+      81864.27171567226
+     ],
+     "p10": 81393.65167272798,
+     "p90": 81973.79612344397,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 2,
+    "transaction_bytes": 3890,
+    "transactions": 4096
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 163009.29809652816,
+     "run_medians": [
+      163008.5390845208,
+      163009.29809652816,
+      163024.97295023262
+     ],
+     "p10": 161116.69287533607,
+     "p90": 163461.28635332515,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 4,
+    "transaction_bytes": 3890,
+    "transactions": 8192
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 326401.68045865174,
+     "run_medians": [
+      325923.6560836235,
+      326401.68045865174,
+      326843.6919716046
+     ],
+     "p10": 325986.39635528746,
+     "p90": 327048.12340269855,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 8,
+    "transaction_bytes": 3890,
+    "transactions": 16384
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 650575.3823847742,
+     "run_medians": [
+      649676.2553063519,
+      650575.3823847742,
+      651304.6386414064
+     ],
+     "p10": 648059.85202963,
+     "p90": 651826.5525508701,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 16,
+    "transaction_bytes": 3890,
+    "transactions": 32768
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 1184077.0829555702,
+     "run_medians": [
+      1161153.922933263,
+      1184077.0829555702,
+      1184305.6728794705
+     ],
+     "p10": 1074122.834377031,
+     "p90": 1191617.4541410196,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 32,
+    "transaction_bytes": 3890,
+    "transactions": 65536
+   },
+   {
+    "path": "our copy, aws-lc-rs",
+    "per_second": {
+     "median": 1412141.3319983897,
+     "run_medians": [
+      1354716.966818147,
+      1412141.3319983897,
+      1418020.9044704053
+     ],
+     "p10": 1341415.6409399414,
+     "p90": 1448371.6482399078,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 64,
+    "transaction_bytes": 3890,
+    "transactions": 131072
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 63758.790533102256,
+     "run_medians": [
+      63618.059042218316,
+      63758.790533102256,
+      63790.200012490175
+     ],
+     "p10": 63555.61911117467,
+     "p90": 63819.619827646515,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 1,
+    "transaction_bytes": 3890,
+    "transactions": 2048
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 124345.36536651282,
+     "run_medians": [
+      124136.22884319825,
+      124345.36536651282,
+      124395.05086272494
+     ],
+     "p10": 123700.00236769534,
+     "p90": 124593.35296895374,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 2,
+    "transaction_bytes": 3890,
+    "transactions": 4096
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 247493.60608788347,
+     "run_medians": [
+      247424.4390469351,
+      247493.60608788347,
+      247683.76974697554
+     ],
+     "p10": 247123.36726101066,
+     "p90": 248103.89956516706,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 4,
+    "transaction_bytes": 3890,
+    "transactions": 8192
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 495276.5987097234,
+     "run_medians": [
+      494568.21680175373,
+      495276.5987097234,
+      495324.5432373975
+     ],
+     "p10": 493613.5582484636,
+     "p90": 495649.22894386994,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 8,
+    "transaction_bytes": 3890,
+    "transactions": 16384
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 987437.1464826304,
+     "run_medians": [
+      986314.316953707,
+      987437.1464826304,
+      988679.36779313
+     ],
+     "p10": 982969.5014273577,
+     "p90": 990457.9256840388,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 16,
+    "transaction_bytes": 3890,
+    "transactions": 32768
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 1789868.3227609766,
+     "run_medians": [
+      1753021.3913227047,
+      1789868.3227609766,
+      1790091.5526285442
+     ],
+     "p10": 1632246.3089966096,
+     "p90": 1797315.5889373382,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 32,
+    "transaction_bytes": 3890,
+    "transactions": 65536
+   },
+   {
+    "path": "our copy, solana-ml-dsa",
+    "per_second": {
+     "median": 2103448.4119937,
+     "run_medians": [
+      2078226.670390621,
+      2103448.4119937,
+      2132663.439587881
+     ],
+     "p10": 1996759.2575313216,
+     "p90": 2180923.795405747,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 64,
+    "transaction_bytes": 3890,
+    "transactions": 131072
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 46891.301338476485,
+     "run_medians": [
+      46806.37134360363,
+      46891.301338476485,
+      46936.836288096565
+     ],
+     "p10": 46803.04467517442,
+     "p90": 46958.58550835123,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 1,
+    "transaction_bytes": 3890,
+    "transactions": 2048
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 92135.32754131434,
+     "run_medians": [
+      92065.4113059337,
+      92135.32754131434,
+      92136.42804658963
+     ],
+     "p10": 91763.62130255727,
+     "p90": 92424.57829480985,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 2,
+    "transaction_bytes": 3890,
+    "transactions": 4096
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 183717.39134042515,
+     "run_medians": [
+      183129.03633597962,
+      183717.39134042515,
+      183740.09604546992
+     ],
+     "p10": 182725.86981874742,
+     "p90": 184060.28909148902,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 4,
+    "transaction_bytes": 3890,
+    "transactions": 8192
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 367270.3808049578,
+     "run_medians": [
+      367262.23043301975,
+      367270.3808049578,
+      367688.09779892984
+     ],
+     "p10": 366272.5570376062,
+     "p90": 368244.0235190697,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 8,
+    "transaction_bytes": 3890,
+    "transactions": 16384
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 733760.4720358505,
+     "run_medians": [
+      732212.5127941109,
+      733760.4720358505,
+      734188.431629845
+     ],
+     "p10": 731580.2110232045,
+     "p90": 734732.9838224434,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 16,
+    "transaction_bytes": 3890,
+    "transactions": 32768
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 1310757.9333345906,
+     "run_medians": [
+      1306787.067505893,
+      1310757.9333345906,
+      1337366.5469969574
+     ],
+     "p10": 1241626.3493966784,
+     "p90": 1341997.2591196727,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 32,
+    "transaction_bytes": 3890,
+    "transactions": 65536
+   },
+   {
+    "path": "our copy, libcrux-ml-dsa",
+    "per_second": {
+     "median": 1594018.286821209,
+     "run_medians": [
+      1593057.0946985856,
+      1594018.286821209,
+      1629923.886439301
+     ],
+     "p10": 1515161.3934953394,
+     "p90": 1695732.4162398982,
+     "samples_per_run": 12
+    },
+    "scheme": "ML-DSA-44",
+    "threads": 64,
+    "transaction_bytes": 3890,
+    "transactions": 131072
+   }
+  ],
+  "transactions_compared": {
+   "Ed25519": 4028,
+   "ML-DSA-44": 37058
+  }
+ }
+}

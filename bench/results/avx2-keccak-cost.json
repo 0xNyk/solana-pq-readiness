@@ -1,0 +1,770 @@
+{
+ "measured_at": "2026-12-23",
+ "benchmark": {
+  "commit": "1a282daf0c02a3b8d49debdb0a76de25709fae40",
+  "edited": true
+ },
+ "agave": {
+  "repo": "https://github.com/anza-xyz/agave-block-production",
+  "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+  "pull": "refs/pull/131/head"
+ },
+ "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+ "rustflags": "-Ctarget-cpu=x86-64-v2",
+ "machine": {
+  "cpu": "AMD EPYC 9354 32-Core Processor",
+  "physical_cores": 32,
+  "logical_cores": 64,
+  "virtual_machine": false,
+  "system": "Linux 7.0.0-48-generic x86_64",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+ },
+ "part": "cost",
+ "idle": true,
+ "machine_in_use_before_each_run": [
+  0.0,
+  0.001,
+  0.0
+ ],
+ "runs": 3,
+ "keys": [
+  {
+   "key": "decoded every time",
+   "library": "ml-dsa 0.1.3",
+   "ns": {
+    "median": 75780.0,
+    "run_medians": [
+     75720.0,
+     75780.0,
+     76180.0
+    ],
+    "p10": 75549.0,
+    "p90": 76480.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "kept",
+   "library": "ml-dsa 0.1.3",
+   "ns": {
+    "median": 38330.0,
+    "run_medians": [
+     38240.0,
+     38330.0,
+     38380.0
+    ],
+    "p10": 38030.0,
+    "p90": 38780.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "decoded every time",
+   "library": "aws-lc-rs 1.20.0",
+   "ns": {
+    "median": 21720.0,
+    "run_medians": [
+     21710.0,
+     21720.0,
+     21780.0
+    ],
+    "p10": 21400.0,
+    "p90": 21980.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "kept",
+   "library": "aws-lc-rs 1.20.0",
+   "ns": {
+    "median": 21489.0,
+    "run_medians": [
+     21480.0,
+     21489.0,
+     21490.0
+    ],
+    "p10": 21170.0,
+    "p90": 21690.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "decoded every time",
+   "library": "solana-ml-dsa f2f4532",
+   "ns": {
+    "median": 21970.0,
+    "run_medians": [
+     21969.0,
+     21970.0,
+     21980.0
+    ],
+    "p10": 21830.0,
+    "p90": 22160.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "kept",
+   "library": "solana-ml-dsa f2f4532",
+   "ns": {
+    "median": 9710.0,
+    "run_medians": [
+     9690.0,
+     9710.0,
+     9770.0
+    ],
+    "p10": 9350.0,
+    "p90": 10140.0,
+    "samples_per_run": 20480
+   }
+  },
+  {
+   "key": "decoded every time",
+   "library": "libcrux-ml-dsa 0.0.13",
+   "ns": {
+    "median": 42530.0,
+    "run_medians": [
+     42530.0,
+     42530.0,
+     42560.0
+    ],
+    "p10": 42370.0,
+    "p90": 42830.0,
+    "samples_per_run": 20480
+   }
+  }
+ ],
+ "transactions": [
+  {
+   "accepted": true,
+   "case": "valid",
+   "ns": {
+    "median": 39060.0,
+    "run_medians": [
+     38940.0,
+     39060.0,
+     43640.0
+    ],
+    "p10": 38751.0,
+    "p90": 39400.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "Ed25519",
+   "transaction_bytes": 220
+  },
+  {
+   "accepted": false,
+   "case": "wrong message",
+   "ns": {
+    "median": 39009.0,
+    "run_medians": [
+     38950.0,
+     39009.0,
+     43680.0
+    ],
+    "p10": 38730.0,
+    "p90": 39300.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "Ed25519",
+   "transaction_bytes": 220
+  },
+  {
+   "accepted": false,
+   "case": "signature number too large",
+   "ns": {
+    "median": 10090.0,
+    "run_medians": [
+     10090.0,
+     10090.0,
+     10100.0
+    ],
+    "p10": 10060.0,
+    "p90": 10130.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "Ed25519",
+   "transaction_bytes": 220
+  },
+  {
+   "accepted": true,
+   "case": "valid",
+   "ns": {
+    "median": 77169.0,
+    "run_medians": [
+     77019.0,
+     77169.0,
+     77599.0
+    ],
+    "p10": 76910.0,
+    "p90": 77950.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong message",
+   "ns": {
+    "median": 77129.0,
+    "run_medians": [
+     77020.0,
+     77129.0,
+     77589.0
+    ],
+    "p10": 76870.0,
+    "p90": 77950.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong hash",
+   "ns": {
+    "median": 77119.0,
+    "run_medians": [
+     77030.0,
+     77119.0,
+     77579.0
+    ],
+    "p10": 76870.0,
+    "p90": 77909.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "signature number too large",
+   "ns": {
+    "median": 6540.0,
+    "run_medians": [
+     6540.0,
+     6540.0,
+     6540.0
+    ],
+    "p10": 6490.0,
+    "p90": 6640.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "badly encoded hint",
+   "ns": {
+    "median": 3920.0,
+    "run_medians": [
+     3920.0,
+     3920.0,
+     3930.0
+    ],
+    "p10": 3890.0,
+    "p90": 3970.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "public key of another address",
+   "ns": {
+    "median": 1480.0,
+    "run_medians": [
+     1480.0,
+     1480.0,
+     1490.0
+    ],
+    "p10": 1460.0,
+    "p90": 1510.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": true,
+   "case": "two signers, valid",
+   "ns": {
+    "median": 154699.0,
+    "run_medians": [
+     154550.0,
+     154699.0,
+     155380.0
+    ],
+    "p10": 154300.0,
+    "p90": 158990.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": false,
+   "case": "two signers, second hash wrong",
+   "ns": {
+    "median": 154700.0,
+    "run_medians": [
+     154560.0,
+     154700.0,
+     155540.0
+    ],
+    "p10": 154300.0,
+    "p90": 159020.0,
+    "samples_per_run": 20480
+   },
+   "path": "Agave",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": true,
+   "case": "valid",
+   "ns": {
+    "median": 23240.0,
+    "run_medians": [
+     23180.0,
+     23240.0,
+     23250.0
+    ],
+    "p10": 22920.0,
+    "p90": 23469.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong message",
+   "ns": {
+    "median": 23240.0,
+    "run_medians": [
+     23210.0,
+     23240.0,
+     23311.0
+    ],
+    "p10": 22920.0,
+    "p90": 23460.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong hash",
+   "ns": {
+    "median": 23240.0,
+    "run_medians": [
+     23210.0,
+     23240.0,
+     23240.0
+    ],
+    "p10": 22911.0,
+    "p90": 23460.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "signature number too large",
+   "ns": {
+    "median": 2120.0,
+    "run_medians": [
+     2100.0,
+     2120.0,
+     2140.0
+    ],
+    "p10": 2070.0,
+    "p90": 2180.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "badly encoded hint",
+   "ns": {
+    "median": 21000.0,
+    "run_medians": [
+     20960.0,
+     21000.0,
+     21010.0
+    ],
+    "p10": 20690.0,
+    "p90": 21200.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "public key of another address",
+   "ns": {
+    "median": 1490.0,
+    "run_medians": [
+     1480.0,
+     1490.0,
+     1490.0
+    ],
+    "p10": 1460.0,
+    "p90": 1520.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": true,
+   "case": "two signers, valid",
+   "ns": {
+    "median": 47150.0,
+    "run_medians": [
+     47120.0,
+     47150.0,
+     47170.0
+    ],
+    "p10": 46660.0,
+    "p90": 47650.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": false,
+   "case": "two signers, second hash wrong",
+   "ns": {
+    "median": 47180.0,
+    "run_medians": [
+     47130.0,
+     47180.0,
+     47190.0
+    ],
+    "p10": 46680.0,
+    "p90": 47680.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, aws-lc-rs",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": true,
+   "case": "valid",
+   "ns": {
+    "median": 23470.0,
+    "run_medians": [
+     23470.0,
+     23470.0,
+     23589.0
+    ],
+    "p10": 23340.0,
+    "p90": 23631.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong message",
+   "ns": {
+    "median": 23471.0,
+    "run_medians": [
+     23470.0,
+     23471.0,
+     23580.0
+    ],
+    "p10": 23349.0,
+    "p90": 23640.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong hash",
+   "ns": {
+    "median": 23470.0,
+    "run_medians": [
+     23470.0,
+     23470.0,
+     23590.0
+    ],
+    "p10": 23340.0,
+    "p90": 23640.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "signature number too large",
+   "ns": {
+    "median": 14260.0,
+    "run_medians": [
+     14220.0,
+     14260.0,
+     14310.0
+    ],
+    "p10": 14180.0,
+    "p90": 14380.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "badly encoded hint",
+   "ns": {
+    "median": 15420.0,
+    "run_medians": [
+     15390.0,
+     15420.0,
+     15480.0
+    ],
+    "p10": 15340.0,
+    "p90": 15530.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "public key of another address",
+   "ns": {
+    "median": 1500.0,
+    "run_medians": [
+     1500.0,
+     1500.0,
+     1520.0
+    ],
+    "p10": 1471.0,
+    "p90": 1540.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": true,
+   "case": "two signers, valid",
+   "ns": {
+    "median": 48190.0,
+    "run_medians": [
+     48160.0,
+     48190.0,
+     48420.0
+    ],
+    "p10": 47950.0,
+    "p90": 48540.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": false,
+   "case": "two signers, second hash wrong",
+   "ns": {
+    "median": 48180.0,
+    "run_medians": [
+     48170.0,
+     48180.0,
+     48430.0
+    ],
+    "p10": 47950.0,
+    "p90": 48540.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, solana-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": true,
+   "case": "valid",
+   "ns": {
+    "median": 44070.0,
+    "run_medians": [
+     43980.0,
+     44070.0,
+     44090.0
+    ],
+    "p10": 43850.0,
+    "p90": 44370.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong message",
+   "ns": {
+    "median": 44080.0,
+    "run_medians": [
+     43980.0,
+     44080.0,
+     44099.0
+    ],
+    "p10": 43850.0,
+    "p90": 44370.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "wrong hash",
+   "ns": {
+    "median": 44070.0,
+    "run_medians": [
+     43980.0,
+     44070.0,
+     44090.0
+    ],
+    "p10": 43850.0,
+    "p90": 44360.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "signature number too large",
+   "ns": {
+    "median": 5380.0,
+    "run_medians": [
+     5370.0,
+     5380.0,
+     5380.0
+    ],
+    "p10": 5350.0,
+    "p90": 5450.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "badly encoded hint",
+   "ns": {
+    "median": 5340.0,
+    "run_medians": [
+     5330.0,
+     5340.0,
+     5340.0
+    ],
+    "p10": 5310.0,
+    "p90": 5410.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": false,
+   "case": "public key of another address",
+   "ns": {
+    "median": 1480.0,
+    "run_medians": [
+     1480.0,
+     1480.0,
+     1480.0
+    ],
+    "p10": 1450.0,
+    "p90": 1510.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 3890
+  },
+  {
+   "accepted": true,
+   "case": "two signers, valid",
+   "ns": {
+    "median": 89490.0,
+    "run_medians": [
+     89320.0,
+     89490.0,
+     89540.0
+    ],
+    "p10": 89220.0,
+    "p90": 90910.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  },
+  {
+   "accepted": false,
+   "case": "two signers, second hash wrong",
+   "ns": {
+    "median": 89510.0,
+    "run_medians": [
+     89309.0,
+     89510.0,
+     89530.0
+    ],
+    "p10": 89240.0,
+    "p90": 90960.0,
+    "samples_per_run": 20480
+   },
+   "path": "our copy, libcrux-ml-dsa",
+   "scheme": "ML-DSA-44",
+   "transaction_bytes": 7674
+  }
+ ]
+}
