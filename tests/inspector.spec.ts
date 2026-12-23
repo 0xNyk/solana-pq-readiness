@@ -7,6 +7,7 @@ import wires from "../compat/wires.json";
 import migration from "../data/migration.json";
 import capacity from "../replay/capacity.json";
 import fees from "../replay/fees.json";
+import inclusion from "../replay/inclusion.json";
 import costs from "./fixtures/requested-costs.json";
 import saved from "../public/replay-examples.json";
 import { encodeBase58 } from "../lib/sdk/pda";
@@ -315,7 +316,9 @@ test("fee table follows the chosen scheme and block limit", async ({
 }) => {
   await page.goto("/research/#post-quantum-fees");
   const section = page.locator("#post-quantum-fees");
-  const row = section.getByRole("row", { name: /^Small program calls/ });
+  const row = section
+    .getByRole("table", { name: /same rank/ })
+    .getByRole("row", { name: /^Small program calls/ });
   const cell = (n: number) => n.toFixed(n < 10 ? 1 : 0) + "x";
   await expect(row).toContainText(
     cell(fees.schemes["ML-DSA-44"]["50"].small.times[0]),
@@ -328,6 +331,28 @@ test("fee table follows the chosen scheme and block limit", async ({
   const clients = section.getByRole("table", { name: /validator client/ });
   await expect(clients.getByRole("row")).toHaveCount(8);
   await expect(clients.getByRole("row", { name: /Harmonic/ })).toHaveCount(2);
+});
+
+test("overfull block table follows demand and share", async ({ page }) => {
+  await page.goto("/research/#overfull-blocks");
+  const section = page.locator("#post-quantum-fees");
+  const row = section
+    .getByRole("table", { name: /get into the block/ })
+    .getByRole("row", { name: /^Swaps/ });
+  const cells = (x: typeof start) =>
+    [
+      x.new_rule.swap[0],
+      x.less_compute_today.swap[1],
+      x.new_rule.swap[1],
+      x.less_compute.swap[1],
+    ].map((n) => Math.round(n) + "%");
+  const start = inclusion.results["2"]["10"];
+  await expect(row.locator(".num")).toHaveText(cells(start));
+  await section.getByRole("button", { name: "3x a full block" }).click();
+  await section.getByRole("button", { name: "Everyone switches" }).click();
+  await expect(row.locator(".num")).toHaveText(
+    cells(inclusion.results["3"]["100"]),
+  );
 });
 
 test("tells V2 fixtures apart and reads every older format", () => {

@@ -3,6 +3,37 @@
   font-size: 15px;
   font-weight: 600;
 }
+.root h3 {
+  margin: 36px 0 4px;
+  font-size: 20px;
+}
+.overfull {
+  --scheme: #e76624;
+}
+.overfull .track s,
+.overfull .legend s {
+  border-color: var(--soft);
+}
+.overfull .legend {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 8px;
+}
+.overfull .legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.overfull .legend s {
+  margin-left: 0;
+}
+.overfull .track b {
+  background: var(--line);
+}
+.overfull .less {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
 .controls {
   display: flex;
   flex-wrap: wrap;
