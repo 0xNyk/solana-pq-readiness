@@ -54,7 +54,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Frankendancer Agave Runtime (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - FireBAM (FireBAM 26.12.1) passed 0/4 fixtures.
 - Agave Block Production (agave-transaction-view 7.0.0) passed 0/4 fixtures.
-- BitGo Solana SDK (@bitgo/sdk-coin-sol 8.22.1) passed 0/4 fixtures.
+- BitGo Solana SDK (@bitgo/sdk-coin-sol 8.23.1) passed 0/4 fixtures.
 - Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
 - Helium Program Library (@helium/spl-utils 0.16.1) passed 0/4 fixtures.
 - Chainlink Solana (solana-go 1.24.0) passed 0/4 fixtures.
@@ -162,7 +162,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Frankendancer Agave Runtime | `firedancer-io/agave` (`b9b952e8`) | Validators & Runtime | 7 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | FireBAM | `jito-foundation/firebam` (`d6879384`) | Validators & Runtime | 5 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Agave Block Production | `anza-xyz/agave-block-production` (`cfa33f36`) | Validators & Runtime | 2 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
-| BitGo Solana SDK | `BitGo/BitGoJS` (`2b5657f7`) | Wallets, Infra & Core Baseline | 406 | **35** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | FAIL | PASS | FAIL |
+| BitGo Solana SDK | `BitGo/BitGoJS` (`b18240cf`) | Wallets, Infra & Core Baseline | 406 | **35** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | FAIL | PASS | FAIL |
 | Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 232 | **35** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 231 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | PARTIAL |
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PASS | FAIL | FAIL |

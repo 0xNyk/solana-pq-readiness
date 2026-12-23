@@ -2,6 +2,10 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## BitGo 8.23.1 retested on December 23
+
+`@bitgo/sdk-coin-sol` 8.23.1 reads none of the four V2 transactions, like 8.22.1. It still reads the legacy control and still refuses the v0 one, and the decoder source is the same in both releases. BitGo’s main branch has since edited the file with the reader. We read that edit: it changes how a transaction is explained, not how it is decoded, so the row now follows the newer commit. The score stays at 35.
+
 ## Three plain answers and a daily rescan on December 23
 
 Every repository now answers three questions: does it work with post-quantum V2 transactions, up to 8 KiB, and up to 12 KiB? Only a passed test earns a yes. A “Possible blocker” comes from the source scan and still needs a person to read the code. The answers and their reasons are in `support` in the public feed. They do not change any score.

@@ -230,14 +230,14 @@
  },
  "BitGo/BitGoJS": {
   "package": "@bitgo/sdk-coin-sol",
-  "version": "8.22.1",
+  "version": "8.23.1",
   "entry": "Transaction.fromRawTransaction",
   "controls": [
    "legacy"
   ],
   "objects": {
-   "modules/sdk-coin-sol/src/lib/transaction.ts": "dc7b689b2f54f817d1a0dce0a065b8f546ad727f",
-   "modules/sdk-coin-sol/package.json": "3c370b96ee3bf7798ce9e129082b10eddf9bd43f"
+   "modules/sdk-coin-sol/src/lib/transaction.ts": "6e4187b6466568a66bcdf06e40703c61787d3b55",
+   "modules/sdk-coin-sol/package.json": "697c11a1668ec5087d33167b37035ebff2b4b6a1"
   }
  },
  "mrgnlabs/mrgn-ts": {
