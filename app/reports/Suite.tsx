@@ -1,287 +1,86 @@
+const projects = [
+  {
+    name: "solana-pq-sdk-stack",
+    kind: "TypeScript SDKs",
+    text: "Wallet, sign-in and Anchor prototypes behind the wallet demo. Not published on npm.",
+  },
+  {
+    name: "solana-pq-wallet-bench",
+    kind: "Benchmark",
+    text: "Time and memory for signing with ML-DSA-44 in native Rust, WebAssembly, JavaScript and on Cortex-M4.",
+  },
+  {
+    name: "solana-pq-tpu-bench",
+    kind: "Benchmark",
+    text: "Receiving, checking and packing transactions of 8 KiB and 12 KiB in a validator.",
+  },
+  {
+    name: "solana-pq-vote-aggregation-bench",
+    kind: "Benchmark",
+    text: "Checking the ML-DSA-44 votes of SIMD-0772 one by one, compared with published proof systems that aggregate them.",
+  },
+  {
+    name: "solana-pq-recovery-vault",
+    kind: "Edgenet program",
+    text: "A vault with an Ed25519 key for spending and hash-based one-time keys for recovery.",
+  },
+  {
+    name: "solana-pq-oracle-quorum",
+    kind: "Edgenet program",
+    text: "Checks hash-based signatures from a 3-of-5 oracle group and a 13-of-19 bridge guardian group.",
+  },
+  {
+    name: "solana-pq-multisig-treasury",
+    kind: "Edgenet program",
+    text: "A multisig treasury with up to five members who sign with hash-based one-time keys.",
+  },
+];
+
 export default function Suite() {
   return (
-    <>
-      {" "}
-      <section
-        id="engineering-suite"
-        className="pq-suite-banner"
-        aria-label="Live PQ Workbench and Open-Source Engineering Suite"
-      >
-        <div className="pq-suite-header">
-          <div className="pq-suite-main">
-            <h2>Wallet demo and engineering tools</h2>
-            <p>
-              Generate an ML-DSA-44 wallet, derive off-curve addresses and
-              inspect a TxV2 transaction in your browser. The repositories below
-              cover SDKs, benchmarks and Edgenet experiments.
-            </p>
-          </div>
-          <div className="pq-suite-actions">
-            <a className="pq-btn-primary" href="/demo/">
-              <span>Open wallet demo</span>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          </div>
+    <section
+      id="engineering-suite"
+      className="pq-suite-banner"
+      aria-labelledby="engineering-suite-heading"
+    >
+      <div className="pq-suite-header">
+        <div className="pq-suite-main">
+          <h2 id="engineering-suite-heading">
+            Wallet demo and engineering tools
+          </h2>
+          <p>
+            Generate an ML-DSA-44 wallet, derive off-curve addresses and inspect
+            a V2 transaction in your browser. The author of this index also
+            wrote the repositories below. They are unaudited experiments that
+            nobody else has reviewed, and they do not affect any score.
+          </p>
         </div>
-        <div className="pq-suite-repos">
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-qday-simulator"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 1 · Q-Day Cutover</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-qday-simulator
-            </strong>
-            <span className="pq-repo-desc">
-              Live Agave v5.0 Q-Day cutover simulator, two-stage DoS-safe
-              recovery SigVerify, and SIMD-0782.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-witness-dos"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 2 · Witness Separation</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-witness-dos
-            </strong>
-            <span className="pq-repo-desc">
-              ML-DSA-44 shred starvation benchmark (13.1% CU saturation),
-              witness separation patch, and SIMD-0781.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-sdk-stack"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 3 · TypeScript SDKs</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">0xNyk/solana-pq-sdk-stack</strong>
-            <span className="pq-repo-desc">
-              @solana/wallet-standard-pq, @solana/siws-pq, @solana/anchor-pq
-              (TxV2 + off-curve ATAs), and /demo/.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-pubkey-dedup"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 4 · Pubkey Dedup</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-pubkey-dedup
-            </strong>
-            <span className="pq-repo-desc">
-              Slot-scoped PQ pubkey dedup crate: 48.8% repeat signers, 55.9%
-              Turbine bandwidth drop on 28 mainnet slots.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-benchmarks"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 5 · Mainnet Benchmarks</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">0xNyk/solana-pq-benchmarks</strong>
-            <span className="pq-repo-desc">
-              Mainnet 200ms slot and Turbine FEC PQ benchmark suite, FN-DSA-512
-              SigVerify, and 1,000-tx DeFi replay.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-formal-proofs"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 6 · Lean 4 Proofs</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-formal-proofs
-            </strong>
-            <span className="pq-repo-desc">
-              42 machine-checked Lean 4 theorems (0 sorry) proving SIMD-0781
-              fees, dedup, Q-Day cutover, and 12 KiB bounds.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-tpu-bench"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 7 · TPU/QUIC Ingress</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">0xNyk/solana-pq-tpu-bench</strong>
-            <span className="pq-repo-desc">
-              4-suite Rust TPU QUIC, PacketAccumulator, version-first SigVerify,
-              and 200 ms slot shred-packing benchmark for 8 KiB vs 12 KiB.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-wallet-bench"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 8 · Wallet Signing</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-wallet-bench
-            </strong>
-            <span className="pq-repo-desc">
-              4-tier PQ wallet-signing benchmark across Native Rust, Browser
-              WASM, Pure JS (@noble), and Cortex-M4 hardware wallets.
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-recovery-vault"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 9 · Live Edgenet Vault</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-recovery-vault
-            </strong>
-            <span className="pq-repo-desc">
-              Live Edgenet sBPF v3 PQ Recovery Vault (19,592 B, 479 CU hot /
-              43,950 CU cold WOTS+, 9 Lean 4 proofs, 5/5 PQC-NATIVE on
-              ratum.xyz).
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-oracle-quorum"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">
-                Track 10 · Live Edgenet Oracles
-              </span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-oracle-quorum
-            </strong>
-            <span className="pq-repo-desc">
-              Live Edgenet sBPF v3 Pyth 3-of-5 (153,672 CU in 1 TxV2) + Wormhole
-              13-of-19 (669,361 CU) WOTS+ verifier (38,536 B, 8 Lean 4 proofs,
-              5/5 PQC-NATIVE).
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-vote-aggregation-bench"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">Track 11 · Vote Aggregation</span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-vote-aggregation-bench
-            </strong>
-            <span className="pq-repo-desc">
-              SIMD-0772 ML-DSA-44 quorum verifier (2.882 ms p50 for N=650, 1.44%
-              of a 200 ms slot) vs 5 CPU PQ STARK/SNARK aggregators (617 to
-              2,680 ms).
-            </span>
-          </a>
-          <a
-            className="pq-repo-card"
-            href="https://github.com/0xNyk/solana-pq-multisig-treasury"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="pq-repo-top">
-              <span className="pq-repo-tag">
-                Track 12 · Live Edgenet Multisig
-              </span>
-              <span className="pq-repo-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <strong className="pq-repo-name">
-              0xNyk/solana-pq-multisig-treasury
-            </strong>
-            <span className="pq-repo-desc">
-              Live Edgenet sBPF v3 2-of-3 (73,882 CU, 1,568 B) and 3-of-5
-              (179,533 CU, 2,226 B) WOTS+ multisig treasury (32,048 B, 12 Lean 4
-              proofs, 5/5 PQC-NATIVE).
-            </span>
+        <div className="pq-suite-actions">
+          <a className="pq-btn-primary" href="/demo/">
+            Open wallet demo
           </a>
         </div>
-      </section>
-    </>
+      </div>
+      <div className="pq-suite-repos">
+        {projects.map(({ name, kind, text }) => (
+          <a
+            key={name}
+            className="pq-repo-card"
+            href={"https://github.com/0xNyk/" + name}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="pq-repo-top">
+              <span className="pq-repo-tag">{kind}</span>
+              <span className="pq-repo-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </span>
+            <strong className="pq-repo-name">{name}</strong>
+            <span className="pq-repo-desc">{text}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }

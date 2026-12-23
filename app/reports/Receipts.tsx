@@ -1,5 +1,12 @@
 import { findReport } from "../../lib/reports";
 
+// SIMD-0772 splits one ML-DSA-44 signature across three chunks.
+const voteBytes = 2420 + 3 * 44;
+const rawKiB = (1300 * voteBytes) / 1024;
+const proofKiB = 252.2;
+const sizeRatio = (rawKiB / proofKiB).toFixed(2);
+const rawSize = rawKiB.toLocaleString("en-US", { maximumFractionDigits: 1 });
+
 const kindClass = {
   measured: "tag-mint",
   modeled: "tag-gold",
@@ -58,9 +65,9 @@ export default function Receipts() {
               Dec 22, 2026 PQ Research Receipts
             </h2>
             <p className="sim-sub">
-              Five primary-source receipts from Dec 22, 2026.{" "}
-              <strong>Measured</strong> numbers were taken directly from the
-              named run. Four of those runs used an 8-core Intel Xeon.{" "}
+              The author of this index ran all five tests. Each report links to
+              the code. <strong>Measured</strong> numbers were taken directly
+              from the named run. Four of those runs used an 8-core Intel Xeon.{" "}
               <strong>Modeled</strong> numbers are explicit simulations and are
               marked modeled. <strong>Source</strong> rows are line-pinned reads
               of the named commit. <strong>Exact</strong> rows are arithmetic on
@@ -758,8 +765,10 @@ export default function Receipts() {
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">1,300-validator votes</span>
-            <strong className="replay-kpi-val is-mint">13.33x</strong>
-            <small>Exact sizes. 3,361.7 KiB to 252.2 KiB</small>
+            <strong className="replay-kpi-val is-mint">{sizeRatio}x</strong>
+            <small>
+              {rawSize} KiB of votes vs. {proofKiB} KiB proof
+            </small>
           </div>
         </div>
         <div className="replay-table-wrap">
@@ -848,10 +857,16 @@ export default function Receipts() {
                   <Kind kind="exact" />
                 </td>
                 <td>
-                  SIMD-0772 vote wire size is 2,648 B. At 1,300 validators that
-                  is 3,361.7 KiB of raw votes against a 252.2 KiB leanVM proof,
-                  a 13.33x compression. This is size arithmetic, not a network
-                  measurement.
+                  The{" "}
+                  <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/772/files">
+                    SIMD-0772 draft
+                  </a>{" "}
+                  uses {voteBytes.toLocaleString("en-US")} B per vote before
+                  QUIC framing. Each vote carries a 2,420 B signature and three
+                  44 B headers. For 1,300 validators, the votes total {rawSize}{" "}
+                  KiB, about {sizeRatio} times the size of the {proofKiB} KiB
+                  leanVM proof. The benchmark used XMSS signatures, so this
+                  comparison alone tells us nothing about network throughput.
                 </td>
               </tr>
             </tbody>

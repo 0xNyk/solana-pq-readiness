@@ -108,8 +108,6 @@ export const V2_MESSAGE_PREFIX = MESSAGE_VERSION_PREFIX | 2; // 0x82 (130)
 
 /** SIMD-0742 maximum V2 transaction size in bytes on Edgenet. */
 export const MAX_TX_V2_SIZE = 8192;
-/** Target Solana 3.0 mainnet V2 transaction size in bytes. */
-export const SOLANA_3_0_MAX_TX_SIZE = 12288;
 
 export const CONFIG_MASK_PRIORITY_FEE = 0b11;
 export const CONFIG_MASK_COMPUTE_UNIT_LIMIT = 0b100;

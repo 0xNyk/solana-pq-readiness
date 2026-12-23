@@ -4,12 +4,12 @@ const crossChainRows = [
     status: "Edgenet live",
     statusClass: "tag-gold",
     timeline:
-      "Asset security target Mar 31, 2027; consensus target end of 2027",
+      "Targets: post-quantum signatures and finality in Feb 2027, Quantumglow by the end of 2027",
     schemes:
-      "Edgenet 5.0.0-alpha.2 TxV2 live; ML-DSA-44 (FIPS 204), SLH-DSA-128s (FIPS 205), FN-DSA-R3-512 (pre-FIPS-206)",
-    sourceLabel: "Solana PQ WG",
+      "Edgenet signs transactions with ML-DSA-44. The backup key registry, still a demo, also takes SLH-DSA-SHA2-128s and FN-DSA-R3-512",
+    sourceLabel: "Solana roadmap",
     sourceHref:
-      "https://solana.com/news/announcing-solanas-post-quantum-working-group",
+      "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus",
   },
   {
     network: "Aptos",
@@ -36,11 +36,11 @@ const crossChainRows = [
     status: "Devnets live",
     statusClass: "tag-gold",
     timeline:
-      "Devnets live Dec 2026; Hegota Q1 2027 -> Izar Q1/Q2 2027 (H1 2027 target)",
+      "Devnets live since Dec 2026. The Izar upgrade targets April 2027 with PQ Orbit. No fork date is set",
     schemes:
-      "ACDC Dec 22 deciding PQ Gasper (leanVM, Jul 2027 freeze) vs PQ Orbit (EIP-8558, faster Apr 2027 without leanVM)",
-    sourceLabel: "pq.ethereum.org",
-    sourceHref: "https://pq.ethereum.org/plan/",
+      "On Dec 22 core developers chose PQ Orbit (draft EIP-8558) as the main change of Izar. It does not wait for leanVM",
+    sourceLabel: "Call of Dec 22",
+    sourceHref: "https://github.com/ethereum/pm/issues/2346",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ const custodyRows = [
     status: "Mainnet test",
     statusClass: "tag-mint",
     scope:
-      "Completed 2-of-3 PQ multisig test on Solana mainnet (Dec 14, 2026); early Q1 2027 rollout",
+      "Approved a 2-of-3 multisig transaction on mainnet with post-quantum keys as a test (Dec 14, 2026). We found no public release date",
     sourceLabel: "News report",
     sourceHref:
       "https://cryptobriefing.com/squads-post-quantum-multisig-solana-mainnet/",
@@ -59,9 +59,10 @@ const custodyRows = [
   {
     provider: "Fireblocks (Duet)",
     category: "Institutional Custody",
-    status: "Published",
-    statusClass: "tag-mint",
-    scope: "Published Duet (Dec 21, 2026) for distributed ML-DSA MPC signing",
+    status: "Research",
+    statusClass: "tag-neutral",
+    scope:
+      "Published Duet (Dec 21, 2026), a method to sign with ML-DSA across several parties. The post does not say that it is in production",
     sourceLabel: "Duet blog",
     sourceHref:
       "https://www.fireblocks.com/blog/duet-post-quantum-ml-dsa-mpc-signing",
@@ -72,7 +73,7 @@ const custodyRows = [
     status: "Roadmap",
     statusClass: "tag-gold",
     scope:
-      "Launched Project Q (Dec 10, 2026) covering ML-DSA, SLH-DSA, and FN-DSA roadmap",
+      "Announced Project Q (Dec 11, 2026). Wallet signing with ML-DSA, SLH-DSA and FN-DSA is planned without dates",
     sourceLabel: "Project Q",
     sourceHref:
       "https://www.turnkey.com/blog/project-q-post-quantum-cryptography",
@@ -103,10 +104,10 @@ const custodyRows = [
     status: "SDK / Hardware",
     statusClass: "tag-gold",
     scope:
-      "Experimental PQ SDK APIs (Jun 2026) and Atom hardware accelerators targeted for 2027; Nano X constrained to 28 KiB app SRAM",
-    sourceLabel: "Ledger SDK",
+      "Experimental post-quantum APIs in the Ledger SDK. Atom accelerators are planned for 2027. A Nano X app has 28 kB of memory",
+    sourceLabel: "Ledger blog",
     sourceHref:
-      "https://www.ledger.com/blog-post-quantum-cryptography-ledger-sdk",
+      "https://www.ledger.com/blog-preparing-post-quantum-cryptography",
   },
   {
     provider: "Phantom",
@@ -114,18 +115,18 @@ const custodyRows = [
     status: "Planned",
     statusClass: "tag-neutral",
     scope:
-      "PQ transport roughly 90% complete; backup key registration planned, no public PQ signing release yet",
-    sourceLabel: "Solana PQ WG",
+      "About 90% of requests to Phantom’s services use post-quantum key exchange. Backup keys are planned. No post-quantum signing yet",
+    sourceLabel: "Phantom blog",
     sourceHref:
-      "https://solana.com/news/announcing-solanas-post-quantum-working-group",
+      "https://phantom.com/learn/blog/phantoms-plan-for-post-quantum-security",
   },
   {
     provider: "Solflare",
     category: "Consumer Wallet",
-    status: "Planned",
+    status: "WG member",
     statusClass: "tag-neutral",
     scope:
-      "Day-one backup key registration planned; no public PQ signing release yet",
+      "Member of the Solana working group. We found no public post-quantum signing release",
     sourceLabel: "Solana PQ WG",
     sourceHref:
       "https://solana.com/news/announcing-solanas-post-quantum-working-group",
@@ -152,17 +153,11 @@ export function CrossChain() {
     >
       <div className="replay-head">
         <div>
-          <div className="sim-eyebrow">
-            Dec 22, 2026 · Cross-chain PQ benchmark
-          </div>
-          <h2 id="cross-chain-pq-heading">
-            Cross-Chain Post-Quantum Comparison
-          </h2>
+          <div className="sim-eyebrow">Checked Dec 23, 2026</div>
+          <h2 id="cross-chain-pq-heading">How far are other networks?</h2>
           <p className="sim-sub">
-            Primary-source L1 post-quantum deployment status as of Dec 22, 2026.
-            Repository scores in the main table remain Solana-only static scans;
-            this matrix tracks external L1 shipping pressure alongside
-            Solana&apos;s PQ Working Group milestones.
+            Published status of post-quantum work on other networks. It has no
+            effect on repository scores.
           </p>
         </div>
       </div>
@@ -178,14 +173,14 @@ export function CrossChain() {
           <small>Hooke / BEP-736 Chapel Dec 21</small>
         </div>
         <div className="replay-kpi">
-          <span className="replay-kpi-label">Solana asset target</span>
-          <strong className="replay-kpi-val is-gold">Mar 31, 2027</strong>
-          <small>Consensus target end of 2027</small>
+          <span className="replay-kpi-label">Solana target</span>
+          <strong className="replay-kpi-val is-gold">Feb 2027</strong>
+          <small>Signatures and finality on mainnet</small>
         </div>
         <div className="replay-kpi">
           <span className="replay-kpi-label">Ethereum target</span>
-          <strong className="replay-kpi-val is-gold">H1 2027</strong>
-          <small>ACDC Dec 22: PQ Gasper vs PQ Orbit</small>
+          <strong className="replay-kpi-val is-gold">Apr 2027</strong>
+          <small>PQ Orbit, chosen on Dec 22</small>
         </div>
       </div>
       <div className="replay-table-wrap">
@@ -237,11 +232,9 @@ export function WalletCustody() {
     >
       <div className="replay-head">
         <div>
-          <div className="sim-eyebrow">
-            Dec 22, 2026 · Wallets, custody &amp; hardware
-          </div>
+          <div className="sim-eyebrow">Checked Dec 23, 2026</div>
           <h2 id="wallet-custody-matrix-heading">
-            Solana Wallet &amp; Institutional Custody PQ Matrix
+            What have wallets and custodians announced?
           </h2>
           <p className="sim-sub">
             Public progress on post-quantum signing, custody and hardware

@@ -129,17 +129,13 @@ test.describe("dashboard navigation", () => {
     });
   }
 
-  test("old home page links still reach every moved section", async ({
-    page,
-  }) => {
-    for (const [id, path] of Object.entries(movedSections)) {
-      // Leave the page first, so each link opens as a new visit.
-      await page.goto("about:blank");
+  for (const [id, path] of Object.entries(movedSections)) {
+    test(`old home page link #${id} reaches ${path}`, async ({ page }) => {
       await page.goto("/#" + id);
       await expect(page).toHaveURL(path + "#" + id);
       await expect(page.locator("#" + id)).toBeInViewport();
-    }
-  });
+    });
+  }
 
   test("skips to the main content", async ({ page }) => {
     await page.goto("/");

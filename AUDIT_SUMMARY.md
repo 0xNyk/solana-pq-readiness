@@ -2,18 +2,18 @@
 
 - **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 101
-- **Average Score:** 73.6 / 100
-- **Source coverage:** BROAD (55), MODERATE (33), LIMITED (9), MINIMAL (4)
+- **Average Score:** 73.9 / 100
+- **Source coverage:** BROAD (60), MODERATE (24), LIMITED (14), MINIMAL (3)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
-| Off-Curve ML-DSA-44 ATA/PDA | 5 | 15 | 81 | 5.0% | 19.8% |
-| TxV2 8 KB Wire Cap (vs 1,232 B) | 16 | 4 | 81 | 15.8% | 19.8% |
+| Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 82 | 3.0% | 18.8% |
+| TxV2 8 KB Wire Cap (vs 1,232 B) | 15 | 5 | 81 | 14.9% | 19.8% |
 | Ed25519 vs PQ Crypto Coupling | 19 | 21 | 61 | 18.8% | 39.6% |
 | ComputeBudget vs TxV2 Header Config | 28 | 3 | 70 | 27.7% | 30.7% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 48 | 33 | 19.8% | 67.3% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 49 | 32 | 19.8% | 68.3% |
 
 ## Full Scoreboard
 
@@ -59,17 +59,22 @@
 | SPL Governance | `Mythic-Project/solana-program-library` (`5afaf6f5`) | Multisigs, Oracles & Bridges | 8 | **90** | BROAD | PASS | PASS | PASS | PASS | PARTIAL |
 | Axelar Solana | `axelarnetwork/axelar-amplifier-solana` (`007229e5`) | Multisigs, Oracles & Bridges | 3 | **90** | BROAD | PASS | PASS | PASS | PASS | PARTIAL |
 | Anchor Framework | `otter-sec/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,176 | **80** | BROAD | PASS | PASS | PASS | PASS | FAIL |
+| Solana Web3.js | `solana-foundation/solana-web3.js` (`da86db1a`) | Core SDKs & Frameworks | 2,780 | **80** | BROAD | PASS | PASS | FAIL | PASS | PASS |
 | Solana Wallet Adapter | `anza-xyz/wallet-adapter` (`36634161`) | Core SDKs & Frameworks | 2,037 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`ef32498a`) | Wallets, Infra & Core Baseline | 2,025 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Firedancer Validator | `firedancer-io/firedancer` (`50dbd2ea`) | Wallets, Infra & Core Baseline | 1,584 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Trezor Suite Solana | `trezor/trezor-suite` (`c7e0df7a`) | Wallets, Infra & Core Baseline | 1,102 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
-| Jito-Solana Validator | `jito-foundation/jito-solana` (`4e860363`) | Wallets, Infra & Core Baseline | 769 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Jito-Solana Validator | `jito-foundation/jito-solana` (`d78ce921`) | Wallets, Infra & Core Baseline | 769 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **80** | BROAD | PASS | PASS | PASS | PASS | FAIL |
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **80** | BROAD | PASS | PASS | FAIL | PASS | PASS |
 | Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`08b89df3`) | DEXs & Aggregators | 316 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 313 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
+| Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **80** | BROAD | PASS | PARTIAL | PARTIAL | PASS | PASS |
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **80** | BROAD | PASS | PASS | PASS | PASS | FAIL |
+| Kamino Lend SDK | `Kamino-Finance/klend-sdk` (`6a26d6f1`) | Perps, Lending & Staking | 60 | **80** | BROAD | PASS | PASS | PASS | FAIL | PASS |
 | Swig Smart Wallet | `anagrambuild/swig-wallet` (`42f1662c`) | Wallets, Infra & Core Baseline | 50 | **80** | BROAD | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Address Lookup Table Program | `solana-program/address-lookup-table` (`5ce921dc`) | Core SDKs & Frameworks | 34 | **80** | BROAD | PASS | FAIL | PASS | PASS | PASS |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **80** | BROAD | PASS | PASS | PASS | PASS | FAIL |
@@ -83,40 +88,35 @@
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **70** | MODERATE | PASS | PASS | PASS | FAIL | PARTIAL |
 | Mollusk SVM | `anza-xyz/mollusk` (`01995b11`) | Core SDKs & Frameworks | 313 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **70** | MODERATE | PASS | PASS | PASS | PARTIAL | FAIL |
-| Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **70** | MODERATE | PASS | FAIL | PARTIAL | PASS | PASS |
 | Jito TS SDK | `jito-labs/jito-ts` (`77e94053`) | Perps, Lending & Staking | 200 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
 | Solana Wallet Standard | `anza-xyz/wallet-standard` (`c4d06f9f`) | Wallets, Infra & Core Baseline | 138 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
 | Save / Solend Program | `solendprotocol/solana-program-library` (`d04ce00b`) | Perps, Lending & Staking | 115 | **70** | MODERATE | PASS | PASS | PASS | FAIL | PARTIAL |
 | Phoenix SDK | `Ellipsis-Labs/phoenix-sdk` (`d722fc16`) | DEXs & Aggregators | 100 | **70** | MODERATE | PARTIAL | PASS | PASS | PASS | FAIL |
 | Ledger Solana App | `LedgerHQ/app-solana` (`b5359106`) | Wallets, Infra & Core Baseline | 48 | **70** | MODERATE | PASS | PASS | FAIL | PASS | PARTIAL |
 | Squads Smart Accounts | `Squads-Protocol/smart-account-program` (`339f2e28`) | Multisigs, Oracles & Bridges | 46 | **70** | MODERATE | PASS | FAIL | PASS | PASS | PARTIAL |
-| Solana Web3.js | `solana-foundation/solana-web3.js` (`da86db1a`) | Core SDKs & Frameworks | 2,780 | **60** | MODERATE | PASS | FAIL | FAIL | PASS | PASS |
-| Firedancer Validator | `firedancer-io/firedancer` (`50dbd2ea`) | Wallets, Infra & Core Baseline | 1,584 | **60** | MODERATE | PASS | FAIL | PARTIAL | PASS | PARTIAL |
-| Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **60** | MODERATE | PARTIAL | PASS | PASS | FAIL | PARTIAL |
-| Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **60** | MODERATE | PASS | FAIL | PARTIAL | PASS | PARTIAL |
+| Kamino Liquidity SDK | `Kamino-Finance/kliquidity-sdk` (`f1ad21b4`) | Perps, Lending & Staking | 8 | **70** | MODERATE | PASS | PASS | PASS | FAIL | PARTIAL |
 | Streamflow SDK | `streamflow-finance/js-sdk` (`52898b21`) | Perps, Lending & Staking | 168 | **60** | MODERATE | PARTIAL | PASS | PASS | PARTIAL | FAIL |
 | Switchboard Solana SDK | `switchboard-xyz/solana-sdk` (`2121341f`) | Multisigs, Oracles & Bridges | 114 | **60** | MODERATE | PASS | PASS | PARTIAL | FAIL | PARTIAL |
-| Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **60** | MODERATE | PASS | PASS | PASS | FAIL | FAIL |
-| Jito StakeNet | `jito-foundation/stakenet` (`cad52286`) | Perps, Lending & Staking | 93 | **60** | MODERATE | PASS | PASS | PARTIAL | FAIL | PARTIAL |
 | Jito Restaking | `jito-foundation/restaking` (`3ca67182`) | Perps, Lending & Staking | 85 | **60** | MODERATE | PASS | FAIL | PASS | FAIL | PASS |
-| Hyperlane Solana | `hyperlane-xyz/hyperlane-monorepo` (`bba62cc6`) | Multisigs, Oracles & Bridges | 76 | **60** | MODERATE | PASS | FAIL | FAIL | PASS | PASS |
-| Kamino Lend SDK | `Kamino-Finance/klend-sdk` (`6a26d6f1`) | Perps, Lending & Staking | 60 | **60** | MODERATE | FAIL | PASS | PASS | FAIL | PASS |
 | MagicBlock Ephemeral Rollups | `magicblock-labs/ephemeral-rollups-sdk` (`52a650b3`) | Wallets, Infra & Core Baseline | 25 | **60** | MODERATE | PARTIAL | PASS | FAIL | PASS | PARTIAL |
+| BitGo Solana SDK | `BitGo/BitGoJS` (`2b5657f7`) | Wallets, Infra & Core Baseline | 406 | **50** | MODERATE | PARTIAL | PASS | FAIL | PASS | FAIL |
 | Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 232 | **50** | MODERATE | PASS | FAIL | FAIL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 231 | **50** | MODERATE | PARTIAL | PASS | PARTIAL | FAIL | PARTIAL |
-| Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **50** | MODERATE | PARTIAL | PASS | PASS | FAIL | FAIL |
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **50** | MODERATE | PARTIAL | PASS | PASS | FAIL | FAIL |
-| Kamino Liquidity SDK | `Kamino-Finance/kliquidity-sdk` (`f1ad21b4`) | Perps, Lending & Staking | 8 | **50** | MODERATE | FAIL | PASS | PASS | FAIL | PARTIAL |
 | Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **40** | LIMITED | FAIL | PASS | FAIL | FAIL | PASS |
-| BitGo Solana SDK | `BitGo/BitGoJS` (`2b5657f7`) | Wallets, Infra & Core Baseline | 406 | **40** | LIMITED | PARTIAL | PARTIAL | FAIL | PASS | FAIL |
-| Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **40** | LIMITED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
+| Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **40** | LIMITED | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | Squads v4 | `Squads-Protocol/v4` (`8c41b259`) | Multisigs, Oracles & Bridges | 208 | **40** | LIMITED | PASS | FAIL | PASS | FAIL | FAIL |
 | Helium Program Library | `helium/helium-program-library` (`abf491d0`) | Wallets, Infra & Core Baseline | 163 | **40** | LIMITED | FAIL | PARTIAL | FAIL | PASS | PARTIAL |
+| Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **40** | LIMITED | PASS | FAIL | PASS | FAIL | FAIL |
+| Jito StakeNet | `jito-foundation/stakenet` (`cad52286`) | Perps, Lending & Staking | 93 | **40** | LIMITED | PASS | FAIL | PARTIAL | FAIL | PARTIAL |
 | Chainlink Solana | `smartcontractkit/chainlink-solana` (`2b8b24ff`) | Multisigs, Oracles & Bridges | 92 | **40** | LIMITED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Wormhole TS SDK | `wormhole-foundation/wormhole-sdk-ts` (`74fd69af`) | Multisigs, Oracles & Bridges | 85 | **40** | LIMITED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
+| Hyperlane Solana | `hyperlane-xyz/hyperlane-monorepo` (`bba62cc6`) | Multisigs, Oracles & Bridges | 76 | **40** | LIMITED | PARTIAL | FAIL | FAIL | PASS | PARTIAL |
 | SPL Stake Pool | `solana-program/stake-pool` (`98889d02`) | Perps, Lending & Staking | 40 | **40** | LIMITED | FAIL | PASS | PASS | FAIL | FAIL |
 | LazorKit Passkey Wallet | `lazor-kit/lazor-kit` (`20fd18a0`) | Wallets, Infra & Core Baseline | 36 | **40** | LIMITED | PASS | FAIL | PARTIAL | PARTIAL | FAIL |
+| OKX Solana Wallet SDK | `okx/js-wallet-sdk` (`8d5e8089`) | Wallets, Infra & Core Baseline | 383 | **30** | LIMITED | PARTIAL | PASS | FAIL | FAIL | FAIL |
+| Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **30** | LIMITED | PARTIAL | PARTIAL | PARTIAL | FAIL | FAIL |
+| Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **30** | LIMITED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **20** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | PARTIAL |
 | Drift Protocol v2 | `velocity-exchange/protocol-v2` (`13e8e9b8`) | Perps, Lending & Staking | 410 | **10** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | FAIL |
-| OKX Solana Wallet SDK | `okx/js-wallet-sdk` (`8d5e8089`) | Wallets, Infra & Core Baseline | 383 | **10** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | FAIL |
 | marginfi TS SDK | `mrgnlabs/mrgn-ts` (`adcfdae4`) | Perps, Lending & Staking | 100 | **10** | MINIMAL | PARTIAL | FAIL | FAIL | FAIL | FAIL |

@@ -1904,7 +1904,21 @@ input.sim-num:focus {
   line-height: 1.5;
   margin: 8px 0;
 }
+.qd-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.qd-list li + li {
+  margin-top: 8px;
+}
+.qd-list strong {
+  color: var(--text, #f4f4f5);
+}
 .qd-note a,
+.qd-list a,
 .qd-card h3 a,
 .sim-sub a {
   color: var(--mint);

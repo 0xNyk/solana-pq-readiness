@@ -15,7 +15,6 @@ const figures = [
   "225.8 ms",
   "231.1 ms",
   "221.9 ms",
-  "13.33x",
   "13/13",
   "96.6 us",
 ];
@@ -43,6 +42,10 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   ).toBeVisible();
   for (const figure of figures) {
     await expect(page.locator("body")).toContainText(figure);
+  }
+  const comparison = page.locator("#quantumglow-stark-receipt");
+  for (const figure of ["2,552 B", "3,239.8 KiB", "252.2 KiB", "12.85x"]) {
+    await expect(comparison).toContainText(figure);
   }
   await expect(page.locator("#jito-bundle-receipt")).toContainText("Measured");
   await expect(page.locator("#jito-bundle-receipt")).toContainText("Source");

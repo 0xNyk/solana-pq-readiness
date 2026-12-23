@@ -145,10 +145,42 @@ export default function BeyondSignatures() {
       </div>
       <p className="replay-footnote">
         We searched every merged Solana proposal on December 23, 2026. Only
-        SIMD-0759 mentions post-quantum cryptography, and it covers transaction
-        signatures. Quantumglow, planned for the end of 2027, aims to replace
+        SIMD-0759 adds post-quantum signatures, and only to transactions.
+        SIMD-0296 names Winternitz signatures as one use for larger
+        transactions. Quantumglow, planned for the end of 2027, aims to replace
         the validator signatures. See{" "}
         <a href="#pq-roadmap">the migration roadmap</a>.
+      </p>
+      <p className="replay-footnote">
+        ML-DSA itself rests on lattice problems. In November 2026 Anthropic
+        published{" "}
+        <a
+          href="https://github.com/anthropics/formal-math/tree/main/lattices"
+          target="_blank"
+          rel="noreferrer"
+        >
+          faster quantum algorithms for some of them
+        </a>
+        . Two outside reviews agree that this does not break ML-DSA at the sizes
+        in use.{" "}
+        <a
+          href="https://cirg.org/statements/1/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          One
+        </a>{" "}
+        advises the highest security level an application can support; ML-DSA-44
+        is the lowest of the three.{" "}
+        <a
+          href="https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          The other
+        </a>{" "}
+        advises no immediate action. V2 transactions name their signature
+        scheme, so Solana can add another one later.
       </p>
     </section>
   );
