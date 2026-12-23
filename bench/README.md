@@ -37,6 +37,12 @@ Before timing, the benchmark checks that all three accept and reject the same tr
 
 **`shred`** cuts 1, 5 and 10 MiB of random data into data and coding shreds on one thread, as Agave's broadcast stage does. It includes the Merkle trees and the leader's Ed25519 signatures. It leaves out serializing the entries, writing to disk and sending. The data goes in as batches of two full sets of 32 shreds. That size is our choice, since real batches vary. A last batch that is only partly full is padded to a whole set. A leader does this work bit by bit during its slot, so read the time as total work, not as one long pause.
 
+## Two more parts
+
+`--part cost` times what one transaction costs on one thread when it is valid, when it is wrong in different ways, and when it has two signers. It also times checking with a public key that was already decoded, as a validator could do for a sender it has seen before.
+
+`--part agreement --seconds 600 --seed 1` searches for a signature that `ml-dsa` and `aws-lc-rs` judge differently. That matters because validators must all accept the same signatures. A damaged signature nearly always fails the final hash comparison, which hides every other rule. So most cases use a special public key for which anyone can compute a matching hash. Such a signature passes or fails on one rule alone, such as a number one step over the limit or a badly ordered hint. A third, separate implementation of the rules says what the answer must be. Google's published Wycheproof cases run first. Finding no disagreement is evidence, not proof.
+
 ## Reading a result
 
 `benchmark` names the version of this code. `--target-cpu native` compiles the Rust code for the machine's own CPU instead of the older level that Agave uses.
