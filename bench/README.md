@@ -27,9 +27,19 @@ The script measures three times and saves `bench/results/my-machine.json`. Befor
 
 **`verify`** sends whole signed transactions through `ed25519_verify_serial`, the function that Agave's signature stage calls for every scheme. As in Agave, each worker thread takes the next batch from one channel, and a batch holds one transaction, which is how Agave's QUIC server delivers them. We fill the channel first, so no thread waits for the network. Agave's own channel type may cost slightly more or less than ours. The figure includes parsing. It leaves out receiving packets, removing duplicates, dropping low-priority packets and passing results to the next stage. Agave uses half of the logical cores for this job by default.
 
+ML-DSA-44 is timed on three paths:
+
+- `Agave` is Agave's own function.
+- `our copy, same library` repeats that function's steps in this benchmark. It should match `Agave`, which shows that the copy is fair.
+- `our copy, aws-lc-rs` changes only the library that checks the signature. The parser, address check and signed bytes stay the same.
+
+Before timing, the benchmark checks that all three accept and reject the same transactions: valid ones, damaged ones and shortened ones. `transactions_compared` counts them. This doesn't prove that the libraries agree on every possible signature, which a validator would need.
+
 **`shred`** cuts 1, 5 and 10 MiB of random data into data and coding shreds on one thread, as Agave's broadcast stage does. It includes the Merkle trees and the leader's Ed25519 signatures. It leaves out serializing the entries, writing to disk and sending. The data goes in as batches of two full sets of 32 shreds. That size is our choice, since real batches vary. A last batch that is only partly full is padded to a whole set. A leader does this work bit by bit during its slot, so read the time as total work, not as one long pause.
 
 ## Reading a result
+
+`benchmark` names the version of this code. `--target-cpu native` compiles the Rust code for the machine's own CPU instead of the older level that Agave uses.
 
 `median` is the middle of the three run medians, all listed in `run_medians`. `p10` and `p90` show the spread within a run. The file also records the CPU, compiler, build flags and how busy the machine was before each run.
 

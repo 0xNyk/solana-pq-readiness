@@ -9,6 +9,7 @@ exclude = [".src"]
 
 [dependencies]
 solana-perf = { path = ".src/agave/perf", features = ["agave-unstable-api"] }
+agave-transaction-view = "10.1.0"
 solana-ledger = { path = ".src/agave/ledger", features = ["agave-unstable-api"] }
 solana-ml-dsa-keypair = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
 solana-typed-signature = { version = "0.1", features = ["verify"] }

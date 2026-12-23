@@ -58,7 +58,14 @@ def machine():
         cpu = facts.get("Model name") or platform.machine()
         cores = logical // int(facts.get("Thread(s) per core", 1))
     return {"cpu": cpu, "physical_cores": cores, "logical_cores": logical, "virtual_machine": is_virtual(),
-            "system": f"{platform.system()} {platform.release()} {platform.machine()}"}
+            "system": f"{platform.system()} {platform.release()} {platform.machine()}",
+            "distribution": platform.freedesktop_os_release()["PRETTY_NAME"] if platform.system() == "Linux" else f"macOS {platform.mac_ver()[0]}",
+            "c_compiler": out("cc", "--version").splitlines()[0]}
+
+
+def source():
+    """The version of this benchmark, and whether its files were edited since."""
+    return {"commit": out("git", "rev-parse", "HEAD", cwd=HERE), "edited": bool(out("git", "status", "--porcelain", "--untracked-files=no", ".", cwd=HERE))}
 
 
 def busy(seconds=5):
@@ -104,19 +111,20 @@ def merge(runs):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("name", help="name of the result file, such as epyc-9354p")
+    p.add_argument("--target-cpu", help="compile the Rust code for another CPU level than Agave does, such as native")
     p.add_argument("--allow-busy", action="store_true", help="measure although other programs are running")
     a = p.parse_args()
     if not re.fullmatch(r"[a-z0-9-]+", a.name): raise SystemExit("use lowercase letters, digits and dashes")
     host = machine()
     fetch()
-    flags = FLAGS.get((platform.system(), platform.machine()), "")
+    flags = f"-Ctarget-cpu={a.target_cpu}" if a.target_cpu else FLAGS.get((platform.system(), platform.machine()), "")
     program = build(flags)
     counts = [str(n) for n in threads(host["physical_cores"], host["logical_cores"])]
     shares, runs = [], []
     for _ in range(RUNS):
         shares.append(settle(a.allow_busy))
         runs.append(json.loads(out(str(program), *counts)))
-    result = {"measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "agave": {"repo": REPO, "commit": COMMIT, "pull": PULL},
+    result = {"measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "benchmark": source(), "agave": {"repo": REPO, "commit": COMMIT, "pull": PULL},
               "rustc": out("rustc", "-V", cwd=HERE), "rustflags": flags, "machine": host, "idle": max(shares) <= BUSY,
               "machine_in_use_before_each_run": shares, "runs": RUNS, **merge(runs)}
     path = HERE / f"results/{a.name}.json"

@@ -34,7 +34,8 @@ class Bench(unittest.TestCase):
     def test_machine_reads_arm_linux(self):
         text = "Architecture: aarch64\nModel name: Neoverse-N1\nThread(s) per core: 1"
         with patch.object(bench.platform, "system", return_value="Linux"), patch.object(bench, "out", return_value=text), \
-             patch.object(bench.os, "cpu_count", return_value=4), patch.object(bench, "is_virtual", return_value=True):
+             patch.object(bench.os, "cpu_count", return_value=4), patch.object(bench, "is_virtual", return_value=True), \
+             patch.object(bench.platform, "freedesktop_os_release", return_value={"PRETTY_NAME": "Ubuntu"}, create=True):
             m = bench.machine()
         self.assertEqual((m["cpu"], m["physical_cores"], m["virtual_machine"]), ("Neoverse-N1", 4, True))
 
