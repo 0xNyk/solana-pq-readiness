@@ -1,0 +1,52 @@
+{
+  "read_at_utc": "2026-12-23T01:41:03Z",
+  "slot": 484819157,
+  "features": {
+    "confidential_proofs_enabled": {
+      "account": "zkhiy5oLowR7HY4zogXjCjeMXyruLqBwSWH21qcFtnv",
+      "active_since_slot": 315792000
+    },
+    "confidential_proofs_disabled": {
+      "account": "zkdoVwnSFnSLtGJG7irJPEYUpmb4i7sGMGcnN6T9rnC",
+      "active_since_slot": 347760000
+    },
+    "confidential_proofs_reenabled": {
+      "account": "zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN",
+      "active_since_slot": 424224000
+    },
+    "bn254_syscalls": {
+      "account": "A16q37opZdQMCbe5qJ6xpBB9usykfv8jZaMkxvZQi4GJ",
+      "active_since_slot": 275616000
+    },
+    "bls12_381_syscalls": {
+      "account": "b1sgUiJ3qu7hYm3tNDyyqZNQd6gLGJmJppnLNa93PCQ",
+      "active_since_slot": 425952004
+    },
+    "alpenglow": {
+      "account": "A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS",
+      "active_since_slot": 459648000
+    }
+  },
+  "confidential_tokens": [
+    {
+      "token": "PYUSD",
+      "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "new_accounts_need_approval": true
+    },
+    {
+      "token": "USDG",
+      "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "new_accounts_need_approval": true
+    },
+    {
+      "token": "AUSD",
+      "mint": "AUSD1jCcCyPLybk1YnvPWsHQSrZ46dxwoMniN4N2UEB9",
+      "new_accounts_need_approval": true
+    }
+  ],
+  "validators": {
+    "with_stake": 690,
+    "with_bls_key": 687,
+    "stake_with_bls_key_pct": 99.9998
+  }
+}

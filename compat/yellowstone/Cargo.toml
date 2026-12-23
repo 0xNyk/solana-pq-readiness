@@ -1,0 +1,11 @@
+[package]
+name = "pq-compat-yellowstone"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+# v18.0.2+solana.4.5.0
+yellowstone-grpc-geyser = { git = "https://github.com/rpcpool/yellowstone-grpc", rev = "44272796e8475eefa5994e67ca19ddb0012d47f2" }
+solana-transaction = { version = "6.0.0", features = ["wincode"] }
+wincode = "0.6"
+serde_json = "1"
+base64 = "0.22"

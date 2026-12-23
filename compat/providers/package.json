@@ -1,0 +1,17 @@
+{
+  "name": "pq-compat-providers",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "web3js-1.77.4": "npm:@solana/web3.js@1.77.4",
+    "web3js-1.98.1": "npm:@solana/web3.js@1.98.1",
+    "web3js-1.98.4": "npm:@solana/web3.js@1.98.4",
+    "kit-5.5.1": "npm:@solana/kit@5.5.1",
+    "kit-6.10.0": "npm:@solana/kit@6.10.0"
+  },
+  "overrides": {
+    "web3js-1.77.4": {
+      "rpc-websockets": "7.10.0"
+    }
+  }
+}

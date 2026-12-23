@@ -1,0 +1,20 @@
+{
+  "name": "pq-compat-wallets",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@phantom/browser-sdk": "2.0.5",
+    "@phantom/parsers": "2.0.5",
+    "@solflare-wallet/sdk": "1.4.3",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/wallet-standard-wallet-adapter-base": "1.1.7",
+    "@solana/wallet-adapter-base": "0.9.28",
+    "@solana-mobile/mobile-wallet-adapter-protocol": "3.0.3",
+    "@ledgerhq/hw-app-solana": "7.13.0",
+    "@velocity-exchange/sdk": "0.27.0",
+    "@solana/spl-token": "0.4.15",
+    "@solana-program/token": "0.19.0",
+    "@solana/kit": "8.7.0",
+    "@solana/web3.js": "1.99.0"
+  }
+}

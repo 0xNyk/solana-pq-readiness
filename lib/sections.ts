@@ -1,0 +1,62 @@
+export const reportPages = {
+  "/transactions/": {
+    name: "Transactions",
+    title: "Post-quantum transactions on Solana",
+    description:
+      "Random mainnet blocks rebuilt as V2 transactions with ML-DSA-44 signatures, tests of published Solana SDKs and a size simulator.",
+    sections: {
+      replay: "Mainnet transactions",
+      "sdk-tests": "SDK tests",
+      "provider-tests": "Provider SDKs",
+      "invalid-tests": "Invalid transactions",
+      "code-matrix": "SDK and wallet code",
+      simulator: "Size simulator",
+    },
+  },
+  "/ecosystem/": {
+    name: "Ecosystem",
+    title: "Post-quantum work across Solana",
+    description:
+      "Wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
+    sections: {
+      "wallet-custody-matrix": "Wallets and custody",
+      "cross-chain-pq": "Other networks",
+      "mainnet-exposure": "Mainnet exposure",
+      "engineering-suite": "Engineering tools",
+      "community-prototypes": "Community prototypes",
+    },
+  },
+  "/research/": {
+    name: "Research",
+    title: "Solana post-quantum research",
+    description:
+      "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, the migration roadmap and benchmarks for Solana.",
+    sections: {
+      "dec22-receipts": "Dec 22 receipts",
+      "qday-velocity": "Q-Day scenarios",
+      "beyond-signatures": "Beyond signatures",
+      "pq-storage": "Storage and payloads",
+      "pq-roadmap": "Migration roadmap",
+      "tpu-operator-reqs": "TPU requirements",
+      "falcon512-bench": "Signature benchmarks",
+      "edgenet-probes": "Edgenet probes",
+    },
+  },
+} as const;
+export type ReportPath = keyof typeof reportPages;
+
+// These sections used to live on the home page. Old links to them still arrive there.
+export const movedSections: Record<string, string> = {
+  ...Object.fromEntries(
+    Object.entries(reportPages).flatMap(([path, page]) =>
+      Object.keys(page.sections).map((id) => [id, path]),
+    ),
+  ),
+  "jito-bundle-receipt": "/research/",
+  "falcon512-diff-receipt": "/research/",
+  "firedancer-quic-receipt": "/research/",
+  "quantumglow-stark-receipt": "/research/",
+  "simd-0772-verifier-receipt": "/research/",
+  "wallet-recovery": "/ecosystem/",
+  starkraft: "/ecosystem/",
+};

@@ -1,0 +1,26 @@
+// Runs sava, and two releases of Solana Mobile's web3-solana: the newest stable one and the newest beta.
+plugins { id 'java' }
+repositories { mavenCentral() }
+configurations {
+    sava
+    stable
+    beta
+}
+dependencyLocking { lockAllConfigurations() }
+dependencies {
+    sava 'software.sava:sava-core:25.13.6'
+    stable 'com.solanamobile:web3-solana-jvm:0.3.1'
+    beta 'com.solanamobile:web3-solana-jvm:0.4.0-beta1'
+    ['sava', 'stable', 'beta'].each { add(it, 'com.fasterxml.jackson.core:jackson-databind:2.20.1') }
+    compileOnly 'software.sava:sava-core:25.13.6'
+    compileOnly 'com.solanamobile:web3-solana-jvm:0.4.0-beta1'
+    compileOnly 'com.fasterxml.jackson.core:jackson-databind:2.20.1'
+}
+[sava: ['sava', '25.13.6'], stable: ['web3-solana', '0.3.1'], beta: ['web3-solana', '0.4.0-beta1']].each { name, arguments ->
+    tasks.register("probe_$name", JavaExec) {
+        classpath = sourceSets.main.output + configurations.getByName(name)
+        mainClass = 'Probe'
+        args arguments
+    }
+}
+tasks.register('probe') { dependsOn 'probe_sava', 'probe_stable', 'probe_beta' }

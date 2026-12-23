@@ -163,9 +163,9 @@ class Client {
     def test_all_repos_scored_and_evidence_pinned(self):
         d = json.loads((audit.DATA_DIR / "constellation.json").read_text())
         repos = d["repos"]
-        self.assertEqual(d["total_repos"], len(audit.REPOS))
+        self.assertEqual(d["total_repos"], len(audit.CORE))
         self.assertCountEqual(
-            [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.REPOS]
+            [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.CORE]
         )
         self.assertEqual(
             d["avg_score"], round(sum(r["score"] for r in repos) / len(repos), 1)

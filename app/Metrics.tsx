@@ -14,17 +14,17 @@ const metrics = [
     title: "Repositories audited",
     value: total,
     sub:
-      g.READY +
-      " ready · " +
-      g.PARTIAL +
-      " partial · " +
-      (g["AT RISK"] + g.BROKEN) +
-      " at risk or broken",
+      g.BROAD +
+      " broad · " +
+      g.MODERATE +
+      " moderate · " +
+      (g.LIMITED + g.MINIMAL) +
+      " limited or minimal",
     bars: {
-      mint: (g.READY / total) * 100,
-      gold: (g.PARTIAL / total) * 100,
-      orange: (g["AT RISK"] / total) * 100,
-      red: (g.BROKEN / total) * 100,
+      mint: (g.BROAD / total) * 100,
+      gold: (g.MODERATE / total) * 100,
+      orange: (g.LIMITED / total) * 100,
+      muted: (g.MINIMAL / total) * 100,
     },
     path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
   },

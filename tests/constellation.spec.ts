@@ -32,9 +32,8 @@ test.describe("Constellation readiness dashboard", () => {
     await expect(page.locator("#repo-count")).toHaveText(
       String(constellation.repos.length),
     );
-    expect(constellation.repos.map((r) => r.repo).sort()).toEqual(
-      pq.repos.map((r) => r.repo).sort(),
-    );
+    const scored = new Set(pq.repos.map((r) => r.repo));
+    expect(constellation.repos.filter((r) => !scored.has(r.repo))).toEqual([]);
     expect(constellation.repos).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -64,7 +63,9 @@ test.describe("Constellation readiness dashboard", () => {
     }
     const response = await request.get("/constellation.json");
     expect(response.ok()).toBeTruthy();
-    expect(await response.json()).toEqual(constellation);
+    const { open_prs, closed_prs, open_prs_updated_at, ...published } =
+      constellation;
+    expect(await response.json()).toEqual(published);
   });
 
   test("filters, sorts, expands evidence, and exports only Constellation rows", async ({

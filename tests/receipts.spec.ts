@@ -22,8 +22,9 @@ const figures = [
 
 test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Dec 22 receipts" }).first().click();
-  await expect(page).toHaveURL("/#dec22-receipts");
+  await page.getByRole("button", { name: "Sections" }).click();
+  await page.getByRole("link", { name: "Dec 22 receipts" }).click();
+  await expect(page).toHaveURL("/research/#dec22-receipts");
   await expect(page.locator("#firedancer-quic-receipt")).toContainText(
     scan("firedancer-io/firedancer").short_sha,
   );
@@ -66,6 +67,7 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
     "late-proof-across-rotation",
   );
+  await page.goto("/ecosystem/");
   await expect(page.locator("#community-prototypes")).toContainText(
     "0xNyk/simd-0772-verifier",
   );
@@ -77,7 +79,7 @@ test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {
   await expect(jito).toContainText("5.01x");
   await expect(
     jito.getByRole("link", { name: "Dec 22 Jito bundle receipt" }),
-  ).toHaveAttribute("href", "/#jito-bundle-receipt");
+  ).toHaveAttribute("href", "/research/#jito-bundle-receipt");
 
   await page.goto("/repositories/firedancer-io/firedancer/");
   await expect(page.locator(".receipt-callout")).toContainText(

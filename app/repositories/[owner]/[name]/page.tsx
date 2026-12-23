@@ -21,9 +21,12 @@ async function report({ params }: Props) {
   const repo = findReport(await params);
   const path = reportPath(repo.repo);
   const client = constellation.repos.find((r) => r.repo === repo.repo);
-  if (!client) throw new Error("Missing Constellation scan for " + repo.repo);
-  const title = repo.name + " | Solana PQ and Constellation Readiness";
-  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness and ${client.score}/100 for Constellation. See the evidence for each check at the scanned commits.`;
+  const title =
+    repo.name +
+    (client
+      ? " | Solana PQ and Constellation Readiness"
+      : " | Solana Post-Quantum Readiness");
+  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
   return { repo, client, path, title, description };
 }
 export async function generateMetadata(props: Props) {
@@ -47,19 +50,25 @@ export default async function Report(props: Props) {
             datePublished: snapshot.generated_at,
             isPartOf: [
               { "@id": origin + "/#dataset" },
-              { "@id": origin + "/constellation/#dataset" },
+              ...(client
+                ? [{ "@id": origin + "/constellation/#dataset" }]
+                : []),
             ],
             about: {
               "@type": "SoftwareSourceCode",
               name: repo.name,
               codeRepository: repo.url,
-              version: Array.from(new Set([repo.head_sha, client.head_sha])),
+              version: Array.from(
+                new Set([repo.head_sha, client?.head_sha ?? repo.head_sha]),
+              ),
             },
           }}
         />
         <div className="report-actions flex">
           <a href="/#repositories">← PQ repositories</a>
-          <a href="#constellation">Constellation · {client.score}/100 ↓</a>
+          {client && (
+            <a href="#constellation">Constellation · {client.score}/100 ↓</a>
+          )}
         </div>
         <div className="meta">
           Solana post-quantum readiness · {snapshot.audit_date}
@@ -69,36 +78,40 @@ export default async function Report(props: Props) {
           {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
         <h2>
-          {repo.score}/100 · {repo.grade}
+          {repo.score}/100 · {repo.grade.toLowerCase()} source coverage
         </h2>
         <p>
           Each check contributes 20 points for a pass, 10 for partial support
           and 0 for a failure. The score reflects static analysis of this
-          commit.
+          commit. A pass can mean the scanner found nothing to flag.
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />
         </div>
-        <section id="constellation">
-          <div className="meta">
-            New Constellation proposal · {constellation.audit_date}
-          </div>
-          <h2>Constellation readiness · {client.score}/100</h2>
-          <p>
-            This independent score measures transaction handling in source code.
-            An unobserved signal earns zero points.{" "}
-            <a href="/constellation/#scoring">Read the five rules</a> or{" "}
-            <a href="/constellation/#repositories">compare repositories</a>.
-          </p>
-          <Evidence repo={client} kind="constellation" />
-        </section>
+        {client && (
+          <section id="constellation">
+            <div className="meta">
+              New Constellation proposal · {constellation.audit_date}
+            </div>
+            <h2>Constellation readiness · {client.score}/100</h2>
+            <p>
+              This independent score measures transaction handling in source
+              code. An unobserved signal earns zero points.{" "}
+              <a href="/constellation/#scoring">Read the five rules</a> or{" "}
+              <a href="/constellation/#repositories">compare repositories</a>.
+            </p>
+            <Evidence repo={client} kind="constellation" />
+          </section>
+        )}
         <footer className="flex">
           <a href="#content">Back to top ↑</a>
           <a href={source + "/blob/main/audit.py"}>Audit methodology</a>
           <a href={"/evidence/" + repo.head_sha + ".json"}>PQ JSON</a>
-          <a href={"/constellation/evidence/" + client.head_sha + ".json"}>
-            Constellation JSON
-          </a>
+          {client && (
+            <a href={"/constellation/evidence/" + client.head_sha + ".json"}>
+              Constellation JSON
+            </a>
+          )}
         </footer>
       </main>
     </>

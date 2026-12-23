@@ -340,7 +340,10 @@ export default function Community() {
               >
                 SIMD-0772 PR #772
               </a>
-              <a className="cp-link-pill" href="/#simd-0772-verifier-receipt">
+              <a
+                className="cp-link-pill"
+                href="/research/#simd-0772-verifier-receipt"
+              >
                 Dec 22 receipt
               </a>
             </div>
@@ -394,7 +397,7 @@ export default function Community() {
               </div>
             )}
             <div className="cp-links">
-              <a className="cp-link-pill" href="/#wallet-recovery">
+              <a className="cp-link-pill" href="#wallet-recovery">
                 Compare recovery paths
               </a>
               <a

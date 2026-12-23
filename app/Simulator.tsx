@@ -3,74 +3,70 @@
 import { useMemo, useState } from "react";
 
 const LEGACY_CAP = 1_232;
-const FIREDANCER_MTU = 4_096;
+const V1_CAP = 4_096;
 const TX_V2_CAP = 8_192;
+const LOADED_ACCOUNTS_DATA_LIMIT = 64 * 1024 * 1024;
 
-type KeyEncoding = "hash" | "inline";
 type PresetName = "transfer" | "jupiter" | "multisig" | "hybrid";
 
 type SimulatorValues = {
   pqSigners: number;
   edSigners: number;
   accounts: number;
-  luts: number;
   instructions: number;
+  accountRefs: number;
   dataBytes: number;
   computeUnits: number;
   priorityFee: number;
-  keyEncoding: KeyEncoding;
 };
 
 type SimulatorProps = {
   total: number;
   failCount: number;
-  examples: string[];
 };
 
+// The swap and multisig shapes are single sampled transactions from replay/results.json:
+// 3avwQwwq... (Jupiter v6) and 5NKZ5Dws... (Squads v4).
 const PRESETS: Record<PresetName, SimulatorValues> = {
   transfer: {
     pqSigners: 1,
     edSigners: 0,
-    accounts: 2,
-    luts: 0,
+    accounts: 3,
     instructions: 1,
+    accountRefs: 2,
     dataBytes: 12,
-    computeUnits: 200_000,
-    priorityFee: 5_000,
-    keyEncoding: "hash",
+    computeUnits: 10_000,
+    priorityFee: 0,
   },
   jupiter: {
     pqSigners: 1,
     edSigners: 0,
-    accounts: 14,
-    luts: 2,
-    instructions: 4,
-    dataBytes: 260,
-    computeUnits: 400_000,
-    priorityFee: 25_000,
-    keyEncoding: "hash",
+    accounts: 27,
+    instructions: 8,
+    accountRefs: 55,
+    dataBytes: 197,
+    computeUnits: 200_000,
+    priorityFee: 14_000,
   },
   multisig: {
     pqSigners: 2,
     edSigners: 0,
-    accounts: 6,
-    luts: 1,
+    accounts: 7,
     instructions: 2,
-    dataBytes: 180,
-    computeUnits: 300_000,
-    priorityFee: 10_000,
-    keyEncoding: "hash",
+    accountRefs: 5,
+    dataBytes: 21,
+    computeUnits: 20_000,
+    priorityFee: 2_549,
   },
   hybrid: {
     pqSigners: 1,
     edSigners: 1,
-    accounts: 8,
-    luts: 1,
-    instructions: 3,
-    dataBytes: 160,
-    computeUnits: 250_000,
-    priorityFee: 15_000,
-    keyEncoding: "hash",
+    accounts: 7,
+    instructions: 2,
+    accountRefs: 5,
+    dataBytes: 21,
+    computeUnits: 20_000,
+    priorityFee: 2_549,
   },
 };
 
@@ -120,11 +116,7 @@ function ConfigInput({
   );
 }
 
-export default function Simulator({
-  total,
-  failCount,
-  examples,
-}: SimulatorProps) {
+export default function Simulator({ total, failCount }: SimulatorProps) {
   const [values, setValues] = useState<SimulatorValues>(PRESETS.transfer);
   const [selectedPreset, setSelectedPreset] = useState<PresetName | null>(
     "transfer",
@@ -134,55 +126,48 @@ export default function Simulator({
   );
 
   const calculation = useMemo(() => {
-    const header = 80;
-    const pqSignatures = values.pqSigners * 2_420;
-    const pqKeys =
-      values.keyEncoding === "inline" ? values.pqSigners * 1_312 : 0;
-    const edSignatures = values.edSigners * 64;
+    // SIMD-0385 message layout with SIMD-0759 typed signatures.
+    const header = 42;
+    const config = 8 + (values.priorityFee > 0 ? 8 : 0);
+    const pqSignatures = values.pqSigners * 3_734;
+    const edSignatures = values.edSigners * 65;
     const accounts = values.accounts * 32;
-    const lookups = values.luts * 38;
-    const instructions = values.instructions * 4 + values.dataBytes;
+    const instructions =
+      values.instructions * 4 + values.accountRefs + values.dataBytes;
     const wireBytes =
-      header +
-      pqSignatures +
-      pqKeys +
-      edSignatures +
-      accounts +
-      lookups +
-      instructions;
+      header + config + pqSignatures + edSignatures + accounts + instructions;
 
     const status =
       wireBytes > TX_V2_CAP
         ? {
-            label: "Exceeds 8,192 B TxV2 Cap",
+            label: "Exceeds 8,192 B limit",
             className: "is-red",
             color: "var(--red)",
           }
-        : wireBytes > FIREDANCER_MTU
+        : wireBytes > V1_CAP
           ? {
-              label: "Exceeds Firedancer 4 KB MTU",
+              label: "Needs the 8,192 B limit",
               className: "is-orange",
               color: "var(--orange)",
             }
           : wireBytes > LEGACY_CAP
             ? {
-                label: "Exceeds 1,232 B Legacy Cap",
+                label: "Exceeds 1,232 B legacy limit",
                 className: "is-gold",
                 color: "var(--gold)",
               }
             : {
-                label: "Fits Legacy + TxV2",
+                label: "Fits every limit",
                 className: "is-mint",
                 color: "var(--mint)",
               };
 
     return {
       header,
+      config,
       pqSignatures,
-      pqKeys,
       edSignatures,
       accounts,
-      lookups,
       instructions,
       wireBytes,
       status,
@@ -190,21 +175,25 @@ export default function Simulator({
   }, [values]);
 
   const snippet = [
-    `// Wire: ${formatBytes(calculation.wireBytes)} / 8,192 B TxV2 (${values.pqSigners} ML-DSA-44, ${values.edSigners} Ed25519)`,
-    "// TxV2 header config mask (replaces ComputeBudgetProgram ix)",
-    'import { createTransactionMessage, pipe, setTransactionMessageFeePayer } from "@solana/kit";',
+    `// Estimated wire size: ${formatBytes(calculation.wireBytes)} of 8,192 B`,
+    "// Requires a Kit build from the experimental/tx-v2 branch",
+    'import { type Address, createTransactionMessage, pipe, setTransactionMessageConfig, setTransactionMessageFeePayer } from "@solana/kit";',
     "",
-    "const txV2Message = pipe(",
+    "declare const feePayerAddress: Address;",
+    "const message = pipe(",
     "  createTransactionMessage({ version: 2 }),",
     "  (m) => setTransactionMessageFeePayer(feePayerAddress, m),",
-    "  (m) => ({",
-    "    ...m,",
-    "    configMask: {",
-    `      computeUnitLimit: ${values.computeUnits},`,
-    `      priorityFeeMicroLamports: ${values.priorityFee}n,`,
-    "      maxWireBytes: 8192,",
-    "    },",
-    "  })",
+    "  (m) =>",
+    "    setTransactionMessageConfig(",
+    "      {",
+    `        computeUnitLimit: ${values.computeUnits},`,
+    `        loadedAccountsDataSizeLimit: ${LOADED_ACCOUNTS_DATA_LIMIT},`,
+    ...(values.priorityFee > 0
+      ? [`        priorityFeeLamports: ${values.priorityFee}n,`]
+      : []),
+    "      },",
+    "      m,",
+    "    ),",
     ");",
   ].join("\n");
 
@@ -213,7 +202,19 @@ export default function Simulator({
     value: SimulatorValues[K],
   ) {
     setSelectedPreset(null);
-    setValues((current) => ({ ...current, [key]: value }));
+    setValues((current) => {
+      const next = { ...current, [key]: value };
+      // Every transaction has a fee payer, and each signer is also an account.
+      if (next.pqSigners + next.edSigners === 0) {
+        if (key === "pqSigners") next.edSigners = 1;
+        else next.pqSigners = 1;
+      }
+      next.accounts = Math.max(
+        next.accounts,
+        next.pqSigners + next.edSigners + 1,
+      );
+      return next;
+    });
   }
 
   function applyPreset(preset: PresetName) {
@@ -244,40 +245,29 @@ export default function Simulator({
   }
 
   const isBeyondLegacy = calculation.wireBytes > LEGACY_CAP;
-  const isBeyondFiredancer = calculation.wireBytes > FIREDANCER_MTU;
+  const isBeyondV1 = calculation.wireBytes > V1_CAP;
   const isBeyondTxV2 = calculation.wireBytes > TX_V2_CAP;
-  const sampleList = examples.join(", ");
-  const impact = !isBeyondLegacy ? (
-    <>
-      {" "}
-      <strong>0 of {total} audited repos</strong> reject this wire size. All{" "}
-      {failCount} repos with hardcoded 1,232 B checks still pass when payloads
-      stay under 1,232 B.
-    </>
-  ) : !isBeyondFiredancer ? (
+  const impact = isBeyondTxV2 ? (
     <>
       <strong>
-        Breaks {failCount} of {total} audited repos
+        {formatBytes(calculation.wireBytes - TX_V2_CAP)} over the 8,192 B limit.
       </strong>{" "}
-      that hardcode the 1,232 B packet cap
-      {sampleList ? `, including ${sampleList}` : ""}. Fits Firedancer&apos;s
-      4,096 B MTU and Edgenet TxV2.
+      Reduce ML-DSA-44 signers or accounts, or split the transaction. V1 and V2
+      transactions cannot use address lookup tables.
     </>
-  ) : !isBeyondTxV2 ? (
+  ) : isBeyondLegacy ? (
     <>
+      {isBeyondV1
+        ? "This size needs the 8,192 B limit from SIMD-0742. "
+        : "This size fits the original 4,096 B V1 limit. "}
       <strong>
-        Breaks {failCount} of {total} audited repos
+        {failCount} of {total} scanned repositories
       </strong>{" "}
-      with hardcoded 1,232 B caps and exceeds Firedancer&apos;s current 4,096 B
-      MTU. Requires Edgenet TxV2 8 KB transport.
+      contain a hardcoded 1,232 B limit in their source. The scan does not show
+      whether that code would handle this transaction.
     </>
   ) : (
-    <>
-      <strong>Exceeds Edgenet&apos;s 8,192 B TxV2 ceiling</strong> by{" "}
-      {formatBytes(calculation.wireBytes - TX_V2_CAP)}. Reduce ML-DSA-44
-      signers, use 32 B address hashes, move accounts into LUTs, or split the
-      flow.
-    </>
+    "This size fits every limit shown. A V2 transaction still needs an SDK that can encode it."
   );
 
   const fields: Array<{
@@ -285,8 +275,8 @@ export default function Simulator({
       | "pqSigners"
       | "edSigners"
       | "accounts"
-      | "luts"
       | "instructions"
+      | "accountRefs"
       | "dataBytes";
     id: string;
     outputId: string;
@@ -301,7 +291,7 @@ export default function Simulator({
       id: "sim-pq-signers",
       outputId: "val-pq-signers",
       label: "ML-DSA-44 Signers",
-      unit: "(2,420 B sig each)",
+      unit: "(3,734 B each with key)",
       min: 0,
       max: 3,
       step: 1,
@@ -311,7 +301,7 @@ export default function Simulator({
       id: "sim-ed-signers",
       outputId: "val-ed-signers",
       label: "Ed25519 Signers",
-      unit: "(64 B sig each)",
+      unit: "(65 B each)",
       min: 0,
       max: 4,
       step: 1,
@@ -320,20 +310,10 @@ export default function Simulator({
       key: "accounts",
       id: "sim-accounts",
       outputId: "val-accounts",
-      label: "Static Accounts",
-      unit: "(32 B each)",
-      min: 1,
-      max: 32,
-      step: 1,
-    },
-    {
-      key: "luts",
-      id: "sim-luts",
-      outputId: "val-luts",
-      label: "Address Lookup Tables",
-      unit: "(~38 B / LUT)",
-      min: 0,
-      max: 4,
+      label: "Accounts",
+      unit: "(32 B each, signers and programs included)",
+      min: 2,
+      max: 64,
       step: 1,
     },
     {
@@ -343,7 +323,17 @@ export default function Simulator({
       label: "Instructions",
       unit: "(4 B header each)",
       min: 1,
-      max: 10,
+      max: 64,
+      step: 1,
+    },
+    {
+      key: "accountRefs",
+      id: "sim-refs",
+      outputId: "val-refs",
+      label: "Instruction Account References",
+      unit: "(1 B each)",
+      min: 0,
+      max: 255,
       step: 1,
     },
     {
@@ -353,8 +343,8 @@ export default function Simulator({
       label: "Instruction Data",
       unit: "(bytes)",
       min: 0,
-      max: 1_024,
-      step: 4,
+      max: 2_048,
+      step: 1,
     },
   ];
 
@@ -367,13 +357,20 @@ export default function Simulator({
       <div className="sim-head">
         <div>
           <div className="sim-eyebrow">
-            Edgenet 5.0.0-alpha.2 · SIMD-0759 Wire Math
+            SIMD-0385 layout · SIMD-0759 typed signatures (proposed)
           </div>
-          <h2 id="sim-heading">PQ TxV2 Size &amp; Breakage Simulator</h2>
+          <h2 id="sim-heading">PQ TxV2 Size Simulator</h2>
           <p className="sim-sub">
-            Model ML-DSA-44 post-quantum signatures, account keys, and LUTs
-            against the 1,232 B legacy cap, Firedancer&apos;s 4,096 B MTU, and
-            Edgenet&apos;s 8,192 B TxV2 ceiling.
+            Estimate a transaction against the 1,232 B legacy limit, the 4,096 B
+            V1 limit that{" "}
+            <a href="https://github.com/firedancer-io/firedancer/blob/ab1ffb9239721f96bd443930058d740bb870fef2/src/ballet/txn/fd_txn.h#L139">
+              Firedancer main still uses
+            </a>{" "}
+            and the 8,192 B limit in{" "}
+            <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/742">
+              SIMD-0742
+            </a>
+            . Each ML-DSA-44 signature carries its 1,312 B public key.
           </p>
         </div>
         <div
@@ -394,9 +391,9 @@ export default function Simulator({
                 {
                   {
                     transfer: "Simple Transfer",
-                    jupiter: "Jupiter Swap",
-                    multisig: "2-of-3 PQ Multisig",
-                    hybrid: "Hybrid Ed25519 + PQ",
+                    jupiter: "Jupiter Swap (sampled)",
+                    multisig: "Squads, 2 PQ signers (sampled)",
+                    hybrid: "Squads, PQ + Ed25519 (sampled)",
                   }[name]
                 }
               </button>
@@ -407,34 +404,6 @@ export default function Simulator({
 
       <div className="sim-grid">
         <div className="sim-controls">
-          <div className="sim-mode-row">
-            <span className="sim-mode-label">ML-DSA-44 key encoding</span>
-            <div
-              className="sim-seg"
-              role="group"
-              aria-label="ML-DSA-44 public key encoding"
-            >
-              <button
-                type="button"
-                data-pk-mode="hash"
-                aria-pressed={values.keyEncoding === "hash"}
-                className={`sim-seg-btn${values.keyEncoding === "hash" ? " is-active" : ""}`}
-                onClick={() => update("keyEncoding", "hash")}
-              >
-                32 B Address
-              </button>
-              <button
-                type="button"
-                data-pk-mode="inline"
-                aria-pressed={values.keyEncoding === "inline"}
-                className={`sim-seg-btn${values.keyEncoding === "inline" ? " is-active" : ""}`}
-                onClick={() => update("keyEncoding", "inline")}
-              >
-                1,312 B Inline Key
-              </button>
-            </div>
-          </div>
-
           <div className="sim-sliders">
             {fields.map((field) => {
               const labelValue =
@@ -456,7 +425,11 @@ export default function Simulator({
                     id={field.id}
                     className="sim-range"
                     type="range"
-                    min={field.min}
+                    min={
+                      field.key === "accounts"
+                        ? values.pqSigners + values.edSigners + 1
+                        : field.min
+                    }
                     max={field.max}
                     step={field.step}
                     value={values[field.key]}
@@ -480,7 +453,7 @@ export default function Simulator({
             />
             <ConfigInput
               id="sim-fee"
-              label="Priority Fee (micro-lamports)"
+              label="Priority Fee (total lamports)"
               min={0}
               max={1000000}
               value={values.priorityFee}
@@ -497,7 +470,7 @@ export default function Simulator({
                 <strong id="sim-total-bytes" aria-live="polite">
                   {formatBytes(calculation.wireBytes)}
                 </strong>
-                <span className="sim-cap-note">/ 8,192 B TxV2 cap</span>
+                <span className="sim-cap-note">/ 8,192 B limit</span>
               </div>
             </div>
             <span
@@ -527,21 +500,21 @@ export default function Simulator({
                 className={`sim-th ${isBeyondLegacy ? "is-exceeded" : "is-ok"}`}
               >
                 <b>1,232 B</b>
-                <span>Legacy Cap</span>
+                <span>Legacy and v0</span>
               </div>
               <div
-                id="th-fd"
-                className={`sim-th ${isBeyondFiredancer ? "is-exceeded" : isBeyondLegacy ? "is-warn" : "is-ok"}`}
+                id="th-v1"
+                className={`sim-th ${isBeyondV1 ? "is-exceeded" : isBeyondLegacy ? "is-warn" : "is-ok"}`}
               >
                 <b>4,096 B</b>
-                <span>Firedancer MTU</span>
+                <span>V1 / Firedancer main</span>
               </div>
               <div
                 id="th-txv2"
                 className={`sim-th ${isBeyondTxV2 ? "is-exceeded" : "is-ok"}`}
               >
                 <b>8,192 B</b>
-                <span>Edgenet TxV2</span>
+                <span>SIMD-0742</span>
               </div>
             </div>
           </div>
@@ -551,16 +524,11 @@ export default function Simulator({
           <div id="sim-breakdown" className="sim-breakdown">
             {[
               ["Header + blockhash", calculation.header],
-              [
-                values.keyEncoding === "inline"
-                  ? "ML-DSA-44 sigs + keys"
-                  : "ML-DSA-44 sigs",
-                calculation.pqSignatures + calculation.pqKeys,
-              ],
+              ["Config values", calculation.config],
+              ["ML-DSA-44 sigs + keys", calculation.pqSignatures],
               ["Ed25519 sigs", calculation.edSignatures],
-              ["Static accounts", calculation.accounts],
-              ["LUT lookups", calculation.lookups],
-              ["Ix headers + data", calculation.instructions],
+              ["Accounts", calculation.accounts],
+              ["Instructions", calculation.instructions],
             ].map(([label, amount]) => (
               <div className="sim-chip" key={String(label)}>
                 <span>{label}</span>

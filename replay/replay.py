@@ -892,6 +892,8 @@ def render_report(sample: Dict[str, Any]) -> str:
     lines = [
         "# Solana mainnet replay under TxV2 and ML-DSA-44",
         "",
+        '> Superseded by the random block sample in `blocks.json`. This sample took the most recent transactions of five programs, so some rows cover only seconds of traffic. Do not quote its percentages as network rates.',
+        "",
         f"Collected {metadata['generated_at_utc'][:10]} UTC from slots {first:,} through {last:,}. "
         f"The sample contains {len(rows):,} distinct confirmed transactions, including {ok:,} successful "
         f"and {len(rows) - ok:,} failed transactions. The model uses {metadata['edgenet_version']}.",

@@ -10,10 +10,7 @@ const grades: Record<string, [string, string]> = {
   MODERATE: ["Moderate", "gold"],
   LIMITED: ["Limited", "orange"],
   UNOBSERVED: ["None", "muted"],
-  READY: ["Ready", "mint"],
-  PARTIAL: ["Partial", "gold"],
-  "AT RISK": ["At risk", "orange"],
-  BROKEN: ["Broken", "red"],
+  MINIMAL: ["Minimal", "muted"],
 };
 // Only retain verified responses for the lifetime of this dashboard snapshot.
 const evidence = new WeakMap<Summary, Repository>();

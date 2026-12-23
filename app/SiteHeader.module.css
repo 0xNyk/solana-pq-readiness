@@ -64,6 +64,13 @@
     600 13px ui-monospace,
     monospace;
 }
+.pages {
+  display: flex;
+  gap: 20px;
+}
+.pages a[aria-current] {
+  color: #66efbf;
+}
 .short {
   display: none;
 }
@@ -137,7 +144,7 @@
   .inner {
     gap: 16px;
   }
-  .header .shortcut {
+  .pages {
     display: none;
   }
   .indexes {
@@ -147,6 +154,9 @@
 @media (max-width: 720px) {
   .brand span {
     display: none;
+  }
+  .header .brand {
+    min-width: 44px;
   }
   .indexes {
     padding: 0;

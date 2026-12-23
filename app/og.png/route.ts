@@ -5,6 +5,6 @@ export function GET() {
   return shareCard("Solana post-quantum readiness", auditLabel, [
     [String(audit.repos.length), "Repositories"],
     [audit.avg_score + "/100", "Average score"],
-    [String(audit.grade_counts.READY), "Graded ready"],
+    [String(audit.grade_counts.BROAD), "Broad coverage"],
   ]);
 }

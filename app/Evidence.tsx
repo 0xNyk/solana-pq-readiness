@@ -75,6 +75,19 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
+      {repo.review_note && <p className="check-summary">{repo.review_note}</p>}
+      {repo.scanned_paths && (
+        <p className="check-summary">
+          This repository covers many chains. We scanned only its Solana code:{" "}
+          {repo.scanned_paths.map((path, i) => (
+            <span key={path}>
+              {i > 0 && ", "}
+              <code>{path}</code>
+            </span>
+          ))}
+          .
+        </p>
+      )}
       {kind === "pq" && <ReceiptNote repo={repo} />}
       {checksFor(kind).map(({ key, label }) => {
         const c = repo.checks[key];

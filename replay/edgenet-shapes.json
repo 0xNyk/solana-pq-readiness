@@ -1,0 +1,837 @@
+{
+ "tested_at": "2026-12-23T00:50Z",
+ "rpc": "https://edgenet.solana.com",
+ "node": "5.0.0-alpha.2",
+ "tampered_signature": "SignatureFailure",
+ "results": [
+  {
+   "slot": 482217819,
+   "index": 106,
+   "bytes": 4561,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 123,
+   "bytes": 5899,
+   "programs": "Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 174,
+   "bytes": 5450,
+   "programs": "Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 284,
+   "bytes": 4656,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 531,
+   "bytes": 4445,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 30,
+   "bytes": 5574,
+   "programs": "Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 352,
+   "bytes": 5867,
+   "programs": "Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 49,
+   "bytes": 6489,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482217819,
+   "index": 503,
+   "bytes": 8549,
+   "programs": "Pump.fun",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11400 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 482217819,
+   "index": 37,
+   "bytes": 9342,
+   "programs": "Jupiter v6|Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 12456 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 482312099,
+   "index": 268,
+   "bytes": 4668,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 20,
+   "bytes": 7760,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 38,
+   "bytes": 4416,
+   "programs": "Raydium|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 259,
+   "bytes": 7893,
+   "programs": "",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InstructionError": [
+     0,
+     "InvalidSeeds"
+    ]
+   }
+  },
+  {
+   "slot": 482312099,
+   "index": 273,
+   "bytes": 5851,
+   "programs": "Jupiter v6|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 271,
+   "bytes": 5038,
+   "programs": "Jupiter v6|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 284,
+   "bytes": 4542,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 16,
+   "bytes": 4017,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 482312099,
+   "index": 282,
+   "bytes": 9411,
+   "programs": "Jupiter v6|Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 12548 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 482312099,
+   "index": 81,
+   "bytes": 8407,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11212 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483513154,
+   "index": 176,
+   "bytes": 3898,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ok"
+  },
+  {
+   "slot": 483513154,
+   "index": 389,
+   "bytes": 6454,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 38,
+   "bytes": 4578,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 369,
+   "bytes": 4017,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 379,
+   "bytes": 6071,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 92,
+   "bytes": 4489,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 130,
+   "bytes": 5745,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 353,
+   "bytes": 3950,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483513154,
+   "index": 399,
+   "bytes": 8457,
+   "programs": "Jupiter v6",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11276 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483513154,
+   "index": 381,
+   "bytes": 8456,
+   "programs": "Jupiter v6|Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11276 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483636087,
+   "index": 136,
+   "bytes": 4506,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 5,
+   "bytes": 3934,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 25,
+   "bytes": 4551,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 171,
+   "bytes": 5587,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 196,
+   "bytes": 3950,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 230,
+   "bytes": 3898,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InsufficientFundsForRent": {
+     "account_index": 1
+    }
+   }
+  },
+  {
+   "slot": 483636087,
+   "index": 130,
+   "bytes": 4634,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 19,
+   "bytes": 4017,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483636087,
+   "index": 239,
+   "bytes": 8549,
+   "programs": "Pump.fun",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11400 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483636087,
+   "index": 22,
+   "bytes": 11578,
+   "programs": "Token-2022",
+   "signers": 3,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 15440 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483656529,
+   "index": 15,
+   "bytes": 5595,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 241,
+   "bytes": 4423,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 112,
+   "bytes": 4519,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 306,
+   "bytes": 5595,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 188,
+   "bytes": 4668,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 343,
+   "bytes": 5889,
+   "programs": "Meteora DLMM|Orca Whirlpools|Pump.fun|Raydium|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 222,
+   "bytes": 5971,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 155,
+   "bytes": 4722,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483656529,
+   "index": 245,
+   "bytes": 11466,
+   "programs": "",
+   "signers": 3,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 15288 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483656529,
+   "index": 98,
+   "bytes": 11505,
+   "programs": "",
+   "signers": 3,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 15340 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483990729,
+   "index": 34,
+   "bytes": 6123,
+   "programs": "Meteora DLMM|Orca Whirlpools",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 10,
+   "bytes": 4911,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 168,
+   "bytes": 4077,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InstructionError": [
+     0,
+     "IncorrectProgramId"
+    ]
+   }
+  },
+  {
+   "slot": 483990729,
+   "index": 48,
+   "bytes": 4062,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 65,
+   "bytes": 4766,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 69,
+   "bytes": 4361,
+   "programs": "Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 249,
+   "bytes": 5865,
+   "programs": "Meteora DLMM|Pump.fun|Raydium|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 483990729,
+   "index": 222,
+   "bytes": 4914,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InstructionError": [
+     0,
+     "InvalidAccountData"
+    ]
+   }
+  },
+  {
+   "slot": 483990729,
+   "index": 180,
+   "bytes": 15934,
+   "programs": "Token-2022",
+   "signers": 4,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 21248 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 483990729,
+   "index": 182,
+   "bytes": 15896,
+   "programs": "Token-2022",
+   "signers": 4,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 21196 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 484185787,
+   "index": 120,
+   "bytes": 4369,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 198,
+   "bytes": 4066,
+   "programs": "Pump.fun",
+   "signers": 2,
+   "ed25519_signers": 1,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 207,
+   "bytes": 4139,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 87,
+   "bytes": 4143,
+   "programs": "Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InstructionError": [
+     0,
+     "IncorrectProgramId"
+    ]
+   }
+  },
+  {
+   "slot": 484185787,
+   "index": 144,
+   "bytes": 5475,
+   "programs": "Orca Whirlpools|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 128,
+   "bytes": 4504,
+   "programs": "Orca Whirlpools",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 317,
+   "bytes": 4831,
+   "programs": "Jupiter v6|Meteora DLMM",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484185787,
+   "index": 250,
+   "bytes": 7912,
+   "programs": "",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": {
+    "InstructionError": [
+     0,
+     "MissingRequiredSignature"
+    ]
+   }
+  },
+  {
+   "slot": 484185787,
+   "index": 381,
+   "bytes": 8579,
+   "programs": "Pump.fun",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11440 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 484185787,
+   "index": 222,
+   "bytes": 10212,
+   "programs": "",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 13616 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 484347376,
+   "index": 430,
+   "bytes": 4722,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 227,
+   "bytes": 4817,
+   "programs": "Meteora DLMM|Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 171,
+   "bytes": 4623,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 290,
+   "bytes": 4419,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 5,
+   "bytes": 3957,
+   "programs": "",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 351,
+   "bytes": 4816,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 132,
+   "bytes": 4734,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 228,
+   "bytes": 4640,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 1,
+   "ed25519_signers": 0,
+   "refused": null,
+   "simulation": "ProgramAccountNotFound"
+  },
+  {
+   "slot": 484347376,
+   "index": 359,
+   "bytes": 9236,
+   "programs": "Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 12316 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  },
+  {
+   "slot": 484347376,
+   "index": 105,
+   "bytes": 8835,
+   "programs": "Jupiter v6|Pump.fun|Token-2022",
+   "signers": 2,
+   "ed25519_signers": 0,
+   "refused": "base64 encoded data too large: 11780 bytes (max: encoded/raw 10924/8192)",
+   "simulation": null
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+// Signing and RPC helpers for the Edgenet scripts. Keys stay in memory.
+import { createHash, randomBytes } from "node:crypto";
+import { ed25519 } from "@noble/curves/ed25519";
+import { ml_dsa44 } from "@noble/post-quantum/ml-dsa";
+
+export const RPC = "https://edgenet.solana.com";
+const sha = (...parts) =>
+  createHash("sha256")
+    .update(Buffer.concat(parts.map((x) => Buffer.from(x))))
+    .digest();
+const offCurve = (address) => {
+  try {
+    ed25519.ExtendedPoint.fromHex(address);
+    return false;
+  } catch {
+    return true;
+  }
+};
+export function postQuantum(seed) {
+  const key = ml_dsa44.keygen(
+    new Uint8Array(sha("solana-ml-dsa-44-key-derive-v1", seed)),
+  );
+  const hash = sha(key.publicKey);
+  for (let bump = 255; bump >= 0; bump--) {
+    const address = sha(
+      "typed-signer",
+      [1],
+      hash,
+      [bump],
+      new Uint8Array(32),
+      "ProgramDerivedAddress",
+    );
+    if (offCurve(address))
+      return {
+        address,
+        sign: (m, context = address) =>
+          Buffer.concat([
+            Buffer.from([1, bump]),
+            key.publicKey,
+            ml_dsa44.sign(key.secretKey, m, new Uint8Array(context)),
+          ]),
+      };
+  }
+}
+export function classic(secret = randomBytes(32)) {
+  return {
+    address: Buffer.from(ed25519.getPublicKey(secret)),
+    sign: (m) => Buffer.concat([Buffer.from([0]), ed25519.sign(m, secret)]),
+  };
+}
+const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+export const decode58 = (s) => {
+  let n = 0n;
+  for (const c of s) n = n * 58n + BigInt(ALPHABET.indexOf(c));
+  return Buffer.from(n.toString(16).padStart(64, "0"), "hex");
+};
+export async function rpc(method, params) {
+  const response = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { error: { code: response.status, message: text.slice(0, 120) } };
+  }
+}

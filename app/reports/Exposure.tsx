@@ -1,16 +1,18 @@
 import Programs from "../Programs";
 import {
-  mainnet_slot,
-  generated_at_utc,
   programs,
-  slot_time_ms,
+  summary,
   programs_verified_at_utc,
   programs_verified_slot,
   recovery_comparison,
 } from "../../public/mainnet-exposure.json";
 
-const slot = mainnet_slot.toLocaleString("en-US");
-const captured = generated_at_utc.slice(0, 16).replace("T", " ") + " UTC";
+const slot = programs_verified_slot.toLocaleString("en-US");
+const captured =
+  programs_verified_at_utc.slice(0, 16).replace("T", " ") + " UTC";
+const total = summary.total_programs_audited;
+const share = (count: number, percent: number) =>
+  `${count} / ${total} (${percent.toFixed(1)}%)`;
 
 export default function Exposure() {
   return (
@@ -29,11 +31,10 @@ export default function Exposure() {
             <h2 id="exposure-heading">Solana Mainnet Quantum Exposure</h2>
             <p className="sim-sub">
               The table shows who can upgrade each program. An off-curve
-              authority alone tells us little about the signers behind it. We
-              checked all {programs.length} program records again at finalized
-              slot {programs_verified_slot.toLocaleString("en-US")} on{" "}
-              {programs_verified_at_utc.slice(0, 10)} at{" "}
-              {programs_verified_at_utc.slice(11, 16)} UTC.
+              authority alone tells us little about the signers behind it. Drift
+              now runs as Velocity under a new program ID. The old program is
+              still deployed, but its latest 1,000 transactions all failed when
+              we checked on December 23, 2026.
             </p>
           </div>
           <span className="bench-cluster-pill">
@@ -44,21 +45,30 @@ export default function Exposure() {
         <div className="replay-kpis">
           <div className="replay-kpi">
             <span className="replay-kpi-label">Immutable Programs</span>
-            <strong className="replay-kpi-val is-mint">5 / 30 (16.7%)</strong>
+            <strong className="replay-kpi-val is-mint">
+              {share(summary.immutable_count, summary.immutable_pct)}
+            </strong>
             <small>
               SPL Token, ATA (BPF Loader 2), Metaplex, Squads v3 &amp; v4
             </small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">PDA / Multisig Auth</span>
-            <strong className="replay-kpi-val is-gold">24 / 30 (80.0%)</strong>
+            <strong className="replay-kpi-val is-gold">
+              {share(
+                summary.pda_or_multisig_count,
+                summary.pda_or_multisig_pct,
+              )}
+            </strong>
             <small>
               Off-curve PDAs; underlying governance signers remain Ed25519
             </small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">On-Curve EOA (High Risk)</span>
-            <strong className="replay-kpi-val is-red">1 / 30 (3.3%)</strong>
+            <strong className="replay-kpi-val is-red">
+              {share(summary.eoa_on_curve_count, summary.eoa_on_curve_pct)}
+            </strong>
             <small>
               Save (Solend) exposes raw Ed25519 pubkey RY93CZ...mJfh
             </small>
@@ -333,7 +343,7 @@ export default function Exposure() {
                   >
                     Starkraft key proofs (config 33)
                   </a>{" "}
-                  <a href="/#starkraft">View prototype and PR #7</a>
+                  <a href="#starkraft">View prototype and PR #7</a>
                 </td>
               </tr>
               {recovery_comparison.slice(1).map((row) => (
@@ -351,9 +361,9 @@ export default function Exposure() {
 
         <p className="replay-footnote">
           We read the program records at finalized slot <code>{slot}</code> (
-          {captured}, {slot_time_ms}ms slot baseline). On-curve classification
-          uses Ed25519 curve decompression on each <code>ProgramData</code>{" "}
-          upgrade authority pubkey. Download the program records in{" "}
+          {captured}). On-curve classification uses Ed25519 curve decompression
+          on each <code>ProgramData</code> upgrade authority pubkey. Download
+          the program records in{" "}
           <a
             href="./mainnet-exposure.json"
             target="_blank"

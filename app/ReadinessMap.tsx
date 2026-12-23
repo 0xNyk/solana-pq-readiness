@@ -18,10 +18,8 @@ const labels: Record<string, string> = {
   MODERATE: "Moderate",
   LIMITED: "Limited",
   UNOBSERVED: "Unobserved",
-  READY: "Ready",
   PARTIAL: "Partial",
-  "AT RISK": "At risk",
-  BROKEN: "Broken",
+  MINIMAL: "Minimal",
   PASS: "Pass",
   FAIL: "Fail",
 };
@@ -39,7 +37,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const states = rows.map((row) => (overall ? row.grade : row.statuses[check]));
   const grades = isCon
     ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
-    : ["READY", "PARTIAL", "AT RISK", "BROKEN"];
+    : ["BROAD", "MODERATE", "LIMITED", "MINIMAL"];
   const legend = overall
     ? grades
     : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];

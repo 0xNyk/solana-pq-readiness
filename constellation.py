@@ -316,4 +316,6 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     repositories = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
+    core = {item[1].lower() for item in audit.CORE}
+    repositories = [r for r in repositories if r["repo"].lower() in core]
     refresh(repositories, audit.DATA_DIR / "constellation.json", args.checkouts)
