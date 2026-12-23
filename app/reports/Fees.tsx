@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import clients from "../../data/clients.json";
+import rules from "../../data/size-rules.json";
 import estimates from "../../replay/fee-estimates.json";
 import model from "../../replay/fees.json";
 import inclusion from "../../replay/inclusion.json";
@@ -35,96 +36,6 @@ const at = (n: number) => `${(100 * Math.log2(n)) / Math.log2(top)}%`;
 
 const file = (repo: string, commit: string, path: string) =>
   `https://github.com/${repo}/blob/${commit}/${path}`;
-const agave = "core/src/transaction_priority.rs#L61";
-const pack = "src/disco/pack/fd_pack.c#L";
-// The newest stable release of each client. The linked rule ranks by what the leader earns per cost unit.
-const rules: {
-  name: string;
-  ids: number[];
-  release: string;
-  href: string;
-  note: string;
-  counts?: string;
-}[] = [
-  {
-    name: "Jito, with BAM",
-    ids: [6, 1],
-    release: "4.5.1",
-    href: file(
-      "jito-foundation/jito-solana",
-      "b88353afd8a41000e634e486c06f7c733fa4a266",
-      agave,
-    ),
-    note: "With BAM, ordering happens outside the validator, in code that is not public",
-  },
-  {
-    name: "Harmonic on Agave",
-    ids: [10],
-    release: "4.5.2",
-    href: file(
-      "harmonic/salsa",
-      "76eab104b146e66a5683636e754c954338640fa2",
-      "harmonic-scheduler/src/scheduler/storage.rs#L508",
-    ),
-    note: "This rule is the fallback. The external block builder is not public",
-  },
-  {
-    name: "Harmonic on Firedancer",
-    ids: [9],
-    release: "26.11.5",
-    href: file(
-      "harmonic/samba",
-      "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
-      pack + "234",
-    ),
-    note: "The external block builder is not public",
-  },
-  {
-    name: "Firedancer",
-    ids: [5],
-    release: "26.11.5",
-    href: file(
-      "firedancer-io/firedancer",
-      "7494543f23f9ec307441fddc3eb5d98a00fd1366",
-      pack + "232",
-    ),
-    note: "",
-  },
-  {
-    name: "FireBAM",
-    ids: [12],
-    release: "26.12.0",
-    href: file(
-      "jito-foundation/firebam",
-      "8e7fdfdb36eda0687b3fe6410d70ef52d99425c0",
-      pack + "245",
-    ),
-    note: "With BAM, ordering happens outside the validator, in code that is not public",
-  },
-  {
-    name: "Agave",
-    ids: [3],
-    release: "4.5.2",
-    href: file(
-      "anza-xyz/agave",
-      "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
-      agave,
-    ),
-    note: "Size counts from 5.0, which is in beta",
-  },
-  {
-    name: "Rakurai",
-    ids: [8],
-    release: "4.5.1",
-    href: file(
-      "rakurai-io/rakurai-validator",
-      "89cdb02193c70c342968d8f61da398d9819d8052",
-      agave,
-    ),
-    counts: "Unknown",
-    note: "We read only the public Agave part. Its own scheduler is not public",
-  },
-];
 const stake = (ids: number[]) =>
   clients.clients
     .filter((c) => ids.includes(c.id))
@@ -343,9 +254,11 @@ export default function Fees() {
                   <strong>{rule.name}</strong>
                 </td>
                 <td className="num">{stake(rule.ids).toFixed(1)}%</td>
-                <td>{rule.counts ?? "No"}</td>
+                <td>{rule.counts_size}</td>
                 <td>
-                  <a href={rule.href}>{rule.release}</a>
+                  <a href={file(rule.repo, rule.commit, rule.path)}>
+                    {rule.release}
+                  </a>
                 </td>
                 <td className={styles.note}>{rule.note}</td>
               </tr>

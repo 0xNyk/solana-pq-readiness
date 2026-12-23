@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Jito, with BAM",
+    "ids": [
+      6,
+      1
+    ],
+    "repo": "jito-foundation/jito-solana",
+    "release": "4.5.2",
+    "tag_suffix": "-jito",
+    "commit": "e3e2d5da83eae4c4f75c1766739006b7e307cf8d",
+    "path": "core/src/transaction_priority.rs#L61",
+    "counts_size": "No",
+    "note": "With BAM, ordering happens outside the validator, in code that is not public"
+  },
+  {
+    "name": "Harmonic on Agave",
+    "ids": [
+      10
+    ],
+    "repo": "harmonic/salsa",
+    "release": "4.5.2",
+    "tag_suffix": "-harmonic",
+    "commit": "76eab104b146e66a5683636e754c954338640fa2",
+    "path": "harmonic-scheduler/src/scheduler/storage.rs#L508",
+    "counts_size": "No",
+    "note": "This rule is the fallback. The external block builder is not public"
+  },
+  {
+    "name": "Harmonic on Firedancer",
+    "ids": [
+      9
+    ],
+    "repo": "harmonic/samba",
+    "release": "26.11.5",
+    "tag_suffix": "-harmonic",
+    "commit": "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
+    "path": "src/disco/pack/fd_pack.c#L234",
+    "counts_size": "No",
+    "note": "The external block builder is not public"
+  },
+  {
+    "name": "Firedancer",
+    "ids": [
+      5
+    ],
+    "repo": "firedancer-io/firedancer",
+    "release": "26.11.5",
+    "tag_suffix": "",
+    "commit": "7494543f23f9ec307441fddc3eb5d98a00fd1366",
+    "path": "src/disco/pack/fd_pack.c#L232",
+    "counts_size": "No",
+    "note": ""
+  },
+  {
+    "name": "FireBAM",
+    "ids": [
+      12
+    ],
+    "repo": "jito-foundation/firebam",
+    "release": "26.12.0",
+    "tag_suffix": "",
+    "commit": "8e7fdfdb36eda0687b3fe6410d70ef52d99425c0",
+    "path": "src/disco/pack/fd_pack.c#L245",
+    "counts_size": "No",
+    "note": "With BAM, ordering happens outside the validator, in code that is not public"
+  },
+  {
+    "name": "Agave",
+    "ids": [
+      3
+    ],
+    "repo": "anza-xyz/agave",
+    "release": "4.5.2",
+    "tag_suffix": "",
+    "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+    "path": "core/src/transaction_priority.rs#L61",
+    "counts_size": "No",
+    "note": "Size counts from 5.0, which is in beta"
+  },
+  {
+    "name": "Rakurai",
+    "ids": [
+      8
+    ],
+    "repo": "rakurai-io/rakurai-validator",
+    "release": "4.5.1",
+    "tag_suffix": "-rakurai",
+    "commit": "89cdb02193c70c342968d8f61da398d9819d8052",
+    "path": "core/src/transaction_priority.rs#L61",
+    "counts_size": "Unknown",
+    "note": "We read only the public Agave part. Its own scheduler is not public"
+  }
+]

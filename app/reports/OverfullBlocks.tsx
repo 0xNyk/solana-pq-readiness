@@ -12,6 +12,7 @@ const pct = (n: number) => `${Math.round(n)}%`;
 const main = data.results["2"]["10"];
 const everyone = data.results["2"]["100"];
 const big = data.variants["100M block"]["100"];
+const bigger = data.variants["100M block with 10 MiB of data"]["100"];
 const range = data.ranges_at_2x["10"].new_rule.map(Math.abs);
 const timing = [
   "5 ms steps" as const,
@@ -174,7 +175,8 @@ export default function OverfullBlocks() {
         {pct(everyone.less_compute.all[0])} with current signatures and
         requests. In a 100M block the 5 MiB data limit fills first: if everyone
         switches, only {pct(big.new_rule[1])} get in, down from{" "}
-        {pct(big.new_rule[0])}, and asking for less compute does not help.
+        {pct(big.new_rule[0])}, and asking for less compute does not help. With
+        a 10 MiB limit, {pct(bigger.new_rule[1])} would get in.
       </p>
       <p className="replay-footnote">
         Blocks show only the transactions that got in, so the ones left out may

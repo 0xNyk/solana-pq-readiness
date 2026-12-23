@@ -1588,6 +1588,62 @@
      69.2
     ]
    }
+  },
+  "100M block with 10 MiB of data": {
+   "10": {
+    "old_rule": [
+     67.0,
+     67.0
+    ],
+    "new_rule": [
+     66.9,
+     64.8
+    ],
+    "less_compute": [
+     66.9,
+     76.0
+    ],
+    "less_compute_today": [
+     66.9,
+     76.7
+    ]
+   },
+   "50": {
+    "old_rule": [
+     66.9,
+     66.9
+    ],
+    "new_rule": [
+     66.8,
+     65.5
+    ],
+    "less_compute": [
+     66.8,
+     72.8
+    ],
+    "less_compute_today": [
+     66.8,
+     73.6
+    ]
+   },
+   "100": {
+    "old_rule": [
+     66.9,
+     66.9
+    ],
+    "new_rule": [
+     66.8,
+     66.5
+    ],
+    "less_compute": [
+     66.8,
+     68.6
+    ],
+    "less_compute_today": [
+     66.8,
+     69.3
+    ]
+   }
   }
  }
 }

@@ -26,6 +26,7 @@ from verification.source import extractor, verify_sources  # noqa: E402
 
 UNTESTED = json.loads((ROOT / "compat/untested.json").read_text())
 FOLLOWUPS = ROOT / "data/followups.json"
+SIZE_RULES = json.loads((ROOT / "data/size-rules.json").read_text())
 # Tested packages outside npm, limited to the repository that publishes them.
 CRATES = {
     "anza-xyz/agave": "agave-transaction-view",
@@ -173,6 +174,21 @@ def release(row):
     return None
 
 
+def client_release(rule):
+    """A stable validator release newer than the one whose ranking code we read, if any."""
+    run = subprocess.run(
+        ["gh", "api", f"repos/{rule['repo']}/releases?per_page=100", "--jq", ".[] | select(.draft or .prerelease | not) | .tag_name"],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    found = re.findall(rf"^(?:release/)?v?(\d+)\.(\d+)\.(\d+){re.escape(rule['tag_suffix'])}(?:\.\d+)?$", run.stdout, re.M)
+    if not found:
+        raise RuntimeError("No stable releases found")
+    latest = ".".join(map(str, max(tuple(map(int, f)) for f in found)))
+    if newer(latest, rule["release"]):
+        return f"{rule['name']} {latest} is out. We read the ranking code of {rule['release']}. Update data/size-rules.json."
+    return None
+
+
 def attempt(pool, work, rows, problems, what):
     """Run work on every row. A failure is reported and never replaces a saved result."""
     jobs = {pool.submit(work, row): row for row in rows}
@@ -205,6 +221,8 @@ def report(changed, held, followups, problems, moved, total):
     if problems:
         lines += ["### Not checked", "", *[f"- {p}" for p in sorted(problems)], ""]
     lines.append("Check each change against the source before merging.")
+    if run := os.environ.get("GITHUB_RUN_ID"):
+        lines += ["", f"The repository checks do not run on this pull request. The scan ran the scanner checks [here](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}). The site checks run after the merge."]
     return "\n".join(lines) + "\n"
 
 
@@ -230,6 +248,10 @@ def main():
         for row, found in attempt(pool, release, selected, problems, "Release lookup"):
             if found:
                 followups.append({"repo": row["repo"], "reason": found})
+        rules = [r for r in SIZE_RULES if not args.repo or r["repo"] in args.repo]
+        for rule, found in attempt(pool, client_release, rules, problems, "Client release lookup"):
+            if found:
+                followups.append({"repo": rule["repo"], "reason": found})
     for row in selected:
         if row["repo"] in heads and heads[row["repo"]] is None and not row.get("source_note"):
             followups.append({"repo": row["repo"], "reason": f"GitHub no longer serves branch {row['default_branch']}."})
