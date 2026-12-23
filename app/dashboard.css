@@ -1526,6 +1526,12 @@ input.sim-num:focus {
   margin-top: 22px;
 }
 
+@media (min-width: 981px) {
+  .replay-kpis.exposure-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .replay-kpi {
   min-width: 0;
   overflow-wrap: anywhere;

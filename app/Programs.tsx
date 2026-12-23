@@ -17,11 +17,21 @@ const tags: Record<string, string> = {
   RUNTIME: "tag-muted",
 };
 /** Since the v3-only rule, a program on older bytecode must be rebuilt before its next upgrade. */
-function Bytecode({ version, frozen }: { version: number | null; frozen: boolean }) {
-  if (version === null) return "None";
+function Bytecode({
+  version,
+  frozen,
+}: {
+  version: number | null;
+  frozen: boolean;
+}) {
+  if (version === null) return "Native";
   return (
     <>
-      <span className={version >= 3 ? "tag-mint" : frozen ? "tag-muted" : "tag-gold"}>
+      <span
+        className={
+          version >= 3 ? "tag-mint" : frozen ? "tag-muted" : "tag-gold"
+        }
+      >
         V{version}
       </span>
       {version < 3 && (
@@ -130,8 +140,17 @@ export default function Programs({ children }: { children: React.ReactNode }) {
                     frozen={p.classification === "IMMUTABLE"}
                   />
                 </td>
-                <td>{p.classical_crypto.join(", ") || "None found"}</td>
-                <td>{p.reads_instructions ? "Yes" : "Not found"}</td>
+                <td>
+                  {p.classical_crypto.join(", ") ||
+                    (p.sbpf_version === null ? "Not checked" : "None found")}
+                </td>
+                <td>
+                  {p.reads_instructions
+                    ? "Yes"
+                    : p.sbpf_version === null
+                      ? "Not checked"
+                      : "Not found"}
+                </td>
                 <td className="tx-links">
                   <Address value={p.program_id} />
                 </td>

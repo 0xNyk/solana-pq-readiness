@@ -39,10 +39,10 @@ export default function Exposure() {
             <p className="sim-sub">
               The table shows who can upgrade each program and what its deployed
               bytecode contains. An off-curve authority alone tells us little
-              about the signers behind it. Drift
-              now runs as Velocity under a new program ID. The old program is
-              still deployed, but its latest 1,000 transactions all failed when
-              we checked on December 23, 2026.
+              about the signers behind it. Drift now runs as Velocity under a
+              new program ID. The old program is still deployed, but its latest
+              1,000 transactions all failed when we checked on December 23,
+              2026.
             </p>
           </div>
           <span className="bench-cluster-pill">
@@ -50,7 +50,7 @@ export default function Exposure() {
           </span>
         </div>
 
-        <div className="replay-kpis">
+        <div className="replay-kpis exposure-kpis">
           <div className="replay-kpi">
             <span className="replay-kpi-label">Immutable Programs</span>
             <strong className="replay-kpi-val is-mint">
@@ -77,9 +77,7 @@ export default function Exposure() {
             <strong className="replay-kpi-val is-red">
               {share(summary.eoa_on_curve_count, summary.eoa_on_curve_pct)}
             </strong>
-            <small>
-              A single Ed25519 public key controls upgrades
-            </small>
+            <small>A single Ed25519 public key controls upgrades</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">Built for sBPF v3</span>
@@ -96,7 +94,9 @@ export default function Exposure() {
             <strong className="replay-kpi-val is-gold">
               {summary.classical_crypto_count} / {summary.deployed_count}
             </strong>
-            <small>secp256k1, Curve25519, P-256 or pairings in the bytecode</small>
+            <small>
+              secp256k1, Curve25519, P-256 or pairings in the bytecode
+            </small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">Mainnet PQ Oracles</span>
@@ -405,8 +405,7 @@ export default function Exposure() {
           or holds the address of a verification program. The code may never use
           it, and we can miss cryptography that is compiled into the program.
           Validators can still change core programs such as Stake through a
-          feature vote. Download
-          the program records in{" "}
+          feature vote. Download the program records in{" "}
           <a
             href="./mainnet-exposure.json"
             target="_blank"
