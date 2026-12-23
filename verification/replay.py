@@ -70,6 +70,7 @@ def replay(index, row, item):
                     "no_reader",
                     "untested_reason",
                     "library_test",
+                    "max_score",
                 ]
             )
         for key in keys:

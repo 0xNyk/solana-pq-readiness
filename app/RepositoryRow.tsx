@@ -19,7 +19,7 @@ const grades: Record<string, [string, string]> = {
   LIMITED: ["Limited", "orange"],
   UNOBSERVED: ["None", "muted"],
   MINIMAL: ["Minimal", "muted"],
-  SOURCE: ["Source checks only", "soft"],
+  SOURCE: ["Source only", "soft"],
 };
 // Only retain verified responses for the lifetime of this dashboard snapshot.
 const evidence = new WeakMap<Summary, Repository>();

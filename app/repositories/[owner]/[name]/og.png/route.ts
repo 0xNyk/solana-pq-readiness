@@ -12,7 +12,10 @@ export async function GET(
 ) {
   const repo = findReport(await context.params);
   return shareCard(repo.name, auditLabel, [
-    [repo.score + "/100", "Readiness score"],
+    [
+      `${repo.score}/${repo.max_score ?? 100}`,
+      repo.no_reader ? "Source checks only" : "Readiness score",
+    ],
     [runtimeLabels[runtimeState(repo)], "Runtime evidence"],
     [repo.short_sha, "Commit"],
   ]);

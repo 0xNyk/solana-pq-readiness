@@ -523,6 +523,10 @@ option {
   color: var(--muted);
 }
 
+.score {
+  white-space: nowrap;
+}
+
 .track {
   margin-top: 7px;
   max-width: 152px;
@@ -884,16 +888,14 @@ dialog small a:hover {
     display: none;
   }
   /* Keep the five named status badges in the accessible name on mobile. */
-  .row > .state,
-  .score em span {
+  .row > .state {
     position: absolute;
     clip-path: inset(50%);
     width: 1px;
     height: 1px;
     overflow: hidden;
   }
-  .row > .state,
-  .score em span {
+  .row > .state {
     font-size: 0;
   }
   .legend > .flex {

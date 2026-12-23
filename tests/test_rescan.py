@@ -95,6 +95,16 @@ class RescanTest(unittest.TestCase):
         self.assertEqual((saved, error), ([], None))
         self.assertEqual(followups, [{"repo": repo, "reason": "reader.ts changed since the V2 test."}])
 
+    def test_a_row_whose_limit_covers_one_commit_waits_for_a_person(self):
+        con = {r["repo"].lower() for r in json.loads((ROOT / "data/constellation.json").read_text())["repos"]}
+        for claim in ("library_test", "no_reader"):
+            repo = next(name for name, r in ROWS.items() if claim in r and name.lower() not in con)
+            heads, new = self.changed_row(repo)
+            saved, error, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
+            self.assertEqual((saved, error), ([], None))
+            self.assertEqual([f["repo"] for f in followups], [repo])
+            self.assertIn("Read the new code", followups[0]["reason"])
+
     def test_many_failures_save_nothing(self):
         def offline(row):
             raise RuntimeError("Could not resolve host")

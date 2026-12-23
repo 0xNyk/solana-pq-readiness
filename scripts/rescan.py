@@ -121,13 +121,13 @@ def report(changed, held, followups, problems, moved, total):
         for index, old, new, moves in sorted(changed, key=lambda c: (c[1]["repo"].lower(), c[0])):
             lines.append(
                 f"- [{old['repo']}](https://github.com/{old['repo']}/compare/{old['short_sha']}...{new['short_sha']}) "
-                f"({index}) {old['score']} to {new['score']}: {', '.join(moves)}"
+                f"({index}) {old['score']}/{old.get('max_score', 100)} to {new['score']}/{new.get('max_score', 100)}: {', '.join(moves)}"
             )
             if index == "pq" and (old.get("no_reader") or old.get("untested_reason")):
                 lines.append("  - Its V2 note covered the old commit. Read the new code and update `compat/`.")
         lines.append("")
     if held:
-        lines += ["### Waiting for a new V2 test", "", "The tested reader changed, so these rows keep their old commit.", ""]
+        lines += ["### Waiting for a new V2 test", "", "The V2 result covers only the old commit, so these rows keep it.", ""]
         lines += [f"- {row['repo']}: {', '.join(moves)}" for row, moves in held] + [""]
     if followups:
         lines += ["### Needs a person", "", *[f"- {f['repo']}: {f['reason']}" for f in followups], ""]
@@ -176,6 +176,10 @@ def main():
             if retest:
                 followups.append({"repo": row["repo"], "reason": retest.removeprefix(row["repo"] + ": ") + "."})
             moves = changes(row, new)
+            if moves and not retest and (row.get("no_reader") or row.get("library_test")):
+                # These claims set the row's limit and cover one commit. Without them the score would jump.
+                retest = f"A check changed: {', '.join(moves)}. Read the new code and update compat"
+                followups.append({"repo": row["repo"], "reason": retest + "."})
             if moves and retest:
                 # A saved V2 result does not cover a changed reader.
                 held.append((row, moves))
