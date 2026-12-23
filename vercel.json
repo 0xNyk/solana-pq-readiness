@@ -2,6 +2,13 @@
   "framework": "nextjs",
   "buildCommand": "pnpm build",
   "outputDirectory": ".next",
+  "redirects": [
+    {
+      "source": "/repositories/otter-sec/anchor/:path*",
+      "destination": "/repositories/solana-foundation/anchor/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

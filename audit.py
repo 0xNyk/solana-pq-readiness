@@ -33,7 +33,7 @@ CORE = [
     ("Core SDKs & Frameworks", "solana-foundation/solana-web3.js", "Solana Web3.js", None),
     ("Core SDKs & Frameworks", "solana-program/token", "SPL Token", None),
     ("Core SDKs & Frameworks", "solana-program/token-2022", "SPL Token-2022", None),
-    ("Core SDKs & Frameworks", "otter-sec/anchor", "Anchor Framework", None),
+    ("Core SDKs & Frameworks", "solana-foundation/anchor", "Anchor Framework", None),
     ("Core SDKs & Frameworks", "anza-xyz/wallet-adapter", "Solana Wallet Adapter", None),
     ("Core SDKs & Frameworks", "metaplex-foundation/umi", "Metaplex Umi", None),
     ("Core SDKs & Frameworks", "anza-xyz/pinocchio", "Pinocchio", None),
@@ -284,17 +284,32 @@ def is_source_file(rel_path: str) -> bool:
             return False
     return True
 
+# GitHub follows repository transfers. Keep the public SolPQ slug stable only
+# while the Foundation URL still resolves to the same Anchor repository.
+ANCHOR_REPO = "solana-foundation/anchor"
+ANCHOR_ID = 325891672
+
+
+def public_repo(slug: str, metadata: dict) -> str:
+    if slug.lower() == ANCHOR_REPO and metadata.get("id") != ANCHOR_ID:
+        raise ValueError("Anchor repository ID has changed")
+    if metadata.get("id") == ANCHOR_ID:
+        return ANCHOR_REPO
+    return metadata["full_name"]
+
+
 def gh_meta(slug: str, branch_override: str | None) -> dict:
     p = subprocess.run(["gh", "api", f"repos/{slug}"], capture_output=True, text=True, check=True, timeout=30)
     d = json.loads(p.stdout)
     branch = branch_override or d["default_branch"]
+    name = public_repo(slug, d)
     return {
-        "full_name": d["full_name"],
+        "full_name": name,
         "stars": int(d["stargazers_count"]),
         "default_branch": branch,
         "pushed_at": d.get("pushed_at", "")[:10],
         "language": d.get("language") or "Multi",
-        "html_url": d["html_url"],
+        "html_url": f"https://github.com/{name}",
     }
 
 def clone_snapshot(full_name: str, branch: str, dest: Path, paths: list[str] | None = None) -> str:

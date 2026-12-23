@@ -204,6 +204,14 @@ class PullRequestLifecycleTests(unittest.TestCase):
         ):
             return fetch_pr(("example/sdk#42", "Core SDKs"))
 
+    def test_anchor_pr_uses_the_same_public_name_as_the_report(self):
+        pull = self.pull_fixture()
+        pull["base"]["repo"].update(id=325891672, full_name="new-owner/anchor")
+        with patch("scripts.refresh_prs.github", side_effect=[pull, [], [], []]):
+            row = fetch_pr(("solana-foundation/anchor#42", "Core SDKs"))
+        self.assertEqual(row["repo"], "solana-foundation/anchor")
+        self.assertEqual(row["url"], "https://github.com/solana-foundation/anchor/pull/42")
+
     def test_merged_pr_is_retained_with_commit_identity(self):
         result = self.fetch_fixture(self.pull_fixture(merged=True))
         self.assertEqual(result["status"], "MERGED")

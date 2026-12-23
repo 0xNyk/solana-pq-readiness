@@ -38,7 +38,7 @@ export const logos: Record<string, string> = {
   "Kamino-Finance/klend-sdk": "kamino",
   "Kamino-Finance/kliquidity-sdk": "kamino",
   "LedgerHQ/app-solana": "ledger",
-  "otter-sec/anchor": "anchor",
+  "solana-foundation/anchor": "anchor",
   "firedancer-io/firedancer": "firedancer",
   "switchboard-xyz/solana-sdk": "switchboard",
   "MeteoraAg/dlmm-sdk": "meteora",

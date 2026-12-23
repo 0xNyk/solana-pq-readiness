@@ -2672,90 +2672,6 @@
       }
     },
     {
-      "name": "Anchor Framework",
-      "repo": "otter-sec/anchor",
-      "category": "Core SDKs & Frameworks",
-      "url": "https://github.com/otter-sec/anchor",
-      "stars": 5176,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
-      "short_sha": "bcc23b3d",
-      "score": 20,
-      "grade": "LIMITED",
-      "files_scanned": 388,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "cli/src/lib.rs",
-              "line": 1244,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/lib.rs#L1244",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(priority_fee),"
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "cli/src/legacy_idl.rs",
-              "line": 374,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/legacy_idl.rs#L374",
-              "snippet": "if !client.is_blockhash_valid(&latest_hash, client.commitment())? {"
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "expiry"
-        ],
-        [
-          "limit"
-        ],
-        [
-          "price"
-        ],
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 388,
-        "manifests": 0,
-        "sha256": "70b73073e46a3e6508bc6aa26df7e7fe7129f269e2692fe9588693662907f191"
-      }
-    },
-    {
       "name": "ORE Protocol",
       "repo": "regolith-labs/ore",
       "category": "Perps, Lending & Staking",
@@ -2829,6 +2745,90 @@
         "files": 29,
         "manifests": 0,
         "sha256": "e900358de5921662867fdf8ffae1112305ed7f861dc688897b215ed5f5012174"
+      }
+    },
+    {
+      "name": "Anchor Framework",
+      "repo": "solana-foundation/anchor",
+      "category": "Core SDKs & Frameworks",
+      "url": "https://github.com/solana-foundation/anchor",
+      "stars": 5176,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "short_sha": "bcc23b3d",
+      "score": 20,
+      "grade": "LIMITED",
+      "files_scanned": 388,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "cli/src/lib.rs",
+              "line": 1244,
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/lib.rs#L1244",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(priority_fee),"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "cli/src/legacy_idl.rs",
+              "line": 374,
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/legacy_idl.rs#L374",
+              "snippet": "if !client.is_blockhash_valid(&latest_hash, client.commitment())? {"
+            }
+          ]
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "expiry"
+        ],
+        [
+          "limit"
+        ],
+        [
+          "price"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 388,
+        "manifests": 0,
+        "sha256": "70b73073e46a3e6508bc6aa26df7e7fe7129f269e2692fe9588693662907f191"
       }
     },
     {

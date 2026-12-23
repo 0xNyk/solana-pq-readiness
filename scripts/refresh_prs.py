@@ -18,6 +18,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit import public_repo
 from verification.check import verify_snapshot
 
 
@@ -86,6 +87,7 @@ def fetch_pr(item: tuple[str, str]) -> dict:
     pull = f"repos/{repo}/pulls/{number}"
     pr = github(pull)
     base = pr["base"]["repo"]
+    public_name = public_repo(repo, base)
     if base["private"] or base["visibility"] != "public":
         raise ValueError("Only public repositories can be included")
     if pr["state"] not in {"open", "closed"} or pr["number"] != int(number):
@@ -105,7 +107,7 @@ def fetch_pr(item: tuple[str, str]) -> dict:
         ]
         comments = [c for c in comments if c["created_at"] <= closed]
     return {
-        "repo": base["full_name"],
+        "repo": public_name,
         "number": pr["number"],
         "title": pr["title"].replace("—", "-").replace("–", "-"),
         "author": author,
@@ -125,7 +127,7 @@ def fetch_pr(item: tuple[str, str]) -> dict:
             author, reviews, comments, maintainers_only=False
         ),
         "updated_at": pr["updated_at"][:10],
-        "url": pr["html_url"],
+        "url": f"https://github.com/{public_name}/pull/{number}",
     }
 
 

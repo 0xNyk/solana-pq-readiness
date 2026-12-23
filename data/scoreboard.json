@@ -3531,8 +3531,8 @@
     },
     {
       "name": "Anchor Framework",
-      "repo": "otter-sec/anchor",
-      "url": "https://github.com/otter-sec/anchor",
+      "repo": "solana-foundation/anchor",
+      "url": "https://github.com/solana-foundation/anchor",
       "category": "Core SDKs & Frameworks",
       "stars": 5176,
       "language": "Rust",
@@ -3574,7 +3574,7 @@
             {
               "file": "cli/src/program/deploy_v4.rs",
               "line": 82,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/program/deploy_v4.rs#L82",
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/cli/src/program/deploy_v4.rs#L82",
               "snippet": "solana_message::v1::TransactionConfig {"
             }
           ]
@@ -3588,19 +3588,19 @@
             {
               "file": "ts/packages/anchor/src/coder/system/accounts.ts",
               "line": 101,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/accounts.ts#L101",
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/accounts.ts#L101",
               "snippet": "(key: PublicKey) => key.toBuffer(),"
             },
             {
               "file": "ts/packages/anchor/src/coder/system/instruction.ts",
               "line": 115,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/instruction.ts#L115",
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/instruction.ts#L115",
               "snippet": "createAccount: { lamports, space, owner: owner.toBuffer() },"
             },
             {
               "file": "ts/packages/anchor/src/coder/system/instruction.ts",
               "line": 121,
-              "url": "https://github.com/otter-sec/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/instruction.ts#L121",
+              "url": "https://github.com/solana-foundation/anchor/blob/bcc23b3d53cddae86db1a5aebe1d4ff758199cfc/ts/packages/anchor/src/coder/system/instruction.ts#L121",
               "snippet": "assign: { owner: owner.toBuffer() },"
             }
           ]
@@ -11916,7 +11916,7 @@
       "days_open": 3
     },
     {
-      "repo": "otter-sec/anchor",
+      "repo": "solana-foundation/anchor",
       "number": 5453,
       "title": "ts: add SIMD-0759 TxV2 serialization utilities and off-curve PQ ATA helper",
       "author": "0xNyk",
@@ -11942,7 +11942,7 @@
         "days_since_response": null
       },
       "updated_at": "2026-12-22",
-      "url": "https://github.com/otter-sec/anchor/pull/5453",
+      "url": "https://github.com/solana-foundation/anchor/pull/5453",
       "days_open": 2
     },
     {
