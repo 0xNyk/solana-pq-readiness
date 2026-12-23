@@ -11,10 +11,14 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from verification.check import verify_snapshot
 
 
 def github(endpoint: str, *, paginate: bool = False):
@@ -148,6 +152,9 @@ def write_snapshot(path: Path, original: bytes, snapshot: dict) -> None:
             + "\n",
             encoding="utf-8",
         )
+        if "repos" in snapshot or "repos" in json.loads(original):
+            index = "constellation" if "proposal" in snapshot else "scoreboard"
+            verify_snapshot(index, json.loads(output.read_text()))
         if path.read_bytes() != original:
             raise RuntimeError(
                 f"{path} changed while verifying PRs. Retry the refresh."

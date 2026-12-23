@@ -16,7 +16,18 @@ A pass earns 20 points, a partial earns 10, and a failure earns 0. Source covera
 
 ## Verify the published scores
 
-With [Elan](https://lean-lang.org/install/) installed, run `python3 verification/check.py`. Lean 4.36.0 checks the five point values, total and grade of every row in both JSON snapshots. [Scores.lean](verification/Scores.lean) also proves that five checks cannot exceed 100 points. The proof assumes the recorded scanner classifications. It does not evaluate the underlying repositories.
+Install [Elan](https://lean-lang.org/install/) before refreshing either index or running the Python tests. To check both snapshots without cloning any repositories, run
+
+```sh
+elan toolchain install leanprover/lean4:v4.36.0
+python3 verification/check.py
+```
+
+[Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean also checks the points, total and grade and proves the score cannot exceed 100.
+
+The Python scanners still select files, recognize source patterns and group matches. Lean cannot detect missed matches or establish runtime compatibility. The two archived Switchboard rows at `2121341f` predate these inputs. The verifier pins their historical verdicts and checks the arithmetic and grades.
+
+Both scanners and the PR refresh scripts check the staged JSON before replacing a report. A mismatch, timeout or missing Lean installation stops the write. GitHub Actions repeats the checks on pull requests and pushes to `main`.
 
 ## Constellation readiness
 
@@ -32,7 +43,7 @@ The [Constellation index](https://solpq.xyz/constellation/) scores 77 of these r
 
 The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. This rubric measures source coverage, without testing actual delivery, ordering or network support.
 
-Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
+Run `python3 constellation.py` to scan the core repositories listed in the PQ snapshot. A confirmed GitHub 404 keeps the previous result with a visible note. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
 
 ## Local development
 

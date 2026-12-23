@@ -1,6 +1,7 @@
 -- Both dashboards use five equally weighted checks.
 inductive Signal where
   | full | partialMatch | absent
+  deriving DecidableEq
 
 def points : Signal → Nat
   | .full => 20
@@ -31,3 +32,95 @@ def grade (constellation : Bool) (n : Nat) : Grade :=
   else if n ≥ 50 then .moderate
   else if constellation then (if n = 0 then .unobserved else .limited)
   else if n ≥ 25 then .limited else .minimal
+
+-- Inputs come from the source matcher, before scoring and evidence truncation.
+structure PQFacts where
+  validator : Bool
+  reject : Bool
+  unsafeAta : Bool
+  safeAta : Bool
+  sizeSupport : Bool
+  hardCap : Bool
+  v1Only : Bool
+  partialSelector : Bool
+  pqSource : Bool
+  pqDependency : Bool
+  legacyCrypto : Bool
+  fixedSignature : Bool
+  abstractSigner : Bool
+  header : Bool
+  directBudget : Nat
+  optionalBudget : Nat
+  modernSdk : Bool
+  legacyCall : Bool
+  legacySdk : Bool
+  jsManifest : Bool
+
+open Signal
+
+def ownerRule (f : PQFacts) : Signal :=
+  if f.reject then absent
+  else if !f.unsafeAta then full
+  else if f.safeAta then partialMatch else absent
+
+def wireRule (f : PQFacts) : Signal :=
+  if f.validator && f.sizeSupport then full
+  else if f.hardCap then (if f.sizeSupport then partialMatch else absent)
+  else if f.v1Only || f.partialSelector then partialMatch else full
+
+def signatureRule (f : PQFacts) : Signal :=
+  if f.pqSource || f.pqDependency || !f.legacyCrypto then full
+  else if f.fixedSignature then absent
+  else if f.validator || f.abstractSigner then partialMatch else absent
+
+def budgetRule (f : PQFacts) : Signal :=
+  if f.header || f.directBudget == 0 then full
+  else if f.validator || (f.directBudget == f.optionalBudget && f.directBudget <= 2)
+    then partialMatch else absent
+
+def sdkRule (f : PQFacts) : Signal :=
+  if f.legacyCall then
+    if !f.modernSdk && (f.legacySdk || f.jsManifest) then absent else partialMatch
+  else if f.modernSdk || f.pqDependency || f.pqSource then full else partialMatch
+
+def pqRules (f : PQFacts) : List Signal :=
+  [ownerRule f, wireRule f, signatureRule f, budgetRule f, sdkRule f]
+
+theorem rejection_overrides_safe (f : PQFacts) (h : f.reject = true) :
+    ownerRule f = absent := by simp [ownerRule, h]
+
+theorem legacy_calls_prevent_full (f : PQFacts) (h : f.legacyCall = true) :
+    sdkRule f ≠ full := by
+  simp only [sdkRule, h, ite_true]
+  split <;> decide
+
+inductive Hit where
+  | price | limit | estimate | adjusted_limit | expiry | retry | send
+  | fanout | proposers | bundle | confirm
+  deriving DecidableEq
+
+abbrev Scope := List Hit
+
+-- A pair must occur in a single scope. Only then take the best result.
+def best (scopes : List Scope) (strong weak : Scope → Bool) : Signal :=
+  if scopes.any strong then full else if scopes.any weak then partialMatch else absent
+
+def retrying (s : Scope) : Bool := s.contains .retry && s.contains .send
+
+def constellationRules (ss : List Scope) : List Signal :=
+  [best ss (fun s => s.contains .price && s.contains .limit)
+           (fun s => s.contains .price || s.contains .limit),
+   best ss (fun s => s.contains .estimate && s.contains .adjusted_limit)
+           (fun s => s.contains .estimate),
+   best ss (fun s => s.contains .expiry && retrying s)
+           (fun s => s.contains .expiry || retrying s),
+   best ss (fun s => s.contains .proposers) (fun s => s.contains .fanout),
+   best ss (fun s => s.contains .bundle && s.contains .confirm)
+           (fun s => s.contains .bundle)]
+
+theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
+    (h : best ss strong weak = full) : ∃ s ∈ ss, strong s = true := by
+  unfold best at h
+  split at h
+  · exact List.any_eq_true.mp (by assumption)
+  · split at h <;> contradiction
