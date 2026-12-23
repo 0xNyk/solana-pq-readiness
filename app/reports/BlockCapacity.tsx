@@ -284,8 +284,9 @@ export default function BlockCapacity() {
         non-vote transaction in {fmt(model.blocks)} random blocks over seven
         days. <strong>Modeled:</strong> the same transactions with post-quantum
         signature sizes, and each nearly full block scaled to a higher limit
-        with its own mix. Leaders might instead favor smaller transactions,
-        which would lower the loss. Compute stays the same because{" "}
+        with its own mix. Agave 5.0 will{" "}
+        <a href="#post-quantum-fees">rank smaller transactions higher</a>, which
+        could lower the loss. Compute stays the same because{" "}
         <a href="https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md">
           SIMD-0759
         </a>{" "}

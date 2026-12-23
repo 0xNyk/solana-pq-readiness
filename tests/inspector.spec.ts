@@ -6,11 +6,14 @@ import study from "../replay/blocks.json";
 import wires from "../compat/wires.json";
 import migration from "../data/migration.json";
 import capacity from "../replay/capacity.json";
+import fees from "../replay/fees.json";
+import costs from "./fixtures/requested-costs.json";
 import saved from "../public/replay-examples.json";
 import { encodeBase58 } from "../lib/sdk/pda";
 import {
   fromBase64,
   newAccountSigners,
+  rankPrice,
   readInput,
   rebuild,
   structuralLimits,
@@ -274,6 +277,57 @@ test("block capacity follows the chosen data limit", async ({ page }) => {
     );
   await section.getByRole("button", { name: /^Firedancer/ }).click();
   await expect(row.getByRole("cell").last()).toContainText(cell("firedancer"));
+});
+
+test("prices size the way the Python fee model does", async ({ page }) => {
+  expect(Object.keys(costs.examples).sort()).toEqual(Object.keys(saved).sort());
+  for (const [signature, example] of examples) {
+    const tx = rebuild(fromBase64(example.transaction));
+    expect([tx.requestedCost, tx.newData], signature).toEqual(
+      costs.examples[signature as keyof typeof costs.examples],
+    );
+  }
+  for (const [name, { wire, cost, new_data }] of Object.entries(
+    costs.by_hand,
+  )) {
+    const tx = rebuild(fromBase64(wire));
+    expect([tx.requestedCost, tx.newData], name).toEqual([cost, new_data]);
+  }
+  // 10,000 units, 300 B today and 3,934 B after: one byte costs 50M / 5 MiB units.
+  const tx = rebuild(fromBase64(examples[0][1].transaction));
+  const plain = { ...tx, requestedCost: 10_000, newData: 0, signers: 1 };
+  expect(
+    rankPrice({ ...plain, originalBytes: 300, messageBytes: 200 }, 3734),
+  ).toBeCloseTo(47_518 / 12_862, 10);
+  await page.goto("/transactions/?sig=" + jupiter.signature);
+  const swap = rebuild(
+    fromBase64(
+      (saved as Record<string, Example>)[jupiter.signature].transaction,
+    ),
+  );
+  await expect(page.getByTestId("inspection")).toContainText(
+    `producer ${rankPrice(swap, 3734).toFixed(1)} times as much`,
+  );
+});
+
+test("fee table follows the chosen scheme and block limit", async ({
+  page,
+}) => {
+  await page.goto("/research/#post-quantum-fees");
+  const section = page.locator("#post-quantum-fees");
+  const row = section.getByRole("row", { name: /^Small program calls/ });
+  const cell = (n: number) => n.toFixed(n < 10 ? 1 : 0) + "x";
+  await expect(row).toContainText(
+    cell(fees.schemes["ML-DSA-44"]["50"].small.times[0]),
+  );
+  await section.getByRole("button", { name: "SLH-DSA-128s" }).click();
+  await section.getByRole("button", { name: /^100M/ }).click();
+  await expect(row).toContainText(
+    cell(fees.schemes["SLH-DSA-128s"]["100"].small.times[0]),
+  );
+  const clients = section.getByRole("table", { name: /validator client/ });
+  await expect(clients.getByRole("row")).toHaveCount(8);
+  await expect(clients.getByRole("row", { name: /Harmonic/ })).toHaveCount(2);
 });
 
 test("tells V2 fixtures apart and reads every older format", () => {

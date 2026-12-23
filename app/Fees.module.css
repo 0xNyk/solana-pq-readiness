@@ -1,0 +1,94 @@
+.lead {
+  margin: 24px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 10px 0 14px;
+}
+.plot {
+  max-width: 860px;
+  margin-bottom: 20px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.track,
+.axis {
+  position: relative;
+  height: 34px;
+}
+.track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.track b {
+  position: absolute;
+  top: 16px;
+  height: 2px;
+  background: var(--scheme);
+}
+.track em,
+.track s,
+.legend em,
+.legend s {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--scheme);
+  border-radius: 50%;
+}
+.track em,
+.track s {
+  position: absolute;
+  top: 12px;
+  margin-left: -5px;
+}
+.track em,
+.legend em {
+  background: var(--scheme);
+}
+.track s,
+.legend s {
+  background: var(--panel);
+}
+.axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 12px;
+}
+.note {
+  min-width: 340px;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+.legend s {
+  margin-left: 12px;
+}
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 6px;
+  }
+  .axis span:first-child {
+    transform: none;
+  }
+}

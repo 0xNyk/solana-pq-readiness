@@ -5,6 +5,7 @@ import {
   fromBase64,
   MODEL_LIMIT,
   newAccountSigners,
+  rankPrice,
   readInput,
   rebuild,
   SCHEMES,
@@ -116,6 +117,13 @@ function Reasons({ tx, created }: { tx: Rebuilt; created: number }) {
           each.
         </li>
       )}
+      <li>
+        Agave 5.0 ranks transactions by size as well as compute. With ML-DSA-44
+        and the same compute limit, this one would have to pay the block
+        producer {rankPrice(tx, mldsa.slot).toFixed(1)} times as much to keep
+        its rank.{" "}
+        <a href="/research/#post-quantum-fees">How we worked it out</a>
+      </li>
       {limits.map(({ label, value, max }) => (
         <li key={label}>
           It has {value} {label}. V2 allows {max}, and a larger packet does not
