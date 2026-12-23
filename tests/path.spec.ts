@@ -50,7 +50,9 @@ test("offers no V2 points for a function that can only read", () => {
 });
 
 // The developer guide says so in plain text. Change it when this fails.
-test("no stable Kit or web3.js release reads V2 yet", () => {
+test("no stable library release reads V2 yet", () => {
+  for (const { library_test: library } of repos)
+    expect(library?.passed ?? 0).toBe(0);
   for (const repo of ["anza-xyz/kit", "solana-foundation/solana-web3.js"])
     expect(repos.find((r) => r.repo === repo)!.runtime_evidence!.passed).toBe(
       0,

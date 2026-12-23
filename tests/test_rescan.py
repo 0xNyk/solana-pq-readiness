@@ -108,6 +108,7 @@ class RescanTest(unittest.TestCase):
             saved, _, followups = self.run_main(heads, lambda item, binary, new=tested: (new, None))
             self.assertEqual((len(saved), followups), (1, []))
             del new[claim]
+            new.pop("untested_reason", None)  # It covers the same commit as the claim.
             saved, error, followups = self.run_main(heads, lambda item, binary, new=new: (new, None))
             self.assertEqual((saved, error), ([], None))
             self.assertEqual([f["repo"] for f in followups], [repo])

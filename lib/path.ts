@@ -59,7 +59,7 @@ function v2Steps(repo: Repository): Step[] {
     ...pass,
     title: "Pass the V2 test with your own code",
     detail:
-      `We have none of your code to test yet. ${repo.untested_reason ?? ""}`.trim() +
+      `Nothing in this project can run our V2 test yet. ${repo.untested_reason ?? ""}`.trim() +
       " If that changes, send us the code that turns raw bytes into a transaction.",
   };
   const library = repo.library_test;
@@ -116,7 +116,7 @@ export function pathToMax(repo: Repository) {
 
 /** A step without points of its own still lifts the limit of 40. */
 export const worth = (step: Step) =>
-  step.gain ? `+${step.gain}` : "lifts the limit of 40";
+  step.gain ? `+${step.gain}` : "needed to go above 40";
 
 /** A prompt for the project's own coding agent. It repeats the limits from the AGENTS.md block. */
 export function agentPrompt(repo: Repository) {

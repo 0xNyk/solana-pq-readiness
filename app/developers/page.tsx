@@ -59,10 +59,10 @@ export default function Page() {
           </p>
           <p>
             Projects that read no raw transactions have nothing to test, so
-            their full score is 70. No stable release of @solana/kit or
-            @solana/web3.js reads V2 yet, so projects that rely on them to read
-            transactions cannot reach 100 today. Fix the source checks now and
-            you are ready when one ships.
+            their full score is 70. No stable library release we tested reads V2
+            yet, including @solana/kit and @solana/web3.js. Projects that rely
+            on a library to read transactions cannot reach 100 today. Fix the
+            source checks now and you are ready when one ships.
           </p>
         </section>
         <section id="local-check">

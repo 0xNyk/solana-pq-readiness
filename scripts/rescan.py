@@ -178,7 +178,7 @@ def main():
             moves = changes(row, new)
             if moves and not retest and (
                 (row.get("no_reader") or row.get("library_test"))
-                and not any(new.get(k) for k in ("no_reader", "library_test", "runtime_evidence"))
+                and not any(new.get(k) for k in ("no_reader", "untested_reason", "runtime_evidence"))
             ):
                 # These claims set the row's limit and cover one commit. Without them the score would jump.
                 # Once a person covers the new commit with a claim or a V2 test, the new scan carries it.
