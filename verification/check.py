@@ -114,7 +114,7 @@ def propositions(index, row):
         expected = runtime_fields(row["repo"], row["head_sha"])
         actual = {
             key: row[key]
-            for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader")
+            for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader", "untested_reason")
             if key in row
         }
         if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):

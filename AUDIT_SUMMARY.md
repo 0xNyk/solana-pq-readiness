@@ -2,8 +2,8 @@
 
 - **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 116
-- **Average Score:** 48.8 / 100
-- **Readiness:** BROAD (2), MODERATE (48), LIMITED (61), MINIMAL (5)
+- **Average Score:** 49.3 / 100
+- **Readiness:** BROAD (2), MODERATE (51), LIMITED (58), MINIMAL (5)
 
 ## Failure Rates Across the 5 Checks
 
@@ -19,7 +19,7 @@
 
 The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall.
 
-2 passed, 0 partial, 44 failed and 70 without a comparable test.
+2 passed, 0 partial, 39 failed and 75 without a comparable test.
 
 - Solana Explorer (Solana Explorer parsers b60cf5c0) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
@@ -31,10 +31,10 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Trezor Suite Solana (@trezor/network-solana 10.0.1) passed 0/4 fixtures.
 - Jito-Solana Validator (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Anza Kit (@solana/kit) (@solana/kit 8.7.0) passed 0/4 fixtures.
+- Carbon Indexer (solana-transaction (wincode) 5.1.0) passed 0/4 fixtures.
 - Surfpool (surfpool-core 1.11.0) passed 0/4 fixtures.
 - Solders Python SDK (solders 0.29.0) passed 0/4 fixtures.
 - Gill SDK (gill 0.14.0) passed 0/4 fixtures.
-- Solana Mobile Wallet Adapter (@solana-mobile/mobile-wallet-adapter-protocol-web3js 3.0.3) passed 0/4 fixtures.
 - Helius SDK (helius-sdk 5.0.0) passed 0/4 fixtures.
 - Anza Solana SDK (solana-transaction 6.0.0) passed 0/4 fixtures.
 - Jito ShredStream Proxy (solana-entry 2.2.1) passed 0/4 fixtures.
@@ -43,13 +43,11 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Jito TS SDK (jito-ts 4.2.1) passed 0/4 fixtures.
 - Streamflow SDK (@streamflow/common 13.5.0) passed 0/4 fixtures.
 - Solana Wallet Standard (@solana/wallet-standard-wallet-adapter-base 1.1.7) passed 0/4 fixtures.
-- Turnkey SDK (@turnkey/solana 1.1.53) passed 0/4 fixtures.
 - Yellowstone Jet (yellowstone-jet 4773928c) passed 0/4 fixtures.
 - Paladin Validator (agave-transaction-view 3.1.4) passed 0/4 fixtures.
 - Ledger Solana App (Ledger Solana app 1.18.1) passed 0/4 fixtures.
 - Harmonic Agave (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Marinade TS SDK (@marinade.finance/marinade-ts-sdk 6.1.0) passed 0/4 fixtures.
-- Solflare Wallet SDK (@solflare-wallet/sdk 1.4.3) passed 0/4 fixtures.
 - Harmonic Firedancer (Harmonic Firedancer 26.11.4) passed 0/4 fixtures.
 - Rakurai Validator (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Agave SDK (Transaction View) (agave-transaction-view 10.1.0) passed 0/4 fixtures.
@@ -58,12 +56,9 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Agave Block Production (agave-transaction-view 7.0.0) passed 0/4 fixtures.
 - BitGo Solana SDK (@bitgo/sdk-coin-sol 8.22.1) passed 0/4 fixtures.
 - Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
-- Reown AppKit Solana (@reown/appkit-adapter-solana 2.0.0) passed 0/4 fixtures.
 - Helium Program Library (@helium/spl-utils 0.16.1) passed 0/4 fixtures.
-- Mango v4 (@blockworks-foundation/mango-v4 0.32.14) passed 0/4 fixtures.
 - Chainlink Solana (solana-go 1.24.0) passed 0/4 fixtures.
 - Hyperlane Solana (@hyperlane-xyz/sealevel-sdk 46.0.0) passed 0/4 fixtures.
-- LazorKit Passkey Wallet (@lazorkit/wallet 4.0.0-next.1) passed 0/4 fixtures.
 - OKX Solana Wallet SDK (@okxweb3/coin-solana 2.4.12) passed 0/4 fixtures.
 - Drift Protocol v2 (@drift-labs/sdk 2.156.0) passed 0/4 fixtures.
 - marginfi TS SDK (marginfi-v2-ui adcfdae4) passed 0/4 fixtures.
@@ -84,6 +79,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | SPL Stake Program | `solana-program/stake` (`7e6eeb56`) | Core SDKs & Frameworks | 67 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Program Metadata Program | `solana-program/program-metadata` (`e08d4770`) | Core SDKs & Frameworks | 65 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Meteora DAMM v2 SDK | `MeteoraAg/damm-v2-sdk` (`8a4fd4f6`) | DEXs & Aggregators | 54 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
+| Solflare Wallet SDK | `solflare-wallet/solflare-sdk` (`2a334874`) | Wallets, Infra & Core Baseline | 10 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Upgradeable Loader v3 | `solana-program/loader-v3` (`dab80b6b`) | Core SDKs & Frameworks | 6 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Programmatic Signer | `solana-program/programmatic-signer` (`09b85cfb`) | Core SDKs & Frameworks | 6 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | PQ Key Registry Program | `solana-program/pq-key-registry` (`c9fedb99`) | Wallets, Infra & Core Baseline | 3 | **70** | MODERATE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
@@ -100,6 +96,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Jito Geyser gRPC Plugin | `jito-foundation/geyser-grpc-plugin` (`c9a99618`) | Wallets, Infra & Core Baseline | 146 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Metaplex DAS API | `metaplex-foundation/digital-asset-rpc-infrastructure` (`2474d84b`) | Wallets, Infra & Core Baseline | 121 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Metaplex Core | `metaplex-foundation/mpl-core` (`c85a8f27`) | Core SDKs & Frameworks | 119 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
+| Turnkey SDK | `tkhq/sdk` (`2b124645`) | Wallets, Infra & Core Baseline | 104 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PASS |
 | Helius LaserStream SDK | `helius-labs/laserstream-sdk` (`2a6d58da`) | Wallets, Infra & Core Baseline | 60 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Circle CCTP Solana | `circlefin/solana-cctp-contracts` (`ec16e95d`) | Multisigs, Oracles & Bridges | 54 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Chainlink CCIP Solana | `smartcontractkit/chainlink-ccip` (`5b75fb3f`) | Multisigs, Oracles & Bridges | 54 | **63** | MODERATE | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
@@ -114,6 +111,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,176 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Wallet Adapter | `anza-xyz/wallet-adapter` (`36634161`) | Core SDKs & Frameworks | 2,037 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
+| Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PASS |
 | Meteora DLMM SDK | `MeteoraAg/dlmm-sdk` (`60a7606d`) | DEXs & Aggregators | 316 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PASS |
 | marginfi v2 Program | `0dotxyz/marginfi-v2` (`a0b08053`) | Perps, Lending & Staking | 313 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PASS |
 | Metaplex Bubblegum (cNFTs) | `metaplex-foundation/mpl-bubblegum` (`5f9a9476`) | Core SDKs & Frameworks | 129 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
@@ -123,7 +121,6 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Compute Budget Program Clients | `solana-program/compute-budget` (`b6fd7fb8`) | Core SDKs & Frameworks | 11 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PASS |
 | Anza SVM | `anza-xyz/svm` (`11d56df5`) | Validators & Runtime | 9 | **56** | MODERATE | 56 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | ORE Protocol | `regolith-labs/ore` (`0dcb5c73`) | Perps, Lending & Staking | 835 | **49** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PARTIAL |
-| Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **49** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **49** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PARTIAL |
 | Mollusk SVM | `anza-xyz/mollusk` (`01995b11`) | Core SDKs & Frameworks | 313 | **49** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PARTIAL |
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **49** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PASS | PARTIAL | FAIL |
@@ -142,10 +139,10 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Trezor Suite Solana | `trezor/trezor-suite` (`c7e0df7a`) | Wallets, Infra & Core Baseline | 1,102 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
 | Jito-Solana Validator | `jito-foundation/jito-solana` (`d78ce921`) | Validators & Runtime | 769 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`eebc6088`) | Core SDKs & Frameworks | 708 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
+| Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Surfpool | `solana-foundation/surfpool` (`ab0d7375`) | Core SDKs & Frameworks | 631 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PASS | PARTIAL | FAIL | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
-| Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | FAIL | PASS | PASS |
 | Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 303 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
 | Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Jito ShredStream Proxy | `jito-labs/shredstream-proxy` (`b96e369f`) | Wallets, Infra & Core Baseline | 246 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
@@ -154,13 +151,11 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Jito TS SDK | `jito-labs/jito-ts` (`77e94053`) | Perps, Lending & Staking | 200 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Streamflow SDK | `streamflow-finance/js-sdk` (`52898b21`) | Perps, Lending & Staking | 168 | **40** | LIMITED | 42 | 0 | FAILED | PARTIAL | PASS | PASS | PARTIAL | FAIL |
 | Solana Wallet Standard | `anza-xyz/wallet-standard` (`c4d06f9f`) | Wallets, Infra & Core Baseline | 138 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
-| Turnkey SDK | `tkhq/sdk` (`2b124645`) | Wallets, Infra & Core Baseline | 104 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
 | Yellowstone Jet | `rpcpool/yellowstone-jet` (`4773928c`) | Wallets, Infra & Core Baseline | 103 | **40** | LIMITED | 42 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
 | Paladin Validator | `paladin-bladesmith/paladin-solana` (`fae920dd`) | Validators & Runtime | 63 | **40** | LIMITED | 42 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
 | Ledger Solana App | `LedgerHQ/app-solana` (`b5359106`) | Wallets, Infra & Core Baseline | 48 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Harmonic Agave | `harmonic/salsa` (`cf34bdc4`) | Validators & Runtime | 42 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Marinade TS SDK | `marinade-finance/marinade-ts-sdk` (`2efdde6b`) | Perps, Lending & Staking | 24 | **40** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | PASS | FAIL |
-| Solflare Wallet SDK | `solflare-wallet/solflare-sdk` (`2a334874`) | Wallets, Infra & Core Baseline | 10 | **40** | LIMITED | 70 | 0 | FAILED | PASS | PASS | PASS | PASS | PASS |
 | Harmonic Firedancer | `harmonic/samba` (`26f7cfcc`) | Validators & Runtime | 9 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Rakurai Validator | `rakurai-io/rakurai-validator` (`89cdb021`) | Validators & Runtime | 8 | **40** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Agave SDK (Transaction View) | `anza-xyz/agave-sdk` (`fa6de876`) | Validators & Runtime | 7 | **40** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
@@ -171,18 +166,18 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 232 | **35** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 231 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | PARTIAL |
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **35** | LIMITED | 35 | 0 | UNTESTED | PARTIAL | PASS | PASS | FAIL | FAIL |
-| Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **28** | LIMITED | 28 | 0 | FAILED | FAIL | PASS | FAIL | FAIL | PASS |
+| Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **28** | LIMITED | 28 | 0 | UNTESTED | FAIL | PASS | FAIL | FAIL | PASS |
 | Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **28** | LIMITED | 28 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **28** | LIMITED | 28 | 0 | UNTESTED | PARTIAL | PARTIAL | PASS | FAIL | FAIL |
 | Squads v4 | `Squads-Protocol/v4` (`8c41b259`) | Multisigs, Oracles & Bridges | 208 | **28** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | FAIL |
 | Helium Program Library | `helium/helium-program-library` (`abf491d0`) | Wallets, Infra & Core Baseline | 163 | **28** | LIMITED | 28 | 0 | FAILED | FAIL | PARTIAL | FAIL | PASS | PARTIAL |
-| Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **28** | LIMITED | 28 | 0 | FAILED | PASS | FAIL | PASS | FAIL | FAIL |
+| Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **28** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | FAIL |
 | Jito StakeNet | `jito-foundation/stakenet` (`cad52286`) | Perps, Lending & Staking | 93 | **28** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PARTIAL | FAIL | PARTIAL |
 | Chainlink Solana | `smartcontractkit/chainlink-solana` (`2b8b24ff`) | Multisigs, Oracles & Bridges | 92 | **28** | LIMITED | 28 | 0 | FAILED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Wormhole TS SDK | `wormhole-foundation/wormhole-sdk-ts` (`74fd69af`) | Multisigs, Oracles & Bridges | 85 | **28** | LIMITED | 28 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Hyperlane Solana | `hyperlane-xyz/hyperlane-monorepo` (`bba62cc6`) | Multisigs, Oracles & Bridges | 76 | **28** | LIMITED | 28 | 0 | FAILED | PARTIAL | FAIL | FAIL | PASS | PARTIAL |
 | SPL Stake Pool | `solana-program/stake-pool` (`98889d02`) | Perps, Lending & Staking | 40 | **28** | LIMITED | 28 | 0 | UNTESTED | FAIL | PASS | PASS | FAIL | FAIL |
-| LazorKit Passkey Wallet | `lazor-kit/lazor-kit` (`20fd18a0`) | Wallets, Infra & Core Baseline | 36 | **28** | LIMITED | 28 | 0 | FAILED | PASS | FAIL | PARTIAL | PARTIAL | FAIL |
+| LazorKit Passkey Wallet | `lazor-kit/lazor-kit` (`20fd18a0`) | Wallets, Infra & Core Baseline | 36 | **28** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PARTIAL | PARTIAL | FAIL |
 | OKX Solana Wallet SDK | `okx/js-wallet-sdk` (`8d5e8089`) | Wallets, Infra & Core Baseline | 383 | **21** | MINIMAL | 21 | 0 | FAILED | PARTIAL | PASS | FAIL | FAIL | FAIL |
 | Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **21** | MINIMAL | 21 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **14** | MINIMAL | 14 | 0 | UNTESTED | PARTIAL | FAIL | FAIL | FAIL | PARTIAL |

@@ -616,15 +616,14 @@ test("failed released V2 decoder caps the score and exposes both measurements", 
   page,
 }) => {
   await page.goto("/");
-  await page.locator("#search-input").fill("solflare-wallet/solflare-sdk");
+  await page.locator("#search-input").fill("solana-foundation/kora");
   const row = page.locator("#rows button.row").first();
   await expect(row).toContainText("V2 read failed");
   await expect(row).toContainText("40/100");
   await row.click();
   const result = page
     .locator(".runtime-summary")
-    .filter({ hasText: "@solflare-wallet/sdk" });
-  await expect(result).toContainText("web3.js 1.99.0");
+    .filter({ hasText: "kora-lib" });
   await expect(result).toContainText("Source 70/70 · Runtime 0/30");
   await expect(result.getByRole("link")).toHaveAttribute(
     "href",

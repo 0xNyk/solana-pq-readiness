@@ -68,6 +68,7 @@ PROBES = [
     ("kora", ["cargo", "run", "--quiet", "--locked"]),
     ("surfpool", ["cargo", "run", "--quiet", "--locked"]),
     ("shredstream", ["cargo", "run", "--quiet", "--locked"]),
+    ("carbon", ["cargo", "run", "--quiet", "--locked"]),
     ("chainlink", ["go", "run", "-mod=readonly", "."]),
     ("jet", ["cargo", "run", "--quiet", "--locked"]),
     ("keystone", ["python3", "probe.py"]),

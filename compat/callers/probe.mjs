@@ -3,7 +3,7 @@
 // request fetches one pinned source file for marginfi, whose web app publishes no package.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire, registerHooks } from "node:module";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -23,8 +23,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const projects = JSON.parse(readFileSync(join(here, "../projects.json")));
 const installed = (name) => join(here, "node_modules", name);
-const web3For = (name) =>
-  createRequire(join(installed(name), "package.json"))("@solana/web3.js");
 const realFetch = globalThis.fetch;
 console.error = console.warn = console.debug = () => {};
 
@@ -49,20 +47,6 @@ const decodesOnly = {
 };
 const run = (repo, probe) =>
   check(repo, projects[repo].package, projects[repo].version, probe);
-/** Unsigned stand-in for the transaction a caller asks a wallet to sign. */
-const unsigned = ({ PublicKey, Transaction, TransactionMessage, VersionedTransaction }, bytes) => {
-  const payerKey = new PublicKey(address);
-  if (bytes[1 + 64 * bytes[0]] < 0x80 && bytes[0] < 0x80)
-    return new Transaction({ feePayer: payerKey, recentBlockhash: address });
-  return new VersionedTransaction(
-    new TransactionMessage({
-      payerKey,
-      recentBlockhash: address,
-      instructions: [],
-    }).compileToV0Message(),
-  );
-};
-
 const pay = await import("@solana/pay");
 await run("solana-foundation/pay", {
   read: async (bytes) => {
@@ -110,83 +94,6 @@ await run("helium/helium-program-library", {
   },
 });
 
-const { TurnkeySigner } = require("@turnkey/solana");
-await run("tkhq/sdk", {
-  ...web3js,
-  read: (bytes) =>
-    new TurnkeySigner({
-      organizationId: "local",
-      client: {
-        signTransaction: async () => ({
-          activity: { status: "ACTIVITY_STATUS_COMPLETED" },
-          signedTransaction: bytes.toString("hex"),
-        }),
-      },
-    }).signTransaction(unsigned(web3For("@turnkey/solana"), bytes), address),
-});
-
-const { WalletStandardProvider } = await import(
-  pathToFileURL(
-    join(
-      installed("@reown/appkit-adapter-solana"),
-      "dist/esm/src/providers/WalletStandardProvider.js",
-    ),
-  )
-);
-await run("reown-com/appkit", {
-  ...web3js,
-  read: (bytes) => {
-    const chain = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
-    const account = {
-      address,
-      publicKey: key.toBytes(),
-      chains: ["solana:mainnet"],
-      features: ["solana:signTransaction"],
-    };
-    const wallet = {
-      name: "Local",
-      chains: ["solana:mainnet"],
-      accounts: [account],
-      features: {
-        "standard:events": { on() {} },
-        "solana:signTransaction": {
-          signTransaction: async () => [{ signedTransaction: new Uint8Array(bytes) }],
-        },
-      },
-    };
-    return new WalletStandardProvider({
-      wallet,
-      getActiveChain: () => ({ id: chain.split(":")[1], caipNetworkId: chain }),
-      requestedChains: [],
-    }).signTransaction(unsigned(web3For("@reown/appkit-adapter-solana"), bytes));
-  },
-});
-
-// Stands in for the encrypted session with a phone wallet.
-let phone;
-globalThis.phoneWallet = () => phone;
-registerHooks({
-  resolve: (specifier, context, next) =>
-    specifier === "@solana-mobile/mobile-wallet-adapter-protocol" &&
-    context.parentURL?.includes("mobile-wallet-adapter-protocol-web3js")
-      ? {
-          url: "data:text/javascript,export const transact = async (callback) => callback(globalThis.phoneWallet()); export const startRemoteScenario = 0;",
-          shortCircuit: true,
-        }
-      : next(specifier, context),
-});
-const mobile = await import("@solana-mobile/mobile-wallet-adapter-protocol-web3js");
-await run("solana-mobile/mobile-wallet-adapter", {
-  ...web3js,
-  read: async (bytes) => {
-    phone = { signTransactions: async () => ({ signed_payloads: [base64(bytes)] }) };
-    const [transaction] = await mobile.transact((wallet) =>
-      wallet.signTransactions({ transactions: [] }),
-    );
-    return transaction;
-  },
-});
-
 const hyperlane = await import(
   pathToFileURL(
     join(
@@ -212,21 +119,6 @@ await run("hyperlane-xyz/hyperlane-monorepo", {
     } catch (error) {
       if (error !== decoded) throw error;
     }
-  },
-});
-
-const mango = require("@blockworks-foundation/mango-v4");
-await run("blockworks-foundation/mango-v4", {
-  ...decodesOnly,
-  read: (bytes) => {
-    reply({ swapTransaction: base64(bytes) });
-    const getAddressLookupTable = async (table) => ({
-      value: new web3.AddressLookupTableAccount({
-        key: table,
-        state: { addresses: Array(256).fill(key) },
-      }),
-    });
-    return mango.fetchJupiterTransaction({ getAddressLookupTable }, {}, key, 0, key, key);
   },
 });
 
@@ -269,37 +161,6 @@ await run("BitGo/BitGoJS", {
     return Buffer.from(transaction.toBroadcastFormat(), "base64");
   },
   isV2: () => true,
-});
-
-// The wallet registers itself with the page, so give it one.
-let wallet;
-globalThis.window = globalThis;
-globalThis.addEventListener = () => {};
-globalThis.dispatchEvent = (event) => event.detail?.({ register: (w) => (wallet = w) });
-globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-const url = "https://wallet.invalid";
-require("@lazorkit/wallet").registerLazorkitWallet({
-  rpcUrl: url,
-  portalUrl: url,
-  paymasterConfig: { paymasterUrl: url },
-});
-await run("lazor-kit/lazor-kit", {
-  ...web3js,
-  read: async (bytes) => {
-    let received;
-    wallet._adapter.sendTransaction = async (transaction) => {
-      received = transaction;
-      return "1".repeat(64);
-    };
-    try {
-      await wallet.features["solana:signAndSendTransaction"].signAndSendTransaction({
-        transaction: new Uint8Array(bytes),
-      });
-    } catch (error) {
-      if (!received) throw error;
-    }
-    return received;
-  },
 });
 
 // marginfi's web app takes signed transactions over HTTP and hands them to Jito. Fetch that file from the pinned

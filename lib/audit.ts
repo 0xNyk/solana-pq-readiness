@@ -90,6 +90,7 @@ export type Repository = {
     tested_at: string;
   };
   no_reader?: { commit: string };
+  untested_reason?: string;
   source_check?: { files: number; manifests: number; sha256: string };
   review_note?: string;
   scanned_paths?: string[];

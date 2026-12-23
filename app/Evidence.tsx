@@ -195,8 +195,8 @@ export function Evidence({
                 </>
               ) : (
                 <>
-                  This project handles raw transactions, but we have no
-                  comparable V2 test for it.
+                  We have no comparable V2 test for this project.{" "}
+                  {repo.untested_reason}
                 </>
               )}{" "}
               Source checks alone can earn up to 70 points.{" "}

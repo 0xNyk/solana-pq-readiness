@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-23T12:15:36Z",
+  "generated_at": "2026-12-23T12:25:30Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
-  "avg_score": 48.8,
+  "avg_score": 49.3,
   "grade_counts": {
     "BROAD": 2,
-    "MODERATE": 48,
-    "LIMITED": 61,
+    "MODERATE": 51,
+    "LIMITED": 58,
     "MINIMAL": 5
   },
   "runtime_counts": {
     "PASSED": 2,
     "PARTIAL": 0,
-    "FAILED": 44,
-    "UNTESTED": 70
+    "FAILED": 39,
+    "UNTESTED": 75
   },
   "check_stats": {
     "off_curve": {
@@ -161,7 +161,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -306,7 +306,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -412,7 +412,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 100,
       "source_points": 70,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its public Node method takes a decoded transaction."
     },
     {
       "name": "Codama IDL",
@@ -759,7 +760,8 @@
       "source_score": 100,
       "source_points": 70,
       "runtime_points": 0,
-      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see."
+      "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
+      "untested_reason": "It reads a signature out of the bytes without decoding the transaction."
     },
     {
       "name": "Solana Attestation Service",
@@ -1192,6 +1194,90 @@
       }
     },
     {
+      "name": "Solflare Wallet SDK",
+      "repo": "solflare-wallet/solflare-sdk",
+      "url": "https://github.com/solflare-wallet/solflare-sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 10,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "short_sha": "2a334874",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 8,
+      "score": 70,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 8,
+        "manifests": 1,
+        "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
+      },
+      "source_score": 100,
+      "runtime_status": "UNTESTED",
+      "source_points": 70,
+      "runtime_points": 0,
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
+    },
+    {
       "name": "Upgradeable Loader v3",
       "repo": "solana-program/loader-v3",
       "url": "https://github.com/solana-program/loader-v3",
@@ -1366,7 +1452,8 @@
         "manifests": 8,
         "sha256": "1a7eda9a63dcde3e17ce4d16a0e9b5eb43cb00900c0618f63117cbc0a95d230d"
       },
-      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own."
+      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
+      "untested_reason": "It decodes messages for its own v1 payloads."
     },
     {
       "name": "PQ Key Registry Program",
@@ -1649,7 +1736,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "It passes on transactions that the validator decoded."
     },
     {
       "name": "Pinocchio",
@@ -2018,7 +2106,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "It passes on transactions that an outside library decoded."
     },
     {
       "name": "Steel Framework",
@@ -2506,7 +2595,8 @@
         "files": 13,
         "manifests": 5,
         "sha256": "37cbd6d0f46addc65bf59955da27e799c4df7fd647018487af3d080317cfe635"
-      }
+      },
+      "untested_reason": "It passes on transactions that the validator decoded."
     },
     {
       "name": "Metaplex DAS API",
@@ -2596,7 +2686,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its indexer asks the RPC server for transactions up to v1 only."
     },
     {
       "name": "Metaplex Core",
@@ -2692,6 +2783,103 @@
       }
     },
     {
+      "name": "Turnkey SDK",
+      "repo": "tkhq/sdk",
+      "url": "https://github.com/tkhq/sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 104,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+      "short_sha": "2b124645",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 310,
+      "score": 63,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/crypto/src/turnkey.ts",
+              "line": 28,
+              "url": "https://github.com/tkhq/sdk/blob/2b124645504b506d349432277d2c6f2a9dcb49d4/packages/crypto/src/turnkey.ts#L28",
+              "snippet": "import { ed25519 } from \"@noble/curves/ed25519\";"
+            },
+            {
+              "file": "packages/crypto/src/webhooks.ts",
+              "line": 1,
+              "url": "https://github.com/tkhq/sdk/blob/2b124645504b506d349432277d2c6f2a9dcb49d4/packages/crypto/src/webhooks.ts#L1",
+              "snippet": "import { ed25519 } from \"@noble/curves/ed25519\";"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 310,
+        "manifests": 30,
+        "sha256": "0aa287582ab9213357da5d754e3e535a3d27125ca3341737083db2e2a00ec777"
+      },
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
+    },
+    {
       "name": "Helius LaserStream SDK",
       "repo": "helius-labs/laserstream-sdk",
       "url": "https://github.com/helius-labs/laserstream-sdk",
@@ -2779,7 +2967,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "It passes on transactions that the server decoded."
     },
     {
       "name": "Circle CCTP Solana",
@@ -2965,7 +3154,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "It only decodes output from the solana-verify tool during deployment."
     },
     {
       "name": "Sanctum Infinity (S)",
@@ -3854,7 +4044,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 80,
       "source_points": 56,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its decoder is a helper for v1 transactions."
     },
     {
       "name": "Solana Wallet Adapter",
@@ -4071,7 +4262,111 @@
       "runtime_status": "UNTESTED",
       "source_score": 80,
       "source_points": 56,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its decoder is a helper for v1 transactions."
+    },
+    {
+      "name": "Solana Mobile Wallet Adapter",
+      "repo": "solana-mobile/mobile-wallet-adapter",
+      "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 329,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+      "short_sha": "6dd6f876",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 79,
+      "score": 56,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts",
+              "line": 2,
+              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts#L2",
+              "snippet": "SIGNATURE_LENGTH_IN_BYTES,"
+            },
+            {
+              "file": "js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts",
+              "line": 76,
+              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts#L76",
+              "snippet": "const messageOffset = numSignatures * SIGNATURE_LENGTH_IN_BYTES + 1;"
+            },
+            {
+              "file": "js/packages/wallet-adapter-mobile/src/adapter.ts",
+              "line": 76,
+              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/wallet-adapter-mobile/src/adapter.ts#L76",
+              "snippet": "const SIGNATURE_LENGTH_IN_BYTES = 64;"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 79,
+        "manifests": 7,
+        "sha256": "1c0a0bd3ad7a3c11fd39f35e23a2c83e952e2009b7237e91b9cdf63bb6fed409"
+      },
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
     },
     {
       "name": "Meteora DLMM SDK",
@@ -5027,110 +5322,6 @@
       }
     },
     {
-      "name": "Carbon Indexer",
-      "repo": "sevenlabs-hq/carbon",
-      "url": "https://github.com/sevenlabs-hq/carbon",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 652,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
-      "short_sha": "b16c0331",
-      "pushed_at": "2026-12-02",
-      "files_scanned": 12055,
-      "score": 49,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "crates/core/src/transformers/yellowstone.rs",
-              "line": 14,
-              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/crates/core/src/transformers/yellowstone.rs#L14",
-              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "crates/core/src/transformers/yellowstone.rs",
-              "line": 10,
-              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/crates/core/src/transformers/yellowstone.rs#L10",
-              "snippet": "v1::{Message as MessageV1, TransactionConfig},"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": true,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 12055,
-        "manifests": 89,
-        "sha256": "6cc2e6306f812cc6a51c3efbaa1221e7543768f642179bec8c301349c0ccee2a"
-      },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0
-    },
-    {
       "name": "Raydium CLMM",
       "repo": "raydium-io/raydium-clmm",
       "url": "https://github.com/raydium-io/raydium-clmm",
@@ -5692,7 +5883,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 70,
       "source_points": 49,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "An outside crate does the decoding."
     },
     {
       "name": "Squads Smart Accounts",
@@ -5815,7 +6007,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 70,
       "source_points": 49,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its SDK asks the RPC server for transactions up to v1 only."
     },
     {
       "name": "Kamino Liquidity SDK",
@@ -6042,7 +6235,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 60,
       "source_points": 42,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "The repository no longer opens on GitHub."
     },
     {
       "name": "Jito Restaking",
@@ -6421,7 +6615,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6455,7 +6649,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -6576,7 +6770,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6604,7 +6798,7 @@
             "version": "4.0.0-experimental-20261218223435",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T12:14+00:00",
+              "tested_at": "2026-12-23T12:24+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -6619,7 +6813,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:14+00:00",
+          "tested_at": "2026-12-23T12:24+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -6642,7 +6836,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -6783,7 +6977,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6817,7 +7011,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -6951,7 +7145,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6985,7 +7179,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7111,7 +7305,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7144,7 +7338,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7270,7 +7464,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7304,7 +7498,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7445,7 +7639,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7479,7 +7673,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7612,7 +7806,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7640,7 +7834,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T12:14+00:00",
+              "tested_at": "2026-12-23T12:24+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -7655,7 +7849,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:14+00:00",
+          "tested_at": "2026-12-23T12:24+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7677,7 +7871,157 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
+      }
+    },
+    {
+      "name": "Carbon Indexer",
+      "repo": "sevenlabs-hq/carbon",
+      "url": "https://github.com/sevenlabs-hq/carbon",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 652,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+      "short_sha": "b16c0331",
+      "pushed_at": "2026-12-02",
+      "files_scanned": 12055,
+      "score": 40,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/core/src/transformers/yellowstone.rs",
+              "line": 14,
+              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/crates/core/src/transformers/yellowstone.rs#L14",
+              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "crates/core/src/transformers/yellowstone.rs",
+              "line": 10,
+              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/crates/core/src/transformers/yellowstone.rs#L10",
+              "snippet": "v1::{Message as MessageV1, TransactionConfig},"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/sevenlabs-hq/carbon/blob/b16c0331bc9eb16345f4646bdd4feef9d528e46c/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 12055,
+        "manifests": 89,
+        "sha256": "6cc2e6306f812cc6a51c3efbaa1221e7543768f642179bec8c301349c0ccee2a"
+      },
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "runtime_evidence": {
+        "package": "solana-transaction (wincode)",
+        "versions": [
+          "5.1.0"
+        ],
+        "version": "5.1.0",
+        "entry": "Transaction::as_parsed",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T12:24+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "solana-transaction (wincode)",
+        "versions": [
+          "5.1.0"
+        ],
+        "version": "5.1.0",
+        "entry": "Transaction::as_parsed",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7793,7 +8137,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7827,7 +8171,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -7943,7 +8287,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7976,7 +8320,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8089,7 +8433,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8113,7 +8457,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:14+00:00",
+          "tested_at": "2026-12-23T12:24+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8135,155 +8479,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
-    },
-    {
-      "name": "Solana Mobile Wallet Adapter",
-      "repo": "solana-mobile/mobile-wallet-adapter",
-      "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 329,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
-      "short_sha": "6dd6f876",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 79,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts",
-              "line": 2,
-              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts#L2",
-              "snippet": "SIGNATURE_LENGTH_IN_BYTES,"
-            },
-            {
-              "file": "js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts",
-              "line": 76,
-              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/mobile-wallet-adapter-protocol-web3js/src/transact.ts#L76",
-              "snippet": "const messageOffset = numSignatures * SIGNATURE_LENGTH_IN_BYTES + 1;"
-            },
-            {
-              "file": "js/packages/wallet-adapter-mobile/src/adapter.ts",
-              "line": 76,
-              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/wallet-adapter-mobile/src/adapter.ts#L76",
-              "snippet": "const SIGNATURE_LENGTH_IN_BYTES = 64;"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 79,
-        "manifests": 7,
-        "sha256": "1c0a0bd3ad7a3c11fd39f35e23a2c83e952e2009b7237e91b9cdf63bb6fed409"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
-        "versions": [
-          "3.0.3"
-        ],
-        "version": "3.0.3",
-        "entry": "transact, signTransactions",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@solana-mobile/mobile-wallet-adapter-protocol-web3js",
-        "versions": [
-          "3.0.3"
-        ],
-        "version": "3.0.3",
-        "entry": "transact, signTransactions",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8392,7 +8588,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8426,7 +8622,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8553,7 +8749,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8586,7 +8782,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8688,7 +8884,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8722,7 +8918,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8842,7 +9038,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8866,7 +9062,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:14+00:00",
+          "tested_at": "2026-12-23T12:24+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8888,7 +9084,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -8997,7 +9193,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9031,7 +9227,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -9139,7 +9335,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9172,7 +9368,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -9306,7 +9502,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9340,7 +9536,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -9448,7 +9644,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9481,149 +9677,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
-    },
-    {
-      "name": "Turnkey SDK",
-      "repo": "tkhq/sdk",
-      "url": "https://github.com/tkhq/sdk",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 104,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "2b124645504b506d349432277d2c6f2a9dcb49d4",
-      "short_sha": "2b124645",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 310,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "packages/crypto/src/turnkey.ts",
-              "line": 28,
-              "url": "https://github.com/tkhq/sdk/blob/2b124645504b506d349432277d2c6f2a9dcb49d4/packages/crypto/src/turnkey.ts#L28",
-              "snippet": "import { ed25519 } from \"@noble/curves/ed25519\";"
-            },
-            {
-              "file": "packages/crypto/src/webhooks.ts",
-              "line": 1,
-              "url": "https://github.com/tkhq/sdk/blob/2b124645504b506d349432277d2c6f2a9dcb49d4/packages/crypto/src/webhooks.ts#L1",
-              "snippet": "import { ed25519 } from \"@noble/curves/ed25519\";"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 310,
-        "manifests": 30,
-        "sha256": "0aa287582ab9213357da5d754e3e535a3d27125ca3341737083db2e2a00ec777"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@turnkey/solana",
-        "versions": [
-          "1.1.53"
-        ],
-        "version": "1.1.53",
-        "entry": "TurnkeySigner.signTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@turnkey/solana",
-        "versions": [
-          "1.1.53"
-        ],
-        "version": "1.1.53",
-        "entry": "TurnkeySigner.signTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -9778,7 +9832,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9813,7 +9867,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -9967,7 +10021,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10001,7 +10055,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -10121,7 +10175,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10154,7 +10208,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -10295,7 +10349,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10329,7 +10383,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -10443,7 +10497,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10477,136 +10531,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
-    },
-    {
-      "name": "Solflare Wallet SDK",
-      "repo": "solflare-wallet/solflare-sdk",
-      "url": "https://github.com/solflare-wallet/solflare-sdk",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 10,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
-      "short_sha": "2a334874",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 8,
-      "score": 40,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 8,
-        "manifests": 1,
-        "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
-      },
-      "source_score": 100,
-      "runtime_status": "FAILED",
-      "source_points": 70,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@solflare-wallet/sdk",
-        "versions": [
-          "1.4.3"
-        ],
-        "version": "1.4.3",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ],
-        "decoder": "web3.js 1.99.0"
-      },
-      "v2_failure": {
-        "package": "@solflare-wallet/sdk",
-        "versions": [
-          "1.4.3"
-        ],
-        "version": "1.4.3",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "decoder": "web3.js 1.99.0"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -10732,7 +10657,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10765,7 +10690,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -10906,7 +10831,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10940,7 +10865,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11041,7 +10966,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11074,7 +10999,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11216,7 +11141,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11250,7 +11175,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11376,7 +11301,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11409,7 +11334,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11550,7 +11475,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11584,7 +11509,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11747,7 +11672,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11781,7 +11706,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -11914,7 +11839,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11949,7 +11874,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -12234,7 +12159,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 50,
       "source_points": 35,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its command needs a wallet key to run."
     },
     {
       "name": "Reown AppKit Solana",
@@ -12356,56 +12282,11 @@
         "manifests": 1,
         "sha256": "0bfdf3fcba0ef6501ce3bbe60b330be4f24b91b52c06d73675b119e1b6f65b51"
       },
-      "runtime_status": "FAILED",
+      "runtime_status": "UNTESTED",
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@reown/appkit-adapter-solana",
-        "versions": [
-          "2.0.0"
-        ],
-        "version": "2.0.0",
-        "entry": "WalletStandardProvider.signTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@reown/appkit-adapter-solana",
-        "versions": [
-          "2.0.0"
-        ],
-        "version": "2.0.0",
-        "entry": "WalletStandardProvider.signTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
     },
     {
       "name": "Orca Whirlpools",
@@ -13020,7 +12901,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13054,7 +12935,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -13187,56 +13068,11 @@
         "manifests": 17,
         "sha256": "2080627b2fd8c351cba7e950c1464fa087bb6aa84d1a6248ef1870003b4b24a4"
       },
-      "runtime_status": "FAILED",
+      "runtime_status": "UNTESTED",
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@blockworks-foundation/mango-v4",
-        "versions": [
-          "0.32.14"
-        ],
-        "version": "0.32.14",
-        "entry": "fetchJupiterTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@blockworks-foundation/mango-v4",
-        "versions": [
-          "0.32.14"
-        ],
-        "version": "0.32.14",
-        "entry": "fetchJupiterTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
+      "untested_reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves."
     },
     {
       "name": "Jito StakeNet",
@@ -13526,7 +13362,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13560,7 +13396,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -13879,7 +13715,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13913,7 +13749,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -14183,56 +14019,11 @@
         "manifests": 6,
         "sha256": "56fa86ed53ac85e4a6ec9af99d763f5bb4ef37881524c53ad70168d028de3f1a"
       },
-      "runtime_status": "FAILED",
+      "runtime_status": "UNTESTED",
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@lazorkit/wallet",
-        "versions": [
-          "4.0.0-next.1"
-        ],
-        "version": "4.0.0-next.1",
-        "entry": "solana:signAndSendTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@lazorkit/wallet",
-        "versions": [
-          "4.0.0-next.1"
-        ],
-        "version": "4.0.0-next.1",
-        "entry": "solana:signAndSendTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
-      }
+      "untested_reason": "Its wallet tells apps that it supports only legacy and v0 transactions."
     },
     {
       "name": "OKX Solana Wallet SDK",
@@ -14406,7 +14197,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14441,7 +14232,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -14758,7 +14549,8 @@
       "runtime_status": "UNTESTED",
       "source_score": 20,
       "source_points": 14,
-      "runtime_points": 0
+      "runtime_points": 0,
+      "untested_reason": "Its client asks the RPC server for legacy transactions only."
     },
     {
       "name": "Drift Protocol v2",
@@ -14935,7 +14727,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14969,7 +14761,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     },
     {
@@ -15160,7 +14952,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00",
+        "tested_at": "2026-12-23T12:24+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15195,7 +14987,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:14+00:00"
+        "tested_at": "2026-12-23T12:24+00:00"
       }
     }
   ],

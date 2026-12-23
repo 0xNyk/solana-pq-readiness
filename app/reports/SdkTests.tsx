@@ -221,8 +221,10 @@ export default function SdkTests() {
         </p>
         <Table label="Project support by transaction format" rows={projects} />
         <p className="replay-footnote">
-          Each test runs the code a project ships to decode raw transaction
-          bytes. Where that code takes its bytes from a server or a wallet, a
+          Each test runs the code a project uses to decode raw transaction
+          bytes. For services that need a full deployment, such as ShredStream,
+          Chainlink and Carbon, we make the same decode call with the library
+          version they lock. Where the code takes its bytes from a server or a wallet, a
           local stand-in supplied them. Some functions decode without returning
           the transaction, so they show “read only” and could not earn a pass.
           Solana Pay decoded the controls and then stopped at a signature check

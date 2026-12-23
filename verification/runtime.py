@@ -202,6 +202,9 @@ def collect(results, wires):
 # Repositories whose shipped code never decodes a raw transaction, with the commit we read.
 NO_READER = json.loads((COMPAT / "no-reader.json").read_text())
 
+# Why the others have no result. Keyed to a commit for the same reason.
+UNSCORED = json.loads((COMPAT / "untested.json").read_text())
+
 
 def manifest():
     """Digest of the pins that saved project results were measured with."""
@@ -355,19 +358,26 @@ def measurements():
         collect(results, wires),
         json.loads((COMPAT / "boundaries.json").read_text()),
     )
-    return evidence | collect_projects(results, wires)
+    evidence |= collect_projects(results, wires)
+    # A project can share a tested package and still never receive V2 through it.
+    skipped = {repo.lower() for repo in UNSCORED}
+    return {repo: proof for repo, proof in evidence.items() if repo not in skipped}
 
 
 def runtime_fields(repo, head=None):
     evidence = measurements().get(repo.lower())
     if not evidence:
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
-        # The claim covers only the commit we searched. A newer scan goes back to untested.
+        why = next((w for r, w in UNSCORED.items() if r.lower() == repo.lower()), None)
+        # Both claims cover only the commit we read. A newer scan drops them.
         if head and head != read_at:
             read_at = None
+        if why and head and head != why["commit"]:
+            why = None
         return {
             "runtime_status": "UNTESTED",
             **({"no_reader": {"commit": read_at}} if read_at else {}),
+            **({"untested_reason": why["reason"]} if why else {}),
         }
     if evidence["passed"] == evidence["fixtures"]:
         status = "PASSED"

@@ -1,0 +1,12 @@
+[package]
+name = "pq-compat-carbon"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+wincode = "=0.6.1"
+solana-transaction = { version = "=5.1.0", features = ["wincode"] }
+serde_json = "1"
+base64 = "0.22"
+[profile.dev]
+debug = 0
+incremental = false
