@@ -5,6 +5,7 @@ import {
   runtimeLabels,
   constellationChecks,
   checks,
+  supportColumns,
   type IndexKind,
   type Summary,
 } from "../lib/audit";
@@ -243,7 +244,12 @@ export default function Dashboard({
         >
           Skip repository results
         </a>
-        <div className="table" role="region" aria-label="Audited repositories">
+        <div
+          className="table"
+          data-index={kind}
+          role="region"
+          aria-label="Audited repositories"
+        >
           <div className="grid head">
             <span className="head-label">
               <span>Repository</span>
@@ -251,12 +257,22 @@ export default function Dashboard({
                 Filters ↑
               </a>
             </span>
+            {!isCon &&
+              supportColumns.map((c) => (
+                <span className="head-answer" key={c.key}>
+                  {c.column}
+                </span>
+              ))}
             {columns.map((c) => (
-              <span key={c.key} data-filtered={c.key === signal}>
+              <span
+                className="head-check"
+                key={c.key}
+                data-filtered={c.key === signal}
+              >
                 {c.column}
               </span>
             ))}
-            <span>Score</span>
+            <span className="head-score">Score</span>
             <span aria-hidden="true" />
           </div>
           <div id="rows" role={visible.length ? "list" : undefined}>

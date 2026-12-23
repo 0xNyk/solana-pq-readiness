@@ -1,0 +1,117 @@
+name: Rescan repositories
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rescan
+  cancel-in-progress: false
+
+jobs:
+  # Reads upstream repositories. It cannot write to this one.
+  scan:
+    if: github.repository == '0xNyk/solana-pq-readiness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.result.outputs.changed }}
+      incomplete: ${{ steps.result.outputs.incomplete }}
+      sha: ${{ steps.result.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+      - name: Scan repositories with new commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/rescan.py --report "$RUNNER_TEMP/report.md"
+      - name: Show the report
+        if: always()
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+      # Pull requests opened by a workflow do not start other workflows, so the checks run here.
+      - name: Check the new snapshot
+        run: |
+          python3 verification/check.py
+          python3 -m unittest discover -s tests
+      - name: Collect changed files
+        id: result
+        run: |
+          mkdir "$RUNNER_TEMP/rescan"
+          cp data/scoreboard.json data/constellation.json data/followups.json AUDIT_SUMMARY.md "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/rescan/"
+          if git diff --quiet; then echo "changed=false"; else echo "changed=true"; fi >> "$GITHUB_OUTPUT"
+          if grep -q "^### Not checked" "$RUNNER_TEMP/report.md"; then echo "incomplete=true"; fi >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - if: steps.result.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rescan
+          path: ${{ runner.temp }}/rescan
+          retention-days: 7
+
+  # Opens or updates one pull request. A person merges it.
+  propose:
+    needs: scan
+    if: needs.scan.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # Start from the commit that was scanned, so a later merge is never undone.
+          ref: ${{ needs.scan.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rescan
+          path: ${{ runner.temp }}/rescan
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: rescan/daily
+        run: |
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null &&
+            git log --format=%ae "origin/$BRANCH" --not origin/main | grep -qvxF "$bot"; then
+            echo "Someone added commits to $BRANCH. Merge or close that pull request first."
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/rescan/"{scoreboard,constellation,followups}.json data/
+          cp "$RUNNER_TEMP/rescan/AUDIT_SUMMARY.md" AUDIT_SUMMARY.md
+          git switch --quiet --create "$BRANCH"
+          git -c user.name="github-actions[bot]" -c user.email="$bot" commit --quiet \
+            --message "Update repositories whose results changed" \
+            -- data/scoreboard.json data/constellation.json data/followups.json AUDIT_SUMMARY.md
+          git push --quiet --force origin "$BRANCH"
+          number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/rescan/report.md"
+          else
+            gh pr create --head "$BRANCH" --base main \
+              --title "Update repositories whose results changed" \
+              --body-file "$RUNNER_TEMP/rescan/report.md"
+          fi
+
+  # A lookup that keeps failing should turn the run red, not hide in its summary.
+  failures:
+    needs: [scan, propose]
+    if: always() && needs.scan.outputs.incomplete == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: |
+          echo "Some repositories could not be checked. See the summary of the scan job."
+          exit 1

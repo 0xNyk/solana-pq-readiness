@@ -1,6 +1,9 @@
 import CopyCommand from "./CopyCommand";
 import {
+  answers,
   checksFor,
+  support,
+  supportColumns,
   runtimeLabels,
   runtimeState,
   type IndexKind,
@@ -109,6 +112,24 @@ export function Evidence({
         </div>
       </div>
       {repo.source_note && <p className="check-summary">{repo.source_note}</p>}
+      {kind === "pq" && (
+        <dl className="support check-summary">
+          {supportColumns.map(({ key, column }) => {
+            const { answer, why } = support(repo)[key];
+            return (
+              <div key={key}>
+                <dt>{column}</dt>
+                <dd>
+                  <span className="answer" data-answer={answer}>
+                    {answers[answer]}
+                  </span>{" "}
+                  {why}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      )}
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>

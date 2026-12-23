@@ -1,8 +1,10 @@
 "use client";
 import { memo, useEffect, useRef, useState } from "react";
 import {
+  answers,
   checksFor,
   runtimeLabels,
+  supportColumns,
   type Repository,
   type Summary,
 } from "../lib/audit";
@@ -165,6 +167,20 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
               )}
             </span>
           </span>
+          {row.support && (
+            <span className="answers">
+              {supportColumns.map(({ key, column }) => (
+                <span
+                  className="answer"
+                  data-answer={row.support![key]}
+                  key={key}
+                >
+                  <span className="answer-name">{column}: </span>
+                  {answers[row.support![key]]}
+                </span>
+              ))}
+            </span>
+          )}
           {checksFor(row.kind).map(({ key, label }, i) => (
             <Badge key={key} status={row.statuses[i]} label={label} />
           ))}

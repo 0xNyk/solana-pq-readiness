@@ -1,4 +1,4 @@
-import type { Summary } from "../lib/audit";
+import type { Answer, Summary } from "../lib/audit";
 import Methodology from "./Methodology";
 import ReadinessMap from "./ReadinessMap";
 import styles from "./ReadinessMap.module.css";
@@ -15,6 +15,8 @@ export default function Overview({
   paper?: string;
 }) {
   const kind = paper ? "constellation" : "pq";
+  const count = (answer: Answer) =>
+    rows.filter((r) => r.support?.pq === answer).length;
   return (
     <div className="hero">
       <div className={styles.intro}>
@@ -38,13 +40,16 @@ export default function Overview({
               </>
             ) : (
               <>
-                Source checks account for 70 points. The other 30 require a
-                complete V2 test pass up to 8 KiB. The 12 KiB model is unscored.
-                Of {rows.length} repositories, we tested{" "}
-                {rows.filter((r) => r.runtime_evidence).length}. In another{" "}
-                {rows.filter((r) => r.runtime_status === "NO_READER").length} we
-                found no shipped code that reads a raw transaction, so there was
-                nothing to test.
+                Do Solana projects read V2, the transaction format that carries
+                post-quantum signatures? Of {rows.length} repositories,{" "}
+                {count("YES")} do up to 8 KiB
+                {count("PARTIAL") > 0 && `, ${count("PARTIAL")} do in part`} and{" "}
+                {count("NO")} do not. Another {count("BLOCKED")} have a possible
+                blocker in their source, {count("UNKNOWN")} are unknown and{" "}
+                {count("NOT_APPLICABLE")} never read a raw transaction.{" "}
+                {rows.some((r) => r.support?.kib12 === "YES")
+                  ? ""
+                  : "Nothing we tested works at 12 KiB."}
               </>
             )}
           </p>
