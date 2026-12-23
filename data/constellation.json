@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T15:03:00Z",
+  "generated_at": "2026-12-23T15:11:23Z",
   "audit_date": "Dec 23, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "28ddedc187bfaa57bdc06d7433a0154ce5e9f1658289ac2bdf658219a8e573c7",
+  "scanner_sha256": "57f731aee2679d57535303bfb20a0e2b65172347650adce4c82b5153e0ffc2e2",
   "total_repos": 116,
-  "avg_score": 16.6,
+  "avg_score": 16.1,
   "repos": [
     {
       "name": "Paladin Validator",
@@ -20,7 +20,7 @@
       "short_sha": "fae920dd",
       "score": 70,
       "grade": "MODERATE",
-      "files_scanned": 1204,
+      "files_scanned": 1183,
       "checks": {
         "fee_efficiency": {
           "points": 20,
@@ -63,10 +63,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 235,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/banks-server/src/banks_server.rs#L235",
-              "snippet": "last_valid_block_height,"
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2151,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/cli-output/src/cli_output.rs#L2151",
+              "snippet": ".last_valid_block_height"
             }
           ]
         },
@@ -132,9 +132,9 @@
         ]
       ],
       "source_check": {
-        "files": 1204,
+        "files": 1183,
         "manifests": 0,
-        "sha256": "a787a9f8721b8be1e2d87b95d82f166bd81be3a51aaaa81593e88908c905c061"
+        "sha256": "70c9642424bd3e69e45032dee1d9e208d46fdaeeaa0b241af3900f7c203a2463"
       }
     },
     {
@@ -149,7 +149,7 @@
       "short_sha": "89cdb021",
       "score": 70,
       "grade": "MODERATE",
-      "files_scanned": 1276,
+      "files_scanned": 1253,
       "checks": {
         "fee_efficiency": {
           "points": 20,
@@ -192,10 +192,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 221,
-              "url": "https://github.com/rakurai-io/rakurai-validator/blob/89cdb02193c70c342968d8f61da398d9819d8052/banks-server/src/banks_server.rs#L221",
-              "snippet": "last_valid_block_height,"
+              "file": "block-rewards-distributor/src/lib.rs",
+              "line": 1173,
+              "url": "https://github.com/rakurai-io/rakurai-validator/blob/89cdb02193c70c342968d8f61da398d9819d8052/block-rewards-distributor/src/lib.rs#L1173",
+              "snippet": ".is_blockhash_valid(&blockhash, CommitmentConfig::processed())"
             }
           ]
         },
@@ -265,9 +265,9 @@
         ]
       ],
       "source_check": {
-        "files": 1276,
+        "files": 1253,
         "manifests": 0,
-        "sha256": "1ef6dd5fcda94b5ccb1b49164cf2e0e83b63a0b5c9d8f50382671daee8fb2947"
+        "sha256": "bee5c84ac20cfa8331c62a22ccb927774766e27b09123c5802a833e2c92d83aa"
       }
     },
     {
@@ -282,7 +282,7 @@
       "short_sha": "d78ce921",
       "score": 60,
       "grade": "MODERATE",
-      "files_scanned": 1181,
+      "files_scanned": 1158,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -319,10 +319,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 218,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/banks-server/src/banks_server.rs#L218",
-              "snippet": "last_valid_block_height,"
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2319,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/cli-output/src/cli_output.rs#L2319",
+              "snippet": ".last_valid_block_height"
             }
           ]
         },
@@ -381,9 +381,9 @@
         ]
       ],
       "source_check": {
-        "files": 1181,
+        "files": 1158,
         "manifests": 0,
-        "sha256": "ce70121383b86650eb0ac68070f8f1cd7775b08fda033c50e173d190f5d5f244"
+        "sha256": "5e04ab522af7cbab9622137f2a290b4de98c7f55e1f5dc612e2979848a8b4615"
       }
     },
     {
@@ -398,7 +398,7 @@
       "short_sha": "994c814b",
       "score": 50,
       "grade": "MODERATE",
-      "files_scanned": 1123,
+      "files_scanned": 1104,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -487,9 +487,9 @@
         ]
       ],
       "source_check": {
-        "files": 1123,
+        "files": 1104,
         "manifests": 0,
-        "sha256": "041ed42f9fb320e6a2670773da3bebd408f66541472070934f203582902f59aa"
+        "sha256": "55928ebef4484a6c5491708f37cf8ad28299da4fbc85e9a333a47d66bdf73c29"
       }
     },
     {
@@ -504,7 +504,7 @@
       "short_sha": "cfa33f36",
       "score": 50,
       "grade": "MODERATE",
-      "files_scanned": 1136,
+      "files_scanned": 1115,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -541,10 +541,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 222,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/banks-server/src/banks_server.rs#L222",
-              "snippet": "last_valid_block_height,"
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2449,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli-output/src/cli_output.rs#L2449",
+              "snippet": ".last_valid_block_height"
             }
           ]
         },
@@ -596,9 +596,9 @@
         ]
       ],
       "source_check": {
-        "files": 1136,
+        "files": 1115,
         "manifests": 0,
-        "sha256": "22c019fb22522f6c37c530505615ad7533d7dda95079fa4b8707808d7fb0ab27"
+        "sha256": "08ec5c94fa0bc452aadc7897f6f006f936ca76d62b64e029ae1c7337dce08a02"
       }
     },
     {
@@ -613,7 +613,7 @@
       "short_sha": "6f54b247",
       "score": 50,
       "grade": "MODERATE",
-      "files_scanned": 1119,
+      "files_scanned": 1100,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -702,9 +702,9 @@
         ]
       ],
       "source_check": {
-        "files": 1119,
+        "files": 1100,
         "manifests": 0,
-        "sha256": "b4617ebef6de6c32c69a2960590bb8062079b16eb0549392d5538ee51450a188"
+        "sha256": "15f0aed085eb73f90f7bd2abeff27bfea7b7ff1dc996fc96fa1ee3138bf94d86"
       }
     },
     {
@@ -719,7 +719,7 @@
       "short_sha": "b9b952e8",
       "score": 50,
       "grade": "MODERATE",
-      "files_scanned": 1128,
+      "files_scanned": 1107,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -756,10 +756,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 218,
-              "url": "https://github.com/firedancer-io/agave/blob/b9b952e8cff664772328ca22ba00a6b5d4c71316/banks-server/src/banks_server.rs#L218",
-              "snippet": "last_valid_block_height,"
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2319,
+              "url": "https://github.com/firedancer-io/agave/blob/b9b952e8cff664772328ca22ba00a6b5d4c71316/cli-output/src/cli_output.rs#L2319",
+              "snippet": ".last_valid_block_height"
             }
           ]
         },
@@ -808,9 +808,9 @@
         ]
       ],
       "source_check": {
-        "files": 1128,
+        "files": 1107,
         "manifests": 0,
-        "sha256": "e71f547813726849a65a92243b91c8a6fd00162d649c49e8b0613ab7e8ed2567"
+        "sha256": "6c02fcd7ea800933d163b090efd9f832f73f41e69e8b0b3045033dd046eccfa4"
       }
     },
     {
@@ -825,7 +825,7 @@
       "short_sha": "76eab104",
       "score": 50,
       "grade": "MODERATE",
-      "files_scanned": 1193,
+      "files_scanned": 1172,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -862,10 +862,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "banks-server/src/banks_server.rs",
-              "line": 221,
-              "url": "https://github.com/harmonic/salsa/blob/76eab104b146e66a5683636e754c954338640fa2/banks-server/src/banks_server.rs#L221",
-              "snippet": "last_valid_block_height,"
+              "file": "cli-output/src/cli_output.rs",
+              "line": 2447,
+              "url": "https://github.com/harmonic/salsa/blob/76eab104b146e66a5683636e754c954338640fa2/cli-output/src/cli_output.rs#L2447",
+              "snippet": ".last_valid_block_height"
             }
           ]
         },
@@ -914,9 +914,9 @@
         ]
       ],
       "source_check": {
-        "files": 1193,
+        "files": 1172,
         "manifests": 0,
-        "sha256": "68d1a99833f2e0150aa6d6b9744326f5cbf2b158d2886818cd11d0eaeeba7758"
+        "sha256": "78623e7ea1143505387f78117a5790163ec2a0102e4507efb46d08d9657fe614"
       }
     },
     {
@@ -2306,8 +2306,8 @@
       "stars": 1102,
       "language": "TypeScript",
       "default_branch": "develop",
-      "head_sha": "96ecbd11a417d55ea10fd4d67371a23cdab96064",
-      "short_sha": "96ecbd11",
+      "head_sha": "828b63b74b527e2d4bc3b95359fdeb946f8ffc06",
+      "short_sha": "828b63b7",
       "score": 40,
       "grade": "LIMITED",
       "files_scanned": 65,
@@ -2321,13 +2321,13 @@
             {
               "file": "networks/solana/network-solana/src/runtime/connect.ts",
               "line": 64,
-              "url": "https://github.com/trezor/trezor-suite/blob/96ecbd11a417d55ea10fd4d67371a23cdab96064/networks/solana/network-solana/src/runtime/connect.ts#L64",
+              "url": "https://github.com/trezor/trezor-suite/blob/828b63b74b527e2d4bc3b95359fdeb946f8ffc06/networks/solana/network-solana/src/runtime/connect.ts#L64",
               "snippet": "getSetComputeUnitLimitInstruction({"
             },
             {
               "file": "networks/solana/network-solana/src/runtime/connect.ts",
               "line": 67,
-              "url": "https://github.com/trezor/trezor-suite/blob/96ecbd11a417d55ea10fd4d67371a23cdab96064/networks/solana/network-solana/src/runtime/connect.ts#L67",
+              "url": "https://github.com/trezor/trezor-suite/blob/828b63b74b527e2d4bc3b95359fdeb946f8ffc06/networks/solana/network-solana/src/runtime/connect.ts#L67",
               "snippet": "getSetComputeUnitPriceInstruction({"
             }
           ]
@@ -2341,7 +2341,7 @@
             {
               "file": "networks/solana/network-solana/src/runtime/fees.ts",
               "line": 144,
-              "url": "https://github.com/trezor/trezor-suite/blob/96ecbd11a417d55ea10fd4d67371a23cdab96064/networks/solana/network-solana/src/runtime/fees.ts#L144",
+              "url": "https://github.com/trezor/trezor-suite/blob/828b63b74b527e2d4bc3b95359fdeb946f8ffc06/networks/solana/network-solana/src/runtime/fees.ts#L144",
               "snippet": "if (simulated.value.err != null || simulated.value.unitsConsumed == null) {"
             }
           ]
@@ -2355,7 +2355,7 @@
             {
               "file": "networks/solana/network-solana-suite-common/src/send/signSolanaTransaction.ts",
               "line": 52,
-              "url": "https://github.com/trezor/trezor-suite/blob/96ecbd11a417d55ea10fd4d67371a23cdab96064/networks/solana/network-solana-suite-common/src/send/signSolanaTransaction.ts#L52",
+              "url": "https://github.com/trezor/trezor-suite/blob/828b63b74b527e2d4bc3b95359fdeb946f8ffc06/networks/solana/network-solana-suite-common/src/send/signSolanaTransaction.ts#L52",
               "snippet": "const { blockHash, blockHeight: lastValidBlockHeight } = blockchainInfo.payload;"
             }
           ]
@@ -2791,100 +2791,6 @@
       }
     },
     {
-      "name": "Solders Python SDK",
-      "repo": "kevinheavey/solders",
-      "category": "Core SDKs & Frameworks",
-      "url": "https://github.com/kevinheavey/solders",
-      "stars": 454,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
-      "short_sha": "d16a99f1",
-      "score": 30,
-      "grade": "LIMITED",
-      "files_scanned": 74,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "crates/compute-budget/src/lib.rs",
-              "line": 26,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/compute-budget/src/lib.rs#L26",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(units).into()"
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "crates/rpc-common/src/lib.rs",
-              "line": 100,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/rpc-common/src/lib.rs#L100",
-              "snippet": "self.0.units_consumed"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "crates/rpc-responses-common/src/lib.rs",
-              "line": 314,
-              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/rpc-responses-common/src/lib.rs#L314",
-              "snippet": "last_valid_block_height,"
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "estimate"
-        ],
-        [
-          "expiry"
-        ],
-        [
-          "limit"
-        ],
-        [
-          "price"
-        ],
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 74,
-        "manifests": 0,
-        "sha256": "b5b15c10d3d16e595db9f58944928e03016a7762c77ff7e91d6c2ff855ecebab"
-      }
-    },
-    {
       "name": "OKX Solana Wallet SDK",
       "repo": "okx/js-wallet-sdk",
       "category": "Wallets, Infra & Core Baseline",
@@ -3162,98 +3068,6 @@
         "files": 92,
         "manifests": 0,
         "sha256": "a40c2d4aac6e78fc6358f7a3cb947bac6f5e3bd760755e44747d437bfbc0d03b"
-      }
-    },
-    {
-      "name": "Surfpool",
-      "repo": "solana-foundation/surfpool",
-      "category": "Core SDKs & Frameworks",
-      "url": "https://github.com/solana-foundation/surfpool",
-      "stars": 631,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "f7e15372746640541dae078feb9ebfd1a7fabec3",
-      "short_sha": "f7e15372",
-      "score": 30,
-      "grade": "LIMITED",
-      "files_scanned": 109,
-      "checks": {
-        "fee_efficiency": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a fee or compute limit setting without its counterpart.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": [
-            {
-              "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
-              "line": 489,
-              "url": "https://github.com/solana-foundation/surfpool/blob/f7e15372746640541dae078feb9ebfd1a7fabec3/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
-              "snippet": "let mut all = vec![ComputeBudgetInstruction::set_compute_unit_limit("
-            }
-          ]
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "crates/core/src/surfnet/locker.rs",
-              "line": 3461,
-              "url": "https://github.com/solana-foundation/surfpool/blob/f7e15372746640541dae078feb9ebfd1a7fabec3/crates/core/src/surfnet/locker.rs#L3461",
-              "snippet": "svm_reader.estimate_compute_units(transaction)"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "crates/core/src/rpc/full.rs",
-              "line": 2052,
-              "url": "https://github.com/solana-foundation/surfpool/blob/f7e15372746640541dae078feb9ebfd1a7fabec3/crates/core/src/rpc/full.rs#L2052",
-              "snippet": "last_valid_block_height,"
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "estimate"
-        ],
-        [
-          "expiry"
-        ],
-        [
-          "limit",
-          "send"
-        ],
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 109,
-        "manifests": 0,
-        "sha256": "4a236ffca1426f0b2b4a0316152104250e1d4f133d953131aa6eca9b8479eacf"
       }
     },
     {
@@ -4642,6 +4456,88 @@
       }
     },
     {
+      "name": "Surfpool",
+      "repo": "solana-foundation/surfpool",
+      "category": "Core SDKs & Frameworks",
+      "url": "https://github.com/solana-foundation/surfpool",
+      "stars": 631,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "f7e15372746640541dae078feb9ebfd1a7fabec3",
+      "short_sha": "f7e15372",
+      "score": 20,
+      "grade": "LIMITED",
+      "files_scanned": 98,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
+              "line": 489,
+              "url": "https://github.com/solana-foundation/surfpool/blob/f7e15372746640541dae078feb9ebfd1a7fabec3/crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs#L489",
+              "snippet": "let mut all = vec![ComputeBudgetInstruction::set_compute_unit_limit("
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": [
+            {
+              "file": "crates/core/src/surfnet/locker.rs",
+              "line": 3461,
+              "url": "https://github.com/solana-foundation/surfpool/blob/f7e15372746640541dae078feb9ebfd1a7fabec3/crates/core/src/surfnet/locker.rs#L3461",
+              "snippet": "svm_reader.estimate_compute_units(transaction)"
+            }
+          ]
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "estimate"
+        ],
+        [
+          "limit",
+          "send"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 98,
+        "manifests": 0,
+        "sha256": "b3ce004621f78586be32c0892782806b041f7b4b188639ae3432af5f289d41e3"
+      }
+    },
+    {
       "name": "Compute Budget Program Clients",
       "repo": "solana-program/compute-budget",
       "category": "Core SDKs & Frameworks",
@@ -5117,144 +5013,6 @@
       }
     },
     {
-      "name": "Firedancer Validator",
-      "repo": "firedancer-io/firedancer",
-      "category": "Validators & Runtime",
-      "url": "https://github.com/firedancer-io/firedancer",
-      "stars": 1584,
-      "language": "C",
-      "default_branch": "main",
-      "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
-      "short_sha": "50dbd2ea",
-      "score": 10,
-      "grade": "LIMITED",
-      "files_scanned": 1447,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "src/discof/rpc/fd_rpc_tile.c",
-              "line": 2963,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/discof/rpc/fd_rpc_tile.c#L2963",
-              "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "expiry",
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 1447,
-        "manifests": 0,
-        "sha256": "412d10ccedf85f94a099b97103362c5d421ad040fa37993c73a8a5f1da274ca3"
-      }
-    },
-    {
-      "name": "Harmonic Firedancer",
-      "repo": "harmonic/samba",
-      "category": "Validators & Runtime",
-      "url": "https://github.com/harmonic/samba",
-      "stars": 9,
-      "language": "C",
-      "default_branch": "v26.11-harmonic",
-      "head_sha": "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
-      "short_sha": "8c49d3d0",
-      "score": 10,
-      "grade": "LIMITED",
-      "files_scanned": 1416,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "src/discof/rpc/fd_rpc_tile.c",
-              "line": 2919,
-              "url": "https://github.com/harmonic/samba/blob/8c49d3d0e6a383f83d70adaddf593c848e56ef43/src/discof/rpc/fd_rpc_tile.c#L2919",
-              "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "expiry",
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 1416,
-        "manifests": 0,
-        "sha256": "727515053ef8cf3612082eb27548b5327e9f9d9cf8963fe3675e5efd4f9f9ce7"
-      }
-    },
-    {
       "name": "Helius LaserStream SDK",
       "repo": "helius-labs/laserstream-sdk",
       "category": "Wallets, Infra & Core Baseline",
@@ -5388,75 +5146,6 @@
         "files": 313,
         "manifests": 0,
         "sha256": "396983be7cf018dd8f3b5eea93a7add6e0f25666921ca1b1fc6e4c661a5ea6e0"
-      }
-    },
-    {
-      "name": "FireBAM",
-      "repo": "jito-foundation/firebam",
-      "category": "Validators & Runtime",
-      "url": "https://github.com/jito-foundation/firebam",
-      "stars": 5,
-      "language": "C",
-      "default_branch": "main",
-      "head_sha": "d6879384ae6d08590fae0b92acf1565136a763f2",
-      "short_sha": "d6879384",
-      "score": 10,
-      "grade": "LIMITED",
-      "files_scanned": 1493,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Only one signal found for expiry tracking or transaction retries.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": [
-            {
-              "file": "src/discof/rpc/fd_rpc_tile.c",
-              "line": 2876,
-              "url": "https://github.com/jito-foundation/firebam/blob/d6879384ae6d08590fae0b92acf1565136a763f2/src/discof/rpc/fd_rpc_tile.c#L2876",
-              "snippet": "else if( FD_LIKELY( !strcmp( method, \"isBlockhashValid\" ) ) ) response = isBlockhashValid( ct..."
-            }
-          ]
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "expiry",
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 1493,
-        "manifests": 0,
-        "sha256": "eecad587a9b60a3cd4e7f7ead9b87ace3b11e9495ecb564906495ad09f7a0940"
       }
     },
     {
@@ -5667,6 +5356,80 @@
         "files": 387,
         "manifests": 0,
         "sha256": "5215aef15f0a990d1172d50c31fb82ffdc4c7975156a11e9fffcc02f09b79571"
+      }
+    },
+    {
+      "name": "Solders Python SDK",
+      "repo": "kevinheavey/solders",
+      "category": "Core SDKs & Frameworks",
+      "url": "https://github.com/kevinheavey/solders",
+      "stars": 454,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+      "short_sha": "d16a99f1",
+      "score": 10,
+      "grade": "LIMITED",
+      "files_scanned": 72,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "crates/compute-budget/src/lib.rs",
+              "line": 26,
+              "url": "https://github.com/kevinheavey/solders/blob/d16a99f1abc4c6be029825ac1a4e569d65d1a6b6/crates/compute-budget/src/lib.rs#L26",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(units).into()"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "limit"
+        ],
+        [
+          "price"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 72,
+        "manifests": 0,
+        "sha256": "ea3f24a1f6a6478728f11948e0316dd5b41f8eef02cc77f580b992403127e105"
       }
     },
     {
@@ -6960,6 +6723,177 @@
       }
     },
     {
+      "name": "Firedancer Validator",
+      "repo": "firedancer-io/firedancer",
+      "category": "Validators & Runtime",
+      "url": "https://github.com/firedancer-io/firedancer",
+      "stars": 1584,
+      "language": "C",
+      "default_branch": "main",
+      "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
+      "short_sha": "50dbd2ea",
+      "score": 0,
+      "grade": "UNOBSERVED",
+      "files_scanned": 1444,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 1444,
+        "manifests": 0,
+        "sha256": "036c6a931073244e8ffcf22db338ca8d8d4299739b8aa1a00e5fe1e45b0d3b9a"
+      }
+    },
+    {
+      "name": "Harmonic Firedancer",
+      "repo": "harmonic/samba",
+      "category": "Validators & Runtime",
+      "url": "https://github.com/harmonic/samba",
+      "stars": 9,
+      "language": "C",
+      "default_branch": "v26.11-harmonic",
+      "head_sha": "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
+      "short_sha": "8c49d3d0",
+      "score": 0,
+      "grade": "UNOBSERVED",
+      "files_scanned": 1413,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 1413,
+        "manifests": 0,
+        "sha256": "c5216bb1f5fc8cd2dd8b2deb9323037f24643d54920c33e99dee20ad75be3578"
+      }
+    },
+    {
+      "name": "FireBAM",
+      "repo": "jito-foundation/firebam",
+      "category": "Validators & Runtime",
+      "url": "https://github.com/jito-foundation/firebam",
+      "stars": 5,
+      "language": "C",
+      "default_branch": "main",
+      "head_sha": "d6879384ae6d08590fae0b92acf1565136a763f2",
+      "short_sha": "d6879384",
+      "score": 0,
+      "grade": "UNOBSERVED",
+      "files_scanned": 1490,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 1490,
+        "manifests": 0,
+        "sha256": "077f05c8fb21f8259b78a0f817a368ac871db94f346e2803d39a3ba475ce598e"
+      }
+    },
+    {
       "name": "Jito Geyser gRPC Plugin",
       "repo": "jito-foundation/geyser-grpc-plugin",
       "category": "Wallets, Infra & Core Baseline",
@@ -8071,8 +8005,8 @@
       "stars": 77,
       "language": "Rust",
       "default_branch": "master",
-      "head_sha": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489",
-      "short_sha": "8c9c1ecf",
+      "head_sha": "8b900148b5ddf53ae197e6373648b28304b2c6fd",
+      "short_sha": "8b900148",
       "score": 0,
       "grade": "UNOBSERVED",
       "files_scanned": 35,

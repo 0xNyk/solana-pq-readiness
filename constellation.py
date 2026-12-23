@@ -182,8 +182,22 @@ def candidates(hits):
         yield "routing", 10, [hits["fanout"]]
 
 
+# These folders answer RPC requests or define response types. They never send a transaction.
+# Keep this list equal to serverDir in verification/Source.lean.
+SERVER_CODE = (
+    "banks-server/",
+    "rpc/src/",
+    "src/discof/rpc/",
+    "crates/core/src/rpc/",
+    "crates/rpc-common/",
+    "crates/rpc-responses-common/",
+)
+
+
 def source_files(root):
     for rel, path in audit.walk_source_files(root):
+        if rel.startswith(SERVER_CODE):
+            continue
         if any(
             part.lower()
             in {"gen", "generated", "bindings", "snapshots", "spec", "specs"}
@@ -255,13 +269,12 @@ def scan_repo(row, checkouts, binary):
     repo = row["repo"]
     paths = audit.SOLANA_PATHS.get(repo)
     with tempfile.TemporaryDirectory(prefix="newcon-") as temp:
-        if checkouts is None:
+        # A folder-limited scan needs its own clone, even next to local checkouts.
+        if checkouts is None or paths:
             root = Path(temp)
             sha = audit.clone_snapshot(repo, row["default_branch"], root, paths)
         else:
             root = checkouts / repo
-            if paths:
-                raise ValueError(f"{repo} is scanned by folder. Run without --checkouts")
 
             def git(*args):
                 return subprocess.check_output(
