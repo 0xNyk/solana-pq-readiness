@@ -89,14 +89,9 @@ export default function SiteHeader({ page }: { page: Page }) {
           <span>Solana PQ</span>
         </a>
         <nav className={styles.indexes} aria-label="Readiness indexes">
-          <a
-            href="/"
-            aria-current={page === "pq" ? "page" : undefined}
-            aria-label={"Post-quantum " + pq.avg_score}
-          >
+          <a href="/" aria-current={page === "pq" ? "page" : undefined}>
             <span>Post-quantum</span>
-            <span className={styles.short}>PQ</span>
-            <b>{pq.avg_score}</b>
+            <span className={styles.short}>PQ</span> <b>{pq.avg_score}</b>
           </a>
           <a
             href="/constellation/"

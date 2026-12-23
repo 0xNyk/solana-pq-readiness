@@ -44,7 +44,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const selected = rows[index];
   const value =
     labels[states[index]] + (overall ? " · " + selected.score + "/100" : "");
-  const description = selected.name + " · " + value;
+  const description = selected.name + " " + value;
   const last = rows.length - 1;
   const step = (direction: number) =>
     setIndex((i) => Math.max(0, Math.min(last, i + direction)));
@@ -177,7 +177,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
           <a
             href={reportPath(selected.repo) + (isCon ? "#constellation" : "")}
             data-state={states[index]}
-            aria-label={"View report for " + description}
+            aria-label={description + ", view report"}
             aria-live="polite"
             aria-atomic="true"
           >

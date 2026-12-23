@@ -1,6 +1,6 @@
 # Solana Post-Quantum Readiness Index
 
-[Open the index](https://pq.vardek.xyz/) · [Browser workbench](https://pq.vardek.xyz/demo/) · [Full audit results](AUDIT_SUMMARY.md)
+[Open the index](https://solpq.xyz/) · [Browser workbench](https://solpq.xyz/demo/) · [Full audit results](AUDIT_SUMMARY.md)
 
 The index scores Solana repositories against the Edgenet `5.0.0-alpha.2` baseline. Search by project, category or language, open a row for commit-pinned evidence, or export the filtered results as CSV.
 
@@ -16,7 +16,7 @@ A pass earns 20 points, a partial earns 10, and a failure earns 0. Source covera
 
 ## Constellation readiness
 
-The [Constellation index](https://pq.vardek.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://solpq.xyz/constellation/) scores 77 of these repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The [Constellation index](https://pq.vardek.xyz/constellation/) scores 77 of the
 
 The scanner looks for matching source patterns in the same brace-delimited block or at the top level of one file. It can miss delegated behavior or match operations on different transactions. A zero means the scanner found no matching evidence. Programs that rely on a wallet for submission may score zero. This rubric measures source coverage, without testing actual delivery, ordering or network support.
 
-Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://pq.vardek.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
+Run `python3 constellation.py` to scan every configured branch in the PQ snapshot. To reuse clean Git checkouts stored as `<root>/<owner>/<repo>`, run `python3 constellation.py --checkouts <root>`. A failed run preserves the previous snapshot. The [JSON export](https://solpq.xyz/constellation.json) records the scan time, scanner hash, commit revisions and evidence. Each repository report shows the two snapshots independently.
 
 ## Local development
 
@@ -102,6 +102,6 @@ The TypeScript modules in [lib/sdk/](lib/sdk/) come from the original demo sourc
 
 ## Search and analytics
 
-Each repository has a shareable HTML report at `/repositories/<owner>/<name>/` using the lowercase GitHub path. The build generates the sitemap, robots file, structured data and social cards from the same snapshot. To host a fork, set `NEXT_PUBLIC_SITE_URL` to its public origin before building. The default is `https://pq.vardek.xyz`. This variable is visible to browsers. Never put credentials in it.
+Each repository has a shareable HTML report at `/repositories/<owner>/<name>/` using the lowercase GitHub path. The build generates the sitemap, robots file, structured data and social cards from the same snapshot. To host a fork, set `NEXT_PUBLIC_SITE_URL` to its public origin before building. The default is `https://solpq.xyz`. This variable is visible to browsers. Never put credentials in it.
 
-The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on both indexes and the repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.
+The official site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for page views on both indexes and the repository reports. It sends the canonical page URL without query parameters or fragments. The app records no custom events, search terms or simulator inputs. `pq.vardek.xyz`, the first address, serves the same pages, names `solpq.xyz` as the canonical address and counts views the same way. The wallet demo, local builds served on localhost, other hosts and visitors with Do Not Track or Global Privacy Control enabled do not load the analytics script. No analytics keys or project IDs are needed.

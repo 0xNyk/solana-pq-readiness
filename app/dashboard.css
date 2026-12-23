@@ -3477,7 +3477,7 @@ input.sim-num {
 
 .ratum-rubric a {
   color: #ccc;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .ratum-rubric a:hover {
@@ -3615,6 +3615,11 @@ input.sim-num {
 .code-matrix small {
   display: block;
   margin-top: 4px;
+}
+.code-matrix td small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .code-matrix-none {
   color: var(--muted);

@@ -113,7 +113,7 @@ function formatDefaultSignInText(
   input: SolanaSignInPQInput,
   address: string,
 ): string {
-  const domain = input.domain ?? "pq.vardek.xyz";
+  const domain = input.domain ?? "solpq.xyz";
   const lines: string[] = [
     `${domain} wants you to sign in with your Solana account:`,
     address,
