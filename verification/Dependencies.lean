@@ -1,5 +1,8 @@
 import Lean.Data.Json
 
+-- A misspelled name must be an error, not a new variable.
+set_option autoImplicit false
+
 namespace SolanaPQ
 
 private def hasPqName (name : String) : Bool :=

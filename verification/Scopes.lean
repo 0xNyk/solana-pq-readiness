@@ -1,5 +1,8 @@
 import Std
 
+-- A misspelled name must be an error, not a new variable.
+set_option autoImplicit false
+
 namespace SolPQ
 
 /-- The token stream used by the Constellation matcher. Comments, string literals,

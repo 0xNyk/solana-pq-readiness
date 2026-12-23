@@ -195,7 +195,10 @@ export default function Receipts() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Lean 4</span>
             <strong className="replay-kpi-val is-mint">11 / 0</strong>
-            <small>Theorems proved, sorry count in the bench repo</small>
+            <small>
+              Theorems / gaps in their proofs. They cover sizes and limits, not
+              the tested software
+            </small>
           </div>
         </div>
         <TableScroll>
@@ -401,7 +404,10 @@ export default function Receipts() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Lean 4</span>
             <strong className="replay-kpi-val is-mint">16 / 0</strong>
-            <small>Theorems proved, sorry count in the bench repo</small>
+            <small>
+              Theorems / gaps in their proofs. They cover a small model of
+              Falcon&apos;s number checks, not the tested software
+            </small>
           </div>
         </div>
         <TableScroll>
@@ -554,7 +560,10 @@ export default function Receipts() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Lean 4</span>
             <strong className="replay-kpi-val is-mint">32 / 0</strong>
-            <small>Theorems proved, sorry count in the bench repo</small>
+            <small>
+              Theorems / gaps in their proofs. They cover sizes and limits, not
+              the tested software
+            </small>
           </div>
         </div>
         <TableScroll>
