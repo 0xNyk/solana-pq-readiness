@@ -1,3 +1,5 @@
+import base64
+import base64
 import json
 import unittest
 from copy import deepcopy
@@ -60,10 +62,19 @@ class ParserScoreTests(unittest.TestCase):
             for v, result in versions
             for tx in fixtures
         ]
-        with patch.object(runtime, "PACKAGES", {"example/client": "example"}):
+        suite = deepcopy(runtime.SUITE)
+        suite["builds"] = {"example": [v for v, _ in versions]}
+        with (
+            patch.object(runtime, "PACKAGES", {"example/client": "example"}),
+            patch.object(runtime, "SUITE", suite),
+        ):
             evidence = runtime.collect(self.results, self.wires)["example/client"]
             self.assertEqual(evidence["version"], "1.10.0")
             self.assertEqual(evidence["unreadable"], len(fixtures))
+            self.assertEqual(
+                evidence["experimental"],
+                [{"version": "2.0.0-experimental", "passed": len(fixtures)}],
+            )
             for outcome in ("read only", "different bytes", "blind signing", "ok"):
                 self.results["tests"][len(fixtures)]["result"] = outcome
                 measurements = runtime.collect(self.results, self.wires)
@@ -144,6 +155,10 @@ class ParserScoreTests(unittest.TestCase):
         row = next(r for r in rows if r["repo"] == "solflare-wallet/solflare-sdk")
         for passed, status, score in [(4, "PASSED", 100), (3, "PARTIAL", 70)]:
             probe = dict(row["runtime_evidence"], passed=passed, unreadable=0)
+            probe["outcomes"] = [
+                {**outcome, "result": "ok" if i < passed else "read only"}
+                for i, outcome in enumerate(probe["outcomes"])
+            ]
             with patch.object(
                 runtime, "measurements", return_value={row["repo"]: probe}
             ):
@@ -160,6 +175,86 @@ class ParserScoreTests(unittest.TestCase):
         fixture["bytes"] += 1
         with self.assertRaisesRegex(ValueError, "Invalid V2 fixture metadata"):
             runtime.collect(self.results, wires)
+
+    def test_fixture_bytes_must_match_the_pinned_suite(self):
+        wires = deepcopy(self.wires)
+        fixture = next(w for w in wires if w["format"] == "v2")
+        raw = bytearray(base64.b64decode(fixture["wire"]))
+        raw[-1] ^= 1
+        fixture["wire"] = base64.b64encode(raw).decode()
+        with self.assertRaisesRegex(ValueError, "fixture bytes"):
+            runtime.collect(self.results, wires)
+
+    def test_missing_build_from_runtime_results_fails_closed(self):
+        results = deepcopy(self.results)
+        results["tests"] = [
+            row
+            for row in results["tests"]
+            if not (row["sdk"] == "@solana/kit" and row["version"] == "8.7.0")
+        ]
+        with self.assertRaisesRegex(ValueError, "missing or unexpected build"):
+            runtime.collect(results, self.wires)
+
+    def test_wallet_decode_only_result_cannot_earn_a_round_trip_pass(self):
+        results = deepcopy(self.results)
+        rows = [
+            row for row in results["wallets"] if row["sdk"] == "@solflare-wallet/sdk"
+        ]
+        for row in rows:
+            if row["subject"].startswith("v2 "):
+                row["result"] = "read"
+        evidence = runtime.collect(results, self.wires)["solflare-wallet/solflare-sdk"]
+        self.assertEqual(evidence["passed"], 0)
+        self.assertEqual(evidence["unreadable"], 0)
+        with patch.object(
+            runtime,
+            "measurements",
+            return_value={"solflare-wallet/solflare-sdk": evidence},
+        ):
+            self.assertEqual(
+                runtime.score_fields(
+                    "solflare-wallet/solflare-sdk",
+                    {name: {"points": 20} for name in range(5)},
+                )["runtime_status"],
+                "PARTIAL",
+            )
+
+    def test_passing_result_with_error_is_rejected(self):
+        results = deepcopy(self.results)
+        row = next(
+            row
+            for row in results["tests"]
+            if row["sdk"] == "gill"
+            and row["version"] == "0.14.0"
+            and row["transaction"]
+            in {w["transaction"] for w in self.wires if w["format"] == "v2"}
+        )
+        row["result"] = "ok"
+        row["error"] = "decoder warning"
+        with self.assertRaisesRegex(ValueError, "passing outcome has an error"):
+            runtime.collect(results, self.wires)
+
+    def test_wrong_decoder_version_is_rejected_even_if_consistent(self):
+        for row in self.results["wallets"]:
+            if row["sdk"] == "@solflare-wallet/sdk":
+                row["check"] = "reads signed transaction (web3.js 0.0.0)"
+        with self.assertRaisesRegex(ValueError, "wallet lockfile"):
+            runtime.collect(self.results, self.wires)
+
+    def test_lean_recounts_the_individual_outcomes(self):
+        rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
+        row = next(r for r in rows if r["repo"] == "anza-xyz/kit")
+        evidence = row["runtime_evidence"]
+        evidence["outcomes"][0]["result"] = "ok"
+        # Simulate a Python tally bug while keeping the published totals unchanged.
+        with patch.object(
+            runtime, "measurements", return_value={row["repo"]: evidence}
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
+                check.verify_snapshot(
+                    "scoreboard",
+                    {"repos": [row], "total_repos": 1, "avg_score": row["score"]},
+                )
 
     def test_missing_timezone_fails_closed(self):
         results = deepcopy(self.results)

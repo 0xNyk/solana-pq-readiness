@@ -8,6 +8,7 @@ Needs Node, uv, Cargo, Go, .NET 11, Gradle and a C compiler. Versions come from 
 import argparse
 import json
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -143,6 +144,15 @@ def main():
     check_boundaries(boundaries)
     profile = HERE / "boundaries.json"
     path = HERE / "results.json"
+    if not args.boundaries:
+        # Validate before either saved report can be replaced.
+        sys.path.insert(0, str(HERE.parent))
+        from verification.runtime import collect
+
+        stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        collect(
+            {"tested_at": stamp, **out}, json.loads((HERE / "wires.json").read_text())
+        )
     if args.check or args.boundaries:
         if json.loads(profile.read_text())["tests"] != boundaries:
             raise SystemExit("12 KiB probes differ from boundaries.json")
@@ -154,7 +164,6 @@ def main():
             raise SystemExit("results differ from results.json")
         print(f"verified {sum(map(len, out.values()))} results")
         return
-    stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
     profile.write_text(
         json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
     )

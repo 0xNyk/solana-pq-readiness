@@ -1,0 +1,40 @@
+{
+  "fixtures": {
+    "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca",
+    "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8",
+    "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c",
+    "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4"
+  },
+  "builds": {
+    "@solana/web3.js": [
+      "1.99.0",
+      "3.2.1",
+      "4.0.0-experimental-20261218223435"
+    ],
+    "@solana/kit": [
+      "8.7.0",
+      "8.7.0-experimental-20261222145545"
+    ],
+    "gill": [
+      "0.14.0"
+    ],
+    "@metaplex-foundation/umi-bundle-defaults": [
+      "1.6.0"
+    ],
+    "solana-transaction": [
+      "6.0.0"
+    ],
+    "solders": [
+      "0.29.0"
+    ],
+    "Firedancer": [
+      "26.12.1"
+    ],
+    "Ledger Solana app": [
+      "1.18.1"
+    ],
+    "@solflare-wallet/sdk": [
+      "1.4.3"
+    ]
+  }
+}

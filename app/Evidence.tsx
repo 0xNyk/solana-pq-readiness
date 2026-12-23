@@ -103,30 +103,57 @@ export function Evidence({
               " · Overall score capped at 40"}
           </p>
           {repo.runtime_evidence ? (
-            <p>
-              {["Firedancer", "Ledger Solana app"].includes(
-                repo.runtime_evidence.package,
-              ) && <>This test used a parser built from pinned source. </>}
-              On {repo.runtime_evidence.tested_at.slice(0, 10)},{" "}
-              {repo.runtime_evidence.package} ({repo.runtime_evidence.version})
-              passed {repo.runtime_evidence.passed} of{" "}
-              {repo.runtime_evidence.fixtures} valid V2 fixtures.{" "}
-              {repo.runtime_evidence.decoder && (
-                <>
-                  The SDK used its installed {repo.runtime_evidence.decoder}{" "}
-                  decoder.{" "}
-                </>
-              )}
-              <a
-                href={
-                  repo.runtime_evidence.decoder
-                    ? "/transactions/#code-matrix"
-                    : "/transactions/#sdk-tests"
-                }
-              >
-                See compatibility tests
-              </a>
-            </p>
+            <>
+              <p>
+                {["Firedancer", "Ledger Solana app"].includes(
+                  repo.runtime_evidence.package,
+                ) && <>This test used a parser built from pinned source. </>}
+                On {repo.runtime_evidence.tested_at.slice(0, 10)},{" "}
+                {repo.runtime_evidence.package} ({repo.runtime_evidence.version}
+                ) passed {repo.runtime_evidence.passed} of{" "}
+                {repo.runtime_evidence.fixtures} valid V2 fixtures.{" "}
+                {repo.runtime_evidence.decoder && (
+                  <>
+                    The SDK used its installed {repo.runtime_evidence.decoder}{" "}
+                    decoder.{" "}
+                  </>
+                )}
+                <a
+                  href={
+                    repo.runtime_evidence.decoder
+                      ? "/transactions/#code-matrix"
+                      : "/transactions/#sdk-tests"
+                  }
+                >
+                  See compatibility tests
+                </a>
+              </p>
+              {repo.runtime_evidence.experimental?.map((build) => (
+                <p key={build.version} style={{ overflowWrap: "anywhere" }}>
+                  Experimental {build.version} passed {build.passed} of{" "}
+                  {repo.runtime_evidence?.fixtures} fixtures. Only the stable
+                  release counts toward this score.
+                </p>
+              ))}
+              <details>
+                <summary>V2 results by transaction size</summary>
+                <ul>
+                  {repo.runtime_evidence.outcomes.map((item) => (
+                    <li key={item.transaction}>
+                      {item.bytes.toLocaleString("en-US")} B ·{" "}
+                      {item.result === "ok" ? "passed" : item.result}
+                      {" · "}
+                      <code title={item.transaction}>
+                        {item.transaction.slice(0, 12)}
+                      </code>
+                    </li>
+                  ))}
+                </ul>
+                <a href="https://github.com/0xNyk/solana-pq-readiness/blob/main/compat/wires.json">
+                  View original transaction bytes
+                </a>
+              </details>
+            </>
           ) : (
             <p>
               No comparable V2 parser test is recorded. Source checks alone can

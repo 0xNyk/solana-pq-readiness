@@ -76,7 +76,16 @@ def main():
         for name, sdk, version in (("firedancer", "Firedancer", "26.12.1"), ("ledger", "Ledger Solana app", "1.18.1")):
             given = [(i, data if name == "firedancer" else message_of(data, fault)) for i, (_, data, fault) in enumerate(items)]
             out = sh(work / name, input="".join(f"{i}\t{d.hex()}\n" for i, d in given if d is not None))
-            answers = {int(i): (verdict, error) for i, verdict, error in (line.split("\t") for line in out.splitlines())}
+            answers = {}
+            expected = {i for i, data in given if data is not None}
+            for line in out.splitlines():
+                index, verdict, error = line.split("\t")
+                i = int(index)
+                if i in answers or verdict not in {"accepted", "blind", "refused"}:
+                    raise ValueError(f"{sdk}: invalid parser response for input {i}")
+                answers[i] = (verdict, error)
+            if set(answers) != expected:
+                raise ValueError(f"{sdk}: incomplete or unexpected parser responses")
             for i, (row, _, _) in enumerate(items):
                 verdict, error = answers.get(i, ("not applicable", ""))
                 if "transaction" in row: result = {"result": {"accepted": "ok", "blind": "blind signing"}.get(verdict, "cannot read")}

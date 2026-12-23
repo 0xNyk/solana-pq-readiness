@@ -2,6 +2,14 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
+import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import * as web3V1 from "web3js-v1";
+import * as web3Latest from "web3js-latest";
+import * as web3Experimental from "web3js-experimental";
+import * as kitRelease from "kit";
+import * as kitExperimental from "kit-experimental";
+import * as gill from "gill";
+
 const require = createRequire(import.meta.url);
 const wires = JSON.parse(
   readFileSync(new URL("../wires.json", import.meta.url)),
@@ -11,51 +19,56 @@ const installed = (name) =>
     readFileSync(new URL(`node_modules/${name}/package.json`, import.meta.url)),
   );
 
-const web3 = async (name) => {
-  const m = await import(name);
+const web3 = (m) => {
   const type = (bytes) =>
     bytes[0] === 130 && m.TransactionV2
       ? { read: (b) => m.TransactionV2.from(b) }
       : { read: (b) => m.VersionedTransaction.deserialize(b) };
-  return { read: (b) => type(b).read(b), write: (tx) => tx.serialize() };
-};
-const kit = async (name) => {
-  const m = await import(name);
   return {
+    isV2: (tx) => !!m.TransactionV2 && tx instanceof m.TransactionV2,
+    read: (b) => type(b).read(b),
+    write: (tx) => tx.serialize(),
+  };
+};
+const kit = (m) => {
+  return {
+    isV2: (tx) =>
+      m.getCompiledTransactionMessageDecoder().decode(tx.messageBytes)
+        .version === 2,
     read: (b) => m.getTransactionDecoder().decode(b),
     write: (tx) => m.getTransactionEncoder().encode(tx),
   };
 };
-const umi = async () => {
-  const { createUmi } =
-    await import("@metaplex-foundation/umi-bundle-defaults");
+const umi = () => {
   // Umi requires an endpoint. This probe never connects to it.
   const { transactions } = createUmi("https://api.mainnet-beta.solana.com");
   return {
+    isV2: (tx) => tx.message.version === 2,
     read: (b) => transactions.deserialize(b),
     write: (tx) => transactions.serialize(tx),
   };
 };
 
 const sdks = [
-  ["web3js-v1", web3],
-  ["web3js-latest", web3],
-  ["web3js-experimental", web3],
-  ["kit", kit],
-  ["kit-experimental", kit],
-  ["gill", kit],
-  ["@metaplex-foundation/umi-bundle-defaults", umi],
+  ["web3js-v1", web3(web3V1)],
+  ["web3js-latest", web3(web3Latest)],
+  ["web3js-experimental", web3(web3Experimental)],
+  ["kit", kit(kitRelease)],
+  ["kit-experimental", kit(kitExperimental)],
+  ["gill", kit(gill)],
+  ["@metaplex-foundation/umi-bundle-defaults", umi()],
 ];
 const message = (error) => String(error?.message ?? error).split("\n")[0];
-for (const [alias, load] of sdks) {
+for (const [alias, { read, write, isV2 }] of sdks) {
   const { name, version } = installed(alias);
-  const { read, write } = await load(alias);
-  for (const { transaction, wire } of wires) {
+  for (const { transaction, wire, format } of wires) {
     const bytes = new Uint8Array(Buffer.from(wire, "base64"));
     const row = { sdk: name, version, transaction, result: "ok", error: "" };
     let decoded;
     try {
-      decoded = await read(bytes);
+      decoded = await read(bytes.slice());
+      if (format === "v2" && !isV2(decoded))
+        throw new Error("Not decoded as V2");
       try {
         const out = Buffer.from(await write(decoded));
         if (!out.equals(bytes)) row.result = "different bytes";

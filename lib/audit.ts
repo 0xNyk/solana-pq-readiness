@@ -67,6 +67,8 @@ export type Repository = {
     package: string;
     versions: string[];
     fixtures: number;
+    outcomes: { transaction: string; bytes: number; result: string }[];
+    experimental?: { version: string; passed: number }[];
     decoder?: string;
     tested_at: string;
   };

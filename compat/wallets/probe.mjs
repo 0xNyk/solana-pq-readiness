@@ -2,6 +2,11 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
+import * as phantom from "@phantom/parsers";
+import { PublicKey, SystemProgram } from "@solana/web3.js";
+import * as token from "@solana/spl-token";
+import * as program from "@solana-program/token";
+
 const require = createRequire(import.meta.url);
 const installed = (name) =>
   JSON.parse(
@@ -22,7 +27,6 @@ const print = (sdk, check, subject, run) => {
   );
 };
 
-const phantom = await import("@phantom/parsers");
 for (const { format, bytes, wire } of wires) {
   const raw = Buffer.from(wire, "base64");
   const { parsed } = await phantom.parseToKmsTransaction(
@@ -58,26 +62,31 @@ for (const { format, bytes, wire } of wires.filter(
     `reads signed transaction (web3.js ${version})`,
     `${format} ${bytes} B`,
     () => {
-      own.VersionedTransaction.deserialize(raw);
-      return "read";
+      const tx = own.VersionedTransaction.deserialize(Buffer.from(raw));
+      if (format !== "v2") return "read";
+      if (tx.version !== 2) throw new Error("Not decoded as V2");
+      try {
+        return Buffer.from(tx.serialize()).equals(raw)
+          ? "exact"
+          : "different bytes";
+      } catch {
+        return "read only";
+      }
     },
   );
 }
 
-const { PublicKey, SystemProgram } = await import("@solana/web3.js");
 const [owner] = PublicKey.findProgramAddressSync(
   [Buffer.from("pq")],
   SystemProgram.programId,
 );
 const mint = PublicKey.default;
-const token = await import("@solana/spl-token");
 const same = token.getAssociatedTokenAddressSync(mint, owner, true).toBase58();
 print("@solana/spl-token", "off-curve owner", "default arguments", () =>
   token.getAssociatedTokenAddressSync(mint, owner).toBase58() === same
     ? "derives"
     : "different address",
 );
-const program = await import("@solana-program/token");
 const [address] = await program.findAssociatedTokenPda({
   owner: owner.toBase58(),
   mint: mint.toBase58(),

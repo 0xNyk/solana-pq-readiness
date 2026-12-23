@@ -259,6 +259,10 @@ def render(result):
             print(
                 f"{f['package']} {f['version']} · {f['passed']}/{f['fixtures']} · {f['tested_at']}"
             )
+            for item in f["outcomes"]:
+                print(f"  {item['bytes']:,} B · {item['result']} · {item['transaction'][:12]}")
+            for build in f.get("experimental", []):
+                print(f"Experimental {build['version']} · {build['passed']}/{f['fixtures']} · unscored")
             print(
                 "https://solpq.xyz/transactions/#"
                 + ("code-matrix" if f.get("decoder") else "sdk-tests")
