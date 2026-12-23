@@ -12,6 +12,7 @@ import {
   programs,
   programs_verified_at_utc,
   summary as exposureSummary,
+  sbpf_v3_only,
 } from "../public/mainnet-exposure.json";
 import cryptography from "../public/mainnet-cryptography.json";
 import { readFile } from "node:fs/promises";
@@ -388,8 +389,26 @@ test.describe("readiness dashboard", () => {
       .click();
     await expect(
       page.locator("#exposure-programs-table tbody tr:not([hidden])"),
-    ).toHaveCount(1);
-    expect(allCount).toBeGreaterThan(1);
+    ).toHaveCount(exposureSummary.eoa_on_curve_count);
+    expect(allCount).toBe(programs.length);
+  });
+
+  test("separates programs that must be rebuilt for sBPF v3", async ({
+    page,
+  }) => {
+    const older = programs.filter((p) => p.sbpf_version !== null && p.sbpf_version < 3);
+    const rebuild = older.filter((p) => p.classification !== "IMMUTABLE");
+    expect(rebuild).toHaveLength(exposureSummary.needs_v3_rebuild_count);
+    // Mainnet refuses older bytecode after this slot, so a later deploy would mean we misread a program.
+    for (const p of older)
+      expect(p.last_deployed_slot ?? 0).toBeLessThan(sbpf_v3_only.active_since_slot);
+    await page.goto("/ecosystem/");
+    await expect(
+      page.locator("#exposure-programs-table").getByText("Rebuild to upgrade"),
+    ).toHaveCount(rebuild.length);
+    await expect(page.locator("#mainnet-exposure")).toContainText(
+      "Since December 10, 2026",
+    );
   });
 
   test("shows wire sizes that match the TxV2 encoder", async ({ page }) => {

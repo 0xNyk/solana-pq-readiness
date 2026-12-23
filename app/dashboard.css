@@ -2486,6 +2486,7 @@ input.sim-num:focus {
 }
 
 .tag-mint,
+.tag-muted,
 .tag-gold {
   display: inline-flex;
   align-items: center;
@@ -2792,6 +2793,15 @@ input.sim-num:focus {
   .recovery-table {
     min-width: 720px;
   }
+}
+
+.exposure-table {
+  min-width: 1180px;
+}
+
+.tag-muted {
+  color: var(--muted);
+  border: 1px solid var(--control);
 }
 
 :focus-visible {
