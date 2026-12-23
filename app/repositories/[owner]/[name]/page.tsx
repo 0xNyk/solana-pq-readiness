@@ -27,7 +27,7 @@ async function report({ params }: Props) {
     (client
       ? " | Solana PQ and Constellation Readiness"
       : " | Solana Post-Quantum Readiness");
-  const description = `${repo.repo} scored ${repo.score}/100 for post-quantum readiness (${runtimeLabels[runtimeState(repo)]})${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
+  const description = `${repo.repo} scored ${repo.score}/${repo.max_score ?? 100} for post-quantum readiness (${runtimeLabels[runtimeState(repo)]})${client ? ` and ${client.score}/100 for Constellation` : ""}. See the evidence for each check at the scanned commit${client ? "s" : ""}.`;
   return { repo, client, path, title, description };
 }
 export async function generateMetadata(props: Props) {
@@ -88,12 +88,17 @@ export default async function Report(props: Props) {
           {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
         <h2 data-grade={repo.grade}>
-          {repo.score}/100 · {repo.grade.toLowerCase()} readiness
+          {repo.score}/{repo.max_score ?? 100} ·{" "}
+          {repo.no_reader
+            ? "source checks only"
+            : repo.grade.toLowerCase() + " readiness"}
         </h2>
         <p>
           Each source check contributes 14, 7 or 0 points. A pass can mean the
-          scanner found nothing to flag. The other 30 points require a complete
-          V2 test pass on the newest stable build tested.
+          scanner found nothing to flag.{" "}
+          {repo.no_reader
+            ? "This project has no transaction reader to test, so its maximum is 70 and it is not counted in the average."
+            : "The other 30 points require a complete V2 test pass on the newest stable build tested."}
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />

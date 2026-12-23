@@ -249,7 +249,7 @@ def render(result):
         print("Constellation · source evidence only")
     if result["kind"] == "snapshot":
         print(
-            f"Published {result['score']}/100 · {result['generated_at']} · {result['report_url']}"
+            f"Published {result['score']}/{result.get('max_score', 100)} · {result['generated_at']} · {result['report_url']}"
         )
     if result["kind"] == "snapshot" and result["index"] == "pq":
         print(
@@ -260,7 +260,9 @@ def render(result):
         if why := result.get("untested_reason"):
             print(f"Why V2 is unscored: {why}")
         if test := result.get("library_test"):
-            print(f"{test['uses']} {test['package']} {test['version']} read {test['passed']} of {test['fixtures']} V2 tests. Unscored.")
+            print(f"{test['uses']} {test['package']} {test['version']} read {test['passed']} of {test['fixtures']} V2 tests.")
+            if test["passed"] == 0:
+                print("Overall cap 40.")
         if result["runtime_status"] == "FAILED":
             print("No V2 fixtures read. Overall cap 40.")
         if f := result.get("runtime_evidence"):

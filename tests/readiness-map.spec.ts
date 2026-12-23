@@ -11,7 +11,7 @@ const maps = [
     label: "PQ readiness map",
     snapshot: pq,
     checks,
-    overall: ["BROAD", "MODERATE", "LIMITED", "MINIMAL"],
+    overall: ["BROAD", "MODERATE", "LIMITED", "MINIMAL", "SOURCE"],
     statuses: ["PASS", "PARTIAL", "FAIL"],
     link: (repo: string) => reportPath(repo),
   },

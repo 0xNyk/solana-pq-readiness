@@ -293,7 +293,7 @@ def collect_projects(results, wires):
 
 
 def collect_libraries(results, wires):
-    """Test the library behind each unscored project. This answers a question and never changes a score."""
+    """Test the library behind each unscored project. No V2 read caps the score like a failed reader. A pass earns nothing."""
     formats = {w["transaction"]: w["format"] for w in wires}
     builds = {}
     for row in results["carriers"]:
@@ -464,11 +464,15 @@ def score_fields(repo, checks, head=None):
     status = fields["runtime_status"]
     source_points = subtotal * 7 // 10
     runtime_points = 30 if status == "PASSED" else 0
-    score = (
-        min(40, source_points) if status == "FAILED" else source_points + runtime_points
-    )
+    # A project whose reader or library reads no V2 transaction cannot score above 40.
+    unread = status == "FAILED" or fields.get("library_test", {}).get("passed") == 0
+    score = min(40, source_points) if unread else source_points + runtime_points
+    # With no reader there is nothing to test, so these rows stay out of the grades and the average.
+    source_only = "no_reader" in fields
     grade = (
-        "BROAD"
+        "SOURCE"
+        if source_only
+        else "BROAD"
         if score >= 80
         else "MODERATE"
         if score >= 50
@@ -482,5 +486,6 @@ def score_fields(repo, checks, head=None):
         "source_points": source_points,
         "runtime_points": runtime_points,
         "score": score,
+        "max_score": 70 if source_only else 100,
         "grade": grade,
     }

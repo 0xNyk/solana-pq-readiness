@@ -119,7 +119,7 @@ test.describe("readiness dashboard", () => {
         .map((r) => r.score),
     );
     await expect(page.locator("#rows .score").first()).toContainText(
-      best + "/100",
+      new RegExp(best + "/(100|70)"),
     );
     await expect(page.locator("#rows button.row").first()).toBeVisible();
   });

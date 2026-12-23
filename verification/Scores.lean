@@ -62,28 +62,40 @@ def sourcePoints (source : Nat) := source * 7 / 10
 def runtimePoints (status : RuntimeStatus) : Nat :=
   if status == .passed then 30 else 0
 
-def publishedScore (status : RuntimeStatus) (source : Nat) : Nat :=
-  if status == .failed then min 40 (sourcePoints source)
+-- A project can depend on a library that reads no V2 transaction.
+def libraryUnread (fixtures passed : Nat) : Bool := fixtures ≥ 4 && passed == 0
+
+def publishedScore (status : RuntimeStatus) (library : Bool) (source : Nat) : Nat :=
+  if status == .failed || library then min 40 (sourcePoints source)
   else sourcePoints source + runtimePoints status
 
-theorem failed_read_ceiling (source : Nat) : publishedScore .failed source ≤ 40 := by
+theorem failed_read_ceiling (library : Bool) (source : Nat) :
+    publishedScore .failed library source ≤ 40 := by
   simp [publishedScore] <;> omega
 
-theorem without_runtime_pass (status : RuntimeStatus) (source : Nat)
-    (bound : source ≤ 100) (h : status ≠ .passed) : publishedScore status source ≤ 70 := by
-  cases status <;> simp [publishedScore, runtimePoints, sourcePoints] at * <;> omega
+theorem unread_library_ceiling (status : RuntimeStatus) (source : Nat) :
+    publishedScore status true source ≤ 40 := by
+  simp [publishedScore] <;> omega
 
-theorem perfect_requires_both (status : RuntimeStatus) (source : Nat)
+theorem without_runtime_pass (status : RuntimeStatus) (library : Bool) (source : Nat)
+    (bound : source ≤ 100) (h : status ≠ .passed) : publishedScore status library source ≤ 70 := by
+  cases status <;> cases library <;> simp [publishedScore, runtimePoints, sourcePoints] at * <;> omega
+
+theorem perfect_requires_both (status : RuntimeStatus) (library : Bool) (source : Nat)
     (bound : source ≤ 100) :
-    publishedScore status source = 100 ↔ status = .passed ∧ source = 100 := by
-  cases status <;> simp [publishedScore, runtimePoints, sourcePoints] <;> omega
+    publishedScore status library source = 100 ↔
+      status = .passed ∧ library = false ∧ source = 100 := by
+  cases status <;> cases library <;> simp [publishedScore, runtimePoints, sourcePoints] <;> omega
 
 inductive Grade where
-  | broad | moderate | limited | minimal | unobserved
+  | broad | moderate | limited | minimal | unobserved | source
   deriving DecidableEq
 
-def grade (constellation : Bool) (n : Nat) : Grade :=
-  if n ≥ 80 then .broad
+def maxScore (noReader : Bool) : Nat := if noReader then 70 else 100
+
+def grade (constellation noReader : Bool) (n : Nat) : Grade :=
+  if noReader then .source
+  else if n ≥ 80 then .broad
   else if n ≥ 50 then .moderate
   else if constellation then (if n = 0 then .unobserved else .limited)
   else if n ≥ 25 then .limited else .minimal

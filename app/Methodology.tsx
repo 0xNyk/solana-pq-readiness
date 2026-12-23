@@ -81,7 +81,10 @@ export default function Methodology({
             parsers must read the transaction. Ledger must parse the message
             without blind signing. Partial results and missing tests earn no
             runtime points. If the build reads none of the fixtures, the overall
-            score cannot exceed 40. Experimental builds earn no points. The
+            score cannot exceed 40. The same limit applies when a project relies
+            on a library that reads none. A project with no transaction reader
+            has nothing to test. We score it out of 70 and leave it out of the
+            average. Experimental builds earn no points. The
             tested release may differ from the scanned commit. Checks for
             missing dependencies may have no source line to cite. Readiness is
             broad at 80-100 points, moderate at 50-79, limited at 25-49 and

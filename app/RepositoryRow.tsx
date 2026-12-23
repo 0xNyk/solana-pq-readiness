@@ -19,6 +19,7 @@ const grades: Record<string, [string, string]> = {
   LIMITED: ["Limited", "orange"],
   UNOBSERVED: ["None", "muted"],
   MINIMAL: ["Minimal", "muted"],
+  SOURCE: ["Source checks only", "soft"],
 };
 // Only retain verified responses for the lifetime of this dashboard snapshot.
 const evidence = new WeakMap<Summary, Repository>();
@@ -33,6 +34,7 @@ function matchesRow(data: Repository, row: Summary) {
     data.category === row.category &&
     data.language === row.language &&
     data.score === row.score &&
+    (data.max_score ?? 100) === row.max_score &&
     data.source_score === row.source_score &&
     data.source_points === row.source_points &&
     data.runtime_points === row.runtime_points &&
@@ -192,12 +194,16 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span className="score">
               <em>
                 {row.score}
-                <span>/100</span>
+                <span>/{row.max_score}</span>
               </em>
               {grade}
             </span>
             <span className="bar track">
-              <i style={{ width: row.score + "%" }} />
+              <i
+                style={{
+                  width: (row.score / (row.max_score ?? 100)) * 100 + "%",
+                }}
+              />
             </span>
           </span>
           <span aria-hidden="true" className="chev" />

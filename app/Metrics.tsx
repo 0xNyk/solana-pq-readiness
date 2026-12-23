@@ -24,12 +24,15 @@ const metrics = [
       g.MODERATE +
       " moderate · " +
       (g.LIMITED + g.MINIMAL) +
-      " limited or minimal",
+      " limited or minimal · " +
+      g.SOURCE +
+      " source checks only",
     bars: {
       mint: (g.BROAD / total) * 100,
       gold: (g.MODERATE / total) * 100,
       orange: (g.LIMITED / total) * 100,
       muted: (g.MINIMAL / total) * 100,
+      soft: (g.SOURCE / total) * 100,
     },
     path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
   },
@@ -42,14 +45,15 @@ const metrics = [
       </>
     ),
     sub:
+      "Over the " +
+      (total - g.SOURCE) +
+      " with something to test: " +
       snapshot.runtime_counts.PASSED +
       " V2 passed · " +
       snapshot.runtime_counts.FAILED +
       " failed · " +
       library +
-      " library failed · " +
-      noReader +
-      " no reader" +
+      " library failed" +
       (untested ? " · " + untested + " not tested" : "") +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"

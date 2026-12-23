@@ -18,7 +18,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from verification.check import verify_snapshot
+from verification.check import average, verify_snapshot
 from verification.runtime import score_fields, verify_pins
 from verification.source import extractor, verify_sources
 
@@ -1455,7 +1455,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
     results.sort(key=lambda r: (-r["score"], -r["stars"], r["repo"].lower()))
 
     total = len(results)
-    avg_score = round(sum(r["score"] for r in results) / total, 1) if total else 0.0
+    avg_score = average(results) if total else 0.0
 
     check_keys = ["off_curve", "wire_limit", "crypto_assumptions", "txv2_config", "sdk_readiness"]
     check_stats = {}
@@ -1473,7 +1473,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
 
     grade_counts = {
         g: sum(1 for r in results if r["grade"] == g)
-        for g in ("BROAD", "MODERATE", "LIMITED", "MINIMAL")
+        for g in ("BROAD", "MODERATE", "LIMITED", "MINIMAL", "SOURCE")
     }
 
     runtime_counts = {
@@ -1504,8 +1504,8 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         f"- **Audit Date:** {audit_date} (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
-        f"- **Average Score:** {avg_score} / 100",
-        f"- **Readiness:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']})",
+        f"- **Average Score:** {avg_score} / 100 over {total - grade_counts['SOURCE']} repositories with something to test",
+        f"- **Readiness:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']}), SOURCE CHECKS ONLY ({grade_counts['SOURCE']})",
         "",
         "## Failure Rates Across the 5 Checks",
         "",
@@ -1529,7 +1529,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## V2 parser results",
         "",
-        "The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall.",
+        "The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall, and so does a project whose transaction library reads none. A repository with no transaction reader has nothing to test. It is scored out of 70 and left out of the average.",
         "",
         f"{runtime_counts['PASSED']} passed, {runtime_counts['PARTIAL']} partial, {runtime_counts['FAILED']} failed and {runtime_counts['UNTESTED']} without a comparable test.",
         "",
@@ -1543,7 +1543,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
     for r in results:
         c = r["checks"]
         lines.append(
-            f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}** | {r['grade']} | "
+            f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}/{r['max_score']}** | {r['grade']} | "
             f"{r['source_points']} | {r['runtime_points']} | {r['runtime_status']} | "
             f"{c['off_curve']['status']} | {c['wire_limit']['status']} | {c['crypto_assumptions']['status']} | "
             f"{c['txv2_config']['status']} | {c['sdk_readiness']['status']} |"

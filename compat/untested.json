@@ -16,17 +16,17 @@
     "library": {
       "package": "@solana/kit",
       "version": "8.6.0",
-      "uses": "It finds signatures with this version of Kit."
+      "uses": "Its x402 signer checks the transaction version with this release of Kit before it looks for the signature."
     }
   },
   "Ellipsis-Labs/phoenix-sdk": {
     "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
-    "reason": "An outside crate does the decoding.",
-    "label": "outside crate decodes",
+    "reason": "Its Rust SDK leaves decoding to an outside crate, which we did not test.",
+    "label": "Rust SDK not tested",
     "library": {
       "package": "@solana/web3.js",
       "version": "1.73.3",
-      "uses": "It asks RPC servers for transactions up to v1 only, through this version of web3.js."
+      "uses": "Its TypeScript SDK asks RPC servers for transactions up to v1 only, through this version of web3.js."
     }
   },
   "jito-foundation/geyser-grpc-plugin": {
@@ -166,7 +166,7 @@
     "library": {
       "package": "@solana/web3.js",
       "version": "1.70.3",
-      "uses": "Its lock file pins its SDK to this version of web3.js."
+      "uses": "Its main SDK is locked to this version of web3.js. Its core SDK uses @solana/kit 8.6.0, which reads none either."
     }
   },
   "switchboard-xyz/solana-sdk": {

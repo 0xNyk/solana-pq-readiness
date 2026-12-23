@@ -282,6 +282,8 @@ export type Repository = {
   review_note?: string;
   scanned_paths?: string[];
   score: number;
+  /** 70 when there is no transaction reader to test. */
+  max_score?: number;
   grade: string;
   checks: Record<string, Check>;
 };
@@ -301,6 +303,7 @@ export type Summary = Pick<
   | "runtime_evidence"
   | "grade"
   | "score"
+  | "max_score"
 > & {
   statuses: string[];
   kind: IndexKind;
@@ -321,6 +324,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     runtime_evidence,
     grade,
     score,
+    max_score = 100,
     checks: results,
   } = row;
   const found = kind === "pq" ? support(row) : undefined;
@@ -347,6 +351,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     runtime_evidence,
     grade,
     score,
+    max_score,
     kind,
     statuses: checksFor(kind).map(({ key }) => results[key].status),
   };
@@ -361,6 +366,7 @@ export function csv(rows: Summary[], kind: IndexKind) {
     ...(kind === "pq" ? supportColumns.map((c) => c.column) : []),
     ...checksFor(kind).map((c) => c.label),
     "Score",
+    "Maximum score",
     "Grade",
     ...(kind === "pq"
       ? [
@@ -388,6 +394,7 @@ export function csv(rows: Summary[], kind: IndexKind) {
         : []),
       ...r.statuses,
       r.score,
+      r.max_score,
       r.grade,
       ...(kind === "pq"
         ? [
