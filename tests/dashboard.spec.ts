@@ -396,12 +396,16 @@ test.describe("readiness dashboard", () => {
   test("separates programs that must be rebuilt for sBPF v3", async ({
     page,
   }) => {
-    const older = programs.filter((p) => p.sbpf_version !== null && p.sbpf_version < 3);
+    const older = programs.filter(
+      (p) => p.sbpf_version !== null && p.sbpf_version < 3,
+    );
     const rebuild = older.filter((p) => p.classification !== "IMMUTABLE");
     expect(rebuild).toHaveLength(exposureSummary.needs_v3_rebuild_count);
     // Mainnet refuses older bytecode after this slot, so a later deploy would mean we misread a program.
     for (const p of older)
-      expect(p.last_deployed_slot ?? 0).toBeLessThan(sbpf_v3_only.active_since_slot);
+      expect(p.last_deployed_slot ?? 0).toBeLessThan(
+        sbpf_v3_only.active_since_slot,
+      );
     await page.goto("/ecosystem/");
     await expect(
       page.locator("#exposure-programs-table").getByText("Rebuild to upgrade"),
@@ -662,6 +666,11 @@ test("untested repositories cannot earn runtime credit in the map, table or expo
   await expect(page.locator("#repo-count")).toHaveText(String(count));
   await expect(page.locator("#rows .runtime-state")).toHaveCount(count);
   const row = page.locator("#rows button.row").first();
+  await expect(
+    page
+      .locator("#rows .runtime-state")
+      .filter({ hasText: /^V2 not tested · \S/ }),
+  ).toHaveCount(count);
   await expect(row).toContainText("V2 not tested");
   await expect(row).toContainText("70/100");
   await row.click();

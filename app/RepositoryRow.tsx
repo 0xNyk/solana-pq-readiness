@@ -160,6 +160,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
                   data-runtime={row.runtime_status}
                 >
                   {runtimeLabels[row.runtime_status]}
+                  {row.untested_label && ` · ${row.untested_label}`}
                 </small>
               )}
             </span>

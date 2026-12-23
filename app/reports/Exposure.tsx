@@ -95,7 +95,8 @@ export default function Exposure() {
               {summary.classical_crypto_count} / {summary.deployed_count}
             </strong>
             <small>
-              secp256k1, Curve25519, P-256 or pairings in the bytecode
+              System calls or verifier addresses for secp256k1, Curve25519,
+              Ed25519, P-256, pairings or ElGamal proofs
             </small>
           </div>
           <div className="replay-kpi">
@@ -114,7 +115,8 @@ export default function Exposure() {
             </h3>
             <p className="exp-sub-note">
               Since {v3Since}, mainnet refuses every deploy and upgrade built
-              for sBPF v0, v1 or v2. Programs already on chain keep running. Of{" "}
+              for sBPF v0, v1 or v2, except core program upgrades that
+              validators vote in. Programs already on chain keep running. Of{" "}
               {summary.deployed_count} deployed programs here,{" "}
               {summary.sbpf_v3_count} run v3 and{" "}
               {summary.needs_v3_rebuild_count} must be rebuilt before they can
