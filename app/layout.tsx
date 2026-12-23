@@ -1,3 +1,4 @@
+import "@fontsource-variable/geist";
 import type { Metadata } from "next";
 import { origin } from "../lib/site";
 export const metadata: Metadata = {

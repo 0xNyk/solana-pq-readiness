@@ -7,6 +7,7 @@ export const reportPages = {
     sections: {
       replay: "Mainnet transactions",
       "sdk-tests": "SDK tests",
+      "wire-boundaries": "12 KiB probes",
       "provider-tests": "Provider SDKs",
       "invalid-tests": "Invalid transactions",
       "code-matrix": "SDK and wallet code",
@@ -33,8 +34,8 @@ export const reportPages = {
       "Dated test receipts, attack timing, risks beyond wallet signatures, storage costs, the migration roadmap and benchmarks for Solana.",
     sections: {
       "dec22-receipts": "Dec 22 receipts",
-      "qday-velocity": "Q-Day scenarios",
       "beyond-signatures": "Beyond signatures",
+      "qday-velocity": "Q-Day scenarios",
       "pq-storage": "Storage and payloads",
       "pq-roadmap": "Migration roadmap",
       "tpu-operator-reqs": "TPU requirements",

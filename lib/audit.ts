@@ -2,7 +2,7 @@ export const checks = [
   { key: "off_curve", label: "Off-curve ML-DSA-44 PDA / ATA support" },
   {
     key: "wire_limit",
-    label: "TxV2 8 KB wire cap (no hardcoded 1,232 B limit)",
+    label: "TxV2 8 KiB wire cap (no hardcoded 1,232 B limit)",
   },
   { key: "crypto_assumptions", label: "Post-quantum signature abstraction" },
   { key: "txv2_config", label: "TxV2 header priority fee and CU config" },

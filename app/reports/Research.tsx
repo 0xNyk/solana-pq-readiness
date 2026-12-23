@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 type Status = "Shipped" | "Tested" | "Running" | "Planned";
 const ROADMAP: { date: string; text: string; status: Status }[] = [
   {
@@ -219,7 +220,7 @@ export default function Research() {
           </div>
           <div className="qd-card">
             <h3>How many keys per day?</h3>
-            <div className="replay-table-wrap">
+            <TableScroll>
               <table className="qd-table">
                 <thead>
                   <tr>
@@ -291,7 +292,7 @@ export default function Research() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <p className="qd-note">
               Keys per day is our calculation, not the papers’: 86,400 seconds
               divided by the time per key. It assumes that the machines run
@@ -386,7 +387,7 @@ export default function Research() {
               this probably overstates future storage. Public keys are not
               included, and the ledger size of 400 TB is approximate.
             </p>
-            <div className="replay-table-wrap">
+            <TableScroll>
               <table className="qd-table">
                 <thead>
                   <tr>
@@ -419,7 +420,7 @@ export default function Research() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </div>
           <div className="qd-card qd-wide">
             <h3>Size of one signer (public key and signature)</h3>
@@ -539,7 +540,7 @@ export default function Research() {
         <div className="qd-grid">
           <div className="qd-card">
             <h3>Timeline</h3>
-            <div className="replay-table-wrap">
+            <TableScroll>
               <table className="qd-table">
                 <thead>
                   <tr>
@@ -560,7 +561,7 @@ export default function Research() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </div>
           <div className="qd-card">
             <h3>What to watch</h3>
@@ -618,7 +619,7 @@ export default function Research() {
           </div>
           <div className="qd-card qd-wide">
             <h3>Feature gates on December 23, 2026</h3>
-            <div className="replay-table-wrap">
+            <TableScroll>
               <table className="qd-table">
                 <thead>
                   <tr>
@@ -648,7 +649,7 @@ export default function Research() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <p className="qd-note">
               We read the feature accounts through each cluster’s public RPC. V1
               has been active on mainnet since slot 447,120,000.
@@ -685,7 +686,7 @@ export default function Research() {
             Read the review
           </a>
         </div>
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="qd-table">
             <thead>
               <tr>
@@ -746,7 +747,7 @@ export default function Research() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       </section>
     </>
   );

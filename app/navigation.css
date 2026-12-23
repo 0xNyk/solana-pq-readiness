@@ -7,3 +7,20 @@ html {
     --header-height: 58px;
   }
 }
+:root {
+  --ui-font: "Geist Variable", system-ui, sans-serif;
+  --canvas: #070a0d;
+  --panel: #0e1319;
+  --link: #96c9ff;
+}
+html:has(.long-report) {
+  scroll-padding-top: calc(var(--header-height) + 70px);
+}
+:focus-visible {
+  outline: 2px solid #66efbf;
+  outline-offset: 3px;
+}
+::selection {
+  background: #a6e9d8;
+  color: #071214;
+}

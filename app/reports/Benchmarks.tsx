@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 export default function Benchmarks() {
   return (
     <>
@@ -68,7 +69,7 @@ export default function Benchmarks() {
           </div>
         </div>
 
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table bench-table">
             <thead>
               <tr>
@@ -220,7 +221,7 @@ export default function Benchmarks() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
 
         <div className="bench-caveat-grid">
           <div className="bench-caveat">
@@ -328,7 +329,7 @@ export default function Benchmarks() {
           </div>
         </div>
 
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table probes-table">
             <thead>
               <tr>
@@ -585,7 +586,7 @@ export default function Benchmarks() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
 
         <p className="replay-footnote">
           <strong>Live Edgenet SDK gotchas observed:</strong> (1) Omitting{" "}

@@ -1,3 +1,4 @@
+import TableScroll from "../TableScroll";
 import Programs from "../Programs";
 import {
   programs,
@@ -112,7 +113,7 @@ export default function Exposure() {
           </div>
         </div>
 
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table oracle-table">
             <thead>
               <tr>
@@ -279,7 +280,7 @@ export default function Exposure() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TableScroll>
 
         <div className="exposure-subhead-row exposure-subhead-spaced">
           <div>
@@ -294,7 +295,7 @@ export default function Exposure() {
           </div>
         </div>
 
-        <div className="replay-table-wrap">
+        <TableScroll>
           <table className="replay-table recovery-table">
             <thead>
               <tr>
@@ -357,7 +358,7 @@ export default function Exposure() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
 
         <p className="replay-footnote">
           We read the program records at finalized slot <code>{slot}</code> (

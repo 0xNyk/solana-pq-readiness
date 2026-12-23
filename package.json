@@ -11,6 +11,7 @@
     "format": "prettier --write app lib tests/*.ts next.config.ts playwright.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
     "@noble/curves": "1.9.7",
     "@noble/hashes": "1.8.2",
     "@noble/post-quantum": "0.4.1",

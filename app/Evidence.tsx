@@ -1,3 +1,4 @@
+import CopyCommand from "./CopyCommand";
 import {
   checksFor,
   runtimeLabels,
@@ -73,9 +74,20 @@ export function Evidence({
           <a
             target="_blank"
             rel="noreferrer"
-            href="https://github.com/0xNyk/solana-pq-readiness"
+            href={
+              "https://github.com/0xNyk/solana-pq-readiness/issues/new?title=" +
+              encodeURIComponent(
+                "Review " +
+                  repo.repo +
+                  " at " +
+                  repo.short_sha +
+                  " (" +
+                  kind +
+                  ")",
+              )
+            }
           >
-            Submit Fix
+            Report a scoring issue
           </a>
         </div>
       </div>
@@ -135,10 +147,9 @@ export function Evidence({
             and run this command to fetch the recorded commit and compare the
             results.
           </p>
-          <code>
-            python3 -m verification.replay {repo.repo}
-            {kind === "constellation" ? " --index constellation" : ""}
-          </code>
+          <CopyCommand
+            text={`python3 -m verification.replay ${repo.repo}${kind === "constellation" ? " --index constellation" : ""}`}
+          />
           <p>
             Input digest (SHA-256) for{" "}
             {repo.source_check.files.toLocaleString("en-US")} source files and{" "}

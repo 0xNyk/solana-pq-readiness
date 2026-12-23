@@ -39,7 +39,7 @@ export default async function Report(props: Props) {
   return (
     <>
       {" "}
-      <SiteHeader page="report" />
+      <SiteHeader page="report" hasConstellation={!!client} />
       <main id="content" tabIndex={-1} className="audit-report">
         <PageViews path={path} />
         <JsonLd
@@ -87,7 +87,7 @@ export default async function Report(props: Props) {
         <p>
           {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
-        <h2>
+        <h2 data-grade={repo.grade}>
           {repo.score}/100 · {repo.grade.toLowerCase()} readiness
         </h2>
         <p>
@@ -103,7 +103,9 @@ export default async function Report(props: Props) {
             <div className="meta">
               New Constellation proposal · {constellation.audit_date}
             </div>
-            <h2>Constellation readiness · {client.score}/100</h2>
+            <h2 data-grade={client.grade}>
+              Constellation readiness · {client.score}/100
+            </h2>
             <p>
               This independent score measures transaction handling in source
               code. An unobserved signal earns zero points.{" "}
