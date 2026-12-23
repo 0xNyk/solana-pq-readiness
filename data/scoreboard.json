@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:25:30Z",
+  "generated_at": "2026-12-23T13:32:15Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
@@ -161,7 +161,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -306,7 +306,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6615,7 +6615,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6649,7 +6649,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -6770,7 +6770,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6798,7 +6798,7 @@
             "version": "4.0.0-experimental-20261218223435",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T12:24+00:00",
+              "tested_at": "2026-12-23T13:31+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -6813,7 +6813,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:24+00:00",
+          "tested_at": "2026-12-23T13:31+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -6836,7 +6836,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -6977,7 +6977,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7011,7 +7011,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7145,7 +7145,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7179,7 +7179,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7305,7 +7305,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7338,7 +7338,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7464,7 +7464,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7498,7 +7498,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7639,7 +7639,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7673,7 +7673,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7806,7 +7806,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7834,7 +7834,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T12:24+00:00",
+              "tested_at": "2026-12-23T13:31+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -7849,7 +7849,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:24+00:00",
+          "tested_at": "2026-12-23T13:31+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7871,7 +7871,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -7987,7 +7987,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8021,7 +8021,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8137,7 +8137,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8171,7 +8171,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8287,7 +8287,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8320,7 +8320,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8433,7 +8433,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8457,7 +8457,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:24+00:00",
+          "tested_at": "2026-12-23T13:31+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8479,7 +8479,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8588,7 +8588,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8622,7 +8622,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8749,7 +8749,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8782,7 +8782,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -8884,7 +8884,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8918,7 +8918,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9038,7 +9038,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9062,7 +9062,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T12:24+00:00",
+          "tested_at": "2026-12-23T13:31+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -9084,7 +9084,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9193,7 +9193,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9227,7 +9227,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9335,7 +9335,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9368,7 +9368,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9502,7 +9502,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9536,7 +9536,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9644,7 +9644,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9677,7 +9677,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -9832,7 +9832,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9867,7 +9867,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10021,7 +10021,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10055,7 +10055,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10175,7 +10175,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10208,7 +10208,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10349,7 +10349,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10383,7 +10383,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10497,7 +10497,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10531,7 +10531,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10657,7 +10657,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10690,7 +10690,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10831,7 +10831,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10865,7 +10865,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -10966,7 +10966,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10999,7 +10999,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -11141,7 +11141,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11175,7 +11175,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -11301,7 +11301,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11334,7 +11334,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -11475,7 +11475,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11509,7 +11509,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -11520,10 +11520,60 @@
       "stars": 406,
       "language": "TypeScript",
       "default_branch": "master",
-      "head_sha": "2b5657f7fc70c2534165a14669bc4159ecfdee11",
-      "short_sha": "2b5657f7",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 48,
+      "head_sha": "b18240cfbc2c0292ac02d8d311c7279356cd6ac0",
+      "short_sha": "b18240cf",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 49,
+      "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "@bitgo/sdk-coin-sol",
+        "versions": [
+          "8.23.1"
+        ],
+        "version": "8.23.1",
+        "entry": "Transaction.fromRawTransaction",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T13:31+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "@bitgo/sdk-coin-sol",
+        "versions": [
+          "8.23.1"
+        ],
+        "version": "8.23.1",
+        "entry": "Transaction.fromRawTransaction",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T13:31+00:00"
+      },
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
       "score": 35,
       "grade": "LIMITED",
       "checks": {
@@ -11536,13 +11586,13 @@
             {
               "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
               "line": 127,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L127",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L127",
               "snippet": "const associatedAddress = getAssociatedTokenAddressSync(poolMint, from);"
             },
             {
               "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
               "line": 244,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L244",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L244",
               "snippet": "const poolTokenAccount = getAssociatedTokenAddressSync(poolMint, tokenOwner);"
             }
           ]
@@ -11556,7 +11606,7 @@
             {
               "file": "modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts",
               "line": 30,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts#L30",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts#L30",
               "snippet": "if (wireBytes.length > V1_TRANSACTION_SIZE_LIMIT) {"
             }
           ]
@@ -11570,19 +11620,19 @@
             {
               "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
               "line": 4,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L4",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L4",
               "snippet": "import nacl from 'tweetnacl';"
             },
             {
               "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
               "line": 542,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L542",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L542",
               "snippet": "signatures.push(nacl.sign.detached(messageBytes, secretKey));"
             },
             {
               "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
               "line": 2,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/keyPair.ts#L2",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L2",
               "snippet": "import * as nacl from 'tweetnacl';"
             }
           ]
@@ -11596,7 +11646,7 @@
             {
               "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
               "line": 2,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L2",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L2",
               "snippet": "import { BuildTransactionError, SolTransactionVersion, SolV1TransactionConfig, TransactionTyp..."
             }
           ]
@@ -11610,19 +11660,19 @@
             {
               "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
               "line": 92,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L92",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L92",
               "snippet": "const [withdrawAuthority] = PublicKey.findProgramAddressSync("
             },
             {
               "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
               "line": 93,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L93",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L93",
               "snippet": "[stakePoolAddress.toBuffer(), Buffer.from('withdraw')],"
             },
             {
               "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
               "line": 26,
-              "url": "https://github.com/BitGo/BitGoJS/blob/2b5657f7fc70c2534165a14669bc4159ecfdee11/modules/sdk-coin-sol/src/lib/keyPair.ts#L26",
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L26",
               "snippet": "pub: keyPair.publicKey.toBuffer().toString('hex'),"
             }
           ]
@@ -11654,59 +11704,9 @@
         "modules/sdk-coin-sol"
       ],
       "source_check": {
-        "files": 48,
+        "files": 49,
         "manifests": 1,
-        "sha256": "d2fa5a2a596c58c6023a88396d32af47c8546c2d7624504361959d5291726e3a"
-      },
-      "runtime_status": "FAILED",
-      "source_score": 50,
-      "source_points": 35,
-      "runtime_points": 0,
-      "runtime_evidence": {
-        "package": "@bitgo/sdk-coin-sol",
-        "versions": [
-          "8.22.1"
-        ],
-        "version": "8.22.1",
-        "entry": "Transaction.fromRawTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@bitgo/sdk-coin-sol",
-        "versions": [
-          "8.22.1"
-        ],
-        "version": "8.22.1",
-        "entry": "Transaction.fromRawTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "sha256": "99cef7d47d4d5ac139e93939af25dc8f74031c62351f4076e342a37beaa8aa3b"
       }
     },
     {
@@ -11839,7 +11839,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11874,7 +11874,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -12901,7 +12901,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12935,7 +12935,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -13362,7 +13362,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13396,7 +13396,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -13715,7 +13715,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13749,7 +13749,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -14197,7 +14197,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14232,7 +14232,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -14727,7 +14727,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14761,7 +14761,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     },
     {
@@ -14952,7 +14952,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00",
+        "tested_at": "2026-12-23T13:31+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14987,7 +14987,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T12:24+00:00"
+        "tested_at": "2026-12-23T13:31+00:00"
       }
     }
   ],
