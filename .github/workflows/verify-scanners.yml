@@ -23,4 +23,4 @@ jobs:
       - name: Replay both indexes with Lean
         run: python3 verification/check.py
       - name: Test scanner rules and refresh failures
-        run: python3 -m unittest tests.test_audit tests.test_constellation tests.test_verification tests.test_source
+        run: python3 -m unittest tests.test_audit tests.test_constellation tests.test_verification tests.test_source tests.test_runtime

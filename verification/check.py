@@ -106,7 +106,14 @@ def propositions(index, row):
     ):
         raise ValueError("Missing scanner inputs")
     score = natural(row["score"])
-    claims.append(f"total {' '.join(inputs)} = {score}")
+    from verification.runtime import failures
+
+    failure = None if con else failures().get(row["repo"].lower())
+    if row.get("v2_failure") != failure or ("source_score" in row) != bool(failure):
+        raise ValueError("V2 evidence differs from compatibility results")
+    source = natural(row.get("source_score", row["score"]))
+    claims.append(f"total {' '.join(inputs)} = {source}")
+    claims.append(f"publishedScore {str(bool(failure)).lower()} {source} = {score}")
     claims.append(f"grade {str(con).lower()} {score} = .{row['grade'].lower()}")
     return "example : " + " ∧ ".join(claims) + " := by decide"
 

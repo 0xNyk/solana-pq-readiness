@@ -290,9 +290,7 @@ export default function Community() {
             <div className="cp-repo-slug">0xNyk/simd-0772-verifier</div>
             <p className="cp-card-desc">
               Standalone Rust (fips204 v0.4.6) SIMD-0772 ML-DSA-44 QUIC datagram
-              verifier and 3-way interop test suite with qavvi&apos;s 7-fixture
-              vector set (qavvi/qavvi-agent-kit@f9087295, MIT) vendored under
-              tests/fixtures/qavvi/.
+              verifier with seven interoperability cases.
             </p>
             <div
               className="cp-metrics"
@@ -305,13 +303,11 @@ export default function Community() {
             <div className="cp-boundary">
               <span className="cp-boundary-label">Verification boundary</span>
               <p>
-                Recorded Dec 22, 2026 at 008d6ffe. 13/13 tests passing (11 in
-                tests/conformance.rs, 2 in tests/qavvi_interop.rs) in debug and
-                release, with green GitHub Actions CI. 0 divergences across 7
-                cases, 10 steps, 30 raw QUIC datagrams, and 9 ML-DSA-44
-                verifies. Confirms 3-way interop across Noble, OpenSSL, and Rust
-                fips204, including late-proof-across-rotation and
-                QAVVI_FIXTURES_DIR support. Off-chain suite only. Does not
+                Recorded Dec 22, 2026 at 008d6ffe. All 13 tests passed in debug
+                and release builds. 0 divergences across 7 cases, 10 steps, 30
+                raw QUIC datagrams, and 9 ML-DSA-44 verifies. Confirms 3-way
+                interop across Noble, OpenSSL, and Rust fips204, including
+                late-proof-across-rotation. Off-chain suite only. Does not
                 change scored repository results.
               </p>
             </div>

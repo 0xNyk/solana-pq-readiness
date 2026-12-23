@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from verification.check import verify_snapshot
+from verification.runtime import score_fields
 from verification.source import extractor, verify_sources
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -1309,16 +1310,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "evidence": [],
         }
 
-    score = sum(c["points"] for c in checks.values())
-    if score >= 80:
-        grade = "BROAD"
-    elif score >= 50:
-        grade = "MODERATE"
-    elif score >= 25:
-        grade = "LIMITED"
-    else:
-        grade = "MINIMAL"
-
     return {
         "name": sanitize_dashes(display_name),
         "repo": full_name,
@@ -1331,8 +1322,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "short_sha": sha[:8],
         "pushed_at": meta["pushed_at"],
         "files_scanned": len(src_files),
-        "score": score,
-        "grade": grade,
+        **score_fields(full_name, checks),
         "checks": checks,
         "scanner_inputs": scanner_inputs,
     }
@@ -1435,7 +1425,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         f"- **Audit Date:** {audit_date} (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
         f"- **Average Score:** {avg_score} / 100",
-        f"- **Source coverage:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']})",
+        f"- **Readiness:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']})",
         "",
         "## Failure Rates Across the 5 Checks",
         "",
@@ -1457,9 +1447,15 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
 
     lines += [
         "",
+        "## V2 parser results",
+        "",
+        "If every tested build failed to read every valid V2 fixture, the score cannot exceed 40. The five source checks remain visible below.",
+        "",
+        *[f"- {r['name']} ({r['v2_failure']['package']} {', '.join(r['v2_failure']['versions'])}) scored {r['source_score']} on source and {r['score']} overall." for r in results if "v2_failure" in r],
+        "",
         "## Full Scoreboard",
         "",
-        "| Protocol | Repo | Category | Stars | Score | Coverage | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "| Protocol | Repo | Category | Stars | Score | Grade | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
         "|---|---|---|---:|---:|---|---|---|---|---|---|",
     ]
     for r in results:
@@ -1489,4 +1485,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         print(f"  {k:20s}: FAIL={check_stats[k]['fail_count']:2d} ({check_stats[k]['fail_pct']:5.1f}%) | PARTIAL={check_stats[k]['partial_count']:2d} | PASS={check_stats[k]['pass_count']:2d}")
 
 if __name__ == "__main__":
+    # A full publication must reproduce its runtime inputs before cloning repos.
+    subprocess.run([sys.executable, BASE_DIR / "compat/run.py", "--check"], check=True)
+    subprocess.run([sys.executable, BASE_DIR / "compat/matrix.py"], check=True)
     main()

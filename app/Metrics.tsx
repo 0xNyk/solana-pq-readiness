@@ -36,7 +36,7 @@ const metrics = [
         <span> / 100</span>
       </>
     ),
-    sub: "5 checks × 20 points",
+    sub: "5 source checks · V2 failure cap",
     bars: { mint: average },
     path: "M3 18a10 10 0 1 1 18 0M12 14l5-6",
   },

@@ -50,6 +50,14 @@ export type Repository = {
   head_sha: string;
   short_sha: string;
   source_note?: string;
+  source_score?: number;
+  v2_failure?: {
+    package: string;
+    versions: string[];
+    fixtures: number;
+    decoder?: string;
+    tested_at: string;
+  };
   source_check?: { files: number; manifests: number; sha256: string };
   review_note?: string;
   scanned_paths?: string[];
@@ -66,6 +74,8 @@ export type Summary = Pick<
   | "language"
   | "head_sha"
   | "source_note"
+  | "source_score"
+  | "v2_failure"
   | "grade"
   | "score"
 > & { statuses: string[]; kind: IndexKind };
@@ -77,6 +87,8 @@ export function summarize(
     language,
     head_sha,
     source_note,
+    source_score,
+    v2_failure,
     grade,
     score,
     checks: results,
@@ -90,6 +102,8 @@ export function summarize(
     language,
     head_sha,
     source_note,
+    source_score,
+    v2_failure,
     grade,
     score,
     kind,
@@ -106,6 +120,9 @@ export function csv(rows: Summary[], kind: IndexKind) {
     ...checksFor(kind).map((c) => c.label),
     "Score",
     "Grade",
+    ...(kind === "pq"
+      ? ["Source score", "Failed V2 reads (tested builds)"]
+      : []),
   ];
   return [
     header,
@@ -117,6 +134,14 @@ export function csv(rows: Summary[], kind: IndexKind) {
       ...r.statuses,
       r.score,
       r.grade,
+      ...(kind === "pq"
+        ? [
+            r.source_score ?? r.score,
+            r.v2_failure
+              ? r.v2_failure.package + " " + r.v2_failure.versions.join(", ")
+              : "",
+          ]
+        : []),
     ]),
   ]
     .map((row) =>

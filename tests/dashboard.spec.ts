@@ -593,3 +593,23 @@ test("shows retry guidance on failed evidence loads and recovers", async ({
   await page.locator("#search-input").fill("no-such-repository-xyz");
   await expect(page.locator("#rows")).toContainText("No matching repositories");
 });
+
+test("failed released V2 decoder caps the score and exposes both measurements", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#search-input").fill("solflare-wallet/solflare-sdk");
+  const row = page.locator("#rows button.row").first();
+  await expect(row).toContainText("V2 read failed");
+  await expect(row).toContainText("40/100");
+  await row.click();
+  const result = page
+    .locator(".receipt-callout")
+    .filter({ hasText: "@solflare-wallet/sdk" });
+  await expect(result).toContainText("web3.js 1.99.0");
+  await expect(result).toContainText("100/100");
+  await expect(result.getByRole("link")).toHaveAttribute(
+    "href",
+    "/transactions/#code-matrix",
+  );
+});

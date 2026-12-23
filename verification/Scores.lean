@@ -23,6 +23,16 @@ theorem score_bound (a b c d e : Signal) : total a b c d e ≤ 100 := by
   unfold total
   omega
 
+def publishedScore (failedRead : Bool) (source : Nat) : Nat :=
+  if failedRead then min 40 source else source
+
+theorem failed_read_ceiling (source : Nat) : publishedScore true source ≤ 40 := by
+  simp [publishedScore] <;> omega
+
+theorem cap_never_adds_points (failed : Bool) (source : Nat) :
+    publishedScore failed source ≤ source := by
+  cases failed <;> simp [publishedScore] <;> omega
+
 inductive Grade where
   | broad | moderate | limited | minimal | unobserved
   deriving DecidableEq

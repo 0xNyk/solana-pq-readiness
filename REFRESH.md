@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Release tests on December 23
+
+Nine parsers could not read any of the four valid V2 fixtures in any tested non-experimental build. Applying the [release cap](README.md) to the same source snapshots moved the PQ average from 74.0 to 70.4. Solflare SDK scored 100 on source, web3.js scored 80 and Kit scored 70. All three now score 40 overall. The [full table](AUDIT_SUMMARY.md) lists the versions and subtotals.
+
+The old domain now redirects to [solpq.xyz](https://solpq.xyz/) with HTTP 308.
+
 ## Source checks on December 23
 
 At the same revisions as the previous scan, Lean and Python compared 41,335 source files in 100 PQ repositories and 34,342 in 76 Constellation repositories. The two sets overlap. PQ also covered 2,304 manifests. Switchboard still returned 404 and retains its two archived results.
@@ -181,7 +187,7 @@ We verified all 30 [mainnet program records](public/mainnet-exposure.json) at fi
 
 ### Benchmark receipts
 
-Five Dec 22, 2026 primary-source receipts are on the index: Jito bundles at `4e860363`, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor at `f37f01eb`, Quantumglow STARK aggregation, and the SIMD-0772 verifier at `008d6ffe` (13/13 tests, 0 divergences across 7 qavvi cases). Measured figures and modeled figures are labeled separately. The 75.3 average is unchanged.
+Five Dec 22, 2026 primary-source receipts are on the index: Jito bundles at `4e860363`, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor at `f37f01eb`, Quantumglow STARK aggregation, and the SIMD-0772 verifier at `008d6ffe` (13/13 tests, 0 divergences across 7 interoperability cases). Measured figures and modeled figures are labeled separately. The 75.3 average is unchanged.
 
 ### Earlier refresh at 00:24 UTC
 

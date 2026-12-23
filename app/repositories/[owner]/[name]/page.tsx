@@ -78,12 +78,13 @@ export default async function Report(props: Props) {
           {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
         <h2>
-          {repo.score}/100 · {repo.grade.toLowerCase()} source coverage
+          {repo.score}/100 · {repo.grade.toLowerCase()} readiness
         </h2>
         <p>
           Each check contributes 20 points for a pass, 10 for partial support
-          and 0 for a failure. The score reflects static analysis of this
-          commit. A pass can mean the scanner found nothing to flag.
+          and 0 for a failure. A pass can mean the scanner found nothing to
+          flag. A failed read across all tested builds and valid V2 fixtures
+          caps the score at 40.
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />

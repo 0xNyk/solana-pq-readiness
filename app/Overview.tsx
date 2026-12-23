@@ -38,9 +38,9 @@ export default function Overview({
               </>
             ) : (
               <>
-                A static source scan of {rows.length} Solana protocols, wallets,
-                SDKs and core repositories. It shows what the code contains. It
-                does not test whether transactions work.
+                Five source checks cover {rows.length} Solana repositories. A
+                failed V2 read across all tested builds and fixtures caps the
+                score at 40. An untested repository can still score 100.
               </>
             )}
           </p>
