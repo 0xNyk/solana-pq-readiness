@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Expanded runtime coverage on December 23
+
+Jito TS 4.2.1 and the Wallet Standard bridge 1.1.7 each reproduced the legacy and v0 controls and failed to read all four V2 transactions. Both scores fell from 49 to 40. The average is 49.9. Of 101 repositories, 11 have comparable runtime results and 90 do not. That second group includes Solana Pay 1.2.0, whose legacy and v0 controls failed during signature verification.
+
+At 04:26 UTC the [upstream inventory](scripts/upstream.py) covered 100 public repositories. It checked 22,210 branch names, 3,844 open PRs and 4,352 open issues. The topic filter returned 16 branches, 24 PRs and 16 issues. These are leads for review. Switchboard’s archived entry had no live inventory. Surfpool and BitGo had newer branch tips than the source snapshot. No source commit changed in this runtime refresh.
+
 ## Runtime evidence on December 23
 
 The PQ index now reserves 30 points for passing the full V2 fixture set. The 13 entries that previously scored 100 on source alone now score 70. Of 101 repositories, 92 lack a comparable parser test and nine failed all four valid V2 fixtures. None qualifies for Broad readiness. The average changed from 70.4 to 50.3 under the [new rubric](README.md#how-readiness-is-scored). The source commits and five underlying checks stayed the same.

@@ -10,6 +10,8 @@ from pathlib import Path
 
 COMPAT = Path(__file__).resolve().parents[1] / "compat"
 PACKAGES = {
+    "jito-labs/jito-ts": "jito-ts",
+    "anza-xyz/wallet-standard": "@solana/wallet-standard-wallet-adapter-base",
     "solana-foundation/solana-web3.js": "@solana/web3.js",
     "anza-xyz/kit": "@solana/kit",
     "gillsdk/gill": "gill",
@@ -71,6 +73,14 @@ def collect(results, wires):
         }
         if len(known) != len(wires):
             raise ValueError("Ambiguous V2 wallet fixture sizes")
+        controls = {
+            f"{w['format']} {w['bytes']} B" if wallet else w["transaction"]: w["format"]
+            for w in wires
+            if w["format"] in ("legacy", "v0")
+        }
+        if sorted(controls.values()) != ["legacy", "v0"]:
+            raise ValueError("Missing or duplicate format controls")
+        observed = set()
         versions = {}
         decoders = {}
         for row in results["wallets" if wallet else "tests"]:
@@ -82,6 +92,18 @@ def collect(results, wires):
             key = row["subject" if wallet else "transaction"]
             if key not in known:
                 raise ValueError(f"{package}: unknown fixture {key}")
+            if key in controls:
+                pair = (row["version"], key)
+                acceptable = {"read", "exact"} if wallet else {"ok"}
+                if package == "Ledger Solana app" and controls[key] == "v0":
+                    acceptable.add("blind signing")
+                if (
+                    pair in observed
+                    or row["result"] not in acceptable
+                    or (row.get("error") and row["result"] != "blind signing")
+                ):
+                    raise ValueError(f"{package}: duplicate or failed format control")
+                observed.add(pair)
             if key not in ids:
                 continue
             if wallet:
@@ -130,6 +152,8 @@ def collect(results, wires):
             raise ValueError(f"{package}: missing or unexpected build in V2 suite")
         if not versions or any(set(v) != ids for v in versions.values()):
             raise ValueError(f"{package}: missing V2 outcomes")
+        if len(observed) != len(versions) * len(controls):
+            raise ValueError(f"{package}: missing format control")
         ordered = sorted(
             (v for v in versions if STABLE.fullmatch(v)),
             key=lambda version: tuple(map(int, version.split("."))),

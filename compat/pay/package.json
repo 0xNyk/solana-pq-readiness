@@ -1,0 +1,10 @@
+{
+  "name": "solpq-pay",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@solana/keys": "8.7.0",
+    "@solana/kit": "8.7.0",
+    "@solana/pay": "1.2.0"
+  }
+}

@@ -16,7 +16,7 @@ const pqLayers = {
 const labels: Record<string, string> = {
   PASSED: "Passed",
   FAILED: "Failed",
-  UNTESTED: "Untested",
+  UNTESTED: "Unscored",
   BROAD: "Broad",
   MODERATE: "Moderate",
   LIMITED: "Limited",

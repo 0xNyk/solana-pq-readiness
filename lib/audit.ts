@@ -31,7 +31,7 @@ export const runtimeLabels: Record<string, string> = {
   PASSED: "V2 tests passed",
   FAILED: "V2 read failed",
   PARTIAL: "V2 tests partial",
-  UNTESTED: "V2 untested",
+  UNTESTED: "V2 unscored",
 };
 export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
@@ -59,6 +59,7 @@ export type Repository = {
   files_scanned: number;
   head_sha: string;
   short_sha: string;
+  default_branch?: string;
   source_note?: string;
   source_score?: number;
   source_points?: number;

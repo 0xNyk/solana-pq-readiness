@@ -42,7 +42,7 @@ const metrics = [
       snapshot.runtime_counts.FAILED +
       " failed · " +
       snapshot.runtime_counts.UNTESTED +
-      " untested" +
+      " unscored" +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
         : ""),

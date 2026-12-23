@@ -1,5 +1,5 @@
 {
- "tested_at": "2026-12-23T01:43+00:00",
+ "tested_at": "2026-12-23T04:28+00:00",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -296,6 +296,55 @@
    "error": "Codec [fixCodecSize] expected 64 bytes, got 62."
   },
   {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "jito-ts",
+   "version": "4.2.1",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
    "sdk": "@metaplex-foundation/umi-bundle-defaults",
    "version": "1.6.0",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
@@ -343,6 +392,55 @@
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "Serializer [fixSerializer] expected 64 bytes, got 62."
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "result": "ok",
+   "error": ""
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "result": "read only",
+   "error": "Serialization of version 1 transaction messages is not supported"
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "sdk": "@solana/wallet-standard-wallet-adapter-base",
+   "version": "1.1.7",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "result": "cannot read",
+   "error": "Reached end of buffer unexpectedly"
   },
   {
    "error": "",
@@ -1114,6 +1212,13 @@
    "check": "reads signed transaction",
    "subject": "v2 8192 B",
    "result": "returns null"
+  },
+  {
+   "sdk": "@solflare-wallet/sdk",
+   "version": "1.4.3",
+   "check": "reads signed transaction (web3.js 1.99.0)",
+   "subject": "legacy 215 B",
+   "result": "read"
   },
   {
    "sdk": "@solflare-wallet/sdk",
@@ -7725,6 +7830,64 @@
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+  }
+ ],
+ "merchants": [
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "format": "legacy",
+   "result": "verification error",
+   "error": "Signatures can only be verified using an extractable public key"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "format": "v0",
+   "result": "verification error",
+   "error": "Signatures can only be verified using an extractable public key"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "format": "v1",
+   "result": "verification error",
+   "error": "Signatures can only be verified using an extractable public key"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "format": "v2",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "format": "v2",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "format": "v2",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
+  },
+  {
+   "merchant": "@solana/pay",
+   "version": "1.2.0",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "format": "v2",
+   "result": "cannot read",
+   "error": "failed to decode transaction wire format"
   }
  ],
  "streams": [

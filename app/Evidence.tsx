@@ -80,7 +80,7 @@ export function Evidence({
           rel="noreferrer"
           href={repo.url + "/commit/" + repo.head_sha}
         >
-          @{repo.short_sha}
+          {repo.default_branch}@{repo.short_sha}
         </a>
         <div className="meta-actions">
           <a target="_blank" rel="noreferrer" href={repo.url}>
@@ -173,6 +173,12 @@ export function Evidence({
             </>
           ) : (
             <p>
+              {repo.repo === "solana-foundation/pay" ? (
+                <>
+                  The <a href="/transactions/#pay-control">Solana Pay test</a>{" "}
+                  failed its legacy and v0 controls.{" "}
+                </>
+              ) : null}
               No comparable V2 parser test is recorded. Source checks alone can
               earn up to 70 points.{" "}
               <a href="/developers/#runtime-tests">How to test your build</a>
