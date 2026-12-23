@@ -1,7 +1,20 @@
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { origin } from "../lib/site";
+
+// Next.js preloads these files and sizes Arial to match Inter, so text keeps its place when they arrive.
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--inter",
+});
+const jetbrains = localFont({
+  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--jetbrains",
+  adjustFontFallback: false, // Monospace system fonts are already as wide.
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   referrer: "no-referrer",
@@ -23,7 +36,7 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
       <body>{children}</body>
     </html>
   );
