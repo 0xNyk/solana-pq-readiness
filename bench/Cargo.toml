@@ -48,8 +48,6 @@ rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe94
 # Use the workspace's SDK versions for the fork's unchanged dependencies.
 [patch."https://github.com/blueshift-gg/solana-sdk"]
 solana-address = { version = "2.9.1", registry = "crates-io" }
-solana-frozen-abi = { version = "3.9.1", registry = "crates-io" }
-solana-frozen-abi-macro = { version = "3.7.0", registry = "crates-io" }
 solana-hash = { version = "4.7.0", registry = "crates-io" }
 solana-instruction = { version = "4.0.0", registry = "crates-io" }
 solana-instruction-error = { version = "3.1.0", registry = "crates-io" }
