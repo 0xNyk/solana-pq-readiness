@@ -22,7 +22,10 @@ test("agent guide and project-specific branch checks stay in sync", async ({
     'python3 solpq.py check ../agave --repo anza-xyz/agave --base "$BASE_SHA" --fail-on-regression --json',
   );
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.getByRole("button", { name: "Copy", exact: true }).first().click();
+  await page
+    .getByRole("button", { name: /^Copy: / })
+    .first()
+    .click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe("python3 solpq.py report anza-xyz/agave");

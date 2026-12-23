@@ -123,7 +123,7 @@ test("copies the exact verification command for each report index", async ({
       .locator("#" + id + " details")
       .filter({ hasText: "Reproduce the source check" });
     await area.locator("summary").click();
-    await area.getByRole("button", { name: "Copy", exact: true }).click();
+    await area.getByRole("button", { name: /^Copy: / }).click();
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
       .toBe(
