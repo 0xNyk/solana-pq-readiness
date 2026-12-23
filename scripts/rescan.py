@@ -114,7 +114,7 @@ def attempt(pool, work, rows, problems, what):
             problems.append(f"{row['repo']}: {what} failed. {(detail or ['No details'])[-1][:200]}")
 
 
-def report(changed, followups, problems, moved, total):
+def report(changed, held, followups, problems, moved, total):
     lines = [f"{moved} of {total} repositories have commits newer than their row.", ""]
     if changed:
         lines += ["### Changed results", ""]
@@ -126,6 +126,9 @@ def report(changed, followups, problems, moved, total):
             if index == "pq" and (old.get("no_reader") or old.get("untested_reason")):
                 lines.append("  - Its V2 note covered the old commit. Read the new code and update `compat/`.")
         lines.append("")
+    if held:
+        lines += ["### Waiting for a new V2 test", "", "The tested reader changed, so these rows keep their old commit.", ""]
+        lines += [f"- {row['repo']}: {', '.join(moves)}" for row, moves in held] + [""]
     if followups:
         lines += ["### Needs a person", "", *[f"- {f['repo']}: {f['reason']}" for f in followups], ""]
     if problems:
@@ -148,7 +151,7 @@ def main():
         raise SystemExit("The repository list changed. Run audit.py --missing first.")
     selected = [r for r in pq if not args.repo or r["repo"] in args.repo]
     con_rows = {r["repo"].lower(): r for r in con}
-    problems, changed, followups = [], [], []
+    problems, changed, held, followups = [], [], [], []
     binary = extractor()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -172,7 +175,11 @@ def main():
         ):
             if retest:
                 followups.append({"repo": row["repo"], "reason": retest.removeprefix(row["repo"] + ": ") + "."})
-            if moves := changes(row, new):
+            moves = changes(row, new)
+            if moves and retest:
+                # A saved V2 result does not cover a changed reader.
+                held.append((row, moves))
+            elif moves:
                 fresh_pq[row["repo"]] = new
                 changed.append(("pq", row, new, moves))
         for row, new in attempt(
@@ -191,7 +198,7 @@ def main():
         followups += [f for f in json.loads(FOLLOWUPS.read_text()) if f["repo"] in failed and (f["repo"], f["reason"]) not in seen]
     followups.sort(key=lambda f: (f["repo"].lower(), f["reason"]))
     problems.sort()
-    args.report.write_text(report(changed, followups, problems, len(moved), len(selected)), encoding="utf-8")
+    args.report.write_text(report(changed, held, followups, problems, len(moved), len(selected)), encoding="utf-8")
     print(args.report.read_text())
     if len(problems) > max(5, len(selected) // 10):
         raise SystemExit(f"{len(problems)} lookups or scans failed. Nothing was saved.")

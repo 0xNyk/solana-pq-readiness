@@ -44,7 +44,7 @@ export const answers = {
   YES: "Yes",
   NO: "No",
   PARTIAL: "In part",
-  BLOCKED: "Blocker found",
+  BLOCKED: "Possible blocker",
   UNKNOWN: "Unknown",
   NOT_APPLICABLE: "Doesn’t apply",
 } as const;
@@ -58,7 +58,20 @@ export type Support = Record<
   (typeof supportColumns)[number]["key"],
   { answer: Answer; why: string }
 >;
-/** Only a test earns a yes. Source checks can find a blocker but never prove support. */
+/** Matches that a person read and found harmless for transactions. They cover one commit each. */
+const harmless: Record<string, { commit: string; check: string }> = {
+  // Lists the built-in signature programs for a test harness.
+  "anza-xyz/mollusk": {
+    commit: "01995b1103c3d53b8a7e675afe44457ad6570baf",
+    check: "crypto_assumptions",
+  },
+  // Verifies a server's login challenge, not a transaction.
+  "magicblock-labs/ephemeral-rollups-sdk": {
+    commit: "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+    check: "crypto_assumptions",
+  },
+};
+/** Only a test earns a yes. Source checks can find a possible blocker but never prove support. */
 export function support(repo: Repository): Support {
   const test = repo.runtime_evidence;
   if (test) {
@@ -89,7 +102,7 @@ export function support(repo: Repository): Support {
     return {
       pq: {
         answer: test.passed === test.fixtures ? "YES" : "PARTIAL",
-        why: `${build} read ${test.passed} of ${test.fixtures} V2 test transactions.`,
+        why: `${build} read ${test.passed} of ${test.fixtures} V2 test transactions. We did not test signing or sending.`,
       },
       kib8: {
         answer: read ? "YES" : full.length ? "NO" : "UNKNOWN",
@@ -107,12 +120,16 @@ export function support(repo: Repository): Support {
       },
     };
   }
+  const read = harmless[repo.repo];
   const blocker = (keys: string[]) =>
-    keys.map((k) => repo.checks[k]).find((c) => c.status === "FAIL");
+    keys
+      .filter((k) => !(read?.commit === repo.head_sha && read.check === k))
+      .map((k) => repo.checks[k])
+      .find((c) => c.status === "FAIL");
   const rest: Support["pq"] = repo.no_reader
     ? {
         answer: "NOT_APPLICABLE",
-        why: "We found no shipped code here that reads a raw transaction, and the source scan found no clear blocker.",
+        why: "We found no shipped code here that reads a raw transaction, and the source scan found no likely blocker.",
       }
     : {
         answer: "UNKNOWN",

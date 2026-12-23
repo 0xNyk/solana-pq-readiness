@@ -17,13 +17,11 @@ def done(code, out="", err=""):
 
 class RescanTest(unittest.TestCase):
     def test_only_a_changed_result_counts(self):
-        old = ROWS["anza-xyz/kit"]
-        new = json.loads(json.dumps(old))
-        new["head_sha"] = "0" * 40
-        new["checks"]["wire_limit"]["evidence"] = []
-        self.assertEqual(rescan.changes(old, new), [])
-        new["checks"]["wire_limit"].update(status="FAIL", points=0)
-        self.assertEqual(rescan.changes(old, new), ["wire_limit: PARTIAL to FAIL"])
+        old = {"checks": {"wire_limit": {"status": "PARTIAL", "points": 10, "evidence": ["a"]}}}
+        self.assertEqual(rescan.changes(old, {"checks": {"wire_limit": {"status": "PARTIAL", "points": 10, "evidence": []}}}), [])
+        self.assertEqual(
+            rescan.changes(old, {"checks": {"wire_limit": {"status": "FAIL", "points": 0}}}), ["wire_limit: PARTIAL to FAIL"]
+        )
 
     def test_a_network_failure_is_not_a_missing_repository(self):
         row = ROWS["anza-xyz/kit"]
@@ -71,23 +69,31 @@ class RescanTest(unittest.TestCase):
             followups = data / "followups.json"
             return saved, error, json.loads(followups.read_text()) if followups.exists() else None
 
-    def test_replaces_one_row_and_keeps_the_rest(self):
-        # BitGo is outside the Constellation index, so only one scan runs.
-        repo = "BitGo/BitGoJS"
+    def changed_row(self, repo):
+        """The published row at a new commit with one other result."""
         new = json.loads(json.dumps(ROWS[repo]))
-        new["checks"]["wire_limit"].update(status="FAIL", points=0)
+        check = new["checks"]["wire_limit"]
+        check["status"] = "PARTIAL" if check["status"] == "FAIL" else "FAIL"
         new["head_sha"] = "0" * 40
-        status = {**ROWS[repo]["checks"]["wire_limit"]}["status"]
+        return lambda row: "0" * 40 if row["repo"] == repo else row["head_sha"], new
+
+    # BitGo is outside the Constellation index, so only one scan runs.
+    def test_replaces_one_row_and_keeps_the_rest(self):
+        repo = "BitGo/BitGoJS"
+        heads, new = self.changed_row(repo)
+        saved, error, followups = self.run_main(heads, lambda item, binary: (new, None))
+        self.assertEqual((error, followups), (None, []))
+        expected = {name: row["head_sha"] for name, row in ROWS.items()} | {repo: "0" * 40}
+        self.assertEqual({r["repo"]: r["head_sha"] for r in saved[0]}, expected)
+
+    def test_a_changed_reader_keeps_the_old_row_until_it_is_retested(self):
+        repo = "BitGo/BitGoJS"
+        heads, new = self.changed_row(repo)
         saved, error, followups = self.run_main(
-            lambda row: "0" * 40 if row["repo"] == repo else row["head_sha"],
-            lambda item, binary: (new, f"{repo}: reader.ts changed since the V2 test"),
+            heads, lambda item, binary: (new, f"{repo}: reader.ts changed since the V2 test")
         )
-        self.assertIsNone(error)
+        self.assertEqual((saved, error), ([], None))
         self.assertEqual(followups, [{"repo": repo, "reason": "reader.ts changed since the V2 test."}])
-        if status == "FAIL":
-            self.assertEqual(saved, [])
-            return
-        self.assertEqual({r["repo"]: r["head_sha"] for r in saved[0]}, {**{k: v["head_sha"] for k, v in ROWS.items()}, repo: "0" * 40})
 
     def test_many_failures_save_nothing(self):
         def offline(row):
