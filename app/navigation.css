@@ -8,8 +8,8 @@ html {
   }
 }
 :root {
-  --ui-font: "Inter Variable", system-ui, sans-serif;
-  --mono-font: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ui-font: var(--inter), system-ui, sans-serif;
+  --mono-font: var(--jetbrains), ui-monospace, monospace;
   --canvas: #09090b;
   --panel: #111114;
   --raised: #1c1c21;
