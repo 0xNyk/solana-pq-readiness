@@ -112,12 +112,12 @@ export default function Receipts() {
           </div>
           <div className="qd-card">
             <h3>
-              <a href="#quantumglow-stark-receipt">Quantumglow STARKs</a>
+              <a href="#quantumglow-stark-receipt">STARK vote aggregation</a>
             </h3>
             <p className="qd-note">
               <Kind kind="measured" /> One leanVM 2-to-1 merge is{" "}
               <strong>231.1 ms</strong>. <Kind kind="modeled" /> 64-core
-              projections still miss 200 ms.
+              projections still miss 200 ms. Quantumglow avoids this step.
             </p>
           </div>
           <div className="qd-card qd-wide">
@@ -729,11 +729,19 @@ export default function Receipts() {
               AVX-512
             </div>
             <h2 id="quantumglow-stark-heading">
-              Quantumglow 200 ms STARK Vote Aggregation
+              STARK Vote Aggregation, a Step Quantumglow Avoids
             </h2>
             <p className="sim-sub">
-              Directly measured on an 8-core Xeon with AVX-512. This is not a
-              rescore of{" "}
+              This tests an alternative to Quantumglow, which{" "}
+              <a
+                href="https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                avoids combining vote signatures
+              </a>
+              . These timings do not measure Quantumglow itself. They were
+              measured on an 8-core Xeon with AVX-512. This is not a rescore of{" "}
               <a href="/repositories/apfitzge/agave/">Agave Edgenet</a> (
               <code>{edgenet.short_sha}</code>) or{" "}
               <a href="/repositories/anza-xyz/agave/">Agave mainnet</a> (

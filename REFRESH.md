@@ -325,7 +325,7 @@ We verified all 30 [mainnet program records](public/mainnet-exposure.json) at fi
 
 ### Benchmark receipts
 
-Five Dec 22, 2026 primary-source receipts are on the index: Jito bundles at `4e860363`, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor at `f37f01eb`, Quantumglow STARK aggregation, and the SIMD-0772 verifier at `008d6ffe` (13/13 tests, 0 divergences across 7 interoperability cases). Measured figures and modeled figures are labeled separately. The 75.3 average is unchanged.
+Five Dec 22, 2026 primary-source receipts are on the index: Jito bundles at `4e860363`, Falcon-512 differential fuzzing, Firedancer QUIC and Rotor at `f37f01eb`, STARK vote aggregation (a step Quantumglow avoids), and the SIMD-0772 verifier at `008d6ffe` (13/13 tests, 0 divergences across 7 interoperability cases). Measured figures and modeled figures are labeled separately. The 75.3 average is unchanged.
 
 ### Earlier refresh at 00:24 UTC
 

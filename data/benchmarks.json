@@ -413,7 +413,7 @@
     },
     {
       "id": "stark-aggregation",
-      "title": "STARK vote aggregation for Quantumglow",
+      "title": "STARK vote aggregation, which Quantumglow avoids",
       "section": "quantumglow-stark-receipt",
       "date": "2026-12-22",
       "environment": "8-core Intel Xeon, AVX-512",

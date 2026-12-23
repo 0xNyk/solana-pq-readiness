@@ -44,6 +44,9 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
     await expect(page.locator("body")).toContainText(figure);
   }
   const comparison = page.locator("#quantumglow-stark-receipt");
+  await expect(comparison).toContainText(
+    "These timings do not measure Quantumglow itself.",
+  );
   for (const figure of ["2,552 B", "3,239.8 KiB", "252.2 KiB", "12.85x"]) {
     await expect(comparison).toContainText(figure);
   }

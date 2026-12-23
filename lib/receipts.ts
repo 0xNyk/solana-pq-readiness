@@ -52,22 +52,22 @@ export const receiptCallouts: ReceiptCallout[] = [
   {
     repo: "apfitzge/agave",
     summary:
-      "In the Dec 22 Quantumglow benchmark, one leanVM 2-to-1 merge took 231.1 ms on 8 cores and missed a 200 ms slot. Modeled 64-core projections still miss 200 ms.",
+      "In a Dec 22 test of STARK vote aggregation, one leanVM 2-to-1 merge took 231.1 ms on 8 cores, longer than a 200 ms slot. Quantumglow avoids this step.",
     links: [
       {
         href: "/research/#quantumglow-stark-receipt",
-        label: "Dec 22 Quantumglow STARK receipt",
+        label: "Dec 22 STARK aggregation receipt",
       },
     ],
   },
   {
     repo: "anza-xyz/agave",
     summary:
-      "The Dec 22 Quantumglow STARK benchmark used leanVM e3869eba and Plonky3 PR #2533. A single 2-to-1 merge takes 231.1 ms on an 8-core Xeon.",
+      "A Dec 22 test of STARK vote aggregation used leanVM e3869eba and Plonky3 PR #2533. One 2-to-1 merge took 231.1 ms on an 8-core Xeon. Quantumglow avoids this step.",
     links: [
       {
         href: "/research/#quantumglow-stark-receipt",
-        label: "Dec 22 Quantumglow STARK receipt",
+        label: "Dec 22 STARK aggregation receipt",
       },
     ],
   },
