@@ -16,37 +16,37 @@
 }
 
 .map {
-  --band: 46px;
+  --band: 50px;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 150px;
   align-items: center;
   gap: 14px 8%;
   min-width: 0;
-  color: #eee;
+  color: var(--ink);
 }
 
 .map [data-state="BROAD"],
 .map [data-state="PASSED"],
 .map [data-state="PASS"] {
-  --ink: var(--mint);
+  --tone: var(--mint);
 }
 .map [data-state="MODERATE"],
 .map [data-state="PARTIAL"] {
-  --ink: var(--gold);
+  --tone: var(--gold);
 }
 .map [data-state="LIMITED"] {
-  --ink: var(--orange);
+  --tone: var(--orange);
 }
 .map [data-state="MINIMAL"],
 .map [data-state="UNTESTED"],
 .map [data-state="NO_READER"],
 .map [data-state="UNOBSERVED"] {
-  --ink: var(--muted);
+  --tone: var(--muted);
 }
 .map [data-state="FAILED"],
 .map [data-state="FAIL"] {
-  --ink: var(--red);
+  --tone: var(--red);
 }
 
 .mark {
@@ -54,7 +54,7 @@
   display: grid;
   gap: 22px;
   width: 100%;
-  max-width: 290px;
+  max-width: 330px;
   justify-self: center;
   padding: 10px calc(var(--band) / 2 + 5px);
   outline-offset: 6px;
@@ -63,17 +63,19 @@
   user-select: none;
 }
 
+/* Dot lattice behind the three bands. */
 .mark::before {
   content: "";
   position: absolute;
-  inset: -18px 0;
-  z-index: -1;
-  background: radial-gradient(circle, #52575b 0.8px, transparent 1px) center /
-    12px 12px;
-  mask-image: radial-gradient(ellipse, #000 15%, transparent 76%);
+  inset: -20px -10px;
+  z-index: -2;
+  background: radial-gradient(circle, var(--lattice) 1.1px, transparent 1.4px)
+    center / 18px 18px;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
 }
 
 .band {
+  position: relative;
   display: flex;
   height: var(--band);
   transform: skewX(-45deg);
@@ -91,27 +93,35 @@
   position: absolute;
   inset: 0 0.9px;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, #fff5, transparent 14%, #0001 68%, #0005),
-    var(--ink);
-  box-shadow:
-    inset 0 1px #fffa,
-    inset 0 -2px #0002,
-    0 4px 20px color-mix(in srgb, var(--ink) 17%, transparent);
-  border-radius: 1.5px;
-  transition:
-    inset 150ms ease,
-    filter 150ms ease;
+  background: var(--tone);
+  border-radius: 1px;
+  transition: inset 150ms ease;
 }
-.band > span[data-selected]::before {
-  inset-block: -3px;
-  outline: 1.5px solid white;
-  outline-offset: 1px;
+/* The selected repository is the focal strip: white, with hairlines through it. */
+.band > [data-selected]::before {
+  inset: -5px -0.6px;
+  z-index: 1;
+  background: var(--ink);
+}
+.band > [data-selected]::after,
+.band:has(> [data-selected])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--lattice);
+}
+.band > [data-selected]::after {
+  inset: -14px auto -14px 50%;
+  width: 1px;
+}
+.band:has(> [data-selected])::after {
+  inset: 50% -18px auto;
+  height: 1px;
 }
 @media (hover: hover) {
   .band > span:hover::before {
-    inset-block: -4px;
-    filter: brightness(1.25);
+    inset-block: -5px;
   }
 }
 .key {
@@ -136,7 +146,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #c9cdd0;
+  color: var(--soft);
   min-height: 29px;
 }
 .key dt {
@@ -149,14 +159,12 @@
   height: 10px;
   width: 7px;
   transform: skewX(-30deg);
-  background: var(--ink);
+  background: var(--tone);
 }
 .key dd {
   margin: 0;
-  color: var(--ink);
-  font:
-    600 14px ui-monospace,
-    monospace;
+  color: var(--tone);
+  font: 600 14px var(--mono-font);
 }
 .readout {
   grid-column: 1/-1;
@@ -190,10 +198,8 @@
   overflow-wrap: anywhere;
 }
 .readout a span {
-  color: var(--ink);
-  font:
-    13px ui-monospace,
-    monospace;
+  color: var(--tone);
+  font: 13px var(--mono-font);
   white-space: nowrap;
 }
 .readout svg {
@@ -277,7 +283,7 @@
   }
 }
 .readout button:disabled {
-  color: #777;
+  color: var(--lattice);
   cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {

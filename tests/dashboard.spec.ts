@@ -627,7 +627,7 @@ test("failed released V2 decoder caps the score and exposes both measurements", 
   await expect(result).toContainText("Source 70/70 · Runtime 0/30");
   await expect(result.getByRole("link")).toHaveAttribute(
     "href",
-    "/transactions/#code-matrix",
+    "/transactions/#project-tests",
   );
 });
 

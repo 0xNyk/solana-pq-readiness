@@ -270,7 +270,8 @@ class ParserScoreTests(unittest.TestCase):
         self.assertEqual(measured, set(runtime.measurements()))
         self.assertEqual(
             measured,
-            set(runtime.PACKAGES) | {repo.lower() for repo in runtime.PROJECTS},
+            (set(runtime.PACKAGES) | {repo.lower() for repo in runtime.PROJECTS})
+            - {repo.lower() for repo in runtime.UNSCORED},
         )
         self.assertEqual(
             runtime.runtime_fields("example/not-in-compat")["runtime_status"],
