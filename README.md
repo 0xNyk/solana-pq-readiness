@@ -107,6 +107,8 @@ python3 verification/check.py
 
 [Scores.lean](verification/Scores.lean) independently derives all five verdicts from each row’s `scanner_inputs`. The PQ scanner records flags and counts. Constellation records the distinct combinations of matches in individual code blocks. A price in one block and a limit in another cannot earn full credit together. Lean recounts the per-fixture results, checks the points, total and grade and proves that a perfect PQ score requires both a perfect source subtotal and a complete runtime pass.
 
+A proof can compile and still say nothing, if its conditions are impossible or a definition is wrong. So every theorem comes with an example that uses concrete values, and [tests/test_lean_proofs.py](tests/test_lean_proofs.py) puts 59 deliberate mistakes into the scoring rules and parts of the source extraction, one at a time, and checks that Lean rejects each of them. Other mistakes could still go unnoticed there. The replay below compares every row with a second implementation. The proofs cover the scoring rules. They say nothing about whether the rules are the right ones or whether a repository is ready.
+
 ### Reproduce a source check
 
 Run either command at the dashboard revision containing the snapshot. You need Git, network access to GitHub and the pinned Lean toolchain with `leanc`.
