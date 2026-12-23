@@ -65,3 +65,5 @@ Thumbs.db
 /hero.html
 /pq_scoreboard_hero.png
 /x_launch_draft.md
+bench/.src/
+bench/target/
