@@ -1,0 +1,14 @@
+[package]
+name = "shred-count"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+solana-ledger = { version = "=4.5.2", features = ["agave-unstable-api"] }
+solana-keypair = "4"
+solana-hash = "4"
+[profile.release]
+debug = false
+opt-level = 2
+incremental = false
+[patch.crates-io]
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
