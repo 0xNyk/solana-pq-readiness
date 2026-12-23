@@ -4,8 +4,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from audit import retain_pr_history
-from scripts.measure_prs import exclusion, materialize, measure_group, verify_parents
+from audit import REPOS, analyze_checkout, retain_pr_history
+from scripts.measure_prs import (
+    exclusion,
+    materialize,
+    measure_group,
+    scan,
+    verify_parents,
+)
 
 
 class ImpactTests(unittest.TestCase):
@@ -103,6 +109,21 @@ class ImpactTests(unittest.TestCase):
                 .decode()
             )
             materialize(src, tree, root)
+            repo = "solana-program/token"
+            row = dict(
+                repo=repo,
+                url=f"https://github.com/{repo}",
+                stars=0,
+                language="TypeScript",
+                default_branch="main",
+                pushed_at=None,
+            )
+            item = next(item for item in REPOS if item[1] == repo)
+            baseline = analyze_checkout(
+                item, root, dict(row, full_name=repo, html_url=row["url"]), tree
+            )
+            self.assertGreater(baseline["source_score"], baseline["score"])
+            self.assertEqual(scan(src, row, tree, False), baseline["score"])
             self.assertEqual(
                 sorted(p.name for p in root.iterdir()), ["index.ts", "package.json"]
             )

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 
 export const siteName = "Solana PQ Readiness Index";
 export const officialOrigin = "https://solpq.xyz";
-// The first address of the site. It keeps serving the same pages.
-export const officialOrigins = [officialOrigin, "https://pq.vardek.xyz"];
 const configured = new URL(process.env.NEXT_PUBLIC_SITE_URL || officialOrigin);
 if (
   !["http:", "https:"].includes(configured.protocol) ||

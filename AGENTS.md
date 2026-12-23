@@ -11,7 +11,7 @@ python3 solpq.py report anza-xyz/agave
 python3 solpq.py check ../agave --repo anza-xyz/agave --base HEAD
 ```
 
-- `report` reads this clone’s bundled snapshot. Record `generated_at`, `head_sha`, `score`, `runtime_status` and any `runtime_evidence` or `source_note`. The raw `source_score` contributes up to 70 points. Only a complete V2 test pass earns the other 30. Distinguish an untested build from a failed one. Compare with [the live feed](https://solpq.xyz/data.json) if the date matters.
+- `report` reads this clone’s bundled snapshot. Record `generated_at`, `head_sha`, `score`, `runtime_status` and any `runtime_evidence` or `source_note`. The scanner scales `source_score` out of 100 to `source_points` out of 70. Only a complete V2 test pass earns the other 30. Distinguish an untested build from a failed one. Compare with [the live feed](https://solpq.xyz/data.json) if the date matters.
 - `check` scans tracked files as they exist on disk, including edits and deletions, plus non-ignored untracked files. It skips symlinks, submodules and the scanner’s usual excluded paths. A local scan can use an unlisted owner/repository with generic rules. No project build or wallet is needed.
 - Local evidence contains paths and line numbers. Read the surrounding implementation before proposing a change. A pass can mean no matching pattern was found. A source score cannot establish runtime compatibility.
 - For a reproducible snapshot comparison, install the [pinned Lean toolchain](https://github.com/0xNyk/solana-pq-readiness#verify-the-published-scores) and run `python3 -m verification.replay anza-xyz/agave`. This fetches the published commit. Add `--lean` to a local check for the available extraction and verdict checks.
