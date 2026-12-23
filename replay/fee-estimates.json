@@ -1,0 +1,109 @@
+{
+ "checked_at": "2026-12-23T17:36:08+00:00",
+ "method": "getPriorityFeeEstimate",
+ "options": {
+  "transactionEncoding": "base64",
+  "includeAllPriorityFeeLevels": true
+ },
+ "bytes": [
+  247,
+  1144
+ ],
+ "transactions": [
+  "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEQVewWA8xxfzkSmJYLbz5147nWUOghKOTs1A2jSKJkwgMFN78gl7GdpQlCBi7ZUBl9CmNMVbVcbTU+AkMGOmoYwMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0knnyuRmn64LQYdV+44NunvIzZFIfRqwQ6VeuVL/sxWQICAAUCQA0DAAMCAAEEYWFhYQ==",
+  "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEQVewWA8xxfzkSmJYLbz5147nWUOghKOTs1A2jSKJkwgMFN78gl7GdpQlCBi7ZUBl9CmNMVbVcbTU+AkMGOmoYwMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI0knnyuRmn64LQYdV+44NunvIzZFIfRqwQ6VeuVL/sxWQICAAUCQA0DAAMCAAGEB2FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ=="
+ ],
+ "equal_pairs": 4,
+ "pairs": [
+  [
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4345.0,
+    "high": 40156.0,
+    "veryHigh": 1200000.0,
+    "unsafeMax": 6731660000.0
+   },
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4345.0,
+    "high": 40156.0,
+    "veryHigh": 1200000.0,
+    "unsafeMax": 6731660000.0
+   }
+  ],
+  [
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 3974.0,
+    "high": 40000.0,
+    "veryHigh": 1200000.0,
+    "unsafeMax": 6731660000.0
+   },
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 3974.0,
+    "high": 40000.0,
+    "veryHigh": 1200000.0,
+    "unsafeMax": 6731660000.0
+   }
+  ],
+  [
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4444.0,
+    "high": 41282.0,
+    "veryHigh": 1214365.0,
+    "unsafeMax": 6731660000.0
+   },
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4444.0,
+    "high": 41282.0,
+    "veryHigh": 1214365.0,
+    "unsafeMax": 6731660000.0
+   }
+  ],
+  [
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4503.0,
+    "high": 41666.0,
+    "veryHigh": 1560000.0,
+    "unsafeMax": 6731660000.0
+   },
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4503.0,
+    "high": 41666.0,
+    "veryHigh": 1560000.0,
+    "unsafeMax": 6731660000.0
+   }
+  ],
+  [
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4444.0,
+    "high": 41636.0,
+    "veryHigh": 1640571.0,
+    "unsafeMax": 6731660000.0
+   },
+   {
+    "min": 0.0,
+    "low": 0.0,
+    "medium": 4467.0,
+    "high": 41666.0,
+    "veryHigh": 1641975.0,
+    "unsafeMax": 6731660000.0
+   }
+  ]
+ ]
+}

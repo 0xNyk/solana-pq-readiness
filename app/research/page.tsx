@@ -5,6 +5,7 @@ import BenchmarkIndex from "../reports/BenchmarkIndex";
 import Benchmarks from "../reports/Benchmarks";
 import BeyondSignatures from "../reports/BeyondSignatures";
 import BlockCapacity from "../reports/BlockCapacity";
+import Fees from "../reports/Fees";
 import MigrationTime from "../reports/MigrationTime";
 import Receipts from "../reports/Receipts";
 import Research from "../reports/Research";
@@ -19,6 +20,7 @@ export default function Page() {
     <ReportPage path={path}>
       <BenchmarkIndex />
       <BlockCapacity />
+      <Fees />
       <MigrationTime />
       <Receipts />
       <BeyondSignatures />

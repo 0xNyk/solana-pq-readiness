@@ -17,6 +17,35 @@ const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 const COMPUTE_BUDGET = base58("ComputeBudget111111111111111111111111111111");
 const HEADER = 42;
 
+// Block space prices in Agave 5.0, from core/src/transaction_priority.rs at v5.0.0-beta.0 with 200 ms slots.
+const BLOCK_COST = 50_000_000;
+const BLOCK_BYTES = 5 * 2 ** 20;
+const BLOCK_NEW_DATA = 50_000_000;
+const MAX_LOADED = 64 * 2 ** 20;
+const SYSTEM = "11111111111111111111111111111111";
+/** Units per signature that these programs check. */
+const VERIFIERS: Record<string, number> = {
+  Ed25519SigVerify111111111111111111111111111: 2_400,
+  KeccakSecp256k11111111111111111111111111111: 6_690,
+  Secp256r1SigVerify1111111111111111111111111: 4_800,
+};
+/** Without a set limit these get 3,000 units, and every other program 200,000. */
+const BUILTINS = [
+  SYSTEM,
+  "ComputeBudget111111111111111111111111111111",
+  "Vote111111111111111111111111111111111111111",
+  "BPFLoaderUpgradeab1e11111111111111111111111",
+  "BPFLoader2111111111111111111111111111111111",
+  "BPFLoader1111111111111111111111111111111111",
+  "LoaderV411111111111111111111111111111111111",
+  "Ed25519SigVerify111111111111111111111111111",
+  "KeccakSecp256k11111111111111111111111111111",
+].map(base58);
+const verifiers = Object.entries(VERIFIERS).map(
+  ([id, units]) => [base58(id), units] as const,
+);
+const same = (a: Uint8Array, b: Uint8Array) => a.every((v, i) => v === b[i]);
+
 export type Rebuilt = {
   format: string;
   originalBytes: number;
@@ -26,6 +55,10 @@ export type Rebuilt = {
   tableBytes: number;
   instructions: number;
   messageBytes: number;
+  /** Cost units for the compute and account data it asks for. */
+  requestedCost: number;
+  /** Account bytes its top-level system instructions create. */
+  newData: number;
 };
 
 export function base58(text: string) {
@@ -81,6 +114,9 @@ export function fromBase64(value: string) {
   return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
 }
 
+const u32 = (b: Uint8Array) =>
+  (b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)) >>> 0;
+
 export function rebuild(raw: Uint8Array): Rebuilt {
   let at = 0;
   const take = (n: number) => {
@@ -107,6 +143,10 @@ export function rebuild(raw: Uint8Array): Rebuilt {
   let fromTables = 0;
   let tableBytes = 0;
   let config: number | undefined;
+  let readonly = 0;
+  let writableFromTables = 0;
+  let limit: number | undefined;
+  let loaded = 0;
   const instructions: {
     program: number;
     accounts: Uint8Array;
@@ -118,7 +158,7 @@ export function rebuild(raw: Uint8Array): Rebuilt {
     format = "V1";
     take(1);
     signers = u8();
-    take(2);
+    readonly = u8() + u8();
     const mask = take(4)[0];
     take(32);
     const count = u8();
@@ -128,7 +168,10 @@ export function rebuild(raw: Uint8Array): Rebuilt {
     config = 8;
     if ((mask & 3) === 3) config += 8;
     if (mask & 16) config += 4;
-    take(config - (mask & 4 ? 0 : 4) - (mask & 8 ? 0 : 4));
+    if ((mask & 3) === 3) take(8);
+    limit = mask & 4 ? u32(take(4)) : 0;
+    if (mask & 8) loaded = u32(take(4));
+    if (mask & 16) take(4);
     const headers = Array.from({ length: count }, () => take(4));
     for (const h of headers)
       instructions.push({
@@ -146,7 +189,7 @@ export function rebuild(raw: Uint8Array): Rebuilt {
     signers = u8();
     if (signers !== signatures || !signers)
       throw new Error("This is not a serialized transaction.");
-    take(2);
+    readonly = u8() + u8();
     keys = Array.from({ length: compact() }, () => take(32));
     take(32);
     for (let left = compact(); left > 0; left--)
@@ -159,10 +202,11 @@ export function rebuild(raw: Uint8Array): Rebuilt {
       const start = at;
       for (let left = compact(); left > 0; left--) {
         take(32);
-        for (const _ of ["writable", "readonly"]) {
+        for (const access of ["writable", "readonly"]) {
           const count = compact();
           take(count);
           fromTables += count;
+          if (access === "writable") writableFromTables += count;
         }
       }
       tableBytes = at - start;
@@ -183,6 +227,35 @@ export function rebuild(raw: Uint8Array): Rebuilt {
   const isBudget = (ix: (typeof instructions)[number]) =>
     ix.program === budget && ix.data[0] >= 1 && ix.data[0] <= 4;
   const moved = instructions.filter(isBudget);
+  if (limit === undefined) {
+    const asked = (tag: number) =>
+      moved.findLast((ix) => ix.data[0] === tag && ix.data.length >= 5)?.data;
+    const set = asked(2);
+    limit = set
+      ? u32(set.subarray(1))
+      : instructions.reduce(
+          (sum, ix) =>
+            sum +
+            (BUILTINS.some((id) => same(id, keys[ix.program]))
+              ? 3_000
+              : 200_000),
+          0,
+        );
+    const data = asked(4);
+    // Older formats load up to 64 MiB unless they say less. V1 has no default.
+    loaded = (data && u32(data.subarray(1))) || MAX_LOADED;
+  }
+  const pages = Math.ceil(Math.min(loaded, MAX_LOADED) / 2 ** 15);
+  const requestedCost =
+    720 * signers +
+    300 * (keys.length - readonly + writableFromTables) +
+    Math.floor(instructions.reduce((sum, ix) => sum + ix.data.length, 0) / 4) +
+    Math.min(limit, 1_400_000) +
+    8 * pages +
+    instructions.reduce((sum, ix) => {
+      const units = verifiers.find(([id]) => same(id, keys[ix.program]))?.[1];
+      return sum + (units ?? 0) * (ix.data[0] ?? 0);
+    }, 0);
   const kept = instructions.filter((ix) => !isBudget(ix));
   config ??=
     8 +
@@ -201,6 +274,12 @@ export function rebuild(raw: Uint8Array): Rebuilt {
     fromTables,
     tableBytes,
     instructions: kept.length,
+    requestedCost,
+    newData: createdBytes(
+      instructions
+        .filter((ix) => same(keys[ix.program], BUILTINS[0]))
+        .map((ix) => ix.data),
+    ),
     messageBytes:
       HEADER +
       32 * accounts +
@@ -210,6 +289,38 @@ export function rebuild(raw: Uint8Array): Rebuilt {
         0,
       ),
   };
+}
+
+const u64 = (b: Uint8Array) => u32(b) + u32(b.subarray(4)) * 2 ** 32;
+
+/** Account bytes that system instructions create. Agave counts none if it cannot read one or one is over 10 MiB. */
+function createdBytes(instructions: Uint8Array[]) {
+  let total = 0;
+  for (const data of instructions) {
+    const tag = data.length >= 4 ? u32(data) : 99;
+    if (tag > 12) return 0;
+    if (![0, 3, 8, 9].includes(tag)) continue;
+    let at = tag === 0 ? 12 : 4;
+    if (tag === 3 || tag === 9) {
+      if (data.length < 44) return 0;
+      at = 44 + u64(data.subarray(36)) + (tag === 3 ? 8 : 0);
+    }
+    if (data.length < at + (tag === 8 ? 8 : 40)) return 0;
+    const space = u64(data.subarray(at));
+    if (space > 10 * 2 ** 20) return 0;
+    total += space;
+  }
+  return Math.min(total, 20 * 2 ** 20);
+}
+
+/** How many times as much the leader must earn for the same rank in Agave 5.0 after a switch. */
+export function rankPrice(tx: Rebuilt, slot: number) {
+  const cost = (bytes: number) =>
+    tx.requestedCost +
+    Math.floor((tx.newData * BLOCK_COST) / BLOCK_NEW_DATA) +
+    Math.floor((bytes * BLOCK_COST) / BLOCK_BYTES) +
+    1;
+  return cost(wireSize(tx, slot)) / cost(tx.originalBytes);
 }
 
 /** Wire size with `signers` keys on one scheme and the rest on Ed25519. */
