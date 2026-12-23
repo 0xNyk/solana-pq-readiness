@@ -2,6 +2,10 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Kit’s new size check on December 23
+
+Eleven repositories had new commits after our scan, so we ran the scanner on them again. Ten kept their source score. Kit would have dropped from 70 to 60 source points, because it now picks its size limit with a `switch` statement that the scanner did not recognize. The scanner now reads that form and Kit keeps its points. The published rows still show the earlier commits.
+
 ## 96 mainnet programs checked for sBPF v3 on December 23
 
 [mainnet.py](mainnet.py) now covers 96 programs, up from 33. It adds the validator built-ins, programs that ran often in our seven-day block sample and could be named, and programs that scanned repositories declare in their source. Names come from the program’s own security notice, its on-chain interface or that source.

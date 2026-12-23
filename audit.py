@@ -704,20 +704,32 @@ _JS_MESSAGE_SWITCH = re.compile(
     r"\? V1_TRANSACTION_SIZE_LIMIT : LEGACY_TRANSACTION_SIZE_LIMIT;"
 )
 
+# The same choice as a switch. An unknown version must throw, so no default reaches the legacy cap.
+_JS_VERSION_CASES = (
+    r"switch \(version\) \{ case : case 0: return LEGACY_TRANSACTION_SIZE_LIMIT; "
+    r"case 1: (?P<v2>case 2: )?return V1_TRANSACTION_SIZE_LIMIT; default: throw [^}]*\}\); \}"
+)
+_JS_SIZE_CASES = re.compile(
+    r"function getTransactionSizeLimit\(transaction: Transaction\): number \{ "
+    r"const version = getTransactionVersionDecoder\(\)\.decode\(transaction\.messageBytes\); "
+    + _JS_VERSION_CASES + r" \}"
+)
+_JS_MESSAGE_CASES = re.compile(r"const \{ version \} = transactionMessage; " + _JS_VERSION_CASES)
+
 
 def js_size_use(code):
     """Recognize the two version selectors, leaving aliases and unguarded uses visible."""
     compact = " ".join(code.split())
     remaining = _JS_LEGACY_LIMIT.sub("", compact)
     remaining = remaining.replace("import { LEGACY_TRANSACTION_SIZE_LIMIT, V1_TRANSACTION_SIZE_LIMIT } from ;", "")
-    selector = _JS_SIZE_SWITCH.search(remaining)
+    selector = _JS_SIZE_SWITCH.search(remaining) or _JS_SIZE_CASES.search(remaining)
     if selector and "getTransactionSizeLimit(transaction)" in remaining:
-        remaining = _JS_SIZE_SWITCH.sub("", remaining, count=1)
+        remaining = remaining.replace(selector[0], "", 1)
     else:
         selector = None
-    message = _JS_MESSAGE_SWITCH.search(remaining)
+    message = _JS_MESSAGE_SWITCH.search(remaining) or _JS_MESSAGE_CASES.search(remaining)
     if message:
-        remaining = _JS_MESSAGE_SWITCH.sub("", remaining, count=1)
+        remaining = remaining.replace(message[0], "", 1)
     return selector, message, "LEGACY_TRANSACTION_SIZE_LIMIT" in remaining
 
 
@@ -944,7 +956,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     if any(m and not m["v2"] for m in (switch, message)):
                         js_v1_only.add(folder)
                     if switch:
-                        branch = re.search(r"\?\s*(V1_TRANSACTION_SIZE_LIMIT)\s*:\s*LEGACY_TRANSACTION_SIZE_LIMIT", code)
+                        branch = re.search(r"(?:\?|\breturn)\s*(V1_TRANSACTION_SIZE_LIMIT)\b", code)
                         lno = code.count("\n", 0, branch.start(1)) + 1
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
         elif full_path.suffix == ".rs":
