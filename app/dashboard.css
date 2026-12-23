@@ -404,7 +404,7 @@ option {
 }
 
 .head span:first-child,
-.head span:nth-child(7) {
+.head .head-score {
   text-align: left;
 }
 
@@ -878,7 +878,8 @@ dialog small a:hover {
   .grid {
     grid-template-columns: minmax(0, 1fr) 130px 18px;
   }
-  .head > :nth-child(n + 2):nth-child(-n + 6) {
+  .head > .head-check,
+  .head > .head-answer {
     display: none;
   }
   /* Keep the five named status badges in the accessible name on mobile. */
@@ -3808,4 +3809,107 @@ dialog p a,
 dialog li a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Three plain answers per repository. The five source checks sit beside them on wide screens. */
+.table[data-index="pq"] .grid {
+  grid-template-columns:
+    minmax(250px, 2.6fr) repeat(3, minmax(84px, 1fr)) repeat(
+      5,
+      minmax(48px, 0.6fr)
+    )
+    minmax(110px, 1.2fr) 20px;
+}
+.head {
+  line-height: 1.25;
+}
+.answers {
+  display: contents;
+}
+.answer {
+  color: var(--c, var(--muted));
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.answers .answer {
+  text-align: center;
+}
+.answer[data-answer="YES"] {
+  --c: var(--mint);
+}
+.answer[data-answer="PARTIAL"],
+.answer[data-answer="BLOCKED"] {
+  --c: var(--gold);
+}
+.answer[data-answer="NO"] {
+  --c: var(--red);
+}
+.answer-name {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.support {
+  display: grid;
+  gap: 8px;
+  margin-block: 14px;
+}
+.support > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+.support dt {
+  color: var(--ink);
+}
+.support dd {
+  margin: 0;
+}
+@media (max-width: 1240px) {
+  .table[data-index="pq"] .grid {
+    grid-template-columns: minmax(250px, 2.6fr) repeat(
+        3,
+        minmax(84px, 1fr)
+      ) 1.4fr 20px;
+  }
+  .table[data-index="pq"] .head-check {
+    display: none;
+  }
+  .table[data-index="pq"] .row > .state {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    font-size: 0;
+  }
+}
+@media (max-width: 900px) {
+  .table[data-index="pq"] .grid {
+    grid-template-columns: minmax(0, 1fr) 130px 18px;
+  }
+  .answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    grid-column: 1 / -1;
+    order: 1;
+    padding-top: 4px;
+  }
+  .answer-name {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    color: var(--muted);
+    font-weight: 400;
+  }
+}
+@media (max-width: 650px) {
+  .table[data-index="pq"] .grid {
+    grid-template-columns: minmax(0, 1fr) 70px 14px;
+  }
 }

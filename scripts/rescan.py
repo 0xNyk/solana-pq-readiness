@@ -1,0 +1,207 @@
+"""Rescan repositories with new commits. Update a row only when a check result changes.
+
+Unchanged rows keep the commit that a person reviewed, so their V2 reasons stay valid.
+Upstream code is read, never executed.
+"""
+
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import audit  # noqa: E402
+import constellation  # noqa: E402
+from verification.runtime import verify_pins  # noqa: E402
+from verification.source import extractor, verify_sources  # noqa: E402
+
+FOLLOWUPS = ROOT / "data/followups.json"
+# Tested packages outside npm, limited to the repository that publishes them.
+CRATES = {
+    "anza-xyz/agave": "agave-transaction-view",
+    "anza-xyz/solana-sdk": "solana-transaction",
+}
+
+
+def results(row):
+    return {k: (c["status"], c["points"]) for k, c in row["checks"].items()}
+
+
+def changes(old, new):
+    """Describe each check whose result moved."""
+    before, after = results(old), results(new)
+    return [
+        f"{key}: {before.get(key, ('none', 0))[0]} to {after[key][0]}"
+        for key in after
+        if before.get(key) != after[key]
+    ]
+
+
+def head(row):
+    """The current tip of the scanned branch. None means that GitHub no longer serves it."""
+    run = subprocess.run(
+        ["git", "ls-remote", f"https://github.com/{row['repo']}.git", f"refs/heads/{row['default_branch']}"],
+        capture_output=True, text=True, timeout=60,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+    )
+    # GitHub asks for a login when a repository is gone. Any other failure may be temporary.
+    if run.returncode and not re.search(r"not found|could not read Username", run.stderr, re.I):
+        raise RuntimeError(run.stderr.strip() or "git ls-remote failed")
+    return run.stdout.split()[0] if run.stdout.strip() else None
+
+
+def scan_pq(item, binary):
+    with tempfile.TemporaryDirectory(prefix="rescan-pq-") as directory:
+        root = Path(directory)
+        row = audit.score_checkout(item, root)
+        row["source_check"] = verify_sources(binary, root, "scoreboard", row)
+        try:
+            verify_pins(row["repo"], root)
+            retest = None
+        except (ValueError, OSError) as error:
+            retest = str(error).split(". Update")[0]
+        return row, retest
+
+
+def newer(latest, tested):
+    def key(version):
+        return tuple(map(int, version.split(".")))
+
+    plain = re.compile(r"\d+\.\d+\.\d+\Z")
+    return bool(plain.match(latest) and plain.match(tested) and key(latest) > key(tested))
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "solpq-rescan"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def release(row):
+    """A stable release newer than the one we tested, if any."""
+    test = row.get("runtime_evidence")
+    if not test:
+        return None
+    if crate := CRATES.get(row["repo"]):
+        latest = fetch(f"https://crates.io/api/v1/crates/{crate}")["crate"]["max_stable_version"]
+    elif test["package"].startswith("@") or test["package"] in {"gill", "helius-sdk", "jito-ts"}:
+        latest = fetch(f"https://registry.npmjs.org/{test['package'].replace('/', '%2F')}/latest")["version"]
+    else:
+        return None
+    if newer(latest, test["version"]):
+        return f"{test['package']} {latest} is out. We tested {test['version']}."
+    return None
+
+
+def attempt(pool, work, rows, problems, what):
+    """Run work on every row. A failure is reported and never replaces a saved result."""
+    jobs = {pool.submit(work, row): row for row in rows}
+    for job in concurrent.futures.as_completed(jobs):
+        row = jobs[job]
+        try:
+            yield row, job.result()
+        except Exception as error:  # noqa: BLE001
+            detail = (getattr(error, "stderr", None) or str(error)).strip().splitlines()
+            problems.append(f"{row['repo']}: {what} failed. {(detail or ['No details'])[-1][:200]}")
+
+
+def report(changed, followups, problems, moved, total):
+    lines = [f"{moved} of {total} repositories have commits newer than their row.", ""]
+    if changed:
+        lines += ["### Changed results", ""]
+        for index, old, new, moves in sorted(changed, key=lambda c: (c[1]["repo"].lower(), c[0])):
+            lines.append(
+                f"- [{old['repo']}](https://github.com/{old['repo']}/compare/{old['short_sha']}...{new['short_sha']}) "
+                f"({index}) {old['score']} to {new['score']}: {', '.join(moves)}"
+            )
+            if index == "pq" and (old.get("no_reader") or old.get("untested_reason")):
+                lines.append("  - Its V2 note covered the old commit. Read the new code and update `compat/`.")
+        lines.append("")
+    if followups:
+        lines += ["### Needs a person", "", *[f"- {f['repo']}: {f['reason']}" for f in followups], ""]
+    if problems:
+        lines += ["### Not checked", "", *[f"- {p}" for p in sorted(problems)], ""]
+    lines.append("Check each change against the source before merging.")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, required=True, help="Write the summary as Markdown")
+    parser.add_argument("--repo", action="append", help="Limit to these indexed repositories")
+    args = parser.parse_args()
+
+    now = datetime.now(timezone.utc)
+    pq = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
+    con = json.loads((audit.DATA_DIR / "constellation.json").read_text())["repos"]
+    items = {item[1].lower(): item for item in audit.REPOS}
+    if {r["repo"].lower() for r in pq} != set(items):
+        raise SystemExit("The repository list changed. Run audit.py --missing first.")
+    selected = [r for r in pq if not args.repo or r["repo"] in args.repo]
+    con_rows = {r["repo"].lower(): r for r in con}
+    problems, changed, followups = [], [], []
+    binary = extractor()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        heads = {row["repo"]: sha for row, sha in attempt(pool, head, selected, problems, "Branch lookup")}
+        for row, found in attempt(pool, release, selected, problems, "Release lookup"):
+            if found:
+                followups.append({"repo": row["repo"], "reason": found})
+    for row in selected:
+        if row["repo"] in heads and heads[row["repo"]] is None and not row.get("source_note"):
+            followups.append({"repo": row["repo"], "reason": f"GitHub no longer serves branch {row['default_branch']}."})
+    moved = [r for r in selected if heads.get(r["repo"]) not in (None, r["head_sha"])]
+    moved_con = [
+        c for r in selected
+        if (c := con_rows.get(r["repo"].lower())) and heads.get(r["repo"]) not in (None, c["head_sha"])
+    ]
+
+    fresh_pq, fresh_con = {}, {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for row, (new, retest) in attempt(
+            pool, lambda r: scan_pq(items[r["repo"].lower()], binary), moved, problems, "Scan"
+        ):
+            if retest:
+                followups.append({"repo": row["repo"], "reason": retest.removeprefix(row["repo"] + ": ") + "."})
+            if moves := changes(row, new):
+                fresh_pq[row["repo"]] = new
+                changed.append(("pq", row, new, moves))
+        for row, new in attempt(
+            pool, lambda r: constellation.scan_repo(r, None, binary), moved_con, problems, "Constellation scan"
+        ):
+            if not new["files_scanned"]:
+                problems.append(f"{row['repo']}: Constellation scan found no files")
+            elif moves := changes(row, new):
+                fresh_con[row["repo"]] = new
+                changed.append(("Constellation", row, new, moves))
+
+    # A failed lookup says nothing new, so the last known entries for that repository stay.
+    failed = {p.split(":", 1)[0] for p in problems}
+    seen = {(f["repo"], f["reason"]) for f in followups}
+    if FOLLOWUPS.exists():
+        followups += [f for f in json.loads(FOLLOWUPS.read_text()) if f["repo"] in failed and (f["repo"], f["reason"]) not in seen]
+    followups.sort(key=lambda f: (f["repo"].lower(), f["reason"]))
+    problems.sort()
+    args.report.write_text(report(changed, followups, problems, len(moved), len(selected)), encoding="utf-8")
+    print(args.report.read_text())
+    if len(problems) > max(5, len(selected) // 10):
+        raise SystemExit(f"{len(problems)} lookups or scans failed. Nothing was saved.")
+    if fresh_pq:
+        audit.write_reports([fresh_pq.get(r["repo"], r) for r in pq], now)
+    if fresh_con:
+        constellation.write_report([fresh_con.get(r["repo"], r) for r in con], audit.DATA_DIR / "constellation.json", now)
+    if not args.repo:
+        FOLLOWUPS.write_text(json.dumps(followups, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

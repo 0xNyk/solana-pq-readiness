@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Three plain answers and a daily rescan on December 23
+
+Every repository now answers three questions: does it work with post-quantum V2 transactions, up to 8 KiB, and up to 12 KiB? Only a passed test earns a yes. A “Blocker found” comes from the source scan. The answers and their reasons are in `support` in the public feed. They do not change any score.
+
+A workflow now rescans the index every day and opens a pull request when a result changes. Its first run covered 11 repositories with new commits and changed no score. BitGo released 8.23.1 and edited the reader we tested in 8.22.1, so [data/followups.json](data/followups.json) lists it for a new V2 test.
+
 ## Kit’s new size check on December 23
 
 Eleven repositories had new commits after our scan, so we ran the scanner on them again. Ten kept their source score. Kit would have dropped from 70 to 60 source points, because it now picks its size limit with a `switch` statement that the scanner did not recognize. The scanner now reads that form and Kit keeps its points. The published rows still show the earlier commits.

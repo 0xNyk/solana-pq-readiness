@@ -605,11 +605,57 @@ test("exports one consistent snapshot and all pinned evidence", async ({
 }) => {
   const response = await request.get("/data.json");
   const { open_prs, closed_prs, open_prs_updated_at, ...published } = snapshot;
-  expect(await response.json()).toEqual(published);
+  const feed = await response.json();
+  expect({
+    ...feed,
+    repos: feed.repos.map(({ support, ...repo }: { support: object }) => repo),
+  }).toEqual(published);
   for (const repo of snapshot.repos) {
     const evidence = await request.get("/evidence/" + repo.head_sha + ".json");
     expect(await evidence.json()).toEqual(repo);
   }
+});
+test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({
+  page,
+  request,
+}) => {
+  const { repos } = await (await request.get("/data.json")).json();
+  for (const repo of repos) {
+    const { pq, kib8, kib12 } = repo.support;
+    // Only a passed test earns a yes, and every answer says why.
+    if (pq.answer === "YES") expect(repo.runtime_status).toBe("PASSED");
+    if (repo.runtime_status === "FAILED")
+      expect([pq.answer, kib8.answer, kib12.answer]).toEqual([
+        "NO",
+        "NO",
+        "NO",
+      ]);
+    if (!repo.runtime_evidence)
+      expect(["BLOCKED", "UNKNOWN", "NOT_APPLICABLE"]).toContain(pq.answer);
+    for (const item of [pq, kib8, kib12]) expect(item.why).toMatch(/\.$/);
+  }
+  await page.goto("/");
+  const row = (name: string) =>
+    page.locator("#rows button.row").filter({ hasText: name });
+  await expect(row("solana-foundation/explorer").locator(".answer")).toHaveText(
+    [/Yes$/, /Yes$/, /Unknown$/],
+  );
+  await expect(row("anza-xyz/kit").locator(".answer")).toHaveText([
+    /No$/,
+    /No$/,
+    /No$/,
+  ]);
+  await row("anza-xyz/kit").click();
+  await expect(page.locator("#rows .support")).toContainText(
+    "passed 0 of 3 tests at 12 KiB",
+  );
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(row("anza-xyz/kit").locator(".answer").nth(1)).toHaveText(
+    "8 KiB: No",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
 });
 test("serves the repository list without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
