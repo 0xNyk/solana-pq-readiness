@@ -47,6 +47,15 @@ Before timing, the benchmark checks that all five accept and reject the same tra
 
 Finding no disagreement is evidence, not proof. The search doesn't cover crafted public keys with other values, arithmetic faults that need rare numbers, public keys of the wrong length, or the code that these libraries use on other kinds of CPU.
 
+## The edited build
+
+The `epyc-9354*` files come from the committed code on a rented AMD EPYC 9354 with 32 cores. The three `avx2-keccak*` files come from the same machine and the same code with two changes, so they carry `"edited": true`:
+
+- `keccak` was updated from 0.2.2 to 0.2.4 with `cargo update -p keccak@0.2.2 --precise 0.2.4`, which also updated `cpufeatures` to 0.3.2. Agave's own ML-DSA-44 check uses this hash library, and version 0.2.4 can use AVX2 and AVX-512 for it.
+- The AVX-512 code in `solana-ml-dsa` was switched off, so the library used AVX2 as it would on servers without AVX-512.
+
+`epyc-9354-native.json` is the committed code with `--target-cpu native`. `epyc-9354-repeat.json` repeats `epyc-9354.json` to show how much the results vary.
+
 ## Reading a result
 
 `benchmark` names the version of this code. `--target-cpu native` compiles the Rust code for the machine's own CPU instead of the older level that Agave uses.

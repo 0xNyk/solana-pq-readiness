@@ -36,7 +36,10 @@ test("benchmarks link to pinned raw files and name their gaps", async ({
         ),
       ).toHaveCount(1);
     if (benchmark.section)
-      await expect(page.locator("#" + benchmark.section)).toHaveCount(1);
+      for (const figure of benchmark.figures)
+        await expect(page.locator("#" + benchmark.section)).toContainText(
+          figure.value,
+        );
   }
   for (const gap of manifest.gaps)
     await expect(section).toContainText(gap.missing);
