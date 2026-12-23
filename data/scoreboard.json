@@ -3,11 +3,11 @@
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 101,
-  "avg_score": 50.3,
+  "avg_score": 50.1,
   "grade_counts": {
     "BROAD": 0,
-    "MODERATE": 53,
-    "LIMITED": 43,
+    "MODERATE": 50,
+    "LIMITED": 46,
     "MINIMAL": 5
   },
   "runtime_counts": {
@@ -26,10 +26,10 @@
     },
     "wire_limit": {
       "fail_count": 15,
-      "partial_count": 5,
-      "pass_count": 81,
+      "partial_count": 10,
+      "pass_count": 76,
       "fail_pct": 14.9,
-      "non_pass_pct": 19.8
+      "non_pass_pct": 24.8
     },
     "crypto_assumptions": {
       "fail_count": 19,
@@ -981,116 +981,6 @@
         "files": 164,
         "manifests": 1,
         "sha256": "42b531763d3ef4a27f198f97b0e821c4a1f3793683aec3fdbb65fe9e9d1504d6"
-      },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0
-    },
-    {
-      "name": "Agave Edgenet (PQ Baseline)",
-      "repo": "apfitzge/agave",
-      "url": "https://github.com/apfitzge/agave",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 4,
-      "language": "Rust",
-      "default_branch": "pq_tx_sdk_integration",
-      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
-      "short_sha": "6f54b247",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 1134,
-      "score": 70,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "conformance/src/cost.rs",
-              "line": 14,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/conformance/src/cost.rs#L14",
-              "snippet": "transaction_limits::MAX_V1_TRANSACTION_SIZE_SIMD_0742,"
-            },
-            {
-              "file": "conformance/src/cost.rs",
-              "line": 36,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/conformance/src/cost.rs#L36",
-              "snippet": "VersionedMessage::V1(_) | VersionedMessage::V2(_) => MAX_V1_TRANSACTION_SIZE_SIMD_0742,"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "transaction-status-client-types/src/lib.rs",
-              "line": 139,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/transaction-status-client-types/src/lib.rs#L139",
-              "snippet": "MlDsa44 {"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "cli-output/src/display.rs",
-              "line": 532,
-              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli-output/src/display.rs#L532",
-              "snippet": "config: &v1::TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": true,
-        "pqDependency": true,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 1,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1134,
-        "manifests": 192,
-        "sha256": "aa4a96989ae96d0c416a9686a1947c7bc584bc620e7a5e8f70c3577d513c1c7a"
       },
       "runtime_status": "UNTESTED",
       "source_score": 100,
@@ -3440,6 +3330,116 @@
       "runtime_points": 0
     },
     {
+      "name": "Agave Edgenet (PQ Baseline)",
+      "repo": "apfitzge/agave",
+      "url": "https://github.com/apfitzge/agave",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 4,
+      "language": "Rust",
+      "default_branch": "pq_tx_sdk_integration",
+      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "short_sha": "6f54b247",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 1134,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "grade": "MODERATE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
+          "evidence": [
+            {
+              "file": "banking-stage-ingress-types/src/lib.rs",
+              "line": 25,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/banking-stage-ingress-types/src/lib.rs#L25",
+              "snippet": "assert!(buffer.len() <= PACKET_DATA_SIZE);"
+            },
+            {
+              "file": "conformance/src/cost.rs",
+              "line": 14,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/conformance/src/cost.rs#L14",
+              "snippet": "transaction_limits::MAX_V1_TRANSACTION_SIZE_SIMD_0742,"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "transaction-status-client-types/src/lib.rs",
+              "line": 139,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/transaction-status-client-types/src/lib.rs#L139",
+              "snippet": "MlDsa44 {"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "cli-output/src/display.rs",
+              "line": 532,
+              "url": "https://github.com/apfitzge/agave/blob/6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7/cli-output/src/display.rs#L532",
+              "snippet": "config: &v1::TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": true,
+        "pqDependency": true,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1134,
+        "manifests": 192,
+        "sha256": "aa4a96989ae96d0c416a9686a1947c7bc584bc620e7a5e8f70c3577d513c1c7a"
+      }
+    },
+    {
       "name": "Axelar Solana",
       "repo": "axelarnetwork/axelar-amplifier-solana",
       "url": "https://github.com/axelarnetwork/axelar-amplifier-solana",
@@ -3737,135 +3737,6 @@
       "runtime_points": 0
     },
     {
-      "name": "Agave Validator (Mainnet)",
-      "repo": "anza-xyz/agave",
-      "url": "https://github.com/anza-xyz/agave",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 2025,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
-      "short_sha": "ef32498a",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 1136,
-      "score": 56,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "rpc/src/rpc.rs",
-              "line": 3894,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/rpc/src/rpc.rs#L3894",
-              "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
-            },
-            {
-              "file": "rpc/src/rpc.rs",
-              "line": 3928,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/rpc/src/rpc.rs#L3928",
-              "snippet": "(MAX_BASE64_SIZE, MAX_V1_TRANSACTION_SIZE)"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
-          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
-          "evidence": [
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 11,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/builtins-default-costs/src/lib.rs#L11",
-              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
-            },
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 119,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/builtins-default-costs/src/lib.rs#L119",
-              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
-            },
-            {
-              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
-              "line": 33,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
-              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "cli-output/src/display.rs",
-              "line": 533,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli-output/src/display.rs#L533",
-              "snippet": "config: &v1::TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 1,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1136,
-        "manifests": 191,
-        "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
-      },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0
-    },
-    {
       "name": "Trezor Suite Solana",
       "repo": "trezor/trezor-suite",
       "url": "https://github.com/trezor/trezor-suite",
@@ -3973,135 +3844,6 @@
         "files": 65,
         "manifests": 8,
         "sha256": "5ae8ea912545ae3b0b9090c22466252b719988314a52aca8bfafa958eda5823f"
-      },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0
-    },
-    {
-      "name": "Jito-Solana Validator",
-      "repo": "jito-foundation/jito-solana",
-      "url": "https://github.com/jito-foundation/jito-solana",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 769,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "d78ce92186f27c607db3b1d8675fa458f7786560",
-      "short_sha": "d78ce921",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 1196,
-      "score": 56,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "conformance/src/cost.rs",
-              "line": 50,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/conformance/src/cost.rs#L50",
-              "snippet": "VersionedMessage::V1(_) => solana_message::v1::MAX_TRANSACTION_SIZE,"
-            },
-            {
-              "file": "core/src/lib.rs",
-              "line": 71,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/core/src/lib.rs#L71",
-              "snippet": "if p.data.len() > solana_message::v1::MAX_TRANSACTION_SIZE"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
-          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
-          "evidence": [
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 11,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/builtins-default-costs/src/lib.rs#L11",
-              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
-            },
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 119,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/builtins-default-costs/src/lib.rs#L119",
-              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
-            },
-            {
-              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
-              "line": 35,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L35",
-              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "cli-output/src/display.rs",
-              "line": 533,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/cli-output/src/display.rs#L533",
-              "snippet": "config: &v1::TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 1,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1196,
-        "manifests": 199,
-        "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
       },
       "runtime_status": "UNTESTED",
       "source_score": 80,
@@ -5040,135 +4782,6 @@
       "runtime_points": 0
     },
     {
-      "name": "Agave Block Production",
-      "repo": "anza-xyz/agave-block-production",
-      "url": "https://github.com/anza-xyz/agave-block-production",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 2,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
-      "short_sha": "cfa33f36",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 1150,
-      "score": 56,
-      "grade": "MODERATE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Version-aware RPC wire sizing (MAX_BASE64_SIZE + solana_message::v1::MAX_TRANSACTION_SIZE) with MAX_BASE64_LEGACY_SIZE = 1644 scoped strictly to legacy/v0 backwards compatibility; 8 KiB TxV1 (#103, #104, #130) and TPU QUIC 8 KiB (#106) merged on SIMD_0742_transaction_8kib_limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "core/src/validator.rs",
-              "line": 649,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/validator.rs#L649",
-              "snippet": "stream_receive_window_size: solana_message::v1::MAX_TRANSACTION_SIZE as u32,"
-            },
-            {
-              "file": "core/src/validator.rs",
-              "line": 650,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/validator.rs#L650",
-              "snippet": "max_stream_data_bytes: solana_message::v1::MAX_TRANSACTION_SIZE as u32,"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; TxV2 with typed signers is in open PR #131.",
-          "fix": "Merge PR #131 (feat(txv2)) while keeping ed25519_program::id() scoped to legacy/v0 execution.",
-          "evidence": [
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 11,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/builtins-default-costs/src/lib.rs#L11",
-              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
-            },
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 119,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/builtins-default-costs/src/lib.rs#L119",
-              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
-            },
-            {
-              "file": "core/src/repair/serve_repair.rs",
-              "line": 55,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/repair/serve_repair.rs#L55",
-              "snippet": "solana_signature::{SIGNATURE_BYTES, Signature},"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "cli-output/src/display.rs",
-              "line": 531,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli-output/src/display.rs#L531",
-              "snippet": "config: &v1::TransactionConfig,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 4,
-        "optionalBudget": 1,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1150,
-        "manifests": 194,
-        "sha256": "5da81db16790037a371772fc30bf29a50769ebe9aec526c9b1293a07132d7f65"
-      },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0
-    },
-    {
       "name": "x402 Solana Payments",
       "repo": "x402-foundation/x402",
       "url": "https://github.com/x402-foundation/x402",
@@ -5286,6 +4899,135 @@
       "source_score": 70,
       "source_points": 49,
       "runtime_points": 0
+    },
+    {
+      "name": "Agave Validator (Mainnet)",
+      "repo": "anza-xyz/agave",
+      "url": "https://github.com/anza-xyz/agave",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 2025,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
+      "short_sha": "ef32498a",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 1136,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
+          "evidence": [
+            {
+              "file": "banking-stage-ingress-types/src/lib.rs",
+              "line": 25,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/banking-stage-ingress-types/src/lib.rs#L25",
+              "snippet": "assert!(buffer.len() <= PACKET_DATA_SIZE);"
+            },
+            {
+              "file": "rpc/src/rpc.rs",
+              "line": 3894,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/rpc/src/rpc.rs#L3894",
+              "snippet": "const MAX_BASE64_SIZE: usize = 5464; // ceil(4096 / 3) * 4"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+          "evidence": [
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 11,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/builtins-default-costs/src/lib.rs#L11",
+              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
+            },
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 119,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/builtins-default-costs/src/lib.rs#L119",
+              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
+            },
+            {
+              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+              "line": 33,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L33",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "cli-output/src/display.rs",
+              "line": 533,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/cli-output/src/display.rs#L533",
+              "snippet": "config: &v1::TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1136,
+        "manifests": 191,
+        "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
+      }
     },
     {
       "name": "Solana Pay",
@@ -5517,6 +5259,135 @@
       "source_score": 70,
       "source_points": 49,
       "runtime_points": 0
+    },
+    {
+      "name": "Jito-Solana Validator",
+      "repo": "jito-foundation/jito-solana",
+      "url": "https://github.com/jito-foundation/jito-solana",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 769,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "d78ce92186f27c607db3b1d8675fa458f7786560",
+      "short_sha": "d78ce921",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 1196,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
+          "evidence": [
+            {
+              "file": "banking-stage-ingress-types/src/lib.rs",
+              "line": 25,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/banking-stage-ingress-types/src/lib.rs#L25",
+              "snippet": "assert!(buffer.len() <= PACKET_DATA_SIZE);"
+            },
+            {
+              "file": "conformance/src/cost.rs",
+              "line": 50,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/conformance/src/cost.rs#L50",
+              "snippet": "VersionedMessage::V1(_) => solana_message::v1::MAX_TRANSACTION_SIZE,"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+          "evidence": [
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 11,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/builtins-default-costs/src/lib.rs#L11",
+              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
+            },
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 119,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/builtins-default-costs/src/lib.rs#L119",
+              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
+            },
+            {
+              "file": "core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs",
+              "line": 35,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/core/src/banking_stage/transaction_scheduler/receive_and_buffer.rs#L35",
+              "snippet": "solana_sdk_ids::{ed25519_program, secp256k1_program, secp256r1_program},"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "cli-output/src/display.rs",
+              "line": 533,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/cli-output/src/display.rs#L533",
+              "snippet": "config: &v1::TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/jito-foundation/jito-solana/blob/d78ce92186f27c607db3b1d8675fa458f7786560/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1196,
+        "manifests": 199,
+        "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
+      }
     },
     {
       "name": "Carbon Indexer",
@@ -6718,6 +6589,135 @@
       "runtime_points": 0
     },
     {
+      "name": "Agave Block Production",
+      "repo": "anza-xyz/agave-block-production",
+      "url": "https://github.com/anza-xyz/agave-block-production",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+      "short_sha": "cfa33f36",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 1150,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
+          "evidence": [
+            {
+              "file": "banking-stage-ingress-types/src/lib.rs",
+              "line": 25,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/banking-stage-ingress-types/src/lib.rs#L25",
+              "snippet": "assert!(buffer.len() <= PACKET_DATA_SIZE);"
+            },
+            {
+              "file": "core/src/validator.rs",
+              "line": 649,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/validator.rs#L649",
+              "snippet": "stream_receive_window_size: solana_message::v1::MAX_TRANSACTION_SIZE as u32,"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime must retain ed25519_program::id() for legacy/v0 backwards compatibility; TxV2 with typed signers is in open PR #131.",
+          "fix": "Merge PR #131 (feat(txv2)) while keeping ed25519_program::id() scoped to legacy/v0 execution.",
+          "evidence": [
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 11,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/builtins-default-costs/src/lib.rs#L11",
+              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
+            },
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 119,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/builtins-default-costs/src/lib.rs#L119",
+              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
+            },
+            {
+              "file": "core/src/repair/serve_repair.rs",
+              "line": 55,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/core/src/repair/serve_repair.rs#L55",
+              "snippet": "solana_signature::{SIGNATURE_BYTES, Signature},"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "cli-output/src/display.rs",
+              "line": 531,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/cli-output/src/display.rs#L531",
+              "snippet": "config: &v1::TransactionConfig,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/anza-xyz/agave-block-production/blob/cfa33f368f44170d82cc807c0fc7777f9cc5255b/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 4,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1150,
+        "manifests": 194,
+        "sha256": "5da81db16790037a371772fc30bf29a50769ebe9aec526c9b1293a07132d7f65"
+      }
+    },
+    {
       "name": "Streamflow SDK",
       "repo": "streamflow-finance/js-sdk",
       "url": "https://github.com/streamflow-finance/js-sdk",
@@ -7338,9 +7338,35 @@
         "experimental": [
           {
             "version": "4.0.0-experimental-20261218223435",
-            "passed": 4
+            "passed": 4,
+            "size_probes": {
+              "tested_at": "2026-12-23T04:15+00:00",
+              "exact_at_limit": {
+                "8192": {
+                  "passed": 2,
+                  "tested": 2
+                },
+                "12288": {
+                  "passed": 0,
+                  "tested": 3
+                }
+              }
+            }
           }
-        ]
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-23T04:15+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 0,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 0,
+              "tested": 3
+            }
+          }
+        }
       },
       "source_points": 56,
       "runtime_points": 0
@@ -7357,6 +7383,54 @@
       "short_sha": "50dbd2ea",
       "pushed_at": "2026-12-23",
       "files_scanned": 1553,
+      "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "Firedancer",
+        "versions": [
+          "26.12.1"
+        ],
+        "version": "26.12.1",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T01:43+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "Firedancer",
+        "versions": [
+          "26.12.1"
+        ],
+        "version": "26.12.1",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-23T01:43+00:00"
+      },
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
       "grade": "LIMITED",
       "checks": {
@@ -7368,22 +7442,22 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Validator runtime supports version-aware TxV1/TxV2 wire sizing while retaining legacy 1,232-byte caps for legacy/v0 compatibility.",
-          "fix": "",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
+          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
           "evidence": [
+            {
+              "file": "src/disco/repair/fd_rserve_tile.c",
+              "line": 33,
+              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/disco/repair/fd_rserve_tile.c#L33",
+              "snippet": "#define FD_RSERVE_MAX_PACKET_SIZE 1232"
+            },
             {
               "file": "src/ballet/txn/fd_txn.h",
               "line": 146,
               "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn.h#L146",
               "snippet": "#define FD_TXN_MTU_V0 (1232UL)"
-            },
-            {
-              "file": "src/ballet/txn/fd_txn_build.c",
-              "line": 288,
-              "url": "https://github.com/firedancer-io/firedancer/blob/50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65/src/ballet/txn/fd_txn_build.c#L288",
-              "snippet": "uchar out_[ FD_TXN_MTU_V0 ] ) {"
             }
           ]
         },
@@ -7454,55 +7528,7 @@
         "files": 1553,
         "manifests": 1,
         "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
-      },
-      "source_score": 80,
-      "v2_failure": {
-        "package": "Firedancer",
-        "versions": [
-          "26.12.1"
-        ],
-        "version": "26.12.1",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T01:43+00:00"
-      },
-      "runtime_status": "FAILED",
-      "runtime_evidence": {
-        "package": "Firedancer",
-        "versions": [
-          "26.12.1"
-        ],
-        "version": "26.12.1",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-23T01:43+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "source_points": 56,
-      "runtime_points": 0
+      }
     },
     {
       "name": "Anza Kit (@solana/kit)",
@@ -7669,9 +7695,35 @@
         "experimental": [
           {
             "version": "8.7.0-experimental-20261222145545",
-            "passed": 4
+            "passed": 4,
+            "size_probes": {
+              "tested_at": "2026-12-23T04:15+00:00",
+              "exact_at_limit": {
+                "8192": {
+                  "passed": 2,
+                  "tested": 2
+                },
+                "12288": {
+                  "passed": 0,
+                  "tested": 3
+                }
+              }
+            }
           }
-        ]
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-23T04:15+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 0,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 0,
+              "tested": 3
+            }
+          }
+        }
       },
       "source_points": 49,
       "runtime_points": 0
@@ -7966,7 +8018,20 @@
             "bytes": 8192,
             "result": "cannot read"
           }
-        ]
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-23T04:15+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 0,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 0,
+              "tested": 3
+            }
+          }
+        }
       },
       "source_points": 56,
       "runtime_points": 0
@@ -8279,7 +8344,20 @@
             "bytes": 8192,
             "result": "cannot read"
           }
-        ]
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-23T04:15+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 0,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 0,
+              "tested": 3
+            }
+          }
+        }
       },
       "source_points": 56,
       "runtime_points": 0

@@ -52,6 +52,11 @@ const range = ({ count, ci95 }: Share) =>
     ? `95% interval ${pct(ci95[0])} to ${pct(ci95[1])}`
     : "no cases in the sample";
 const day = (time: number) => new Date(time * 1000).toISOString().slice(0, 10);
+const signerLimits = study.signer_limits;
+const decimalOver = signerLimits.reduce(
+  (sum, row) => sum + row.over["12000"],
+  0,
+);
 const limits = [4096, 8192, 12288, 16384] as const;
 const scenarios = [
   { key: "payer", label: "Fee payer only", tone: "is-mint" },
@@ -251,6 +256,73 @@ export default function Replay() {
           days, so treat them as rough.
         </figcaption>
       </figure>
+      <div className="replay-block">
+        <div className="replay-block-head">
+          <h3>Which signer counts benefit from 12 KiB?</h3>
+          <span className="replay-meta-note">
+            Every signer uses ML-DSA-44 · modeled wire sizes
+          </span>
+        </div>
+        <p className="sim-sub">
+          Moving from 8 to 12 KiB brings{" "}
+          {fmt(mldsa.all.over["8192"].count - mldsa.all.over["12288"].count)}{" "}
+          more transactions within the byte cap. Two signers leave 724 B for the
+          message at 8 KiB. Three leave 1,086 B at 12 KiB. Four signatures alone
+          take 14,936 B.
+        </p>
+        <TableScroll>
+          <table
+            className="replay-table"
+            aria-label="Modeled transaction counts by signer count"
+          >
+            <thead>
+              <tr>
+                {[
+                  "Signers",
+                  "Sample",
+                  "Over 8 KiB",
+                  "Newly fit at 12 KiB",
+                  "Over 12 KiB",
+                  "Over 16 KiB",
+                ].map((label) => (
+                  <th key={label} scope="col">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {signerLimits.map(({ signers, total, over }) => (
+                <tr key={signers}>
+                  <th scope="row">{signers}</th>
+                  {[
+                    total,
+                    over["8192"],
+                    over["8192"] - over["12288"],
+                    over["12288"],
+                    over["16384"],
+                  ].map((n, i) => (
+                    <td key={i} className="num">
+                      {fmt(n)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
+        <p className="replay-footnote">
+          A decimal 12 KB limit (12,000 B) leaves {fmt(decimalOver)} over the
+          limit, compared with {fmt(mldsa.all.over["12288"].count)} at 12 KiB
+          (12,288 B). At 16 KiB, {fmt(mldsa.all.over["16384"].count)} still
+          exceed the limit. These counts measure byte fit only. Neither larger
+          limit was tested on a validator here.{" "}
+          <a href={source + "/blob/main/PQ_PERFORMANCE.md"}>
+            See the performance test plan for PQ and Constellation
+          </a>
+          .
+        </p>
+      </div>
       <div className="replay-block">
         <div className="replay-block-head">
           <h3>Results by program</h3>

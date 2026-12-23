@@ -4,8 +4,23 @@ import {
   runtimeLabels,
   type IndexKind,
   type Repository,
+  type SizeProbes,
 } from "../lib/audit";
 import { receiptFor } from "../lib/receipts";
+function BoundaryResults({ probes }: { probes?: SizeProbes }) {
+  if (!probes) return null;
+  const counts = probes.exact_at_limit;
+  return (
+    <>
+      {" "}
+      <a href="/transactions/#wire-boundaries">Offline round trips</a> at 8 KiB:{" "}
+      {counts["8192"].passed}/{counts["8192"].tested} · at 12 KiB:{" "}
+      {counts["12288"].passed}/{counts["12288"].tested}. These signer tests are
+      unscored.
+    </>
+  );
+}
+
 const states: Record<string, [string, string]> = {
   PASS: ["Pass", "✓"],
   PARTIAL: ["Partial", "−"],
@@ -127,12 +142,14 @@ export function Evidence({
                 >
                   See compatibility tests
                 </a>
+                <BoundaryResults probes={repo.runtime_evidence.size_probes} />
               </p>
               {repo.runtime_evidence.experimental?.map((build) => (
                 <p key={build.version} style={{ overflowWrap: "anywhere" }}>
                   Experimental {build.version} passed {build.passed} of{" "}
                   {repo.runtime_evidence?.fixtures} fixtures. Only the stable
                   release counts toward this score.
+                  <BoundaryResults probes={build.size_probes} />
                 </p>
               ))}
               <details>

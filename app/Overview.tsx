@@ -39,7 +39,8 @@ export default function Overview({
             ) : (
               <>
                 Source checks account for 70 points. The other 30 require a
-                complete V2 test pass. Of {rows.length} repositories,{" "}
+                complete V2 test pass up to 8 KiB. The 12 KiB model is unscored.
+                Of {rows.length} repositories,{" "}
                 {rows.filter((r) => r.runtime_evidence).length} have comparable
                 runtime tests.
               </>

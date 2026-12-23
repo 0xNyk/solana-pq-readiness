@@ -2,7 +2,7 @@ export const checks = [
   { key: "off_curve", label: "Off-curve ML-DSA-44 PDA / ATA support" },
   {
     key: "wire_limit",
-    label: "TxV2 8 KiB wire cap (no hardcoded 1,232 B limit)",
+    label: "Legacy wire cap review (1,232 B)",
   },
   { key: "crypto_assumptions", label: "Post-quantum signature abstraction" },
   { key: "txv2_config", label: "TxV2 header priority fee and CU config" },
@@ -37,6 +37,10 @@ export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
   return kind === "pq" ? checks : constellationChecks;
 }
+export type SizeProbes = {
+  tested_at: string;
+  exact_at_limit: Record<string, { passed: number; tested: number }>;
+};
 type Check = {
   status: string;
   points: number;
@@ -68,7 +72,12 @@ export type Repository = {
     versions: string[];
     fixtures: number;
     outcomes: { transaction: string; bytes: number; result: string }[];
-    experimental?: { version: string; passed: number }[];
+    size_probes?: SizeProbes;
+    experimental?: {
+      version: string;
+      passed: number;
+      size_probes?: SizeProbes;
+    }[];
     decoder?: string;
     tested_at: string;
   };

@@ -27,6 +27,35 @@ class ParserScoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_boundaries(invalid)
 
+    def test_offline_probes_match_exact_build_and_are_unscored(self):
+        proof = runtime.measurements()["anza-xyz/kit"]
+        release = proof["size_probes"]["exact_at_limit"]
+        preview = proof["experimental"][0]["size_probes"]["exact_at_limit"]
+        self.assertEqual(release["8192"], {"passed": 0, "tested": 2})
+        self.assertEqual(preview["8192"], {"passed": 2, "tested": 2})
+        self.assertEqual(preview["12288"], {"passed": 0, "tested": 3})
+        self.assertEqual(
+            runtime.runtime_fields("anza-xyz/kit")["runtime_status"], "FAILED"
+        )
+        self.assertNotIn("size_probes", runtime.measurements()["kevinheavey/solders"])
+
+    def test_boundary_builds_cannot_disappear_or_cross_versions(self):
+        profile = json.loads((runtime.COMPAT / "boundaries.json").read_text())
+        evidence = runtime.collect(self.results, self.wires)
+        package = "@solana/web3.js"
+        proof = runtime.attach_boundaries(deepcopy(evidence), profile)[
+            "solana-foundation/solana-web3.js"
+        ]
+        self.assertEqual(proof["version"], "3.2.1")
+        self.assertEqual(proof["size_probes"]["exact_at_limit"]["8192"]["passed"], 0)
+        self.assertEqual(
+            proof["experimental"][0]["size_probes"]["exact_at_limit"]["8192"]["passed"],
+            2,
+        )
+        profile["tests"] = [r for r in profile["tests"] if r["sdk"] != package]
+        with self.assertRaisesRegex(ValueError, "Incomplete SDK boundary matrix"):
+            runtime.attach_boundaries(evidence, profile)
+
     def test_all_rows_have_verified_breakdowns(self):
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
         measured = set()

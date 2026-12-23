@@ -52,7 +52,7 @@ function wire(bytes, count) {
 
 export const boundaries = [8191, 8192, 8193, 12287, 12288, 12289].flatMap(
   (bytes) =>
-    (bytes >= 3 * 3734 ? [1, 3] : [1]).map((signers) => ({
+    (bytes >= 3 * 3734 ? [1, 2, 3] : [1, 2]).map((signers) => ({
       bytes,
       signers,
       wire: wire(bytes, signers),

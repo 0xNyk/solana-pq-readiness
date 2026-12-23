@@ -119,9 +119,13 @@ def ownerRule (f : PQFacts) : Signal :=
   else if f.safeAta then partialMatch else absent
 
 def wireRule (f : PQFacts) : Signal :=
-  if f.validator && f.sizeSupport then full
-  else if f.hardCap then (if f.sizeSupport then partialMatch else absent)
+  if f.hardCap then (if f.sizeSupport then partialMatch else absent)
   else if f.v1Only || f.partialSelector then partialMatch else full
+
+theorem unresolved_cap_no_full_credit (f : PQFacts) (h : f.hardCap = true) :
+    wireRule f ≠ full := by
+  simp [wireRule, h]
+  split <;> decide
 
 def signatureRule (f : PQFacts) : Signal :=
   if f.pqSource || f.pqDependency || !f.legacyCrypto then full

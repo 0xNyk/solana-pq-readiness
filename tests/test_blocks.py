@@ -62,6 +62,14 @@ class BlocksTests(unittest.TestCase):
         self.assertEqual((batch["count"], batch["over_12288"], batch["min"]), (2, 2, 1100 + 3 * 3734))
         self.assertEqual(batch["without"]["8192"], {"count": 1, "pct": 50.0})
 
+    def test_inclusive_two_and_three_signer_limits(self):
+        rows = [["0", "1", "0", str(n), "", "", "", str(cap - n * 3734 + delta)]
+                for n, cap in [(2, 8192), (3, 12288)] for delta in (-1, 0, 1)]
+        two, three = self.blocks.signer_limits(rows)
+        self.assertEqual(two["over"]["8192"], 1)
+        self.assertEqual(three["over"]["12288"], 1)
+        self.assertEqual(three["over"]["12000"], 3)
+
     def test_base58_keeps_leading_zeros(self):
         self.assertEqual(self.blocks.b58encode(bytes(32)), "1" * 32)
         self.assertEqual(self.blocks.b58decode(self.blocks.b58encode(self.blocks.VOTE)), self.blocks.VOTE)
@@ -76,6 +84,11 @@ class SavedStudyTests(unittest.TestCase):
         self.assertEqual(len({(row["block"], row["index"]) for row in rows}), len(rows))
         self.assertEqual(len({block["slot"] for block in study["blocks"]}), len(study["blocks"]))
         over = [row for row in rows if int(row["bytes"]) and int(row["message_bytes"]) + 3734 * int(row["signers"]) > 8192]
+        by_signers = study["signer_limits"]
+        self.assertEqual(sum(r["total"] for r in by_signers), len(rows))
+        for cap in ("8192", "12000", "12288", "16384"):
+            expected = sum(int(r["message_bytes"]) + 3734 * int(r["signers"]) > int(cap) for r in rows)
+            self.assertEqual(sum(r["over"][cap] for r in by_signers), expected)
         self.assertTrue(all(row["signature"] for row in over))
         self.assertTrue(all(row["invoked"] for row in over))
         self.assertEqual(len(over), study["groups"]["All non-vote transactions"]["schemes"]["ml_dsa_44"]["all"]["over"]["8192"]["count"])

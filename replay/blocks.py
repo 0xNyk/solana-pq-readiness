@@ -242,12 +242,26 @@ def largest_batch(rows, days, blocks):
             "blocks": len({o[2] for o in same}), "days": len({int(o[2]) * days // blocks for o in same}), "without": without}
 
 
+def signer_limits(rows):
+    """Count wire overflows with every signer using ML-DSA-44, inclusive caps."""
+    sizes = collections.defaultdict(list)
+    for row in rows:
+        n = int(row[3])
+        sizes[n].append(int(row[7]) + n * SLOTS["ml_dsa_44"])
+    return [
+        {"signers": n, "total": len(values),
+         "over": {str(limit): sum(size > limit for size in values)
+                  for limit in (8192, 12000, 12288, 16384)}}
+        for n, values in sorted(sizes.items())
+    ]
+
+
 def report(sample, rows):
     blocks = len(sample["blocks"])
     if sum(b["transactions"] for b in sample["blocks"]) != len(rows): raise ValueError("block counts do not match the rows")
     groups = {"All non-vote transactions": rows, "Successful transactions": [r for r in rows if r[8] == "1"], "Multi-signer transactions": [r for r in rows if int(r[3]) > 1]}
     for name in PROGRAMS: groups[name] = [r for r in rows if name in r[10].split("|")]
-    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "largest_batch": largest_batch(rows, int(sample["days"]), blocks), "groups": {k: summarize(v, blocks) for k, v in groups.items() if v}}
+    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "signer_limits": signer_limits(rows), "largest_batch": largest_batch(rows, int(sample["days"]), blocks), "groups": {k: summarize(v, blocks, int(sample["days"])) for k, v in groups.items() if v}}
 
 
 def main():
