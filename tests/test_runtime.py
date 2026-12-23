@@ -135,6 +135,18 @@ class ParserScoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runtime.collect_libraries({**self.results, "carriers": changed}, self.wires)
 
+    def test_size_results_stay_out_of_the_score_and_must_be_complete(self):
+        proof = runtime.measurements()["solana-foundation/explorer"]
+        self.assertEqual(
+            proof["size_probes"]["exact_at_limit"],
+            {"8192": {"passed": 2, "tested": 2}, "12288": {"passed": 3, "tested": 3}},
+        )
+        self.assertEqual(proof["fixtures"], 4)
+        rows = self.results["sizes"]
+        for changed in (rows[1:], [*rows, rows[0]], [dict(rows[0], sized="a/b"), *rows[1:]]):
+            with self.assertRaises(ValueError):
+                runtime.collect_projects({**self.results, "sizes": changed}, self.wires)
+
     def test_repositories_without_a_reader_keep_the_untested_score(self):
         tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)
         self.assertFalse(tested & {r.lower() for r in runtime.NO_READER})

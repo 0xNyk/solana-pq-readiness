@@ -61,8 +61,11 @@ export type Support = Record<
   (typeof supportColumns)[number]["key"],
   { answer: Answer; why: string }
 >;
-/** Matches that a person read and found harmless for transactions. They cover one commit each. */
-const harmless: Record<string, { commit: string; check: string }> = {
+/** Source matches we read in the code. Each covers one commit. Without a reason, the match is harmless. */
+const reviewed: Record<
+  string,
+  { commit: string; check: string; pq?: string; size?: string }
+> = {
   // Lists the built-in signature programs for a test harness.
   "anza-xyz/mollusk": {
     commit: "01995b1103c3d53b8a7e675afe44457ad6570baf",
@@ -73,8 +76,55 @@ const harmless: Record<string, { commit: string; check: string }> = {
     commit: "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
     check: "crypto_assumptions",
   },
+  "solana-program/address-lookup-table": {
+    commit: "5ce921dc33031948b8faa6df19440c9022e8b662",
+    check: "wire_limit",
+    size: "The program refuses instruction data above 1,232 bytes, so one call can add at most 38 addresses to a table. Other instructions are smaller.",
+  },
+  "jito-foundation/restaking": {
+    commit: "3ca67182bc6294edf996dc13508555a80bc1fbe1",
+    check: "wire_limit",
+    pq: "Its cranker splits work into transactions of at most 1,232 bytes, and one ML-DSA-44 signature is larger than that.",
+    size: "Its cranker splits work into transactions of at most 1,232 bytes.",
+  },
+  "jito-foundation/stakenet": {
+    commit: "cad5228658cd5530a6039c5b3534175613ecb7a8",
+    check: "wire_limit",
+    pq: "Its SDK fills transactions up to 1,232 bytes, and one ML-DSA-44 signature is larger than that.",
+    size: "Its SDK fills transactions up to 1,232 bytes.",
+  },
+  "orca-so/whirlpools": {
+    commit: "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+    check: "wire_limit",
+    pq: "The transaction builder in its legacy SDK stops above 1,232 bytes, and one ML-DSA-44 signature is larger than that.",
+    size: "The transaction builder in its legacy SDK stops above 1,232 bytes.",
+  },
+  "Squads-Protocol/v4": {
+    commit: "8c41b259aea113d2160f2581498262e32c440dba",
+    check: "wire_limit",
+    pq: "Its SDK works out the space left for a memo from a 1,232-byte limit, and one ML-DSA-44 signature is larger than that.",
+    size: "Its SDK works out the space left for a memo from a 1,232-byte limit.",
+  },
+  "mayan-finance/swap-sdk": {
+    commit: "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+    check: "wire_limit",
+    pq: "Its SDK rejects a swap above 1,232 bytes, and one ML-DSA-44 signature is larger than that.",
+    size: "Its SDK rejects a swap above 1,232 bytes.",
+  },
+  "solana-program/stake-pool": {
+    commit: "98889d02bcc3c59e5184fe6ec2586261f6ac109a",
+    check: "off_curve",
+    pq: "Its legacy JavaScript client refuses to derive a token account for an owner that is off the Ed25519 curve, as an ML-DSA-44 address can be.",
+  },
 };
-/** Only a test earns a yes. Source checks can find a possible blocker but never prove support. */
+/** Limits outside the parser we tested, read in the code at one commit. */
+const caps: Record<string, { commit: string; why: string }> = {
+  "apfitzge/agave": {
+    commit: "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+    why: "The validator refuses V2 transactions above 8,192 bytes. We read this limit in runtime-transaction/src/transaction_limits.rs.",
+  },
+};
+/** Only a test earns a yes. A size limit in the code can earn a no. Other source matches are possible blockers. */
 export function support(repo: Repository): Support {
   const test = repo.runtime_evidence;
   if (test) {
@@ -102,6 +152,7 @@ export function support(repo: Repository): Support {
     const full = test.outcomes.filter((o) => o.bytes === 8192);
     const read = full.length > 0 && full.every((o) => o.result === "ok");
     const large = at("12288");
+    const cap = caps[repo.repo];
     return {
       pq: {
         answer: test.passed === test.fixtures ? "YES" : "PARTIAL",
@@ -115,12 +166,15 @@ export function support(repo: Repository): Support {
             ? `${build} could not read a V2 transaction of 8,192 bytes.`
             : "We have not tested this size.",
       },
-      kib12: {
-        answer: large ? (large.all ? "YES" : "NO") : "UNKNOWN",
-        why: large
-          ? `${build} passed ${large.passed} of ${large.tested} tests at 12 KiB.`
-          : "We have not tested this size.",
-      },
+      kib12:
+        cap?.commit === repo.head_sha
+          ? { answer: "NO", why: cap.why }
+          : {
+              answer: large ? (large.all ? "YES" : "NO") : "UNKNOWN",
+              why: large
+                ? `${build} read ${large.passed} of ${large.tested} test transactions of exactly 12,288 bytes. Edgenet itself refuses more than 8,192 bytes.`
+                : "We have not tested this size.",
+            },
     };
   }
   const library = repo.library_test;
@@ -131,31 +185,36 @@ export function support(repo: Repository): Support {
     } as const;
     return { pq: no, kib8: no, kib12: no };
   }
-  const read = harmless[repo.repo];
-  const blocker = (keys: string[]) =>
-    keys
-      .filter((k) => !(read?.commit === repo.head_sha && read.check === k))
-      .map((k) => repo.checks[k])
-      .find((c) => c.status === "FAIL");
+  const note = reviewed[repo.repo];
+  const read = note?.commit === repo.head_sha ? note : undefined;
   const rest: Support["pq"] = repo.no_reader
     ? {
         answer: "NOT_APPLICABLE",
-        why: "We found no shipped code here that reads a raw transaction, and the source scan found no likely blocker.",
+        why: "We found no shipped code here that reads a raw transaction, and the source scan found no likely blocker for this.",
       }
     : {
         answer: "UNKNOWN",
         why: `We have no V2 test for this project. ${repo.untested_reason ?? ""}`.trim(),
       };
-  const verdict = (keys: string[]): Support["pq"] => {
-    const found = blocker(keys);
-    return found
-      ? { answer: "BLOCKED", why: `Source scan: ${found.summary}` }
-      : rest;
+  const verdict = (keys: string[], reason?: string): Support["pq"] => {
+    const found = keys.find(
+      (k) =>
+        repo.checks[k].status === "FAIL" && (read?.check !== k || !!reason),
+    );
+    if (!found) return rest;
+    return {
+      answer: "BLOCKED",
+      why:
+        read?.check === found && reason
+          ? `We read the code. ${reason}`
+          : `Source scan: ${repo.checks[found].summary}`,
+    };
   };
+  const size = verdict(["wire_limit"], read?.size);
   return {
-    pq: verdict(["wire_limit", "crypto_assumptions", "off_curve"]),
-    kib8: verdict(["wire_limit"]),
-    kib12: verdict(["wire_limit"]),
+    pq: verdict(["wire_limit", "crypto_assumptions", "off_curve"], read?.pq),
+    kib8: size,
+    kib12: size,
   };
 }
 export type IndexKind = "pq" | "constellation";

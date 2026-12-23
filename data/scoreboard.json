@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:50:26Z",
+  "generated_at": "2026-12-23T13:58:00Z",
   "audit_date": "Dec 23, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
@@ -161,7 +161,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -183,7 +183,20 @@
             "bytes": 8192,
             "result": "ok"
           }
-        ]
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-23T13:57+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 2,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 3,
+              "tested": 3
+            }
+          }
+        }
       }
     },
     {
@@ -306,7 +319,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -420,7 +433,7 @@
         "uses": "It runs transactions in this type, and its Node package refuses versions above v1.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -776,7 +789,7 @@
         "uses": "It finds signatures with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -1298,7 +1311,7 @@
         "uses": "Its published package handles transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -1484,7 +1497,7 @@
         "uses": "Its command line tool builds and signs transactions in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -1776,7 +1789,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -2552,7 +2565,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -2651,7 +2664,7 @@
         "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -2849,7 +2862,7 @@
         "uses": "Its Solana signer handles transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -3137,7 +3150,7 @@
         "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -4035,7 +4048,7 @@
         "uses": "Its TypeScript client is built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -4261,7 +4274,7 @@
         "uses": "It builds and reads its newest format, v1, with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -4365,7 +4378,15 @@
       "source_score": 80,
       "source_points": 56,
       "runtime_points": 0,
-      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.99.0",
+        "uses": "Its web3.js package reads signed transactions with this version.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "Meteora DLMM SDK",
@@ -5890,7 +5911,7 @@
         "uses": "It asks RPC servers for transactions up to v1 only, through this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -6015,7 +6036,15 @@
       "source_score": 70,
       "source_points": 49,
       "runtime_points": 0,
-      "untested_reason": "Its SDK asks the RPC server for transactions up to v1 only."
+      "untested_reason": "Its SDK asks the RPC server for transactions up to v1 only.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.70.3",
+        "uses": "Its lock file pins its SDK to this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "Kamino Liquidity SDK",
@@ -6250,7 +6279,7 @@
         "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -6630,7 +6659,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6664,7 +6693,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -6785,7 +6814,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6813,7 +6842,7 @@
             "version": "4.0.0-experimental-20261218223435",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T13:50+00:00",
+              "tested_at": "2026-12-23T13:57+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -6828,7 +6857,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T13:50+00:00",
+          "tested_at": "2026-12-23T13:57+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -6851,7 +6880,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -6992,7 +7021,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7026,7 +7055,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -7160,7 +7189,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7194,7 +7223,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -7320,7 +7349,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7353,7 +7382,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -7479,7 +7508,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7513,7 +7542,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -7654,7 +7683,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7688,7 +7717,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -7821,7 +7850,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7849,7 +7878,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T13:50+00:00",
+              "tested_at": "2026-12-23T13:57+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -7864,7 +7893,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T13:50+00:00",
+          "tested_at": "2026-12-23T13:57+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7886,7 +7915,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8002,7 +8031,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8036,7 +8065,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8152,7 +8181,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8186,7 +8215,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8302,7 +8331,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8335,7 +8364,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8448,7 +8477,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8472,7 +8501,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T13:50+00:00",
+          "tested_at": "2026-12-23T13:57+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8494,7 +8523,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8603,7 +8632,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8637,7 +8666,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8764,7 +8793,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8797,7 +8826,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -8899,7 +8928,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8933,7 +8962,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9035,7 +9064,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9069,7 +9098,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9189,7 +9218,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9213,7 +9242,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T13:50+00:00",
+          "tested_at": "2026-12-23T13:57+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -9235,7 +9264,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9344,7 +9373,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9378,7 +9407,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9486,7 +9515,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9519,7 +9548,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9653,7 +9682,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9687,7 +9716,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9795,7 +9824,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9828,7 +9857,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -9983,7 +10012,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10018,7 +10047,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10172,7 +10201,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10206,7 +10235,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10326,7 +10355,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10359,7 +10388,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10500,7 +10529,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10534,7 +10563,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10648,7 +10677,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10682,7 +10711,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10808,7 +10837,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10841,7 +10870,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -10982,7 +11011,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11016,7 +11045,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11117,7 +11146,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11150,7 +11179,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11292,7 +11321,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11326,7 +11355,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11452,7 +11481,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11485,7 +11514,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11626,7 +11655,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11660,7 +11689,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11823,7 +11852,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11857,7 +11886,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -11990,7 +12019,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12025,7 +12054,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -12321,7 +12350,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12355,7 +12384,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -12482,7 +12511,15 @@
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it."
+      "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.98.4",
+        "uses": "It reads signed transactions with this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "Orca Whirlpools",
@@ -13097,7 +13134,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13131,7 +13168,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -13268,7 +13305,15 @@
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "untested_reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves."
+      "untested_reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.95.2",
+        "uses": "Its router reads swap transactions with this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "Jito StakeNet",
@@ -13558,7 +13603,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13592,7 +13637,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -13911,7 +13956,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13945,7 +13990,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -14219,7 +14264,15 @@
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "untested_reason": "Its wallet tells apps that it supports only legacy and v0 transactions."
+      "untested_reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.99.0",
+        "uses": "Its wallet reads transactions with this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "OKX Solana Wallet SDK",
@@ -14393,7 +14446,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14428,7 +14481,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -14746,7 +14799,15 @@
       "source_score": 20,
       "source_points": 14,
       "runtime_points": 0,
-      "untested_reason": "Its client asks the RPC server for legacy transactions only."
+      "untested_reason": "Its client asks the RPC server for legacy transactions only.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.98.4",
+        "uses": "Its TypeScript clients are built on this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-23T13:57+00:00"
+      }
     },
     {
       "name": "Drift Protocol v2",
@@ -14923,7 +14984,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14957,7 +15018,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     },
     {
@@ -15148,7 +15209,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00",
+        "tested_at": "2026-12-23T13:57+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15183,7 +15244,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T13:50+00:00"
+        "tested_at": "2026-12-23T13:57+00:00"
       }
     }
   ],

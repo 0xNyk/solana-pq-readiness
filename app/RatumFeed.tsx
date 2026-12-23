@@ -127,6 +127,15 @@ function formatUtcTimestamp(iso: string): string {
   return `${yyyy}-${mm}-${dd} ${hh}:${min} UTC`;
 }
 
+/** The feed states its own schedule. Four missed updates means it is not live. */
+function isStale({ generatedAt, autoSyncInterval }: RatumFeedData): boolean {
+  const hours = Number(/^(\d+)h$/.exec(autoSyncInterval)?.[1] ?? 6);
+  return !(
+    Date.now() - new Date(generatedAt).getTime() <=
+    4 * hours * 3_600_000
+  );
+}
+
 function readCachedFeed(): RatumFeedData | null {
   try {
     const raw = window.sessionStorage.getItem(CACHE_KEY);
@@ -210,6 +219,7 @@ export default function RatumFeed() {
 
   const data = state.status === "ready" ? state.data : null;
   const s = data?.summary;
+  const stale = data !== null && isStale(data);
   const total = s && s.totalPrograms > 0 ? s.totalPrograms : 1;
 
   const tiers = s
@@ -257,7 +267,9 @@ export default function RatumFeed() {
       <div className="replay-head">
         <div>
           <div className="sim-eyebrow">
-            Ratum · Updated every {data ? data.autoSyncInterval : "6h"}
+            {data && !stale
+              ? `Ratum · Updated every ${data.autoSyncInterval}`
+              : "Ratum"}
           </div>
           <h2 id="ratum-heading">Mainnet Deployed-ELF Readiness</h2>
           <p className="sim-sub">
@@ -289,15 +301,15 @@ export default function RatumFeed() {
           <span
             className={
               "ratum-status-pill" +
-              (state.status === "ready"
+              (state.status === "ready" && !stale
                 ? " is-live"
-                : state.status === "unavailable"
+                : state.status === "unavailable" || stale
                   ? " is-warn"
                   : "")
             }
           >
             {state.status === "ready" && data
-              ? `Live · ${formatUtcTimestamp(data.generatedAt)}`
+              ? `${stale ? "Last updated" : "Live"} · ${formatUtcTimestamp(data.generatedAt)}`
               : state.status === "loading"
                 ? "Syncing live feed..."
                 : "Live feed unavailable"}
@@ -462,16 +474,15 @@ export default function RatumFeed() {
             </div>
 
             <p className="ratum-rubric">
-              {data.pqcRubric}. Live feed synced every {data.autoSyncInterval}{" "}
-              via Mainnet RPC from{" "}
+              {data.pqcRubric}. Ratum reads Mainnet RPC. We load{" "}
               <a
                 href={RATUM_FEED_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 ratum.xyz/index.json
-              </a>
-              .
+              </a>{" "}
+              when you open this page.
             </p>
           </div>
         </>

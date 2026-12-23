@@ -1,4 +1,4 @@
-// Read every saved transaction with the library versions that untested projects install. See carriers.json.
+// Read every saved transaction with the library versions that untested projects install. See untested.json.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 

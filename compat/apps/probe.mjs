@@ -19,7 +19,7 @@ import loadTrezor from "@trezor/network-solana/runtime";
 import { decodeTransactionFromPayload } from "@x402/svm";
 import ts from "typescript";
 
-import { check } from "../read.mjs";
+import { check, checkSizes } from "../read.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -114,7 +114,7 @@ const { decodeWireTransaction } = require(
 );
 const { getBase58Encoder } = require("@solana/kit");
 const raw = (signature) => Buffer.from(getBase58Encoder().encode(signature));
-await check(explorer, projects[explorer].package, version(explorer), {
+const explorerReader = {
   read: (bytes) => decodeWireTransaction(new Uint8Array(bytes)),
   // Explorer only reads. Joining its decoded parts again shows that it kept every signature and key.
   write: ({ version, messageBytes, signatures }) => {
@@ -143,4 +143,11 @@ await check(explorer, projects[explorer].package, version(explorer), {
     ]);
   },
   isV2: (transaction) => transaction.version === 2,
-});
+};
+await check(
+  explorer,
+  projects[explorer].package,
+  version(explorer),
+  explorerReader,
+);
+await checkSizes(explorer, explorerReader);

@@ -180,6 +180,7 @@ def main():
         ],
         "projects": [r for r in rows if "project" in r],
         "carriers": [r for r in rows if "carrier" in r],
+        "sizes": [r for r in rows if "sized" in r],
         "dependents": [r for r in rows if "requires" in r],
         "limits": [r for r in rows if "outcome" in r],
         "wallets": [r for r in rows if "check" in r],

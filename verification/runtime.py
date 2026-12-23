@@ -206,6 +206,10 @@ NO_READER = json.loads((COMPAT / "no-reader.json").read_text())
 UNSCORED = json.loads((COMPAT / "untested.json").read_text())
 
 
+# Transactions in compat/sizes.json, as (bytes, signers).
+SIZES = [(8192, 1), (8192, 2), (12288, 1), (12288, 2), (12288, 3)]
+
+
 def manifest():
     """Digest of the pins that saved project results were measured with."""
     return sha256(json.dumps(PROJECTS, sort_keys=True).encode()).hexdigest()
@@ -239,10 +243,18 @@ def collect_projects(results, wires):
         if formats[key] in controls and row["result"] not in {"ok", "read only"}:
             raise ValueError(f"{repo}: failed format control")
         observed[repo][key] = row["result"]
+    sizes = {repo: {} for repo in PROJECTS}
+    for row in results["sizes"]:
+        case = (row["bytes"], row["signers"])
+        if row["sized"] not in sizes or case in sizes[row["sized"]] or type(row["ok"]) is not bool:
+            raise ValueError(f"{row['sized']}: invalid size result")
+        sizes[row["sized"]][case] = row["ok"]
     evidence = {}
     for repo, outcomes in observed.items():
         if outcomes.keys() != formats.keys():
             raise ValueError(f"{repo}: missing outcomes")
+        if sizes[repo] and sorted(sizes[repo]) != SIZES:
+            raise ValueError(f"{repo}: incomplete size results")
         if repo.lower() in PACKAGES:
             raise ValueError(f"{repo}: mapped twice")
         project = PROJECTS[repo]
@@ -266,6 +278,17 @@ def collect_projects(results, wires):
                 for w in fixtures
             ],
         }
+        if sizes[repo]:
+            evidence[repo.lower()]["size_probes"] = {
+                "tested_at": results["tested_at"],
+                "exact_at_limit": {
+                    str(limit): {
+                        "passed": sum(ok for (size, _), ok in sizes[repo].items() if size == limit),
+                        "tested": sum(size == limit for size, _ in sizes[repo]),
+                    }
+                    for limit in (8192, 12288)
+                },
+            }
     return evidence
 
 

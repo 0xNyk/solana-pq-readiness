@@ -42,6 +42,7 @@ test.describe("Ratum Mainnet deployed-ELF strip", () => {
       });
     });
 
+    await page.clock.setFixedTime(new Date("2026-12-22T10:00:00Z"));
     await page.goto("/");
 
     const section = page.locator("#mainnet-elf-layer");
@@ -62,6 +63,18 @@ test.describe("Ratum Mainnet deployed-ELF strip", () => {
     await expect(
       page.locator('footer a[href="https://ratum.xyz"]'),
     ).toContainText("Ratum ELF Index");
+  });
+
+  test("does not call an old feed live", async ({ page }) => {
+    await page.route("https://ratum.xyz/index.json", (route) =>
+      route.fulfill({ json: samplePayload }),
+    );
+    await page.clock.setFixedTime(new Date("2026-12-23T14:00:00Z"));
+    await page.goto("/");
+    const section = page.locator("#mainnet-elf-layer");
+    await expect(section).toContainText("Last updated · 2026-12-21 16:47 UTC");
+    await expect(section).not.toContainText("Live ·");
+    await expect(section).not.toContainText("Updated every");
   });
 
   test("falls back gracefully when ratum.xyz/index.json is unreachable", async ({

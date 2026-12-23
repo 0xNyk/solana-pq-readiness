@@ -2,7 +2,12 @@
   "blockworks-foundation/mango-v4": {
     "commit": "ee671d24bb4f9386adc2d146f5180d4760838222",
     "reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
-    "label": "quote server gone"
+    "label": "quote server gone",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.95.2",
+      "uses": "Its router reads swap transactions with this version of web3.js."
+    }
   },
   "coinbase/cdp-sdk": {
     "commit": "91e48a6f775d14d0f45292583829e39b59596c21",
@@ -37,12 +42,22 @@
   "lazor-kit/lazor-kit": {
     "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
     "reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
-    "label": "accepts legacy and v0 only"
+    "label": "accepts legacy and v0 only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.99.0",
+      "uses": "Its wallet reads transactions with this version of web3.js."
+    }
   },
   "Lightprotocol/light-protocol": {
     "commit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
     "reason": "Its client asks the RPC server for legacy transactions only.",
-    "label": "requests legacy only"
+    "label": "requests legacy only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.98.4",
+      "uses": "Its TypeScript clients are built on this version of web3.js."
+    }
   },
   "LiteSVM/litesvm": {
     "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
@@ -77,7 +92,12 @@
   "reown-com/appkit": {
     "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
     "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
-    "label": "wallet replies only"
+    "label": "wallet replies only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.98.4",
+      "uses": "It reads signed transactions with this version of web3.js."
+    }
   },
   "rpcpool/yellowstone-grpc": {
     "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
@@ -112,7 +132,12 @@
   "solana-mobile/mobile-wallet-adapter": {
     "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
     "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
-    "label": "wallet replies only"
+    "label": "wallet replies only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.99.0",
+      "uses": "Its web3.js package reads signed transactions with this version."
+    }
   },
   "solana-program/programmatic-signer": {
     "commit": "09b85cfb15144ef1db7db4f968ac05db3137da39",
@@ -137,7 +162,12 @@
   "Squads-Protocol/smart-account-program": {
     "commit": "339f2e281b068afd6d93cb68930f746f8b0aa192",
     "reason": "Its SDK asks the RPC server for transactions up to v1 only.",
-    "label": "requests up to v1 only"
+    "label": "requests up to v1 only",
+    "library": {
+      "package": "@solana/web3.js",
+      "version": "1.70.3",
+      "uses": "Its lock file pins its SDK to this version of web3.js."
+    }
   },
   "switchboard-xyz/solana-sdk": {
     "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
