@@ -199,8 +199,8 @@ theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
   · exact List.any_eq_true.mp (by assumption)
   · split at h <;> contradiction
 
--- Each theorem applied to real values. `by decide` proves every condition, so no theorem can
--- hold only because its conditions are impossible. The rows are from December 23, 2026.
+-- Each theorem applied to concrete values. `by decide` proves every condition, so no theorem can
+-- hold only because its conditions are impossible. The named rows are from December 23, 2026.
 -- tests/test_lean_proofs.py requires an example for every theorem.
 
 -- solana-foundation/explorer: four checks passed and one was partial, four of four V2 tests.
@@ -213,7 +213,7 @@ example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
       (List.replicate 4 FixtureResult.exact).length ∧ 0 = 0 :=
   credit_requires_full_suite (List.replicate 4 .exact) 4 4 0 (by decide) (by decide)
 
--- anza-xyz/agave: 70 source points, but it read none of the four transactions.
+-- anza-xyz/agave: a source score of 70, but it read none of the four transactions.
 example : publishedScore .failed false 70 = 40 ∧ publishedScore .failed false 70 ≤ 40 :=
   ⟨by decide, failed_read_ceiling false 70⟩
 -- LiteSVM/litesvm: every source check passed, but its library read none of the four.
@@ -241,25 +241,37 @@ example : ownerRule { nothingFound with reject := true, safeAta := true } = abse
   rejection_overrides_safe _ (by decide)
 example : ownerRule nothingFound = full ∧
     ownerRule { nothingFound with unsafeAta := true, safeAta := true } = partialMatch ∧
-    ownerRule { nothingFound with unsafeAta := true } = absent := by decide
+    ownerRule { nothingFound with unsafeAta := true } = absent ∧
+    ownerRule { nothingFound with unsafeAta := true, validator := true } = absent := by decide
 example : wireRule { nothingFound with hardCap := true, sizeSupport := true } ≠ full :=
   unresolved_cap_no_full_credit _ (by decide)
 example : wireRule nothingFound = full ∧ wireRule { nothingFound with hardCap := true } = absent ∧
     wireRule { nothingFound with hardCap := true, sizeSupport := true } = partialMatch ∧
-    wireRule { nothingFound with v1Only := true } = partialMatch := by decide
+    wireRule { nothingFound with v1Only := true } = partialMatch ∧
+    wireRule { nothingFound with partialSelector := true } = partialMatch := by decide
 example : signatureRule nothingFound = full ∧
     signatureRule { nothingFound with legacyCrypto := true } = absent ∧
     signatureRule { nothingFound with legacyCrypto := true, abstractSigner := true } = partialMatch ∧
     signatureRule { nothingFound with
-      legacyCrypto := true, abstractSigner := true, fixedSignature := true } = absent := by decide
+      legacyCrypto := true, abstractSigner := true, fixedSignature := true } = absent ∧
+    signatureRule { nothingFound with legacyCrypto := true, validator := true } = partialMatch ∧
+    signatureRule { nothingFound with legacyCrypto := true, pqSource := true } = full ∧
+    signatureRule { nothingFound with legacyCrypto := true, pqDependency := true } = full := by
+  decide
 example : budgetRule nothingFound = full ∧
     budgetRule { nothingFound with directBudget := 2, optionalBudget := 2 } = partialMatch ∧
     budgetRule { nothingFound with directBudget := 3, optionalBudget := 3 } = absent ∧
+    budgetRule { nothingFound with directBudget := 2, optionalBudget := 1 } = absent ∧
+    budgetRule { nothingFound with directBudget := 3, validator := true } = partialMatch ∧
     budgetRule { nothingFound with directBudget := 3, header := true } = full := by decide
 example : sdkRule { nothingFound with legacyCall := true, modernSdk := true } ≠ full :=
   legacy_calls_prevent_full _ (by decide)
 example : sdkRule { nothingFound with modernSdk := true } = full ∧
     sdkRule nothingFound = partialMatch ∧
+    sdkRule { nothingFound with pqSource := true } = full ∧
+    sdkRule { nothingFound with pqDependency := true } = full ∧
+    sdkRule { nothingFound with legacyCall := true } = partialMatch ∧
+    sdkRule { nothingFound with legacyCall := true, jsManifest := true } = absent ∧
     sdkRule { nothingFound with legacyCall := true, legacySdk := true } = absent := by decide
 
 -- A price and a limit in the same block get full credit. In two blocks they don't.
@@ -271,8 +283,15 @@ example : constellationRules [[.price, .limit], [.estimate, .adjusted_limit],
 example : constellationRules [[.price], [.limit], [.estimate], [.expiry], [.retry, .send],
       [.fanout], [.bundle], [.confirm]] =
     [partialMatch, partialMatch, partialMatch, partialMatch, partialMatch] := by decide
-example : constellationRules [[.retry], [.send], [.confirm]] =
+example : constellationRules [[.retry], [.send], [.confirm], [.adjusted_limit]] =
     [absent, absent, absent, absent, absent] := by decide
+example : constellationRules [[.retry, .send]] =
+    [absent, absent, partialMatch, absent, absent] := by decide
+
+-- The recorded counts have to match the recorded results.
+example : matchesEvidence (List.replicate 4 .unreadable) 4 0 4 = true ∧
+    matchesEvidence (List.replicate 4 .partialRead) 4 0 4 = false ∧
+    matchesEvidence (List.replicate 4 .exact) 5 4 0 = false := by decide
 
 -- Grades on both sides of each limit.
 example : [80, 79, 50, 49, 25, 24].map (grade false false) =

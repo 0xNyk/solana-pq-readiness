@@ -1,7 +1,7 @@
 """Check that the Lean proofs say something, not only that they compile.
 
 A theorem can pass with no `sorry` and still be empty, if its conditions are impossible or a
-definition is wrong. So every theorem needs an example with real values, and each deliberate
+definition is wrong. So every theorem needs an example with concrete values, and each deliberate
 mistake below must make Lean fail.
 """
 
@@ -47,10 +47,38 @@ PLANTED = [
     ("Scores", "if scopes.any strong", "if scopes.all strong"),
     ("Scores", "best ss (fun s => s.contains .price && s.contains .limit)", "best ss (fun s => s.contains .limit)"),
     ("Scores", "s.contains .retry && s.contains .send", "s.contains .retry"),
+    ("Scores", "results.count .unreadable == unreadable &&", ""),
+    ("Scores", "results.length == fixtures &&", ""),
+    ("Scores", "else if !f.unsafeAta then full", "else if !f.unsafeAta || f.validator then full"),
+    ("Scores", "(fun s => s.contains .expiry || retrying s)", "(fun s => s.contains .expiry)"),
+    ("Scores", "(fun s => s.contains .estimate),", "(fun s => s.contains .estimate || s.contains .adjusted_limit),"),
+    ("Scores", "f.v1Only || f.partialSelector", "f.v1Only"),
+    ("Scores", "if f.pqSource || f.pqDependency || !f.legacyCrypto", "if f.pqDependency || !f.legacyCrypto"),
+    ("Scores", "if f.pqSource || f.pqDependency || !f.legacyCrypto", "if f.pqSource || !f.legacyCrypto"),
+    ("Scores", "f.validator || f.abstractSigner", "f.abstractSigner"),
+    ("Scores", "f.validator || (f.directBudget", "(f.directBudget"),
+    ("Scores", "f.directBudget == f.optionalBudget && ", ""),
+    ("Scores", "f.legacySdk || f.jsManifest) then absent", "f.legacySdk) then absent"),
+    ("Scores", "f.modernSdk || f.pqDependency || f.pqSource", "f.modernSdk || f.pqSource"),
+    ("Scores", "f.modernSdk || f.pqDependency || f.pqSource", "f.modernSdk || f.pqDependency"),
     ("Source", "bytes ≤ 512000 &&", "bytes ≤ 512001 &&"),
     ("Source", 'part.startsWith "." || [', "["),
     ("Source", '".test.", ', ""),
+    ("Source", '"node_modules", ', ""),
+    ("Source", ' && !n.startsWith "test_"', ""),
+    ("Source", '".cjs", ".rs", ".c", ".h"', '".cjs"'),
+    ("Source", '![".test.", ".spec.", ', '![".test.", '),
+    ("Source", "!(con && [", "!(false && ["),
+    ("Source", '["gen", "generated", ', '["gen", '),
+    ("Source", '"rpc/src", ', ""),
+    ("Source", "(if stop > i then 32 else c)", "c"),
+    ("Source", "if i < stop then", "if false then"),
+    ("PQ", "].contains s\n\ndef pqName", "].contains (s ++ \".\")\n\ndef pqName"),
+    ("PQ", '"PostQuantum", "pq_tx"].contains s ||', '"PostQuantum", "pq_tx"].contains s || true ||'),
     ("PQ", 'method == "setComputeUnitLimit"', "false"),
+    ("PQ", 'method == "set_compute_unit_price"', "false"),
+    ("PQ", '| "Some" :: "(" :: _ => true', "=> true"),
+    ("PQ", "direct := min 5 (direct + 1)", "direct := min 5 direct"),
     ("PQ", "| _ :: xs => budgetCall xs", "| _ :: _ => true"),
 ]
 
@@ -85,9 +113,12 @@ class LeanProofTests(unittest.TestCase):
             text = self.text[name]
             theorems = re.findall(r"^theorem (\w+)", text, re.M)
             self.assertTrue(theorems)
+            # Each example, up to the next blank line, comment or command.
+            examples = re.findall(r"^example\b.*?(?=^(?:\S|\s*$))", text, re.M | re.S)
             for theorem in theorems:
-                later = text.split(f"theorem {theorem}", 1)[1]
-                self.assertRegex(later, rf"\b{theorem}\b", f"{theorem} has no example")
+                self.assertTrue(
+                    any(re.search(rf"\b{theorem}\b", e) for e in examples), f"{theorem} has no example"
+                )
             space = "Source." if name == "Source" else ""
             code, log = compile_text(
                 name, text + "\n" + "\n".join(f"#print axioms {space}{t}" for t in theorems)
@@ -111,7 +142,7 @@ class LeanProofTests(unittest.TestCase):
                 with self.subTest(case):
                     self.assertNotEqual(code, 0, "Lean accepted this mistake")
                     # The mistake has to break a proof or an example, not the syntax.
-                    self.assertNotRegex(log, r"unexpected token|unknown (identifier|constant)")
+                    self.assertNotRegex(log, r"(?i)unexpected token|unknown (identifier|constant)")
 
 
 if __name__ == "__main__":

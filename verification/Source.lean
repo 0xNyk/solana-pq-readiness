@@ -37,11 +37,16 @@ theorem ignore_hidden (s : String) (h : s.startsWith "." = true) :
 
 -- file_size_bound is not vacuous: the scanner reads a file at the size limit. Lean's kernel
 -- can't unfold `toLower`, so these run the compiled function instead of proving it.
+example (read : includeFile "client.ts" 512000 false = true) : 512000 ≤ 512000 :=
+  file_size_bound _ _ _ read
 #guard includeFile "client.ts" 512000 false
 #guard !includeFile "client.ts" 512001 false
-#guard !includeFile "client.test.ts" 400 false
+#guard !includeFile "client.test.ts" 400 false && !includeFile "client.spec.ts" 400 false
 example : skipDir ".git" = true := ignore_hidden ".git" (by simp)
-#guard skipDir "vendor" && !skipDir "src"
+#guard skipDir "vendor" && skipDir "node_modules" && !skipDir "src"
+#guard includeFile "lib.rs" 400 false && includeFile "main.c" 400 false
+#guard !includeFile "test_client.ts" 400 false
+#guard includeFile "api.generated.ts" 400 false && !includeFile "api.generated.ts" 400 true
 
 -- Match the supported lexical subset. An unmatched apostrophe (e.g. a
 -- Rust lifetime) must not consume the remainder of the source.
@@ -84,6 +89,10 @@ private def extraDir (s : String) : Bool :=
 private def serverDir (path : String) : Bool :=
   ["banks-server", "rpc/src", "src/discof/rpc", "crates/core/src/rpc", "crates/rpc-common",
    "crates/rpc-responses-common"].contains path
+
+#guard extraDir "generated" && !extraDir "src"
+#guard serverDir "rpc/src" && !serverDir "client/src"
+#guard String.fromUTF8! (mask "a // b\n\"c\" d /* e */ f".toUTF8) == "a  \n  d   f"
 
 -- Read the tree independently. No upstream code is ever compiled or imported.
 partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit := do

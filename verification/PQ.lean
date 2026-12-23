@@ -54,5 +54,15 @@ def extract (code : String) : Bool × Bool × Nat × Nat := Id.run do
 
 example : budgetCall ["ComputeBudgetProgram", ".", "setComputeUnitLimit", "("] = true := by decide
 example : budgetCall ["other", ".", "setComputeUnitLimit", "("] = false := by decide
+example : budgetCall ["ComputeBudgetInstruction", ":", ":", "set_compute_unit_price", "("] = true := by
+  decide
+example : signerName "KeypairSigner" = true ∧ signerName "Keypair" = false := by decide
+#guard pqName "ml_dsa_44" && pqName "fips204" && !pqName "dsa_44"
+
+-- Signer, post-quantum name, budget calls, and budget calls inside an optional setting.
+#guard extract "signer: TransactionSigner\nuse ml_dsa;" == (true, true, 0, 0)
+#guard extract "ComputeBudgetProgram.setComputeUnitPrice({})" == (false, false, 1, 0)
+#guard extract "Some(ComputeBudgetInstruction::set_compute_unit_price(1))" == (false, false, 1, 1)
+#guard extract "if (fee) ComputeBudgetProgram.setComputeUnitPrice({})" == (false, false, 1, 1)
 
 end PQ
