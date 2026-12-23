@@ -34,7 +34,8 @@ class Bench(unittest.TestCase):
     def test_machine_reads_arm_linux(self):
         text = "Architecture: aarch64\nModel name: Neoverse-N1\nThread(s) per core: 1"
         with patch.object(bench.platform, "system", return_value="Linux"), patch.object(bench, "out", return_value=text), \
-             patch.object(bench.os, "cpu_count", return_value=4), patch.object(bench, "is_virtual", return_value=True):
+             patch.object(bench.os, "cpu_count", return_value=4), patch.object(bench, "is_virtual", return_value=True), \
+             patch.object(bench.platform, "freedesktop_os_release", return_value={"PRETTY_NAME": "Ubuntu"}, create=True):
             m = bench.machine()
         self.assertEqual((m["cpu"], m["physical_cores"], m["virtual_machine"]), ("Neoverse-N1", 4, True))
 
@@ -49,6 +50,19 @@ class Bench(unittest.TestCase):
             run.side_effect = lambda *a, **k: program.touch()
             self.assertEqual(bench.build("-Ctarget-cpu=x86-64-v2"), program)
         self.assertEqual(run.call_args.kwargs["env"], {"RUSTFLAGS": "-Ctarget-cpu=x86-64-v2", "PATH": "/bin"})
+
+    def test_a_wrong_answer_is_reported_and_a_crash_stops_the_run(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(bench, "HERE", Path(folder)), \
+             patch.object(bench, "CASES_SHA256", bench.hashlib.sha256(b"{}").hexdigest()), patch.object(bench.subprocess, "run") as run:
+            (Path(folder) / ".src").mkdir()
+            cases = Path(folder) / ".src/mldsa_44_verify_test.json"
+            cases.write_bytes(b"{}")
+            run.return_value.stdout = '{"wrong_answers": 1}'
+            self.assertEqual(bench.agreement(Path("agree"), 5, 1)["wrong_answers"], 1)
+            run.return_value.stdout = ""
+            with self.assertRaises(SystemExit): bench.agreement(Path("agree"), 5, 1)
+            cases.write_bytes(b"changed")
+            with self.assertRaises(SystemExit): bench.agreement(Path("agree"), 5, 1)
 
 
 if __name__ == "__main__": unittest.main()

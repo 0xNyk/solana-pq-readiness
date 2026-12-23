@@ -1,6 +1,137 @@
 {
   "benchmarks": [
     {
+      "id": "validator-speed",
+      "title": "ML-DSA-44 checks in Agave with four libraries",
+      "section": "validator-speed",
+      "date": "2026-12-23",
+      "environment": "32-core AMD EPYC 9354",
+      "command": "python3 bench/run.py my-machine",
+      "raw": [
+        {
+          "repo": "0xNyk/solana-pq-readiness",
+          "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
+          "file": "bench/results/epyc-9354.json",
+          "sha256": "864756e74c940e8d798c83a48205428e2249a3f6511c77a4d8db8be8c484703c"
+        },
+        {
+          "repo": "0xNyk/solana-pq-readiness",
+          "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
+          "file": "bench/results/avx2-keccak.json",
+          "sha256": "5af16ae253c26c2ba51da9cf8dd0f8dd508fd3db10dd83732c8419716935c8a9"
+        },
+        {
+          "repo": "0xNyk/solana-pq-readiness",
+          "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
+          "file": "bench/results/epyc-9354-agreement.json",
+          "sha256": "489da992a1006a832fe918f80730461068f5657c9d0d3b95aed6a687521a5fb1"
+        },
+        {
+          "repo": "0xNyk/solana-pq-readiness",
+          "commit": "bcb9a2c6063dfa98a1bc1317f710f65e97b8432a",
+          "file": "bench/results/epyc-9354-native.json",
+          "sha256": "5da89a341135a27aaed90e8128199723c7e43183637ff7c154056a6061d894a2"
+        }
+      ],
+      "figures": [
+        {
+          "label": "Transactions checked per second on 32 threads, Ed25519",
+          "value": "723,171",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            5,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "Same test with ML-DSA-44 in Agave’s pull request",
+          "value": "242,120",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            12,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "With the hash library updated to keccak 0.2.4",
+          "value": "370,864",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            12,
+            "per_second",
+            "median"
+          ],
+          "source": 1
+        },
+        {
+          "label": "With libcrux-ml-dsa",
+          "value": "658,293",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            40,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "With libcrux-ml-dsa compiled for this exact CPU",
+          "value": "1,310,758",
+          "kind": "measured",
+          "source": 3,
+          "path": [
+            "verify",
+            "rows",
+            40,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "With aws-lc-rs",
+          "value": "1,181,801",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            26,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "With Anza’s solana-ml-dsa",
+          "value": "1,690,536",
+          "kind": "measured",
+          "path": [
+            "verify",
+            "rows",
+            33,
+            "per_second",
+            "median"
+          ]
+        },
+        {
+          "label": "Generated signatures on which all four libraries agreed",
+          "value": "72,499,176",
+          "kind": "measured",
+          "source": 2,
+          "path": [
+            "cases"
+          ]
+        }
+      ]
+    },
+    {
       "id": "tpu-ingress",
       "title": "Validator signature checks and packet memory",
       "section": null,
@@ -505,7 +636,7 @@
   "gaps": [
     {
       "area": "Validator under load",
-      "missing": "This index has no slot times, replay speed or vote timing from a validator under a sustained post-quantum workload. The signature and packet tests cover separate stages."
+      "missing": "This index has no slot times, replay speed or vote timing from a validator under a sustained post-quantum workload. The signature, shredding and packet tests cover separate stages."
     },
     {
       "area": "RPC and Geyser",

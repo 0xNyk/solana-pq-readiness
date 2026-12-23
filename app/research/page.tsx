@@ -9,6 +9,7 @@ import Fees from "../reports/Fees";
 import MigrationTime from "../reports/MigrationTime";
 import Receipts from "../reports/Receipts";
 import Research from "../reports/Research";
+import ValidatorSpeed from "../reports/ValidatorSpeed";
 
 const path = "/research/";
 const { title, description } = reportPages[path];
@@ -19,6 +20,7 @@ export default function Page() {
   return (
     <ReportPage path={path}>
       <BenchmarkIndex />
+      <ValidatorSpeed />
       <BlockCapacity />
       <Fees />
       <MigrationTime />

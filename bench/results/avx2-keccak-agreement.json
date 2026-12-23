@@ -1,0 +1,116 @@
+{
+ "measured_at": "2026-12-23",
+ "benchmark": {
+  "commit": "1a282daf0c02a3b8d49debdb0a76de25709fae40",
+  "edited": true
+ },
+ "agave": {
+  "repo": "https://github.com/anza-xyz/agave-block-production",
+  "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+  "pull": "refs/pull/131/head"
+ },
+ "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+ "rustflags": "-Ctarget-cpu=x86-64-v2",
+ "machine": {
+  "cpu": "AMD EPYC 9354 32-Core Processor",
+  "physical_cores": 32,
+  "logical_cores": 64,
+  "virtual_machine": false,
+  "system": "Linux 7.0.0-48-generic x86_64",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+ },
+ "part": "agreement",
+ "published_source": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mldsa_44_verify_test.json",
+ "seconds": 120,
+ "accepted": 9762096,
+ "built": {
+  "breaks only: hash": [
+   605714,
+   0
+  ],
+  "breaks only: hint counts fall": [
+   2230537,
+   0
+  ],
+  "breaks only: hint order": [
+   4094537,
+   0
+  ],
+  "breaks only: hint padding": [
+   2369947,
+   0
+  ],
+  "breaks only: over 80 hints": [
+   2230758,
+   0
+  ],
+  "breaks only: z limit": [
+   3719504,
+   0
+  ],
+  "breaks several rules": [
+   3455623,
+   0
+  ],
+  "signed, message bit": [
+   694680,
+   0
+  ],
+  "signed, public key bit": [
+   695083,
+   0
+  ],
+  "signed, signature bit": [
+   694767,
+   0
+  ],
+  "signed, signature length": [
+   693458,
+   0
+  ],
+  "signed, untouched": [
+   693868,
+   693868
+  ],
+  "valid, z at the limit": [
+   1510101,
+   1510101
+  ],
+  "valid, z on a rounding edge with a hint": [
+   755947,
+   755947
+  ],
+  "valid, z on a rounding edge without a hint": [
+   756548,
+   756548
+  ],
+  "valid, z random": [
+   3024505,
+   3024505
+  ],
+  "valid, z sparse": [
+   1511103,
+   1511103
+  ],
+  "valid, z zero": [
+   1510024,
+   1510024
+  ]
+ },
+ "cases": 31246704,
+ "problems": [],
+ "published": {
+  "marked invalid": [
+   103,
+   0
+  ],
+  "marked valid": [
+   77,
+   77
+  ]
+ },
+ "published_cases": 180,
+ "seed": 20261225,
+ "wrong_answers": 0
+}

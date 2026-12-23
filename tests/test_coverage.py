@@ -73,7 +73,8 @@ class BenchmarkTests(unittest.TestCase):
     def test_receipts_quote_the_verified_figures(self):
         text = " ".join((ROOT / "app/reports/Receipts.tsx").read_text().split())
         for benchmark in MANIFEST["benchmarks"]:
-            if not benchmark["section"]:
+            # ValidatorSpeed.tsx reads its figures from the result files. coverage.spec.ts checks the built page.
+            if benchmark["section"] in (None, "validator-speed"):
                 continue
             section = text.split(f'id="{benchmark["section"]}"')[1].split("</section>")[0]
             for figure in benchmark["figures"]:

@@ -1,0 +1,116 @@
+{
+ "measured_at": "2026-12-23",
+ "benchmark": {
+  "commit": "1a282daf0c02a3b8d49debdb0a76de25709fae40",
+  "edited": false
+ },
+ "agave": {
+  "repo": "https://github.com/anza-xyz/agave-block-production",
+  "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+  "pull": "refs/pull/131/head"
+ },
+ "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+ "rustflags": "-Ctarget-cpu=x86-64-v2",
+ "machine": {
+  "cpu": "AMD EPYC 9354 32-Core Processor",
+  "physical_cores": 32,
+  "logical_cores": 64,
+  "virtual_machine": false,
+  "system": "Linux 7.0.0-48-generic x86_64",
+  "distribution": "Ubuntu 26.04.1 LTS",
+  "c_compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+ },
+ "part": "agreement",
+ "published_source": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mldsa_44_verify_test.json",
+ "seconds": 300,
+ "accepted": 22640755,
+ "built": {
+  "breaks only: hash": [
+   1403478,
+   0
+  ],
+  "breaks only: hint counts fall": [
+   5177026,
+   0
+  ],
+  "breaks only: hint order": [
+   9503056,
+   0
+  ],
+  "breaks only: hint padding": [
+   5500084,
+   0
+  ],
+  "breaks only: over 80 hints": [
+   5179069,
+   0
+  ],
+  "breaks only: z limit": [
+   8630109,
+   0
+  ],
+  "breaks several rules": [
+   8019622,
+   0
+  ],
+  "signed, message bit": [
+   1611428,
+   0
+  ],
+  "signed, public key bit": [
+   1610133,
+   0
+  ],
+  "signed, signature bit": [
+   1611478,
+   0
+  ],
+  "signed, signature length": [
+   1612938,
+   0
+  ],
+  "signed, untouched": [
+   1609487,
+   1609487
+  ],
+  "valid, z at the limit": [
+   3504398,
+   3504398
+  ],
+  "valid, z on a rounding edge with a hint": [
+   1753203,
+   1753203
+  ],
+  "valid, z on a rounding edge without a hint": [
+   1753814,
+   1753814
+  ],
+  "valid, z random": [
+   7011622,
+   7011622
+  ],
+  "valid, z sparse": [
+   3505275,
+   3505275
+  ],
+  "valid, z zero": [
+   3502956,
+   3502956
+  ]
+ },
+ "cases": 72499176,
+ "problems": [],
+ "published": {
+  "marked invalid": [
+   103,
+   0
+  ],
+  "marked valid": [
+   77,
+   77
+  ]
+ },
+ "published_cases": 180,
+ "seed": 20261224,
+ "wrong_answers": 0
+}
