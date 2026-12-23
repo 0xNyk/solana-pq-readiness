@@ -72,7 +72,7 @@ def head(row):
 
 def library_versions(root, commit, package):
     """Every version of a library that a commit's manifests and lockfiles name."""
-    name = re.escape(package)
+    name = rf"(?<![\w@-])(?<![\w-]/){re.escape(package)}"
     run = subprocess.run(
         ["git", "-C", str(root), "grep", "-hI", "-A2", "-F", package, commit, "--",
          *(f":(glob)**/{m}" for m in MANIFESTS)],
@@ -80,13 +80,14 @@ def library_versions(root, commit, package):
     )
     if run.returncode > 1:
         raise RuntimeError(run.stderr.strip() or "git grep failed")
-    version = r"[\^~=v]*(\d+)\.(\d+)\.(\d+)"
+    version = r"[\^~=v> ]*(\d+)\.(\d+)\.(\d+)(?!\d|-[0-9A-Za-z])"  # stable releases only
     patterns = (
-        rf"(?<![\w/@-]){name}@(?:npm:)?{version}",  # pnpm, yarn and bun lockfiles
-        rf"(?<![\w/@-]){name}[\"']?\s*[:=]\s*(?:\{{\s*version\s*=\s*)?[\"']?{version}",  # package.json and Cargo.toml
+        rf"{name}@(?:npm:)?{version}",  # pnpm, yarn and bun lockfiles
+        rf"{name}@[^\n]*:\n\s+version:? \"?{version}",  # the release that yarn resolved
+        rf"{name}[\"']?\s*[:=]\s*(?:\{{\s*version\s*=\s*)?[\"']?{version}",  # package.json and Cargo.toml
         rf"name = \"{name}\"\nversion = \"{version}",  # Cargo.lock
-        rf"node_modules/{name}\": \{{\s*\"version\": \"{version}",  # package-lock.json
-        rf"/{name} {version}",  # go.mod
+        rf"node_modules/{re.escape(package)}\": \{{\s*\"version\": \"{version}",  # package-lock.json
+        rf"/{re.escape(package)} {version}",  # go.mod
     )
     return {tuple(map(int, m)) for p in patterns for m in re.findall(p, run.stdout)}
 
@@ -115,9 +116,13 @@ def scan_pq(item, binary):
         row["source_check"] = verify_sources(binary, root, "scoreboard", row)
         try:
             verify_pins(row["repo"], root)
-            retest = library_moved(row["repo"], root)
         except (ValueError, OSError) as error:
-            retest = str(error).split(". Update")[0]
+            return row, str(error).split(". Update")[0]
+        try:
+            retest = library_moved(row["repo"], root)
+        except (RuntimeError, OSError, subprocess.SubprocessError):
+            # Without an answer the row must wait, but its scan is still good.
+            retest = "The library behind its V2 answer could not be compared"
         return row, retest
 
 

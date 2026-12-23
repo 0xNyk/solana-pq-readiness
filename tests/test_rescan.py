@@ -65,6 +65,10 @@ class RescanTest(unittest.TestCase):
             "app/package-lock.json": '"node_modules/@solana/kit": {\n  "version": "8.6.2",\n',
             "Cargo.lock": '[[package]]\nname = "solana-transaction"\nversion = "6.0.0"\n\n[[package]]\nname = "solana-transaction-error"\nversion = "9.0.0"\n',
             "Cargo.toml": 'solana-transaction = { version = "5.1.0" }\nmy-solana-transaction = "9.0.0"\n',
+            "old/pnpm-lock.yaml": "  /@solana/kit@8.6.3:\n  /@solana/kit@9.0.0-experimental-1:\n",
+            "yarn.lock": '"@solana/kit@^8.5.0", "@solana/kit@^8.5.1":\n  version "8.6.4"\n',
+            "berry/yarn.lock": '"@solana/kit@npm:^8.5.0":\n  version: 8.6.5\n',
+            "min/package.json": '{"@solana/kit": ">=8.4.0"}',
             "go.mod": "\tgithub.com/gagliardetto/solana-go v1.13.0\n",
         }
         with tempfile.TemporaryDirectory() as root:
@@ -75,20 +79,32 @@ class RescanTest(unittest.TestCase):
             git("add", "."), git("commit", "-qm", "a", "--no-gpg-sign")
             old = git("rev-parse", "HEAD")
             for package, expected in (
-                ("@solana/kit", {(8, 6, 0), (8, 6, 1), (8, 6, 2)}),
+                ("@solana/kit", {(8, 6, n) for n in range(6)} | {(8, 5, 0), (8, 5, 1), (8, 4, 0)}),
                 ("solana-transaction", {(6, 0, 0), (5, 1, 0)}),
                 ("solana-go", {(1, 13, 0)}),
                 ("@solana/web3.js", set()),
             ):
                 self.assertEqual(rescan.library_versions(root, old, package), expected)
             git("remote", "add", "origin", root)
-            claim = {"a/b": {"commit": old, "library": {"package": "@solana/kit", "version": "8.6.2"}}}
+            claim = {"a/b": {"commit": old, "library": {"package": "@solana/kit", "version": "8.6.5"}}}
             with mock.patch.object(rescan, "UNTESTED", claim):
                 self.assertIsNone(rescan.library_moved("a/b", root))
                 (Path(root) / "package.json").write_text(lines["package.json"].replace("8.6.0", "8.7.0"))
                 git("commit", "-qam", "b", "--no-gpg-sign")
-                self.assertEqual(rescan.library_moved("A/b", root), "It now uses @solana/kit 8.7.0. We tested 8.6.2")
+                self.assertEqual(rescan.library_moved("A/b", root), "It now uses @solana/kit 8.7.0. We tested 8.6.5")
                 self.assertIsNone(rescan.library_moved("c/d", root))
+
+    def test_a_failed_library_lookup_keeps_the_scan(self):
+        lost = subprocess.CalledProcessError(128, "git")
+        with (
+            mock.patch.object(rescan.audit, "score_checkout", return_value={"repo": "a/b"}),
+            mock.patch.object(rescan, "verify_sources"),
+            mock.patch.object(rescan, "verify_pins"),
+            mock.patch.object(rescan, "library_moved", side_effect=lost),
+        ):
+            row, retest = rescan.scan_pq(None, None)
+        self.assertEqual(row["repo"], "a/b")
+        self.assertIn("could not be compared", retest)
 
     def run_main(self, heads, scan):
         """Run the script on copies of the data with GitHub and the scanner replaced."""
