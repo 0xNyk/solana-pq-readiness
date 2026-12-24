@@ -161,12 +161,12 @@
  },
  "KeystoneHQ/keystone3-firmware": {
   "package": "Keystone Solana app",
-  "version": "1df3d22d",
+  "version": "fb78f3f6",
   "entry": "message::Message::read_exact",
   "source_built": true,
-  "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+  "commit": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
   "objects": {
-   "rust/apps/solana/src": "6f17de86f0c8204370e774397ecc394861fd968e"
+   "rust/apps/solana/src": "5cb10f082f8b3eb8b50314b5c794fd31a010fe8e"
   }
  },
  "rpcpool/yellowstone-jet": {
@@ -344,11 +344,11 @@
   "package": "gem_solana",
   "entry": "transaction::decode_transaction",
   "source_built": true,
-  "version": "c47d7523",
-  "commit": "c47d75232ec5cabac0ee109c757e212c3e3b2d06",
+  "version": "75c07372",
+  "commit": "75c073723c1740033b55359424a7733477d22960",
   "objects": {
-   "core/crates/gem_solana/src/transaction.rs": "5597d72c17eeae828516506fba318b32f7d42e41",
-   "core/crates/gem_solana/src/types": "3beb35378fcde7bdaeab8420410a666a20fb8919"
+   "core/crates/gem_solana/src/transaction.rs": "469c2cb7071bc289294268deda90f19dba4be2f3",
+   "core/crates/gem_solana/src/types": "925bc27bdd05907bc53334933a533d2de5478062"
   }
  }
 }

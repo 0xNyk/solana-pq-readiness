@@ -545,7 +545,7 @@ dependencies = [
 [[package]]
 name = "date_time"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "serde",
 ]
@@ -732,7 +732,7 @@ dependencies = [
 [[package]]
 name = "gem_encoding"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "gem_hash",
  "strum",
@@ -742,7 +742,7 @@ dependencies = [
 [[package]]
 name = "gem_hash"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "bitcoin_hashes",
  "blake2",
@@ -755,7 +755,7 @@ dependencies = [
 [[package]]
 name = "gem_jsonrpc"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "serde",
  "serde_json",
@@ -765,7 +765,7 @@ dependencies = [
 [[package]]
 name = "gem_solana"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "curve25519-dalek 5.1.0",
  "date_time",
@@ -1156,7 +1156,7 @@ dependencies = [
 [[package]]
 name = "model_derive"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 
 [[package]]
 name = "num-bigint"
@@ -1336,7 +1336,7 @@ dependencies = [
 [[package]]
 name = "primitives"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "date_time",
  "gem_encoding",
@@ -1547,7 +1547,7 @@ dependencies = [
 [[package]]
 name = "serde_serializers"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "gem_encoding",
  "num-bigint 0.5.1",
@@ -1642,7 +1642,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "sign_in"
 version = "2.114.115"
-source = "git+https://github.com/gemwalletcom/wallet?rev=c47d75232ec5cabac0ee109c757e212c3e3b2d06#c47d75232ec5cabac0ee109c757e212c3e3b2d06"
+source = "git+https://github.com/gemwalletcom/wallet?rev=75c073723c1740033b55359424a7733477d22960#75c073723c1740033b55359424a7733477d22960"
 dependencies = [
  "url",
 ]

@@ -380,7 +380,7 @@
    },
    {
     "name": "solana-go",
-    "version": "1.27.0",
+    "version": "2.4.0",
     "cells": [
      {
       "status": "Cannot read V2",
@@ -389,7 +389,7 @@
        {
         "test": "read",
         "sdk": "solana-go",
-        "version": "1.27.0",
+        "version": "2.4.0",
         "format": "v2",
         "expect": "cannot read"
        }
@@ -400,8 +400,8 @@
       "tone": "bad",
       "evidence": [
        {
-        "repo": "gagliardetto/solana-go",
-        "commit": "d02e55218a07136ac47b66e832caadaab9b0cb39",
+        "repo": "solana-foundation/solana-go",
+        "commit": "e7c018e22c573361f2fc305bc2adc4e156dd1c46",
         "file": "keys.go",
         "line": 623,
         "text": "SignatureLength = 64"
@@ -413,8 +413,8 @@
       "tone": "bad",
       "evidence": [
        {
-        "repo": "gagliardetto/solana-go",
-        "commit": "d02e55218a07136ac47b66e832caadaab9b0cb39",
+        "repo": "solana-foundation/solana-go",
+        "commit": "e7c018e22c573361f2fc305bc2adc4e156dd1c46",
         "file": "message_v1.go",
         "line": 48,
         "text": "MaxTransactionSizeV1 = 4096"
@@ -428,7 +428,7 @@
        {
         "test": "65 accounts",
         "sdk": "solana-go",
-        "version": "1.27.0",
+        "version": "2.4.0",
         "format": "v1",
         "expect": "refused"
        }
@@ -743,7 +743,7 @@
    },
    {
     "name": "Keystone 3 firmware",
-    "version": "1df3d22",
+    "version": "fb78f3f",
     "cells": [
      {
       "status": "Rejects V2, reads V1",
@@ -751,14 +751,14 @@
       "evidence": [
        {
         "repo": "KeystoneHQ/keystone3-firmware",
-        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "commit": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
         "file": "rust/apps/solana/src/message.rs",
         "line": 76,
         "text": "Some(&0x81)"
        },
        {
         "repo": "KeystoneHQ/keystone3-firmware",
-        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "commit": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
         "file": "rust/apps/solana/src/message.rs",
         "line": 84,
         "text": "unsupported message version"
@@ -771,7 +771,7 @@
       "evidence": [
        {
         "repo": "KeystoneHQ/keystone3-firmware",
-        "commit": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
+        "commit": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
         "file": "rust/apps/solana/src/lib.rs",
         "line": 213,
         "text": "[u8; 64]"

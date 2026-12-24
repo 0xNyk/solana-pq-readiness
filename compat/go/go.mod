@@ -2,7 +2,7 @@ module pqcompat
 
 go 1.27.4
 
-require github.com/gagliardetto/solana-go v1.27.0
+require github.com/solana-foundation/solana-go/v2 v2.4.0
 
 require (
 	github.com/blendle/zapdriver v1.3.1 // indirect

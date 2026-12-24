@@ -41,7 +41,11 @@ const ROADMAP: { date: string; text: string; status: Status }[] = [
     text: "8 KB transactions (SIMD-0742)",
     status: "Planned",
   },
-  { date: "Feb 2027", text: "12 KB transactions", status: "Planned" },
+  {
+    date: "Feb 2027",
+    text: "12 KB transactions (SIMD-0791, still a draft)",
+    status: "Planned",
+  },
   {
     date: "Feb 2027",
     text: "ML-DSA-44 signatures on mainnet (SIMD-0759)",
@@ -481,16 +485,13 @@ export default function Research() {
             <p className="qd-note">
               Each ML-DSA-44 slot includes a 1,312 B key, a 2,420 B signature
               and two framing bytes. The message still needs a header and
-              addresses. At 8 KiB, one slot leaves 4,458 B. The roadmap says 12
-              KB.{" "}
-              <a href="https://github.com/solana-foundation/solana-improvement-documents/discussions/787">
-                Discussion #787
-              </a>{" "}
-              proposes 12,288 B.{" "}
-              <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/784">
-                PR #784
-              </a>{" "}
-              closed without merging.
+              addresses. At 8 KiB, one slot leaves 4,458 B. At 12 KiB, it leaves
+              8,554 B.{" "}
+              <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/791">
+                SIMD-0791
+              </a>
+              , opened by an Anza engineer on December 23, would set the limit
+              for V1 and V2 at 12,288 B. It is not accepted yet.
             </p>
           </div>
         </div>
@@ -503,15 +504,17 @@ export default function Research() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Solana Foundation · Updated Dec 17, 2026 · SIMD-0742 · SIMD-0772
+              Solana Foundation · Checked Dec 24, 2026 · SIMD-0742 · SIMD-0772 ·
+              SIMD-0791
             </div>
             <h2 id="pq-roadmap-heading">What is planned for February 2027?</h2>
             <p className="sim-sub">
               On December 17 the Solana Foundation moved its targets for
               post-quantum signatures and finality to February 2027. These are
               targets. The proposals for both, SIMD-0759 and SIMD-0772, are now
-              merged, SIMD-0772 on December 23. Neither is active on mainnet,
-              and no accepted proposal covers 12 KB transactions.
+              merged, SIMD-0772 on December 23. Neither is active on mainnet.
+              The proposal for 12 KB transactions, SIMD-0791, is open and not
+              yet accepted.
             </p>
           </div>
           <a
@@ -532,7 +535,7 @@ export default function Research() {
           <div className="replay-kpi">
             <span className="replay-kpi-label">Feb 2027</span>
             <strong className="replay-kpi-val is-gold">12 KB</strong>
-            <small>Transaction size increase</small>
+            <small>Transaction size increase (SIMD-0791, open)</small>
           </div>
           <div className="replay-kpi">
             <span className="replay-kpi-label">Feb 2027</span>
@@ -620,13 +623,23 @@ export default function Research() {
                 >
                   Agave v5.0 and Firedancer v27.01
                 </a>
-                . Self-custody users will move funds in their wallet. Exchanges
-                and custodians are expected to migrate balances for their users.
+                . The first 5.0 beta,{" "}
+                <a
+                  href="https://github.com/anza-xyz/agave/blob/v5.0.0-beta.0/runtime-transaction/src/transaction_limits.rs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  v5.0.0-beta.0
+                </a>
+                , still refuses V2 and stops at 4,096 B. Edgenet runs a separate
+                development build. Self-custody users will move funds in their
+                wallet. Exchanges and custodians are expected to migrate
+                balances for their users.
               </li>
             </ul>
           </div>
           <div className="qd-card qd-wide">
-            <h3>Feature gates on December 23, 2026</h3>
+            <h3>Feature gates on December 24, 2026</h3>
             <TableScroll>
               <table className="qd-table">
                 <thead>

@@ -1,6 +1,6 @@
 {
- "tested_at": "2026-12-24T03:26+00:00",
- "manifest": "28f2bdfc24bcc24071fb3aec3bc85eb5a4a933d69f1a5d3329220153f27ca9b3",
+ "tested_at": "2026-12-24T20:16+00:00",
+ "manifest": "622f08586e6ba045d5df9386b910c730088517c58e0fd805beaa3e2928e2b653",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -546,49 +546,49 @@
    "result": "ok",
    "sdk": "solana-go",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
    "result": "ok",
    "sdk": "solana-go",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
    "result": "ok",
    "sdk": "solana-go",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
    "result": "cannot read",
    "sdk": "solana-go",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
    "result": "cannot read",
    "sdk": "solana-go",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
    "result": "cannot read",
    "sdk": "solana-go",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
    "result": "cannot read",
    "sdk": "solana-go",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -2824,7 +2824,7 @@
    "result": "ok",
    "sdk": "Keystone Solana app",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "",
@@ -2832,7 +2832,7 @@
    "result": "ok",
    "sdk": "Keystone Solana app",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "",
@@ -2840,7 +2840,7 @@
    "result": "ok",
    "sdk": "Keystone Solana app",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "Meet invalid data when reading `unsupported message version`",
@@ -2848,7 +2848,7 @@
    "result": "cannot read",
    "sdk": "Keystone Solana app",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "Meet invalid data when reading `unsupported message version`",
@@ -2856,7 +2856,7 @@
    "result": "cannot read",
    "sdk": "Keystone Solana app",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "Meet invalid data when reading `unsupported message version`",
@@ -2864,7 +2864,7 @@
    "result": "cannot read",
    "sdk": "Keystone Solana app",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "error": "Meet invalid data when reading `unsupported message version`",
@@ -2872,7 +2872,7 @@
    "result": "cannot read",
    "sdk": "Keystone Solana app",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "version": "1df3d22d"
+   "version": "fb78f3f6"
   },
   {
    "project": "tkhq/solana-parser",
@@ -2933,7 +2933,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "read only",
    "error": ""
@@ -2941,7 +2941,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "read only",
    "error": ""
@@ -2949,7 +2949,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "read only",
    "error": ""
@@ -2957,7 +2957,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2965,7 +2965,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2973,7 +2973,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2981,7 +2981,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "c47d7523",
+   "version": "75c07372",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -5262,7 +5262,7 @@
     "65": "refused: v1 transaction: too many addresses: 65 > max 64"
    },
    "sdk": "solana-go",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "sdk": "solders",
@@ -8806,7 +8806,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "Exactly 8,192 bytes",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8814,7 +8814,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Exactly 8,192 bytes",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -8822,7 +8822,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "One signer, one instruction",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8830,7 +8830,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "One signer, one instruction",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -8838,7 +8838,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "64 accounts",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8846,7 +8846,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "64 accounts",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -8854,7 +8854,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "64 instructions",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8862,7 +8862,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "64 instructions",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -8870,7 +8870,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "12 signatures",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8878,7 +8878,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "12 signatures",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -8886,7 +8886,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "Priority fee and heap size set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8894,7 +8894,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Priority fee and heap size set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "v1 transaction: header requires 1 signatures (64 bytes) but only 63 bytes remain",
@@ -8902,7 +8902,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Last byte missing",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8910,7 +8910,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Last byte missing",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "v1 transaction: 1 trailing bytes after signatures",
@@ -8918,7 +8918,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "One extra byte at the end",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8926,7 +8926,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "One extra byte at the end",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "unable to decode tx.Message: invalid transaction config mask: 0x0000002c",
@@ -8934,7 +8934,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Unknown config bit set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8942,7 +8942,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Unknown config bit set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "unable to decode tx.Message: invalid transaction config mask: 0x0000000d",
@@ -8950,7 +8950,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Only half of the priority fee set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8958,7 +8958,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Only half of the priority fee set",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8966,7 +8966,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Unknown signature type",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "too many addresses: 65 > max 64",
@@ -8974,7 +8974,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "65 accounts",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8982,7 +8982,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "65 accounts",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "too many instructions: 65 > max 64",
@@ -8990,7 +8990,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "65 instructions",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -8998,7 +8998,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "65 instructions",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "too many signatures: required_signatures(13) > max 12",
@@ -9006,7 +9006,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "13 signatures",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9014,7 +9014,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "13 signatures",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "no writable signer: readonly_signed(0) >= required_signatures(0)",
@@ -9022,7 +9022,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "No signers",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9030,7 +9030,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "No signers",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "no writable signer: readonly_signed(1) >= required_signatures(1)",
@@ -9038,7 +9038,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Read-only fee payer",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9046,7 +9046,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Read-only fee payer",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "header references more accounts than available: required_signatures(1) + readonly_unsigned(3) > account_keys(3)",
@@ -9054,7 +9054,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Header counts more accounts than exist",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9062,7 +9062,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Header counts more accounts than exist",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "duplicate addresses found in message",
@@ -9070,7 +9070,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Same account listed twice",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9078,7 +9078,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Same account listed twice",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "instruction 0: program_id_index 3 out of bounds (max 2)",
@@ -9086,7 +9086,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Program index out of range",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9094,7 +9094,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Program index out of range",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "instruction 0: program_id_index cannot be 0 (fee payer)",
@@ -9102,7 +9102,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Fee payer used as the program",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9110,7 +9110,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Fee payer used as the program",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "instruction 0: account index 3 out of bounds (max 2)",
@@ -9118,7 +9118,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Account index out of range",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9126,7 +9126,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Account index out of range",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "heap size 65537 is not a multiple of 1024",
@@ -9134,7 +9134,7 @@
    "refused_by": "check",
    "sdk": "solana-go",
    "vector": "Heap size not a multiple of 1,024",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9142,7 +9142,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Heap size not a multiple of 1,024",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "",
@@ -9150,7 +9150,7 @@
    "refused_by": "nothing",
    "sdk": "solana-go",
    "vector": "Larger than 8,192 bytes",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9158,7 +9158,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Larger than 8,192 bytes",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "invalid transaction discriminator: 0x82",
@@ -9166,7 +9166,7 @@
    "refused_by": "read",
    "sdk": "solana-go",
    "vector": "Public key does not match the address",
-   "version": "1.27.0"
+   "version": "2.4.0"
   },
   {
    "error": "io error: unexpected end of file",

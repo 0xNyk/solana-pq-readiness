@@ -173,7 +173,7 @@ Playwright uses Python 3.11+ to serve the static export on port 4189. For the co
 
 ## Test the 12 KiB target
 
-[SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/pull/742) sets an 8,192-byte limit. We model the [roadmap’s 12 KB target](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) as 12,288 bytes. The [simulator](https://solpq.xyz/transactions/#simulator) shows the space left at both sizes. The default SDK serializer still enforces 8,192 bytes.
+[SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/pull/742) sets an 8,192-byte limit. We model the [roadmap’s 12 KB target](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) as 12,288 bytes. [SIMD-0791](https://github.com/solana-foundation/solana-improvement-documents/pull/791), still open, proposes the same limit for V1 and V2. The [simulator](https://solpq.xyz/transactions/#simulator) shows the space left at both sizes. The default SDK serializer still enforces 8,192 bytes.
 
 Run the [signed wire checks](https://solpq.xyz/transactions/#wire-boundaries) from the project root using Node.js 22, pnpm 9 and Python 3.11+. Once the packages are installed the probe runs offline.
 

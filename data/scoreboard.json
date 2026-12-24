@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:22:14Z",
+  "generated_at": "2026-12-24T20:16:38Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -164,7 +164,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -188,7 +188,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T03:26+00:00",
+          "tested_at": "2026-12-24T20:16+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 2,
@@ -324,7 +324,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12743,7 +12743,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12777,7 +12777,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -12897,7 +12897,7 @@
         "uses": "Its TypeScript client is built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13020,7 +13020,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13048,7 +13048,7 @@
             "version": "4.0.0-experimental-20261223183733",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-24T03:26+00:00",
+              "tested_at": "2026-12-24T20:16+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -13063,7 +13063,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T03:26+00:00",
+          "tested_at": "2026-12-24T20:16+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -13086,7 +13086,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13229,7 +13229,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13263,7 +13263,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13383,7 +13383,7 @@
         "uses": "It decodes the transactions in those replies with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13519,7 +13519,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13553,7 +13553,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13681,7 +13681,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13714,7 +13714,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13842,7 +13842,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13876,7 +13876,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -13984,7 +13984,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14127,7 +14127,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14161,7 +14161,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14296,7 +14296,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14324,7 +14324,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-24T03:26+00:00",
+              "tested_at": "2026-12-24T20:16+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -14339,7 +14339,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T03:26+00:00",
+          "tested_at": "2026-12-24T20:16+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -14361,7 +14361,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14455,7 +14455,7 @@
         "uses": "It runs transactions in this type, and its Node package refuses versions above v1.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14573,7 +14573,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14607,7 +14607,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14731,7 +14731,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14765,7 +14765,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -14894,7 +14894,7 @@
         "uses": "It decodes raw transactions with this library. It also has a decoder of its own, which we did not test.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15000,7 +15000,7 @@
         "uses": "It decodes the transactions it signs with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15118,7 +15118,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15151,7 +15151,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15162,11 +15162,59 @@
       "stars": 438,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "c47d75232ec5cabac0ee109c757e212c3e3b2d06",
-      "short_sha": "c47d7523",
+      "head_sha": "75c073723c1740033b55359424a7733477d22960",
+      "short_sha": "75c07372",
       "pushed_at": "2026-12-24",
-      "files_scanned": 124,
+      "files_scanned": 125,
       "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "gem_solana",
+        "versions": [
+          "75c07372"
+        ],
+        "version": "75c07372",
+        "entry": "transaction::decode_transaction",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "gem_solana",
+        "versions": [
+          "75c07372"
+        ],
+        "version": "75c07372",
+        "entry": "transaction::decode_transaction",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00"
+      },
       "source_score": 70,
       "source_points": 49,
       "runtime_points": 0,
@@ -15189,8 +15237,8 @@
           "evidence": [
             {
               "file": "core/crates/gem_solana/src/types/mod.rs",
-              "line": 24,
-              "url": "https://github.com/gemwalletcom/wallet/blob/c47d75232ec5cabac0ee109c757e212c3e3b2d06/core/crates/gem_solana/src/types/mod.rs#L24",
+              "line": 25,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/mod.rs#L25",
               "snippet": "pub const MAX_TRANSACTION_SIZE: usize = 1232;"
             }
           ]
@@ -15211,7 +15259,7 @@
             {
               "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
               "line": 163,
-              "url": "https://github.com/gemwalletcom/wallet/blob/c47d75232ec5cabac0ee109c757e212c3e3b2d06/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
               "snippet": "if mask & !V1_CONFIG_MASK != 0 || TransactionConfig::has_invalid_priority_fee(mask) {"
             }
           ]
@@ -15225,7 +15273,7 @@
             {
               "file": "core/crates/gem_solana/Cargo.toml",
               "line": 1,
-              "url": "https://github.com/gemwalletcom/wallet/blob/c47d75232ec5cabac0ee109c757e212c3e3b2d06/core/crates/gem_solana/Cargo.toml#L1",
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/Cargo.toml#L1",
               "snippet": "[package]"
             }
           ]
@@ -15260,57 +15308,9 @@
         "core/crates/payment/src/solana_pay"
       ],
       "source_check": {
-        "files": 124,
+        "files": 125,
         "manifests": 1,
-        "sha256": "9194c156912e5616f48d75afe3237fdc3832abcb276d323d2e52b8af4fac4fee"
-      },
-      "runtime_evidence": {
-        "package": "gem_solana",
-        "versions": [
-          "c47d7523"
-        ],
-        "version": "c47d7523",
-        "entry": "transaction::decode_transaction",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "gem_solana",
-        "versions": [
-          "c47d7523"
-        ],
-        "version": "c47d7523",
-        "entry": "transaction::decode_transaction",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "sha256": "7eee5992db69c68dc70befa5edc758a1e3cd6c3e6fb2acd49e8117c20a7af598"
       }
     },
     {
@@ -15425,7 +15425,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15449,7 +15449,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T03:26+00:00",
+          "tested_at": "2026-12-24T20:16+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -15471,7 +15471,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15598,7 +15598,7 @@
         "uses": "It builds and reads its newest format, v1, with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15711,7 +15711,7 @@
         "uses": "Its web3.js package reads signed transactions with this version.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15822,7 +15822,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15856,7 +15856,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -15957,7 +15957,7 @@
         "uses": "It decodes the transactions it parses with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16086,7 +16086,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -16119,7 +16119,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16223,7 +16223,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -16257,7 +16257,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16354,7 +16354,7 @@
         "uses": "Its wallet adapter decodes the transactions that apps send with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16458,7 +16458,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -16492,7 +16492,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16614,7 +16614,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -16638,7 +16638,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T03:26+00:00",
+          "tested_at": "2026-12-24T20:16+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -16660,7 +16660,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16760,7 +16760,7 @@
         "uses": "Its x402 signer checks the transaction version with this release of Kit before it looks for the signature.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16867,7 +16867,7 @@
         "uses": "Its Rust client decodes transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -16978,7 +16978,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -17012,7 +17012,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17122,7 +17122,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -17155,7 +17155,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17270,7 +17270,7 @@
         "uses": "It decodes the transactions in Helius pre-confirmations into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17390,7 +17390,7 @@
         "uses": "It decodes the transactions in archived blocks with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17491,7 +17491,7 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17624,7 +17624,7 @@
         "uses": "It decodes the transactions that pass its packet check with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17760,7 +17760,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -17794,7 +17794,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -17902,7 +17902,7 @@
         "uses": "It reads transactions given to its runbooks into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18023,7 +18023,7 @@
         "uses": "It decodes the transactions that API clients send into this crate's types.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18143,7 +18143,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18251,7 +18251,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18361,7 +18361,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -18394,7 +18394,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18495,7 +18495,7 @@
         "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18603,7 +18603,7 @@
         "uses": "It decodes the transactions in those replies into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18715,7 +18715,7 @@
         "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18822,7 +18822,7 @@
         "uses": "Its Solana signer handles transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -18979,7 +18979,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -19014,7 +19014,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19140,7 +19140,7 @@
         "uses": "Its TypeScript SDK asks RPC servers for transactions up to v1 only, through this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19267,7 +19267,7 @@
         "uses": "Its TypeScript server decodes payments with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19379,7 +19379,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -19414,7 +19414,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19515,7 +19515,7 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19642,7 +19642,7 @@
         "uses": "It decodes the transactions that apps send over WalletConnect with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19750,7 +19750,7 @@
         "uses": "Its RPC server decodes incoming transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19858,7 +19858,7 @@
         "uses": "It decodes the transactions in those replies into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -19985,7 +19985,7 @@
         "uses": "Its API decodes the transactions it is asked to sign with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20100,7 +20100,7 @@
         "uses": "Its RPC server reads incoming transactions with this crate.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20256,7 +20256,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -20290,7 +20290,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20408,7 +20408,7 @@
         "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20509,7 +20509,7 @@
         "uses": "It decodes the transactions it is asked to sign with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20647,7 +20647,7 @@
         "uses": "It decodes legacy and v0 transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20769,7 +20769,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -20802,7 +20802,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -20916,7 +20916,7 @@
         "uses": "Its simulation method decodes incoming transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21050,7 +21050,7 @@
         "uses": "Its main SDK is locked to this version of web3.js. Its core SDK uses @solana/kit 8.6.0, which reads none either.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21193,7 +21193,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -21227,7 +21227,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21348,7 +21348,7 @@
         "uses": "It reads legacy and v0 transactions into this type. Its own v1 decoder accepts only the v1 prefix.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21456,7 +21456,7 @@
         "uses": "It decodes the transactions that callers send into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21576,7 +21576,7 @@
         "uses": "It decodes those swaps with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21684,7 +21684,7 @@
         "uses": "It reads the signature of each incoming transaction with this crate.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21805,7 +21805,7 @@
         "uses": "It decodes the messages that users import with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -21921,7 +21921,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -21955,7 +21955,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22049,7 +22049,7 @@
         "uses": "Its SDK decodes transactions for inspection with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22143,7 +22143,7 @@
         "uses": "It decodes the transactions in those replies with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22251,7 +22251,7 @@
         "uses": "It decodes those transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22355,7 +22355,7 @@
         "uses": "It decodes signed transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22459,7 +22459,7 @@
         "uses": "It decodes transactions that JavaScript callers pass in into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22553,7 +22553,7 @@
         "uses": "Its published package handles transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22681,7 +22681,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -22714,7 +22714,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22827,7 +22827,7 @@
         "uses": "Its paymaster package decodes transactions with this version of Kit. Its developer package uses web3.js 1.98.4, which reads no V2 either.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -22970,7 +22970,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23004,7 +23004,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23107,7 +23107,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23140,7 +23140,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23284,7 +23284,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23318,7 +23318,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23420,7 +23420,7 @@
         "uses": "Its command line tool builds and signs transactions in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23548,7 +23548,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23581,7 +23581,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23675,7 +23675,7 @@
         "uses": "It decodes signed transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23769,7 +23769,7 @@
         "uses": "It decodes those transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -23873,7 +23873,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23907,7 +23907,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -24050,7 +24050,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -24084,7 +24084,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -24224,7 +24224,7 @@
         "uses": "Its relayer decodes the transactions it is asked to pay for with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -24347,7 +24347,7 @@
         "uses": "It decodes the transactions that apps send with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -24460,7 +24460,7 @@
         "uses": "It decodes the transactions it is asked to sign with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -24476,6 +24476,50 @@
       "pushed_at": "2026-12-16",
       "files_scanned": 463,
       "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "solana-go",
+        "versions": [
+          "2.4.0"
+        ],
+        "version": "2.4.0",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "solana-go",
+        "versions": [
+          "2.4.0"
+        ],
+        "version": "2.4.0",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00"
+      },
       "source_score": 50,
       "source_points": 35,
       "runtime_points": 0,
@@ -24585,17 +24629,33 @@
         "files": 463,
         "manifests": 2,
         "sha256": "351d0b2b25def55a5816c4c07bea341ef87e586dc4e8662c90ec80c7cb076650"
-      },
+      }
+    },
+    {
+      "name": "Keystone Solana App",
+      "repo": "KeystoneHQ/keystone3-firmware",
+      "url": "https://github.com/KeystoneHQ/keystone3-firmware",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 233,
+      "language": "C",
+      "default_branch": "master",
+      "head_sha": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
+      "short_sha": "fb78f3f6",
+      "pushed_at": "2026-12-24",
+      "files_scanned": 56,
+      "runtime_status": "FAILED",
       "runtime_evidence": {
-        "package": "solana-go",
+        "package": "Keystone Solana app",
         "versions": [
-          "1.27.0"
+          "fb78f3f6"
         ],
-        "version": "1.27.0",
+        "version": "fb78f3f6",
+        "entry": "message::Message::read_exact",
+        "source_built": true,
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -24620,30 +24680,18 @@
         ]
       },
       "v2_failure": {
-        "package": "solana-go",
+        "package": "Keystone Solana app",
         "versions": [
-          "1.27.0"
+          "fb78f3f6"
         ],
-        "version": "1.27.0",
+        "version": "fb78f3f6",
+        "entry": "message::Message::read_exact",
+        "source_built": true,
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
-      }
-    },
-    {
-      "name": "Keystone Solana App",
-      "repo": "KeystoneHQ/keystone3-firmware",
-      "url": "https://github.com/KeystoneHQ/keystone3-firmware",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 233,
-      "language": "C",
-      "default_branch": "master",
-      "head_sha": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
-      "short_sha": "1df3d22d",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 56,
-      "runtime_status": "FAILED",
+        "tested_at": "2026-12-24T20:16+00:00"
+      },
       "source_score": 50,
       "source_points": 35,
       "runtime_points": 0,
@@ -24667,7 +24715,7 @@
             {
               "file": "rust/apps/solana/src/instruction.rs",
               "line": 233,
-              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d/rust/apps/solana/src/instruction.rs#L233",
+              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/fb78f3f6de5b69486dd6c4997c38135248c7fb26/rust/apps/solana/src/instruction.rs#L233",
               "snippet": "crate::solana_lib::solana_program::program_utils::limited_deserialize::<T, 1232>("
             }
           ]
@@ -24681,19 +24729,19 @@
             {
               "file": "rust/apps/solana/src/message_v1.rs",
               "line": 141,
-              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d/rust/apps/solana/src/message_v1.rs#L141",
+              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/fb78f3f6de5b69486dd6c4997c38135248c7fb26/rust/apps/solana/src/message_v1.rs#L141",
               "snippet": "if consumed + header.num_required_signatures as usize * 64 > 4096 {"
             },
             {
               "file": "rust/apps/solana/src/lib.rs",
               "line": 143,
-              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d/rust/apps/solana/src/lib.rs#L143",
+              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/fb78f3f6de5b69486dd6c4997c38135248c7fb26/rust/apps/solana/src/lib.rs#L143",
               "snippet": "keystore::algorithms::ed25519::slip10_ed25519::get_public_key_by_seed(seed, hd_path).map_err("
             },
             {
               "file": "rust/apps/solana/src/lib.rs",
               "line": 215,
-              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d/rust/apps/solana/src/lib.rs#L215",
+              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/fb78f3f6de5b69486dd6c4997c38135248c7fb26/rust/apps/solana/src/lib.rs#L215",
               "snippet": "keystore::algorithms::ed25519::slip10_ed25519::sign_message_by_seed(seed, &path, &message)"
             }
           ]
@@ -24714,7 +24762,7 @@
             {
               "file": "rust/apps/solana/Cargo.toml",
               "line": 1,
-              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d/rust/apps/solana/Cargo.toml#L1",
+              "url": "https://github.com/KeystoneHQ/keystone3-firmware/blob/fb78f3f6de5b69486dd6c4997c38135248c7fb26/rust/apps/solana/Cargo.toml#L1",
               "snippet": "[package]"
             }
           ]
@@ -24743,62 +24791,14 @@
         "legacySdk": false,
         "jsManifest": false
       },
+      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
       "scanned_paths": [
         "rust/apps/solana"
       ],
       "source_check": {
         "files": 56,
         "manifests": 1,
-        "sha256": "d2874752df63a48fd930a240220598b2e96fc349b02adae396d4b4096344d92a"
-      },
-      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
-      "runtime_evidence": {
-        "package": "Keystone Solana app",
-        "versions": [
-          "1df3d22d"
-        ],
-        "version": "1df3d22d",
-        "entry": "message::Message::read_exact",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "Keystone Solana app",
-        "versions": [
-          "1df3d22d"
-        ],
-        "version": "1df3d22d",
-        "entry": "message::Message::read_exact",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "sha256": "f680d4efa11922140e6fd64b6bfe963585125b4e90a17b93185fe31408163e8d"
       }
     },
     {
@@ -25073,7 +25073,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -25107,7 +25107,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -25394,7 +25394,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -25428,7 +25428,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -25549,7 +25549,7 @@
         "uses": "It decodes the transactions that Jupiter's order engine sends into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -25812,7 +25812,7 @@
         "uses": "It reads signed transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -26135,7 +26135,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -26169,7 +26169,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -26641,7 +26641,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -26675,7 +26675,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -26821,7 +26821,7 @@
         "uses": "Its router reads swap transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -27429,7 +27429,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -27463,7 +27463,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -27748,7 +27748,7 @@
         "uses": "Its wallet reads transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -27901,7 +27901,7 @@
         "uses": "Its client decodes transactions with this version of web3.js. Its in-browser test network reads legacy transactions only.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -28078,7 +28078,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -28113,7 +28113,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -28276,7 +28276,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -28310,7 +28310,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -28618,7 +28618,7 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -28798,7 +28798,7 @@
         "uses": "It decodes the transactions that apps send with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -28975,7 +28975,7 @@
         "uses": "Its TypeScript clients are built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -29314,7 +29314,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -29348,7 +29348,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
@@ -29541,7 +29541,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
+        "tested_at": "2026-12-24T20:16+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -29576,11 +29576,71 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     }
   ],
   "open_prs": [
+    {
+      "repo": "solana-program/programmatic-signer",
+      "number": 208,
+      "title": "Add ml-dsa-44 verifier",
+      "author": "mcintyre94",
+      "status": "OPEN",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "main",
+      "base_sha": "09b85cfb15144ef1db7db4f968ac05db3137da39",
+      "head_sha": "c7a30397bc3baaf00bc5a84b6f1ffd63db9c42ef",
+      "merge_sha": "5b0b6aa587084378c555e7787867d2686c277d68",
+      "scope": "Core PQ Program",
+      "created_at": "2026-12-21T12:29:39Z",
+      "maintainers": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:39:46Z",
+        "last_response_at": "2026-12-23T21:06:36Z",
+        "days_since_response": 1
+      },
+      "all_respondents": {
+        "reviewed": true,
+        "first_response_at": "2026-12-22T17:39:46Z",
+        "last_response_at": "2026-12-24T18:23:13Z",
+        "days_since_response": 0
+      },
+      "updated_at": "2026-12-24",
+      "url": "https://github.com/solana-program/programmatic-signer/pull/208",
+      "days_open": 3
+    },
+    {
+      "repo": "anza-xyz/solana-sdk",
+      "number": 1137,
+      "title": "feat: support typed signers and mldsa44",
+      "author": "datasalaryman",
+      "status": "DRAFT",
+      "closed_at": null,
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "b9d17c110de586a2b4c34e26c4a29aac2a658dc6",
+      "head_sha": "276d032afa7b3e7f09a44fd4671293a39043100a",
+      "merge_sha": "c44e4e3aa3b65982e11eb4bdc5952bdd5bac6bd4",
+      "scope": "Core Client",
+      "created_at": "2026-12-21T05:02:46Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "updated_at": "2026-12-24",
+      "url": "https://github.com/anza-xyz/solana-sdk/pull/1137",
+      "days_open": 3
+    },
     {
       "repo": "anza-xyz/agave-block-production",
       "number": 137,
@@ -29610,66 +29670,6 @@
       "updated_at": "2026-12-23",
       "url": "https://github.com/anza-xyz/agave-block-production/pull/137",
       "days_open": 3
-    },
-    {
-      "repo": "solana-program/programmatic-signer",
-      "number": 208,
-      "title": "Add ml-dsa-44 verifier",
-      "author": "mcintyre94",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "main",
-      "base_sha": "09b85cfb15144ef1db7db4f968ac05db3137da39",
-      "head_sha": "c7a30397bc3baaf00bc5a84b6f1ffd63db9c42ef",
-      "merge_sha": "5b0b6aa587084378c555e7787867d2686c277d68",
-      "scope": "Core PQ Program",
-      "created_at": "2026-12-21T12:29:39Z",
-      "maintainers": {
-        "reviewed": true,
-        "first_response_at": "2026-12-22T17:39:46Z",
-        "last_response_at": "2026-12-23T21:06:36Z",
-        "days_since_response": 1
-      },
-      "all_respondents": {
-        "reviewed": true,
-        "first_response_at": "2026-12-22T17:39:46Z",
-        "last_response_at": "2026-12-23T21:06:36Z",
-        "days_since_response": 1
-      },
-      "updated_at": "2026-12-23",
-      "url": "https://github.com/solana-program/programmatic-signer/pull/208",
-      "days_open": 3
-    },
-    {
-      "repo": "anza-xyz/wallet-standard",
-      "number": 103,
-      "title": "feat(features): add SIMD-0759 TxV2, solana:signTypedTransaction, and ML-DSA-44 types",
-      "author": "0xNyk",
-      "status": "OPEN",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "master",
-      "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
-      "head_sha": "2f08614d6ec4279a6e1a94714892d1c45a160872",
-      "merge_sha": "865e5949eab54ab7f9d92734d2765f11ba508613",
-      "scope": "Ecosystem SDKs & DeFi",
-      "created_at": "2026-12-20T04:10:04Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": "2026-12-23T20:29:04Z",
-        "last_response_at": "2026-12-23T20:52:05Z",
-        "days_since_response": 1
-      },
-      "updated_at": "2026-12-23",
-      "url": "https://github.com/anza-xyz/wallet-standard/pull/103",
-      "days_open": 4
     },
     {
       "repo": "solana-program/pq-key-registry",
@@ -30343,7 +30343,7 @@
       "base_branch": "main",
       "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
       "head_sha": "0fff0d0751ab3df60262a0af07c78f2685be89a3",
-      "merge_sha": "2cfb61924a4cefc70fb25870ea7f5504e94a465e",
+      "merge_sha": "e91346b5246611499cfe1c1bb43536e29b5f5433",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:05:48Z",
       "maintainers": {
@@ -30373,7 +30373,7 @@
       "base_branch": "main",
       "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
       "head_sha": "b82a423966562966b5c81f7dab875e6293c5fe72",
-      "merge_sha": "b404446a1db6fcc711d11d3773dbc6df2f253620",
+      "merge_sha": "5e494696874f28b03dcf1d7b37d29703319294d6",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T09:38:26Z",
       "maintainers": {
@@ -30675,7 +30675,7 @@
       "base_branch": "main",
       "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
       "head_sha": "b461e1f9b5f1e28b2970485ae707b158cba14e96",
-      "merge_sha": "e7a0d92ab29cef76157085ee272232994a223419",
+      "merge_sha": "a468b5d3786358a326cc71d4f7333f49c7d30749",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-20T17:45:47Z",
       "maintainers": {
@@ -30975,7 +30975,7 @@
       "base_branch": "main",
       "base_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
       "head_sha": "2dee997f8d27547995f418ed3790769c4628a11c",
-      "merge_sha": "a1a98571f925c612a96c7bd0a26f10833d12ebbc",
+      "merge_sha": "027354f901c5e81fa27f0073ade9b90a0557c6a1",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-21T13:11:20Z",
       "maintainers": {
@@ -31385,36 +31385,6 @@
       "days_open": 3
     },
     {
-      "repo": "anza-xyz/solana-sdk",
-      "number": 1137,
-      "title": "feat: support typed signers and mldsa44",
-      "author": "datasalaryman",
-      "status": "DRAFT",
-      "closed_at": null,
-      "merged_at": null,
-      "base_branch": "master",
-      "base_sha": "b9d17c110de586a2b4c34e26c4a29aac2a658dc6",
-      "head_sha": "276d032afa7b3e7f09a44fd4671293a39043100a",
-      "merge_sha": "c44e4e3aa3b65982e11eb4bdc5952bdd5bac6bd4",
-      "scope": "Core Client",
-      "created_at": "2026-12-21T05:02:46Z",
-      "maintainers": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "all_respondents": {
-        "reviewed": false,
-        "first_response_at": null,
-        "last_response_at": null,
-        "days_since_response": null
-      },
-      "updated_at": "2026-12-21",
-      "url": "https://github.com/anza-xyz/solana-sdk/pull/1137",
-      "days_open": 3
-    },
-    {
       "repo": "anza-xyz/agave",
       "number": 17579,
       "title": "feat: generate typed signer seed json",
@@ -31425,7 +31395,7 @@
       "base_branch": "master",
       "base_sha": "48ec29526f6c83a4c0018b0aa213b5a041895eac",
       "head_sha": "f68d0b039100a125520f568c206bd0462476157a",
-      "merge_sha": "b4a2ae83562342603e918a9dd207aae9472f2a87",
+      "merge_sha": "0757632b4957d35f166e33f174d55b4d67c2f13e",
       "scope": "Core Client",
       "created_at": "2026-12-21T04:11:20Z",
       "maintainers": {
@@ -31605,7 +31575,7 @@
       "base_branch": "main",
       "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
       "head_sha": "b9d300fb96ddc5728db7fee98d146785fae8fa0b",
-      "merge_sha": "34f0aceba2d199e78766e0cd519c65e34dfa01e1",
+      "merge_sha": "c1f05671bcfb36ca71ec8a6776a89039d4bdbc4e",
       "scope": "Ecosystem SDKs & DeFi",
       "created_at": "2026-12-19T22:58:11Z",
       "maintainers": {
@@ -31656,6 +31626,36 @@
     }
   ],
   "closed_prs": [
+    {
+      "repo": "anza-xyz/wallet-standard",
+      "number": 103,
+      "title": "feat(features): add SIMD-0759 TxV2, solana:signTypedTransaction, and ML-DSA-44 types",
+      "author": "0xNyk",
+      "status": "CLOSED",
+      "closed_at": "2026-12-24T11:11:56Z",
+      "merged_at": null,
+      "base_branch": "master",
+      "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "head_sha": "2f08614d6ec4279a6e1a94714892d1c45a160872",
+      "merge_sha": null,
+      "scope": "Ecosystem SDKs & DeFi",
+      "created_at": "2026-12-20T04:10:04Z",
+      "maintainers": {
+        "reviewed": false,
+        "first_response_at": null,
+        "last_response_at": null,
+        "days_since_response": null
+      },
+      "all_respondents": {
+        "reviewed": false,
+        "first_response_at": "2026-12-23T20:29:04Z",
+        "last_response_at": "2026-12-23T20:52:05Z",
+        "days_since_response": 1
+      },
+      "updated_at": "2026-12-24",
+      "url": "https://github.com/anza-xyz/wallet-standard/pull/103",
+      "days_open": 4
+    },
     {
       "repo": "tkhq/sdk",
       "number": 1702,
@@ -31772,7 +31772,7 @@
         "last_response_at": "2026-12-23T15:54:54Z",
         "days_since_response": 0
       },
-      "updated_at": "2026-12-23",
+      "updated_at": "2026-12-24",
       "url": "https://github.com/solana-foundation/solana-improvement-documents/pull/772",
       "days_open": 7
     },
@@ -33097,7 +33097,7 @@
         "last_response_at": "2026-12-18T19:57:34Z",
         "days_since_response": 0
       },
-      "updated_at": "2026-12-22",
+      "updated_at": "2026-12-24",
       "url": "https://github.com/solana-program/pq-key-registry/pull/64",
       "days_open": 2
     }

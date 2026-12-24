@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	solana "github.com/gagliardetto/solana-go"
+	solana "github.com/solana-foundation/solana-go/v2"
 )
 
 type item struct {
@@ -76,7 +76,7 @@ func main() {
 	}
 	for _, it := range items {
 		result, message := probe(it.Wire)
-		row, _ := json.Marshal(map[string]string{"sdk": "solana-go", "version": "1.27.0", "transaction": it.Transaction, "result": result, "error": message})
+		row, _ := json.Marshal(map[string]string{"sdk": "solana-go", "version": "2.4.0", "transaction": it.Transaction, "result": result, "error": message})
 		fmt.Println(string(row))
 	}
 	raw, err = os.ReadFile("../invalid.json")
@@ -95,9 +95,9 @@ func main() {
 	}
 	for _, v := range invalid.Vectors {
 		by, message := refuse(v.Wire)
-		row, _ := json.Marshal(map[string]string{"sdk": "solana-go", "version": "1.27.0", "format": v.Format, "vector": v.Name, "refused_by": by, "error": message})
+		row, _ := json.Marshal(map[string]string{"sdk": "solana-go", "version": "2.4.0", "format": v.Format, "vector": v.Name, "refused_by": by, "error": message})
 		fmt.Println(string(row))
 	}
-	row, _ := json.Marshal(map[string]any{"sdk": "solana-go", "version": "1.27.0", "format": "v1", "outcome": map[string]string{"64": build(64), "65": build(65)}})
+	row, _ := json.Marshal(map[string]any{"sdk": "solana-go", "version": "2.4.0", "format": "v1", "outcome": map[string]string{"64": build(64), "65": build(65)}})
 	fmt.Println(string(row))
 }

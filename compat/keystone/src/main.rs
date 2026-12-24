@@ -16,6 +16,6 @@ fn main() {
             Ok(_) => ("ok", String::new()),
             Err(e) => ("cannot read", e.to_string()),
         };
-        println!("{}", json!({"project": "KeystoneHQ/keystone3-firmware", "sdk": "Keystone Solana app", "version": "1df3d22d", "transaction": item["transaction"], "result": result, "error": error}));
+        println!("{}", json!({"project": "KeystoneHQ/keystone3-firmware", "sdk": "Keystone Solana app", "version": "fb78f3f6", "transaction": item["transaction"], "result": result, "error": error}));
     }
 }
