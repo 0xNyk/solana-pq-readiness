@@ -9,6 +9,7 @@ runs 5 objective static checks on real production source code, and writes:
 
 import argparse
 import concurrent.futures
+import functools
 import json
 import os
 import re
@@ -1210,6 +1211,124 @@ def js_version_selectors(src_files, full_name, sha):
     return found
 
 
+# A limit written out as 4,096 bytes, or as the 5,464 characters they take in base64. V1 and V2 share one maximum,
+# and SIMD-0742 raises it from 4,096 to 8,192. A limit imported from the SDK rises with the SDK, so only written-out
+# numbers count.
+_OLD_V1_SIZE = r"4_?096|5_?464|4 ?\* ?1024|0x1000|1 ?<< ?12"
+_V2_SIZE = r"8_?192|10_?924|8 ?\* ?1024|0x2000|1 ?<< ?13"
+_SIZE_CONST = re.compile(
+    r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut)\b)([A-Za-z_]\w*)[ \t]*"
+    r"(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=\s*)"
+    rf"\(?(?:({_OLD_V1_SIZE})|({_V2_SIZE}))(?:_?[ui](?:size|\d+)|n|[uU]?[lL]*)\b\)?+(?![ \t]*(?:[*/+.<-]|(?!as\b)\w))"
+)
+# The V2 maximum from the SDK, or in a table by version.
+_V2_LIMIT = re.compile(rf"\bv2::(?:\{{[^{{}}]*?)?\w*TRANSACTION_SIZE\b|\bv2\s*:\s*(?:{_V2_SIZE})\b")
+_V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
+_NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
+_NOT_A_LIMIT = set(
+    "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count".split()
+)
+_SOURCE_FAMILIES = (
+    {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}, {".c", ".h"}, {".rs"}, {".go"},
+)
+
+
+def names_transaction_size(name):
+    words = {word.lower() for word in _NAME_WORDS.findall(name)}
+    return (
+        not words & _NOT_A_LIMIT
+        and bool(words & {"size", "bytes", "len", "length", "mtu"})
+        and bool(words & {"tx", "txn", "transaction", "packet", "payload", "wire"} or {"base", "64"} <= words)
+    )
+
+
+def names_v2_size(name):
+    words = [word.lower() for word in _NAME_WORDS.findall(name)]
+    return ("v", "2") in zip(words, words[1:])
+
+
+def has_v2_limit(code):
+    """A size limit named for V2 transactions, or one of 8,192 bytes for transactions or under a V2 name."""
+    return (
+        bool(_V2_LIMIT.search(code))
+        or any(names_v2_size(name) and names_transaction_size(name) for name in _V2_NAME.findall(code))
+        or any(m[4] and (names_v2_size(m[1] or m[2]) or names_transaction_size(m[1] or m[2])) for m in _SIZE_CONST.finditer(code))
+    )
+
+
+def imports_from_elsewhere(name, rel, text, code, defined):
+    """Whether this file takes the name from a package, so that a constant of the same name here is another one."""
+    here = {part.replace("-", "_") for path in defined for part in Path(path).with_suffix("").parts}
+    if rel.endswith(".rs"):
+        paths = re.findall(rf"\buse\s+(\w+)::[^;]*\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::)*{name}\b", code)
+        return any(root not in here | {"crate", "super", "self", "Self"} for root in paths)
+    if rel.endswith(".go"):
+        return any(package not in here for package in re.findall(rf"\b(\w+)\.{name}\b", code))
+    for m in re.finditer(r"\bfrom\s{0,9}['\"]([^'\"\n]+)['\"]", text):
+        names = text[max(0, m.start() - 2000) : m.start()].rpartition("import")[2]
+        if re.search(rf"\b{name}\b", names) and not m[1].startswith((".", "@/", "~/", "src/")):
+            return m[1].rpartition("/")[2].replace("-", "_") not in here
+    return False
+
+
+def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
+    """Evidence for a transaction limit that stops at 4,096 bytes, in source that has none for V2."""
+    texts = {rel: path.read_text(encoding="utf-8", errors="ignore") for rel, path in src_files}
+
+    @functools.cache
+    def code_of(rel):
+        code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel]))
+        return mask_rust_test_blocks(code) if rel.endswith(".rs") else code
+
+    def line_of(rel, at):
+        lno = code_of(rel).count("\n", 0, at) + 1
+        return lno, texts[rel].split("\n")[lno - 1]
+
+    limits = {}
+    for rel, text in texts.items():
+        if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
+            continue
+        for m in _SIZE_CONST.finditer(code_of(rel)):
+            name = m[1] or m[2]
+            if m[4] or not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
+                continue
+            family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
+            limits.setdefault((name, family), {})[rel] = m
+    if not limits or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel)) for rel, text in texts.items()):
+        return []
+    for (name, family), defined in limits.items():
+        base64 = any(m[3] in {"5464", "5_464"} for m in defined.values())
+        # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
+        word = rf"(?:\w+(?:::\w+)*\()?(?:(\w+)(?:::|\.))*\b{name}\b"
+        # A comparison, or a choice of limit by version.
+        use = re.compile(
+            rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?\s|\?\s*{word}\s*:|\?\s*[\w.]+\s*:\s*{word}|\bV1\b[^\n]{{0,20}}=>\s*{word}"
+            + (rf"|[(,]\s*{word}\s*[,)]" if base64 else "")
+        )
+        # The file that defines the limit explains it best, so read that one first.
+        for rel, text in sorted(texts.items(), key=lambda item: item[0] not in defined):
+            if name not in text or (rel not in defined and Path(rel).suffix.lower() not in _SOURCE_FAMILIES[family]):
+                continue
+            code = code_of(rel)
+            # Elsewhere the same name can be another constant.
+            if rel not in defined and (
+                imports_from_elsewhere(name, rel, text, code, defined) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)
+            ):
+                continue
+            for m in use.finditer(code):
+                lno, line = line_of(rel, code.index(name, m.start()))
+                # "Payload" alone could be the body of any request.
+                if (rel, line.strip()) in reviewed or ("payload" in name.lower() and not re.search(r"tx|transaction", line, re.I)):
+                    continue
+                source = rel if rel in defined else max(defined, key=lambda path: len(os.path.commonprefix([path, rel])))
+                at, definition = line_of(source, defined[source].end())
+                return [
+                    make_evidence(full_name, sha, rel, lno, line),
+                    make_evidence(full_name, sha, source, at, definition),
+                ]
+    return []
+
+
 # Curve checks that a person read and found to test a key that must sign, not the owner of an account.
 # Like the size limits above, an edited line counts again.
 REVIEWED_SIGNER_CHECKS = {
@@ -1259,6 +1378,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = []
     selectors = js_version_selectors(src_files, full_name, sha)
     reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
+    newer_cap = newer_size_cap(src_files, full_name, sha, reviewed_limits)
     reviewed_seen = False
 
     crypto_hard_ed25519 = []
@@ -1608,6 +1728,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "hardCap": bool(wire_hardcaps),
         "v1Only": incomplete is not None,
         "partialSelector": any(not full for _, full in selected.values()),
+        "newerCap": bool(newer_cap),
         "pqSource": bool(crypto_pq_support),
         "pqDependency": has_mldsa_dep,
         "legacyCrypto": bool(crypto_hard_ed25519),
@@ -1644,6 +1765,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
             "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
             "evidence": [ev for ev, _ in selected.values()][:2],
+        }
+    elif newer_cap and not wire_hardcaps:
+        checks["wire_limit"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "A transaction size limit stops at 4,096 bytes. SIMD-0742 raises the V1 and V2 maximum to 8,192.",
+            "fix": "Allow 8,192 bytes for V1 and V2 where SIMD-0742 is active, as on Edgenet.",
+            "evidence": newer_cap,
         }
     elif reviewed_seen and not wire_hardcaps:
         checks["wire_limit"] = {
@@ -1991,7 +2120,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
     ]
     labels = {
         "off_curve": "Off-Curve ML-DSA-44 ATA/PDA",
-        "wire_limit": "Legacy wire cap review (1,232 B)",
+        "wire_limit": "Transaction size limits (1,232 B and 4,096 B)",
         "crypto_assumptions": "Ed25519 vs PQ Crypto Coupling",
         "txv2_config": "ComputeBudget vs TxV2 Header Config",
         "sdk_readiness": "Web3.js v2+ / Kit / ML-DSA Readiness",

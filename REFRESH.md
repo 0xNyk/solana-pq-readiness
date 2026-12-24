@@ -2,6 +2,22 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Limits of 4,096 bytes on December 24
+
+Until now the size check only looked for the old 1,232-byte limit. V1 and V2 transactions share a newer maximum of 4,096 bytes. [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md) raises it to 8,192 and is active on Edgenet, where we test. Code that stops at 4,096 has to change before it can handle the largest transactions there. The scanner now gives such a limit half the points, 7 of 14.
+
+It looks for a named transaction size that is written out as 4,096 bytes, or as the 5,464 characters they take in base64. The code must also compare something with that name or pick it for a transaction version. The rule does not apply when the repository also names a size limit for V2 transactions or sets one of 8,192 bytes.
+
+Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. The scanner works from patterns, so it still misses some limits, for example a number written straight into a comparison. If a flagged limit is correct, a person can clear it, as with the 1,232-byte limits.
+
+We rescanned the published commits, so upstream code changes play no part. We read each new match. Nine checks go from pass to partial, and three scores fall by 7 points:
+
+- [Vector](https://github.com/blueshift-gg/vector) moves from 70 to 63 of 70. Its TypeScript SDK builds V1 transactions and stops at 4,096 bytes.
+- [bloXroute’s QUIC client](https://github.com/bloXroute-Labs/solana-trader-quic-client-rust) moves from 63 to 56 of 70. It refuses to send a transaction above 4,096 bytes.
+- [BitGoJS](https://github.com/BitGo/BitGoJS) moves from 35 to 28. It checks the V1 transactions it reads and writes against 4,096 bytes.
+
+[Surfpool](https://github.com/solana-foundation/surfpool), [Mithril](https://github.com/Overclock-Validator/mithril), [ConnectorKit](https://github.com/solana-foundation/connectorkit), [Cloudbreak](https://github.com/solana-rpc/cloudbreak), [GMX-Solana](https://github.com/gmsol-labs/gmx-solana) and [LazorKit](https://github.com/lazor-kit/lazorkit-protocol) keep their 40, because code that cannot read V2 stops there anyway. The PQ average moves from 38.4 to 38.3. Constellation does not change.
+
 ## The Constellation average counts code that sends transactions on December 24
 
 The average used to include every repository, so on-chain programs and libraries that send nothing pulled it down as zeros. It now covers the 154 repositories where we found code that sends, prices or tracks transactions. In the other 92, our scan and review found no code that sends or prices them, apart from developer tools and demos. Those keep their zero and say “No sending code found”. The average moves from 11.5 to 18.6. Almost all of that comes from the new method, not from better code. The feed marks the 92 rows with `no_client`.

@@ -4,7 +4,7 @@ Snapshot review, 23 December 2026. [Replay data](replay/blocks.json) · [SDK res
 
 ## What the index measures
 
-The PQ score measures five source patterns and a published parser test. Even a score of 100 cannot certify a deployment. Source and runtime evidence can refer to different revisions. The [wire rule](verification/Scores.lean) gives partial credit when size handling and a potential legacy cap coexist. Review the cited paths to determine whether the cap applies to transactions, another packet type or a legacy format. A source pass can mean there was no matching cap. It cannot certify 8 KiB support.
+The PQ score measures five source patterns and a published parser test. Even a score of 100 cannot certify a deployment. Source and runtime evidence can refer to different revisions. The [wire rule](verification/Scores.lean) gives partial credit when size handling and a potential legacy cap coexist, or when a written-out limit stops at 4,096 bytes. Review the cited paths to determine whether the cap applies to transactions, another packet type or a legacy format. A source pass can mean there was no matching cap. It cannot certify 8 KiB support.
 
 The 30 runtime points depend on four recorded V2 fixtures up to 8,192 B. The [size probes](https://solpq.xyz/transactions/#wire-boundaries) separately check whether each JavaScript build recognizes V2, passes any available size check and preserves the exact bytes. At 8,192 B, both experimental builds of Kit and web3.js passed one and two signers. All five stable builds missed both. None of the seven builds passed any of the three signer counts at 12,288 B. An SDK can correctly enforce its current limit and still fail a larger target. A missing probe means unknown.
 
