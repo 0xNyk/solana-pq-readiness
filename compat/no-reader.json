@@ -36,6 +36,7 @@
  "regolith-labs/ore": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
  "regolith-labs/steel": "03159e546e88207b7a3f17ca368e4282f8053d74",
  "solana-foundation/solana-attestation-service": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489",
+ "solana-foundation/solana-keychain": "554715b9010eb3bf815b42acba2d11ef3e01da21",
  "solana-program/address-lookup-table": "5ce921dc33031948b8faa6df19440c9022e8b662",
  "solana-program/associated-token-account": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
  "solana-program/compute-budget": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b",

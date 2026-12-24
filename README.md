@@ -137,7 +137,7 @@ python3 solpq.py check ../kit --repo anza-xyz/kit --index constellation --base H
 
 A limit set before an estimate earns no adjustment credit. A confirmation check must follow a bundle signal in the same scope. The CLI reports a regression if any check loses points. On the dashboard, select a check and evidence level to export just the matching rows.
 
-The [Constellation index](https://solpq.xyz/constellation/) scores all 116 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://solpq.xyz/constellation/) scores all 118 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |

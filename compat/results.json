@@ -1,6 +1,6 @@
 {
  "tested_at": "2026-12-24T00:48+00:00",
- "manifest": "01ceb770f57a84da68f55c8d8985844234863b89d64bdd5ac8114545bbee94bd",
+ "manifest": "9e223ab54f6fd15d4bd42944e7557105d6b1b2ab35d518ceac417343c5aae26b",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1865,6 +1865,62 @@
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "Reached end of buffer unexpectedly"
+  },
+  {
+   "error": "",
+   "project": "rpcpool/preconfs-client",
+   "result": "ok",
+   "sdk": "solana-transaction",
+   "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+   "version": "4.3.0"
+  },
+  {
+   "error": "",
+   "project": "rpcpool/preconfs-client",
+   "result": "ok",
+   "sdk": "solana-transaction",
+   "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+   "version": "4.3.0"
+  },
+  {
+   "error": "",
+   "project": "rpcpool/preconfs-client",
+   "result": "ok",
+   "sdk": "solana-transaction",
+   "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+   "version": "4.3.0"
+  },
+  {
+   "error": "Custom error: invalid transaction discriminator",
+   "project": "rpcpool/preconfs-client",
+   "result": "cannot read",
+   "sdk": "solana-transaction",
+   "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+   "version": "4.3.0"
+  },
+  {
+   "error": "Custom error: invalid transaction discriminator",
+   "project": "rpcpool/preconfs-client",
+   "result": "cannot read",
+   "sdk": "solana-transaction",
+   "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+   "version": "4.3.0"
+  },
+  {
+   "error": "Custom error: invalid transaction discriminator",
+   "project": "rpcpool/preconfs-client",
+   "result": "cannot read",
+   "sdk": "solana-transaction",
+   "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+   "version": "4.3.0"
+  },
+  {
+   "error": "Custom error: invalid transaction discriminator",
+   "project": "rpcpool/preconfs-client",
+   "result": "cannot read",
+   "sdk": "solana-transaction",
+   "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+   "version": "4.3.0"
   },
   {
    "error": "",

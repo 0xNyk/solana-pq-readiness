@@ -1,25 +1,25 @@
 # Solana Post-Quantum Readiness Audit Summary
 
 - **Audit Date:** Dec 24, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
-- **Repositories Audited:** 116
-- **Average Score:** 38.5 / 100 over 62 repositories with something to test
-- **Readiness:** BROAD (2), MODERATE (0), LIMITED (56), MINIMAL (4), SOURCE CHECKS ONLY (54)
+- **Repositories Audited:** 118
+- **Average Score:** 38.5 / 100 over 63 repositories with something to test
+- **Readiness:** BROAD (2), MODERATE (0), LIMITED (57), MINIMAL (4), SOURCE CHECKS ONLY (55)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
-| Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 97 | 2.6% | 16.4% |
-| Legacy wire cap review (1,232 B) | 15 | 17 | 84 | 12.9% | 27.6% |
-| Ed25519 vs PQ Crypto Coupling | 19 | 28 | 69 | 16.4% | 40.5% |
-| ComputeBudget vs TxV2 Header Config | 28 | 5 | 83 | 24.1% | 28.4% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 60 | 36 | 17.2% | 69.0% |
+| Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 99 | 2.5% | 16.1% |
+| Legacy wire cap review (1,232 B) | 15 | 17 | 86 | 12.7% | 27.1% |
+| Ed25519 vs PQ Crypto Coupling | 19 | 28 | 71 | 16.1% | 39.8% |
+| ComputeBudget vs TxV2 Header Config | 28 | 5 | 85 | 23.7% | 28.0% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 61 | 37 | 16.9% | 68.6% |
 
 ## V2 parser results
 
 The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall, and so does a project whose transaction library reads none. A repository with no transaction reader has nothing to test. It is scored out of 70 and left out of the average.
 
-2 passed, 0 partial, 41 failed and 73 without a comparable test.
+2 passed, 0 partial, 42 failed and 74 without a comparable test.
 
 - Solana Explorer (Solana Explorer parsers 0af6482b) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
@@ -54,6 +54,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Agave SDK (Transaction View) (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Frankendancer Agave Runtime (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - FireBAM (FireBAM 26.12.1) passed 0/4 fixtures.
+- Triton Preconfs Client (solana-transaction 4.3.0) passed 0/4 fixtures.
 - Agave Block Production (agave-transaction-view 7.0.0) passed 0/4 fixtures.
 - BitGo Solana SDK (@bitgo/sdk-coin-sol 8.23.1) passed 0/4 fixtures.
 - Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
@@ -74,6 +75,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Codama IDL | `codama-idl/codama` (`2b8b0e4c`) | Core SDKs & Frameworks | 478 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Metaplex Token Metadata | `metaplex-foundation/mpl-token-metadata` (`99fe7d18`) | Core SDKs & Frameworks | 256 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | SPL Token | `solana-program/token` (`a33cf713`) | Core SDKs & Frameworks | 220 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
+| Solana Keychain | `solana-foundation/solana-keychain` (`554715b9`) | Wallets, Infra & Core Baseline | 79 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Solana Attestation Service | `solana-foundation/solana-attestation-service` (`8c9c1ecf`) | Multisigs, Oracles & Bridges | 77 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | System Program Clients | `solana-program/system` (`664c4f9e`) | Core SDKs & Frameworks | 77 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | SPL Stake Program | `solana-program/stake` (`7e6eeb56`) | Core SDKs & Frameworks | 67 | **70/70** | SOURCE | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
@@ -161,8 +163,9 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Rakurai Validator | `rakurai-io/rakurai-validator` (`89cdb021`) | Validators & Runtime | 8 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Agave SDK (Transaction View) | `anza-xyz/agave-sdk` (`fa6de876`) | Validators & Runtime | 7 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Frankendancer Agave Runtime | `firedancer-io/agave` (`b9b952e8`) | Validators & Runtime | 7 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
-| Programmatic Signer | `solana-program/programmatic-signer` (`09b85cfb`) | Core SDKs & Frameworks | 6 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
+| Programmatic Signer | `solana-program/programmatic-signer` (`be4bc842`) | Core SDKs & Frameworks | 6 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | FireBAM | `jito-foundation/firebam` (`d6879384`) | Validators & Runtime | 5 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
+| Triton Preconfs Client | `rpcpool/preconfs-client` (`f5d65664`) | Wallets, Infra & Core Baseline | 3 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Agave Block Production | `anza-xyz/agave-block-production` (`cfa33f36`) | Validators & Runtime | 2 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | BitGo Solana SDK | `BitGo/BitGoJS` (`b18240cf`) | Wallets, Infra & Core Baseline | 406 | **35/100** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | FAIL | PASS | FAIL |
 | Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 232 | **35/100** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
