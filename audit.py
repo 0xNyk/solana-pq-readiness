@@ -1544,7 +1544,8 @@ def other_names(name, rel, code):
 def _size_uses(names, base64):
     # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
     name = rf"(?:{'|'.join(names)})"
-    word = rf"(?:\w+(?:::\w+){{0,4}}\()?(?:\w+(?:::|\.)){{0,6}}\b{name}\b"
+    # A Go flag is a pointer, so its value is `*NAME`.
+    word = rf"\*?(?:\w+(?:::\w+){{0,4}}\()?\*?(?:\w+(?:::|\.)){{0,6}}\b{name}\b"
     # A comparison, a clamp, or a choice of limit by version.
     return re.compile(
         rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?(?=\s)"

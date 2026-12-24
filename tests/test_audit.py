@@ -945,6 +945,8 @@ fn log() { println!("old 1232-byte cap"); }
             "src/helper.ts": "const maxTxSize = envNumber('MAX_TX_SIZE', 4096);\nif (n > maxTxSize) fail();",
             "src/chain.rs": "fn f(n: usize) {\n    let max_tx_size = env(KEY)\n        .ok()\n        .unwrap_or(4096);\n    if n > max_tx_size {}\n}",
             "src/arg.rs": "struct Args {\n    #[arg(\n        long,\n        default_value_t = 4096\n    )]\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
+            "pointer.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > *maxTxSize }',
+            "cast.go": 'package a\nvar maxTxSize = flag.Uint("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > int(*maxTxSize) }',
             "a.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > maxTxSize }',
         }.items():
             with self.subTest(source=source):
