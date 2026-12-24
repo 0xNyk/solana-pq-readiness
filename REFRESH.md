@@ -2,6 +2,30 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Signature and size rules that missed code on December 24
+
+After checking the findings we looked at the passes. Some repositories passed a check only because the scanner did not know how their code writes the old rule. Signatures caused most of these. An Ed25519 signature is always 64 bytes, while an ML-DSA-44 signature takes 2,420. The scanner now also recognizes:
+
+- Rust signatures stored as `[u8; 64]`, checks that a signature has 64 bytes, and Go constants such as `SolanaSignatureLen = 64`.
+- Rust code that uses the Ed25519 program through `ed25519::PROGRAM_ID`.
+- Size estimates that count 64 bytes for each signer.
+- The 1,232-byte limit written as 1,644 base64 characters.
+
+We rescanned the published commits, so upstream code changes play no part. We read the cited source lines for each lower result. Thirteen source scores fall, and six of them lower the overall score:
+
+| Repository | Score before | Score now | What the code does |
+| --- | --- | --- | --- |
+| [Payment Channels](https://github.com/solana-foundation/payment-channels) | 70 | 63 | Checks vouchers with the Ed25519 program |
+| [Bulk Client](https://github.com/Bulk-trade/bulk-client) | 63 | 49 | Stores signatures as 64 bytes |
+| [Ed25519 program](https://github.com/solana-program/ed25519) | 63 | 49 | Verifies Ed25519 signatures, which is its purpose |
+| [Circle Gateway](https://github.com/circlefin/solana-gateway-contracts) | 56 | 49 | Reads a 64-byte user signature |
+| [Paladin](https://github.com/paladin-bladesmith/paladin-solana) | 40 | 35 | Limits RPC transactions to 1,644 base64 characters |
+| [Pyth Crosschain](https://github.com/pyth-network/pyth-crosschain) | 28 | 14 | Counts 64 bytes for each signer |
+
+The other seven stay at 40, because the transaction code we tested for each cannot read V2: [Wormhole](https://github.com/wormhole-foundation/wormhole), [Pay](https://github.com/solana-foundation/pay), [Gem Wallet](https://github.com/gemwalletcom/wallet), [Solana SDK](https://github.com/anza-xyz/solana-sdk), [Superbank](https://github.com/solana-rpc/superbank), [MagicBlock Validator](https://github.com/magicblock-labs/magicblock-validator) and [BitGoWASM](https://github.com/BitGo/BitGoWASM). The average stays at 38.3.
+
+Ethereum-style signatures are also 64 bytes long and do not count. Neither do fields in generated decoders, which do not say which scheme they use. A validator needs 64-byte signatures for older transactions, so that alone costs it half the points and never all of them. The scanner works from patterns and can still miss unusual code.
+
 ## Findings checked against their source on December 24
 
 For each account, size and signature finding we read the first one or two source lines it cites. For fees and SDK calls we read the saved snippets. Five repositories had a finding that was wrong or badly explained. We corrected them and rescanned the published commits, so upstream code changes play no part. No overall score changes. Three source scores do, all in repositories capped at 40:
