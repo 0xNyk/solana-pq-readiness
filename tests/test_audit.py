@@ -932,6 +932,10 @@ fn log() { println!("old 1232-byte cap"); }
             "src/a.rs": "fn f(n: usize) { let max_tx_size = read().unwrap_or(4096); if n > max_tx_size {} }",
             "src/b.rs": "struct Args {\n    #[arg(long, default_value_t = 4_096)]\n    pub max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
             "src/c.rs": "struct Args {\n    #[arg(long, default_value = \"4096\")]\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
+            "src/wrap.ts": "const maxTxSize =\n  Number(process.env.X) ||\n  4096;\nif (n > maxTxSize) fail();",
+            "src/helper.ts": "const maxTxSize = envNumber('MAX_TX_SIZE', 4096);\nif (n > maxTxSize) fail();",
+            "src/chain.rs": "fn f(n: usize) {\n    let max_tx_size = env(KEY)\n        .ok()\n        .unwrap_or(4096);\n    if n > max_tx_size {}\n}",
+            "src/arg.rs": "struct Args {\n    #[arg(\n        long,\n        default_value_t = 4096\n    )]\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
             "a.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > maxTxSize }',
         }.items():
             with self.subTest(source=source):
@@ -941,10 +945,25 @@ fn log() { println!("old 1232-byte cap"); }
         for source in (
             "// const MAX_TX_SIZE = env ?? 4096;\nif (n > MAX_TX_SIZE) fail();",
             "const txPageSize = options.count ?? 4096;\nif (n > txPageSize) fail();",
+            "const cfg = { maxTxSize: opts.maxTxSize, readSize: opts.readSize ?? 4096 };\nif (n > cfg.maxTxSize) fail();",
+            "function f(txSize: number, chunk = opts.chunk ?? 4096) { if (txSize > chunk) split(); }",
+            "const txCacheSize = opts.txCacheSize ?? 4096;\nif (cache.size > txCacheSize) evict();",
+            "const maxTxSize = read()\nconst depth = options.depth ?? 4096\nif (n > maxTxSize) fail()",
             "const depth = options.depth ?? 4096;\nif (n > depth) fail();",
         ):
             with self.subTest(source=source):
                 self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_unrelated_settings_do_not_clear_a_limit(self):
+        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
+        for source in (
+            "const maxPayloadSize = opts.maxPayload ?? 8192;",
+            "const txCacheSize = opts.txCacheSize || 8192;",
+            "const txStreamBytes = opts.hwm ?? 8192;",
+            "const o = { txSize: tx.length, highWaterMark: opts.hwm ?? 8192 };",
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({"src/a.ts": capped, "src/b.ts": source})["checks"]["wire_limit"]["points"], 10)
 
     def test_a_limit_is_followed_through_imports(self):
         ts, rs = "export const MAX_TX_SIZE = 4096;", "pub const MAX_TX_SIZE: usize = 4096;"
@@ -958,6 +977,8 @@ fn log() { println!("old 1232-byte cap"); }
             {"src/limits.ts": ts, "src/a.ts": "import { MAX_TX_SIZE } from './limits';\nconst CAP = MAX_TX_SIZE;\nif (n > CAP) fail();"},
             {"src/limits.rs": rs, "src/lib.rs": "use {std::fmt, crate::limits::MAX_TX_SIZE as CAP};\n" + check % "CAP"},
             {"src/limits.rs": rs, "src/lib.rs": "use crate::{limits as l, other::{self, A}};\n" + check % "l::MAX_TX_SIZE"},
+            {"common/src/limits.rs": rs, "app/src/a.rs": "use my_common::{limits, x};\n" + check % "limits::MAX_TX_SIZE"},
+            {"wire.go": go + "\nconst TxCap = MaxTxSize", "b.go": "package wire\nfunc f(n int) bool { return n > TxCap }"},
             {"wire.go": go, "cmd/a/main.go": 'package main\nimport "github.com/x/go-tpu"\nfunc f(n int) bool { return n > wire.MaxTxSize }'},
             {"wire.go": go, "cmd/a/main.go": 'package main\nimport (\n\twire "github.com/x/wire/v2" // limits\n)\nfunc f(n int) bool { return n > wire.MaxTxSize }'},
         ]
@@ -994,6 +1015,8 @@ fn log() { println!("old 1232-byte cap"); }
             "src/trees.rs": rust + "use a::{" * 60000 + "MAX_TX_SIZE",
             "src/from.ts": limit + "import { MAX_TX_SIZE } from 'x'\n" * 15000,
             "src/setting.ts": limit + "const maxTxSize = " + "a ?? " * 90000 + "4096;",
+            "src/arguments.rs": rust + "#[arg(default_value_t = 4096)]\nx: u8,\n" * 13000,
+            "src/open.rs": rust + "#[arg(default_value = " * 20000,
             "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
         }
