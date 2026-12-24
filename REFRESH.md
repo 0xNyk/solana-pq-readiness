@@ -2,6 +2,26 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Limits of 4,096 bytes on December 24
+
+Until now the size check only looked for the old 1,232-byte limit. V1 transactions can have 4,096 bytes and V2 transactions 8,192, so code that stops at 4,096 is ready for V1 but refuses the largest V2 transactions. The scanner now gives such a limit half the points, 7 of 14.
+
+It counts when all of these are true:
+
+- A constant named like a transaction size is written out as 4,096, or as the 5,464 characters that 4,096 bytes take in base64.
+- The code compares something with it or picks it for a transaction version.
+- No constant for a transaction size in the repository is written out as 8,192.
+
+Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. Code that spells the number inside a comparison, without a constant, is still missed.
+
+We rescanned the published commits, so upstream changes play no part. We read each new match. Nine checks go from pass to partial, and three scores fall by 7 points:
+
+- [Vector](https://github.com/blueshift-gg/vector) moves from 70 to 63 of 70. Its TypeScript SDK builds V1 transactions and stops at 4,096 bytes.
+- [bloXroute’s QUIC client](https://github.com/bloXroute-Labs/solana-trader-quic-client-rust) moves from 63 to 56 of 70. It refuses to send a transaction above 4,096 bytes.
+- [BitGoJS](https://github.com/BitGo/BitGoJS) moves from 35 to 28. It checks the V1 transactions it reads and writes against 4,096 bytes.
+
+[Surfpool](https://github.com/solana-foundation/surfpool), [Mithril](https://github.com/Overclock-Validator/mithril), [ConnectorKit](https://github.com/solana-foundation/connectorkit), [Cloudbreak](https://github.com/solana-rpc/cloudbreak), [GMX-Solana](https://github.com/gmsol-labs/gmx-solana) and [LazorKit](https://github.com/lazor-kit/lazorkit-protocol) keep their 40, because code that cannot read V2 stops there anyway. The PQ average moves from 38.4 to 38.3. Constellation does not change.
+
 ## The Constellation average counts code that sends transactions on December 24
 
 The average used to include every repository, so on-chain programs and libraries that send nothing pulled it down as zeros. It now covers the 154 repositories where we found code that sends, prices or tracks transactions. In the other 92, our scan and review found no code that sends or prices them, apart from developer tools and demos. Those keep their zero and say “No sending code found”. The average moves from 11.5 to 18.6. Almost all of that comes from the new method, not from better code. The feed marks the 92 rows with `no_client`.

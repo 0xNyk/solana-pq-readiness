@@ -16,7 +16,7 @@ KEYS = {
 }
 GRADES = {"BROAD", "MODERATE", "LIMITED", "MINIMAL", "UNOBSERVED", "SOURCE"}
 FLAGS = (
-    "validator reject unsafeAta safeAta sizeSupport hardCap v1Only partialSelector "
+    "validator reject unsafeAta safeAta sizeSupport hardCap v1Only partialSelector newerCap "
     "pqSource pqDependency legacyCrypto fixedSignature abstractSigner header "
     "modernSdk legacyCall legacySdk jsManifest"
 ).split()

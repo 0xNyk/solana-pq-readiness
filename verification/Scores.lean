@@ -113,6 +113,7 @@ structure PQFacts where
   hardCap : Bool
   v1Only : Bool
   partialSelector : Bool
+  newerCap : Bool
   pqSource : Bool
   pqDependency : Bool
   legacyCrypto : Bool
@@ -135,7 +136,7 @@ def ownerRule (f : PQFacts) : Signal :=
 
 def wireRule (f : PQFacts) : Signal :=
   if f.hardCap then (if f.sizeSupport then partialMatch else absent)
-  else if f.v1Only || f.partialSelector then partialMatch else full
+  else if f.v1Only || f.partialSelector || f.newerCap then partialMatch else full
 
 theorem unresolved_cap_no_full_credit (f : PQFacts) (h : f.hardCap = true) :
     wireRule f ≠ full := by
@@ -233,6 +234,7 @@ example : publishedScore .passed false 90 > 70 := by decide
 def nothingFound : PQFacts :=
   { validator := false, reject := false, unsafeAta := false, safeAta := false,
     sizeSupport := false, hardCap := false, v1Only := false, partialSelector := false,
+    newerCap := false,
     pqSource := false, pqDependency := false, legacyCrypto := false, fixedSignature := false,
     abstractSigner := false, header := false, directBudget := 0, optionalBudget := 0,
     modernSdk := false, legacyCall := false, legacySdk := false, jsManifest := false }
@@ -248,7 +250,9 @@ example : wireRule { nothingFound with hardCap := true, sizeSupport := true } �
 example : wireRule nothingFound = full ∧ wireRule { nothingFound with hardCap := true } = absent ∧
     wireRule { nothingFound with hardCap := true, sizeSupport := true } = partialMatch ∧
     wireRule { nothingFound with v1Only := true } = partialMatch ∧
-    wireRule { nothingFound with partialSelector := true } = partialMatch := by decide
+    wireRule { nothingFound with partialSelector := true } = partialMatch ∧
+    wireRule { nothingFound with newerCap := true } = partialMatch ∧
+    wireRule { nothingFound with newerCap := true, hardCap := true } = absent := by decide
 example : signatureRule nothingFound = full ∧
     signatureRule { nothingFound with legacyCrypto := true } = absent ∧
     signatureRule { nothingFound with legacyCrypto := true, abstractSigner := true } = partialMatch ∧

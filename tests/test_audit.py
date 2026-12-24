@@ -756,6 +756,58 @@ fn log() { println!("old 1232-byte cap"); }
         files["src/limits.ts"] = files["src/limits.ts"].replace("4096", "8192")
         self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 20)
 
+    def test_written_out_v1_limit_is_partial(self):
+        capped = {
+            "src/a.ts": "const V1_TRANSACTION_SIZE_LIMIT = 4096;\nif (wire.length > V1_TRANSACTION_SIZE_LIMIT) throw new Error();",
+            "src/a.rs": "const TRANSACTION_BYTES_MAX: usize = 4_096;\nfn f(b: &[u8]) -> bool { b.len() > TRANSACTION_BYTES_MAX }",
+            "src/b.rs": "const QUIC_MAX_PAYLOAD_BYTES: usize = 4096;\nfn f() -> bool { transaction.len() > QUIC_MAX_PAYLOAD_BYTES }",
+            "src/c.rs": "const MAX_BASE64_SIZE: usize = 5464;\nfn f() -> (usize, usize) { (MAX_BASE64_SIZE, v1::MAX_TRANSACTION_SIZE) }",
+            "a.go": "package a\nconst (\n\tLegacySize = 1024 \n\t \n\tPacketDataSize = 4096\n)\nfunc f(w []byte) bool { return len(w) > PacketDataSize }",
+            "src/b.ts": "const MAX_TRANSACTION_SIZE_V1 = 4096;\nconst max = newer ? MAX_TRANSACTION_SIZE_V1 : other;",
+            "src/txn.c": "#define TXN_MAX_SIZE 4096\nint f(int n) { return n > TXN_MAX_SIZE; }",
+        }
+        for path, source in capped.items():
+            with self.subTest(source=source):
+                check = self.score_fixture({path: source})["checks"]["wire_limit"]
+                self.assertEqual((check["points"], len(check["evidence"])), (10, 2))
+                self.assertIn("4,096", check["summary"])
+                raised = source.replace("4096", "8192").replace("4_096", "8_192").replace("5464", "10924")
+                self.assertEqual(self.score_fixture({path: raised})["checks"]["wire_limit"]["points"], 20)
+
+    def test_v1_limit_next_to_a_v2_limit_passes(self):
+        files = {
+            "src/limits.ts": "export const V1_TX_MAX_BYTES = 4096;\nexport const V2_TX_MAX_BYTES = 8192;",
+            "src/check.ts": "import { V1_TX_MAX_BYTES } from './limits';\nif (raw.length > V1_TX_MAX_BYTES) throw new Error();",
+        }
+        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 20)
+        files["src/limits.ts"] = files["src/limits.ts"].split("\n")[0]
+        check = self.score_fixture(files)["checks"]["wire_limit"]
+        self.assertEqual((check["points"], [e["file"] for e in check["evidence"]]), (10, ["src/check.ts", "src/limits.ts"]))
+
+    def test_other_4096_values_are_not_transaction_limits(self):
+        harmless = {
+            "src/unused.ts": "export const V1_TRANSACTION_SIZE_LIMIT = 4096;",
+            "src/page.rs": "const PAGE_SIZE: usize = 4096;\nfn f(n: usize) -> bool { n > PAGE_SIZE }",
+            "src/kms.rs": "const KMS_MAX_RAW_MESSAGE_LEN: usize = 4096;\nfn f(n: usize) -> bool { n > KMS_MAX_RAW_MESSAGE_LEN }",
+            "src/chunk.rs": "pub const MAX_TRANSACTION_SIZE: usize = 4096;\npub const MAX_CHUNK_LEN: usize = MAX_TRANSACTION_SIZE - OVERHEAD;",
+            "src/body.ts": "const MAX_PAYLOAD_BYTES = 4096;\nif (body.length > MAX_PAYLOAD_BYTES) reject();",
+            "src/total.rs": "const TX_WINDOW_BYTES: usize = 4096 * 1024;\nfn f(n: usize) -> bool { n > TX_WINDOW_BYTES }",
+            "src/array.rs": "const MAX_TX_SIZE: usize = 4096;\ntype Buf = Wire<MAX_TX_SIZE>;",
+            "src/sdk.rs": "use solana_message::v1::MAX_TRANSACTION_SIZE;\nfn f(n: usize) -> bool { n > MAX_TRANSACTION_SIZE }",
+            "src/masked.rs": "fn g() {}\n#[cfg(test)]\nmod tests {\n    const MAX_TX_SIZE: usize = 4096;\n    fn f(n: usize) -> bool { n > MAX_TX_SIZE }\n}",
+        }
+        for path, source in harmless.items():
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({path: source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_sdk_limit_does_not_borrow_a_local_number(self):
+        files = {
+            "a/src/lib.rs": "pub const MAX_TRANSACTION_SIZE: usize = 4096;",
+            "b/src/lib.rs": "use solana_message::v1::MAX_TRANSACTION_SIZE;\nfn f(n: usize) -> bool { n > MAX_TRANSACTION_SIZE }",
+            "c/src/lib.rs": "const MAX_TRANSACTION_SIZE: usize = OTHER;\nfn f(n: usize) -> bool { n > MAX_TRANSACTION_SIZE }",
+        }
+        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 20)
+
     def test_c_comments_are_not_evidence(self):
         comment = "/* The only format with a transaction\n   size above 1232 bytes. */\nint x;"
         self.assertEqual(self.score_fixture({"src/txn.h": comment})["checks"]["wire_limit"]["points"], 20)

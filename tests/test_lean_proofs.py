@@ -40,6 +40,7 @@ PLANTED = [
     ("Scores", "else if f.safeAta then partialMatch", "else if f.safeAta then full"),
     ("Scores", "(if f.sizeSupport then partialMatch else absent)", "partialMatch"),
     ("Scores", "f.v1Only || f.partialSelector", "f.partialSelector"),
+    ("Scores", "f.partialSelector || f.newerCap", "f.partialSelector"),
     ("Scores", "else if f.fixedSignature then absent", "else if false then absent"),
     ("Scores", "f.directBudget <= 2", "f.directBudget <= 3"),
     ("Scores", "f.header || f.directBudget == 0", "f.directBudget == 0"),

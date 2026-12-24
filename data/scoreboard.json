@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T11:18:09Z",
+  "generated_at": "2026-12-24T12:20:31Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
-  "avg_score": 38.4,
+  "avg_score": 38.3,
   "grade_counts": {
     "BROAD": 2,
     "MODERATE": 0,
@@ -27,10 +27,10 @@
     },
     "wire_limit": {
       "fail_count": 33,
-      "partial_count": 18,
-      "pass_count": 195,
+      "partial_count": 27,
+      "pass_count": 186,
       "fail_pct": 13.4,
-      "non_pass_pct": 20.7
+      "non_pass_pct": 24.4
     },
     "crypto_assumptions": {
       "fail_count": 37,
@@ -60,14 +60,19 @@
       "repo": "solana-foundation/explorer",
       "url": "https://github.com/solana-foundation/explorer",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 899,
+      "stars": 900,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
       "short_sha": "b60cf5c0",
       "pushed_at": "2026-12-22",
       "files_scanned": 1511,
+      "runtime_status": "PASSED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 30,
       "score": 93,
+      "max_score": 100,
       "grade": "BROAD",
       "checks": {
         "off_curve": {
@@ -129,6 +134,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": true,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -147,11 +153,6 @@
         "manifests": 30,
         "sha256": "793b1a2913def953be80aec70525ac7738eb26f4d719e0972e840f69cd7d3949"
       },
-      "runtime_status": "PASSED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 30,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "Solana Explorer parsers",
         "versions": [
@@ -218,6 +219,7 @@
       "source_points": 63,
       "runtime_points": 30,
       "score": 93,
+      "max_score": 100,
       "grade": "BROAD",
       "checks": {
         "off_curve": {
@@ -292,6 +294,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": true,
         "pqDependency": true,
         "legacyCrypto": true,
@@ -310,7 +313,6 @@
         "manifests": 192,
         "sha256": "aa4a96989ae96d0c416a9686a1947c7bc584bc620e7a5e8f70c3577d513c1c7a"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -352,14 +354,19 @@
       "repo": "codama-idl/codama",
       "url": "https://github.com/codama-idl/codama",
       "category": "Core SDKs & Frameworks",
-      "stars": 478,
+      "stars": 477,
       "language": "TypeScript",
       "default_branch": "1.x",
       "head_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
       "short_sha": "2b8b0e4c",
       "pushed_at": "2026-12-22",
       "files_scanned": 815,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -407,6 +414,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -425,11 +433,6 @@
         "manifests": 19,
         "sha256": "e8829df1bfd4751463b53021cc4ab9edb3cac693fbc72bfc9382ba797618df48"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b"
       }
@@ -439,14 +442,19 @@
       "repo": "metaplex-foundation/mpl-token-metadata",
       "url": "https://github.com/metaplex-foundation/mpl-token-metadata",
       "category": "Core SDKs & Frameworks",
-      "stars": 256,
+      "stars": 257,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
       "short_sha": "99fe7d18",
       "pushed_at": "2026-12-19",
       "files_scanned": 769,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -494,6 +502,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -512,11 +521,6 @@
         "manifests": 8,
         "sha256": "887e37c77d4f4547c42deb603bc3d627532be8b2d10270032c8cffc447db2add"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "99fe7d181c73bb659d24002945cf4f01a6a5b216"
       }
@@ -533,7 +537,12 @@
       "short_sha": "a33cf713",
       "pushed_at": "2026-12-15",
       "files_scanned": 122,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -581,6 +590,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -599,11 +609,6 @@
         "manifests": 8,
         "sha256": "3eda4318b8f1a778e12151322b443409c72ed811152f48468952616a3a92da1e"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939"
       }
@@ -673,6 +678,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -760,6 +766,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -854,6 +861,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": true,
         "pqDependency": true,
         "legacyCrypto": true,
@@ -889,7 +897,12 @@
       "short_sha": "8c9c1ecf",
       "pushed_at": "2026-12-22",
       "files_scanned": 35,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -937,6 +950,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -955,11 +969,6 @@
         "manifests": 6,
         "sha256": "4659a6c3cd3c27ad30d5f3d7c498d75242037d9e3ff0609b232e53b1b3c17661"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489"
       }
@@ -976,7 +985,12 @@
       "short_sha": "664c4f9e",
       "pushed_at": "2026-12-11",
       "files_scanned": 54,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -1024,6 +1038,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1042,107 +1057,8 @@
         "manifests": 4,
         "sha256": "ad00482b3ff1e80ce61880ecad4225950230061dc4253fa213deb98bfdf63d5c"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "664c4f9ee93d12ad278c1e602e4ba4bcb369deca"
-      }
-    },
-    {
-      "name": "Vector",
-      "repo": "blueshift-gg/vector",
-      "url": "https://github.com/blueshift-gg/vector",
-      "category": "Core SDKs & Frameworks",
-      "stars": 71,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "07d7ca379268e9fad099725ae10c0f5ec957e1af",
-      "short_sha": "07d7ca37",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 28,
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "score": 70,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "sdk/rust/src/execute.rs",
-              "line": 28,
-              "url": "https://github.com/blueshift-gg/vector/blob/07d7ca379268e9fad099725ae10c0f5ec957e1af/sdk/rust/src/execute.rs#L28",
-              "snippet": "Message, TransactionConfig, MAX_ADDRESSES, MAX_HEAP_SIZE, MAX_INSTRUCTIONS, MAX_SIGNATURES,"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 28,
-        "manifests": 7,
-        "sha256": "16d164fe0094da5f49465b278ea79edeb066284eaa51702113b4e6798c4b901a"
-      },
-      "no_reader": {
-        "commit": "07d7ca379268e9fad099725ae10c0f5ec957e1af"
       }
     },
     {
@@ -1157,7 +1073,12 @@
       "short_sha": "7e6eeb56",
       "pushed_at": "2026-12-22",
       "files_scanned": 95,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -1205,6 +1126,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1223,11 +1145,6 @@
         "manifests": 6,
         "sha256": "88664e542e51a99c295d8054710123cdce2f8172d483cc9706b5add7c38b1243"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "7e6eeb5645a104a6dcb87aded81851d1c983297c"
       }
@@ -1244,7 +1161,12 @@
       "short_sha": "e08d4770",
       "pushed_at": "2026-12-18",
       "files_scanned": 114,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -1292,6 +1214,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1310,11 +1233,6 @@
         "manifests": 5,
         "sha256": "bd43919d11dd9465695fee88fd4bf85ab92d63b9c520b2470d8286a7ad6792d1"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "e08d477014f897e3a3cbdabfb01ea26e86260262"
       }
@@ -1331,7 +1249,12 @@
       "short_sha": "8a4fd4f6",
       "pushed_at": "2026-12-21",
       "files_scanned": 164,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -1379,6 +1302,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1397,11 +1321,6 @@
         "manifests": 1,
         "sha256": "42b531763d3ef4a27f198f97b0e821c4a1f3793683aec3fdbb65fe9e9d1504d6"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0"
       }
@@ -1471,6 +1390,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1558,6 +1478,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1652,6 +1573,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1739,6 +1661,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1826,6 +1749,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -1913,6 +1837,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2000,6 +1925,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": true,
         "legacyCrypto": false,
@@ -2087,6 +2013,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2174,6 +2101,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2261,6 +2189,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2300,6 +2229,7 @@
       "source_points": 70,
       "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -2347,6 +2277,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2365,7 +2296,6 @@
         "manifests": 4,
         "sha256": "e5405ee8330a5fff31a3690493a41320a256aef5ceab7e77be8ae3abc611b1ef"
       },
-      "max_score": 70,
       "no_reader": {
         "commit": "dab80b6b2a179bdc6981f4b90e163805b413f396"
       }
@@ -2435,6 +2365,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2469,7 +2400,12 @@
       "short_sha": "c9fedb99",
       "pushed_at": "2026-12-22",
       "files_scanned": 28,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -2531,6 +2467,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": true,
         "pqDependency": true,
         "legacyCrypto": false,
@@ -2549,11 +2486,6 @@
         "manifests": 7,
         "sha256": "f0b54f87739335a7e0132a0365978953feffbdeb6561089cbb155ac6b6a772e8"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "c9fedb9979a0d928b78c2cc9db03fadb90734958"
       }
@@ -2575,6 +2507,7 @@
       "source_points": 70,
       "runtime_points": 0,
       "score": 70,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -2622,6 +2555,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2640,7 +2574,6 @@
         "manifests": 4,
         "sha256": "9018148d37266f10dbf216013afa217cf852ce1714aaba791e09b0fe52965ccb"
       },
-      "max_score": 70,
       "no_reader": {
         "commit": "b49f57575b9bb6c46a57e843c06768ab5a524da6"
       }
@@ -2710,6 +2643,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2747,7 +2681,12 @@
       "short_sha": "545b17ef",
       "pushed_at": "2026-12-21",
       "files_scanned": 162,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -2802,6 +2741,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2820,11 +2760,6 @@
         "manifests": 8,
         "sha256": "582c435bd34ac08b2a4fbd81a4faab0441676ff8a5e683e0158a8311f4cc8e97"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "545b17efcbc2552e4e64127c38ef65b73de7f249"
       }
@@ -2841,7 +2776,12 @@
       "short_sha": "9c741e7f",
       "pushed_at": "2026-06-29",
       "files_scanned": 254,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -2896,6 +2836,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -2914,11 +2855,6 @@
         "manifests": 29,
         "sha256": "b96564fc009cb9aa0a037aab5724b4311bf8a3b62341f70c883fe6308e63f329"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "9c741e7f9790639537b1710a203bcdfd73b0b9ac"
       }
@@ -2995,6 +2931,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3092,6 +3029,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3126,7 +3064,12 @@
       "short_sha": "6ae54af5",
       "pushed_at": "2026-10-09",
       "files_scanned": 44,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3181,6 +3124,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3199,11 +3143,6 @@
         "manifests": 1,
         "sha256": "265e7cd4388baa40df8d9066f22fc04f295842237a776995bdacc50bc4863430"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c"
       }
@@ -3220,7 +3159,12 @@
       "short_sha": "03159e54",
       "pushed_at": "2026-12-20",
       "files_scanned": 24,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3275,6 +3219,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3293,11 +3238,6 @@
         "manifests": 3,
         "sha256": "2fbb41a79c90f22214673c9ac257011ea22cc3c0b5d8023e2eeb8a51c0c77c64"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "03159e546e88207b7a3f17ca368e4282f8053d74"
       }
@@ -3307,14 +3247,19 @@
       "repo": "raydium-io/raydium-cp-swap",
       "url": "https://github.com/raydium-io/raydium-cp-swap",
       "category": "DEXs & Aggregators",
-      "stars": 254,
+      "stars": 255,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "3d69122790e97cd6aff24e8ba95940793773f58c",
       "short_sha": "3d691227",
       "pushed_at": "2026-12-09",
       "files_scanned": 48,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3369,6 +3314,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3387,11 +3333,6 @@
         "manifests": 4,
         "sha256": "c02d2cba978623c7e4b6443cb68325421fa2c68a9a9a42d77ef28e837cd1faac"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "3d69122790e97cd6aff24e8ba95940793773f58c"
       }
@@ -3401,14 +3342,19 @@
       "repo": "jup-ag/jupiter-quote-api-node",
       "url": "https://github.com/jup-ag/jupiter-quote-api-node",
       "category": "DEXs & Aggregators",
-      "stars": 249,
+      "stars": 250,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
       "short_sha": "6dbd33ab",
       "pushed_at": "2026-12-15",
       "files_scanned": 23,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3463,6 +3409,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3481,11 +3428,6 @@
         "manifests": 1,
         "sha256": "b5b9d22e4c338105698da1553bb457eac3807004a11707283cb8e89aecdc2001"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360"
       }
@@ -3562,6 +3504,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3596,7 +3539,12 @@
       "short_sha": "10054177",
       "pushed_at": "2026-12-21",
       "files_scanned": 272,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3670,6 +3618,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3688,11 +3637,6 @@
         "manifests": 22,
         "sha256": "0ed9bec8ad68ffec4516cfa106b47e15a846efd9014df029577cd8ed7426c77f"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "10054177ef241ceaac49831a7de86a5c2cea5ce4"
       }
@@ -3769,6 +3713,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3863,6 +3808,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3890,14 +3836,19 @@
       "repo": "metaplex-foundation/mpl-core",
       "url": "https://github.com/metaplex-foundation/mpl-core",
       "category": "Core SDKs & Frameworks",
-      "stars": 119,
+      "stars": 120,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "c85a8f2749db92dba69111b79916df1cf523fded",
       "short_sha": "c85a8f27",
       "pushed_at": "2026-12-21",
       "files_scanned": 439,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -3952,6 +3903,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -3970,11 +3922,6 @@
         "manifests": 5,
         "sha256": "028867af2974f4bd4dd7ac70e52aab9b676828ee97b4074c843ccbc38ceaef40"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "c85a8f2749db92dba69111b79916df1cf523fded"
       }
@@ -4051,6 +3998,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4145,6 +4093,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4239,6 +4188,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4333,6 +4283,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4427,6 +4378,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4521,6 +4473,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4541,6 +4494,114 @@
       },
       "no_reader": {
         "commit": "d13c1f13a76e7fb106ab62876989899b300e4727"
+      }
+    },
+    {
+      "name": "Vector",
+      "repo": "blueshift-gg/vector",
+      "url": "https://github.com/blueshift-gg/vector",
+      "category": "Core SDKs & Frameworks",
+      "stars": 71,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "07d7ca379268e9fad099725ae10c0f5ec957e1af",
+      "short_sha": "07d7ca37",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 28,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "sdk/ts/src/execute.ts",
+              "line": 440,
+              "url": "https://github.com/blueshift-gg/vector/blob/07d7ca379268e9fad099725ae10c0f5ec957e1af/sdk/ts/src/execute.ts#L440",
+              "snippet": "if (size > MAX_TRANSACTION_SIZE) {"
+            },
+            {
+              "file": "sdk/ts/src/execute.ts",
+              "line": 47,
+              "url": "https://github.com/blueshift-gg/vector/blob/07d7ca379268e9fad099725ae10c0f5ec957e1af/sdk/ts/src/execute.ts#L47",
+              "snippet": "const MAX_TRANSACTION_SIZE = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "sdk/rust/src/execute.rs",
+              "line": 28,
+              "url": "https://github.com/blueshift-gg/vector/blob/07d7ca379268e9fad099725ae10c0f5ec957e1af/sdk/rust/src/execute.rs#L28",
+              "snippet": "Message, TransactionConfig, MAX_ADDRESSES, MAX_HEAP_SIZE, MAX_INSTRUCTIONS, MAX_SIGNATURES,"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 28,
+        "manifests": 7,
+        "sha256": "16d164fe0094da5f49465b278ea79edeb066284eaa51702113b4e6798c4b901a"
+      },
+      "no_reader": {
+        "commit": "07d7ca379268e9fad099725ae10c0f5ec957e1af"
       }
     },
     {
@@ -4615,6 +4676,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4712,6 +4774,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4746,7 +4809,12 @@
       "short_sha": "ec16e95d",
       "pushed_at": "2026-06-18",
       "files_scanned": 115,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -4801,6 +4869,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4819,11 +4888,6 @@
         "manifests": 8,
         "sha256": "3ba3840554c698a3fa97b48d65d570705d9c43f86819b860c89345bce9c9bebe"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "ec16e95d28ee47f7832df4203ae07b5981d146fc"
       }
@@ -4840,7 +4904,12 @@
       "short_sha": "66de438b",
       "pushed_at": "2025-11-19",
       "files_scanned": 341,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -4895,6 +4964,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -4913,11 +4983,6 @@
         "manifests": 48,
         "sha256": "5fec2cc89910674d7010a90721fb8f89d5489971492a1add9015213c64e5e1d6"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "66de438b9e049aacc193b5795d26ac055d86d770"
       }
@@ -4994,6 +5059,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5088,6 +5154,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5182,6 +5249,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5269,6 +5337,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5306,7 +5375,12 @@
       "short_sha": "8f8dbd73",
       "pushed_at": "2026-12-22",
       "files_scanned": 24,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -5361,6 +5435,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5379,11 +5454,6 @@
         "manifests": 7,
         "sha256": "dd3bb44fb8676262e71e16b538f63bd8833627d328a0bd0339054754bb56a1dd"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5"
       }
@@ -5400,7 +5470,12 @@
       "short_sha": "eac70cf5",
       "pushed_at": "2026-12-22",
       "files_scanned": 131,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -5467,6 +5542,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -5485,11 +5561,6 @@
         "manifests": 9,
         "sha256": "a23bff47cdda77017e38bc3eed01c347ce6c3ae50d1664fb8e74aecdc550ef12"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "review_note": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
       "no_reader": {
         "commit": "eac70cf565329e608b3d4b94458417434c0bfef7"
@@ -5567,6 +5638,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5661,6 +5733,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5755,6 +5828,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5789,7 +5863,12 @@
       "short_sha": "8be7f2c3",
       "pushed_at": "2025-08-07",
       "files_scanned": 201,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -5863,6 +5942,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -5881,11 +5961,6 @@
         "manifests": 7,
         "sha256": "63d2d63a062b02494d078a2f1c28b196b21fa217b66c59f0651339b5b4313626"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "8be7f2c3d60c18871e0913b5f837408eeb69047d"
       }
@@ -5955,6 +6030,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6049,6 +6125,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6143,6 +6220,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6237,6 +6315,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6331,6 +6410,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6418,6 +6498,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6512,6 +6593,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6599,6 +6681,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6702,6 +6785,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6796,6 +6880,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -6909,6 +6994,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7003,6 +7089,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7037,7 +7124,12 @@
       "short_sha": "4480c47b",
       "pushed_at": "2025-05-25",
       "files_scanned": 5,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -7092,6 +7184,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7110,11 +7203,6 @@
         "manifests": 1,
         "sha256": "b2618b4662886c6a1061150f38d50632d71c134765b59e28aa430b992ffbcd9a"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "review_note": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
       "no_reader": {
         "commit": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f"
@@ -7132,7 +7220,12 @@
       "short_sha": "e442dd77",
       "pushed_at": "2026-11-03",
       "files_scanned": 13,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -7187,6 +7280,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7205,11 +7299,6 @@
         "manifests": 5,
         "sha256": "b8af911e57afd0e05589acc40f1229c792054b1cb9acb151539b350c0ac7c172"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "e442dd77f2cab1082a7140be3602314567e4b4b6"
       }
@@ -7226,7 +7315,12 @@
       "short_sha": "5afaf6f5",
       "pushed_at": "2026-12-14",
       "files_scanned": 78,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -7281,6 +7375,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7302,11 +7397,6 @@
         "manifests": 6,
         "sha256": "d060739a4b291cab35d666a6de1dd3cc7e3d7caac6011a6a6ec417275e434865"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "5afaf6f5c85700277a54584d85ef737fda0a8903"
       }
@@ -7383,6 +7473,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7477,6 +7568,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7511,7 +7603,12 @@
       "short_sha": "007229e5",
       "pushed_at": "2026-10-22",
       "files_scanned": 140,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 63,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -7566,6 +7663,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7584,11 +7682,6 @@
         "manifests": 14,
         "sha256": "4038eacb59f00c37cd97f5fdcfb2c73260dba325d7347a595c35788290e35e6f"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "007229e5c441c2a3ce571cdcf85011251180df0e"
       }
@@ -7658,6 +7751,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7752,6 +7846,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7846,6 +7941,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -7866,100 +7962,6 @@
       },
       "no_reader": {
         "commit": "86b987abc1d179210a9a6bb26158341470add27a"
-      }
-    },
-    {
-      "name": "bloXroute QUIC Client",
-      "repo": "bloXroute-Labs/solana-trader-quic-client-rust",
-      "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 0,
-      "language": "Rust",
-      "default_branch": "develop",
-      "head_sha": "d693c29e42a9df943ea981d258c57ce993bad990",
-      "short_sha": "d693c29e",
-      "pushed_at": "2026-10-13",
-      "files_scanned": 1,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust/blob/d693c29e42a9df943ea981d258c57ce993bad990/Cargo.toml#L1",
-              "snippet": "[package]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1,
-        "manifests": 1,
-        "sha256": "816c9c94eb1f16241030cd6ace0222889442859d1d23111c1bb7d15d062e30ef"
-      },
-      "no_reader": {
-        "commit": "d693c29e42a9df943ea981d258c57ce993bad990"
       }
     },
     {
@@ -8034,6 +8036,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8068,7 +8071,12 @@
       "short_sha": "36634161",
       "pushed_at": "2026-10-06",
       "files_scanned": 124,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8130,6 +8138,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -8148,11 +8157,6 @@
         "manifests": 43,
         "sha256": "92c7529d8f0a4fa60c35585aa8627f7f65e4d07071425df7daf842f2b341b4e6"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "review_note": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
       "no_reader": {
         "commit": "3663416165b9a1af734c451e588b40cacd7091c1"
@@ -8170,7 +8174,12 @@
       "short_sha": "60a7606d",
       "pushed_at": "2026-12-23",
       "files_scanned": 310,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8237,6 +8246,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8255,11 +8265,6 @@
         "manifests": 6,
         "sha256": "8ea52d75461c489aeb9582db34bf5e55b83961a8d7a97996654ca9a522804703"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "60a7606d20dce8235679512a974482cef71836df"
       }
@@ -8276,7 +8281,12 @@
       "short_sha": "a0b08053",
       "pushed_at": "2026-12-22",
       "files_scanned": 252,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8343,6 +8353,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8361,11 +8372,6 @@
         "manifests": 17,
         "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "a0b0805315605651c8480d43442f68a1e56f20dd"
       }
@@ -8455,6 +8461,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -8489,7 +8496,12 @@
       "short_sha": "5f9a9476",
       "pushed_at": "2026-12-22",
       "files_scanned": 302,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8556,6 +8568,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8574,11 +8587,6 @@
         "manifests": 8,
         "sha256": "85742e7aeec89e488bd9c7d98a84220653977748e4d5db6dbce86ebcc2367fc1"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0"
       }
@@ -8595,7 +8603,12 @@
       "short_sha": "6a26d6f1",
       "pushed_at": "2026-10-20",
       "files_scanned": 617,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8669,6 +8682,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8687,11 +8701,6 @@
         "manifests": 1,
         "sha256": "9e3384544f55c8c8dacdaa5071efcdbea8b6d76911b3bcb8ed80de39ac2de1f9"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6"
       }
@@ -8708,7 +8717,12 @@
       "short_sha": "42f1662c",
       "pushed_at": "2026-12-21",
       "files_scanned": 124,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8777,6 +8791,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -8795,11 +8810,6 @@
         "manifests": 11,
         "sha256": "392b734645578ecedfabd21266e37bd6bdd0d9ddfcf0da2948a760ca60a301af"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "review_note": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
       "no_reader": {
         "commit": "42f1662cbbc1505737861de274fb793b2e8d89e4"
@@ -8877,6 +8887,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8911,7 +8922,12 @@
       "short_sha": "5ce921dc",
       "pushed_at": "2026-12-22",
       "files_scanned": 36,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -8966,6 +8982,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -8984,11 +9001,6 @@
         "manifests": 5,
         "sha256": "5cbd17ad30e857cfc82694992e7f8b8e134991e4d475c1bb64dd69ecf7f870be"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 70,
       "review_note": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
       "no_reader": {
         "commit": "5ce921dc33031948b8faa6df19440c9022e8b662"
@@ -9072,6 +9084,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -9111,6 +9124,7 @@
       "source_points": 56,
       "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -9177,6 +9191,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -9195,7 +9210,6 @@
         "manifests": 4,
         "sha256": "e15a3f7ba5e8f633c6d864c40981d61daeb674855229c11aa12b638cfc1f1d2e"
       },
-      "max_score": 70,
       "review_note": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
       "no_reader": {
         "commit": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b"
@@ -9218,6 +9232,7 @@
       "source_points": 56,
       "runtime_points": 0,
       "score": 56,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -9285,6 +9300,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -9303,7 +9319,6 @@
         "manifests": 82,
         "sha256": "3d90552705a7ea44e93275ab165b69af93c6723542fb0ae4700296aae31dfb3e"
       },
-      "max_score": 70,
       "no_reader": {
         "commit": "11d56df5e356e0a68ac9cef4a001346b4c9475d8"
       }
@@ -9387,6 +9402,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -9493,6 +9509,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -9600,6 +9617,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -9706,6 +9724,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -9813,6 +9832,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -9919,6 +9939,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10032,6 +10053,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10138,6 +10160,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10270,6 +10293,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -10293,6 +10317,114 @@
       }
     },
     {
+      "name": "bloXroute QUIC Client",
+      "repo": "bloXroute-Labs/solana-trader-quic-client-rust",
+      "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 0,
+      "language": "Rust",
+      "default_branch": "develop",
+      "head_sha": "d693c29e42a9df943ea981d258c57ce993bad990",
+      "short_sha": "d693c29e",
+      "pushed_at": "2026-10-13",
+      "files_scanned": 1,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
+      "score": 56,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 188,
+              "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust/blob/d693c29e42a9df943ea981d258c57ce993bad990/src/lib.rs#L188",
+              "snippet": "if transaction.len() > QUIC_MAX_PAYLOAD_BYTES {"
+            },
+            {
+              "file": "src/lib.rs",
+              "line": 17,
+              "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust/blob/d693c29e42a9df943ea981d258c57ce993bad990/src/lib.rs#L17",
+              "snippet": "const QUIC_MAX_PAYLOAD_BYTES: usize = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/bloXroute-Labs/solana-trader-quic-client-rust/blob/d693c29e42a9df943ea981d258c57ce993bad990/Cargo.toml#L1",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1,
+        "manifests": 1,
+        "sha256": "816c9c94eb1f16241030cd6ace0222889442859d1d23111c1bb7d15d062e30ef"
+      },
+      "no_reader": {
+        "commit": "d693c29e42a9df943ea981d258c57ce993bad990"
+      }
+    },
+    {
       "name": "ORE Protocol",
       "repo": "regolith-labs/ore",
       "url": "https://github.com/regolith-labs/ore",
@@ -10304,7 +10436,12 @@
       "short_sha": "0dcb5c73",
       "pushed_at": "2026-12-11",
       "files_scanned": 29,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -10378,6 +10515,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10396,11 +10534,6 @@
         "manifests": 4,
         "sha256": "ac52b1960e9baf13b6f323316f7ea69f7eeb589b9b0d01f9113f8509211d5156"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c"
       }
@@ -10496,6 +10629,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10530,7 +10664,12 @@
       "short_sha": "6d7a0f82",
       "pushed_at": "2026-12-09",
       "files_scanned": 77,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -10604,6 +10743,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10622,11 +10762,6 @@
         "manifests": 4,
         "sha256": "8d938a0c9ce67da8b379dcafe43955adc32102ada3c3f4a6efd5e5baf340aed4"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6"
       }
@@ -10643,7 +10778,12 @@
       "short_sha": "01995b11",
       "pushed_at": "2026-12-22",
       "files_scanned": 53,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -10711,6 +10851,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -10729,11 +10870,6 @@
         "manifests": 17,
         "sha256": "503150fb5af2d1eca7761d5475e1b9bfb957768bfff658478c730e8e659046a7"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "01995b1103c3d53b8a7e675afe44457ad6570baf"
       }
@@ -10743,14 +10879,19 @@
       "repo": "openbook-dex/openbook-v2",
       "url": "https://github.com/openbook-dex/openbook-v2",
       "category": "DEXs & Aggregators",
-      "stars": 264,
+      "stars": 265,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "f3e17421e675b083b584867594bf3cf4f675d156",
       "short_sha": "f3e17421",
       "pushed_at": "2026-11-02",
       "files_scanned": 97,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -10837,6 +10978,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10855,11 +10997,6 @@
         "manifests": 4,
         "sha256": "7532557e007507e2f9c8c738ffaffe9ba9da1903708a542ff99fec9be211bfb0"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "f3e17421e675b083b584867594bf3cf4f675d156"
       }
@@ -10876,7 +11013,12 @@
       "short_sha": "d04ce00b",
       "pushed_at": "2026-02-04",
       "files_scanned": 24,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -10944,6 +11086,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -10962,11 +11105,6 @@
         "manifests": 6,
         "sha256": "0a258b9ac1ac175ebab1f0aae3e64ef6b386485735bf102eacdb619c570c4740"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e"
       }
@@ -11050,6 +11188,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11163,6 +11302,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11269,6 +11409,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11303,7 +11444,12 @@
       "short_sha": "f1ad21b4",
       "pushed_at": "2026-12-15",
       "files_scanned": 387,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 49,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -11390,6 +11536,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11408,11 +11555,6 @@
         "manifests": 1,
         "sha256": "abd311a7d47c105496a2bd8e0fd12fd455751fb6a1cefb43f88c939e4e78ccf6"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "f1ad21b4dea987dc3b5e17b615550d195d3d2934"
       }
@@ -11495,6 +11637,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -11596,6 +11739,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11698,6 +11842,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -11799,6 +11944,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -11932,6 +12078,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -12076,6 +12223,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -12110,7 +12258,12 @@
       "short_sha": "3ca67182",
       "pushed_at": "2026-12-01",
       "files_scanned": 429,
+      "runtime_status": "UNTESTED",
+      "source_score": 60,
+      "source_points": 42,
+      "runtime_points": 0,
       "score": 42,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -12178,6 +12331,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -12196,11 +12350,6 @@
         "manifests": 18,
         "sha256": "d558bc0c1585c476ebbc8657d0def2b7de95a016f53ed033c243ca4d1ad66657"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "3ca67182bc6294edf996dc13508555a80bc1fbe1"
       }
@@ -12217,7 +12366,12 @@
       "short_sha": "52a650b3",
       "pushed_at": "2026-12-21",
       "files_scanned": 249,
+      "runtime_status": "UNTESTED",
+      "source_score": 60,
+      "source_points": 42,
+      "runtime_points": 0,
       "score": 42,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -12322,6 +12476,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -12340,11 +12495,6 @@
         "manifests": 13,
         "sha256": "43ea9c35fbc2935669a54b4113f610acfa28c7763767e77cfde773a5a6c86364"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5"
       }
@@ -12440,6 +12590,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -12467,14 +12618,19 @@
       "repo": "x402-foundation/x402",
       "url": "https://github.com/x402-foundation/x402",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 6882,
+      "stars": 6886,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "dcd6d4f6ad32c9bcb4d917426acb773334ed003f",
       "short_sha": "dcd6d4f6",
       "pushed_at": "2026-12-22",
       "files_scanned": 125,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -12555,6 +12711,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": true,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -12576,11 +12733,6 @@
         "manifests": 1,
         "sha256": "4e40230be1aea09bf0364582efe6ab77a55a565b9296e35daea3ce19e0e406b3"
       },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@x402/svm",
         "versions": [
@@ -12633,14 +12785,19 @@
       "repo": "solana-foundation/anchor",
       "url": "https://github.com/solana-foundation/anchor",
       "category": "Core SDKs & Frameworks",
-      "stars": 5176,
+      "stars": 5178,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
       "short_sha": "bcc23b3d",
       "pushed_at": "2026-12-10",
       "files_scanned": 388,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -12714,6 +12871,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -12732,11 +12890,6 @@
         "manifests": 38,
         "sha256": "a4afeb8eb5ddebb72351570370724a523a90362caf56f54b5e4e6285678d16df"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its decoder is a helper for v1 transactions.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -12752,14 +12905,19 @@
       "repo": "solana-foundation/solana-web3.js",
       "url": "https://github.com/solana-foundation/solana-web3.js",
       "category": "Core SDKs & Frameworks",
-      "stars": 2780,
+      "stars": 2781,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "da86db1a8b152700a8b917b8fb0021504575fef7",
       "short_sha": "da86db1a",
       "pushed_at": "2026-12-22",
       "files_scanned": 92,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -12833,6 +12991,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -12851,11 +13010,6 @@
         "manifests": 5,
         "sha256": "a6354c9c297b3ba455fc678ee77ffbdc8852269f6e59bc51ffaf3ce6b05bfeb0"
       },
-      "source_score": 80,
-      "runtime_status": "FAILED",
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@solana/web3.js",
         "versions": [
@@ -12940,7 +13094,7 @@
       "repo": "anza-xyz/agave",
       "url": "https://github.com/anza-xyz/agave",
       "category": "Validators & Runtime",
-      "stars": 2025,
+      "stars": 2026,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
@@ -12952,6 +13106,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13045,6 +13200,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -13063,7 +13219,6 @@
         "manifests": 191,
         "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -13195,6 +13350,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -13235,14 +13391,19 @@
       "repo": "solana-foundation/pay",
       "url": "https://github.com/solana-foundation/pay",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 1816,
+      "stars": 1817,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "3b00fc4cbf580d6adbd616881fcc9c048e1d3488",
       "short_sha": "3b00fc4c",
       "pushed_at": "2026-12-22",
       "files_scanned": 378,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13329,6 +13490,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -13347,11 +13509,6 @@
         "manifests": 21,
         "sha256": "fa5fed5115fb60b0cd012de45cef4b1dfe32f1969f3608f9504db707cacb0456"
       },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@solana/pay",
         "versions": [
@@ -13404,7 +13561,7 @@
       "repo": "firedancer-io/firedancer",
       "url": "https://github.com/firedancer-io/firedancer",
       "category": "Validators & Runtime",
-      "stars": 1584,
+      "stars": 1586,
       "language": "C",
       "default_branch": "main",
       "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
@@ -13416,6 +13573,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13495,6 +13653,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -13513,7 +13672,6 @@
         "manifests": 1,
         "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "Firedancer",
         "versions": [
@@ -13571,7 +13729,12 @@
       "short_sha": "c7e0df7a",
       "pushed_at": "2026-12-22",
       "files_scanned": 65,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13638,6 +13801,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -13667,11 +13831,6 @@
         "manifests": 8,
         "sha256": "5ae8ea912545ae3b0b9090c22466252b719988314a52aca8bfafa958eda5823f"
       },
-      "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
       "runtime_evidence": {
         "package": "@trezor/network-solana",
@@ -13725,14 +13884,19 @@
       "repo": "rpcpool/yellowstone-grpc",
       "url": "https://github.com/rpcpool/yellowstone-grpc",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 1032,
+      "stars": 1033,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
       "short_sha": "1d86633e",
       "pushed_at": "2026-12-23",
       "files_scanned": 104,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13794,6 +13958,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -13812,11 +13977,6 @@
         "manifests": 10,
         "sha256": "adf7d9cfb4b6bfed4dd76639b430a0ae91dd4f5d0ea5885cd0ea32cbb959032a"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "It passes on transactions that the validator decoded.",
       "library_test": {
         "package": "solana-transaction",
@@ -13844,6 +14004,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -13937,6 +14098,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -13955,7 +14117,6 @@
         "manifests": 199,
         "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -14008,14 +14169,19 @@
       "repo": "anza-xyz/kit",
       "url": "https://github.com/anza-xyz/kit",
       "category": "Core SDKs & Frameworks",
-      "stars": 708,
+      "stars": 707,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
       "short_sha": "eebc6088",
       "pushed_at": "2026-12-22",
       "files_scanned": 880,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -14102,6 +14268,7 @@
         "hardCap": false,
         "v1Only": true,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14120,11 +14287,6 @@
         "manifests": 60,
         "sha256": "0547f25a96f21c209842b51f8cd1e91d6a330749a8f70d0aa32c81165e7a63ee"
       },
-      "source_score": 70,
-      "runtime_status": "FAILED",
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@solana/kit",
         "versions": [
@@ -14214,7 +14376,12 @@
       "short_sha": "b91f6bdd",
       "pushed_at": "2026-12-22",
       "files_scanned": 72,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -14262,6 +14429,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -14280,11 +14448,6 @@
         "manifests": 15,
         "sha256": "a1cdcd3d0e4aae551780e703d61ee0e407da320f6728a9a833d74f70e0c03549"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its public Node method takes a decoded transaction.",
       "library_test": {
         "package": "solana-transaction",
@@ -14300,14 +14463,19 @@
       "repo": "sevenlabs-hq/carbon",
       "url": "https://github.com/sevenlabs-hq/carbon",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 652,
+      "stars": 650,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
       "short_sha": "b16c0331",
       "pushed_at": "2026-12-02",
       "files_scanned": 12055,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -14376,6 +14544,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14394,11 +14563,6 @@
         "manifests": 89,
         "sha256": "6cc2e6306f812cc6a51c3efbaa1221e7543768f642179bec8c301349c0ccee2a"
       },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "solana-transaction (wincode)",
         "versions": [
@@ -14459,8 +14623,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 148,
       "runtime_status": "FAILED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -14474,11 +14638,17 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
-          "fix": "",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
           "evidence": [
+            {
+              "file": "crates/core/src/rpc/utils.rs",
+              "line": 183,
+              "url": "https://github.com/solana-foundation/surfpool/blob/da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b/crates/core/src/rpc/utils.rs#L183",
+              "snippet": "if encoded.len() > MAX_BASE64_SIZE {"
+            },
             {
               "file": "crates/core/src/rpc/utils.rs",
               "line": 144,
@@ -14532,6 +14702,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14694,6 +14865,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14790,6 +14962,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -14842,7 +15015,12 @@
       "short_sha": "d16a99f1",
       "pushed_at": "2026-10-26",
       "files_scanned": 74,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -14911,6 +15089,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14929,11 +15108,6 @@
         "manifests": 55,
         "sha256": "4925d19e72c653765b7324f6dcfd20b57e9db0ce0423cd1a475285ffead6e8e6"
       },
-      "source_score": 80,
-      "runtime_status": "FAILED",
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "review_note": "Our tests confirm that Solders reads V1 and refuses V2.",
       "runtime_evidence": {
         "package": "solders",
@@ -14985,7 +15159,7 @@
       "repo": "gemwalletcom/wallet",
       "url": "https://github.com/gemwalletcom/wallet",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 437,
+      "stars": 438,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "c47d75232ec5cabac0ee109c757e212c3e3b2d06",
@@ -15066,6 +15240,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -15150,7 +15325,12 @@
       "short_sha": "b17bcf58",
       "pushed_at": "2026-12-11",
       "files_scanned": 175,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -15217,6 +15397,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -15235,11 +15416,6 @@
         "manifests": 10,
         "sha256": "fefbb256144a0fd018c6ee72044e04cda3fea5b242f0ab03864352021556228e"
       },
-      "source_score": 80,
-      "runtime_status": "FAILED",
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "gill",
         "versions": [
@@ -15310,7 +15486,12 @@
       "short_sha": "50aba7c4",
       "pushed_at": "2026-12-21",
       "files_scanned": 130,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -15391,6 +15572,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -15409,11 +15591,6 @@
         "manifests": 1,
         "sha256": "fe230f2147e8d2b57e4cd2b41798708aaae31098c605ee9bec177818ed4bb1e1"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its decoder is a helper for v1 transactions.",
       "library_test": {
         "package": "@solana/transactions",
@@ -15436,7 +15613,12 @@
       "short_sha": "6dd6f876",
       "pushed_at": "2026-12-22",
       "files_scanned": 79,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -15503,6 +15685,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -15521,11 +15704,6 @@
         "manifests": 7,
         "sha256": "1c0a0bd3ad7a3c11fd39f35e23a2c83e952e2009b7237e91b9cdf63bb6fed409"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -15541,14 +15719,19 @@
       "repo": "helius-labs/helius-sdk",
       "url": "https://github.com/helius-labs/helius-sdk",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 303,
+      "stars": 305,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "4163583530e913ed39f9063823bf50978cce12a2",
       "short_sha": "41635835",
       "pushed_at": "2026-12-21",
       "files_scanned": 171,
+      "runtime_status": "FAILED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -15610,6 +15793,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -15628,11 +15812,6 @@
         "manifests": 1,
         "sha256": "519606e4945805ac9190be2bb2694a758643982e4e6173e3dec5dc2a70954a56"
       },
-      "runtime_status": "FAILED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "helius-sdk",
         "versions": [
@@ -15752,6 +15931,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -15792,7 +15972,12 @@
       "short_sha": "05d5c16d",
       "pushed_at": "2026-12-21",
       "files_scanned": 309,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -15873,6 +16058,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -15891,11 +16077,6 @@
         "manifests": 118,
         "sha256": "2ca788fff579b3b78fdf3fb4f1dc72d77930f9557c55155e7a59d998eda571fe"
       },
-      "source_score": 80,
-      "runtime_status": "FAILED",
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "solana-transaction",
         "versions": [
@@ -15946,14 +16127,19 @@
       "repo": "solana-rpc/shipstern",
       "url": "https://github.com/solana-rpc/shipstern",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 270,
+      "stars": 269,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "8646ee67f5132172edd02e4427e207f2fa1152d4",
       "short_sha": "8646ee67",
       "pushed_at": "2026-12-22",
       "files_scanned": 114,
+      "runtime_status": "FAILED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16008,6 +16194,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16026,11 +16213,6 @@
         "manifests": 23,
         "sha256": "de0018a22e875559b0b81c514b9fc162adc0989296d88a4f41634f63e6ece7c3"
       },
-      "runtime_status": "FAILED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "solana-transaction",
         "versions": [
@@ -16143,6 +16325,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16191,6 +16374,7 @@
       "source_points": 63,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16245,6 +16429,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16263,7 +16448,6 @@
         "manifests": 3,
         "sha256": "77d3608ab31739b36bf965524e645574fb270bbd61d25c6e100bb93f06ef120a"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "solana-entry",
         "versions": [
@@ -16323,7 +16507,12 @@
       "short_sha": "f442dabb",
       "pushed_at": "2026-12-18",
       "files_scanned": 211,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16397,6 +16586,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": true,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -16415,11 +16605,6 @@
         "manifests": 31,
         "sha256": "5230ace9e144d1ca31ed98e3b6d617f869de5e33b804aa78fd5b71f5ff67ae5b"
       },
-      "source_score": 80,
-      "runtime_status": "FAILED",
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@metaplex-foundation/umi-bundle-defaults",
         "versions": [
@@ -16490,7 +16675,12 @@
       "short_sha": "91e48a6f",
       "pushed_at": "2026-12-16",
       "files_scanned": 14,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16538,6 +16728,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16561,11 +16752,6 @@
         "manifests": 1,
         "sha256": "df69c1dd74da7fdb7f5cf66cdfd08e8825691bdb4eb564c1d61da51f9c7ff8b7"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 100,
       "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
       "untested_reason": "It reads a signature out of the bytes without decoding the transaction.",
       "library_test": {
@@ -16655,6 +16841,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16695,7 +16882,12 @@
       "short_sha": "0ef220b4",
       "pushed_at": "2026-12-22",
       "files_scanned": 149,
+      "runtime_status": "FAILED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16757,6 +16949,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -16775,11 +16968,6 @@
         "manifests": 6,
         "sha256": "14dcf6225996a82e7788768caa1c71e5f06d442e087e6c1388beeaaf766b60ff"
       },
-      "runtime_status": "FAILED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "kora-lib",
         "versions": [
@@ -16839,7 +17027,12 @@
       "short_sha": "77e94053",
       "pushed_at": "2025-11-01",
       "files_scanned": 30,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -16901,6 +17094,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -16919,11 +17113,6 @@
         "manifests": 1,
         "sha256": "1d61b5137e90c661ebf67cb5a865d0cfa754c74551abac69c84a059a24b2101c"
       },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "jito-ts",
         "versions": [
@@ -17055,6 +17244,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -17174,6 +17364,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -17274,6 +17465,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -17315,8 +17507,8 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 640,
       "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -17330,11 +17522,24 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "The 1,232-byte limits apply to legacy and v0 transactions, to instruction data, and to packets for UDP, gossip and shreds. V1 transactions use their own maximum.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "pkg/tpu/wire/wire.go",
+              "line": 123,
+              "url": "https://github.com/Overclock-Validator/mithril/blob/3bf1df81e1d7b3391f485972bfa13bb41e2d70ca/pkg/tpu/wire/wire.go#L123",
+              "snippet": "if len(wire) > PacketDataSize {"
+            },
+            {
+              "file": "pkg/tpu/wire/wire.go",
+              "line": 18,
+              "url": "https://github.com/Overclock-Validator/mithril/blob/3bf1df81e1d7b3391f485972bfa13bb41e2d70ca/pkg/tpu/wire/wire.go#L18",
+              "snippet": "PacketDataSize = 4096"
+            }
+          ]
         },
         "crypto_assumptions": {
           "status": "FAIL",
@@ -17393,6 +17598,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -17433,7 +17639,12 @@
       "short_sha": "52898b21",
       "pushed_at": "2026-12-16",
       "files_scanned": 88,
+      "runtime_status": "FAILED",
+      "source_score": 60,
+      "source_points": 42,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -17520,6 +17731,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -17538,11 +17750,6 @@
         "manifests": 7,
         "sha256": "d412c03e405decddfa2d047ad920e91fdbe45a8950756781ff1dadfce561710d"
       },
-      "runtime_status": "FAILED",
-      "source_score": 60,
-      "source_points": 42,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@streamflow/common",
         "versions": [
@@ -17669,6 +17876,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -17776,6 +17984,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -17908,6 +18117,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -17953,6 +18163,7 @@
       "source_points": 63,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18014,6 +18225,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -18032,7 +18244,6 @@
         "manifests": 5,
         "sha256": "37cbd6d0f46addc65bf59955da27e799c4df7fd647018487af3d080317cfe635"
       },
-      "max_score": 100,
       "untested_reason": "It passes on transactions that the validator decoded.",
       "library_test": {
         "package": "solana-transaction",
@@ -18055,7 +18266,12 @@
       "short_sha": "c4d06f9f",
       "pushed_at": "2026-10-05",
       "files_scanned": 33,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18117,6 +18333,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -18135,11 +18352,6 @@
         "manifests": 10,
         "sha256": "071eb1a1a3a2feb9835d1ac481681e25609ef9cca6be029e94a52eb74306ac93"
       },
-      "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@solana/wallet-standard-wallet-adapter-base",
         "versions": [
@@ -18197,7 +18409,12 @@
       "short_sha": "2474d84b",
       "pushed_at": "2026-12-22",
       "files_scanned": 198,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18252,6 +18469,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -18270,11 +18488,6 @@
         "manifests": 17,
         "sha256": "12d2df5e1af9135dc24ab098f034339a29bcfdc480d4a6fa51e69d5b7d87a9f6"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its indexer asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-transaction",
@@ -18364,6 +18577,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -18516,7 +18730,12 @@
       "short_sha": "2b124645",
       "pushed_at": "2026-12-21",
       "files_scanned": 310,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18577,6 +18796,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -18595,11 +18815,6 @@
         "manifests": 30,
         "sha256": "0aa287582ab9213357da5d754e3e535a3d27125ca3341737083db2e2a00ec777"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -18627,6 +18842,7 @@
       "source_points": 42,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18732,6 +18948,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -18750,7 +18967,6 @@
         "manifests": 4,
         "sha256": "4d92091afcc3451b79c0c2cd8b9904503180de7e3cb3db776f6f8e9898c53067"
       },
-      "max_score": 100,
       "review_note": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
       "runtime_evidence": {
         "package": "yellowstone-jet",
@@ -18813,7 +19029,12 @@
       "short_sha": "d722fc16",
       "pushed_at": "2026-02-04",
       "files_scanned": 91,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -18893,6 +19114,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -18911,11 +19133,6 @@
         "manifests": 4,
         "sha256": "0592c0058f503d2b5d4fed8d84adc7e60aa099106d90d5bfe794666b4cd2fdca"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its Rust SDK leaves decoding to an outside crate, which we did not test.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -19024,6 +19241,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": true,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19131,6 +19349,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -19270,6 +19489,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19311,8 +19531,8 @@
       "pushed_at": "2026-12-09",
       "files_scanned": 138,
       "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -19326,11 +19546,24 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "packages/connector/src/lib/transaction/transaction-validator.ts",
+              "line": 157,
+              "url": "https://github.com/solana-foundation/connectorkit/blob/3928c1fd3bc0458c63ecc76b7a298dd1549d38d5/packages/connector/src/lib/transaction/transaction-validator.ts#L157",
+              "snippet": "maxSize ?? (isVerifiedV1OrNewer ? MAX_TRANSACTION_SIZE_V1 : MAX_TRANSACTION_SIZE);"
+            },
+            {
+              "file": "packages/connector/src/lib/transaction/transaction-validator.ts",
+              "line": 25,
+              "url": "https://github.com/solana-foundation/connectorkit/blob/3928c1fd3bc0458c63ecc76b7a298dd1549d38d5/packages/connector/src/lib/transaction/transaction-validator.ts#L25",
+              "snippet": "export const MAX_TRANSACTION_SIZE_V1 = 4096;"
+            }
+          ]
         },
         "crypto_assumptions": {
           "status": "FAIL",
@@ -19383,6 +19616,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19490,6 +19724,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19597,6 +19832,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -19723,6 +19959,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19837,6 +20074,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -19882,6 +20120,7 @@
       "source_points": 42,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -19987,6 +20226,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -20005,7 +20245,6 @@
         "manifests": 212,
         "sha256": "944ec77f21cf80ec8e4f72eef391d06a5dcf2c0a06c85c92d025397131ecc518"
       },
-      "max_score": 100,
       "review_note": "The last commit on the default branch dates from December 2025.",
       "runtime_evidence": {
         "package": "agave-transaction-view",
@@ -20139,6 +20378,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -20243,6 +20483,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": true,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -20375,6 +20616,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -20420,7 +20662,12 @@
       "short_sha": "b5359106",
       "pushed_at": "2026-12-07",
       "files_scanned": 195,
+      "runtime_status": "FAILED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -20494,6 +20741,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -20512,11 +20760,6 @@
         "manifests": 1,
         "sha256": "7dcddae9b1c18d181c862e0dde5777317066da223ab393eb487c0a3dc61a2e36"
       },
-      "source_score": 70,
-      "runtime_status": "FAILED",
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "Ledger Solana app",
         "versions": [
@@ -20575,8 +20818,8 @@
       "pushed_at": "2026-12-20",
       "files_scanned": 210,
       "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -20590,11 +20833,17 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
-          "fix": "",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
           "evidence": [
+            {
+              "file": "crates/api/src/methods/simulate_transaction.rs",
+              "line": 533,
+              "url": "https://github.com/solana-rpc/cloudbreak/blob/e4d8bc08f74ac576af782337a0d07f6ef573e674/crates/api/src/methods/simulate_transaction.rs#L533",
+              "snippet": "(MAX_BASE64_SIZE, solana_message::v1::MAX_TRANSACTION_SIZE)"
+            },
             {
               "file": "crates/api/src/methods/simulate_transaction.rs",
               "line": 506,
@@ -20641,6 +20890,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -20681,7 +20931,12 @@
       "short_sha": "339f2e28",
       "pushed_at": "2026-12-14",
       "files_scanned": 336,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -20769,6 +21024,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -20787,11 +21043,6 @@
         "manifests": 5,
         "sha256": "715d52ad97a26e8326781e7c56bc0d39242163a3f35009cfefb2293720a429ad"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its SDK asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -20819,6 +21070,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -20912,6 +21164,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -20930,7 +21183,6 @@
         "manifests": 201,
         "sha256": "cf083f0e8da2a6050cb72c509ea253db7fe88e2aa4ab71a797f7e198b7ad3440"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -20991,8 +21243,8 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 532,
       "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -21006,11 +21258,24 @@
           "evidence": []
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Bundles use the 1,232-byte limit unless V1 is turned on, and then they use the V1 maximum.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "crates/decode/src/decoder/decoder_impl/v1_codec.rs",
+              "line": 55,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/decode/src/decoder/decoder_impl/v1_codec.rs#L55",
+              "snippet": "if bytes.len() > MAX_TRANSACTION_SIZE {"
+            },
+            {
+              "file": "crates/decode/src/decoder/decoder_impl/v1_codec.rs",
+              "line": 15,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/decode/src/decoder/decoder_impl/v1_codec.rs#L15",
+              "snippet": "const MAX_TRANSACTION_SIZE: usize = 4096;"
+            }
+          ]
         },
         "crypto_assumptions": {
           "status": "PASS",
@@ -21057,6 +21322,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21164,6 +21430,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21283,6 +21550,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -21390,6 +21658,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21510,6 +21779,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21550,7 +21820,12 @@
       "short_sha": "2efdde6b",
       "pushed_at": "2026-12-22",
       "files_scanned": 33,
+      "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -21617,6 +21892,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21635,11 +21911,6 @@
         "manifests": 1,
         "sha256": "982e0b4d227e3790438d5cfb9a6621beeae6161acb0e5f9402289310aff42c37"
       },
-      "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@marinade.finance/marinade-ts-sdk",
         "versions": [
@@ -21752,6 +22023,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21845,6 +22117,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -21952,6 +22225,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22052,6 +22326,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22155,6 +22430,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22198,7 +22474,12 @@
       "short_sha": "2a334874",
       "pushed_at": "2026-12-22",
       "files_scanned": 8,
+      "runtime_status": "UNTESTED",
+      "source_score": 100,
+      "source_points": 70,
+      "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -22246,6 +22527,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22264,11 +22546,6 @@
         "manifests": 1,
         "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
       },
-      "source_score": 100,
-      "runtime_status": "UNTESTED",
-      "source_points": 70,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/kit",
@@ -22376,6 +22653,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -22523,6 +22801,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22568,6 +22847,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -22661,6 +22941,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -22679,7 +22960,6 @@
         "manifests": 208,
         "sha256": "8e83731be2c23a96e396de02492416e94db875826248f89f8edbd4dea38e1d67"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -22744,6 +23024,7 @@
       "source_points": 63,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -22798,6 +23079,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -22816,7 +23098,6 @@
         "manifests": 7,
         "sha256": "83158217a7734ee6e205326211c4b569491b69250e33fccf7ce8b2ad481d4a3e"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -22879,6 +23160,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -22972,6 +23254,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -22990,7 +23273,6 @@
         "manifests": 196,
         "sha256": "13b6d6ded0d90902134413f35320e8e3adb9719f3fd53da0898f866abdfd55fa"
       },
-      "max_score": 100,
       "review_note": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
       "runtime_evidence": {
         "package": "agave-transaction-view",
@@ -23111,6 +23393,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -23157,6 +23440,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -23236,6 +23520,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -23254,7 +23539,6 @@
         "manifests": 1,
         "sha256": "fc7891ead767fb83a390c54d4a0e36b7f6a2ea8bbfa6370e72ff324c90b7dec1"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "FireBAM",
         "versions": [
@@ -23365,6 +23649,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -23458,6 +23743,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -23558,6 +23844,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -23640,6 +23927,7 @@
       "source_points": 49,
       "runtime_points": 0,
       "score": 40,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -23733,6 +24021,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -23751,7 +24040,6 @@
         "manifests": 194,
         "sha256": "5da81db16790037a371772fc30bf29a50769ebe9aec526c9b1293a07132d7f65"
       },
-      "max_score": 100,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -23812,8 +24100,8 @@
       "pushed_at": "2026-12-01",
       "files_scanned": 100,
       "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -23834,11 +24122,24 @@
           ]
         },
         "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "deploy/relayer/src/policy.mjs",
+              "line": 260,
+              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/deploy/relayer/src/policy.mjs#L260",
+              "snippet": "if (!raw || raw.length > TX_V1_MAX_BYTES) {"
+            },
+            {
+              "file": "deploy/relayer/src/txv1.mjs",
+              "line": 28,
+              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/deploy/relayer/src/txv1.mjs#L28",
+              "snippet": "export const TX_V1_MAX_BYTES = 4096;"
+            }
+          ]
         },
         "crypto_assumptions": {
           "status": "FAIL",
@@ -23897,6 +24198,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24016,6 +24318,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24131,6 +24434,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24263,6 +24567,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24327,216 +24632,23 @@
       }
     },
     {
-      "name": "BitGo Solana SDK",
-      "repo": "BitGo/BitGoJS",
-      "url": "https://github.com/BitGo/BitGoJS",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 406,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "b18240cfbc2c0292ac02d8d311c7279356cd6ac0",
-      "short_sha": "b18240cf",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 49,
-      "runtime_status": "FAILED",
-      "source_score": 50,
-      "source_points": 35,
-      "runtime_points": 0,
-      "score": 35,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 2+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
-              "line": 127,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L127",
-              "snippet": "const associatedAddress = getAssociatedTokenAddressSync(poolMint, from);"
-            },
-            {
-              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
-              "line": 244,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L244",
-              "snippet": "const poolTokenAccount = getAssociatedTokenAddressSync(poolMint, tokenOwner);"
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "The SDK declares a 1,232-byte limit but only a benchmark script uses it.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts",
-              "line": 30,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts#L30",
-              "snippet": "if (wireBytes.length > V1_TRANSACTION_SIZE_LIMIT) {"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
-              "line": 4,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L4",
-              "snippet": "import nacl from 'tweetnacl';"
-            },
-            {
-              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
-              "line": 542,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L542",
-              "snippet": "signatures.push(nacl.sign.detached(messageBytes, secretKey));"
-            },
-            {
-              "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
-              "line": 2,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L2",
-              "snippet": "import * as nacl from 'tweetnacl';"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
-              "line": 2,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L2",
-              "snippet": "import { BuildTransactionError, SolTransactionVersion, SolV1TransactionConfig, TransactionTyp..."
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
-          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
-              "line": 92,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L92",
-              "snippet": "const [withdrawAuthority] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
-              "line": 93,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L93",
-              "snippet": "[stakePoolAddress.toBuffer(), Buffer.from('withdraw')],"
-            },
-            {
-              "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
-              "line": 26,
-              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L26",
-              "snippet": "pub: keyPair.publicKey.toBuffer().toString('hex'),"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": true,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": true,
-        "directBudget": 2,
-        "optionalBudget": 1,
-        "modernSdk": false,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "scanned_paths": [
-        "modules/sdk-coin-sol"
-      ],
-      "source_check": {
-        "files": 49,
-        "manifests": 1,
-        "sha256": "99cef7d47d4d5ac139e93939af25dc8f74031c62351f4076e342a37beaa8aa3b"
-      },
-      "max_score": 100,
-      "runtime_evidence": {
-        "package": "@bitgo/sdk-coin-sol",
-        "versions": [
-          "8.23.1"
-        ],
-        "version": "8.23.1",
-        "entry": "Transaction.fromRawTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "@bitgo/sdk-coin-sol",
-        "versions": [
-          "8.23.1"
-        ],
-        "version": "8.23.1",
-        "entry": "Transaction.fromRawTransaction",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T03:26+00:00"
-      }
-    },
-    {
       "name": "Keystone Solana App",
       "repo": "KeystoneHQ/keystone3-firmware",
       "url": "https://github.com/KeystoneHQ/keystone3-firmware",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 232,
+      "stars": 233,
       "language": "C",
       "default_branch": "master",
       "head_sha": "1df3d22d47ed0e1c92f5f23f963ed61ff6d70b8d",
       "short_sha": "1df3d22d",
       "pushed_at": "2026-12-22",
       "files_scanned": 56,
+      "runtime_status": "FAILED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
       "score": 35,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -24617,6 +24729,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24638,11 +24751,6 @@
         "manifests": 1,
         "sha256": "d2874752df63a48fd930a240220598b2e96fc349b02adae396d4b4096344d92a"
       },
-      "runtime_status": "FAILED",
-      "source_score": 50,
-      "source_points": 35,
-      "runtime_points": 0,
-      "max_score": 100,
       "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
       "runtime_evidence": {
         "package": "Keystone Solana app",
@@ -24705,7 +24813,12 @@
       "short_sha": "23050008",
       "pushed_at": "2026-12-16",
       "files_scanned": 447,
+      "runtime_status": "UNTESTED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
       "score": 35,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -24823,6 +24936,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24841,11 +24955,6 @@
         "manifests": 21,
         "sha256": "0d8acbfb28e5f6cb6ab8293d2005bbdd0626fe8af807244b7e48740c0b92cdd2"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 50,
-      "source_points": 35,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "23050008d15d60009e59f751df398b20ee801fa8"
       }
@@ -24935,6 +25044,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -25122,6 +25232,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25156,7 +25267,12 @@
       "short_sha": "3ddf68db",
       "pushed_at": "2025-04-26",
       "files_scanned": 31,
+      "runtime_status": "FAILED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
       "score": 35,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -25249,6 +25365,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25267,11 +25384,6 @@
         "manifests": 1,
         "sha256": "bc041f29d7495524723c2fc19313fd1405b98202d2ed898163e671c39515cb1c"
       },
-      "runtime_status": "FAILED",
-      "source_score": 50,
-      "source_points": 35,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@solana/web3.js",
         "versions": [
@@ -25411,6 +25523,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25543,6 +25656,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25577,7 +25691,12 @@
       "short_sha": "6ee9c0af",
       "pushed_at": "2026-12-15",
       "files_scanned": 21,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -25664,6 +25783,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -25685,11 +25805,6 @@
         "manifests": 1,
         "sha256": "0bfdf3fcba0ef6501ce3bbe60b330be4f24b91b52c06d73675b119e1b6f65b51"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -25712,7 +25827,12 @@
       "short_sha": "044d0828",
       "pushed_at": "2026-12-15",
       "files_scanned": 723,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -25824,6 +25944,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25842,13 +25963,213 @@
         "manifests": 22,
         "sha256": "b32f85b4e187b75408b365d76b2c243770462f173c9a546bb14fd95201f9cf5d"
       },
-      "runtime_status": "UNTESTED",
+      "no_reader": {
+        "commit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd"
+      }
+    },
+    {
+      "name": "BitGo Solana SDK",
+      "repo": "BitGo/BitGoJS",
+      "url": "https://github.com/BitGo/BitGoJS",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 406,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "b18240cfbc2c0292ac02d8d311c7279356cd6ac0",
+      "short_sha": "b18240cf",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 49,
+      "runtime_status": "FAILED",
       "source_score": 40,
       "source_points": 28,
       "runtime_points": 0,
-      "max_score": 70,
-      "no_reader": {
-        "commit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd"
+      "score": 28,
+      "max_score": 100,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 2+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
+              "line": 127,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L127",
+              "snippet": "const associatedAddress = getAssociatedTokenAddressSync(poolMint, from);"
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
+              "line": 244,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L244",
+              "snippet": "const poolTokenAccount = getAssociatedTokenAddressSync(poolMint, tokenOwner);"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
+          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "evidence": [
+            {
+              "file": "modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts",
+              "line": 30,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts#L30",
+              "snippet": "if (wireBytes.length > V1_TRANSACTION_SIZE_LIMIT) {"
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts",
+              "line": 8,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts#L8",
+              "snippet": "const V1_TRANSACTION_SIZE_LIMIT = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
+              "line": 4,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L4",
+              "snippet": "import nacl from 'tweetnacl';"
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
+              "line": 542,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L542",
+              "snippet": "signatures.push(nacl.sign.detached(messageBytes, secretKey));"
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
+              "line": 2,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L2",
+              "snippet": "import * as nacl from 'tweetnacl';"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts",
+              "line": 2,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/confidentialTransferBuilder.ts#L2",
+              "snippet": "import { BuildTransactionError, SolTransactionVersion, SolV1TransactionConfig, TransactionTyp..."
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
+              "line": 92,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L92",
+              "snippet": "const [withdrawAuthority] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts",
+              "line": 93,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/jitoStakePoolOperations.ts#L93",
+              "snippet": "[stakePoolAddress.toBuffer(), Buffer.from('withdraw')],"
+            },
+            {
+              "file": "modules/sdk-coin-sol/src/lib/keyPair.ts",
+              "line": 26,
+              "url": "https://github.com/BitGo/BitGoJS/blob/b18240cfbc2c0292ac02d8d311c7279356cd6ac0/modules/sdk-coin-sol/src/lib/keyPair.ts#L26",
+              "snippet": "pub: keyPair.publicKey.toBuffer().toString('hex'),"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": true,
+        "directBudget": 2,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "scanned_paths": [
+        "modules/sdk-coin-sol"
+      ],
+      "source_check": {
+        "files": 49,
+        "manifests": 1,
+        "sha256": "99cef7d47d4d5ac139e93939af25dc8f74031c62351f4076e342a37beaa8aa3b"
+      },
+      "runtime_evidence": {
+        "package": "@bitgo/sdk-coin-sol",
+        "versions": [
+          "8.23.1"
+        ],
+        "version": "8.23.1",
+        "entry": "Transaction.fromRawTransaction",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T03:26+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "@bitgo/sdk-coin-sol",
+        "versions": [
+          "8.23.1"
+        ],
+        "version": "8.23.1",
+        "entry": "Transaction.fromRawTransaction",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T03:26+00:00"
       }
     },
     {
@@ -25863,7 +26184,12 @@
       "short_sha": "75aa0e3f",
       "pushed_at": "2026-12-22",
       "files_scanned": 954,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -25975,6 +26301,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -25993,11 +26320,6 @@
         "manifests": 99,
         "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21"
       }
@@ -26007,14 +26329,19 @@
       "repo": "Squads-Protocol/v4",
       "url": "https://github.com/Squads-Protocol/v4",
       "category": "Multisigs, Oracles & Bridges",
-      "stars": 208,
+      "stars": 207,
       "language": "HTML",
       "default_branch": "main",
       "head_sha": "8c41b259aea113d2160f2581498262e32c440dba",
       "short_sha": "8c41b259",
       "pushed_at": "2026-12-14",
       "files_scanned": 243,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -26114,6 +26441,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -26132,11 +26460,6 @@
         "manifests": 6,
         "sha256": "494e13d16bb6e013f15549146c95b7b99b3bc9697c4b3820c960e9682d52d748"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "8c41b259aea113d2160f2581498262e32c440dba"
       }
@@ -26153,7 +26476,12 @@
       "short_sha": "abf491d0",
       "pushed_at": "2026-12-22",
       "files_scanned": 1042,
+      "runtime_status": "FAILED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -26284,6 +26612,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -26302,11 +26631,6 @@
         "manifests": 83,
         "sha256": "3b1df2270d2f5326a7449ca697c273bb3ec994a207a312ce49ca9860298d3855"
       },
-      "runtime_status": "FAILED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@helium/spl-utils",
         "versions": [
@@ -26366,7 +26690,12 @@
       "short_sha": "ee671d24",
       "pushed_at": "2025-04-01",
       "files_scanned": 304,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -26466,6 +26795,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -26484,11 +26814,6 @@
         "manifests": 17,
         "sha256": "2080627b2fd8c351cba7e950c1464fa087bb6aa84d1a6248ef1870003b4b24a4"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -26621,6 +26946,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -26648,14 +26974,19 @@
       "repo": "jito-foundation/stakenet",
       "url": "https://github.com/jito-foundation/stakenet",
       "category": "Perps, Lending & Staking",
-      "stars": 93,
+      "stars": 94,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "cad5228658cd5530a6039c5b3534175613ecb7a8",
       "short_sha": "cad52286",
       "pushed_at": "2026-12-21",
       "files_scanned": 229,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -26755,6 +27086,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -26773,11 +27105,6 @@
         "manifests": 9,
         "sha256": "d713ad91a1051fba6a06b351f539221b45dfc26744ba7a002de74befa86b67c0"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "cad5228658cd5530a6039c5b3534175613ecb7a8"
       }
@@ -26787,14 +27114,19 @@
       "repo": "wormhole-foundation/wormhole-sdk-ts",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts",
       "category": "Multisigs, Oracles & Bridges",
-      "stars": 85,
+      "stars": 86,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
       "short_sha": "74fd69af",
       "pushed_at": "2026-12-15",
       "files_scanned": 419,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -26900,6 +27232,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -26918,11 +27251,6 @@
         "manifests": 37,
         "sha256": "e27c9f452f33990895738829a9c9f134d121af7190d6fa6a1926adc79c664928"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "74fd69af7ced3d6a43770ee60a3e60c6c078117a"
       }
@@ -26939,7 +27267,12 @@
       "short_sha": "bba62cc6",
       "pushed_at": "2026-12-22",
       "files_scanned": 284,
+      "runtime_status": "FAILED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -27052,6 +27385,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -27085,11 +27419,6 @@
         "manifests": 33,
         "sha256": "2edec0fc5ad03d30ae3b08298326ad7946b208ba4b682d3b310b00135cbb86db"
       },
-      "runtime_status": "FAILED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@hyperlane-xyz/sealevel-sdk",
         "versions": [
@@ -27149,7 +27478,12 @@
       "short_sha": "98889d02",
       "pushed_at": "2026-12-21",
       "files_scanned": 21,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -27254,6 +27588,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -27272,11 +27607,6 @@
         "manifests": 5,
         "sha256": "6a7c9c3c45dc608af2a05b6156e805610835955534310942f20226dcb17b57d3"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "98889d02bcc3c59e5184fe6ec2586261f6ac109a"
       }
@@ -27293,7 +27623,12 @@
       "short_sha": "20fd18a0",
       "pushed_at": "2026-12-21",
       "files_scanned": 178,
+      "runtime_status": "UNTESTED",
+      "source_score": 40,
+      "source_points": 28,
+      "runtime_points": 0,
       "score": 28,
+      "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
@@ -27387,6 +27722,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -27405,11 +27741,6 @@
         "manifests": 6,
         "sha256": "56fa86ed53ac85e4a6ec9af99d763f5bb4ef37881524c53ad70168d028de3f1a"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "max_score": 100,
       "untested_reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -27544,6 +27875,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -27577,14 +27909,19 @@
       "repo": "okx/js-wallet-sdk",
       "url": "https://github.com/okx/js-wallet-sdk",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 383,
+      "stars": 384,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
       "short_sha": "8d5e8089",
       "pushed_at": "2026-06-03",
       "files_scanned": 92,
+      "runtime_status": "FAILED",
+      "source_score": 30,
+      "source_points": 21,
+      "runtime_points": 0,
       "score": 21,
+      "max_score": 100,
       "grade": "MINIMAL",
       "checks": {
         "off_curve": {
@@ -27708,6 +28045,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -27729,11 +28067,6 @@
         "manifests": 1,
         "sha256": "c5676efc272e097f3d7e002b7585bc8c93aae4a285b4c6531dda06da3ee5c625"
       },
-      "runtime_status": "FAILED",
-      "source_score": 30,
-      "source_points": 21,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@okxweb3/coin-solana",
         "versions": [
@@ -27913,6 +28246,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": true,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -27991,7 +28325,12 @@
       "short_sha": "175c518a",
       "pushed_at": "2026-12-03",
       "files_scanned": 47,
+      "runtime_status": "UNTESTED",
+      "source_score": 30,
+      "source_points": 21,
+      "runtime_points": 0,
       "score": 21,
+      "max_score": 70,
       "grade": "SOURCE",
       "checks": {
         "off_curve": {
@@ -28103,6 +28442,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -28121,11 +28461,6 @@
         "manifests": 1,
         "sha256": "3a27dc18febc36ff6a66a13778ee6480fcf62c8565a1f79a561dcd642ec31803"
       },
-      "runtime_status": "UNTESTED",
-      "source_score": 30,
-      "source_points": 21,
-      "runtime_points": 0,
-      "max_score": 70,
       "no_reader": {
         "commit": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d"
       }
@@ -28247,6 +28582,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": false,
@@ -28427,6 +28763,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -28612,6 +28949,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -28776,6 +29114,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -28803,14 +29142,19 @@
       "repo": "velocity-exchange/protocol-v2",
       "url": "https://github.com/velocity-exchange/protocol-v2",
       "category": "Perps, Lending & Staking",
-      "stars": 410,
+      "stars": 409,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "13e8e9b8d614f3b62e3a65a8c372c819e6529aeb",
       "short_sha": "13e8e9b8",
       "pushed_at": "2026-07-08",
       "files_scanned": 357,
+      "runtime_status": "FAILED",
+      "source_score": 10,
+      "source_points": 7,
+      "runtime_points": 0,
       "score": 7,
+      "max_score": 100,
       "grade": "MINIMAL",
       "checks": {
         "off_curve": {
@@ -28941,6 +29285,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -28959,11 +29304,6 @@
         "manifests": 11,
         "sha256": "11031d4741d6bfa93253d1f6234d0a84fc63f975ca59a9ab66e5fa6a5287ef1d"
       },
-      "runtime_status": "FAILED",
-      "source_score": 10,
-      "source_points": 7,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "@drift-labs/sdk",
         "versions": [
@@ -29023,7 +29363,12 @@
       "short_sha": "adcfdae4",
       "pushed_at": "2026-11-27",
       "files_scanned": 1589,
+      "runtime_status": "FAILED",
+      "source_score": 10,
+      "source_points": 7,
+      "runtime_points": 0,
       "score": 7,
+      "max_score": 100,
       "grade": "MINIMAL",
       "checks": {
         "off_curve": {
@@ -29166,6 +29511,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -29184,11 +29530,6 @@
         "manifests": 16,
         "sha256": "128dc5dbcc3cfb082a9e7c33f6c5e102ec00f4482ef8592ab41ce9b51c19936c"
       },
-      "runtime_status": "FAILED",
-      "source_score": 10,
-      "source_points": 7,
-      "runtime_points": 0,
-      "max_score": 100,
       "runtime_evidence": {
         "package": "marginfi-v2-ui",
         "versions": [
