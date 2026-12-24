@@ -507,7 +507,7 @@ option {
 }
 
 .score {
-  color: var(--c);
+  color: var(--soft);
   font-size: 13px;
   justify-content: space-between;
   max-width: 152px;
@@ -740,9 +740,11 @@ option {
 .identity .runtime-state {
   display: block;
 }
-.runtime-state[data-runtime="FAILED"],
-.runtime-state[data-runtime="LIBRARY"] {
+.runtime-state[data-runtime="FAILED"] {
   color: var(--red);
+}
+.runtime-state[data-runtime="LIBRARY"] {
+  color: var(--orange);
 }
 .runtime-state[data-runtime="PASSED"] {
   color: var(--mint);
@@ -3609,18 +3611,6 @@ input.sim-num {
 .audit-report > p {
   max-width: 76ch;
 }
-.audit-report h2[data-grade] {
-  color: var(--muted);
-}
-.audit-report h2[data-grade="BROAD"] {
-  color: var(--mint);
-}
-.audit-report h2[data-grade="MODERATE"] {
-  color: var(--gold);
-}
-.audit-report h2[data-grade="LIMITED"] {
-  color: var(--orange);
-}
 .audit-report h1 {
   max-width: none;
   text-wrap: balance;
@@ -3903,6 +3893,10 @@ dialog li a {
     order: 1;
     padding-top: 4px;
   }
+  /* "No transaction reader" already says it. */
+  .answers:not(:has(.answer:not([data-answer="NOT_APPLICABLE"]))) {
+    display: none;
+  }
   .answer-name {
     position: static;
     clip-path: none;
@@ -3914,6 +3908,6 @@ dialog li a {
 }
 @media (max-width: 650px) {
   .table[data-index="pq"] .grid {
-    grid-template-columns: minmax(0, 1fr) 70px 14px;
+    grid-template-columns: minmax(0, 1fr) 84px 14px;
   }
 }

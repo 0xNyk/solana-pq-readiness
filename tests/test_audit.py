@@ -645,6 +645,7 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.ts", "const CB: typeof ComputeBudgetProgram = ComputeBudgetProgram\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const { Keypair, ComputeBudgetProgram: CB } = require('web3');\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const { ComputeBudgetProgram: CB }: Web3 = web3;\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const { ComputeBudgetProgram: CB }: { ComputeBudgetProgram: Api } = web3;\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const { a: { b }, ComputeBudgetProgram: CB } = web3;\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const { web3: { ComputeBudgetProgram: CB }, b } = sdk;\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "function f({ ComputeBudgetProgram: CB }: Web3, n: number): void {\n  CB.setComputeUnitLimit(x); }", 2),
@@ -665,6 +666,7 @@ fn log() { println!("old 1232-byte cap"); }
             "mock({ ComputeBudgetProgram: actual }, () => {});\nactual.setComputeUnitLimit(x);",
             "const all = { ComputeBudgetProgram: actual }\nactual.setComputeUnitLimit(x);",
             "if (f({ ComputeBudgetProgram: actual })) {\nactual.setComputeUnitLimit(x); }",
+            "const a = ok ? mock({ ComputeBudgetProgram: actual }) : {};\nactual.setComputeUnitLimit(x);",
             "mock({ ComputeBudgetProgram: actual });\nactual.setComputeUnitLimit(x);",
             "ComputeBudgetProgram\n  .programId;",
         ):

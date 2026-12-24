@@ -83,7 +83,9 @@ export default function Methodology({
             build reads none of the fixtures, the overall score cannot exceed
             40. The same limit applies when a project relies on a library that
             reads none. A project with no transaction reader has nothing to
-            test. We score it out of 70 and leave it out of the average.
+            test. We score it out of 70 and leave it out of the average. It
+            shows as source strong with at least 56 points and no failed check,
+            and as source partial otherwise. Neither says that we ran its code.
             Experimental builds earn no points. The tested release may differ
             from the scanned commit. Checks for missing dependencies may have no
             source line to cite. Readiness is broad at 80-100 points, moderate

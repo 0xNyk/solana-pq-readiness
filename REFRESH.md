@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Clearer grades and colors on December 24
+
+No score changed. The site used to show all 54 projects scored on source checks alone in the same grey, from 21/70 to 70/70. They now show as “Source strong” with at least 56 points, which is 80% of their maximum, and no failed check. The others show as “Source partial”. The feed keeps the grade `SOURCE`. Both use blue, because green means that we ran the code.
+
+Minimal is now red. Grey only marks missing data. The old orange and red were too close to tell apart, so gold, orange and red have new values. The readiness map groups its strips by color.
+
 ## ML-DSA that does not sign transactions on December 24
 
 Two repositories added ML-DSA code that has nothing to do with transactions. The Solana SDK now has the instructions that register a validator’s post-quantum vote key, from [SIMD-0772](https://github.com/solana-foundation/solana-improvement-documents/pull/772). [Turnkey’s SDK](https://github.com/tkhq/sdk) can sign requests to its own API with ML-DSA-44. The scanner would have counted both as support for post-quantum transactions.

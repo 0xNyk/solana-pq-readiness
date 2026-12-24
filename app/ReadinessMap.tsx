@@ -1,7 +1,7 @@
 "use client";
 
 import { type PointerEvent, useState } from "react";
-import { checksFor, type Summary } from "../lib/audit";
+import { checksFor, tierOf, tiers, type Summary } from "../lib/audit";
 import { reportPath } from "../lib/site";
 import Icon from "./Icon";
 import styles from "./ReadinessMap.module.css";
@@ -19,44 +19,47 @@ const labels: Record<string, string> = {
   UNTESTED: "Not tested",
   LIBRARY: "Library failed",
   NO_READER: "No reader",
-  BROAD: "Broad",
-  MODERATE: "Moderate",
-  LIMITED: "Limited",
-  UNOBSERVED: "Unobserved",
   PARTIAL: "Partial",
-  MINIMAL: "Minimal",
-  SOURCE: "Source only",
   PASS: "Pass",
   FAIL: "Fail",
+  ...Object.fromEntries(
+    Object.entries(tiers).map(([key, { label }]) => [key, label]),
+  ),
 };
 
-export default function ReadinessMap({ rows }: { rows: Summary[] }) {
+export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
-  const [selection, setIndex] = useState(0);
-  const index = Math.min(selection, rows.length - 1);
-  if (!rows.length) return null;
-  const { kind } = rows[0];
+  const [repo, setRepo] = useState("");
+  if (!all.length) return null;
+  const { kind } = all[0];
   const isCon = kind === "constellation";
   const checks = checksFor(kind);
   const mapId = kind + "-map";
   const check = checks.findIndex(({ key }) => key === layer);
   const overall = check === -1;
   const runtime = layer === "runtime";
-  const states = rows.map((row) =>
+  const stateOf = (row: Summary): string =>
     runtime
       ? (row.runtime_status ?? "UNTESTED")
       : overall
-        ? row.grade
-        : row.statuses[check],
-  );
-  const grades = isCon
-    ? ["BROAD", "MODERATE", "LIMITED", "UNOBSERVED"]
-    : ["BROAD", "MODERATE", "LIMITED", "MINIMAL", "SOURCE"];
-  const legend = runtime
-    ? ["PASSED", "FAILED", "LIBRARY", "UNTESTED", "NO_READER"]
+        ? tierOf(row)
+        : row.statuses[check];
+  const legend: string[] = runtime
+    ? ["PASSED", "PARTIAL", "LIBRARY", "FAILED", "UNTESTED", "NO_READER"]
     : overall
-      ? grades
+      ? Object.keys(tiers).filter((key) =>
+          isCon ? !/SOURCE|MINIMAL/.test(key) : key !== "UNOBSERVED",
+        )
       : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
+  // Group equal colors. Rows arrive sorted by score, and the sort is stable.
+  const rows = [...all].sort(
+    (a, b) => legend.indexOf(stateOf(a)) - legend.indexOf(stateOf(b)),
+  );
+  const states = rows.map(stateOf);
+  const index = Math.max(
+    0,
+    rows.findIndex((row) => row.repo === repo),
+  );
   const selected = rows[index];
   const value =
     labels[states[index]] +
@@ -64,7 +67,7 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
   const description = selected.name + " " + value;
   const last = rows.length - 1;
   const step = (direction: number) =>
-    setIndex((i) => Math.max(0, Math.min(last, Math.min(last, i) + direction)));
+    setRepo(rows[Math.max(0, Math.min(last, index + direction))].repo);
 
   // Touch browsers can redirect clicks to a neighboring slanted strip.
   // Hit-test the original pointer coordinates before the synthetic click.
@@ -72,9 +75,8 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
     if (!event.isPrimary) return;
     const strip = document.elementFromPoint(event.clientX, event.clientY);
     if (!strip || !event.currentTarget.contains(strip)) return;
-    const repo = strip.getAttribute("data-repo");
-    const next = rows.findIndex((row) => row.repo === repo);
-    if (next !== -1) setIndex(next);
+    const next = strip.getAttribute("data-repo");
+    if (next) setRepo(next);
   }
 
   return (
@@ -114,10 +116,10 @@ export default function ReadinessMap({ rows }: { rows: Summary[] }) {
         onKeyDown={(event) => {
           switch (event.key) {
             case "Home":
-              setIndex(0);
+              setRepo(rows[0].repo);
               break;
             case "End":
-              setIndex(last);
+              setRepo(rows[last].repo);
               break;
             case "ArrowRight":
             case "ArrowUp":
