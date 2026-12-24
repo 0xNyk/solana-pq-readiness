@@ -76,32 +76,32 @@ export default function Methodology({
           <p>
             Each source check contributes 14 points for a pass, 7 for partial
             evidence and 0 for a failure. The highest stable version tested must
-            pass every valid V2 fixture to earn 30 runtime points. SDK
-            decoders must reproduce the original bytes. Validator
-            parsers must read the transaction. Ledger must parse the message
-            without blind signing. Partial results and missing tests earn no
-            runtime points. If the build reads none of the fixtures, the overall
-            score cannot exceed 40. The same limit applies when a project relies
-            on a library that reads none. A project with no transaction reader
-            has nothing to test. We score it out of 70 and leave it out of the
-            average. Experimental builds earn no points. The
-            tested release may differ from the scanned commit. Checks for
-            missing dependencies may have no source line to cite. Readiness is
-            broad at 80-100 points, moderate at 50-79, limited at 25-49 and
-            minimal below 25. A pass can mean the scanner found nothing to flag.
-            The wire check looks for unresolved legacy limits. A V1 constant
-            cannot clear a flagged cap. A pass does not prove larger
-            transactions work. The{" "}
+            pass every valid V2 fixture to earn 30 runtime points. SDK decoders
+            must reproduce the original bytes. Validator parsers must read the
+            transaction. Ledger must parse the message without blind signing.
+            Partial results and missing tests earn no runtime points. If the
+            build reads none of the fixtures, the overall score cannot exceed
+            40. The same limit applies when a project relies on a library that
+            reads none. A project with no transaction reader has nothing to
+            test. We score it out of 70 and leave it out of the average.
+            Experimental builds earn no points. The tested release may differ
+            from the scanned commit. Checks for missing dependencies may have no
+            source line to cite. Readiness is broad at 80-100 points, moderate
+            at 50-79, limited at 25-49 and minimal below 25. A pass can mean the
+            scanner found nothing to flag. The wire check looks for unresolved
+            legacy limits. A V1 constant cannot clear a flagged cap. A pass does
+            not prove larger transactions work. The{" "}
             <a href="/transactions/#wire-boundaries">8 and 12 KiB probes</a> are
             separate from the scored Edgenet tests. The SDK check only shows
             which library a repository uses. For results from running the code,
             see <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
             are not scored. The scanner reads TypeScript, JavaScript, Rust and
-            C. Libraries in Go, Python, C#, Java and Kotlin are in the SDK tests
-            instead. In repositories that cover many chains, we scan only the
-            Solana folders. A few size limits that belong to the legacy format
-            were checked by hand and do not count.
+            C. ML-DSA code that signs something else, such as validator votes or
+            API requests, does not count. Libraries in Go, Python, C#, Java and
+            Kotlin are in the SDK tests instead. In repositories that cover many
+            chains, we scan only the Solana folders. A few size limits that
+            belong to the legacy format were checked by hand and do not count.
           </p>
         )}
         <p>

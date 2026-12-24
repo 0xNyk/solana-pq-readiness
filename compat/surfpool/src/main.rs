@@ -14,6 +14,6 @@ fn main() {
                 Ok(_) => ("different bytes", String::new()),
             },
         };
-        println!("{}", json!({"project": "solana-foundation/surfpool", "sdk": "surfpool-core", "version": "1.11.0", "transaction": item["transaction"], "result": result, "error": error}));
+        println!("{}", json!({"project": "solana-foundation/surfpool", "sdk": "surfpool-core", "version": "1.12.0", "transaction": item["transaction"], "result": result, "error": error}));
     }
 }

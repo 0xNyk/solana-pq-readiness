@@ -135,11 +135,16 @@ function probe() { rpc.request("getBundleStatuses", ids); rpc.confirmTransaction
             with self.assertRaisesRegex(ValueError, "Python"):
                 self.verify(row, "constellation")
 
-    def test_vote_keys_do_not_count_in_either_scan(self):
-        self.write("vote-interface/src/lib.rs", "pub struct RegisterMlDsa44PubkeyArgs;")
-        row = self.pq()
-        self.assertFalse(row["scanner_inputs"]["pqSource"])
-        self.verify(row)
+    def test_other_uses_of_ml_dsa_do_not_count_in_either_scan(self):
+        self.write("src/lib.rs", "pub struct RegisterMlDsa44PubkeyArgs;")
+        self.write("vote-interface/src/lib.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;")
+        self.write("vote-interface/Cargo.toml", '[dependencies]\nfips204 = "1"\n')
+        for repo, counts in (("anza-xyz/solana-sdk", False), ("example/client", True)):
+            self.repo = repo
+            row = self.pq()
+            self.assertEqual(row["scanner_inputs"]["pqSource"], counts)
+            self.assertEqual(row["scanner_inputs"]["pqDependency"], counts)
+            self.verify(row)
 
     def test_pq_counts_and_citations(self):
         self.write(

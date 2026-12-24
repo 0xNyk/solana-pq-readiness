@@ -600,12 +600,27 @@ fn log() { println!("old 1232-byte cap"); }
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
 
-    def test_vote_keys_are_not_transaction_signers(self):
+    def test_only_transaction_signing_counts_as_ml_dsa_support(self):
         signature = "use solana_ed25519::VerificationKey;"
-        vote = "pub struct RegisterMlDsa44PubkeyArgs;"
-        for path, points in (("vote-interface/src/instruction.rs", 0), ("typed-signature/src/lib.rs", 20)):
-            files = {"signature/src/lib.rs": signature, path: vote}
-            self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], points, path)
+        signer = "pub fn sign_transaction(key: &MlDsa44Keypair) {}"
+        sdk, other = "anza-xyz/solana-sdk", "example/repo"
+        for repo, path, code, points in (
+            # The vote key names of SIMD-0772 never count.
+            (other, "src/a.rs", "pub struct RegisterMlDsa44PubkeyArgs;", 0),
+            (other, "src/a.rs", "VoteInstruction::UnregisterMlDsa44Pubkey => {}", 0),
+            (other, "src/a.rs", "use solana_vote_interface::instruction::{register_ml_dsa_44_pubkey, ML_DSA_44_POP_CONTEXT};", 0),
+            (other, "src/a.rs", signer, 20),
+            (other, "src/a.rs", f"fn a() {{ register_ml_dsa_44_pubkey(); }} {signer}", 20),
+            # Any ML-DSA name counts, except in files we have read.
+            (other, "vote-interface/src/a.rs", signer, 20),
+            (sdk, "vote-interface/src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;", 0),
+            (sdk, "vote-interface/Cargo.toml", '[dependencies]\nfips204 = "1"', 0),
+            (sdk, "typed-signature/src/a.rs", signer, 20),
+            (sdk, "typed-signature/Cargo.toml", '[dependencies]\nfips204 = "1"', 20),
+        ):
+            with self.subTest(repo=repo, path=path, code=code):
+                row = self.score_fixture({"signature/src/lib.rs": signature, path: code}, full_name=repo)
+                self.assertEqual(row["checks"]["crypto_assumptions"]["points"], points)
 
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):

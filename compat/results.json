@@ -1,6 +1,6 @@
 {
- "tested_at": "2026-12-23T14:38+00:00",
- "manifest": "a4fcb2a905adf06c4f58584dcf4520843455ff78f3fd5c4c00a01f569bea467e",
+ "tested_at": "2026-12-24T00:31+00:00",
+ "manifest": "01ceb770f57a84da68f55c8d8985844234863b89d64bdd5ac8114545bbee94bd",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1309,7 +1309,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "ok",
    "error": ""
@@ -1317,7 +1317,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "ok",
    "error": ""
@@ -1325,7 +1325,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "ok",
    "error": ""
@@ -1333,7 +1333,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "ok",
    "error": ""
@@ -1341,7 +1341,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "ok",
    "error": ""
@@ -1349,7 +1349,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "ok",
    "error": ""
@@ -1357,7 +1357,7 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "b60cf5c0",
+   "version": "0af6482b",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "ok",
    "error": ""
@@ -2432,7 +2432,7 @@
    "result": "ok",
    "sdk": "surfpool-core",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "",
@@ -2440,7 +2440,7 @@
    "result": "ok",
    "sdk": "surfpool-core",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "",
@@ -2448,7 +2448,7 @@
    "result": "ok",
    "sdk": "surfpool-core",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "decoded solana_transaction::versioned::VersionedTransaction too large: 3898 bytes (max: 1232 bytes)",
@@ -2456,7 +2456,7 @@
    "result": "cannot read",
    "sdk": "surfpool-core",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "decoded solana_transaction::versioned::VersionedTransaction too large: 3906 bytes (max: 1232 bytes)",
@@ -2464,7 +2464,7 @@
    "result": "cannot read",
    "sdk": "surfpool-core",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "decoded solana_transaction::versioned::VersionedTransaction too large: 4013 bytes (max: 1232 bytes)",
@@ -2472,7 +2472,7 @@
    "result": "cannot read",
    "sdk": "surfpool-core",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "base64 encoded solana_transaction::versioned::VersionedTransaction too large: 10924 bytes (max: encoded/raw 5464/4096)",
@@ -2480,7 +2480,7 @@
    "result": "cannot read",
    "sdk": "surfpool-core",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-   "version": "1.11.0"
+   "version": "1.12.0"
   },
   {
    "error": "",

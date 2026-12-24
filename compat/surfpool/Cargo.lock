@@ -3797,9 +3797,9 @@ checksum = "92daf443525c4cce67b150400bc2316076100ce0b3686209eb8cf3c31612e6f0"
 
 [[package]]
 name = "litesvm"
-version = "0.18.3"
+version = "0.18.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1cac29be8a4ac3500882a897a2e7e98a02cf4c8436618a46c20c9445fdbc52f"
+checksum = "ecc31a40e7a626eaa91e656ec4c7d2edd93ac8e952105af622fbf51e9aebba95"
 dependencies = [
  "agave-feature-set",
  "agave-precompiles",
@@ -3864,9 +3864,9 @@ dependencies = [
 
 [[package]]
 name = "litesvm-token"
-version = "0.18.3"
+version = "0.18.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6f8359c1d81a2a7808eb720a9b2db2cdf96b29152ace29633b148da3080e99f"
+checksum = "95810ae00f49db8e247e193eac552896384f27214ffc6c8598f041409d9f7125"
 dependencies = [
  "litesvm",
  "smallvec",
@@ -4677,6 +4677,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "pq-compat-surfpool"
+version = "0.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "serde_json",
+ "solana-transaction 4.3.0",
+ "solana-transaction-status",
+ "surfpool-core",
+ "wincode",
+]
+
+[[package]]
 name = "predicates"
 version = "3.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4749,18 +4761,6 @@ dependencies = [
  "quote",
  "syn 2.0.118",
  "version_check",
-]
-
-[[package]]
-name = "pq-compat-surfpool"
-version = "0.0.0"
-dependencies = [
- "base64 0.22.1",
- "serde_json",
- "solana-transaction 4.3.0",
- "solana-transaction-status",
- "surfpool-core",
- "wincode",
 ]
 
 [[package]]
@@ -9968,9 +9968,9 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "surfpool-core"
-version = "1.11.0"
+version = "1.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "98966d7146909fc6cf763e6ffcdd98e338007369b1c7757a72831faec87eecf9"
+checksum = "0f288584c28366cf35e31f6726e924f2980d07476d3422f0b0849a4654dc0245"
 dependencies = [
  "agave-feature-set",
  "agave-geyser-plugin-interface",
@@ -10073,9 +10073,9 @@ dependencies = [
 
 [[package]]
 name = "surfpool-db"
-version = "1.11.0"
+version = "1.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "440d344d955b73bcb6c71100da2d143d7482e2cbd28856f9dc6575af33d90a50"
+checksum = "671ef2e6db301b24752393f127d5dfc9b1bc2e5da3cff1a196f3bd61fe61e2b7"
 dependencies = [
  "diesel",
  "diesel-dynamic-schema",
@@ -10086,9 +10086,9 @@ dependencies = [
 
 [[package]]
 name = "surfpool-types"
-version = "1.11.0"
+version = "1.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f824a53530a11b877d1f7b3874592ec2ed9a840b0b8b9bcfebd8d631287de70"
+checksum = "8f2a967e5e00ebd74a277eba8f5a56da600bf93133d772b3872e163b1bf38c81"
 dependencies = [
  "agave-feature-set",
  "anchor-lang-idl",
@@ -10581,9 +10581,9 @@ dependencies = [
 
 [[package]]
 name = "txtx-addon-kit"
-version = "0.4.16"
+version = "0.4.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc939ae59b4166ce3e02f244d71edc6ce005d690ffc7c3d38ecdf6bbc5e92638"
+checksum = "f731e87029c50539afa607576bac6c90bc442e05a663c51b2cf40b6804c844c5"
 dependencies = [
  "bip32",
  "crossbeam-channel",

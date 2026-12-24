@@ -204,8 +204,6 @@ SKIP_DIRS = {
     "target_test", ".github", "migrations", "idl"
 }
 
-# SIMD-0772 keys in here sign validator votes. They say nothing about signing transactions.
-VOTE_KEY_DIR = "vote-interface"
 CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
@@ -623,6 +621,30 @@ _RUST_TEST_BLOCK = re.compile(
 )
 
 
+# ML-DSA code that signs something other than transactions. We read these files at the commits in the index.
+OTHER_ML_DSA = {
+    "anza-xyz/solana-sdk": ("vote-interface/",),  # validator votes, SIMD-0772
+    "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # requests to Turnkey's API
+}
+_ML_DSA_NAME = re.compile(r"\b\w*(?:ml_?dsa|fips204|post_?quantum)\w*", re.I)
+# The SIMD-0772 names, wherever validators and clients use them.
+_VOTE_KEY_NAME = re.compile(
+    r"\b(?:\w*(?:un)?register_ml_dsa_44_pubkey\w*|(?:Unr|R)egisterMlDsa44Pubkey\w*"
+    r"|derive_ml_dsa_44_pubkey_address|generate_ml_dsa_44_pop\w*|ML_DSA_44_POP\w*)"
+)
+
+
+def signs_other_data(repo, rel):
+    """Whether we read this file and found that its ML-DSA code does not sign transactions."""
+    return rel.startswith(OTHER_ML_DSA.get(repo.lower(), ()))
+
+
+def mask_other_ml_dsa(repo, rel, code):
+    """Blank ML-DSA names that say nothing about signing transactions."""
+    names = _ML_DSA_NAME if signs_other_data(repo, rel) else _VOTE_KEY_NAME
+    return names.sub(lambda m: "_" * len(m[0]), code)
+
+
 def mask_rust_test_blocks(code):
     result = []
     end = 0
@@ -858,7 +880,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                                         if "@solana/web3.js" in l:
                                             manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
                                             break
-                        if any(name in dn.lower() for name in ("mldsa", "ml-dsa", "fips204")):
+                        if any(name in dn.lower() for name in ("mldsa", "ml-dsa", "fips204")) and not signs_other_data(full_name, rel):
                             has_mldsa_dep = True
                 except (OSError, ValueError, AttributeError) as error:
                     raise ValueError(f"Cannot read manifest {rel}") from error
@@ -873,7 +895,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             if "solana-" in l or "[package]" in l or "[workspace]" in l:
                                 cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
                                 break
-                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", re.sub(r"#.*", "", raw), re.I):
+                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", re.sub(r"#.*", "", raw), re.I) and not signs_other_data(full_name, rel):
                         has_mldsa_dep = True
                 except OSError as error:
                     raise ValueError(f"Cannot read manifest {rel}") from error
@@ -936,7 +958,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         code = mask_non_code(text)
         if full_path.suffix == ".rs":
             code = mask_rust_test_blocks(code)
-        code_lines = code.split("\n")
+        code_lines = mask_other_ml_dsa(full_name, rel, code).split("\n")
         kit_config = set()
         offchain_lines = set()
         if is_js:
@@ -1031,7 +1053,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3 and VOTE_KEY_DIR not in Path(rel).parts:
+            if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             match = re_crypto_hard.search(code_lines[i])
             if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
