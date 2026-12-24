@@ -922,7 +922,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         r"|\bComputeBudgetInstruction::(?:set_compute_unit_price|set_compute_unit_limit)\s*\("
     )
     re_txv2_cfg = re.compile(
-        r"\bTransactionV2\.setConfig\b|\b\w*V1TransactionConfig\w*\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
+        r"\bTransactionV2\.setConfig\b"
+        r"|(?<!ComputeBudgetProgram)\.set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize)\b"
+        r"|\.estimateAndSetResourceLimits\b"
+        r"|\b\w*V1TransactionConfig\w*\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
         r"|\bTransactionConfigMask::from\(\s*&?\w+\.config\b"
         r"|\bv1_message\.config\.(?:priority_fee|compute_unit_limit)\b"
     )
@@ -1293,7 +1296,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "status": "PARTIAL",
                 "points": 10,
                 "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
-                "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+                "fix": "Emit TxV2 header resource limits with setPriorityFeeLamports, setComputeUnitLimit, or estimateAndSetResourceLimits instead of ComputeBudgetProgram.",
                 "evidence": cb_direct[:3],
             }
         else:
@@ -1301,7 +1304,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "status": "FAIL",
                 "points": 0,
                 "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-                "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+                "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
                 "evidence": cb_direct[:3],
             }
     else:

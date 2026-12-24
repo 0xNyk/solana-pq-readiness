@@ -46,7 +46,8 @@ const web3 = (m, version, total) => {
       recentBlockhash: SYSTEM,
     });
     tx.add(instruction);
-    tx.setConfig(config);
+    tx.setComputeUnitLimit(config.computeUnitLimit);
+    tx.setLoadedAccountsDataSizeLimit(config.loadedAccountsDataSizeLimit);
     return tx.serializeMessage();
   }
   return new m.TransactionMessage({
