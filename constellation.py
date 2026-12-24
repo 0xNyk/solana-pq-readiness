@@ -55,7 +55,7 @@ TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{audit.NON_CODE.pattern}")
 SIGNALS = {
     "price": r"\b(?:set(?:TransactionMessage)?(?:ComputeUnitPrice|PriorityFeeLamports)|set_compute_unit_price|getSetComputeUnitPriceInstruction)\s*\(",
     "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
-    "estimate": r"\.(?:unitsConsumed|units_consumed)\b|\b(?:estimateComputeUnits?|estimateComputeBudgetLimit|estimate_compute_units|estimateComputeUnitLimitFactory|estimateComputeUnitLimit|simulate_and_update_compute_unit_limit|getComputeUnitEstimate(?:ForTransactionMessageFactory)?)\s*\(",
+    "estimate": r"\.(?:unitsConsumed|units_consumed)\b(?!\s*=[^=>])|\b(?:estimateComputeUnits?|estimateComputeBudgetLimit|estimate_compute_units|estimateComputeUnitLimitFactory|estimateComputeUnitLimit|simulate_and_update_compute_unit_limit|getComputeUnitEstimate(?:ForTransactionMessageFactory)?)\s*\(",
     "expiry": r"\.(?:lastValidBlockHeight|last_valid_block_height)\b|\b(?:lastValidBlockHeight|last_valid_block_height)\s*[,}]|\b(?:isBlockhashValid|is_blockhash_valid|assertTransactionWithinBlockheightLimit|waitForBlockHeightExceedence)\s*\(",
     "send": r"\b(?:send(?:AndConfirm)?(?:Raw|Encoded|Versioned)?Transaction|send_(?:and_confirm_)?transaction(?:_with_config)?|send_and_confirm_transactions_in_parallel)\s*\(",
     "retry": r"\b(?:resendTransaction|retrySendTransaction|resend_transactions|retry_transactions)\s*\(",

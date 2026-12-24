@@ -48,7 +48,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(found, {
             "Agave": (50.0, 1), "MithrilHarmonic": (25.0, 1), "Unknown(999)": (15.0, 1), "Not in gossip": (10.0, 1),
         })
-        self.assertEqual(table["indexed_stake_pct"], 50.0)
+        self.assertEqual(table["indexed_stake_pct"], 75.0)
 
     def test_an_unreviewed_client_id_stops_the_refresh(self):
         names = {i: source[0] for i, source in coverage.SOURCES.items()} | {17: "New client"}

@@ -131,6 +131,15 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
         )
         self.assertLess(c["fee_efficiency"]["points"], 20)
 
+    def test_storing_measured_compute_is_not_an_estimate(self):
+        for code, points in (
+            ("logs[i].unitsConsumed = Number(match.units);", 0),
+            ("if (result.unitsConsumed == limit) stop();", 10),
+            ("const cu = result.unitsConsumed;", 10),
+        ):
+            with self.subTest(code=code):
+                self.assertEqual(self.score({"src/logs.ts": code})["dynamic_compute"]["points"], points)
+
     def test_go(self):
         budget = "fees.SetComputeUnitPrice(tx, p)\nfees.SetComputeUnitLimit(tx, res.UnitsConsumed)\n"
         checks = self.score({"client.go": "package c\nfunc f() {\n" + budget + "}\n"})

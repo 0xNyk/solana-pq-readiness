@@ -34,3 +34,17 @@ for (const [alias, spec] of Object.entries(dependencies)) {
     if (alias === "web3js-1.95.3") console.log(JSON.stringify({ project: "solayer-labs/solayer-cli", ...row }));
   }
 }
+
+// micro-sol-signer has its own codec. This is the call its verifyTx makes first.
+const { TransactionRaw } = await import("micro-sol-signer");
+for (const { transaction, wire } of wires) {
+  const bytes = new Uint8Array(Buffer.from(wire, "base64"));
+  let result, error = "";
+  try {
+    result = Buffer.from(TransactionRaw.encode(TransactionRaw.decode(bytes))).equals(Buffer.from(bytes)) ? "ok" : "different bytes";
+  } catch (e) {
+    result = "cannot read";
+    error = String(e.message).split("\n")[0];
+  }
+  console.log(JSON.stringify({ project: "paulmillr/micro-sol-signer", sdk: "micro-sol-signer", version: dependencies["micro-sol-signer"], transaction, result, error }));
+}

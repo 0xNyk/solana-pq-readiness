@@ -33,14 +33,18 @@ fn main() {
         ("paladin-bladesmith/paladin-solana", "3.1.4", view3),
     ];
     let wires: Vec<Value> = serde_json::from_str(include_str!("../../wires.json")).unwrap();
-    for (project, version, read) in projects {
+    // Services that hand raw transactions to these releases. See untested.json.
+    let carriers: [(&str, Read); 2] = [("10.1.0", view10), ("7.0.0", view7)];
+    let rows = projects.into_iter().map(|(project, version, read)| ("project", project, version, read))
+        .chain(carriers.into_iter().map(|(version, read)| ("carrier", "views", version, read)));
+    for (key, value, version, read) in rows {
         for item in &wires {
             let wire = STANDARD.decode(item["wire"].as_str().unwrap()).unwrap();
             let (result, error) = match read(&wire) {
                 Ok(()) => ("ok", String::new()),
                 Err(e) => ("cannot read", e),
             };
-            println!("{}", json!({"project": project, "sdk": "agave-transaction-view", "version": version, "transaction": item["transaction"], "result": result, "error": error}));
+            println!("{}", json!({key: value, "sdk": "agave-transaction-view", "version": version, "transaction": item["transaction"], "result": result, "error": error}));
         }
     }
 }

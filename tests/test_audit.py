@@ -774,6 +774,15 @@ fn log() { println!("old 1232-byte cap"); }
             "src/vault.ts": "import {\n  getAssociatedTokenAddress,\n} from './lib';\nconst a = await getAssociatedTokenAddress(mint, owner, program);",
         }
         self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
+        derived = "getProgramDerivedAddress({ programAddress, seeds: [owner, tokenProgram, mint] })"
+        files["src/utils/ata.ts"] = helper.replace("findAssociatedTokenPda({ mint, owner, tokenProgram })", derived)
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
+        legacy = "[PublicKey.findProgramAddressSync([owner.toBuffer()], program)]"
+        files["src/utils/ata.ts"] = helper.replace("await findAssociatedTokenPda({ mint, owner, tokenProgram })", legacy)
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
+        # ES modules name the built .js file.
+        files["src/vault.ts"] = files["src/vault.ts"].replace("./lib", "./utils/ata.js")
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
         files["src/utils/ata.ts"] = helper.replace("const [ata]", "if (!isOnCurve(owner)) throw new Error('no');\n  const [ata]")
         self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 0)
 
@@ -800,6 +809,21 @@ fn log() { println!("old 1232-byte cap"); }
             self.assertEqual(self.score_fixture({path: line})["checks"]["wire_limit"]["points"], 20)
             changed = line.replace("wireTransaction", "anyTransaction")
             self.assertEqual(self.score_fixture({path: changed})["checks"]["wire_limit"]["points"], 0)
+
+    def test_keypair_owner_is_always_on_curve(self):
+        for owner, points in (("keypair.publicKey", 20), ("this.payerKeypair.publicKey", 20), ("owner", 0), ("wallet.publicKey", 0)):
+            with self.subTest(owner=owner):
+                source = f"const a = await getAssociatedTokenAddress(\n  mint,\n  {owner}\n);"
+                self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["off_curve"]["points"], points)
+
+    def test_reviewed_signer_check_covers_only_the_exact_line(self):
+        repo = "blueshift-gg/vector"
+        path, line = next(iter(audit.REVIEWED_SIGNER_CHECKS[repo]))
+        reject = "\n  throw new Error('no');\n}"
+        with patch.dict(audit.REVIEWED_SIGNER_CHECKS, {"example/repo": audit.REVIEWED_SIGNER_CHECKS[repo]}):
+            self.assertEqual(self.score_fixture({path: line + reject})["checks"]["off_curve"]["points"], 20)
+            changed = line.replace("pubkey", "owner")
+            self.assertEqual(self.score_fixture({path: changed + reject})["checks"]["off_curve"]["points"], 0)
 
     def test_javascript_wire_limit_ignores_comments_and_string_literals(self):
         source = """
@@ -896,6 +920,10 @@ const PACKET_DATA_SIZE = 1232;
         self.assertEqual(status("off_curve", reject % "tokenOwner"), "FAIL")
         self.assertEqual(status("off_curve", reject % "mintAuthority"), "FAIL")
         self.assertEqual(status("off_curve", "if !owner.IsOnCurve() {\n  derive(owner)\n}\nreturn nil"), "PASS")
+
+        point = "var point bls12381.G1Affine\n" + reject % "point"
+        self.assertEqual(status("off_curve", point), "PASS")
+        self.assertEqual(status("off_curve", "var owner solana.PublicKey\n" + point.replace("point", "owner")), "FAIL")
 
     def test_go_names_keep_their_line_numbers(self):
         code = "a\nfees.SetComputeUnitPrice\n  (tx)\nrpc.SendTransactionWithOpts(ctx, tx, rpc.TransactionOpts{MaxRetries:\n &n})\n"

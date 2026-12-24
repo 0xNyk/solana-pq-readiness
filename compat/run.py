@@ -65,8 +65,8 @@ PROBES = [
     ("callers", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
     # Library versions that untested projects depend on. See untested.json.
     ("libraries", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
-    *((f"crates/{v}", ["cargo", "run", "--quiet", "--locked"]) for v in ("4.1.2", "4.1.6", "4.3.0", "5.1.0", "6.0.0")),
-    ("ccip", ["go", "run", "-mod=readonly", "."]),
+    *((f"crates/{v}", ["cargo", "run", "--quiet", "--locked"]) for v in ("2.2.2", "3.0.2", "3.1.0", "4.1.1", "4.1.2", "4.1.6", "4.3.0", "5.1.0", "6.0.0", "sdk-2.1.21")),
+    *((folder, ["go", "run", "-mod=readonly", "."]) for folder in ("ccip", "go-1.23.0", "go-firehose", "blocto")),
     ("views", ["cargo", "run", "--quiet", "--locked"]),
     ("edgenet", ["cargo", "run", "--quiet", "--locked"]),
     ("kora", ["cargo", "run", "--quiet", "--locked"]),
@@ -76,6 +76,7 @@ PROBES = [
     ("chainlink", ["go", "run", "-mod=readonly", "."]),
     ("jet", ["cargo", "run", "--quiet", "--locked"]),
     ("keystone", ["python3", "probe.py"]),
+    ("parsers", ["cargo", "run", "--quiet", "--locked"]),
     (
         ".",
         [

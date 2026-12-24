@@ -159,6 +159,132 @@ REPOS = [
     ("Core SDKs & Frameworks", "solana-program/loader-v4", "Loader v4", None),
     ("Core SDKs & Frameworks", "solana-program/programmatic-signer", "Programmatic Signer", None),
     ("Wallets, Infra & Core Baseline", "solana-foundation/solana-keychain", "Solana Keychain", None),
+    ("Core SDKs & Frameworks", "solana-foundation/solana-go", "Solana Go SDK", None),
+    ("Core SDKs & Frameworks", "anza-xyz/kit-plugins", "Kit Plugins", None),
+    ("Core SDKs & Frameworks", "blueshift-gg/quasar", "Quasar Framework", None),
+    ("Core SDKs & Frameworks", "staratlasmeta/star_frame", "Star Frame", None),
+    ("Core SDKs & Frameworks", "solana-foundation/txtx", "txtx", None),
+    ("Core SDKs & Frameworks", "asymmetric-research/crucible", "Crucible Fuzzer", None),
+    ("Core SDKs & Frameworks", "paulmillr/micro-sol-signer", "micro-sol-signer", None),
+    ("Core SDKs & Frameworks", "solana-playground/solana-playground", "Solana Playground", None),
+    ("Core SDKs & Frameworks", "blueshift-gg/solana-falcon512", "Solana Falcon-512", None),
+    ("Core SDKs & Frameworks", "blueshift-gg/vector", "Vector", None),
+    ("Core SDKs & Frameworks", "solana-foundation/mosaic", "Mosaic Token SDK", None),
+    ("Core SDKs & Frameworks", "solana-foundation/token-acl", "Token ACL", None),
+    ("Core SDKs & Frameworks", "solana-foundation/subscriptions", "Subscriptions Program", None),
+    ("Core SDKs & Frameworks", "solana-program/memo", "SPL Memo", None),
+    ("Core SDKs & Frameworks", "solana-program/token-wrap", "SPL Token Wrap", None),
+    ("Core SDKs & Frameworks", "solana-program/token-metadata", "SPL Token Metadata", None),
+    ("Core SDKs & Frameworks", "solana-program/transfer-hook", "SPL Transfer Hook", None),
+    ("Core SDKs & Frameworks", "solana-program/token-group", "SPL Token Group", None),
+    ("Core SDKs & Frameworks", "solana-program/feature-gate", "Feature Gate Program", None),
+    ("Core SDKs & Frameworks", "solana-program/record", "SPL Record", None),
+    ("Core SDKs & Frameworks", "solana-program/ed25519", "Ed25519 Program", None),
+    ("Core SDKs & Frameworks", "solana-program/secp256r1", "Secp256r1 Program", None),
+    ("Core SDKs & Frameworks", "solana-program/ed25519-pokos-program", "Ed25519 Proof of Seed Program", None),
+    ("Core SDKs & Frameworks", "solana-program/account-compression", "Account Compression", None),
+    ("Core SDKs & Frameworks", "solana-program/libraries", "SPL Libraries", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-toolbox", "Metaplex Toolbox", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-core-candy-machine", "Metaplex Core Candy Machine", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-candy-machine", "Metaplex Candy Machine", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/mpl-hybrid", "Metaplex Hybrid (MPL-404)", None),
+    ("Core SDKs & Frameworks", "metaplex-foundation/cli", "Metaplex CLI", None),
+    ("Core SDKs & Frameworks", "samuelvanderwaal/metaboss", "Metaboss", None),
+    ("Core SDKs & Frameworks", "Jac0xb/lighthouse", "Lighthouse", None),
+    ("DEXs & Aggregators", "raydium-io/raydium-amm", "Raydium AMM v4", None),
+    ("DEXs & Aggregators", "MeteoraAg/damm-v2", "Meteora DAMM v2 Program", None),
+    ("DEXs & Aggregators", "MeteoraAg/dynamic-bonding-curve", "Meteora Dynamic Bonding Curve", None),
+    ("DEXs & Aggregators", "MeteoraAg/dynamic-bonding-curve-sdk", "Meteora Bonding Curve SDK", None),
+    ("DEXs & Aggregators", "MeteoraAg/damm-v1-sdk", "Meteora DAMM v1 SDK", None),
+    ("DEXs & Aggregators", "jup-ag/cli", "Jupiter CLI", None),
+    ("DEXs & Aggregators", "jup-ag/plugin", "Jupiter Plugin", None),
+    ("DEXs & Aggregators", "jup-ag/rfq-webhook-toolkit", "Jupiter RFQ Toolkit", None),
+    ("DEXs & Aggregators", "Ellipsis-Labs/plasma", "Plasma AMM", None),
+    ("DEXs & Aggregators", "metaDAOproject/programs", "MetaDAO Programs", None),
+    ("DEXs & Aggregators", "orca-so/tx-sender", "Orca Transaction Sender", None),
+    ("DEXs & Aggregators", "Kamino-Finance/limo-sdk", "Kamino Limit Orders SDK", None),
+    ("Perps, Lending & Staking", "solana-program/single-pool", "SPL Single Pool", None),
+    ("Perps, Lending & Staking", "jup-ag/jupiter-lend", "Jupiter Lend", None),
+    ("Perps, Lending & Staking", "jup-ag/jupusd-program", "JupUSD Program", None),
+    ("Perps, Lending & Staking", "Ellipsis-Labs/rise-public", "Phoenix Rise SDK", None),
+    ("Perps, Lending & Staking", "exponent-finance/exponent-core", "Exponent", None),
+    ("Perps, Lending & Staking", "gmsol-labs/gmx-solana", "GMX Solana", None),
+    ("Perps, Lending & Staking", "Bulk-trade/bulk-client", "Bulk Client", None),
+    ("Perps, Lending & Staking", "Kamino-Finance/klend", "Kamino Lend Program", None),
+    ("Perps, Lending & Staking", "Kamino-Finance/kvault", "Kamino Vaults", None),
+    ("Perps, Lending & Staking", "Kamino-Finance/kfarms", "Kamino Farms", None),
+    ("Perps, Lending & Staking", "Kamino-Finance/farms-sdk", "Kamino Farms SDK", None),
+    ("Perps, Lending & Staking", "0dotxyz/p0-ts-sdk", "Project 0 TS SDK", None),
+    ("Perps, Lending & Staking", "marinade-finance/liquid-staking-program", "Marinade Liquid Staking", None),
+    ("Perps, Lending & Staking", "marinade-finance/validator-bonds", "Marinade Validator Bonds", None),
+    ("Perps, Lending & Staking", "jito-foundation/jito-programs", "Jito Tip Programs", None),
+    ("Perps, Lending & Staking", "jito-foundation/jito-tip-router", "Jito Tip Router", None),
+    ("Perps, Lending & Staking", "igneous-labs/inf-1.5", "Sanctum INF 1.5", None),
+    ("Perps, Lending & Staking", "igneous-labs/sanctum-router-sdk", "Sanctum Router SDK", None),
+    ("Perps, Lending & Staking", "nosana-ci/nosana-programs", "Nosana Programs", None),
+    ("Multisigs, Oracles & Bridges", "Kamino-Finance/scope", "Kamino Scope Oracle", None),
+    ("Multisigs, Oracles & Bridges", "lifinance/sdk", "LI.FI Solana SDK", None),
+    ("Multisigs, Oracles & Bridges", "relayprotocol/relay-kit", "Relay Solana Adapter", None),
+    ("Multisigs, Oracles & Bridges", "allbridge-io/allbridge-core-js-sdk", "Allbridge Core Solana SDK", None),
+    ("Multisigs, Oracles & Bridges", "wormhole-foundation/native-token-transfers", "Wormhole NTT Solana", None),
+    ("Multisigs, Oracles & Bridges", "wormhole-foundation/wormhole", "Wormhole Core Solana", None),
+    ("Multisigs, Oracles & Bridges", "circlefin/solana-gateway-contracts", "Circle Gateway Solana", None),
+    ("Multisigs, Oracles & Bridges", "orao-network/solana-vrf", "ORAO VRF", None),
+    ("Multisigs, Oracles & Bridges", "smartcontractkit/chainlink-data-streams-solana", "Chainlink Data Streams", None),
+    ("Multisigs, Oracles & Bridges", "Mythic-Project/governance-sdk", "Governance SDK", None),
+    ("Multisigs, Oracles & Bridges", "Mythic-Project/governance-ui", "Realms Governance App", None),
+    ("Multisigs, Oracles & Bridges", "Squads-Protocol/public-v4-client", "Squads v4 Public Client", None),
+    ("Wallets, Infra & Core Baseline", "debridge-finance/solana-tx-parser-public", "deBridge Transaction Parser", None),
+    ("Wallets, Infra & Core Baseline", "OneKeyHQ/app-monorepo", "OneKey Wallet Solana", None),
+    ("Wallets, Infra & Core Baseline", "OneKeyHQ/hardware-js-sdk", "OneKey Hardware Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "gemwalletcom/wallet", "Gem Wallet Solana", None),
+    ("Wallets, Infra & Core Baseline", "MetaMask/internal-snaps", "MetaMask Solana Snap", None),
+    ("Wallets, Infra & Core Baseline", "MetaMask/connect-monorepo", "MetaMask Connect Solana", None),
+    ("Wallets, Infra & Core Baseline", "MetaMask/solana-wallet-standard", "MetaMask Solana Wallet Standard", None),
+    ("Wallets, Infra & Core Baseline", "Web3Auth/web3auth-web", "Web3Auth Solana", None),
+    ("Wallets, Infra & Core Baseline", "magiclabs/magic-js", "Magic Solana Extension", None),
+    ("Wallets, Infra & Core Baseline", "LedgerHQ/device-sdk-ts", "Ledger Device SDK Solana", None),
+    ("Wallets, Infra & Core Baseline", "tetherto/wdk-wallet-solana", "Tether WDK Solana", None),
+    ("Wallets, Infra & Core Baseline", "okx/go-wallet-sdk", "OKX Go Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "anagrambuild/swig-ts", "Swig TypeScript SDK", None),
+    ("Wallets, Infra & Core Baseline", "lazor-kit/lazorkit-protocol", "LazorKit Protocol", None),
+    ("Wallets, Infra & Core Baseline", "cubist-labs/CubeSigner-TypeScript-SDK", "CubeSigner Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "WalletConnect/walletconnect-solana-adapter", "WalletConnect Solana Adapter", None),
+    ("Wallets, Infra & Core Baseline", "solana-mobile/seeker-connect", "Seeker Connect", None),
+    ("Wallets, Infra & Core Baseline", "Crossmint/crossmint-sdk", "Crossmint Solana Wallets", None),
+    ("Wallets, Infra & Core Baseline", "privy-io/node-sdk", "Privy Node SDK", None),
+    ("Wallets, Infra & Core Baseline", "BitGo/BitGoWASM", "BitGo Solana WASM", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/connectorkit", "ConnectorKit", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/pay-kit", "Solana Pay Kit", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/payment-channels", "Payment Channels", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/solana-developer-platform", "Solana Developer Platform", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/solana-private-channels", "Solana Private Channels", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-faithful", "Yellowstone Old Faithful", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-fumarole", "Yellowstone Fumarole", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-whirligig-client", "Yellowstone Whirligig Client", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-shield", "Yellowstone Shield", None),
+    ("Wallets, Infra & Core Baseline", "solana-rpc/superbank", "Superbank", None),
+    ("Wallets, Infra & Core Baseline", "solana-rpc/cloudbreak", "Cloudbreak", None),
+    ("Wallets, Infra & Core Baseline", "streamingfast/firehose-solana", "Firehose Solana", None),
+    ("Wallets, Infra & Core Baseline", "streamingfast/substreams-solana", "Substreams Solana", None),
+    ("Wallets, Infra & Core Baseline", "subsquid/squid-sdk", "SQD Solana SDK", None),
+    ("Wallets, Infra & Core Baseline", "helius-labs/helius-rust-sdk", "Helius Rust SDK", None),
+    ("Wallets, Infra & Core Baseline", "helius-labs/photon", "Photon Indexer", None),
+    ("Wallets, Infra & Core Baseline", "helius-labs/atlas-priority-fee-estimator", "Helius Priority Fee Estimator", None),
+    ("Wallets, Infra & Core Baseline", "Blockdaemon/solana-accountsdb-plugin-kafka", "Blockdaemon Kafka Plugin", None),
+    ("Wallets, Infra & Core Baseline", "bloXroute-Labs/solana-trader-quic-client-rust", "bloXroute QUIC Client", None),
+    ("Wallets, Infra & Core Baseline", "bloXroute-Labs/solana-gateway", "bloXroute Solana Gateway", None),
+    ("Wallets, Infra & Core Baseline", "Astralane/iris-rs", "Astralane Iris", None),
+    ("Wallets, Infra & Core Baseline", "lamports-dev/richat", "Richat", None),
+    ("Wallets, Infra & Core Baseline", "OpenZeppelin/openzeppelin-relayer", "OpenZeppelin Relayer Solana", None),
+    ("Wallets, Infra & Core Baseline", "tkhq/solana-parser", "Turnkey Solana Parser", None),
+    ("Wallets, Infra & Core Baseline", "magicblock-labs/delegation-program", "MagicBlock Delegation Program", None),
+    ("Wallets, Infra & Core Baseline", "helium/tuktuk", "Helium Tuktuk", None),
+    ("Wallets, Infra & Core Baseline", "quicknode/sdk", "Quicknode SDK", None),
+    ("Wallets, Infra & Core Baseline", "anza-xyz/tpu-tools", "Anza TPU Tools", None),
+    ("Wallets, Infra & Core Baseline", "SolanaNameService/sns-sdk", "Solana Name Service SDK", None),
+    ("Validators & Runtime", "Overclock-Validator/mithril", "Mithril", None),
+    ("Validators & Runtime", "magicblock-labs/magicblock-validator", "MagicBlock Validator", None),
 ]
 
 # These repos cover many chains. The audit checks out and scores only their Solana code.
@@ -198,6 +324,80 @@ SOLANA_PATHS = {
     "okx/js-wallet-sdk": ["bu-packages/coin-solana"],
     "reown-com/appkit": ["packages/adapters/solana"],
     "x402-foundation/x402": ["typescript/packages/mechanisms/svm"],
+    "OneKeyHQ/app-monorepo": [
+        "packages/core/src/chains/sol",
+        "packages/kit-bg/src/vaults/impls/sol",
+        "packages/kit-bg/src/providers/ProviderApiSolana.ts",
+        "packages/kit-bg/src/services/ServiceWalletConnectPay/wcPaySolanaConsistency.ts",
+        "packages/kit-bg/src/services/ServiceWalletConnectPay/solPayUtils.ts",
+        "packages/core/package.json",
+        "apps/cli/src/signer/impls/sol",
+        "apps/cli/src/core/sol",
+    ],
+    "OneKeyHQ/hardware-js-sdk": ["packages/core/src/api/solana"],
+    "gemwalletcom/wallet": [
+        "core/crates/gem_solana",
+        "core/crates/swapper/src/solana_dex",
+        "core/crates/payment/src/solana_pay",
+    ],
+    "MetaMask/internal-snaps": ["packages/solana-wallet-snap"],
+    "MetaMask/connect-monorepo": ["packages/connect-solana"],
+    "Web3Auth/web3auth-web": [
+        "packages/no-modal/package.json",
+        "packages/no-modal/src/base/wallet/solana.ts",
+        "packages/no-modal/src/connectors/auth-connector/authSolanaWallet.ts",
+        "packages/no-modal/src/connectors/wallet-connect-v2-connector/wcSolanaWallet.ts",
+        "packages/no-modal/src/x402",
+        "packages/no-modal/src/vue/solana",
+        "packages/no-modal/src/react/solana",
+        "packages/no-modal/src/connectors/injected-solana-connector",
+        "packages/no-modal/src/connectors/base-solana-connector",
+        "packages/modal/package.json",
+        "packages/modal/src/vue/solana",
+        "packages/modal/src/react/solana",
+    ],
+    "magiclabs/magic-js": ["packages/@magic-ext/solana"],
+    "LedgerHQ/device-sdk-ts": [
+        "packages/signer/signer-solana",
+        "packages/tools/solana-tools",
+        "packages/signer/context-module/src/modules/solana",
+    ],
+    "okx/go-wallet-sdk": ["coins/solana"],
+    "lifinance/sdk": ["packages/sdk-provider-solana"],
+    "relayprotocol/relay-kit": ["packages/relay-svm-wallet-adapter"],
+    "allbridge-io/allbridge-core-js-sdk": [
+        "package.json",
+        "src/services/bridge/utils.ts",
+        "src/services/lifi-intents/index.ts",
+        "src/services/models/sol",
+        "src/services/bridge/sol",
+        "src/services/utils/sol",
+        "src/utils/sol",
+        "src/services/token/sol",
+        "src/services/liquidity-pool/sol",
+    ],
+    "wormhole-foundation/native-token-transfers": ["solana", "cli/src/solana", "cli/src/commands/solana.ts"],
+    "wormhole-foundation/wormhole": [
+        "solana", "svm", "node/pkg/watchers/solana",
+        "sdk/js/package.json", "sdk/js/src/solana",
+        "clients/js/package.json", "clients/js/src/solana.ts",
+    ],
+    "BitGo/BitGoWASM": ["packages/wasm-solana"],
+    "subsquid/squid-sdk": ["solana"],
+    "WalletConnect/walletconnect-solana-adapter": ["packages/walletconnect-solana"],
+    "OpenZeppelin/openzeppelin-relayer": [
+        "src/domain/relayer/solana",
+        "src/domain/transaction/solana",
+        "src/services/signer/solana",
+        "src/services/provider/solana",
+        "src/models/transaction/solana",
+        "src/models/transaction/request/solana.rs",
+        "src/models/rpc/solana",
+        "src/models/network/solana",
+        "src/constants/solana_transaction.rs",
+        "src/config/config_file/network/solana.rs",
+        "Cargo.toml",
+    ],
 }
 
 SKIP_DIRS = {
@@ -221,6 +421,7 @@ REVIEW_NOTES = {
     "fireblocks/solana-web3-adapter": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
     "coinbase/cdp-sdk": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
     "trezor/trezor-suite": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
+    "OpenZeppelin/openzeppelin-relayer": "The 1,232-byte limit applies to the data of one instruction in an API request, not to the whole transaction.",
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
@@ -261,6 +462,54 @@ REVIEWED_LIMITS = {
         "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
             ("rust/src/programmatic/mod.rs", "VersionedMessage::Legacy(_) | VersionedMessage::V0(_) => PACKET_DATA_SIZE,"),
         }),
+    "solana-foundation/txtx": (
+        "Legacy and v0 transactions get 1,232 bytes and V1 gets its own maximum. The second limit is the one the program loader puts on a write instruction.", {
+            ("addons/svm/core/src/codec/transaction.rs", "_ => solana_packet::PACKET_DATA_SIZE,"),
+            ("addons/svm/core/src/codec/mod.rs", "let loader_room = solana_packet::PACKET_DATA_SIZE.saturating_sub(WRITE_INSTRUCTION_HEADER_LEN);"),
+        }),
+    "solana-foundation/solana-private-channels": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("core/src/rpc/decode.rs", "_ => PACKET_DATA_SIZE,"),
+        }),
+    "solana-foundation/connectorkit": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("packages/connector/src/lib/transaction/transaction-validator.ts", "export const MAX_TRANSACTION_SIZE = 1232;"),
+        }),
+    "solana-foundation/mosaic": ("The number is part of a pattern that recognizes a wallet's error message.", {
+        ("apps/app/src/features/confidential/lib/execute-confidential-plan.ts", r"/unsupported (transaction|message) version|unknown (transaction|message) version|transaction version .* not supported|message version \d+ deserialization is not supported|with version 0 but found version|failed to deserialize|loadedAccountsDataSize|Transaction too large: \d+ bytes \(max 1232/i;"),
+    }),
+    "solana-foundation/pay-kit": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("go/paycore/txv1/policy.go", "PacketDataBytes = 1232"),
+        }),
+    "Jac0xb/lighthouse": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("clients/rust/src/transaction.rs", "pub const MAX_LEGACY_TRANSACTION_SIZE: usize = 1232;"),
+        }),
+    "gmsol-labs/gmx-solana": (
+        "Bundles use the 1,232-byte limit unless V1 is turned on, and then they use the V1 maximum.", {
+            ("crates/solana-utils/src/bundle_builder.rs", "const TRANSACTION_SIZE_LIMIT: usize = PACKET_DATA_SIZE;"),
+        }),
+    "OneKeyHQ/app-monorepo": ("Two of the 1,232-byte limits apply to off-chain messages.", {
+        ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "maxLength = 1232;"),
+        ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "const maxLength = format === 2 ? 65_535 : 1232;"),
+    }),
+    "magicblock-labs/magicblock-validator": (
+        "Only v0 transactions use the 1,232-byte limit, which is correct for that format. V1 uses its own maximum.", {
+            ("committor/src/shared/transaction.rs", "pub(crate) const MAX_TRANSACTION_WIRE_SIZE: usize = PACKET_DATA_SIZE;"),
+            ("core/src/intent/limits.rs", "if actual_size > solana_packet::PACKET_DATA_SIZE {"),
+        }),
+    "Overclock-Validator/mithril": (
+        "The 1,232-byte limits apply to legacy and v0 transactions, to instruction data, and to packets for UDP, gossip and shreds. V1 transactions use their own maximum.", {
+            ("pkg/costmodel/limits.go", "PacketDataSize = 1232"),
+            ("pkg/gossip/contact_info.go", "packetDataSize = 1232"),
+            ("pkg/rpcserver/send_transaction.go", "legacyTransactionSize                   = 1232"),
+            ("pkg/sealevel/system_program.go", "const instructionDeserializationLimit = 1232"),
+            ("pkg/tpu/wire/wire.go", "LegacyPacketDataSize = 1232"),
+            ("pkg/turbine/entries.go", "legacyTransactionWireLimit = 1232"),
+            ("pkg/turbine/shred.go", "packetDataSize = 1232"),
+            ("pkg/txverify/txverify.go", "MaxLegacyTransactionSize    = 1232"),
+        }),
 }
 
 VALIDATOR_RUNTIME_REPOS = {
@@ -276,6 +525,8 @@ VALIDATOR_RUNTIME_REPOS = {
     "paladin-bladesmith/paladin-solana",
     "firedancer-io/agave",
     "anza-xyz/svm",
+    "Overclock-Validator/mithril",
+    "magicblock-labs/magicblock-validator",
 }
 
 VALIDATOR_RUNTIME_NOTES = {
@@ -450,7 +701,7 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
         r"\bfunction\s+getAssociatedTokenAddress\s*\([^,]*,[^,]*,"
         r"\s*allowOwnerOffCurve\s*(?::\s*boolean\s*)?=\s*true\b"
     )
-    # Kit's findAssociatedTokenPda has no curve check, so a local helper around it accepts PDA owners.
+    # These address functions have no curve check on their seeds, so a local helper around them accepts PDA owners.
     pda_helper = re.compile(
         r"\bfunction\s+getAssociatedTokenAddress\s*\([^(){};]*\)\s*"
         r"(?::\s*[\w.<>]+\s*)?\{"
@@ -461,7 +712,7 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
             end = closing_delimiter(code, match.end(), "{", "}")
             body = code[match.end():end]
             if (body.endswith("}") and body.count("{") + 1 == body.count("}")
-                    and re.search(r"\bfindAssociatedTokenPda\s*\(", body)
+                    and re.search(r"\b(?:findAssociatedTokenPda|getProgramDerivedAddress|findProgramAddress(?:Sync)?)\s*\(", body)
                     and not re.search(r"\bisOnCurve\b", body)):
                 return True
         return False
@@ -471,7 +722,9 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
 
     def resolve(rel, spec):
         base = os.path.normpath(os.path.join(os.path.dirname(rel), spec))
-        for candidate in (base, base + ".ts", base + ".js", base + "/index.ts", base + "/index.js"):
+        # ES modules import ./spl.js although the source file is ./spl.ts.
+        source = base.removesuffix(".js")
+        for candidate in (base, source + ".ts", source + ".tsx", source + ".js", base + "/index.ts", base + "/index.js"):
             if candidate in sources:
                 return candidate
         return None
@@ -611,7 +864,8 @@ def kit_config_lines(code):
 
 def off_curve_rejections(text: str, *, masked=False):
     """Require a negative curve test and a rejection in its own branch."""
-    if "IsOnCurve" in text:  # Go
+    # Go pairing libraries name their point checks IsOnCurve too. Those have nothing to do with addresses.
+    if "IsOnCurve" in text and ("PublicKey" in text or not _GO_PAIRING_CURVE.search(text)):  # Go
         code = text if masked else mask_non_code(text)
         yield from (code.count("\n", 0, m.start()) + 1 for m in _GO_OFF_CURVE.finditer(code))
     if "isOnCurve" not in text:
@@ -741,6 +995,7 @@ _GO_OFF_CURVE = re.compile(
     r"\bif\s+!\s*(?![^{}\n]{0,200}(?:[mM]int(?!\w*[aA]uthority)|[tT]oken(?!\w*[oO]wner)))[\w.]{1,200}\.IsOnCurve\s*\([^{}\n]{0,200}\{\s*"
     r"(?:return\s+false\b|return\b[^\n]{0,200}?[eE]rr|panic\s*\()"
 )
+_GO_PAIRING_CURVE = re.compile(r"bls12|bn254", re.I)
 _GO_ED25519 = re.compile(
     r"\bed25519\.(?:Verify|Sign|GenerateKey|NewKeyFromSeed|PublicKey|PrivateKey|SignatureSize)\w*"
     r"|\bsolana\w*\.(?:SignatureLength|Ed25519ProgramID)\b"
@@ -955,6 +1210,19 @@ def js_version_selectors(src_files, full_name, sha):
     return found
 
 
+# Curve checks that a person read and found to test a key that must sign, not the owner of an account.
+# Like the size limits above, an edited line counts again.
+REVIEWED_SIGNER_CHECKS = {
+    "anagrambuild/swig-ts": {
+        ("packages/mcp-server/src/protocol.ts", "if (authority.length !== 32 || !PublicKey.isOnCurve(authority)) {"),
+    },
+    "solana-foundation/pay-kit": {
+        ("go/protocols/mpp/server/session_open.go", "if !keys.authorizedSigner.IsOnCurve() {"),
+    },
+    "blueshift-gg/vector": {("sdk/ts/src/execute.ts", "if (!PublicKey.isOnCurve(pubkey.toBytes())) {")},
+}
+
+
 def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> dict:
     meta = gh_meta(item[1], item[3])
     paths = SOLANA_PATHS.get(item[1])
@@ -965,7 +1233,7 @@ def score_checkout(item: tuple[str, str, str, str | None], repo_dir: Path) -> di
     if note := REVIEW_NOTES.get(item[1]):
         result["review_note"] = note
     if paths:
-        result["scanned_paths"] = [p for p in paths if not p.endswith(".json")]
+        result["scanned_paths"] = [p for p in paths if not p.endswith((".json", ".toml"))]
     return result
 
 
@@ -1171,6 +1439,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
 
         if not is_bn and len(on_curve_rejects) < 5:
             for lno in off_curve_rejections(code, masked=True):
+                if (rel, lines[lno - 1].strip()) in REVIEWED_SIGNER_CHECKS.get(full_name, ()):
+                    continue
                 on_curve_rejects.append(make_evidence(full_name, sha, rel, lno, lines[lno - 1]))
                 if len(on_curve_rejects) == 5:
                     break
@@ -1226,7 +1496,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         and idx_call and idx_call.group().startswith("getAssociatedTokenAddress(")
                         and not chunk[:idx_call.start()].rstrip().endswith(".")
                     )
-                    if local_default or (len(args) >= 3 and re.search(r"\btrue\b|\ballow\w*(?:OffCurve|PDA)\w*", args[2])):
+                    # A keypair can sign, so its address is always on the curve.
+                    if len(args) >= 2 and re.fullmatch(r"(?:\w+\.)*\w*[kK]eypair\.publicKey", args[1].strip()):
+                        pass
+                    elif local_default or (len(args) >= 3 and re.search(r"\btrue\b|\ballow\w*(?:OffCurve|PDA)\w*", args[2])):
                         if len(ata_safe) < 3:
                             ata_safe.append(make_evidence(full_name, sha, rel, lno, line))
                     else:

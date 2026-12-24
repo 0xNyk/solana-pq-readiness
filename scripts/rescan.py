@@ -39,6 +39,7 @@ TAGS = {
     "jito-foundation/firebam": "",
     "kevinheavey/solders": "",
     "solana-foundation/kora": "",
+    "solana-foundation/solana-go": "",
     "solana-foundation/surfpool": "",
 }
 # Tested with the npm library version they lock. verify_pins notices when that lock changes.
@@ -106,7 +107,8 @@ def library_moved(repo, root):
         check=True, capture_output=True, text=True, timeout=300,
     )
     before, after = (library_versions(root, c, library["package"]) for c in (claim["commit"], "HEAD"))
-    tested = tuple(map(int, library["version"].split(".")))
+    # Go names an untagged build after its commit, as in 1.23.1-0.20260904133908-937b5507386a.
+    tested = tuple(map(int, library["version"].split("-")[0].split(".")))
     if added := {v for v in after - before if v > tested}:
         return f"It now uses {library['package']} {'.'.join(map(str, max(added)))}. We tested {library['version']}"
     return None
@@ -163,7 +165,7 @@ def release(row):
         return None
     if crate := CRATES.get(row["repo"]):
         latest = fetch(f"https://crates.io/api/v1/crates/{crate}")["crate"]["max_stable_version"]
-    elif test["package"].startswith("@") or test["package"] in {"gill", "helius-sdk", "jito-ts"}:
+    elif test["package"].startswith("@") or test["package"] in {"gill", "helius-sdk", "jito-ts", "micro-sol-signer"}:
         latest = fetch(f"https://registry.npmjs.org/{test['package'].replace('/', '%2F')}/latest")["version"]
     elif row["repo"] in TAGS:
         latest = latest_tag(row["repo"], TAGS[row["repo"]])

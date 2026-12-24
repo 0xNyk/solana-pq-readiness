@@ -2,6 +2,24 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## 126 more repositories on December 24
+
+The index grows from 120 to 246 repositories. We searched the organizations already in the index, GitHub, the npm registry and the Solana protocols on DefiLlama. A repository qualifies when it meets all of these:
+
+- It is the official source of a Solana program, SDK, wallet, bridge, data service or validator client.
+- Its last commit is from June 2026 or later, and it is not archived.
+- It has TypeScript, JavaScript, Rust, Go or C code that builds, signs, sends or reads transactions, or that runs on chain.
+
+We left out templates, examples, trading bots, copies and interfaces with no transaction code. For repositories that cover many chains, the scan reads only the listed Solana folders. The commit behind each score is in the feed.
+
+**Reading V2.** We searched the code of each new repository for raw transaction decoding and read the matches. In 78 of them the shipped code has none, so they are scored on source checks alone. Three of those keep scripts, outside the shipped code, that decode transactions. For 44 we tested the exact library version that the project locks or declares, not the project’s own code. We tested the parsers of Solana Go, Turnkey, Gem Wallet and micro-sol-signer directly. None of the libraries and parsers behind these 48 projects reads a V2 transaction, so their scores stop at 40.
+
+[Mithril](https://github.com/Overclock-Validator/mithril), a validator client in Go, is now covered. Its packet check lets through legacy, v0 and v1 transactions only.
+
+**Five scanner fixes.** Point checks in Go libraries for BLS12-381 and BN254 no longer count as address checks. A local token account helper that derives the address with `getProgramDerivedAddress` or `findProgramAddressSync` now counts as accepting any owner, also when it is imported as a `.js` file. A token account that belongs to a keypair passes, because a keypair is always on the curve. A curve check on a key that must sign no longer counts as a check on an account owner in three repositories where we read the code. In the Constellation index, storing a compute figure no longer counts as using one. None of these fixes changes a score published before today’s additions. We also read each 1,232-byte limit that the scanner flagged in ten new repositories and cleared the ones that apply only to older formats or to something other than a transaction.
+
+The PQ average stays at 38.4, over the 111 repositories with something to test. The Constellation average falls from 15.8 to 11.5, because most of the new repositories are on-chain programs or tools that send no transactions. No earlier score changed.
+
 ## Go code and the Nozomi clients on December 24
 
 The scanner now reads Go. It recognizes Go calls for compute budgets, sending, retries and Ed25519 signatures. It skips tests, `fakes` folders and generated `.pb.go` files. We rescanned the published commits, so upstream changes play no part in these results. Five indexed repositories contain Go files that count, and check results change in two of them:
