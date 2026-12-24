@@ -1385,12 +1385,30 @@ def has_v2_limit(code, rust=False):
 
 # The default has to belong to the name: no comma, brace or second assignment may stand between them.
 # A value goes on to the next line only around an operator, and `parseInt(x, 10)` may hold a comma.
+_DEFAULT_MARK = r"(?P<op>\?\?|\|\||(?<!:):(?!:)|\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],)"
+_DEFAULT_SIZE = rf"\s{{0,40}}[\"']?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b"
+_SIZE_DEFAULT = re.compile(rf"(?:(?:\?\?|\|\|)=|{_DEFAULT_MARK}){_DEFAULT_SIZE}")
+_SETTING_NAME = re.compile(r"\b(?=\w{0,100}(?i:size|bytes|len|mtu))(?=\w{0,100}(?i:tx|transaction|packet|payload|wire|64|message))[A-Za-z_]\w{3,}")
 _SETTING = re.compile(
-    r"\b([A-Za-z_]\w{3,})\s{0,9}(?::\s{0,9}\w+(?:\s?\|\s?\w+){0,3}\s{0,9})?(?:(?P<assign>\?\?|\|\|)=|(?::?=|:)\s{0,40}"
+    r"([A-Za-z_]\w{3,})\s{0,9}(?::\s{0,9}\w+(?:\s?\|\s?\w+){0,3}\s{0,9})?(?:(?P<assign>\?\?|\|\|)=|(?::?=|:)\s{0,40}"
     r"(?P<value>(?:[^;,{}=\n]|,\s{0,40}1[06]\s{0,40}\)|\n(?:(?<=[(.?|&:]\n)|(?<![(.?|&:]\n)(?=\s{0,80}[.?|&:)]))){0,300}?)"
-    r"(?P<op>\?\?|\|\||(?<!:):(?!:)|\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],))"
-    rf"\s{{0,40}}[\"']?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[\"']?(?![ \t]*[*/+.<-])"
+    rf"{_DEFAULT_MARK}){_DEFAULT_SIZE}[\"']?(?![ \t]*[*/+.<-])"
 )
+
+
+def settings(text):
+    """Matches of _SETTING. It is slow on long lists of fields, so it only runs on names shortly before a default."""
+    defaults = [m.end() for m in _SIZE_DEFAULT.finditer(text)]
+    end = 0
+    for name in _SETTING_NAME.finditer(text) if defaults else ():
+        following = bisect.bisect_right(defaults, name.end())
+        if name.start() < end or following == len(defaults) or defaults[following] - name.end() > 900:
+            continue
+        if m := _SETTING.match(text, name.start()):
+            end = m.end()
+            yield m
+
+
 _ARGUMENT_DEFAULT = re.compile(
     rf"#\[\w+\([^\]]{{0,400}}?\bdefault_value(?:_t)?\s*=\s*\"?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[^\]]{{0,400}}\]\s*"
     r"(?:#\[[^\]]{0,300}\]\s*){0,9}(?:pub(?:\(\w+\))?\s+)?(?P<name>\w+)\s*:"
@@ -1405,7 +1423,7 @@ def setting_defaults(text, code_lines):
     if not re.search(r"\?|\|\||unwrap_or|default_value|[fF]lags?|[eE]nv", text):
         return
     text, breaks = without_comments(_DIGIT_GROUPS.sub("", text))
-    for m in itertools.chain(_SETTING.finditer(text), _ARGUMENT_DEFAULT.finditer(text)):
+    for m in itertools.chain(settings(text), _ARGUMENT_DEFAULT.finditer(text)):
         argument = m.re is _ARGUMENT_DEFAULT
         name = m["name"] if argument else m[1]
         if not names_transaction_size(name) or words_of(name) & _OTHER_SIZE or "payload" in name.lower():
@@ -1621,10 +1639,12 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 or bool(re.search(rf"\b{known}\s*(?::\s*\w+\s*)?=(?!=)", code_of(rel)))
             )
 
+        # A name that its file only defines has no use or alias there.
+        unused = {rel for rel in defined if code_of(rel).count(name) == 1}
         # Another file can use the limit under a name that this repository exports.
         known_as = {name: set(defined)}
         for rel, text in in_family.items():
-            if name in text and not is_other(name, rel):
+            if name in text and rel not in unused and not is_other(name, rel):
                 for other in other_names(name, rel, code_of(rel)):
                     if len(known_as) < 9 or other in known_as:
                         known_as.setdefault(other, set()).add(rel)
@@ -1634,7 +1654,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
             code = None
             names = set()
             for known, sources in known_as.items():
-                if known not in text:
+                if known not in text or known == name and rel in unused:
                     continue
                 code = code_of(rel)
                 # Only an exported name reaches other files. The others stay where they were given.

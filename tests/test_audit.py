@@ -1043,6 +1043,8 @@ fn log() { println!("old 1232-byte cap"); }
             "src/notes.ts": limit + "const maxTxSize = a ? // b\n" * 15000,
             "src/marks.ts": limit + "const maxTxSize = " + "a ? b : " * 50000 + "1",
             "src/blocks.ts": limit + "/**/" * 100000 + "a ?? 1",
+            "src/fields.ts": limit + "abcd: " * 80000 + "a ?? 1",
+            "src/sizes.ts": limit + "txSize: " * 60000 + "a ?? 1",
             "src/open.rs": rust + "#[arg(default_value = " * 20000,
             "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
