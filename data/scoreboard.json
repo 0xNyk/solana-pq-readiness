@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:12:19Z",
+  "generated_at": "2026-12-24T23:20:04Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -16049,9 +16049,9 @@
           "evidence": [
             {
               "file": "signature/src/lib.rs",
-              "line": 319,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/signature/src/lib.rs#L319",
-              "snippet": "impl From<Signature> for [u8; 64] {"
+              "line": 31,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/signature/src/lib.rs#L31",
+              "snippet": "pub const SIGNATURE_BYTES: usize = 64;"
             },
             {
               "file": "address/src/lib.rs",

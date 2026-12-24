@@ -24,7 +24,7 @@ We rescanned the published commits, so upstream code changes play no part. We re
 
 The other eight stay at 40, because the transaction code we tested for each cannot read V2: [Wormhole](https://github.com/wormhole-foundation/wormhole), [Pay](https://github.com/solana-foundation/pay), [Gem Wallet](https://github.com/gemwalletcom/wallet), [Solana SDK](https://github.com/anza-xyz/solana-sdk), [Superbank](https://github.com/solana-rpc/superbank), [MagicBlock Validator](https://github.com/magicblock-labs/magicblock-validator), [GMX-Solana](https://github.com/gmsol-labs/gmx-solana) and [BitGoWASM](https://github.com/BitGo/BitGoWASM). The average stays at 38.3.
 
-Ethereum-style signatures are also 64 bytes long. They do not count when the code around them names Ethereum or its curve. Neither do fields in generated decoders, which do not say which scheme they use. A validator needs 64-byte signatures for older transactions, so that alone costs it half the points and never all of them. The scanner works from patterns and can still miss unusual code.
+Ethereum-style signatures are also 64 bytes long. They do not count when the code around them names Ethereum or its curve and does not mention Ed25519. Neither do fields in generated decoders, which do not say which scheme they use. A validator needs 64-byte signatures for older transactions, so storing them or checking their length costs it only half the points. The scanner works from patterns and can still miss unusual code.
 
 ## Findings checked against their source on December 24
 

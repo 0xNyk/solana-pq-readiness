@@ -1234,7 +1234,7 @@ def has_other_size_use(code):
 
 _OFFCHAIN_LIMIT = re.compile(r"\bconst\s+MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES\s*=\s*1232\s*;")
 _OTHER_CURVE = re.compile(
-    r"secp256|\bp-?256\b|webauthn|recovery_?id|\brecid\b|ecrecover|(?<![a-z])evm|(?-i:Evm|EVM)|ethereum", re.I
+    r"secp256|\bp-?256\b|webauthn|recovery_?id|\brecid\b|ecrecover|(?<![a-z])evm|(?-i:Evm|(?<![A-Z])EVM)|ethereum", re.I
 )
 _OTHER_SCHEME = re.compile(r"(?<![a-z])bls|schnorr", re.I)
 _GENERATED = re.compile(r"auto-?generated|@generated", re.I)
@@ -1250,8 +1250,8 @@ _RUST_SIGNATURE = re.compile(
 # 1,232 bytes take 1,644 characters in base64.
 _BASE64_CAP = re.compile(
     r"\b(?!\w{0,40}legacy)(?=\w{0,40}(?:max|size|limit|len|bytes|chars))"
-    r"\w{0,40}(?:base64|b64|encoded|tx|transaction|packet)\w{0,40}\s*(?::\s*\w+\s*)?=\s*1644\b"
-    r"|\b(?!\w{0,40}legacy)\w{0,40}(?:base64|b64|encoded|tx|transaction)\w{0,40}\.(?:length|len\(\))\s*[<>]=?\s*1644\b",
+    r"\w{0,40}(?:base64|b64|encoded|(?<!c)tx|transaction|packet)\w{0,40}\s*(?::\s*\w+\s*)?=\s*1644\b"
+    r"|\b(?!\w{0,40}legacy)\w{0,40}(?:base64|b64|encoded|(?<!c)tx|transaction)\w{0,40}\.(?:length|len\(\))\s*[<>]=?\s*1644\b",
     re.I,
 )
 _RUST_V1_CONFIG = re.compile(r"\bv1::(?:\{[^{};]*?)?(?<!\w)(?P<config>TransactionConfig)\b")
@@ -2059,15 +2059,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         re.I,
     )
 
+    signer_word = r"(?-i:(?<![A-Za-z0-9])[sS]ign|(?<=[a-z0-9])Sign|(?<![A-Za-z0-9])SIGN)"
     re_crypto_hard = re.compile(
         r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519|\bfd_ed25519_verify\b|\bCX_CURVE_Ed25519\b|\bFD_TXN_SIGNATURE_SZ\b|\bSIGNATURE_LENGTH\s+64\b"
         r"|\b(?:solana_ed25519|curve25519_dalek(?!::edwards::CompressedEdwardsY\b))\b|\bsolana_signature::[^\n;]*\bSIGNATURE_BYTES\b"
         r"|@noble/ed25519|\balgorithms::ed25519\b|\bED25519_SHA_512\b|\b(?:generateKey|importKey|sign|verify)\(\s*['\"]Ed25519\b"
         r"|\bnum_?(?:required_?)?sign\w*(?:\s+as\s+usize)?\s*\*\s*64\b|\b64\s*\*\s*num_?(?:required_?)?sign\w*"
-        r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
+        r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*(?::\s*\w+\s*)?=\s*64\b"
         r"|(?:signature|sig)\w*\.(?:byteLength|length)\s*(?:!==|===|!=|==|<|>)\s*64\b"
-        r"|\b\w{0,40}sign(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count)(?:\s+as\s+\w+)?\s*\*\s*64\b"
-        r"|\b64\s*\*\s*\w{0,40}sign(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count\b)",
+        # `designers` is no list of signers, so the word has to start here.
+        rf"|{signer_word}(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count)(?:\s+as\s+\w+)?\s*\*\s*64\b"
+        rf"|\b64\s*\*\s*\w{{0,40}}{signer_word}(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count\b)",
         re.I,
     )
     re_crypto_abstract = re.compile(
@@ -2237,7 +2239,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             # P-256 and secp256k1 signatures are 64 bytes too. Passkey checks say nothing about Solana signatures.
             if match and "64" in match[0]:
                 nearby = rel + "\n" + "\n".join(lines[max(0, i - 12) : i + 13])
-                if (_OTHER_CURVE.search(nearby) or _OTHER_SCHEME.search(line)) and "ed25519" not in nearby.lower():
+                if (_OTHER_CURVE.search(nearby) or _OTHER_SCHEME.search(code_lines[i])) and "ed25519" not in nearby.lower():
                     match = None
             # Base58 text of a 64-byte signature has 64 to 88 characters. A range check on it is not a byte length.
             if match and "64" in match[0] and re.search(r"length\s*>\s*88\b", "\n".join(code_lines[i : i + 5])):
