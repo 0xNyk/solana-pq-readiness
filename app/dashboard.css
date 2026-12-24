@@ -2058,6 +2058,7 @@ input.sim-num:focus {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 1px 6px;
+  overflow-wrap: anywhere;
 }
 .replay-chart-card figcaption {
   color: var(--muted);

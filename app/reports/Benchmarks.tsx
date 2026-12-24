@@ -591,7 +591,7 @@ export default function Benchmarks() {
         <p className="replay-footnote">
           <strong>Live Edgenet SDK gotchas observed:</strong> (1) Omitting{" "}
           <code>loadedAccountsDataSizeLimit</code> via{" "}
-          <code>TransactionV2.setLoadedAccountsDataSizeLimit(...)</code>{" "}
+          <code>setLoadedAccountsDataSizeLimit(...)</code>{" "}
           triggered <code>MaxLoadedAccountsDataSizeExceeded</code> (0 CU);
           explicitly setting <code>2 * 1024 * 1024</code> resolved it across
           all probes.
