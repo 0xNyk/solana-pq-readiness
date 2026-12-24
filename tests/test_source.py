@@ -135,6 +135,12 @@ function probe() { rpc.request("getBundleStatuses", ids); rpc.confirmTransaction
             with self.assertRaisesRegex(ValueError, "Python"):
                 self.verify(row, "constellation")
 
+    def test_vote_keys_do_not_count_in_either_scan(self):
+        self.write("vote-interface/src/lib.rs", "pub struct RegisterMlDsa44PubkeyArgs;")
+        row = self.pq()
+        self.assertFalse(row["scanner_inputs"]["pqSource"])
+        self.verify(row)
+
     def test_pq_counts_and_citations(self):
         self.write(
             "src/client.ts",

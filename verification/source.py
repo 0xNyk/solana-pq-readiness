@@ -94,6 +94,7 @@ def verify_sources(binary, root, index, row):
     manifests = {}
     digests = {}
     scopes = []
+    sources = []
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as requests:
         _run_extractor([binary, index, root], stdout=output)
         output.seek(0)
@@ -105,6 +106,7 @@ def verify_sources(binary, root, index, row):
                 continue
             if rel not in files:
                 raise ValueError(f"{row['repo']}: unexpected source {rel}")
+            sources.append(rel)
             raw = files.pop(rel).read_bytes()
             digests[rel] = hashlib.sha256(raw).hexdigest()
             text = raw.decode().replace("\r\n", "\n").replace("\r", "\n")
@@ -154,7 +156,10 @@ def verify_sources(binary, root, index, row):
                 raise ValueError(f"{row['repo']}: incomplete PQ extraction")
             derived = {
                 "abstractSigner": any(v[0] for v in summaries),
-                "pqSource": any(v[1][0] for v in summaries),
+                "pqSource": any(
+                    v[1][0] and audit.VOTE_KEY_DIR not in Path(rel).parts
+                    for rel, v in zip(sources, summaries, strict=True)
+                ),
                 "directBudget": min(5, sum(v[1][1][0] for v in summaries)),
                 "optionalBudget": min(5, sum(v[1][1][1] for v in summaries)),
                 "jsManifest": any(Path(p).name == "package.json" for p in manifests),

@@ -600,6 +600,13 @@ fn log() { println!("old 1232-byte cap"); }
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
 
+    def test_vote_keys_are_not_transaction_signers(self):
+        signature = "use solana_ed25519::VerificationKey;"
+        vote = "pub struct RegisterMlDsa44PubkeyArgs;"
+        for path, points in (("vote-interface/src/instruction.rs", 0), ("typed-signature/src/lib.rs", 20)):
+            files = {"signature/src/lib.rs": signature, path: vote}
+            self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], points, path)
+
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):
             with self.subTest(suffix=suffix):

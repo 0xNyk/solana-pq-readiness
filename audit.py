@@ -204,6 +204,8 @@ SKIP_DIRS = {
     "target_test", ".github", "migrations", "idl"
 }
 
+# SIMD-0772 keys in here sign validator votes. They say nothing about signing transactions.
+VOTE_KEY_DIR = "vote-interface"
 CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
@@ -1029,7 +1031,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     else:
                         if len(ata_unsafe) < 5:
                             ata_unsafe.append(make_evidence(full_name, sha, rel, lno, line))
-            if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
+            if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3 and VOTE_KEY_DIR not in Path(rel).parts:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             match = re_crypto_hard.search(code_lines[i])
             if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
