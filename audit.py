@@ -654,6 +654,19 @@ def mask_other_ml_dsa(repo, rel, code):
     return _VOTE_KEY_NAME.sub(blank, code)
 
 
+_V2_SETTER = re.compile(
+    r"(?:\b([\w$]+)|[)\]!?])\s*\.\s*(set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize))\s*\("
+)
+
+
+def web3_v2_config_lines(code):
+    """Lines that set a limit on a web3.js TransactionV2. The legacy compute budget program has methods with the same names."""
+    if not re.search(r"\bTransactionV2\b", code):
+        return set()
+    legacy = {"ComputeBudgetProgram", *re.findall(r"\bComputeBudgetProgram\s+as\s+([\w$]+)", code)}
+    return {code.count("\n", 0, m.start(2)) + 1 for m in _V2_SETTER.finditer(code) if m[1] not in legacy}
+
+
 def mask_rust_test_blocks(code):
     result = []
     end = 0
@@ -956,7 +969,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     )
     re_txv2_cfg = re.compile(
         r"\bTransactionV2\.setConfig\b"
-        r"|(?<!ComputeBudgetProgram)\.set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize)\b"
         r"|\.estimateAndSetResourceLimits\b"
         r"|\b\w*V1TransactionConfig\w*\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
         r"|\bTransactionConfigMask::from\(\s*&?\w+\.config\b"
@@ -975,7 +987,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         offchain_lines = set()
         if is_js:
             if "__typetests__" not in full_path.parts:
-                kit_config = set(kit_config_lines(code))
+                kit_config = {*kit_config_lines(code), *web3_v2_config_lines(code)}
                 if "LEGACY_TRANSACTION_SIZE_LIMIT" in code:
                     folder = Path(rel).parent
                     limit = _JS_VERSION_LIMIT.search(code)

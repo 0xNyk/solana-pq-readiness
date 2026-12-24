@@ -591,10 +591,9 @@ export default function Benchmarks() {
         <p className="replay-footnote">
           <strong>Live Edgenet SDK gotchas observed:</strong> (1) Omitting{" "}
           <code>loadedAccountsDataSizeLimit</code> via{" "}
-          <code>setLoadedAccountsDataSizeLimit(...)</code>{" "}
-          triggered <code>MaxLoadedAccountsDataSizeExceeded</code> (0 CU);
-          explicitly setting <code>2 * 1024 * 1024</code> resolved it across
-          all probes.
+          <code>setLoadedAccountsDataSizeLimit(...)</code> triggered{" "}
+          <code>MaxLoadedAccountsDataSizeExceeded</code> (0 CU); explicitly
+          setting <code>2 * 1024 * 1024</code> resolved it across all probes.
           (2) ML-DSA-44 PDAs are off-curve (<code>isOnCurve=false</code>), so{" "}
           <code>@solana/spl-token</code> ATA derivation throws{" "}
           <code>TokenOwnerOffCurveError</code> unless{" "}

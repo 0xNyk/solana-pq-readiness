@@ -286,16 +286,30 @@ class ScannerRegressionTest(unittest.TestCase):
         prefix = "ComputeBudgetProgram.setComputeUnitLimit(args);\n"
         for body in (
             "tx.setPriorityFeeLamports(1000n);",
+            "tx\n  .setComputeUnitLimit(200000);",
+            "build().setComputeUnitLimit(200000);",
             "tx.setComputeUnitLimit(200000);",
             "tx.setLoadedAccountsDataSizeLimit(2097152);",
             "tx.setHeapSize(256 * 1024);",
             "await tx.estimateAndSetResourceLimits();",
         ):
             with self.subTest(body=body):
-                check = self.score_fixture({"src/fees.ts": prefix + body})[
+                check = self.score_fixture({"src/fees.ts": "const tx = new TransactionV2();\n" + prefix + body})[
                     "checks"
                 ]["txv2_config"]
                 self.assertEqual(check["points"], 20)
+        # The legacy program has the same method names, and so do builders that wrap it.
+        v2 = "const tx = new TransactionV2();\n"
+        for body in (
+            v2 + "ComputeBudgetProgram\n  .setComputeUnitLimit(args);",
+            v2 + "import { ComputeBudgetProgram as Budget } from '@solana/web3.js';\nBudget.setComputeUnitLimit(args);",
+            v2 + "web3.ComputeBudgetProgram.setComputeUnitLimit(args);",
+            "builder.setComputeUnitLimit(5);",
+            "canvas.setHeapSize(5);",
+        ):
+            with self.subTest(body=body):
+                check = self.score_fixture({"src/fees.ts": prefix + body})["checks"]["txv2_config"]
+                self.assertEqual(check["points"], 0)
         legacy = self.score_fixture({"src/fees.ts": prefix})["checks"]["txv2_config"]
         self.assertEqual(legacy["points"], 0)
         self.assertIn("setPriorityFeeLamports", legacy["fix"])

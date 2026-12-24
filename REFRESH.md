@@ -10,6 +10,8 @@ It now ignores the vote key names in every repository. It also skips the Solana 
 
 Surfpool 1.12.0 reads none of the four V2 transactions, like 1.11.0. It accepts transactions up to version 1. Its compute budget check now passes, because the new code reads the V1 transaction config. The score stays at 40. Solana Explorer’s newer commit still reads all four and still handles 12,288 bytes.
 
+The newest experimental web3.js sets V2 limits with methods such as `setComputeUnitLimit`. The legacy compute budget program uses the same names, so the scanner counts them only on another object in a file that uses `TransactionV2`.
+
 The tracked pull requests are refreshed too. SIMD-0772 merged on December 23.
 
 ## Constellation covers all 116 repositories on December 23
