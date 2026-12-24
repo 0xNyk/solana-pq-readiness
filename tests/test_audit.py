@@ -925,6 +925,55 @@ fn log() { println!("old 1232-byte cap"); }
         }
         self.assertEqual(self.score_fixture(module)["checks"]["wire_limit"]["points"], 10)
 
+    def test_default_of_a_size_setting_is_partial(self):
+        for path, source in {
+            "src/a.ts": "const MAX_TX_SIZE = Number(process.env.MAX_TX_SIZE ?? 4096);\nif (n > MAX_TX_SIZE) fail();",
+            "src/b.ts": "const maxTxBytes = parseInt(process.env.LIMIT || '4096', 10);\nif (n > maxTxBytes) fail();",
+            "src/a.rs": "fn f(n: usize) { let max_tx_size = read().unwrap_or(4096); if n > max_tx_size {} }",
+            "src/b.rs": "struct Args {\n    #[arg(long, default_value_t = 4_096)]\n    pub max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
+            "src/c.rs": "struct Args {\n    #[arg(long, default_value = \"4096\")]\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
+            "a.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > maxTxSize }',
+        }.items():
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({path: source})["checks"]["wire_limit"]["points"], 10)
+                raised = source.replace("4096", "8192").replace("4_096", "8_192")
+                self.assertEqual(self.score_fixture({path: raised})["checks"]["wire_limit"]["points"], 20)
+        for source in (
+            "// const MAX_TX_SIZE = env ?? 4096;\nif (n > MAX_TX_SIZE) fail();",
+            "const txPageSize = options.count ?? 4096;\nif (n > txPageSize) fail();",
+            "const depth = options.depth ?? 4096;\nif (n > depth) fail();",
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_a_limit_is_followed_through_imports(self):
+        ts, rs = "export const MAX_TX_SIZE = 4096;", "pub const MAX_TX_SIZE: usize = 4096;"
+        go = "package wire\nconst MaxTxSize = 4096"
+        check = "fn f(n: usize) -> bool { n > %s }"
+        same = [
+            {"src/limits.ts": ts, "src/a.ts": "import * as limits from './limits';\nif (n > limits.MAX_TX_SIZE) fail();"},
+            {"src/limits.ts": ts, "src/a.ts": "import { MAX_TX_SIZE } from '#lib/limits';\nif (n > MAX_TX_SIZE) fail();"},
+            {"src/limits.js": ts, "src/a.js": "const { MAX_TX_SIZE: CAP } = require('./limits');\nif (n > CAP) fail();"},
+            {"src/limits.ts": ts, "src/index.ts": "export { MAX_TX_SIZE as CAP } from './limits';", "src/a.ts": "import { CAP } from './index';\nif (n > CAP) fail();"},
+            {"src/limits.ts": ts, "src/a.ts": "import { MAX_TX_SIZE } from './limits';\nconst CAP = MAX_TX_SIZE;\nif (n > CAP) fail();"},
+            {"src/limits.rs": rs, "src/lib.rs": "use {std::fmt, crate::limits::MAX_TX_SIZE as CAP};\n" + check % "CAP"},
+            {"src/limits.rs": rs, "src/lib.rs": "use crate::{limits as l, other::{self, A}};\n" + check % "l::MAX_TX_SIZE"},
+            {"wire.go": go, "cmd/a/main.go": 'package main\nimport "github.com/x/go-tpu"\nfunc f(n int) bool { return n > wire.MaxTxSize }'},
+            {"wire.go": go, "cmd/a/main.go": 'package main\nimport (\n\twire "github.com/x/wire/v2" // limits\n)\nfunc f(n int) bool { return n > wire.MaxTxSize }'},
+        ]
+        other = [
+            {"src/limits.ts": ts, "src/a.ts": "import * as sdk from '@vendor/sdk';\nif (n > sdk.MAX_TX_SIZE) fail();"},
+            {"src/limits.js": ts, "src/a.js": "const { MAX_TX_SIZE } = require('@vendor/sdk');\nif (n > MAX_TX_SIZE) fail();"},
+            {"src/limits.ts": ts, "src/index.ts": "import { MAX_TX_SIZE as CAP } from './limits';", "src/a.ts": "const CAP = other();\nif (n > CAP) fail();"},
+            {"src/limits.rs": rs, "src/lib.rs": "use {solana_sdk::{packet::MAX_TX_SIZE, B}, std::fmt};\n" + check % "MAX_TX_SIZE"},
+            {"src/limits.rs": rs, "src/lib.rs": "use {solana_sdk::Transaction, std::fmt};\n" + check % "Transaction::MAX_TX_SIZE"},
+            {"wire.go": go, "cmd/a/main.go": 'package main\nimport "github.com/y/sdk/v2" // other\nfunc f(n int) bool { return n > sdk.MaxTxSize }'},
+        ]
+        for points, cases in ((10, same), (20, other)):
+            for files in cases:
+                with self.subTest(files=files):
+                    self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
+
     def test_hostile_source_does_not_stall_the_scan(self):
         limit = "export const MAX_TX_SIZE = 4096;\n"
         rust = "pub const MAX_TX_SIZE: usize = 4096;\n"
@@ -942,6 +991,10 @@ fn log() { println!("old 1232-byte cap"); }
             "src/attributes.rs": rust + "#[test]#[a]" * 40000,
             "src/heads.rs": rust + "#[test] fn a " * 35000,
             "src/blocks.rs": rust + "#[test]\nfn a() {\n" * 20000,
+            "src/trees.rs": rust + "use a::{" * 60000 + "MAX_TX_SIZE",
+            "src/from.ts": limit + "import { MAX_TX_SIZE } from 'x'\n" * 15000,
+            "src/setting.ts": limit + "const maxTxSize = " + "a ?? " * 90000 + "4096;",
+            "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
         }
         for path, source in hostile.items():

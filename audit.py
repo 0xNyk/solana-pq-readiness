@@ -1347,34 +1347,121 @@ def has_v2_limit(code, rust=False):
     )
 
 
-def imports_from_elsewhere(name, rel, text, code, defined):
+_SETTING = re.compile(
+    r"\b([A-Za-z_]\w*)\b[^\n;]{0,160}?(?:\?\?|\|\||\bunwrap_or\s*\(|\b[fF]lags?(?:\(\))?\.\w+\([^\n]{0,80}?,)\s*[\"']?"
+    rf"(?:({_OLD_V1_SIZE})|({_V2_SIZE}))\b[\"']?(?![ \t]*[*/+.<-])"
+)
+_ARGUMENT_DEFAULT = re.compile(
+    rf"\bdefault_value(?:_t)?\s*=\s*\"?(?:({_OLD_V1_SIZE})|({_V2_SIZE}))\b[^\n]{{0,200}}\n(?:[ \t]*(?:#\[|//)[^\n]{{0,300}}\n){{0,9}}"
+    r"[ \t]*(?:pub(?:\(\w+\))?[ \t]+)?(\w+)[ \t]*:"
+)
+
+
+def setting_defaults(text, code_lines):
+    """Transaction size settings whose default is written in the code, as (name, line number, whether it is the V2 size).
+
+    The default is often a string, which the mask blanks, so this reads the original line and checks that the name is code.
+    """
+    if not re.search(r"\?\?|\|\||unwrap_or|default_value|[fF]lags?", text):
+        return
+    lines = text.split("\n")
+    for i, raw in enumerate(lines):
+        if not re.search(r"4_?096|1024|0x[12]000|<< ?1[23]|8_?192", raw) or len(raw) > 1000:
+            continue
+        line = _DIGIT_GROUPS.sub("", raw)
+        # An outer call such as `Number(process.env.X ?? 4096)` puts the variable first, so try each name once.
+        for word in re.finditer(r"\b[A-Za-z_]\w*", line):
+            if names_transaction_size(word[0]) and re.search(rf"\b{word[0]}\b", code_lines[i]) and (m := _SETTING.match(line, word.start())):
+                yield word[0], i + 1, bool(m[3])
+                break
+    for m in _ARGUMENT_DEFAULT.finditer(_DIGIT_GROUPS.sub("", text)):
+        lno = _DIGIT_GROUPS.sub("", text).count("\n", 0, m.start(3)) + 1
+        if names_transaction_size(m[3]) and re.search(rf"\b{m[3]}\b", code_lines[lno - 1]):
+            yield m[3], lno, bool(m[2])
+
+
+@functools.lru_cache(maxsize=256)
+def rust_imports(code):
+    """Each name a file imports, as {local name: (first path segment, original name)}."""
+    found = {}
+    for m in re.finditer(r"\buse\s([^;]{1,2000});", code):
+        bases, path, alias, renaming = [[]], [], None, False
+        for token in [*re.findall(r"\w+|[{},]", m[1]), ","]:
+            if token == "{":
+                bases.append(bases[-1] + path)
+                path = []
+            elif token in ",}":
+                full = bases[-1] + path
+                if path and full[-1] == "self":
+                    full.pop()
+                if path and full:
+                    found[alias or full[-1]] = (full[0], full[-1])
+                path, alias = [], None
+                if token == "}" and len(bases) > 1:
+                    bases.pop()
+            elif token == "as":
+                renaming = True
+            elif renaming:
+                alias, renaming = token, False
+            else:
+                path.append(token)
+    return found
+
+
+@functools.lru_cache(maxsize=256)
+def script_imports(text):
+    """The import and require statements of a file, as (names, package)."""
+    found = []
+    for m in re.finditer(r"\b(?:from|require\s{0,9}\(|import)\s{0,9}['\"]([^'\"\n]{1,300})['\"]", text):
+        before = text[max(0, m.start() - 2000) : m.start()]
+        start = max(before.rfind(word) for word in (("import", "export") if m[0].startswith("from") else ("const ", "let ", "var ")))
+        if start >= 0 and ";" not in before[start:]:
+            found.append((before[start:], m[1]))
+    return found
+
+
+def imports_from_elsewhere(name, rel, text, code, here):
     """Whether this file takes the name from a package, so that a constant of the same name here is another one."""
-    here = {part.replace("-", "_") for path in defined for part in Path(path).with_suffix("").parts}
     if rel.endswith(".rs"):
-        paths = re.findall(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::){{0,6}}{name}\b", code)
+        imports = rust_imports(code)
+        paths = set(re.findall(rf"\b(\w+)::(?:\w+::){{0,6}}{name}\b", code))
         # A capital letter starts a type, which belongs to this workspace unless it is imported from a crate.
-        types = {
-            word: crate for crate, rest in re.findall(r"\buse\s+(\w+)::([^;]{0,300})", code) for word in re.findall(r"[A-Z]\w*", rest)
-        }
-        roots = {types.get(path, path) for path in paths if path[0].islower() or types.get(path)}
-        return bool(roots - here - {"crate", "super", "self"})
+        roots = {imports[path][0] if path in imports else path for path in paths if path in imports or not path[0].isupper()}
+        roots |= {root for root, original in imports.values() if original == name}
+        return bool(roots - here - {"crate", "super", "self", "use"})
+    receivers = set(re.findall(rf"\b(\w+)\.{name}\b", code))
     if rel.endswith(".go"):
-        # `c.MaxTxSize` is a field unless the file imports a package called c.
-        imported = {alias or path.rpartition("/")[2] for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(?:(\w+)[ \t]+)?"([^"\n]+)"', text)}
-        return bool((set(re.findall(rf"\b(\w+)\.{name}\b", code)) & imported) - here)
-    for m in re.finditer(r"\bfrom\s{0,9}['\"]([^'\"\n]+)['\"]", text):
-        names = text[max(0, m.start() - 2000) : m.start()].rpartition("import")[2]
-        if re.search(rf"\b{name}\b", names) and not m[1].startswith((".", "@/", "~/", "src/")):
-            return m[1].rpartition("/")[2].replace("-", "_") not in here
+        # `c.MaxTxSize` is a field unless the file imports a package called c. A version suffix is not a package name.
+        for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(?:(\w+)[ \t]+)?"([^"\n]+)"', text):
+            package = re.sub(r"/v\d+$", "", path).rpartition("/")[2].replace("-", "_")
+            if (alias or package) in receivers and package not in here:
+                return True
+        return False
+    for names, package in script_imports(text):
+        words = set(re.findall(r"\w+", names))
+        if (name in words or words & receivers) and not package.startswith((".", "@/", "~/", "#", "src/")):
+            return package.rpartition("/")[2].replace("-", "_") not in here
     return False
 
 
-def renamed_imports(name, code):
-    """Other names an import gives it. Outside an import, `NAME as u64` is a cast."""
-    if " as " not in code:
-        return []
-    imports = " ".join(re.findall(r"\buse\s[^;]{0,500};|\bimport\s[^;}]{0,1000}\}", code))
-    return re.findall(rf"\b{name}\s+as\s+(\w+)", imports)[:8]
+def other_names(name, rel, code):
+    """Names a file gives the limit: a renamed import or export, or another constant with the same value."""
+    found = set(
+        re.findall(
+            rf"(?m)\b([A-Za-z_]\w*)[ \t]*(?::[ \t]*\w+[ \t]*)?:?=[ \t]*(?:\w+(?:::|\.)){{0,6}}{name}[ \t]*(?:as[ \t]+\w+[ \t]*)?(?:;|$)", code
+        )
+    )
+    # A local variable called `max` can mean anything later in the file.
+    found = {other for other in found if other.isupper() or names_transaction_size(other)}
+    if rel.endswith(".rs"):
+        found |= {local for local, (_, original) in rust_imports(code).items() if original == name}
+    elif " as " in code:
+        # Outside an import, `NAME as number` is a cast.
+        lists = " ".join(re.findall(r"\b(?:import|export)\s[^;}]{0,1000}\}", code))
+        found |= set(re.findall(rf"\b{name}\s+as\s+(\w+)", lists))
+    if "require" in code:
+        found |= set(re.findall(rf"\{{[^{{}}]{{0,300}}\b{name}\s*:\s*(\w+)[^{{}}]{{0,300}}\}}\s*=\s*require\b", code))
+    return set(sorted(found - {name, "default"})[:8])
 
 
 @functools.cache
@@ -1393,6 +1480,20 @@ def _size_uses(names, base64):
 
 def size_uses(names, base64):
     return _size_uses(tuple(sorted(names)), base64)
+
+
+def exported_names(sources, code_of):
+    """Names that these files offer to others."""
+    return {
+        word
+        for rel in sources
+        for part in re.findall(r"\b(?:export|pub(?:\(\w+\))?)\s[^;{}]{0,200}(?:\{[^{}]{0,1000}\})?", code_of(rel))
+        for word in re.findall(r"\w+", part)
+    }
+
+
+def imported_text(rel, text, code):
+    return " ".join(rust_imports(code)) if rel.endswith(".rs") else " ".join(names for names, _ in script_imports(text))
 
 
 def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
@@ -1415,10 +1516,12 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
 
     limits = {}
     inline = None
+    v2_setting = False
     for rel, text in texts.items():
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
         code, rust = code_of(rel), rel.endswith(".rs")
+        family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
         if not inline:
             bare = itertools.chain(
                 (at for at, is_v2 in inline_sizes(code, rust) if not is_v2), (m.start() for m in _V1_TABLE.finditer(code))
@@ -1429,33 +1532,60 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
             name = m[1] or m[2]
             if m[4] or not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
                 continue
-            family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
-            limits.setdefault((name, family), {})[rel] = m
-    if not (limits or inline) or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel), rel.endswith(".rs")) for rel, text in texts.items()):
+            limits.setdefault((name, family), {})[rel] = line_of(rel, m.end())[0], m[3] in {"5464", "5_464"}
+        for name, lno, is_v2 in setting_defaults(text, code.split("\n")):
+            v2_setting |= is_v2
+            if not is_v2 and (rel, lines_of(rel)[1][lno - 1].strip()) not in reviewed:
+                limits.setdefault((name, family), {}).setdefault(rel, (lno, False))
+    if not (limits or inline) or v2_setting or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel), rel.endswith(".rs")) for rel, text in texts.items()):
         return []
     # Real projects have a few such limits. Following thousands would let one file stall the scan.
     for (name, family), defined in itertools.islice(limits.items(), 100):
-        base64 = any(m[3] in {"5464", "5_464"} for m in defined.values())
+        base64 = any(in_base64 for _, in_base64 in defined.values())
+        in_family = {rel: text for rel, text in texts.items() if rel in defined or Path(rel).suffix.lower() in _SOURCE_FAMILIES[family]}
+        here = {part.replace("-", "_") for path in defined for part in Path(path).with_suffix("").parts}
+        here |= {m[1] for path in defined if path.endswith(".go") and (m := re.search(r"(?m)^package\s+(\w+)", code_of(path)))}
+
+        def is_other(known, rel):
+            """Elsewhere the same name can be another constant."""
+            return rel not in defined and (
+                imports_from_elsewhere(known, rel, texts[rel], code_of(rel), here)
+                or bool(re.search(rf"\b{known}\s*(?::\s*\w+\s*)?=(?!=)", code_of(rel)))
+            )
+
+        # Another file can use the limit under a name that this repository exports.
+        known_as = {name: set(defined)}
+        for rel, text in in_family.items():
+            if name in text and not is_other(name, rel):
+                for other in other_names(name, rel, code_of(rel)):
+                    if len(known_as) < 9 or other in known_as:
+                        known_as.setdefault(other, set()).add(rel)
         # The file that defines the limit explains it best, so read that one first.
-        for rel, text in sorted(texts.items(), key=lambda item: item[0] not in defined):
-            if name not in text or (rel not in defined and Path(rel).suffix.lower() not in _SOURCE_FAMILIES[family]):
+        for rel, text in sorted(in_family.items(), key=lambda item: item[0] not in defined):
+            code = None
+            names = set()
+            for known, sources in known_as.items():
+                if known not in text:
+                    continue
+                code = code_of(rel)
+                # Only an exported name reaches other files. The others stay where they were given.
+                if rel in sources or (
+                    not is_other(known, rel)
+                    and (known == name or known in exported_names(sources, code_of) and re.search(rf"\b{known}\b", imported_text(rel, text, code)))
+                ):
+                    names.add(known)
+            if not names:
                 continue
-            code = code_of(rel)
-            # Elsewhere the same name can be another constant.
-            if rel not in defined and (
-                imports_from_elsewhere(name, rel, text, code, defined) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)
-            ):
-                continue
-            for m in size_uses({name, *renamed_imports(name, code)}, base64).finditer(code):
+            for m in size_uses(names, base64).finditer(code):
                 lno, line = line_of(rel, m.end())
                 # "Payload" alone could be the body of any request.
                 if (rel, line.strip()) in reviewed or ("payload" in name.lower() and not re.search(r"tx|transaction", line, re.I)):
                     continue
                 source = rel if rel in defined else max(defined, key=lambda path: len(os.path.commonprefix([path, rel])))
-                at, definition = line_of(source, defined[source].end())
+                at = defined[source][0]
                 return [
                     make_evidence(full_name, sha, rel, lno, line),
-                    make_evidence(full_name, sha, source, at, definition),
+                    make_evidence(full_name, sha, source, at, lines_of(source)[1][at - 1]),
                 ]
     return [inline] if inline else []
 
