@@ -17,7 +17,6 @@ export const links = {
     "https://github.com/anza-xyz/agave/blob/v5.0.0-beta.0/runtime-transaction/src/transaction_limits.rs",
   placeholder: "https://github.com/anza-xyz/agave-block-production/pull/136",
   nonces: simd + "/pull/723",
-  voteKeys: simd + "/pull/772",
 };
 
 // "done" is live or accepted, "partial" is under way, "none" has not started.
@@ -42,7 +41,7 @@ export const protections: {
     target: "February 2027",
     today:
       "Validators vote with elliptic-curve keys. Someone who breaks them could fake proof that a block is final.",
-    next: "Validators also sign finalized blocks with ML-DSA-44. Exchanges can wait for that proof before they release funds.",
+    next: "Validators also sign finalized blocks with ML-DSA-44. Exchanges can choose to wait for that proof. It only helps while stake records can be trusted, so not if Ed25519 breaks while it still controls stake.",
   },
   {
     name: "A running network",
@@ -55,7 +54,7 @@ export const protections: {
     target: "December 2026",
     today:
       "The registry is a demo. It is not audited and has no fixed program address.",
-    next: "Holders register post-quantum keys in advance. Those keys could prove ownership if Ed25519 breaks first.",
+    next: "Holders register post-quantum keys before an attack. If Ed25519 breaks, validators would need an update before they accept those keys.",
   },
 ];
 
@@ -79,7 +78,7 @@ export const upgrades: {
         href: "https://github.com/anza-xyz/agave-block-production/pull/106",
       },
       {
-        text: "Open PR",
+        text: "PR #13199, in progress",
         tone: "partial",
         href: "https://github.com/firedancer-io/firedancer/pull/13199",
       },
@@ -117,7 +116,7 @@ export const upgrades: {
         href: links.signing,
       },
       {
-        text: "Open PR",
+        text: "PR #13202, rough draft",
         tone: "partial",
         href: "https://github.com/firedancer-io/firedancer/pull/13202",
       },
@@ -135,12 +134,12 @@ export const upgrades: {
         href: simd + "/pull/772",
       },
       {
-        text: "Draft PR",
+        text: "PR #17677, draft",
         tone: "partial",
         href: "https://github.com/anza-xyz/agave/pull/17677",
       },
       { text: "None found", tone: "none" },
-      { text: "None found", tone: "none" },
+      { text: "Not running", tone: "none" },
       { text: "Off", tone: "none" },
     ],
   },
@@ -182,7 +181,7 @@ export const past: Milestone[] = [
     title: "Transactions grow to 4 KB",
     note: "The V1 format raised the limit from 1,232 to 4,096 bytes.",
     status: "Shipped",
-    href: simd + "/pull/385",
+    href: firstPlan,
   },
   {
     date: "Oct 2026",
@@ -196,14 +195,14 @@ export const past: Milestone[] = [
     title: "First post-quantum prototype cluster",
     note: "Anza ran Agave with post-quantum signatures.",
     status: "Tested",
-    href: firstPlan,
+    href: announcement,
   },
   {
     date: "Dec 2026",
     title: "Squads approves a multisig transaction on mainnet",
     note: "It used ML-DSA-44 and Falcon-512 keys. We found no public release yet.",
     status: "Tested",
-    href: announcement,
+    href: "https://cryptobriefing.com/squads-post-quantum-multisig-solana-mainnet/",
   },
   {
     date: "Dec 2026",
@@ -268,15 +267,19 @@ export const roles: {
   },
   {
     name: "Wallets and SDKs",
-    text: "Read and sign V2 transactions on Edgenet. Kit and web3.js have experimental releases. Allow at least 8,192 bytes per V2 transaction.",
+    text: "Read and sign V2 transactions on Edgenet. Kit and web3.js have experimental releases. Allow 8,192 bytes per V2 transaction, and plan for 12,288.",
     links: [
+      [
+        "See the releases",
+        "https://github.com/solana-foundation/solana-com/blob/main/apps/media/content/posts/solana-changelog-december-24-2026.mdx",
+      ],
       ["Compare SDKs", "/transactions/#sdk-tests"],
       ["Plan a transaction", "/transactions/#simulator"],
     ],
   },
   {
     name: "Apps and programs",
-    text: "Programs with standard signer checks keep working. Do not reject off-curve signers, because every ML-DSA-44 address is off-curve. V2 has no address lookup tables, so list every account in the transaction. V0, the format that uses them, will be removed separately. No date is set.",
+    text: "Programs with standard signer checks keep working. Do not reject off-curve signers, because every ML-DSA-44 address is off-curve. V2 has no address lookup tables, so list every account in the transaction. A separate proposal, SIMD-0741, would remove V0, the format that uses them. No date is set.",
     links: [
       ["Check your code", "/developers/#raise-your-score"],
       [
@@ -292,7 +295,7 @@ export const roles: {
   },
   {
     name: "Validators",
-    text: "Run Agave 5.0 or Firedancer 27.01 when they ship. SIMD-0772 also requires you to register an ML-DSA-44 key for your vote account before its second feature gate is active.",
+    text: "Run Agave 5.0 or Firedancer 27.01 when they ship. SIMD-0772 also requires you to register an ML-DSA-44 key for your vote account. Without one, the account loses its place in consensus once the second feature gate is active.",
     links: [
       ["Prepare for 8 KB", "/research/#tpu-operator-reqs"],
       ["Compare clients", "/ecosystem/#validator-clients"],
@@ -300,12 +303,13 @@ export const roles: {
   },
   {
     name: "Custody and offline signing",
-    text: "Durable nonces will be removed. Plan a move to an offline signer program, such as Programmatic Signer or Vector. No removal date is set.",
+    text: "Durable nonces will be removed under SIMD-0723. Plan a move to an offline signer program, such as Programmatic Signer or Vector. Removal is expected about six months after a replacement is ready. No date is set.",
     links: [
       [
         "Read the guidance",
         "https://solana.com/upgrades/durable-nonce-deprecation",
       ],
+      ["Read SIMD-0723", links.nonces],
     ],
   },
 ];
