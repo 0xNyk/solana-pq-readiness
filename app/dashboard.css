@@ -3929,8 +3929,10 @@ dialog li a {
   }
 }
 
-.bench-table .one-line {
-  white-space: nowrap;
+@media (min-width: 721px) {
+  .bench-table .one-line {
+    white-space: nowrap;
+  }
 }
 .show-all {
   display: none;
