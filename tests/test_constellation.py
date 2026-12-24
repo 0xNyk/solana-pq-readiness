@@ -131,6 +131,21 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
         )
         self.assertLess(c["fee_efficiency"]["points"], 20)
 
+    def test_go(self):
+        budget = "fees.SetComputeUnitPrice(tx, p)\nfees.SetComputeUnitLimit(tx, res.UnitsConsumed)\n"
+        checks = self.score({"client.go": "package c\nfunc f() {\n" + budget + "}\n"})
+        self.assertEqual(checks["fee_efficiency"]["status"], "PASS")
+        send = (
+            "bh := latest.LastValidBlockHeight\n"
+            "c.SendTransactionWithOpts(ctx, tx, rpc.TransactionOpts{MaxRetries: %s})\n"
+        )
+        for retries, status in (("&n", "PASS"), ("nil", "PARTIAL")):
+            with self.subTest(retries=retries):
+                checks = self.score({"client.go": "package c\nfunc f() {\n" + send % retries + "}\n"})
+                self.assertEqual(checks["expiry_retry"]["status"], status)
+        empty = self.score({"client.go": "package c\n", "client_test.go": "package c\nfunc f() {\n" + budget + "}\n"})
+        self.assertEqual({c["points"] for c in empty.values()}, {0})
+
     def test_ignore_method_declarations(self):
         c = self.score(
             {

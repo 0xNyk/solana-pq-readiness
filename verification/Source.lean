@@ -14,16 +14,16 @@ def skipDir (part : String) : Bool :=
     "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks",
     "__mocks__", "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
-    "target_test", "migrations", "idl"].contains part.toLower
+    "target_test", "migrations", "idl", "fakes"].contains part.toLower
 
 def includeFile (name : String) (bytes : Nat) (con : Bool) : Bool :=
   let n := name.toLower
   bytes ≤ 512000 && !n.startsWith "test_" &&
     !["tests.rs", "test.rs", "mod_test.rs"].contains n &&
-    [".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"].any
+    [".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"].any
       (fun ext => n.endsWith ext && n != ext) &&
     ![".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.",
-      ".config.", "mock", "fixture", "_test.rs", "_tests.rs"].any (n.contains ·) &&
+      ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go"].any (n.contains ·) &&
     !(con && [".generated.ts", "_test.c", "_test.h"].any (name.endsWith ·))
 
 theorem file_size_bound (n : String) (size : Nat) (con : Bool)
@@ -45,6 +45,7 @@ example (read : includeFile "client.ts" 512000 false = true) : 512000 ≤ 512000
 example : skipDir ".git" = true := ignore_hidden ".git" (by simp)
 #guard skipDir "vendor" && skipDir "node_modules" && !skipDir "src"
 #guard includeFile "lib.rs" 400 false && includeFile "main.c" 400 false
+#guard includeFile "client.go" 400 false && !includeFile "client_test.go" 400 false
 #guard !includeFile "test_client.ts" 400 false
 #guard includeFile "api.generated.ts" 400 false && !includeFile "api.generated.ts" 400 true
 

@@ -80,6 +80,8 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "Lightprotocol/light-protocol", "Light Protocol", None),
     ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-grpc", "Yellowstone gRPC", None),
     ("Wallets, Infra & Core Baseline", "rpcpool/preconfs-client", "Triton Preconfs Client", None),
+    ("Wallets, Infra & Core Baseline", "temporalxyz/nozomi-sdk", "Nozomi SDK", None),
+    ("Wallets, Infra & Core Baseline", "temporalxyz/nozomi-quic-client", "Nozomi QUIC Client", None),
     ("Wallets, Infra & Core Baseline", "solana-rpc/shipstern", "Yellowstone Vixen (Shipstern)", None),
     ("Wallets, Infra & Core Baseline", "sevenlabs-hq/carbon", "Carbon Indexer", None),
     ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
@@ -203,13 +205,15 @@ SKIP_DIRS = {
     ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks", "__mocks__",
     "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
-    "target_test", ".github", "migrations", "idl"
+    "target_test", ".github", "migrations", "idl", "fakes"
 }
 
-CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".c", ".h"}
+CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
 REVIEW_NOTES = {
+    "temporalxyz/nozomi-sdk": "The 1,232-byte limit is in the TypeScript batch call. The Go client allows 4,096 bytes, which fits V1 but not V2.",
+    "temporalxyz/nozomi-quic-client": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client still stops at 1,232.",
     "solana-program/zk-elgamal-proof": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
     "anagrambuild/swig-wallet": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
     "fireblocks/solana-web3-adapter": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
@@ -312,7 +316,7 @@ def is_source_file(rel_path: str) -> bool:
     fname = parts[-1].lower()
     if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
         return False
-    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs")):
+    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go")):
         return False
     for p in parts[:-1]:
         pl = p.lower()
@@ -605,6 +609,9 @@ def kit_config_lines(code):
 
 def off_curve_rejections(text: str, *, masked=False):
     """Require a negative curve test and a rejection in its own branch."""
+    if "IsOnCurve" in text:  # Go
+        code = text if masked else mask_non_code(text)
+        yield from (code.count("\n", 0, m.start()) + 1 for m in _GO_OFF_CURVE.finditer(code))
     if "isOnCurve" not in text:
         return
     code = text if masked else mask_non_code(text)
@@ -715,8 +722,59 @@ def plain_budget_calls(code):
     )
 
 
+_GO_BUDGET_CALL = re.compile(r"\b\w+\.(?:New)?S(etComputeUnit(?:Limit|Price))(?:Instruction(?:Builder)?)?\s*\(")
+_GO_RPC_CALL = re.compile(
+    r"\.(S(?:end(?:AndConfirm)?(?:Raw|Encoded)?Transaction|imulateBundle)|Get(?:Inflight)?BundleStatuses|GetSignatureStatuses"
+    r"|IsBlockhashValid|ConfirmTransaction|EstimateComputeUnits?)(?:WithOpts)?\s*\("
+)
+_GO_FIELD = re.compile(r"\.(UnitsConsumed|LastValidBlockHeight)\b")
+_GO_RETRY_OPTION = re.compile(r"\bMaxRetries\s*:\s*(?:&\s*|(nil)\b)?")
+# A check on a mint says nothing about who may own a token account.
+_GO_OFF_CURVE = re.compile(r"\bif\s+!\s*(?!\w*(?i:token|mint))[\w.]+\.IsOnCurve\s*\([^{}\n]*\{\s*(?:return\b[^\n]*\b(?:\w*[eE]rr\w*|false)\b|panic\s*\()")
+_GO_ED25519 = re.compile(
+    r"\bed25519\.(?:Verify|Sign|GenerateKey|NewKeyFromSeed|PublicKey|PrivateKey|SignatureSize)\w*"
+    r"|\bsolana\w*\.SignatureLength\b"
+    r"|(?i:\bsig(?:nature)?s?\w*)[^\n]{0,30}\[64\]byte\b|\blen\(\s*\w*(?i:sig)\w*\s*\)\s*[!=]=\s*64\b"
+)
+_GO_HEADER_CONFIG = re.compile(r"\bTransactionConfig\s*\.\s*With(?:ComputeUnitLimit|PriorityFee)\s*\(")
+_GO_LEGACY_SIZE = re.compile(r"\b(\w*[lL]egacy\w*)\s*(?:\w+\s*)?=\s*1232\b")
+_GO_SIZE_SWITCH = re.compile(r"\b(\w+)\s*:=\s*(\w+)\s+if\s+[^{};\n]*V1[^{};\n]*\{\s*\1\s*=\s*[\w.]*V1\w*\s*\}")
+_GO_SIGNATURE_SIZE = re.compile(r"\b64\b|Signature(?:Length|Size)\b")
+# Go code whose Ed25519 keys sign something other than Solana transactions. We read these files at 5b75fb3f.
+OTHER_ED25519 = {
+    # Reports of Chainlink's Risk Management Network, and the TON deployer key of the development environment.
+    "smartcontractkit/chainlink-ccip": ("commit/merkleroot/rmn/", "pkg/reader/rmn_home_poller.go", "devenv/"),
+}
+
+
+def go_size_switch(code):
+    """The name and offset of a legacy limit that every use replaces for V1 transactions."""
+    limit = _GO_LEGACY_SIZE.search(_DIGIT_GROUPS.sub("", code))
+    switches = [m for m in _GO_SIZE_SWITCH.finditer(code) if limit and m[2] == limit[1]]
+    # The definition and each switch name the limit once. Any other use could be a cap for every version.
+    if switches and len(re.findall(rf"\b{limit[1]}\b", code)) == 1 + len(switches):
+        return limit[1], switches[0].start()
+    return None
+
+
+def go_calls(code):
+    """Write Go calls the way the TypeScript SDK spells them, so that one set of rules covers both.
+
+    Only calls through a package or value count. A definition has no dot before its name. Lines keep their number.
+    """
+    def lower(match):
+        name = match[1][0].lower() + match[1][1:]
+        return "." + name + "(" + "\n" * match[0].count("\n") if match[0].endswith("(") else "." + name
+
+    code = _GO_BUDGET_CALL.sub(lambda m: f"ComputeBudgetProgram.s{m[1]}(" + "\n" * m[0].count("\n"), code)
+    code = _GO_FIELD.sub(lower, _GO_RPC_CALL.sub(lower, code))
+    return _GO_RETRY_OPTION.sub(lambda m: "maxRetries: " + ("null" if m[1] else "") + "\n" * m[0].count("\n"), code)
+
+
 def prepare_code(repo, rel, code):
     """The last step before matching. The Lean scan reads the same result."""
+    if rel.endswith(".go"):
+        code = go_calls(code)
     return plain_budget_calls(mask_other_ml_dsa(repo, rel, code))
 
 
@@ -1045,12 +1103,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         text = full_path.read_text(encoding="utf-8")
         lines = text.split("\n")
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
+        is_go = full_path.suffix.lower() == ".go"
         code = mask_non_code(text)
         if full_path.suffix == ".rs":
             code = mask_rust_test_blocks(code)
         code_lines = prepare_code(full_name, rel, code).split("\n")
         kit_config = set()
         offchain_lines = set()
+        go_selector = None
         if is_js:
             if "__typetests__" not in full_path.parts:
                 kit_config = {*kit_config_lines(code), *web3_v2_config_lines(code)}
@@ -1070,6 +1130,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         branch = re.search(r"(?:\?|\breturn)\s*(V1_TRANSACTION_SIZE_LIMIT)\b", code)
                         lno = code.count("\n", 0, branch.start(1)) + 1
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
+        elif is_go:
+            kit_config = {code.count("\n", 0, m.start()) + 1 for m in _GO_HEADER_CONFIG.finditer(code)}
+            if switch := go_size_switch(code):
+                lno = code.count("\n", 0, switch[1]) + 1
+                go_selector = f"{rel}:{switch[0]}"
+                selectors[go_selector] = (make_evidence(full_name, sha, rel, lno, lines[lno - 1]), False)
         elif full_path.suffix == ".rs":
             offchain_lines = offchain_function_lines(code)
             kit_config = {code.count("\n", 0, m.start("config")) + 1 for m in _RUST_V1_CONFIG.finditer(code)}
@@ -1119,6 +1185,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             fallback = ("js", Path(rel).parent)
                     elif is_js and (name := _JS_CONST_1232.search(wire_line)):
                         fallback = ("selector", name[1])
+                    elif go_selector and _GO_LEGACY_SIZE.search(wire_line):
+                        fallback = ("selector", go_selector)
                     wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
             if len(wire_txv2_support) < 3 and re_wire_txv2.search(wire_line):
                 wire_txv2_support.append(make_evidence(full_name, sha, rel, lno, line))
@@ -1146,6 +1214,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             match = re_crypto_hard.search(code_lines[i])
+            if not match and is_go and not rel.startswith(OTHER_ED25519.get(full_name.lower(), ())):
+                match = _GO_ED25519.search(code_lines[i])
             if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
                 # Keep quoted module imports and WebCrypto algorithm arguments.
                 for literal in re_crypto_hard.finditer(line):
@@ -1164,7 +1234,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if match:
                 # Scoring must not depend on the first few displayed examples,
                 # unrelated numbers in a line, or snippet truncation.
-                if fixed_signature is None and re.search(r"\b64\b|nacl", match[0], re.I):
+                if fixed_signature is None and (
+                    re.search(r"\b64\b|nacl", match[0], re.I) or (is_go and _GO_SIGNATURE_SIZE.search(match[0]))
+                ):
                     fixed_signature = make_evidence(full_name, sha, rel, lno, line)
                 elif len(crypto_hard_ed25519) < 3:
                     crypto_hard_ed25519.append(make_evidence(full_name, sha, rel, lno, line))

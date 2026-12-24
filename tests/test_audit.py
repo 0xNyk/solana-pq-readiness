@@ -829,3 +829,68 @@ const PACKET_DATA_SIZE = 1232;
         after = self.score_fixture({"src/sign.ts": source + "if (sig.length !== 64) throw Error();\n"})
         self.assertEqual(before["checks"]["crypto_assumptions"]["status"], "PARTIAL")
         self.assertEqual(after["checks"]["crypto_assumptions"]["status"], "FAIL")
+
+    def test_go_size_limits_and_test_files(self):
+        def wire(files):
+            return self.score_fixture(files)["checks"]["wire_limit"]["status"]
+
+        self.assertEqual(wire({"client.go": "package c\nconst MaxTxSize = 1232\n"}), "FAIL")
+        self.assertEqual(wire({"client.go": "package c\n// MaxTxSize = 1232\n"}), "PASS")
+        self.assertEqual(wire({"a.go": "package c\n", "a_test.go": "package c\nconst MaxTxSize = 1232\n"}), "PASS")
+        self.assertEqual(wire({"a.go": "package c\n", "fakes/a.go": "package c\nconst MaxTxSize = 1232\n"}), "PASS")
+
+        switch = (
+            "package c\nconst (\n  maxTxSizeLegacy = 1232\n  maxTxSizeV1 = solana.MaxTransactionSizeV1\n)\n"
+            "func check(tx Tx) {\n  limit := maxTxSizeLegacy\n  if isV1Tx(&tx) {\n    limit = maxTxSizeV1\n  }\n}\n"
+        )
+        # The switch knows V1 only, so it earns half. Another use, or a cap elsewhere, still refuses larger transactions.
+        self.assertEqual(wire({"size.go": switch}), "PARTIAL")
+        self.assertEqual(wire({"size.go": switch + "func f() bool { return n > maxTxSizeLegacy }\n"}), "FAIL")
+        row = self.score_fixture({"size.go": switch, "writer.go": "package c\nconst MaxSolanaTxSize = 1232\n"})
+        self.assertEqual([e["file"] for e in row["checks"]["wire_limit"]["evidence"]], ["writer.go"])
+        self.assertEqual(row["checks"]["wire_limit"]["status"], "FAIL")
+
+    def test_go_signatures(self):
+        def crypto(line, repo="example/repo", rel="sign.go"):
+            source = "package c\nfunc f() {\n" + line + "\n}\n"
+            return self.score_fixture({rel: source}, full_name=repo)["checks"]["crypto_assumptions"]["status"]
+
+        for line in (
+            "ok := ed25519.Verify(key, msg, sig)", "var sig [64]byte", "var out [solana.SignatureLength]byte",
+            "if len(sig) != 64 { return }",
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(crypto(line), "FAIL")
+        for line in ("var digest [64]byte", 'log("ed25519.Verify(")', "// ed25519.Verify(key, msg, sig)", "n := design(x, 32)"):
+            with self.subTest(line=line):
+                self.assertEqual(crypto(line), "PASS")
+        # Chainlink's risk network signs its own reports. The same call elsewhere in the repository still counts.
+        ccip, call = "smartcontractkit/chainlink-ccip", "ok := ed25519.Verify(key, msg, sig)"
+        self.assertEqual(crypto(call, ccip, "commit/merkleroot/rmn/crypto.go"), "PASS")
+        self.assertEqual(crypto(call, ccip, "chains/solana/sign.go"), "FAIL")
+
+    def test_go_fees_and_owners(self):
+        def status(key, body):
+            return self.score_fixture({"a.go": "package c\nfunc f() error {\n" + body + "\n}\n"})["checks"][key]["status"]
+
+        for call in (
+            "fees.SetComputeUnitPrice(tx, price)", "computebudget.NewSetComputeUnitLimitInstruction(units).Build()",
+            "computebudget.NewSetComputeUnitPriceInstructionBuilder()",
+        ):
+            with self.subTest(call=call):
+                self.assertEqual(status("txv2_config", call), "FAIL")
+        self.assertEqual(status("txv2_config", "utils.SetEstimateComputeUnitLimit(true)"), "PASS")
+        header = "cfg := tx.Message.TransactionConfig.\n  WithComputeUnitLimit(limit)\nfees.SetComputeUnitPrice(tx, price)"
+        self.assertEqual(status("txv2_config", header), "PASS")
+
+        reject = "if !%s.IsOnCurve() {\n  return errors.New(message)\n}\nreturn nil"
+        self.assertEqual(status("off_curve", reject % "owner"), "FAIL")
+        self.assertEqual(status("off_curve", reject % "tokenAddr"), "PASS")
+        self.assertEqual(status("off_curve", "if !owner.IsOnCurve() {\n  derive(owner)\n}\nreturn nil"), "PASS")
+
+    def test_go_names_keep_their_line_numbers(self):
+        code = "a\nfees.SetComputeUnitPrice\n  (tx)\nrpc.SendTransactionWithOpts(ctx, tx, rpc.TransactionOpts{MaxRetries:\n &n})\n"
+        self.assertEqual(audit.go_calls(code).count("\n"), code.count("\n"))
+        self.assertIn(".sendTransaction(", audit.go_calls(code))
+        definition = "func (c *Client) SendTransaction(ctx Context) {}"
+        self.assertEqual(audit.go_calls(definition), definition)

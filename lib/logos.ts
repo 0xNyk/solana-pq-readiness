@@ -8,6 +8,8 @@ export const logos: Record<string, string> = {
   "solana-foundation/solana-web3.js": "solana-foundation",
   "rpcpool/yellowstone-grpc": "rpcpool",
   "rpcpool/preconfs-client": "rpcpool",
+  "temporalxyz/nozomi-sdk": "temporal",
+  "temporalxyz/nozomi-quic-client": "temporal",
   "solana-rpc/shipstern": "rpcpool",
   "anza-xyz/pinocchio": "anza",
   "anza-xyz/wallet-adapter": "anza",

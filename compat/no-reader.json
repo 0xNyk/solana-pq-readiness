@@ -52,6 +52,8 @@
  "solana-program/zk-elgamal-proof": "eac70cf565329e608b3d4b94458417434c0bfef7",
  "solendprotocol/solana-program-library": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
  "Squads-Protocol/v4": "8c41b259aea113d2160f2581498262e32c440dba",
+ "temporalxyz/nozomi-quic-client": "a3a8c37ec461705446f88394654089f498b75045",
+ "temporalxyz/nozomi-sdk": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2",
  "tensor-foundation/marketplace": "8be7f2c3d60c18871e0913b5f837408eeb69047d",
  "wormhole-foundation/wormhole-sdk-ts": "74fd69af7ced3d6a43770ee60a3e60c6c078117a"
 }
