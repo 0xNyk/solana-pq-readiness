@@ -149,8 +149,7 @@ export default function BeyondSignatures() {
         SIMD-0759 adds post-quantum signatures, and only to transactions.
         SIMD-0296 names Winternitz signatures as one use for larger
         transactions. Quantumglow, planned for the end of 2027, aims to replace
-        the validator signatures. See{" "}
-        <a href="#pq-roadmap">the migration roadmap</a>.
+        the validator signatures. See <a href="/roadmap/">the roadmap</a>.
       </p>
       <p className="replay-footnote">
         ML-DSA itself rests on lattice problems. In November 2026 Anthropic

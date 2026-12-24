@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export function GET() {
   return shareCard(reportPages["/research/"].title, auditLabel, [
     ["Receipts", "Dated test records"],
-    ["Roadmap", "Migration targets"],
+    ["Fees", "Modeled costs"],
     ["Benchmarks", "Signature costs"],
   ]);
 }
