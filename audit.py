@@ -626,11 +626,11 @@ OTHER_ML_DSA = {
     "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
 }
 # The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
-_VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface/")
+_VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface(?:-\d[^/]*)?/")
 _ML_DSA_NAME = re.compile(r"\b\w*(?:ml_?dsa|fips204|post_?quantum)\w*", re.I)
 # SIMD-0772 names, in the spellings of Rust, web3.js and generated Kit clients.
 _VOTE_KEY_NAME = re.compile(
-    r"\b\w*(?:register_?ml_?dsa_?44_?pubkey|ml_?dsa_?44_?pubkey_?(?:address|registration)|ml_?dsa_?44_?pop(?![a-z]))\w*", re.I
+    r"\b\w*(?:register_?ml_?dsa_?44_?pubkey|ml_?dsa_?44_?pubkey_?(?:address|registration)|ml_?dsa_?44_?pop(?-i:(?![a-z])))\w*", re.I
 )
 # A transaction signer needs these sizes too, so they are vote names only next to an import of that crate.
 _VOTE_KEY_SIZE = re.compile(r"\bML_DSA_44_(?:PUBLIC_KEY|SIGNATURE)_SIZE\b")
