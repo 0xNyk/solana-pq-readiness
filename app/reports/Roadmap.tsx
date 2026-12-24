@@ -144,7 +144,8 @@ export default function Roadmap() {
           <a href={links.betaLimits}>refuses V2 and stops V1 at 4,096 bytes</a>.
           Edgenet runs a separate development build. The Firedancer draft for V2
           does not verify ML-DSA-44 signatures yet. “None found” means that we
-          found no public pull request.
+          found no public pull request. “Not listed” means that Edgenet’s
+          published build list does not mention it.
         </p>
         <details className={styles.gates}>
           <summary>Feature gates on each cluster</summary>

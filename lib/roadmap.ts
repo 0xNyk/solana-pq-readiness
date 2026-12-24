@@ -139,7 +139,7 @@ export const upgrades: {
         href: "https://github.com/anza-xyz/agave/pull/17677",
       },
       { text: "None found", tone: "none" },
-      { text: "Not running", tone: "none" },
+      { text: "Not listed", tone: "none" },
       { text: "Off", tone: "none" },
     ],
   },

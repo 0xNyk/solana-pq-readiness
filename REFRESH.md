@@ -2,6 +2,16 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Findings checked against their source on December 24
+
+For each account, size and signature finding we read the first one or two source lines it cites. For fees and SDK calls we read the saved snippets. Five repositories had a finding that was wrong or badly explained. We corrected them and rescanned the published commits, so upstream code changes play no part. No overall score changes. Three source scores do, all in repositories capped at 40:
+
+- [Gem Wallet](https://github.com/gemwalletcom/wallet) moves from 49 to 56 of 70. Its 1,232-byte limit applies only to legacy and v0 transactions. V1 has its own limit, which stops at 4,096 bytes, so the size check goes from fail to partial.
+- [Ledger’s device SDK](https://github.com/LedgerHQ/device-sdk-ts) moves from 42 to 49 of 70 for the same reason.
+- [Crossmint’s SDK](https://github.com/Crossmint/crossmint-sdk) moves from 70 to 56 of 70. Its ML-DSA code handles the keys of device signers. The scanner had counted it as support for post-quantum transaction signatures.
+
+Two others keep their points and get better evidence. [Yellowstone Jet](https://github.com/rpcpool/yellowstone-jet) was said to have a 1,232-byte limit, but the constant is set to 4,096. In [marinade’s validator-bonds](https://github.com/marinade-finance/validator-bonds) the report cited `toBuffer('le')`, which belongs to a big number library. The scanner now skips `toBuffer` calls with a quoted argument and cites the web3.js calls in that repository instead.
+
 ## A formal 12 KiB proposal and the first Agave 5.0 beta on December 24
 
 [SIMD-0791](https://github.com/solana-foundation/solana-improvement-documents/pull/791) proposes a limit of 12,288 bytes for V1 and V2 transactions, the size that our 12 KiB model already uses. An Anza engineer opened it on December 23. It is still open, so the site calls it a proposal. With one ML-DSA-44 signer it leaves 8,554 bytes for the message, compared with 4,458 at 8 KiB.

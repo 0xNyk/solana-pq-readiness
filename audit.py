@@ -428,7 +428,7 @@ REVIEW_NOTES = {
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
-    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
+    "rpcpool/yellowstone-jet": "Jet decodes each transaction with solana-transaction 4.3, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
     "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
     "solana-foundation/solana-keychain": "Experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends are opt-in and unaudited. Default backends still sign with Ed25519.",
@@ -493,6 +493,21 @@ REVIEWED_LIMITS = {
         "Bundles use the 1,232-byte limit unless V1 is turned on, and then they use the V1 maximum.", {
             ("crates/solana-utils/src/bundle_builder.rs", "const TRANSACTION_SIZE_LIMIT: usize = PACKET_DATA_SIZE;"),
         }),
+    "gemwalletcom/wallet": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("core/crates/gem_solana/src/types/mod.rs", "pub const MAX_TRANSACTION_SIZE: usize = 1232;"),
+        }),
+    "LedgerHQ/device-sdk-ts": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts", "const PACKET_DATA_SIZE = 1232;"),
+            ("packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts", "if (transactionSize > PACKET_DATA_SIZE) {"),
+        }),
+    "rpcpool/yellowstone-jet": (
+        "The checks use a PACKET_DATA_SIZE that the project sets to 4,096 bytes.", {
+            ("apps/jet/src/solana.rs", "if wire_output.len() > PACKET_DATA_SIZE {"),
+            ("apps/jet/src/transaction_handler.rs", "if wire_transaction.len() > PACKET_DATA_SIZE {"),
+            ("crates/tpu-client/src/core.rs", "if tx.wire.len() > PACKET_DATA_SIZE && !self.config.unsafe_allow_arbitrary_txn_size {"),
+        }),
     "OneKeyHQ/app-monorepo": ("Two of the 1,232-byte limits apply to off-chain messages.", {
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "maxLength = 1232;"),
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "const maxLength = format === 2 ? 65_535 : 1232;"),
@@ -513,6 +528,11 @@ REVIEWED_LIMITS = {
             ("pkg/turbine/shred.go", "packetDataSize = 1232"),
             ("pkg/txverify/txverify.go", "MaxLegacyTransactionSize    = 1232"),
         }),
+}
+
+# The reviewed lines use a constant that another file sets. They count again when its value changes.
+REVIEWED_DEFINITIONS = {
+    "rpcpool/yellowstone-jet": ("crates/tpu-client/src/core.rs", "pub const PACKET_DATA_SIZE: usize = 4096;"),
 }
 
 VALIDATOR_RUNTIME_REPOS = {
@@ -886,10 +906,13 @@ def audit_literal_is_code(line, start, masked):
     )
 
 
-def has_legacy_sdk_call(code_lines, i):
+def has_legacy_sdk_call(code_lines, i, line=""):
     for call in _V1_CALL.finditer(code_lines[i]):
         if call[0].startswith("PublicKey"):
             return True
+        # Masking turns a quoted argument into a space. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
+        if call[0].endswith(" )") and re.search(r"\.\s*toBuffer\s*\(\s*['\"`]", line):
+            continue
         # Inspect the receiver of this call only. The same expression can
         # serialize a big number or an image as well as a public key.
         prefix = "\n".join([*code_lines[max(0, i - 6):i], code_lines[i][:call.start()]])
@@ -967,6 +990,11 @@ _RUST_TEST_BLOCK = re.compile(
 # ML-DSA code that signs something other than transactions. We read each file at the commit named here.
 OTHER_ML_DSA = {
     "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
+    "crossmint/crossmint-sdk": (  # Keys of device signers, 849a215a
+        "packages/wallets/src/testing/device-signer-sandbox.ts",
+        "packages/wallets/src/utils/device-signers/IframeDeviceSignerKeyStorage.ts",
+        "packages/wallets/src/utils/device-signers/device-keys.ts",
+    ),
 }
 # The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
 _VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface(?:-\d[^/]*)?/")
@@ -1886,6 +1914,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = []
     selectors = js_version_selectors(src_files, full_name, sha)
     reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
+    if definition := REVIEWED_DEFINITIONS.get(full_name):
+        rel, line = definition
+        if not any(r == rel and line in map(str.strip, p.read_text(encoding="utf-8").split("\n")) for r, p in src_files):
+            reviewed_limits = set()
     newer_cap = newer_size_cap(src_files, full_name, sha, reviewed_limits)
     reviewed_seen = False
 
@@ -2175,7 +2207,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 if len(cb_direct) < 5:
                     cb_direct.append(make_evidence(full_name, sha, rel, lno, line))
 
-            if is_js and len(v1_breaking_calls) < 5 and has_legacy_sdk_call(code_lines, i):
+            if is_js and len(v1_breaking_calls) < 5 and has_legacy_sdk_call(code_lines, i, line):
                 v1_breaking_calls.append(make_evidence(full_name, sha, rel, lno, line))
 
     if fixed_signature:
