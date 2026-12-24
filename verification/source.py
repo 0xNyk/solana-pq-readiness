@@ -117,6 +117,8 @@ def verify_sources(binary, root, index, row):
                 code = constellation.TOKEN.sub(constellation.mask_token, text)
             if rust:
                 code = audit.mask_rust_test_blocks(code)
+            if not con:
+                code = audit.mask_other_ml_dsa(row["repo"], rel, code)
             requests.write(
                 (json.dumps([rust, code], ensure_ascii=False) + "\n").encode()
             )
@@ -160,7 +162,9 @@ def verify_sources(binary, root, index, row):
                 "jsManifest": any(Path(p).name == "package.json" for p in manifests),
                 "legacySdk": any(v[0] for v in manifests.values()),
                 "modernSdk": any(v[1][0] for v in manifests.values()),
-                "pqDependency": any(v[1][1] for v in manifests.values()),
+                "pqDependency": any(
+                    v[1][1] and not audit.signs_other_data(row["repo"], rel) for rel, v in manifests.items()
+                ),
             }
             for key, actual in derived.items():
                 if inputs[key] != actual:

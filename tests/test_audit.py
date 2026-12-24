@@ -286,16 +286,30 @@ class ScannerRegressionTest(unittest.TestCase):
         prefix = "ComputeBudgetProgram.setComputeUnitLimit(args);\n"
         for body in (
             "tx.setPriorityFeeLamports(1000n);",
+            "tx\n  .setComputeUnitLimit(200000);",
+            "build().setComputeUnitLimit(200000);",
             "tx.setComputeUnitLimit(200000);",
             "tx.setLoadedAccountsDataSizeLimit(2097152);",
             "tx.setHeapSize(256 * 1024);",
             "await tx.estimateAndSetResourceLimits();",
         ):
             with self.subTest(body=body):
-                check = self.score_fixture({"src/fees.ts": prefix + body})[
+                check = self.score_fixture({"src/fees.ts": "const tx = new TransactionV2();\n" + prefix + body})[
                     "checks"
                 ]["txv2_config"]
                 self.assertEqual(check["points"], 20)
+        # The legacy program has the same method names, and so do builders that wrap it.
+        v2 = "const tx = new TransactionV2();\n"
+        for body in (
+            v2 + "ComputeBudgetProgram\n  .setComputeUnitLimit(args);",
+            v2 + "import { ComputeBudgetProgram as Budget } from '@solana/web3.js';\nBudget.setComputeUnitLimit(args);",
+            v2 + "web3.ComputeBudgetProgram.setComputeUnitLimit(args);",
+            "builder.setComputeUnitLimit(5);",
+            "canvas.setHeapSize(5);",
+        ):
+            with self.subTest(body=body):
+                check = self.score_fixture({"src/fees.ts": prefix + body})["checks"]["txv2_config"]
+                self.assertEqual(check["points"], 0)
         legacy = self.score_fixture({"src/fees.ts": prefix})["checks"]["txv2_config"]
         self.assertEqual(legacy["points"], 0)
         self.assertIn("setPriorityFeeLamports", legacy["fix"])
@@ -617,6 +631,41 @@ fn log() { println!("old 1232-byte cap"); }
         for path in ("src/__fixtures__/b.ts", "src/__stories__/b.ts", "src/b.stories.tsx"):
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
+
+    def test_only_transaction_signing_counts_as_ml_dsa_support(self):
+        signature = "use solana_ed25519::VerificationKey;"
+        signer = "pub fn sign_transaction(key: &MlDsa44Keypair) {}"
+        sdk, other = "anza-xyz/solana-sdk", "example/repo"
+        for repo, path, code, points in (
+            # The vote key names of SIMD-0772 never count, in any spelling.
+            *((other, path, code, 0) for path, code in (
+                ("src/a.rs", "pub struct RegisterMlDsa44PubkeyArgs;"),
+                ("src/a.rs", "VoteInstruction::UnregisterMlDsa44Pubkey => {}"),
+                ("src/a.rs", "register_ml_dsa_44_pubkey(ML_DSA_44_POP_CONTEXT); verify_ml_dsa_44_pop(&args);"),
+                ("src/a.rs", "derive_ml_dsa_44_pubkey_address(vote);"),
+                ("src/a.ts", "getRegisterMlDsa44PubkeyInstruction({});"),
+                ("src/a.ts", "VoteProgram.registerMlDsa44Pubkey(params); createUnregisterMlDsa44PubkeyInstruction();"),
+                ("src/a.ts", "generateMlDsa44PopMessage(vote); verifyMlDsa44PopSignature(); mlDsa44Pop();"),
+                ("solana-vote-interface-5.0.0/src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;"),
+                ("src/a.rs", "use solana_vote_interface::state::ML_DSA_44_SIGNATURE_SIZE;"),
+                ("programs/vote-interface/src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;"),
+            )),
+            # Other ML-DSA names do.
+            (other, "src/a.rs", signer, 20),
+            (other, "src/a.rs", f"fn a() {{ register_ml_dsa_44_pubkey(); }} {signer}", 20),
+            (other, "src/a.rs", f"use solana_vote_interface::state::VoteState; {signer}", 20),
+            (other, "src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;", 20),
+            (other, "src/a.rs", "fn check(key: &MlDsa44Pubkey) {}", 20),
+            (other, "src/a.ts", "const mlDsa44Population = 1;", 20),
+            (sdk, "vote-interface/Cargo.toml", '[dependencies]\nfips204 = "1"', 0),
+            (sdk, "typed-signature/src/a.rs", signer, 20),
+            (sdk, "typed-signature/Cargo.toml", '[dependencies]\nfips204 = "1"', 20),
+            ("tkhq/sdk", "packages/api-key-stamper/src/a.ts", "ml_dsa44.sign(body, key);", 0),
+            ("tkhq/sdk", "packages/solana/src/a.ts", "ml_dsa44.sign(message, key);", 20),
+        ):
+            with self.subTest(repo=repo, path=path, code=code):
+                row = self.score_fixture({"signature/src/lib.rs": signature, path: code}, full_name=repo)
+                self.assertEqual(row["checks"]["crypto_assumptions"]["points"], points)
 
     def test_typescript_wire_limit_ignores_inline_comments(self):
         for suffix in ("", " // 1232", " /* 1232 */"):

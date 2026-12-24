@@ -621,6 +621,52 @@ _RUST_TEST_BLOCK = re.compile(
 )
 
 
+# ML-DSA code that signs something other than transactions. We read each file at the commit named here.
+OTHER_ML_DSA = {
+    "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
+}
+# The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
+_VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface(?:-\d[^/]*)?/")
+_ML_DSA_NAME = re.compile(r"\b\w*(?:ml_?dsa|fips204|post_?quantum)\w*", re.I)
+# SIMD-0772 names, in the spellings of Rust, web3.js and generated Kit clients.
+_VOTE_KEY_NAME = re.compile(
+    r"\b\w*(?:register_?ml_?dsa_?44_?pubkey|ml_?dsa_?44_?pubkey_?(?:address|registration)|ml_?dsa_?44_?pop(?-i:(?![a-z])))\w*", re.I
+)
+# A transaction signer needs these sizes too, so they are vote names only next to an import of that crate.
+_VOTE_KEY_SIZE = re.compile(r"\bML_DSA_44_(?:PUBLIC_KEY|SIGNATURE)_SIZE\b")
+_VOTE_IMPORT = re.compile(r"\bsolana_vote_interface\b")
+
+
+def signs_other_data(repo, rel):
+    """Whether we read this file and found that its ML-DSA code does not sign transactions."""
+    return bool(_VOTE_CRATE.search(rel)) or rel.startswith(OTHER_ML_DSA.get(repo.lower(), ()))
+
+
+def mask_other_ml_dsa(repo, rel, code):
+    """Blank ML-DSA names that say nothing about signing transactions."""
+    def blank(match):
+        return "_" * len(match[0])
+
+    if signs_other_data(repo, rel):
+        return _ML_DSA_NAME.sub(blank, code)
+    if _VOTE_IMPORT.search(code):
+        code = _VOTE_KEY_SIZE.sub(blank, code)
+    return _VOTE_KEY_NAME.sub(blank, code)
+
+
+_V2_SETTER = re.compile(
+    r"(?:\b([\w$]+)|[)\]!?])\s*\.\s*(set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize))\s*\("
+)
+
+
+def web3_v2_config_lines(code):
+    """Lines that set a limit on a web3.js TransactionV2. The legacy compute budget program has methods with the same names."""
+    if not re.search(r"\bTransactionV2\b", code):
+        return set()
+    legacy = {"ComputeBudgetProgram", *re.findall(r"\bComputeBudgetProgram\s+as\s+([\w$]+)", code)}
+    return {code.count("\n", 0, m.start(2)) + 1 for m in _V2_SETTER.finditer(code) if m[1] not in legacy}
+
+
 def mask_rust_test_blocks(code):
     result = []
     end = 0
@@ -856,7 +902,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                                         if "@solana/web3.js" in l:
                                             manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
                                             break
-                        if any(name in dn.lower() for name in ("mldsa", "ml-dsa", "fips204")):
+                        if any(name in dn.lower() for name in ("mldsa", "ml-dsa", "fips204")) and not signs_other_data(full_name, rel):
                             has_mldsa_dep = True
                 except (OSError, ValueError, AttributeError) as error:
                     raise ValueError(f"Cannot read manifest {rel}") from error
@@ -871,7 +917,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             if "solana-" in l or "[package]" in l or "[workspace]" in l:
                                 cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
                                 break
-                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", re.sub(r"#.*", "", raw), re.I):
+                    if re.search(r"(ml[-_]?dsa|fips204|pqcrypto|pq[-_]?tx)", re.sub(r"#.*", "", raw), re.I) and not signs_other_data(full_name, rel):
                         has_mldsa_dep = True
                 except OSError as error:
                     raise ValueError(f"Cannot read manifest {rel}") from error
@@ -923,7 +969,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     )
     re_txv2_cfg = re.compile(
         r"\bTransactionV2\.setConfig\b"
-        r"|(?<!ComputeBudgetProgram)\.set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize)\b"
         r"|\.estimateAndSetResourceLimits\b"
         r"|\b\w*V1TransactionConfig\w*\b|\bset_priority_fee_config\b|\bConfigMask\b|\bTransactionConfig\b[^\n]{0,30}(?:priority|compute)|\bcompute_unit_price\b[^\n]{0,30}\bv2\b"
         r"|\bTransactionConfigMask::from\(\s*&?\w+\.config\b"
@@ -937,12 +982,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         code = mask_non_code(text)
         if full_path.suffix == ".rs":
             code = mask_rust_test_blocks(code)
-        code_lines = code.split("\n")
+        code_lines = mask_other_ml_dsa(full_name, rel, code).split("\n")
         kit_config = set()
         offchain_lines = set()
         if is_js:
             if "__typetests__" not in full_path.parts:
-                kit_config = set(kit_config_lines(code))
+                kit_config = {*kit_config_lines(code), *web3_v2_config_lines(code)}
                 if "LEGACY_TRANSACTION_SIZE_LIMIT" in code:
                     folder = Path(rel).parent
                     limit = _JS_VERSION_LIMIT.search(code)

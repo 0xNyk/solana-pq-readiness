@@ -3,7 +3,7 @@ name = "pq-compat-surfpool"
 version = "0.0.0"
 edition = "2021"
 [dependencies]
-surfpool-core = "=1.11.0"
+surfpool-core = "=1.12.0"
 solana-transaction = { version = "=4.3.0", features = ["serde", "wincode"] }
 solana-transaction-status = { version = "=4.3.2", features = ["agave-unstable-api"] }
 wincode = "0.6"

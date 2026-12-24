@@ -12,7 +12,7 @@
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 97 | 2.6% | 16.4% |
 | Legacy wire cap review (1,232 B) | 15 | 17 | 84 | 12.9% | 27.6% |
 | Ed25519 vs PQ Crypto Coupling | 19 | 28 | 69 | 16.4% | 40.5% |
-| ComputeBudget vs TxV2 Header Config | 29 | 5 | 82 | 25.0% | 29.3% |
+| ComputeBudget vs TxV2 Header Config | 28 | 5 | 83 | 24.1% | 28.4% |
 | Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 60 | 36 | 17.2% | 69.0% |
 
 ## V2 parser results
@@ -21,7 +21,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 
 2 passed, 0 partial, 41 failed and 73 without a comparable test.
 
-- Solana Explorer (Solana Explorer parsers b60cf5c0) passed 4/4 fixtures.
+- Solana Explorer (Solana Explorer parsers 0af6482b) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
 - x402 Solana Payments (@x402/svm 2.35.0) passed 0/4 fixtures.
 - Solana Web3.js (@solana/web3.js 3.2.1) passed 0/4 fixtures.
@@ -32,7 +32,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Jito-Solana Validator (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Anza Kit (@solana/kit) (@solana/kit 8.7.0) passed 0/4 fixtures.
 - Carbon Indexer (solana-transaction (wincode) 5.1.0) passed 0/4 fixtures.
-- Surfpool (surfpool-core 1.11.0) passed 0/4 fixtures.
+- Surfpool (surfpool-core 1.12.0) passed 0/4 fixtures.
 - Solders Python SDK (solders 0.29.0) passed 0/4 fixtures.
 - Gill SDK (gill 0.14.0) passed 0/4 fixtures.
 - Helius SDK (helius-sdk 5.0.0) passed 0/4 fixtures.
@@ -129,7 +129,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`eebc6088`) | Core SDKs & Frameworks | 708 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
 | LiteSVM | `LiteSVM/litesvm` (`b91f6bdd`) | Core SDKs & Frameworks | 653 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
-| Surfpool | `solana-foundation/surfpool` (`ab0d7375`) | Core SDKs & Frameworks | 631 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | PARTIAL | FAIL | PASS |
+| Surfpool | `solana-foundation/surfpool` (`da7dbcd8`) | Core SDKs & Frameworks | 630 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |

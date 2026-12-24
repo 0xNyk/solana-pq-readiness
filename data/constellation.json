@@ -8898,7 +8898,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-program/pq-key-registry/pull/76",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
         "result_sha": "9f0e9424c978c62d094cfb3651a665edec123911",
@@ -8934,7 +8934,7 @@
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/solana-foundation/pay/pull/594",
-      "days_open": 1,
+      "days_open": 3,
       "impact_reason": "Base differs from the scan"
     },
     {
@@ -8961,11 +8961,11 @@
         "reviewed": true,
         "first_response_at": "2026-12-21T18:25:46Z",
         "last_response_at": "2026-12-21T19:37:20Z",
-        "days_since_response": 1
+        "days_since_response": 3
       },
       "updated_at": "2026-12-22",
       "url": "https://github.com/Bonasa-Tech/manifest/pull/820",
-      "days_open": 1,
+      "days_open": 3,
       "impact_reason": "Base differs from the scan"
     },
     {
@@ -8996,7 +8996,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/openbook-dex/openbook-v2/pull/300",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "f3e17421e675b083b584867594bf3cf4f675d156",
         "result_sha": "25384f6f771736a2b1948428af022ef98b6d6c04",
@@ -9032,7 +9032,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Lightprotocol/light-protocol/pull/2402",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
         "result_sha": "2119adc6e1762c380db6540d2697e1c4c3ed4b56",
@@ -9068,7 +9068,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Squads-Protocol/v4/pull/214",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
         "result_sha": "1ea9089dbe826920d341cfbf83d095d6de97c84f",
@@ -9104,7 +9104,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-sdk-V2/pull/248",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
         "result_sha": "b1e3efed41e81038709d57ffd66e7ddfa61f84a3",
@@ -9140,7 +9140,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Kamino-Finance/kliquidity-sdk/pull/93",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
         "result_sha": "ca1641368b5eb36d2b970a93b9f86fbf6c0fffaf",
@@ -9176,7 +9176,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/blockworks-foundation/mango-v4/pull/1022",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
         "result_sha": "20403f54e44ca20950634dcdaf6bd469a6220b17",
@@ -9212,7 +9212,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solayer-labs/solayer-cli/pull/18",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
         "result_sha": "8b1bd8a5b2ed4ebb1b62981ee3232e9aef5827b3",
@@ -9248,7 +9248,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Kamino-Finance/klend-sdk/pull/18",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
         "result_sha": "3f3255a63e667c5d496eaa6a0301a3afcdc55d6f",
@@ -9284,7 +9284,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/magicblock-labs/ephemeral-rollups-sdk/pull/377",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
         "result_sha": "435ba31f55169835d524b25782edc837eb710958",
@@ -9320,7 +9320,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/mrgnlabs/mrgn-ts/pull/1143",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
         "result_sha": "b51be914d77caa4377ea3a9742ed1f1478bbaf2f",
@@ -9356,7 +9356,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/wormhole-foundation/wormhole-sdk-ts/pull/1061",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
         "result_sha": "2db8f8cebbcb648ef6d550d9ce974c4cd3e6b525",
@@ -9392,7 +9392,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/orca-so/whirlpools/pull/1455",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
         "result_sha": "f962312dacb6a34fb429c6cb46c858cc8a733416",
@@ -9411,7 +9411,7 @@
       "base_branch": "master",
       "base_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
       "head_sha": "e3d7a3bb59df0f4330dd2aafdd0dee5588278cf3",
-      "merge_sha": "5ab1b0bf48b362522878d6e7bca759fbcfa18b1d",
+      "merge_sha": "4a07ac016d0aa5c9b62476671c536b864fa0cf63",
       "scope": "Compute budgets",
       "created_at": "2026-12-21T18:54:46Z",
       "maintainers": {
@@ -9428,7 +9428,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-clmm/pull/207",
-      "days_open": 1
+      "days_open": 3
     },
     {
       "repo": "raydium-io/raydium-cp-swap",
@@ -9441,7 +9441,7 @@
       "base_branch": "master",
       "base_sha": "3d69122790e97cd6aff24e8ba95940793773f58c",
       "head_sha": "8318f5d6c5b74f29bdbfd3eb7e5253c39d701ab2",
-      "merge_sha": "66b51d71d23cf177b794f32e872096eb67b68681",
+      "merge_sha": "cf254d82419deea0b68d0bc2cbca3c3737b38233",
       "scope": "Expiry & retries",
       "created_at": "2026-12-21T19:03:10Z",
       "maintainers": {
@@ -9458,7 +9458,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-cp-swap/pull/89",
-      "days_open": 1
+      "days_open": 3
     },
     {
       "repo": "solana-program/token-2022",
@@ -9488,7 +9488,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solana-program/token-2022/pull/1713",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "23050008d15d60009e59f751df398b20ee801fa8",
         "result_sha": "0c92c9cade8b108a49a36b68283f64e4366f06ce",
@@ -9524,7 +9524,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solendprotocol/solana-program-library/pull/227",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
         "result_sha": "2165dd38023cc9acd965cdace918a7336622dd70",
@@ -9560,7 +9560,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/Squads-Protocol/v4/pull/215",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "8c41b259aea113d2160f2581498262e32c440dba",
         "result_sha": "3fdd73e84d9127b42acabe42ee44a13ee4425f16",
@@ -9596,7 +9596,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/solendprotocol/solana-program-library/pull/228",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
         "result_sha": "190c5bc5fb97fae912ff1d76772edf79efd32770",
@@ -9615,7 +9615,7 @@
       "base_branch": "master",
       "base_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
       "head_sha": "938a31c5e39bef239b64a6eba8da091f95ae3b6c",
-      "merge_sha": "d4df543caaeea43a6c6bc0e537235a98616e009f",
+      "merge_sha": "d4f92f76ceb9f6449febf7721bb8d740eacc9760",
       "scope": "Expiry & retries",
       "created_at": "2026-12-21T22:11:04Z",
       "maintainers": {
@@ -9632,7 +9632,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/raydium-io/raydium-clmm/pull/208",
-      "days_open": 1
+      "days_open": 3
     },
     {
       "repo": "anza-xyz/wallet-standard",
@@ -9662,7 +9662,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/wallet-standard/pull/106",
-      "days_open": 1,
+      "days_open": 3,
       "impact": {
         "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
         "result_sha": "3527e2a4bddf981e5f127634ca56e63e19e10857",
@@ -9838,5 +9838,5 @@
       }
     }
   ],
-  "open_prs_updated_at": "Dec 22, 2026"
+  "open_prs_updated_at": "Dec 24, 2026"
 }

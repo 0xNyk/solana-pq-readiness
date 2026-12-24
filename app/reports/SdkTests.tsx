@@ -224,18 +224,18 @@ export default function SdkTests() {
           Each test runs the code a project uses to decode raw transaction
           bytes. For services that need a full deployment, such as ShredStream,
           Chainlink and Carbon, we make the same decode call with the library
-          version they lock. Where the code takes its bytes from a server or a wallet, a
-          local stand-in supplied them. Some functions decode without returning
-          the transaction, so they show “read only” and could not earn a pass.
-          Solana Pay decoded the controls and then stopped at a signature check
-          that rejects the key this release gives it. BitGo’s function refuses
-          v0, so legacy is its only control. Surfpool refused V2
-          on size before decoding it. Validators use the exact parser version in
-          their lockfile. apfitzge/agave is the Edgenet reference branch, which
-          patches that parser to read V2. Validators, Explorer and Keystone only
-          read. For Explorer we joined the decoded parts again and compared the
-          bytes. Keystone signs messages, so it received them without
-          signatures.
+          version they lock. Where the code takes its bytes from a server or a
+          wallet, a local stand-in supplied them. Some functions decode without
+          returning the transaction, so they show “read only” and could not earn
+          a pass. Solana Pay decoded the controls and then stopped at a
+          signature check that rejects the key this release gives it. BitGo’s
+          function refuses v0, so legacy is its only control. Surfpool refused
+          V2 on size before decoding it. Validators use the exact parser version
+          in their lockfile. apfitzge/agave is the Edgenet reference branch,
+          which patches that parser to read V2. Validators, Explorer and
+          Keystone only read. For Explorer we joined the decoded parts again and
+          compared the bytes. Keystone signs messages, so it received them
+          without signatures.
         </p>
       </div>
       <p className="replay-footnote">
