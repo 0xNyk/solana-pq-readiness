@@ -118,7 +118,7 @@ def verify_sources(binary, root, index, row):
             if rust:
                 code = audit.mask_rust_test_blocks(code)
             if not con:
-                code = audit.mask_other_ml_dsa(row["repo"], rel, code)
+                code = audit.prepare_code(row["repo"], rel, code)
             requests.write(
                 (json.dumps([rust, code], ensure_ascii=False) + "\n").encode()
             )

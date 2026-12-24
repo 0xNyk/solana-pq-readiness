@@ -346,6 +346,58 @@ export default function Community() {
             </div>
           </article>
 
+          <article id="solana-txv2" className="cp-card">
+            <div className="cp-card-top">
+              <span className="cp-badge cp-badge-unscored">Unscored</span>
+              <span className="cp-badge cp-badge-meta">Codec · TypeScript</span>
+            </div>
+            <h3 className="cp-card-title">
+              <a
+                href="https://github.com/0xNyk/solana-txv2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                solana-txv2
+              </a>
+            </h3>
+            <div className="cp-repo-slug">0xNyk/solana-txv2</div>
+            <p className="cp-card-desc">
+              Reads and writes V2 transactions with ML-DSA-44 signers. One file
+              with no dependencies, by the author of SolPQ.
+            </p>
+            <div className="cp-metrics" aria-label="Recorded codec results">
+              <span className="cp-metric-chip">600,084 transactions</span>
+              <span className="cp-metric-chip">0 differences</span>
+            </div>
+            <div className="cp-boundary">
+              <span className="cp-boundary-label">Verification boundary</span>
+              <p>
+                Recorded Dec 24, 2026 at 22fbabf. On random and damaged
+                transactions it gave the same answer as the two Rust parsers
+                that Agave’s V2 pull request uses, with the network’s limits
+                added. It does not verify signatures and has not been audited.
+              </p>
+            </div>
+            <div className="cp-links">
+              <a
+                className="cp-link-pill"
+                href="https://github.com/0xNyk/solana-txv2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Repository
+              </a>
+              <a
+                className="cp-link-pill"
+                href="https://github.com/0xNyk/solana-txv2#how-it-is-tested"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                How it is tested
+              </a>
+            </div>
+          </article>
+
           <article id="starkraft" className="cp-card">
             <div className="cp-card-top">
               <span className="cp-badge cp-badge-unscored">Unscored</span>

@@ -304,6 +304,9 @@ class ScannerRegressionTest(unittest.TestCase):
             v2 + "ComputeBudgetProgram\n  .setComputeUnitLimit(args);",
             v2 + "import { ComputeBudgetProgram as Budget } from '@solana/web3.js';\nBudget.setComputeUnitLimit(args);",
             v2 + "web3.ComputeBudgetProgram.setComputeUnitLimit(args);",
+            v2 + "const { ComputeBudgetProgram: Budget } = require('web3');\nBudget.setComputeUnitLimit(args);",
+            v2 + "const Budget = web3.ComputeBudgetProgram;\nBudget.setLoadedAccountsDataSizeLimit(args);",
+            v2 + "ComputeBudgetProgram?.setComputeUnitLimit(args);",
             "builder.setComputeUnitLimit(5);",
             "canvas.setHeapSize(5);",
         ):
@@ -631,6 +634,31 @@ fn log() { println!("old 1232-byte cap"); }
         for path in ("src/__fixtures__/b.ts", "src/__stories__/b.ts", "src/b.stories.tsx"):
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
+
+    def test_wrapped_and_renamed_budget_calls_are_legacy(self):
+        for path, code, line in (
+            ("src/a.ts", "ComputeBudgetProgram\n  .setComputeUnitLimit(x);", 1),
+            ("src/a.ts", "tx.add(\n  web3.ComputeBudgetProgram.\n  setComputeUnitPrice(x));", 2),
+            ("src/a.ts", "import { ComputeBudgetProgram as CB } from 'web3';\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const CB = web3.ComputeBudgetProgram;\nCB\n  .setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const CB: typeof ComputeBudgetProgram = ComputeBudgetProgram\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const { Keypair, ComputeBudgetProgram: CB } = require('web3');\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "tx.add((web3.ComputeBudgetProgram).setComputeUnitLimit(x));", 1),
+            ("src/a.rs", "use budget::ComputeBudgetInstruction as Budget;\nfn a() { Budget::set_compute_unit_limit(1); }", 2),
+        ):
+            with self.subTest(code=code):
+                check = self.score_fixture({path: code})["checks"]["txv2_config"]
+                self.assertEqual((check["status"], [e["line"] for e in check["evidence"]]), ("FAIL", [line]))
+        for code in (
+            "import { ComputeBudgetProgram as CB } from 'web3';\nother.CB.setComputeUnitLimit(x);",
+            "const CB = ComputeBudgetProgram.programId;\nCB.setComputeUnitLimit(x);",
+            "const CB = ComputeBudgetProgram\n  .programId;\nCB.setComputeUnitLimit(x);",
+            "const CB = v1 ? web3.ComputeBudgetProgram : builder;\nbuilder.setComputeUnitLimit(x);",
+            "mock({ ComputeBudgetProgram: actual });\nactual.setComputeUnitLimit(x);",
+            "ComputeBudgetProgram\n  .programId;",
+        ):
+            with self.subTest(code=code):
+                self.assertEqual(self.score_fixture({"src/a.ts": code})["checks"]["txv2_config"]["points"], 20)
 
     def test_only_transaction_signing_counts_as_ml_dsa_support(self):
         signature = "use solana_ed25519::VerificationKey;"
