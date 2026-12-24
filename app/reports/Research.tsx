@@ -504,8 +504,8 @@ export default function Research() {
         <div className="replay-head">
           <div>
             <div className="sim-eyebrow">
-              Solana Foundation · Checked Dec 24, 2026 · SIMD-0742 · SIMD-0772 ·
-              SIMD-0791
+              Solana Foundation · Checked Dec 24, 2026 · SIMD-0742 · SIMD-0759 ·
+              SIMD-0772 · SIMD-0791
             </div>
             <h2 id="pq-roadmap-heading">What is planned for February 2027?</h2>
             <p className="sim-sub">
@@ -631,10 +631,10 @@ export default function Research() {
                 >
                   v5.0.0-beta.0
                 </a>
-                , still refuses V2 and stops at 4,096 B. Edgenet runs a separate
-                development build. Self-custody users will move funds in their
-                wallet. Exchanges and custodians are expected to migrate
-                balances for their users.
+                , still refuses V2 and stops V1 at 4,096 B. Edgenet runs a
+                separate development build. Self-custody users will move funds
+                in their wallet. Exchanges and custodians are expected to
+                migrate balances for their users.
               </li>
             </ul>
           </div>
