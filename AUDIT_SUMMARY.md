@@ -1,6 +1,6 @@
 # Solana Post-Quantum Readiness Audit Summary
 
-- **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
+- **Audit Date:** Dec 24, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 116
 - **Average Score:** 38.5 / 100 over 62 repositories with something to test
 - **Readiness:** BROAD (2), MODERATE (0), LIMITED (56), MINIMAL (4), SOURCE CHECKS ONLY (54)

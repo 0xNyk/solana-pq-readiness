@@ -6,7 +6,7 @@ export type Step = { key: string; gain: number; title: string; detail: string };
 /** Preview builds that read every V2 fixture. tests/path.spec.ts compares them with the snapshot. */
 export const previews: Record<string, string> = {
   "@solana/kit": "8.7.0-experimental-20261222145545",
-  "@solana/web3.js": "4.0.0-experimental-20261218223435",
+  "@solana/web3.js": "4.0.0-experimental-20261223183733",
 };
 const preview = (name: string) =>
   previews[name]

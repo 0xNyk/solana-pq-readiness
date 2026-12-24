@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T14:39:31Z",
-  "audit_date": "Dec 23, 2026",
+  "generated_at": "2026-12-24T00:07:30Z",
+  "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 116,
   "avg_score": 38.5,
@@ -163,7 +163,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -187,7 +187,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T14:38+00:00",
+          "tested_at": "2026-12-24T00:07+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 2,
@@ -322,7 +322,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -3207,7 +3207,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "cli/src/instructions/add_liquidity.rs",
@@ -3313,7 +3313,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "p0-cli/src/utils.rs",
@@ -3532,7 +3532,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "src/client/tx/priorityFee.ts",
@@ -3846,7 +3846,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "clients/js/src/generated/programs/computeBudget.ts",
@@ -4056,7 +4056,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "cli/src/main.rs",
@@ -4169,7 +4169,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "client/src/main.rs",
@@ -4396,7 +4396,7 @@
           "status": "PARTIAL",
           "points": 10,
           "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
-          "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+          "fix": "Emit TxV2 header resource limits with setPriorityFeeLamports, setComputeUnitLimit, or estimateAndSetResourceLimits instead of ComputeBudgetProgram.",
           "evidence": [
             {
               "file": "lib/client/src/client.rs",
@@ -4515,7 +4515,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "token-lending/cli/src/main.rs",
@@ -4629,7 +4629,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "src/utils/tokenUtils.ts",
@@ -4755,7 +4755,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "crankers/src/vault_handler.rs",
@@ -5088,7 +5088,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -5122,7 +5122,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5241,7 +5241,7 @@
         "uses": "Its TypeScript client is built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5363,7 +5363,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -5388,10 +5388,10 @@
         ],
         "experimental": [
           {
-            "version": "4.0.0-experimental-20261218223435",
+            "version": "4.0.0-experimental-20261223183733",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T14:38+00:00",
+              "tested_at": "2026-12-24T00:07+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -5406,7 +5406,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T14:38+00:00",
+          "tested_at": "2026-12-24T00:07+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -5429,7 +5429,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5571,7 +5571,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -5605,7 +5605,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5740,7 +5740,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -5774,7 +5774,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5901,7 +5901,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -5934,7 +5934,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -5977,7 +5977,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "networks/solana/network-solana/src/runtime/connect.ts",
@@ -6061,7 +6061,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6095,7 +6095,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6202,7 +6202,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6344,7 +6344,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6378,7 +6378,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6512,7 +6512,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6540,7 +6540,7 @@
             "version": "8.7.0-experimental-20261222145545",
             "passed": 4,
             "size_probes": {
-              "tested_at": "2026-12-23T14:38+00:00",
+              "tested_at": "2026-12-24T00:07+00:00",
               "exact_at_limit": {
                 "8192": {
                   "passed": 2,
@@ -6555,7 +6555,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T14:38+00:00",
+          "tested_at": "2026-12-24T00:07+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -6577,7 +6577,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6670,7 +6670,7 @@
         "uses": "It runs transactions in this type, and its Node package refuses versions above v1.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6787,7 +6787,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6821,7 +6821,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -6878,7 +6878,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "crates/core/src/scenarios/protocols/phoenix-eternal/v1/state_builder.rs",
@@ -6938,7 +6938,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -6972,7 +6972,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7089,7 +7089,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7122,7 +7122,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7165,7 +7165,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "packages/gill/src/core/create-transaction.ts",
@@ -7236,7 +7236,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7260,7 +7260,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T14:38+00:00",
+          "tested_at": "2026-12-24T00:07+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -7282,7 +7282,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7408,7 +7408,7 @@
         "uses": "It builds and reads its newest format, v1, with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7520,7 +7520,7 @@
         "uses": "Its web3.js package reads signed transactions with this version.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7630,7 +7630,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7664,7 +7664,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7792,7 +7792,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7825,7 +7825,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -7928,7 +7928,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -7962,7 +7962,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8065,7 +8065,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8099,7 +8099,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8220,7 +8220,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8244,7 +8244,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-23T14:38+00:00",
+          "tested_at": "2026-12-24T00:07+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 0,
@@ -8266,7 +8266,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8365,7 +8365,7 @@
         "uses": "Its x402 signer checks the transaction version with this release of Kit before it looks for the signature.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8475,7 +8475,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8509,7 +8509,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8618,7 +8618,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8651,7 +8651,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8701,7 +8701,7 @@
           "status": "PARTIAL",
           "points": 10,
           "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
-          "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+          "fix": "Emit TxV2 header resource limits with setPriorityFeeLamports, setComputeUnitLimit, or estimateAndSetResourceLimits instead of ComputeBudgetProgram.",
           "evidence": [
             {
               "file": "packages/common/solana/utils.ts",
@@ -8786,7 +8786,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -8820,7 +8820,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -8927,7 +8927,7 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9036,7 +9036,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9069,7 +9069,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9169,7 +9169,7 @@
         "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9231,7 +9231,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "src/client/transaction_builder.rs",
@@ -9281,7 +9281,7 @@
         "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9387,7 +9387,7 @@
         "uses": "Its Solana signer handles transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9472,7 +9472,7 @@
           "status": "PARTIAL",
           "points": 10,
           "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
-          "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+          "fix": "Emit TxV2 header resource limits with setPriorityFeeLamports, setComputeUnitLimit, or estimateAndSetResourceLimits instead of ComputeBudgetProgram.",
           "evidence": [
             {
               "file": "apps/jet/src/bin/gentx.rs",
@@ -9543,7 +9543,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9578,7 +9578,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9703,7 +9703,7 @@
         "uses": "Its TypeScript SDK asks RPC servers for transactions up to v1 only, through this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9858,7 +9858,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -9892,7 +9892,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -9995,7 +9995,7 @@
         "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10116,7 +10116,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10149,7 +10149,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10282,7 +10282,7 @@
         "uses": "Its main SDK is locked to this version of web3.js. Its core SDK uses @solana/kit 8.6.0, which reads none either.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10424,7 +10424,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10458,7 +10458,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10573,7 +10573,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10607,7 +10607,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10700,7 +10700,7 @@
         "uses": "Its published package handles transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -10725,7 +10725,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10758,7 +10758,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       },
       "source_score": 70,
       "source_points": 49,
@@ -11002,7 +11002,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11036,7 +11036,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11138,7 +11138,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11171,7 +11171,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11314,7 +11314,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11348,7 +11348,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11449,7 +11449,7 @@
         "uses": "Its command line tool builds and signs transactions in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11576,7 +11576,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11609,7 +11609,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11751,7 +11751,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11785,7 +11785,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -11949,7 +11949,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11983,7 +11983,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -12117,7 +12117,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12152,7 +12152,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -12227,7 +12227,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "clients/rust-legacy/src/token.rs",
@@ -12359,7 +12359,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "endoavs/actions/create.ts",
@@ -12450,7 +12450,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12484,7 +12484,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -12547,7 +12547,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "packages/adapters/solana/src/utils/createSPLTokenTransactionKit.ts",
@@ -12619,7 +12619,7 @@
         "uses": "It reads signed transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -12688,7 +12688,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "legacy-sdk/cli/src/utils/merge_transaction.ts",
@@ -12839,7 +12839,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "contract_manager/src/core/contracts/svm.ts",
@@ -12978,7 +12978,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "cli/src/command/claim_rent.rs",
@@ -13239,7 +13239,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13273,7 +13273,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -13330,7 +13330,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "bin/liquidator/src/trigger_tcs.rs",
@@ -13418,7 +13418,7 @@
         "uses": "Its router reads swap transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -13487,7 +13487,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "keepers/stakenet-keeper/src/entries/gossip_entry.rs",
@@ -13620,7 +13620,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "gauntlet/packages/gauntlet-solana-contracts/src/commands/abstract/close.ts",
@@ -13711,7 +13711,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13745,7 +13745,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -13814,7 +13814,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "platforms/solana/src/signer.ts",
@@ -14066,7 +14066,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14100,7 +14100,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -14162,7 +14162,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "clients/cli/src/client.rs",
@@ -14301,7 +14301,7 @@
           "status": "PARTIAL",
           "points": 10,
           "summary": "Found optional legacy compute budget instructions without a matching header configuration.",
-          "fix": "Emit TxV2 header priority-fee config (TransactionV2.setConfig) when building TxV2 transactions instead of ComputeBudgetProgram.",
+          "fix": "Emit TxV2 header resource limits with setPriorityFeeLamports, setComputeUnitLimit, or estimateAndSetResourceLimits instead of ComputeBudgetProgram.",
           "evidence": [
             {
               "file": "packages/react-native/src/core/wallet/computeBudget.ts",
@@ -14383,7 +14383,7 @@
         "uses": "Its wallet reads transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -14464,7 +14464,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "bu-packages/coin-solana/src/SolWallet.ts",
@@ -14559,7 +14559,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14594,7 +14594,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -14663,7 +14663,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "src/solana/solanaBlink.ts",
@@ -14833,7 +14833,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "forester/src/rollover/operations.rs",
@@ -14921,7 +14921,7 @@
         "uses": "Its TypeScript clients are built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -15009,7 +15009,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "sdk/src/tx/priorityFeeCalculator.ts",
@@ -15100,7 +15100,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15134,7 +15134,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     },
     {
@@ -15234,7 +15234,7 @@
           "status": "FAIL",
           "points": 0,
           "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header config (TransactionV2.setConfig) for post-quantum transactions.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
           "evidence": [
             {
               "file": "packages/marginfi-client-v2/src/models/account/pure.ts",
@@ -15326,7 +15326,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00",
+        "tested_at": "2026-12-24T00:07+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15361,7 +15361,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-23T14:38+00:00"
+        "tested_at": "2026-12-24T00:07+00:00"
       }
     }
   ],
