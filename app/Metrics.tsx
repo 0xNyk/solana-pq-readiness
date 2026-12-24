@@ -1,4 +1,5 @@
 import snapshot from "../data/scoreboard.json";
+import { tierOf } from "../lib/audit";
 import Icon from "./Icon";
 const {
   grade_counts: g,
@@ -8,6 +9,9 @@ const {
 } = snapshot;
 const library = snapshot.repos.filter(
   (r) => "library_test" in r && r.library_test?.passed === 0,
+).length;
+const strong = snapshot.repos.filter(
+  (r) => tierOf(r) === "SOURCE_STRONG",
 ).length;
 const noReader = snapshot.repos.filter((r) => "no_reader" in r).length;
 const untested = snapshot.runtime_counts.UNTESTED - noReader - library;
@@ -25,14 +29,17 @@ const metrics = [
       " moderate · " +
       (g.LIMITED + g.MINIMAL) +
       " limited or minimal · " +
-      g.SOURCE +
-      " source checks only",
+      strong +
+      " source strong · " +
+      (g.SOURCE - strong) +
+      " source partial",
     bars: {
       mint: (g.BROAD / total) * 100,
       gold: (g.MODERATE / total) * 100,
+      blue: (strong / total) * 100,
+      indigo: ((g.SOURCE - strong) / total) * 100,
       orange: (g.LIMITED / total) * 100,
-      muted: (g.MINIMAL / total) * 100,
-      soft: (g.SOURCE / total) * 100,
+      red: (g.MINIMAL / total) * 100,
     },
     path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
   },
@@ -58,7 +65,15 @@ const metrics = [
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
         : ""),
-    bars: { mint: average },
+    bars: {
+      [average >= 80
+        ? "mint"
+        : average >= 50
+          ? "gold"
+          : average >= 25
+            ? "orange"
+            : "red"]: average,
+    },
     path: "M3 18a10 10 0 1 1 18 0M12 14l5-6",
   },
   {

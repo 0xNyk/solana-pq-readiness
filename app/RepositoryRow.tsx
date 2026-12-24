@@ -6,6 +6,8 @@ import {
   runtimeLabels,
   runtimeState,
   supportColumns,
+  tierOf,
+  tiers,
   type Repository,
   type Summary,
 } from "../lib/audit";
@@ -13,14 +15,6 @@ import { Badge, Evidence } from "./Evidence";
 import { reportPath } from "../lib/site";
 import { logos } from "../lib/logos";
 
-const grades: Record<string, [string, string]> = {
-  BROAD: ["Broad", "mint"],
-  MODERATE: ["Moderate", "gold"],
-  LIMITED: ["Limited", "orange"],
-  UNOBSERVED: ["None", "muted"],
-  MINIMAL: ["Minimal", "muted"],
-  SOURCE: ["Source only", "soft"],
-};
 // Only retain verified responses for the lifetime of this dashboard snapshot.
 const evidence = new WeakMap<Summary, Repository>();
 
@@ -124,7 +118,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [grade, color] = grades[row.grade];
+  const { label: grade, color } = tiers[tierOf(row)];
   const logo = logos[row.repo];
   return (
     <div role="listitem">
@@ -180,7 +174,16 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
                   key={key}
                 >
                   <span className="answer-name">{column}: </span>
-                  {answers[row.support![key]]}
+                  {row.support![key] === "NOT_APPLICABLE" ? (
+                    <span title={answers.NOT_APPLICABLE}>
+                      <span aria-hidden="true">–</span>
+                      <span className="assistive not-applicable">
+                        {answers.NOT_APPLICABLE}
+                      </span>
+                    </span>
+                  ) : (
+                    answers[row.support![key]]
+                  )}
                 </span>
               ))}
             </span>

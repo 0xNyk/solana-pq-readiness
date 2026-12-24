@@ -1,7 +1,14 @@
 import { expect, test } from "@playwright/test";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
-import { checks, constellationChecks, type Repository } from "../lib/audit";
+import {
+  checks,
+  constellationChecks,
+  runtimeState,
+  support,
+  tierOf,
+  type Repository,
+} from "../lib/audit";
 import { reportPath } from "../lib/site";
 
 const maps = [
@@ -11,7 +18,14 @@ const maps = [
     label: "PQ readiness map",
     snapshot: pq,
     checks,
-    overall: ["BROAD", "MODERATE", "LIMITED", "MINIMAL", "SOURCE"],
+    overall: [
+      "BROAD",
+      "MODERATE",
+      "SOURCE_STRONG",
+      "SOURCE_PARTIAL",
+      "LIMITED",
+      "MINIMAL",
+    ],
     statuses: ["PASS", "PARTIAL", "FAIL"],
     link: (repo: string) => reportPath(repo),
   },
@@ -27,14 +41,66 @@ const maps = [
   },
 ] as const;
 
-function statesFor(map: (typeof maps)[number], key: string) {
-  return map.snapshot.repos.map((repo: Repository) =>
-    key === "overall" ? repo.grade : repo.checks[key].status,
-  );
+const runtime = [
+  "PASSED",
+  "PARTIAL",
+  "LIBRARY",
+  "FAILED",
+  "UNTESTED",
+  "NO_READER",
+];
+
+/** Every strip with its state, grouped in legend order. */
+function stripsFor(map: (typeof maps)[number], key: string) {
+  const legend: readonly string[] =
+    key === "overall"
+      ? map.overall
+      : key === "runtime"
+        ? runtime
+        : map.statuses;
+  const strips = map.snapshot.repos.map((repo: Repository) => ({
+    repo: repo.repo,
+    name: repo.name,
+    state:
+      key === "overall"
+        ? tierOf(repo)
+        : key === "runtime"
+          ? runtimeState(repo)
+          : repo.checks[key].status,
+  }));
+  return {
+    legend,
+    strips: legend.flatMap((state) => strips.filter((s) => s.state === state)),
+  };
 }
 
+test("source strong needs 80% of 70 points and no failed check", () => {
+  const tier = (score: number) =>
+    tierOf({ grade: "SOURCE", score, max_score: 70 });
+  expect(
+    tierOf({
+      grade: "SOURCE",
+      score: 56,
+      max_score: 70,
+      statuses: ["PASS", "FAIL"],
+    }),
+  ).toBe("SOURCE_PARTIAL");
+  for (const repo of pq.repos as Repository[])
+    if (support(repo).pq.answer === "BLOCKED")
+      expect(tierOf(repo), repo.repo).not.toBe("SOURCE_STRONG");
+  expect([70, 56, 55, 0].map(tier)).toEqual([
+    "SOURCE_STRONG",
+    "SOURCE_STRONG",
+    "SOURCE_PARTIAL",
+    "SOURCE_PARTIAL",
+  ]);
+  expect(tierOf({ grade: "LIMITED", score: 40, max_score: 100 })).toBe(
+    "LIMITED",
+  );
+});
+
 for (const mapConfig of maps) {
-  test(`${mapConfig.label} preserves repository order and check counts`, async ({
+  test(`${mapConfig.label} groups strips by state and counts each one`, async ({
     page,
   }) => {
     await page.goto(mapConfig.path);
@@ -46,10 +112,12 @@ for (const mapConfig of maps) {
 
     for (const key of [
       ...mapConfig.checks.map((check) => check.key),
+      ...(mapConfig.id === "pq-map" ? ["runtime"] : []),
       "overall",
     ]) {
       await mode.selectOption(key);
-      const states = statesFor(mapConfig, key);
+      const { legend, strips: expected } = stripsFor(mapConfig, key);
+      expect(expected).toHaveLength(repos.length);
       expect(
         await strips.evaluateAll((nodes) =>
           nodes.map((node) => [
@@ -57,12 +125,11 @@ for (const mapConfig of maps) {
             node.getAttribute("data-state"),
           ]),
         ),
-      ).toEqual(repos.map((repo, index) => [repo.repo, states[index]]));
+      ).toEqual(expected.map(({ repo, state }) => [repo, state]));
 
-      const legend = key === "overall" ? mapConfig.overall : mapConfig.statuses;
       for (const state of legend) {
         await expect(map.locator(`dl [data-state="${state}"] dd`)).toHaveText(
-          String(states.filter((value) => value === state).length),
+          String(expected.filter((strip) => strip.state === state).length),
         );
       }
     }
@@ -73,11 +140,18 @@ for (const mapConfig of maps) {
   }) => {
     await page.goto(mapConfig.path + "#" + mapConfig.id);
     const map = page.locator("#" + mapConfig.id);
-    const repos = mapConfig.snapshot.repos;
+    const repos = stripsFor(mapConfig, "overall").strips;
     const slider = map.getByRole("slider", { name: "Repository" });
     const last = repos[repos.length - 1];
 
     await expect(slider).toHaveAttribute("aria-valuemin", "1");
+    // The first project stays selected when the layer changes before any click.
+    await map.getByRole("combobox").selectOption(mapConfig.checks[4].key);
+    await expect(map.locator("[data-selected]")).toHaveAttribute(
+      "data-repo",
+      mapConfig.snapshot.repos[0].repo,
+    );
+    await map.getByRole("combobox").selectOption("overall");
     await expect(slider).toHaveAttribute("aria-valuemax", String(repos.length));
     await slider.press("End");
     await expect(slider).toHaveAttribute("aria-valuenow", String(repos.length));
@@ -105,6 +179,9 @@ for (const mapConfig of maps) {
       last.repo,
     );
     await expect(map.getByRole("link")).toContainText(last.name);
+    // Changing the layer regroups the strips and keeps the selection.
+    await map.getByRole("combobox").selectOption("overall");
+    await expect(slider).toHaveAttribute("aria-valuenow", String(repos.length));
     await slider.press("Home");
     await expect(slider).toHaveAttribute("aria-valuenow", "1");
     await expect(map.getByRole("link")).toHaveAttribute(
@@ -123,7 +200,7 @@ test.describe("readiness map touch selection", () => {
     }) => {
       await page.goto(mapConfig.path + "#" + mapConfig.id);
       const map = page.locator("#" + mapConfig.id);
-      const repos = mapConfig.snapshot.repos;
+      const repos = stripsFor(mapConfig, "overall").strips;
       const index = Math.floor(repos.length / 2);
 
       await map.locator("[data-repo]").nth(index).tap();

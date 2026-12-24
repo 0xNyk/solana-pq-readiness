@@ -8,7 +8,12 @@ import { origin, reportPath, source, pageMetadata } from "../../../../lib/site";
 import constellation from "../../../../data/constellation.json";
 import PageViews from "../../../Analytics";
 import JsonLd from "../../../JsonLd";
-import { runtimeLabels, runtimeState } from "../../../../lib/audit";
+import {
+  runtimeLabels,
+  runtimeState,
+  tierOf,
+  tiers,
+} from "../../../../lib/audit";
 import { Evidence } from "../../../Evidence";
 import "../../../dashboard.css";
 
@@ -87,10 +92,10 @@ export default async function Report(props: Props) {
         <p>
           {repo.repo} · Edgenet {snapshot.edgenet_version}
         </p>
-        <h2 data-grade={repo.grade}>
+        <h2 style={{ color: `var(--${tiers[tierOf(repo)].color})` }}>
           {repo.score}/{repo.max_score ?? 100} ·{" "}
           {repo.no_reader
-            ? "source checks only"
+            ? tiers[tierOf(repo)].label.toLowerCase()
             : repo.grade.toLowerCase() + " readiness"}
         </h2>
         <p>
@@ -108,7 +113,14 @@ export default async function Report(props: Props) {
             <div className="meta">
               New Constellation proposal · {constellation.audit_date}
             </div>
-            <h2 data-grade={client.grade}>
+            <h2
+              style={{
+                color:
+                  client.grade === "UNOBSERVED"
+                    ? "var(--muted)"
+                    : `var(--${tiers[tierOf(client)].color})`,
+              }}
+            >
               Constellation readiness · {client.score}/100
             </h2>
             <p>

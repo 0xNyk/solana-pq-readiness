@@ -217,6 +217,31 @@ export function support(repo: Repository): Support {
     kib12: size,
   };
 }
+/** How the site shows each grade, best first. The feed has one SOURCE grade. Strong needs 80% and no failed check. */
+export const tiers = {
+  BROAD: { label: "Broad", color: "mint" },
+  MODERATE: { label: "Moderate", color: "gold" },
+  SOURCE_STRONG: { label: "Source strong", color: "blue" },
+  SOURCE_PARTIAL: { label: "Source partial", color: "indigo" },
+  LIMITED: { label: "Limited", color: "orange" },
+  MINIMAL: { label: "Minimal", color: "red" },
+  UNOBSERVED: { label: "Unobserved", color: "idle" },
+} as const;
+export type Tier = keyof typeof tiers;
+export function tierOf(row: {
+  grade: string;
+  score: number;
+  max_score?: number;
+  statuses?: string[];
+  checks?: Record<string, { status: string }>;
+}): Tier {
+  if (row.grade !== "SOURCE") return row.grade as Tier;
+  const statuses =
+    row.statuses ?? Object.values(row.checks ?? {}).map((c) => c.status);
+  return row.score >= 0.8 * (row.max_score ?? 70) && !statuses.includes("FAIL")
+    ? "SOURCE_STRONG"
+    : "SOURCE_PARTIAL";
+}
 export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
   return kind === "pq" ? checks : constellationChecks;

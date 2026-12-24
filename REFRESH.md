@@ -2,6 +2,14 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Clearer grades and colors on December 24
+
+No score changed. The site used to show every project scored on source checks alone in the same grey, from 21/70 to 70/70. They now show as “Source strong” with at least 56 points, which is 80% of their maximum, and no failed check. The others show as “Source partial”. The feed keeps the grade `SOURCE`. Both grades are blue. In the PQ index, a green grade means that the code passed our V2 test.
+
+Minimal is now red. Grey only marks missing data. The old orange and red were too close to tell apart, so gold, orange and red have new values. The readiness map groups its strips by color.
+
+On phones, the repository list opens with 20 rows and a button for the rest. Wide tables keep the first column in view while you scroll sideways.
+
 ## Solana Keychain, Preconfs Client, and Programmatic Signer v3 on December 24
 
 [solana-foundation/solana-keychain](https://github.com/solana-foundation/solana-keychain) enters the index at `554715b9`. It is a multi-backend signing library with opt-in experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends. Source checks score 100 (70/70). There is no transaction reader to test, so the published score is 70 with grade SOURCE. The 1,232-byte check in its programmatic module applies only to legacy and v0, which is correct for those formats.
@@ -22,7 +30,7 @@ Surfpool 1.12.0 reads none of the four V2 transactions, like 1.11.0. It accepts 
 
 The newest experimental web3.js sets V2 limits with methods such as `setComputeUnitLimit`. The legacy compute budget program shares some of those names, so the scanner counts them only on another object in a file that uses `TransactionV2`.
 
-It also finds legacy compute budget calls that are renamed on import or wrapped onto a new line.
+It also finds legacy compute budget calls that are renamed or wrapped onto a new line.
 
 The tracked pull requests are refreshed too. SIMD-0772 merged on December 23.
 

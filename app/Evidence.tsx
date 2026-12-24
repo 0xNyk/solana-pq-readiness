@@ -91,9 +91,12 @@ export function Evidence({
   return (
     <div className="details">
       <div className="flex details-meta">
-        <b>{repo.name}</b> · {repo.category} · {repo.language} ·{" "}
-        {repo.stars.toLocaleString("en-US")} stars ·{" "}
-        {repo.files_scanned.toLocaleString("en-US")} files scanned
+        <b>{repo.name}</b>
+        <span>
+          {repo.category} · {repo.language} ·{" "}
+          {repo.stars.toLocaleString("en-US")} stars ·{" "}
+          {repo.files_scanned.toLocaleString("en-US")} files scanned
+        </span>
         {gone ? (
           <span className="mono">{commit}</span>
         ) : (

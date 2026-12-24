@@ -109,7 +109,7 @@ test("returning to filters keeps the current category", async ({ page }) => {
   await page.goto("/#repositories");
   const filter = page.locator("#category");
   await filter.selectOption({ label: "Core SDKs & Frameworks" });
-  await page.locator("#rows .row").last().scrollIntoViewIfNeeded();
+  await page.locator("#rows .row:visible").last().scrollIntoViewIfNeeded();
   const link = page.getByRole("link", { name: "Back to repository filters" });
   await expect(link).toBeInViewport();
   await link.click();

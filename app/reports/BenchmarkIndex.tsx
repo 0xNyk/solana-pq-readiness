@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import manifest from "../../data/benchmarks.json";
 import { source } from "../../lib/site";
 import TableScroll from "../TableScroll";
@@ -68,15 +69,20 @@ export default function BenchmarkIndex() {
                   )}
                   <small style={{ display: "block" }}>
                     {b.date} · {b.environment} ·{" "}
-                    {b.raw.map((r) => (
-                      <a
-                        key={r.file}
-                        href={`https://github.com/${r.repo}/blob/${r.commit}/${r.file}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Raw results at {r.commit.slice(0, 8)}
-                      </a>
+                    {b.raw.map((r, i) => (
+                      <Fragment key={r.file}>
+                        {i > 0 && " · "}
+                        <a
+                          href={`https://github.com/${r.repo}/blob/${r.commit}/${r.file}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {b.raw.length > 1
+                            ? r.file.split("/").pop()
+                            : "Raw results"}{" "}
+                          at {r.commit.slice(0, 8)}
+                        </a>
+                      </Fragment>
                     ))}
                   </small>
                 </th>

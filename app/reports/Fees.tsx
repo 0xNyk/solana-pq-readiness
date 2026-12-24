@@ -208,7 +208,7 @@ export default function Fees() {
           <tbody>
             {kinds.map(({ id, name }) => (
               <tr key={id}>
-                <td style={{ whiteSpace: "nowrap" }}>
+                <td className="one-line">
                   <strong>{name}</strong>
                 </td>
                 <td className="num">
@@ -250,7 +250,7 @@ export default function Fees() {
           <tbody>
             {rules.map((rule) => (
               <tr key={rule.name}>
-                <td style={{ whiteSpace: "nowrap" }}>
+                <td className="one-line">
                   <strong>{rule.name}</strong>
                 </td>
                 <td className="num">{stake(rule.ids).toFixed(1)}%</td>
