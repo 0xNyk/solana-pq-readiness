@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:21:54Z",
+  "generated_at": "2026-12-24T23:20:04Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -26,18 +26,18 @@
       "non_pass_pct": 10.2
     },
     "wire_limit": {
-      "fail_count": 31,
-      "partial_count": 29,
+      "fail_count": 32,
+      "partial_count": 28,
       "pass_count": 186,
-      "fail_pct": 12.6,
+      "fail_pct": 13.0,
       "non_pass_pct": 24.4
     },
     "crypto_assumptions": {
-      "fail_count": 37,
-      "partial_count": 37,
-      "pass_count": 172,
-      "fail_pct": 15.0,
-      "non_pass_pct": 30.1
+      "fail_count": 48,
+      "partial_count": 36,
+      "pass_count": 162,
+      "fail_pct": 19.5,
+      "non_pass_pct": 34.1
     },
     "txv2_config": {
       "fail_count": 45,
@@ -865,7 +865,7 @@
         "pqSource": true,
         "pqDependency": true,
         "legacyCrypto": true,
-        "fixedSignature": false,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": false,
         "directBudget": 0,
@@ -1946,94 +1946,6 @@
       },
       "no_reader": {
         "commit": "0ee114f669c08bbaa37a607eb596db0214bd762f"
-      }
-    },
-    {
-      "name": "Payment Channels",
-      "repo": "solana-foundation/payment-channels",
-      "url": "https://github.com/solana-foundation/payment-channels",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 13,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
-      "short_sha": "ab36e9b4",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 111,
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "score": 70,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 111,
-        "manifests": 6,
-        "sha256": "f0415f9d189c42a186f1552708a459bcdf147bf25f92304c3d2ec758ec7aa77f"
-      },
-      "no_reader": {
-        "commit": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba"
       }
     },
     {
@@ -6244,101 +6156,6 @@
       }
     },
     {
-      "name": "Bulk Client",
-      "repo": "Bulk-trade/bulk-client",
-      "url": "https://github.com/Bulk-trade/bulk-client",
-      "category": "Perps, Lending & Staking",
-      "stars": 17,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "7f0089886d309ad9af5b7880321777fb14656592",
-      "short_sha": "7f008988",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 72,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/Bulk-trade/bulk-client/blob/7f0089886d309ad9af5b7880321777fb14656592/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 72,
-        "manifests": 5,
-        "sha256": "2fdebd22184fef1ccc04491f62fab8c433e5e5cfd6e48f20d006f8ccfc5d2dca"
-      },
-      "no_reader": {
-        "commit": "7f0089886d309ad9af5b7880321777fb14656592"
-      }
-    },
-    {
       "name": "SPL Libraries",
       "repo": "solana-program/libraries",
       "url": "https://github.com/solana-program/libraries",
@@ -6705,6 +6522,101 @@
       },
       "no_reader": {
         "commit": "b606a24752e1f5f8eb4c686cc630d08ae80da51d"
+      }
+    },
+    {
+      "name": "Payment Channels",
+      "repo": "solana-foundation/payment-channels",
+      "url": "https://github.com/solana-foundation/payment-channels",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 13,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
+      "short_sha": "ab36e9b4",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 111,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "program/payment_channels/src/instructions/helpers/voucher.rs",
+              "line": 38,
+              "url": "https://github.com/solana-foundation/payment-channels/blob/ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba/program/payment_channels/src/instructions/helpers/voucher.rs#L38",
+              "snippet": "if ix.get_program_id() != &crate::ed25519::PROGRAM_ID {"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
+          "fix": "",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 111,
+        "manifests": 6,
+        "sha256": "f0415f9d189c42a186f1552708a459bcdf147bf25f92304c3d2ec758ec7aa77f"
+      },
+      "no_reader": {
+        "commit": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba"
       }
     },
     {
@@ -7772,101 +7684,6 @@
       },
       "no_reader": {
         "commit": "5307d405b2588a69b1a1064c5ab17aa87af09f51"
-      }
-    },
-    {
-      "name": "Ed25519 Program",
-      "repo": "solana-program/ed25519",
-      "url": "https://github.com/solana-program/ed25519",
-      "category": "Core SDKs & Frameworks",
-      "stars": 2,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "8caacdc07085c8fb4a929a255f42bedbd0678317",
-      "short_sha": "8caacdc0",
-      "pushed_at": "2026-12-15",
-      "files_scanned": 9,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/solana-program/ed25519/blob/8caacdc07085c8fb4a929a255f42bedbd0678317/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 9,
-        "manifests": 3,
-        "sha256": "497650212eded63c0130db2dffdefbdd5b7ab6861accab5eef7bbda0c9836b4e"
-      },
-      "no_reader": {
-        "commit": "8caacdc07085c8fb4a929a255f42bedbd0678317"
       }
     },
     {
@@ -9530,114 +9347,6 @@
       },
       "no_reader": {
         "commit": "7a36450c45ef52fd52b857df18a456cea9fa23fc"
-      }
-    },
-    {
-      "name": "Circle Gateway Solana",
-      "repo": "circlefin/solana-gateway-contracts",
-      "url": "https://github.com/circlefin/solana-gateway-contracts",
-      "category": "Multisigs, Oracles & Bridges",
-      "stars": 3,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "7509ee04ac16dae3887e2f32b01fb03c77768479",
-      "short_sha": "7509ee04",
-      "pushed_at": "2026-10-20",
-      "files_scanned": 52,
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "score": 56,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "programs/gateway-wallet/src/instructions/gateway_burn.rs",
-              "line": 53,
-              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/programs/gateway-wallet/src/instructions/gateway_burn.rs#L53",
-              "snippet": "use anchor_lang::solana_program::ed25519_program;"
-            },
-            {
-              "file": "programs/gateway-wallet/src/instructions/gateway_burn.rs",
-              "line": 388,
-              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/programs/gateway-wallet/src/instructions/gateway_burn.rs#L388",
-              "snippet": "ed25519_program::ID,"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 52,
-        "manifests": 5,
-        "sha256": "914657c83a8eb42f75f05c3467cb7019ebcbf3ec4f20f90bce6caeae34215805"
-      },
-      "no_reader": {
-        "commit": "7509ee04ac16dae3887e2f32b01fb03c77768479"
       }
     },
     {
@@ -11331,6 +11040,114 @@
       }
     },
     {
+      "name": "Bulk Client",
+      "repo": "Bulk-trade/bulk-client",
+      "url": "https://github.com/Bulk-trade/bulk-client",
+      "category": "Perps, Lending & Staking",
+      "stars": 17,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "7f0089886d309ad9af5b7880321777fb14656592",
+      "short_sha": "7f008988",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 72,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/api-rust/src/msgs/meta.rs",
+              "line": 306,
+              "url": "https://github.com/Bulk-trade/bulk-client/blob/7f0089886d309ad9af5b7880321777fb14656592/crates/api-rust/src/msgs/meta.rs#L306",
+              "snippet": "pub signature: [u8; 64],"
+            },
+            {
+              "file": "crates/api-rust/src/msgs/mod.rs",
+              "line": 32,
+              "url": "https://github.com/Bulk-trade/bulk-client/blob/7f0089886d309ad9af5b7880321777fb14656592/crates/api-rust/src/msgs/mod.rs#L32",
+              "snippet": "pub fn serialize<S: Serializer>(sig: &[u8; 64], s: S) -> Result<S::Ok, S::Error> {"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/Bulk-trade/bulk-client/blob/7f0089886d309ad9af5b7880321777fb14656592/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 72,
+        "manifests": 5,
+        "sha256": "2fdebd22184fef1ccc04491f62fab8c433e5e5cfd6e48f20d006f8ccfc5d2dca"
+      },
+      "no_reader": {
+        "commit": "7f0089886d309ad9af5b7880321777fb14656592"
+      }
+    },
+    {
       "name": "Metaplex CLI",
       "repo": "metaplex-foundation/cli",
       "url": "https://github.com/metaplex-foundation/cli",
@@ -11560,6 +11377,120 @@
       }
     },
     {
+      "name": "Circle Gateway Solana",
+      "repo": "circlefin/solana-gateway-contracts",
+      "url": "https://github.com/circlefin/solana-gateway-contracts",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 3,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "7509ee04ac16dae3887e2f32b01fb03c77768479",
+      "short_sha": "7509ee04",
+      "pushed_at": "2026-10-20",
+      "files_scanned": 52,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "programs/gateway-wallet/src/burn_data.rs",
+              "line": 189,
+              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/programs/gateway-wallet/src/burn_data.rs#L189",
+              "snippet": "pub fn user_signature(&self) -> Result<[u8; 64]> {"
+            },
+            {
+              "file": "programs/gateway-wallet/src/instructions/gateway_burn.rs",
+              "line": 53,
+              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/programs/gateway-wallet/src/instructions/gateway_burn.rs#L53",
+              "snippet": "use anchor_lang::solana_program::ed25519_program;"
+            },
+            {
+              "file": "programs/gateway-wallet/src/instructions/gateway_burn.rs",
+              "line": 388,
+              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/programs/gateway-wallet/src/instructions/gateway_burn.rs#L388",
+              "snippet": "ed25519_program::ID,"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/circlefin/solana-gateway-contracts/blob/7509ee04ac16dae3887e2f32b01fb03c77768479/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 52,
+        "manifests": 5,
+        "sha256": "914657c83a8eb42f75f05c3467cb7019ebcbf3ec4f20f90bce6caeae34215805"
+      },
+      "no_reader": {
+        "commit": "7509ee04ac16dae3887e2f32b01fb03c77768479"
+      }
+    },
+    {
       "name": "Seeker Connect",
       "repo": "solana-mobile/seeker-connect",
       "url": "https://github.com/solana-mobile/seeker-connect",
@@ -11658,6 +11589,109 @@
       },
       "no_reader": {
         "commit": "86cce47afb87ce816d9bbdf776dc2942391923c9"
+      }
+    },
+    {
+      "name": "Ed25519 Program",
+      "repo": "solana-program/ed25519",
+      "url": "https://github.com/solana-program/ed25519",
+      "category": "Core SDKs & Frameworks",
+      "stars": 2,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "8caacdc07085c8fb4a929a255f42bedbd0678317",
+      "short_sha": "8caacdc0",
+      "pushed_at": "2026-12-15",
+      "files_scanned": 9,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "ed25519-verify/src/instruction.rs",
+              "line": 20,
+              "url": "https://github.com/solana-program/ed25519/blob/8caacdc07085c8fb4a929a255f42bedbd0678317/ed25519-verify/src/instruction.rs#L20",
+              "snippet": "signature: &[u8; 64],"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/solana-program/ed25519/blob/8caacdc07085c8fb4a929a255f42bedbd0678317/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 9,
+        "manifests": 3,
+        "sha256": "497650212eded63c0130db2dffdefbdd5b7ab6861accab5eef7bbda0c9836b4e"
+      },
+      "review_note": "This program exists to verify Ed25519 signatures, so the signature check cannot pass here. That is no defect.",
+      "no_reader": {
+        "commit": "8caacdc07085c8fb4a929a255f42bedbd0678317"
       }
     },
     {
@@ -12785,7 +12819,7 @@
       "repo": "solana-foundation/anchor",
       "url": "https://github.com/solana-foundation/anchor",
       "category": "Core SDKs & Frameworks",
-      "stars": 5178,
+      "stars": 5177,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
@@ -13279,8 +13313,8 @@
       "pushed_at": "2026-12-08",
       "files_scanned": 219,
       "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -13301,11 +13335,18 @@
           "evidence": []
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "node/pkg/watchers/solana/client.go",
+              "line": 184,
+              "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/node/pkg/watchers/solana/client.go#L184",
+              "snippet": "SolanaSignatureLen = 64"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -13353,8 +13394,8 @@
         "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": false,
         "directBudget": 0,
@@ -13399,8 +13440,8 @@
       "pushed_at": "2026-12-22",
       "files_scanned": 378,
       "runtime_status": "FAILED",
-      "source_score": 70,
-      "source_points": 49,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -13434,11 +13475,17 @@
           ]
         },
         "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
           "evidence": [
+            {
+              "file": "rust/crates/core/src/client/session.rs",
+              "line": 518,
+              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/core/src/client/session.rs#L518",
+              "snippet": "proof.signature = crate::b58::encode_64(&<[u8; 64]>::from(signature));"
+            },
             {
               "file": "rust/crates/cli/src/commands/account/new.rs",
               "line": 1037,
@@ -13450,12 +13497,6 @@
               "line": 9,
               "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/cli/src/commands/fanout.rs#L9",
               "snippet": "use ed25519_dalek::SigningKey;"
-            },
-            {
-              "file": "rust/crates/core/src/accounts.rs",
-              "line": 933,
-              "url": "https://github.com/solana-foundation/pay/blob/3b00fc4cbf580d6adbd616881fcc9c048e1d3488/rust/crates/core/src/accounts.rs#L933",
-              "snippet": "let signing_key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);"
             }
           ]
         },
@@ -13494,7 +13535,7 @@
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
-        "fixedSignature": false,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": true,
         "directBudget": 0,
@@ -14230,10 +14271,10 @@
               "snippet": ".generateKey('Ed25519', /* extractable */ false, ['sign', 'verify'])"
             },
             {
-              "file": "packages/webcrypto-ed25519-polyfill/src/secrets.ts",
-              "line": 16,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/webcrypto-ed25519-polyfill/src/secrets.ts#L16",
-              "snippet": "import { getPublicKeyAsync, Point, signAsync, utils, verifyAsync } from '@noble/ed25519';"
+              "file": "packages/transactions/src/codecs/transaction-codec.ts",
+              "line": 115,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/codecs/transaction-codec.ts#L115",
+              "snippet": "return transaction.messageBytes.length + signatureCount * 64;"
             }
           ]
         },
@@ -15167,8 +15208,8 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 125,
       "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -15202,11 +15243,18 @@
           ]
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "core/crates/gem_solana/src/types/signature.rs",
+              "line": 2,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/signature.rs#L2",
+              "snippet": "pub struct SignatureBytes([u8; 64]);"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -15249,8 +15297,8 @@
         "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": false,
         "header": true,
         "directBudget": 0,
@@ -15510,16 +15558,9 @@
         "wire_limit": {
           "status": "PASS",
           "points": 20,
-          "summary": "The scanner found transaction size handling and no unconditional legacy cap.",
+          "summary": "Only legacy and v0 transactions use the 1,232-byte limit, written here as 1,644 base64 characters. That is correct for those formats.",
           "fix": "",
-          "evidence": [
-            {
-              "file": "src/common/txTool/txUtils.ts",
-              "line": 31,
-              "url": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/src/common/txTool/txUtils.ts#L31",
-              "snippet": "export const MAX_BASE64_SIZE = 1644;"
-            }
-          ]
+          "evidence": []
         },
         "crypto_assumptions": {
           "status": "PASS",
@@ -15574,7 +15615,7 @@
         "reject": false,
         "unsafeAta": false,
         "safeAta": false,
-        "sizeSupport": true,
+        "sizeSupport": false,
         "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
@@ -15979,8 +16020,8 @@
       "pushed_at": "2026-12-21",
       "files_scanned": 309,
       "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -16001,11 +16042,17 @@
           "evidence": []
         },
         "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
           "evidence": [
+            {
+              "file": "signature/src/lib.rs",
+              "line": 31,
+              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/signature/src/lib.rs#L31",
+              "snippet": "pub const SIGNATURE_BYTES: usize = 64;"
+            },
             {
               "file": "address/src/lib.rs",
               "line": 295,
@@ -16017,12 +16064,6 @@
               "line": 19,
               "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/bls-signatures/src/secret_key.rs#L19",
               "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
-            },
-            {
-              "file": "curve25519/src/edwards.rs",
-              "line": 19,
-              "url": "https://github.com/anza-xyz/solana-sdk/blob/05d5c16dd241989e4b4b273e4658a971da23b680/curve25519/src/edwards.rs#L19",
-              "snippet": "solana_ed25519::{"
             }
           ]
         },
@@ -16068,7 +16109,7 @@
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
-        "fixedSignature": false,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": true,
         "directBudget": 0,
@@ -17404,7 +17445,7 @@
       "repo": "jup-ag/plugin",
       "url": "https://github.com/jup-ag/plugin",
       "category": "DEXs & Aggregators",
-      "stars": 186,
+      "stars": 185,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "fa6f76813817f031af61c60319f43695a9d7abcc",
@@ -18549,6 +18590,18 @@
               "line": 455,
               "url": "https://github.com/helius-labs/photon/blob/fe892b040f1e81e325490eecbd82d538cf02eaa1/src/api/method/utils.rs#L455",
               "snippet": "let signature_bytes = 64;"
+            },
+            {
+              "file": "src/api/method/utils.rs",
+              "line": 479,
+              "url": "https://github.com/helius-labs/photon/blob/fe892b040f1e81e325490eecbd82d538cf02eaa1/src/api/method/utils.rs#L479",
+              "snippet": "Into::<Vec<u8>>::into(Into::<[u8; 64]>::into(signature)).into(),"
+            },
+            {
+              "file": "src/ingester/persist/mod.rs",
+              "line": 269,
+              "url": "https://github.com/helius-labs/photon/blob/fe892b040f1e81e325490eecbd82d538cf02eaa1/src/ingester/persist/mod.rs#L269",
+              "snippet": "transaction_signature: Set(Into::<[u8; 64]>::into(signature).to_vec()),"
             }
           ]
         },
@@ -19766,8 +19819,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 156,
       "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -19788,11 +19841,30 @@
           "evidence": []
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/superbank-rpc/src/clickhouse/cache.rs",
+              "line": 15,
+              "url": "https://github.com/solana-rpc/superbank/blob/a7bfbdde98a1a16103b6586986fb2ce389d40981/crates/superbank-rpc/src/clickhouse/cache.rs#L15",
+              "snippet": "pub(crate) type SignatureBytes = [u8; 64];"
+            },
+            {
+              "file": "crates/superbank-rpc/src/clickhouse/queries.rs",
+              "line": 335,
+              "url": "https://github.com/solana-rpc/superbank/blob/a7bfbdde98a1a16103b6586986fb2ce389d40981/crates/superbank-rpc/src/clickhouse/queries.rs#L335",
+              "snippet": "if signature_bytes.len() != 64 {"
+            },
+            {
+              "file": "crates/superbank-rpc/src/clickhouse/rows.rs",
+              "line": 23,
+              "url": "https://github.com/solana-rpc/superbank/blob/a7bfbdde98a1a16103b6586986fb2ce389d40981/crates/superbank-rpc/src/clickhouse/rows.rs#L23",
+              "snippet": "pub(crate) signature: Array<u8, 64>,"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -19835,8 +19907,8 @@
         "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": true,
         "directBudget": 0,
@@ -20001,8 +20073,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 272,
       "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -20030,11 +20102,18 @@
           ]
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains 64-byte signatures for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+          "evidence": [
+            {
+              "file": "aperture/src/requests/params.rs",
+              "line": 107,
+              "url": "https://github.com/magicblock-labs/magicblock-validator/blob/cde1a80e99d300dd06f869332312f35864ecd5bb/aperture/src/requests/params.rs#L107",
+              "snippet": "deserialize_base58(deserializer).map(|bytes: [u8; 64]| Self(Signature::from(bytes)))"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -20077,7 +20156,7 @@
         "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
+        "legacyCrypto": true,
         "fixedSignature": false,
         "abstractSigner": true,
         "header": true,
@@ -20100,196 +20179,6 @@
         "uses": "Its RPC server reads incoming transactions with this crate.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      }
-    },
-    {
-      "name": "Paladin Validator",
-      "repo": "paladin-bladesmith/paladin-solana",
-      "url": "https://github.com/paladin-bladesmith/paladin-solana",
-      "category": "Validators & Runtime",
-      "stars": 63,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "fae920dda9c8086a5e1d5ae54759ac0d275e41ac",
-      "short_sha": "fae920dd",
-      "pushed_at": "2025-12-10",
-      "files_scanned": 1217,
-      "runtime_status": "FAILED",
-      "source_score": 60,
-      "source_points": 42,
-      "runtime_points": 0,
-      "score": 40,
-      "max_score": 100,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "The validator has size handling and a potential legacy cap. The scanner cannot establish which versions reach that cap.",
-          "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
-          "evidence": [
-            {
-              "file": "core/src/repair/serve_repair.rs",
-              "line": 78,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/core/src/repair/serve_repair.rs#L78",
-              "snippet": "PACKET_DATA_SIZE -"
-            },
-            {
-              "file": "rpc/src/rpc.rs",
-              "line": 4611,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/rpc/src/rpc.rs#L4611",
-              "snippet": "const MAX_BASE64_SIZE: usize = 1644; // Golden, bump if PACKET_DATA_SIZE changes"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
-          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
-          "evidence": [
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 19,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/builtins-default-costs/src/lib.rs#L19",
-              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
-            },
-            {
-              "file": "builtins-default-costs/src/lib.rs",
-              "line": 115,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/builtins-default-costs/src/lib.rs#L115",
-              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
-            },
-            {
-              "file": "core/src/repair/serve_repair.rs",
-              "line": 46,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/core/src/repair/serve_repair.rs#L46",
-              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Validator runtime retains legacy ComputeBudgetInstruction handling for legacy/v0 backwards compatibility; TxV2 header config not yet merged on default branch.",
-          "fix": "Add native TxV2 header priority-fee and compute-limit parsing while keeping legacy/v0 ComputeBudgetInstruction compatibility.",
-          "evidence": [
-            {
-              "file": "banking-bench/src/main.rs",
-              "line": 186,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/banking-bench/src/main.rs#L186",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
-            },
-            {
-              "file": "banking-bench/src/main.rs",
-              "line": 187,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/banking-bench/src/main.rs#L187",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(TRANSFER_TRANSACTION_COST),"
-            },
-            {
-              "file": "bench-tps/src/bench.rs",
-              "line": 674,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/bench-tps/src/bench.rs#L674",
-              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit("
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": true,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 3,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 1217,
-        "manifests": 212,
-        "sha256": "944ec77f21cf80ec8e4f72eef391d06a5dcf2c0a06c85c92d025397131ecc518"
-      },
-      "review_note": "The last commit on the default branch dates from December 2025.",
-      "runtime_evidence": {
-        "package": "agave-transaction-view",
-        "versions": [
-          "3.1.4"
-        ],
-        "version": "3.1.4",
-        "entry": "TransactionView::try_new_sanitized",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "agave-transaction-view",
-        "versions": [
-          "3.1.4"
-        ],
-        "version": "3.1.4",
-        "entry": "TransactionView::try_new_sanitized",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
         "tested_at": "2026-12-24T20:16+00:00"
       }
     },
@@ -21262,8 +21151,8 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 532,
       "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -21297,11 +21186,24 @@
           ]
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/solana-utils/src/utils/transaction_size.rs",
+              "line": 63,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/solana-utils/src/utils/transaction_size.rs#L63",
+              "snippet": "+ signers.len() * 64"
+            },
+            {
+              "file": "crates/solana-utils/src/utils/transaction_size.rs",
+              "line": 147,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/solana-utils/src/utils/transaction_size.rs#L147",
+              "snippet": "+ signers.len() * 64"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -21344,8 +21246,8 @@
         "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": true,
         "directBudget": 2,
@@ -22390,8 +22292,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 32,
       "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -22412,11 +22314,30 @@
           "evidence": []
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "packages/wasm-solana/src/transaction.rs",
+              "line": 101,
+              "url": "https://github.com/BitGo/BitGoWASM/blob/b5fcfd626ae203646da588fcd312ff39e2a79d21/packages/wasm-solana/src/transaction.rs#L101",
+              "snippet": "if signature_bytes.len() != 64 {"
+            },
+            {
+              "file": "packages/wasm-solana/src/transaction.rs",
+              "line": 114,
+              "url": "https://github.com/BitGo/BitGoWASM/blob/b5fcfd626ae203646da588fcd312ff39e2a79d21/packages/wasm-solana/src/transaction.rs#L114",
+              "snippet": "let signature = Signature::from(<[u8; 64]>::try_from(signature_bytes).unwrap());"
+            },
+            {
+              "file": "packages/wasm-solana/src/versioned.rs",
+              "line": 220,
+              "url": "https://github.com/BitGo/BitGoWASM/blob/b5fcfd626ae203646da588fcd312ff39e2a79d21/packages/wasm-solana/src/versioned.rs#L220",
+              "snippet": "if signature_bytes.len() != 64 {"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -22452,8 +22373,8 @@
         "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": false,
         "directBudget": 0,
@@ -25130,6 +25051,202 @@
       }
     },
     {
+      "name": "Paladin Validator",
+      "repo": "paladin-bladesmith/paladin-solana",
+      "url": "https://github.com/paladin-bladesmith/paladin-solana",
+      "category": "Validators & Runtime",
+      "stars": 63,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "fae920dda9c8086a5e1d5ae54759ac0d275e41ac",
+      "short_sha": "fae920dd",
+      "pushed_at": "2025-12-10",
+      "files_scanned": 1217,
+      "runtime_status": "FAILED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
+      "score": 35,
+      "max_score": 100,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "rpc/src/rpc.rs",
+              "line": 4611,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/rpc/src/rpc.rs#L4611",
+              "snippet": "const MAX_BASE64_SIZE: usize = 1644; // Golden, bump if PACKET_DATA_SIZE changes"
+            },
+            {
+              "file": "core/src/repair/serve_repair.rs",
+              "line": 78,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/core/src/repair/serve_repair.rs#L78",
+              "snippet": "PACKET_DATA_SIZE -"
+            },
+            {
+              "file": "core/src/shred_fetch_stage.rs",
+              "line": 437,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/core/src/shred_fetch_stage.rs#L437",
+              "snippet": ".filter(|(_, _, bytes)| bytes.len() <= PACKET_DATA_SIZE)"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
+          "evidence": [
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 19,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/builtins-default-costs/src/lib.rs#L19",
+              "snippet": "bpf_loader, bpf_loader_deprecated, bpf_loader_upgradeable, compute_budget, ed25519_program,"
+            },
+            {
+              "file": "builtins-default-costs/src/lib.rs",
+              "line": 115,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/builtins-default-costs/src/lib.rs#L115",
+              "snippet": "(ed25519_program::id(), BuiltinCost::NotMigrating),"
+            },
+            {
+              "file": "core/src/repair/serve_repair.rs",
+              "line": 46,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/core/src/repair/serve_repair.rs#L46",
+              "snippet": "solana_signature::{Signature, SIGNATURE_BYTES},"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Validator runtime retains legacy ComputeBudgetInstruction handling for legacy/v0 backwards compatibility; TxV2 header config not yet merged on default branch.",
+          "fix": "Add native TxV2 header priority-fee and compute-limit parsing while keeping legacy/v0 ComputeBudgetInstruction compatibility.",
+          "evidence": [
+            {
+              "file": "banking-bench/src/main.rs",
+              "line": 186,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/banking-bench/src/main.rs#L186",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_price(compute_unit_price),"
+            },
+            {
+              "file": "banking-bench/src/main.rs",
+              "line": 187,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/banking-bench/src/main.rs#L187",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(TRANSFER_TRANSACTION_COST),"
+            },
+            {
+              "file": "bench-tps/src/bench.rs",
+              "line": 674,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/bench-tps/src/bench.rs#L674",
+              "snippet": "instructions.push(ComputeBudgetInstruction::set_compute_unit_limit("
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/paladin-bladesmith/paladin-solana/blob/fae920dda9c8086a5e1d5ae54759ac0d275e41ac/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": true,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 3,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 1217,
+        "manifests": 212,
+        "sha256": "944ec77f21cf80ec8e4f72eef391d06a5dcf2c0a06c85c92d025397131ecc518"
+      },
+      "review_note": "The last commit on the default branch dates from December 2025.",
+      "runtime_evidence": {
+        "package": "agave-transaction-view",
+        "versions": [
+          "3.1.4"
+        ],
+        "version": "3.1.4",
+        "entry": "TransactionView::try_new_sanitized",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "agave-transaction-view",
+        "versions": [
+          "3.1.4"
+        ],
+        "version": "3.1.4",
+        "entry": "TransactionView::try_new_sanitized",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00"
+      }
+    },
+    {
       "name": "Realms Governance App",
       "repo": "Mythic-Project/governance-ui",
       "url": "https://github.com/Mythic-Project/governance-ui",
@@ -25875,6 +25992,12 @@
           "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
           "evidence": [
             {
+              "file": "ts-sdk/whirlpool/src/actionHelpers.ts",
+              "line": 70,
+              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/ts-sdk/whirlpool/src/actionHelpers.ts#L70",
+              "snippet": "const TX_BASE64_ENCODED_SIZE_LIMIT = 1644;"
+            },
+            {
               "file": "legacy-sdk/common/src/web3/transactions/constants.ts",
               "line": 4,
               "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/transactions/constants.ts#L4",
@@ -25885,12 +26008,6 @@
               "line": 616,
               "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/common/src/web3/transactions/transactions-builder.ts#L616",
               "snippet": "if (serialized.length > PACKET_DATA_SIZE) {"
-            },
-            {
-              "file": "legacy-sdk/whirlpool/src/instructions/composites/collect-protocol-fees.ts",
-              "line": 133,
-              "url": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/legacy-sdk/whirlpool/src/instructions/composites/collect-protocol-fees.ts#L133",
-              "snippet": "if (txSize > PACKET_DATA_SIZE) {"
             }
           ]
         },
@@ -26189,158 +26306,6 @@
         "passed": 0,
         "unreadable": 4,
         "tested_at": "2026-12-24T20:16+00:00"
-      }
-    },
-    {
-      "name": "Pyth Crosschain",
-      "repo": "pyth-network/pyth-crosschain",
-      "url": "https://github.com/pyth-network/pyth-crosschain",
-      "category": "Multisigs, Oracles & Bridges",
-      "stars": 253,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
-      "short_sha": "75aa0e3f",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 954,
-      "runtime_status": "UNTESTED",
-      "source_score": 40,
-      "source_points": 28,
-      "runtime_points": 0,
-      "score": 28,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "governance/xc_admin/packages/xc_admin_cli/src/index.ts",
-              "line": 807,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/xc_admin_cli/src/index.ts#L807",
-              "snippet": "const destinationTokenAccount = await getAssociatedTokenAddress("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
-          "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
-          "evidence": [
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 34,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L34",
-              "snippet": "PACKET_DATA_SIZE - 52;"
-            },
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 208,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L208",
-              "snippet": "if (sizeWithComputeUnits <= PACKET_DATA_SIZE) {"
-            },
-            {
-              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
-              "line": 273,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L273",
-              "snippet": "if (sizeWithInstruction > PACKET_DATA_SIZE) {"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "contract_manager/src/core/contracts/svm.ts",
-              "line": 354,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L354",
-              "snippet": ".add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }))"
-            },
-            {
-              "file": "governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts",
-              "line": 204,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts#L204",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 1_000_000 }),"
-            },
-            {
-              "file": "target_chains/solana/cli/src/main.rs",
-              "line": 511,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/cli/src/main.rs#L511",
-              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(400_000);"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
-          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "apps/staking/src/components/WalletTester/index.tsx",
-              "line": 200,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/apps/staking/src/components/WalletTester/index.tsx#L200",
-              "snippet": "const receiptAddress = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "contract_manager/src/core/contracts/solana.ts",
-              "line": 91,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/solana.ts#L91",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "contract_manager/src/core/contracts/svm.ts",
-              "line": 136,
-              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L136",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": true,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": true,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 5,
-        "modernSdk": false,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 954,
-        "manifests": 99,
-        "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
-      },
-      "no_reader": {
-        "commit": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21"
       }
     },
     {
@@ -28903,6 +28868,12 @@
               "line": 134,
               "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L134",
               "snippet": "size += compact_len(num_signers) + num_signers * 64;"
+            },
+            {
+              "file": "sdk-libs/program-test/src/logging/mod.rs",
+              "line": 352,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/program-test/src/logging/mod.rs#L352",
+              "snippet": "let sig_bytes: [u8; 64] = signature.as_ref().try_into().unwrap_or([0u8; 64]);"
             }
           ]
         },
@@ -28995,6 +28966,165 @@
         "fixtures": 4,
         "passed": 0,
         "tested_at": "2026-12-24T20:16+00:00"
+      }
+    },
+    {
+      "name": "Pyth Crosschain",
+      "repo": "pyth-network/pyth-crosschain",
+      "url": "https://github.com/pyth-network/pyth-crosschain",
+      "category": "Multisigs, Oracles & Bridges",
+      "stars": 253,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "short_sha": "75aa0e3f",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 954,
+      "runtime_status": "UNTESTED",
+      "source_score": 20,
+      "source_points": 14,
+      "runtime_points": 0,
+      "score": 14,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 1+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "governance/xc_admin/packages/xc_admin_cli/src/index.ts",
+              "line": 807,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/xc_admin_cli/src/index.ts#L807",
+              "snippet": "const destinationTokenAccount = await getAssociatedTokenAddress("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
+          "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
+          "evidence": [
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 34,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L34",
+              "snippet": "PACKET_DATA_SIZE - 52;"
+            },
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 208,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L208",
+              "snippet": "if (sizeWithComputeUnits <= PACKET_DATA_SIZE) {"
+            },
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 273,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L273",
+              "snippet": "if (sizeWithInstruction > PACKET_DATA_SIZE) {"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "target_chains/solana/sdk/js/solana_utils/src/transaction.ts",
+              "line": 136,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/sdk/js/solana_utils/src/transaction.ts#L136",
+              "snippet": "signers.size * 64 + // array of signatures"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "contract_manager/src/core/contracts/svm.ts",
+              "line": 354,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L354",
+              "snippet": ".add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }))"
+            },
+            {
+              "file": "governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts",
+              "line": 204,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/governance/xc_admin/packages/crank_pythnet_relayer/src/index.ts#L204",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 1_000_000 }),"
+            },
+            {
+              "file": "target_chains/solana/cli/src/main.rs",
+              "line": 511,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/target_chains/solana/cli/src/main.rs#L511",
+              "snippet": "ComputeBudgetInstruction::set_compute_unit_limit(400_000);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "apps/staking/src/components/WalletTester/index.tsx",
+              "line": 200,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/apps/staking/src/components/WalletTester/index.tsx#L200",
+              "snippet": "const receiptAddress = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "contract_manager/src/core/contracts/solana.ts",
+              "line": 91,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/solana.ts#L91",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "contract_manager/src/core/contracts/svm.ts",
+              "line": 136,
+              "url": "https://github.com/pyth-network/pyth-crosschain/blob/75aa0e3f04511bdea5b77aacb4d76d03a10d4c21/contract_manager/src/core/contracts/svm.ts#L136",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": true,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 954,
+        "manifests": 99,
+        "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
+      },
+      "no_reader": {
+        "commit": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21"
       }
     },
     {
@@ -29223,10 +29353,10 @@
           "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
           "evidence": [
             {
-              "file": "sdk/src/driftClient.ts",
-              "line": 204,
-              "url": "https://github.com/velocity-exchange/protocol-v2/blob/13e8e9b8d614f3b62e3a65a8c372c819e6529aeb/sdk/src/driftClient.ts#L204",
-              "snippet": "import nacl from 'tweetnacl';"
+              "file": "programs/drift/src/validation/sig_verification.rs",
+              "line": 64,
+              "url": "https://github.com/velocity-exchange/protocol-v2/blob/13e8e9b8d614f3b62e3a65a8c372c819e6529aeb/programs/drift/src/validation/sig_verification.rs#L64",
+              "snippet": "pub signature: [u8; 64],"
             },
             {
               "file": "programs/drift/src/validation/sig_verification.rs",
@@ -29235,10 +29365,10 @@
               "snippet": "use solana_program::ed25519_program::ID as ED25519_ID;"
             },
             {
-              "file": "programs/pyth-lazer/src/signature.rs",
-              "line": 6,
-              "url": "https://github.com/velocity-exchange/protocol-v2/blob/13e8e9b8d614f3b62e3a65a8c372c819e6529aeb/programs/pyth-lazer/src/signature.rs#L6",
-              "snippet": "ed25519_program, program_memory::sol_memcmp, pubkey::PUBKEY_BYTES, sysvar,"
+              "file": "programs/drift/src/validation/sig_verification.rs",
+              "line": 73,
+              "url": "https://github.com/velocity-exchange/protocol-v2/blob/13e8e9b8d614f3b62e3a65a8c372c819e6529aeb/programs/drift/src/validation/sig_verification.rs#L73",
+              "snippet": "signature: &[u8; 64],"
             }
           ]
         },

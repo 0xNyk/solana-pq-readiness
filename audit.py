@@ -430,6 +430,7 @@ REVIEW_NOTES = {
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
     "rpcpool/yellowstone-jet": "Jet decodes each transaction with solana-transaction 4.3, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
+    "solana-program/ed25519": "This program exists to verify Ed25519 signatures, so the signature check cannot pass here. That is no defect.",
     "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
     "solana-foundation/solana-keychain": "Experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends are opt-in and unaudited. Default backends still sign with Ed25519.",
     "firedancer-io/agave": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
@@ -508,6 +509,10 @@ REVIEWED_LIMITS = {
             ("apps/jet/src/transaction_handler.rs", "if wire_transaction.len() > PACKET_DATA_SIZE {"),
             ("crates/tpu-client/src/core.rs", "if tx.wire.len() > PACKET_DATA_SIZE && !self.config.unsafe_allow_arbitrary_txn_size {"),
         }),
+    "raydium-io/raydium-sdk-V2": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, written here as 1,644 base64 characters. That is correct for those formats.", {
+            ("src/common/txTool/txUtils.ts", "export const MAX_BASE64_SIZE = 1644;"),
+        }),
     "OneKeyHQ/app-monorepo": ("Two of the 1,232-byte limits apply to off-chain messages.", {
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "maxLength = 1232;"),
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "const maxLength = format === 2 ? 65_535 : 1232;"),
@@ -532,7 +537,19 @@ REVIEWED_LIMITS = {
 
 # The reviewed lines use a constant that another file sets. They count again when its value changes.
 REVIEWED_DEFINITIONS = {
-    "rpcpool/yellowstone-jet": ("crates/tpu-client/src/core.rs", "pub const PACKET_DATA_SIZE: usize = 4096;"),
+    "rpcpool/yellowstone-jet": (
+        ("crates/tpu-client/src/core.rs", "pub const PACKET_DATA_SIZE: usize = 4096;"),
+        ("apps/jet/src/solana.rs", "yellowstone_jet_tpu_client::core::PACKET_DATA_SIZE,"),
+        ("apps/jet/src/transaction_handler.rs", "yellowstone_jet_tpu_client::core::PACKET_DATA_SIZE,"),
+    ),
+}
+
+# 64-byte signatures of another scheme that a person read. The scanner skips only these exact lines.
+OTHER_SIGNATURES = {
+    "smartcontractkit/chainlink-ccip": {(  # Ethereum-style signatures of Chainlink's risk network, never read on Solana
+        "chains/solana/contracts/programs/ccip-offramp/src/context.rs",
+        "pub rmn_signatures: Vec<[u8; 64]>, // placeholder for stable interface; r = 32, s = 32; https://github.com/smartcontractkit/chainlink/blob/d1a9f8be2f222ea30bdf7182aaa6428bfa605cf7/contracts/src/v0.8/ccip/interfaces/IRMNRemote.sol#L9",
+    )},
 }
 
 VALIDATOR_RUNTIME_REPOS = {
@@ -907,11 +924,13 @@ def audit_literal_is_code(line, start, masked):
 
 
 def has_legacy_sdk_call(code_lines, i, line=""):
+    quoted = len(re.findall(r"\.\s*toBuffer\s*\(\s*['\"`]", line))
     for call in _V1_CALL.finditer(code_lines[i]):
         if call[0].startswith("PublicKey"):
             return True
         # Masking turns a quoted argument into a space. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
-        if call[0].endswith(" )") and re.search(r"\.\s*toBuffer\s*\(\s*['\"`]", line):
+        if call[0].endswith(" )") and quoted:
+            quoted -= 1
             continue
         # Inspect the receiver of this call only. The same expression can
         # serialize a big number or an image as well as a public key.
@@ -1102,6 +1121,7 @@ _GO_ED25519 = re.compile(
     r"|\bsolana\w*\.(?:SignatureLength|Ed25519ProgramID)\b"
     r"|(?:\bs|S)ig(?:nature)?s?(?:Array|Bytes)?\b[^\n]{0,30}\[64\]byte\b"
     r"|(?:\bs|S)ig(?:nature)?(?:Bytes)?\s*\)\s*(?:[!=]=|<|>)\s*64\b"
+    r"|\b(?:\w*S|s)olana\w*SignatureLen(?:gth)?\s*=\s*64\b"
 )
 _GO_HEADER_CONFIG = re.compile(r"\bTransactionConfig\s*\.\s*With(?:ComputeUnitLimit|PriorityFee)\s*\(")
 _GO_LEGACY_SIZE = re.compile(r"\b(\w{0,40}[lL]egacy\w{0,40})[ \t]*(?:[ \t]\w{1,20}[ \t]*)?=[ \t]*1232\b")
@@ -1213,7 +1233,27 @@ def has_other_size_use(code):
 
 
 _OFFCHAIN_LIMIT = re.compile(r"\bconst\s+MAX_HARDWARE_WALLET_SIGNABLE_MESSAGE_BYTES\s*=\s*1232\s*;")
-_OTHER_CURVE = re.compile(r"secp256|\bp-?256\b|webauthn", re.I)
+_OTHER_CURVE = re.compile(
+    r"secp256|\bp-?256\b|webauthn|recovery_?id|\brecid\b|ecrecover|(?<![a-z])evm|(?-i:Evm|(?<![A-Z])EVM)|ethereum", re.I
+)
+_OTHER_SCHEME = re.compile(r"(?<![a-z])bls|schnorr", re.I)
+_GENERATED = re.compile(r"auto-?generated|@generated", re.I)
+# A name for one signature or a list of them. `signer` and `signing_key` are something else.
+_SIGNATURE_NAME = r"\b(?:\w{0,40}_)?(?:[sS]ig|\w{0,40}[sS]ignature)s?(?:_?[bB]ytes|_?[aA]rray)?\b"
+_RUST_SIGNATURE = re.compile(
+    # A 64-byte return value belongs to the function, not to its signature argument.
+    rf"{_SIGNATURE_NAME}(?![^\n;,{{}}\[(]{{0,30}}\)\s*->)[^\n;,{{}}]{{0,30}}(?:\[u8;\s*64\]|\bArray<u8,\s*64>)"
+    rf"|\[u8;\s*64\][^\n;,{{}}]{{0,30}}{_SIGNATURE_NAME}"
+    rf"|{_SIGNATURE_NAME}\.len\(\)\s*(?:[!=]=|<|>)\s*64\b"
+    r"|\bed25519::PROGRAM_ID\b"
+)
+# 1,232 bytes take 1,644 characters in base64.
+_BASE64_CAP = re.compile(
+    r"\b(?!\w{0,40}legacy)(?=\w{0,40}(?:max|size|limit|len|bytes|chars))"
+    r"\w{0,40}(?:base64|b64|encoded|(?<!c)tx|transaction|packet)\w{0,40}\s*(?::\s*\w+\s*)?=\s*1644\b"
+    r"|\b(?!\w{0,40}legacy)\w{0,40}(?:base64|b64|encoded|(?<!c)tx|transaction)\w{0,40}\.(?:length|len\(\))\s*[<>]=?\s*1644\b",
+    re.I,
+)
 _RUST_V1_CONFIG = re.compile(r"\bv1::(?:\{[^{};]*?)?(?<!\w)(?P<config>TransactionConfig)\b")
 _DIGIT_GROUPS = re.compile(r"(?<=\d)_(?=\d{3}\b)")
 _RUST_OFFCHAIN_FN = re.compile(r"\bfn\s+\w*off_?chain\w*[^{};]*\{")
@@ -1914,14 +1954,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = []
     selectors = js_version_selectors(src_files, full_name, sha)
     reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
-    if definition := REVIEWED_DEFINITIONS.get(full_name):
-        rel, line = definition
+    for rel, line in REVIEWED_DEFINITIONS.get(full_name, ()):
         if not any(r == rel and line in map(str.strip, p.read_text(encoding="utf-8").split("\n")) for r, p in src_files):
             reviewed_limits = set()
     newer_cap = newer_size_cap(src_files, full_name, sha, reviewed_limits)
     reviewed_seen = False
+    # Agave uses this name for its V1 maximum. Elsewhere it can hold the old one.
+    small = re.compile(r"\bMAX_BASE64_SIZE\b[^\n=]{0,20}=\s*1_?644\b")
+    small_base64 = any(small.search(text) and small.search(mask_non_code(text)) for text in (p.read_text(encoding="utf-8") for _, p in src_files))
 
     crypto_hard_ed25519 = []
+    legacy_signatures = []
     fixed_signature = None
     crypto_abstracted = []
     crypto_pq_support = []
@@ -2016,15 +2059,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         re.I,
     )
 
+    signer_word = r"(?-i:(?<![A-Za-z0-9])[sS]ign|(?<=[a-z0-9])Sign|(?<![A-Za-z0-9])SIGN)"
     re_crypto_hard = re.compile(
         r"\bEd25519Program\b|\bed25519_program\b|\btweetnacl\b|\bnacl\.sign\b|\bed25519_dalek\b|@noble/curves/ed25519|\bfd_ed25519_verify\b|\bCX_CURVE_Ed25519\b|\bFD_TXN_SIGNATURE_SZ\b|\bSIGNATURE_LENGTH\s+64\b"
         r"|\b(?:solana_ed25519|curve25519_dalek(?!::edwards::CompressedEdwardsY\b))\b|\bsolana_signature::[^\n;]*\bSIGNATURE_BYTES\b"
         r"|@noble/ed25519|\balgorithms::ed25519\b|\bED25519_SHA_512\b|\b(?:generateKey|importKey|sign|verify)\(\s*['\"]Ed25519\b"
         r"|\bnum_?(?:required_?)?sign\w*(?:\s+as\s+usize)?\s*\*\s*64\b|\b64\s*\*\s*num_?(?:required_?)?sign\w*"
-        r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*=\s*64\b"
+        r"|\bSIGNATURE_LENGTH_IN_BYTES\b|\bSIGNATURE_BYTES\s*(?::\s*\w+\s*)?=\s*64\b"
         r"|(?:signature|sig)\w*\.(?:byteLength|length)\s*(?:!==|===|!=|==|<|>)\s*64\b"
-        r"|\b\[u8;\s*64\]\b[^\n]{0,30}(?:sig|signature)"
-        r"|(?:sig|signature)[^\n]{0,30}\b\[u8;\s*64\]\b",
+        # `designers` is no list of signers, so the word has to start here.
+        rf"|{signer_word}(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count)(?:\s+as\s+\w+)?\s*\*\s*64\b"
+        rf"|\b64\s*\*\s*\w{{0,40}}{signer_word}(?:er|ature)s?(?:\.(?:size|length|len\(\))|_?count\b)",
         re.I,
     )
     re_crypto_abstract = re.compile(
@@ -2118,6 +2163,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if is_js and "1232" in wire_line and "offchain-messages" in Path(rel).parts:
                 wire_line = _OFFCHAIN_LIMIT.sub("", wire_line)
             wire_line = re_packet_definition.sub("", wire_line)
+            base64_cap = _BASE64_CAP.search(wire_line)
+            if small_base64:
+                wire_line = re.sub(r"\bMAX_BASE64_SIZE\b", "", wire_line)
             packet_cap = (
                 re_packet_cap.search(wire_line)
                 and not re.search(r"chunk", wire_line, re.I)
@@ -2125,7 +2173,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             )
             reviewed = (rel, stripped) in reviewed_limits
             reviewed_seen |= reviewed
-            if not reviewed and (packet_cap or re_wire_1232.search(wire_line)):
+            if not reviewed and (packet_cap or base64_cap or re_wire_1232.search(wire_line)):
                 if not (is_validator_runtime and re.search(r"\bMAX_BASE64_LEGACY_SIZE\b", line)):
                     fallback = None
                     if rel.endswith(".rs") and _RUST_LEGACY_LIMIT.search(wire_line):
@@ -2168,6 +2216,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             match = re_crypto_hard.search(code_lines[i])
+            legacy_signature = False
+            if (
+                not match
+                and rel.endswith(".rs")
+                and (rel, stripped) not in OTHER_SIGNATURES.get(full_name, ())
+                # Generated decoders copy another program's fields without naming the signature scheme.
+                and not _GENERATED.search(" ".join(lines[:5]))
+            ):
+                match = _RUST_SIGNATURE.search(code_lines[i])
+                # A validator keeps 64-byte signatures for older transactions. That alone is no failure.
+                legacy_signature = bool(match) and is_validator_runtime
             if not match and is_go:
                 match = _GO_ED25519.search(code_lines[i])
             if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
@@ -2180,7 +2239,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             # P-256 and secp256k1 signatures are 64 bytes too. Passkey checks say nothing about Solana signatures.
             if match and "64" in match[0]:
                 nearby = rel + "\n" + "\n".join(lines[max(0, i - 12) : i + 13])
-                if _OTHER_CURVE.search(nearby) and "ed25519" not in nearby.lower():
+                if (_OTHER_CURVE.search(nearby) or _OTHER_SCHEME.search(code_lines[i])) and "ed25519" not in nearby.lower():
                     match = None
             # Base58 text of a 64-byte signature has 64 to 88 characters. A range check on it is not a byte length.
             if match and "64" in match[0] and re.search(r"length\s*>\s*88\b", "\n".join(code_lines[i : i + 5])):
@@ -2188,7 +2247,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if match:
                 # Scoring must not depend on the first few displayed examples,
                 # unrelated numbers in a line, or snippet truncation.
-                if fixed_signature is None and (
+                if legacy_signature:
+                    legacy_signatures.append(make_evidence(full_name, sha, rel, lno, line))
+                elif fixed_signature is None and (
                     re.search(r"\b64\b|nacl", match[0], re.I) or (is_go and _GO_SIGNATURE_SIZE.search(match[0]))
                 ):
                     fixed_signature = make_evidence(full_name, sha, rel, lno, line)
@@ -2212,6 +2273,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
 
     if fixed_signature:
         crypto_hard_ed25519.insert(0, fixed_signature)
+    only_legacy_signatures = bool(legacy_signatures) and not crypto_hard_ed25519
+    crypto_hard_ed25519 += legacy_signatures[:3]
     checks = {}
 
     # Check 1: off_curve
@@ -2255,6 +2318,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     selected = {name: value for name, value in selectors.items() if any(s == ("selector", name) for s, _ in wire_hardcaps)}
     guarded.update(("selector", name) for name in selected)
     wire_hardcaps = [evidence for scope, evidence in wire_hardcaps if scope not in guarded]
+    # A base64 limit always applies to whole transactions, so show it first.
+    wire_hardcaps.sort(key=lambda e: not _BASE64_CAP.search(_DIGIT_GROUPS.sub("", e["snippet"])))
     wire_txv2_support = list(size_switches.values()) + wire_txv2_support
     wire_txv2_support.extend(js_switches.values())
     incomplete = next((f for f in js_switches if f in js_v1_only), None)
@@ -2380,7 +2445,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "points": 10,
                 "summary": vr_notes.get(
                     "crypto_assumptions",
-                    "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+                    f"Validator runtime retains {'64-byte signatures' if only_legacy_signatures else 'Ed25519 program references'} for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
                 ),
                 "fix": vr_notes.get(
                     "crypto_fix",
