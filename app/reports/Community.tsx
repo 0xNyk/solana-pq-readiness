@@ -372,10 +372,10 @@ export default function Community() {
             <div className="cp-boundary">
               <span className="cp-boundary-label">Verification boundary</span>
               <p>
-                Recorded Dec 24, 2026 at f9fa278. On random and damaged
-                transactions it gave the same answer as the two Rust parsers in
-                Agave’s V2 pull request, with the network’s limits added. It
-                does not verify signatures and has not been audited.
+                Recorded Dec 24, 2026 at 22fbabf. On random and damaged
+                transactions it gave the same answer as the two Rust parsers
+                that Agave’s V2 pull request uses, with the network’s limits
+                added. It does not verify signatures and has not been audited.
               </p>
             </div>
             <div className="cp-links">

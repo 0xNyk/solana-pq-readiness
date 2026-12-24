@@ -654,20 +654,28 @@ def mask_other_ml_dsa(repo, rel, code):
     return _VOTE_KEY_NAME.sub(blank, code)
 
 
-_BUDGET_ALIAS = re.compile(
-    r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)\s*(?:\bas\b|:(?!:))\s*([A-Za-z$][\w$]*)"  # import { X as Y }, use X as Y, { X: Y }
-    r"|\b(?:const|let|var)\s+([A-Za-z$][\w$]*)\s*=\s*(?:\w+\s*\.\s*)?(ComputeBudgetProgram)\s*(?:;|$)", re.M
+_BUDGET_ALIASES = [re.compile(p) for p in (
+    r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)\s+as\s+([A-Za-z$][\w$]*)",  # import { X as Y } or use X as Y
+    r"\{[^{}]*\b(ComputeBudgetProgram)\s*:\s*([A-Za-z$][\w$]*)[^{}]*\}\s*=(?!=)",  # const { X: Y } =
+    r"\b(?:const|let|var)\s+(?=[^=;]{0,200}=\s*(?:\w+\s*\.\s*)?(ComputeBudgetProgram)[ \t]*(?:[;,]|\Z|\n(?!\s*[.?!(\[])))"
+    r"([A-Za-z$][\w$]*)\s*(?::\s*typeof\s+[\w.]+\s*)?=",  # const Y = X
+)]
+_PARENTHESIZED_BUDGET = re.compile(r"(?<![\w$)\]])\([ \t]*((?:\w+\.)?ComputeBudgetProgram)[ \t]*\)(?=\s*[!?]?\.\s*set)")
+_WRAPPED_BUDGET_CALL = re.compile(
+    r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)(\s*)[!?]?(\.|::)(\s*)(set\w+\s*\()"
 )
-_WRAPPED_BUDGET_CALL = re.compile(r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)(\s*)[!?]?(\.|::)(\s*)(set\w+\s*\()")
 
 
 def plain_budget_calls(code):
     """Write renamed and wrapped legacy compute budget calls in the usual form. Every line keeps its number."""
     if "ComputeBudget" not in code:
         return code
-    for m in list(_BUDGET_ALIAS.finditer(code)):
-        name, alias = (m[1], m[2]) if m[1] else (m[4], m[3])
-        code = re.sub(rf"(?<![\w$.]){re.escape(alias)}(?=\s*(?:\.|::)\s*set)", name, code)
+    names = {m[2]: m[1] for pattern in _BUDGET_ALIASES for m in pattern.finditer(code)}
+    if names:
+        code = re.sub(
+            r"(?<![\w$.])([A-Za-z$][\w$]*)(?=\s*[!?]?(?:\.|::)\s*set)", lambda m: names.get(m[1], m[1]), code
+        )
+    code = _PARENTHESIZED_BUDGET.sub(r"\1", code)
     return _WRAPPED_BUDGET_CALL.sub(
         lambda m: m[1] + m[3] + m[5] + "\n" * (m[2] + m[4]).count("\n"), code
     )

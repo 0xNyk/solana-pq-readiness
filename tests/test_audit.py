@@ -641,6 +641,9 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.ts", "tx.add(\n  web3.ComputeBudgetProgram.\n  setComputeUnitPrice(x));", 2),
             ("src/a.ts", "import { ComputeBudgetProgram as CB } from 'web3';\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const CB = web3.ComputeBudgetProgram;\nCB\n  .setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const CB: typeof ComputeBudgetProgram = ComputeBudgetProgram\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "const { Keypair, ComputeBudgetProgram: CB } = require('web3');\nCB.setComputeUnitLimit(x);", 2),
+            ("src/a.ts", "tx.add((web3.ComputeBudgetProgram).setComputeUnitLimit(x));", 1),
             ("src/a.rs", "use budget::ComputeBudgetInstruction as Budget;\nfn a() { Budget::set_compute_unit_limit(1); }", 2),
         ):
             with self.subTest(code=code):
@@ -649,6 +652,9 @@ fn log() { println!("old 1232-byte cap"); }
         for code in (
             "import { ComputeBudgetProgram as CB } from 'web3';\nother.CB.setComputeUnitLimit(x);",
             "const CB = ComputeBudgetProgram.programId;\nCB.setComputeUnitLimit(x);",
+            "const CB = ComputeBudgetProgram\n  .programId;\nCB.setComputeUnitLimit(x);",
+            "const CB = v1 ? web3.ComputeBudgetProgram : builder;\nbuilder.setComputeUnitLimit(x);",
+            "mock({ ComputeBudgetProgram: actual });\nactual.setComputeUnitLimit(x);",
             "ComputeBudgetProgram\n  .programId;",
         ):
             with self.subTest(code=code):
