@@ -19,6 +19,7 @@ class SavedCapacityTests(unittest.TestCase):
                 self.assertEqual(kept, sorted(kept, reverse=True))
             agave, firedancer, old = (scheme["kept"][k] for k in ("agave", "firedancer", "agave-old"))
             self.assertTrue(all(a <= b <= c for a, b, c in zip(agave, firedancer, old)))
+            self.assertTrue(all(a <= b for a, b in zip(old, scheme["kept"]["agave-proposed"])))
             low, high = scheme["kept_at_100m_range"]
             self.assertTrue(low <= agave[-1] <= high)
         self.assertEqual(sum(SAVED["full_blocks_by_day"]), SAVED["full_blocks"])
@@ -32,6 +33,8 @@ class CapacityModelTests(unittest.TestCase):
         # The default 8,000 KiB is 6,809 shreds or 212 sets, which leave 103 batches of 61,624 - 8,240 B.
         self.assertEqual(capacity.FIREDANCER_SHREDS, 6_809)
         self.assertEqual(capacity.LEADERS[2]["bytes"], 103 * 53_384)
+        # The proposed Agave limit is 508 sets of 30,816 B.
+        self.assertEqual(capacity.LEADERS[3]["bytes"], 508 * 30_816)
 
     def test_saved_summary_matches_the_saved_rows(self):
         summary = json.loads(json.dumps(capacity.summarize(capacity.load())))

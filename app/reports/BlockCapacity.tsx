@@ -163,8 +163,13 @@ export default function BlockCapacity() {
             alone. If Agave leaders still stop at {mib(leaders[0].bytes)} of
             data per block then, full blocks would lose about {lost}% of their
             throughput. Firedancer’s default setting would lose about{" "}
-            {100 - Math.round(ml.kept.firedancer[last])}%. A limit near{" "}
-            {mib(leaders[1].bytes)} would avoid almost all of the loss.
+            {100 - Math.round(ml.kept.firedancer[last])}%.{" "}
+            <a href="https://github.com/anza-xyz/agave/pull/17390">
+              A change proposed for Agave
+            </a>{" "}
+            would allow up to {mib(leaders[3].bytes)} before padding. In this
+            model, full blocks would then keep{" "}
+            {pct(ml.kept["agave-proposed"][last])}.
           </p>
         </div>
         <a
@@ -316,6 +321,19 @@ export default function BlockCapacity() {
         for them. Operators can raise it to about{" "}
         {mib(model.firedancer_ceiling_bytes)}, where the network’s cap of{" "}
         {fmt(model.shred_cap)} data shreds takes over.
+      </p>
+      <p className="replay-footnote">
+        The{" "}
+        <a href="https://github.com/anza-xyz/agave/pull/17390">
+          proposed Agave change
+        </a>{" "}
+        drops the byte limit and counts sets of 32 data shreds instead. A 200 ms
+        block could use {fmt(model.shred_cap / 32 - 4)} sets, or{" "}
+        {mib(leaders[3].bytes)} before padding. That is more than Firedancer’s{" "}
+        {mib(model.firedancer_ceiling_bytes)} because that figure already
+        subtracts the worst-case padding. The change was not merged when we
+        checked on December 24, 2026. We have not tested whether the network can
+        send and replay blocks that large in time.
       </p>
       <p className="replay-footnote">
         We also refilled the full blocks to 100M with their own transactions and
