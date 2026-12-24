@@ -1348,14 +1348,16 @@ def has_v2_limit(code, rust=False):
 
 
 # The default has to belong to the name: no comma, brace or second assignment may stand between them.
+# A value goes on to the next line only around an operator, and `parseInt(x, 10)` may hold a comma.
 _SETTING = re.compile(
-    r"\b([A-Za-z_]\w*)\s{0,9}(?::\s{0,9}\w+\s{0,9})?(?::?=|:)\s{0,40}"
-    r"(?P<value>[^;,{}=]{0,300}?(?:\?\?|\|\||\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],))"
+    r"\b([A-Za-z_]\w{3,})\s{0,9}(?::\s{0,9}\w+(?:\s?\|\s?\w+){0,3}\s{0,9})?(?:(?P<assign>\?\?|\|\|)=|(?::?=|:)\s{0,40}"
+    r"(?P<value>(?:[^;,{}=\n]|,\s{0,40}1[06]\s{0,40}\)|\n(?:(?<=[(.?|&:]\n)|(?<![(.?|&:]\n)(?=\s{0,80}[.?|&)]))){0,300}?)"
+    r"(?P<op>\?\?|\|\||\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],))"
     rf"\s{{0,40}}[\"']?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[\"']?(?![ \t]*[*/+.<-])"
 )
 _ARGUMENT_DEFAULT = re.compile(
     rf"#\[\w+\([^\]]{{0,400}}?\bdefault_value(?:_t)?\s*=\s*\"?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[^\]]{{0,400}}\]\s*"
-    r"(?:(?:#\[[^\]]{0,300}\]|//[^\n]{0,300})\s*){0,9}(?:pub(?:\(\w+\))?\s+)?(?P<name>\w+)\s*:"
+    r"(?:(?:#\[[^\]]{0,300}\]|//[^\n]{0,300}\n)\s*){0,9}(?:pub(?:\(\w+\))?\s+)?(?P<name>\w+)\s*:"
 )
 
 
@@ -1374,12 +1376,18 @@ def setting_defaults(text, code_lines):
         if not names_transaction_size(name) or words_of(name) & _OTHER_SIZE or "payload" in name.lower():
             continue
         # `serialized_size(&tx).unwrap_or(4096)` is a measured size, not a limit.
-        if not argument and re.search(r"seriali[sz]e|\blen\b|\blength\b", m["value"]):
+        if not argument and re.search(r"seriali[sz]e|\blen\b|\blength\b", m["value"] or ""):
             continue
         breaks = breaks or [b.start() for b in re.finditer("\n", text)]
         lno = bisect.bisect_left(breaks, m.start("name") if argument else m.start()) + 1
-        if re.search(rf"\b{name}\b", code_lines[lno - 1]):
-            yield name, lno, bool(m["v2"])
+        if not re.search(rf"\b{name}\b", code_lines[lno - 1]):
+            continue
+        # A fallback inside a comment is not one.
+        if not argument and m["op"]:
+            operator = re.match(r"\W+|\w+", m["op"])[0]
+            if operator not in code_lines[bisect.bisect_left(breaks, m.start("op"))]:
+                continue
+        yield name, lno, bool(m["v2"])
 
 
 @functools.lru_cache(maxsize=256)
@@ -1521,10 +1529,14 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
     def exports_of(rel):
         return exported_names(code_of(rel))
 
+    @functools.cache
+    def folders_of(sources):
+        return {os.path.dirname(source) for source in sources}
+
     def reaches(known, sources, rel):
         """Whether a name that these files give the limit is the one this file uses."""
         if rel.endswith(".go"):
-            return any(Path(rel).parent == Path(source).parent for source in sources) or known[0].isupper() and f".{known}" in code_of(rel)
+            return os.path.dirname(rel) in folders_of(sources) or known[0].isupper() and f".{known}" in code_of(rel)
         return bool(re.search(rf"\b{known}\b", imported_text(rel, texts[rel], code_of(rel)))) and any(known in exports_of(source) for source in sources)
 
     limits = {}
@@ -1573,6 +1585,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 for other in other_names(name, rel, code_of(rel)):
                     if len(known_as) < 9 or other in known_as:
                         known_as.setdefault(other, set()).add(rel)
+        known_as = {known: frozenset(sources) for known, sources in known_as.items()}
         # The file that defines the limit explains it best, so read that one first.
         for rel, text in sorted(in_family.items(), key=lambda item: item[0] not in defined):
             code = None
