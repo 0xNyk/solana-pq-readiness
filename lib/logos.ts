@@ -109,4 +109,5 @@ export const logos: Record<string, string> = {
   "solana-program/loader-v3": "solana-program",
   "solana-program/loader-v4": "solana-program",
   "solana-program/programmatic-signer": "solana-program",
+  "solana-foundation/solana-keychain": "solana-foundation",
 };
