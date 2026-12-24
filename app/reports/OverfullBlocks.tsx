@@ -135,7 +135,7 @@ export default function OverfullBlocks() {
           <tbody>
             {kinds.map(({ id, name }) => (
               <tr key={id}>
-                <td style={{ whiteSpace: "nowrap" }}>
+                <td className="one-line">
                   <strong>{name}</strong>
                 </td>
                 <td className="num">{pct(same[id][0])}</td>
