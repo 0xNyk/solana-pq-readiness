@@ -812,6 +812,8 @@ fn log() { println!("old 1232-byte cap"); }
             "if (raw.length > 4096) return raw.slice(0, 4096);",
             "if (payload.length > 4096) reject();",
             "if (txLogs.length > 4096) trim();",
+            "if (txHashes.length > 4096) trim();",
+            "const API_V1_LIMITS = { maxSize: 4096, pages: 2 };",
             "if (tx.length > 4096 * 1024) reject();",
             "const ACCOUNT_V1 = { bytes: 4096 };",
         ):
@@ -846,6 +848,12 @@ fn log() { println!("old 1232-byte cap"); }
             "export const V2_INSTRUCTION_DATA_LEN = 40;",
             "export const SIZES = { poolV2: 8192 };",
             "import { POSITION_V2_SIZE } from './layout';",
+            "if (txHashes.length > 8192) trim();",
+            "const HEAP = { v2: 8192 };",
+            "const options = { txStoreSize: 8192 };",
+            "const TX_READ_BYTES = 8192;",
+            "function estimateTransactionV2Size() {}",
+            "const ORACLE_V2_PAYLOAD_LEN = 64;",
         ):
             with self.subTest(other=other):
                 self.assertEqual(self.score_fixture({"src/a.ts": capped, "src/b.ts": other})["checks"]["wire_limit"]["points"], 10)
@@ -875,6 +883,11 @@ fn log() { println!("old 1232-byte cap"); }
             "src/shift.c": "#define TX_LEN 4096\nint x = 1 << TX_LEN;",
             "src/wide.rs": "const MAX_TX_SIZE: usize = 4096 << 10;\nfn f(n: usize) -> bool { n > MAX_TX_SIZE }",
             "src/paren.rs": "const MAX_TX_SIZE: usize = (4096) * 1024;\nfn f(n: usize) -> bool { n > MAX_TX_SIZE }",
+            "src/cast.rs": "const MAX_TX_SIZE: usize = 4096;\nfn f(x: u128) -> u128 { let a = MAX_TX_SIZE as u64; x.min(u64::MAX as u128) }",
+            "src/choice.ts": "const n = big ? txBytes : 4096;\nif (m > txBytes) f();",
+            "src/channel.rs": "fn f(tx: &Sender<u8>) -> bool { tx.len() > 4096 }",
+            "src/cache.rs": "fn f(&self) -> bool { self.tx_cache.len() >= 4096 }",
+            "src/type.rs": "type T = PacketBytes<4096>;",
             "src/log.rs": "const MAX_TX_LOG_BYTES: usize = 4096;\nfn f(n: usize) -> bool { n > MAX_TX_LOG_BYTES }",
             "src/page.ts": "const TX_LIMIT_MAX = 4096;\nif (limit > TX_LIMIT_MAX) reject();",
             "src/sdk.rs": "use solana_message::v1::MAX_TRANSACTION_SIZE;\nfn f(n: usize) -> bool { n > MAX_TRANSACTION_SIZE }",
@@ -904,14 +917,23 @@ fn log() { println!("old 1232-byte cap"); }
         }
         self.assertEqual(self.score_fixture(module)["checks"]["wire_limit"]["points"], 10)
 
-    def test_repeated_imports_do_not_stall_the_scan(self):
-        files = {
-            "src/a.ts": "export const MAX_TX_SIZE = 4096;",
-            "src/b.ts": "// import MAX_TX_SIZE\n" * 5000 + "const ok = n>MAX_TX_SIZE;",
+    def test_hostile_source_does_not_stall_the_scan(self):
+        limit = "export const MAX_TX_SIZE = 4096;\n"
+        rust = "pub const MAX_TX_SIZE: usize = 4096;\n"
+        hostile = {
+            "src/imports.ts": "// import MAX_TX_SIZE\n" * 15000,
+            "src/table.ts": limit + "V1_" * 150000,
+            "src/dots.ts": limit + "a." * 200000,
+            "src/hits.ts": limit + "if(tx.length>4096)f();\n" * 20000,
+            "src/path.rs": rust + "a::" * 150000 + "MAX_TX_SIZE",
+            "src/uses.rs": rust + "use x::y MAX_TX \n" * 25000,
+            "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
         }
-        started = time.monotonic()
-        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 10)
-        self.assertLess(time.monotonic() - started, 5)
+        for path, source in hostile.items():
+            with self.subTest(path=path):
+                started = time.monotonic()
+                self.score_fixture({path: source})
+                self.assertLess(time.monotonic() - started, 6)
 
     def test_c_comments_are_not_evidence(self):
         comment = "/* The only format with a transaction\n   size above 1232 bytes. */\nint x;"

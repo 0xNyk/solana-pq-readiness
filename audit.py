@@ -8,8 +8,10 @@ runs 5 objective static checks on real production source code, and writes:
 """
 
 import argparse
+import bisect
 import concurrent.futures
 import functools
+import itertools
 import json
 import os
 import re
@@ -1224,17 +1226,27 @@ _SIZE_CONST = re.compile(
 # The same numbers without a name: `tx.length > 4096`, or a table such as `V1_LIMITS = { bytes: 4096 }`.
 _INLINE_SIZE = re.compile(
     rf"(?:\blen\(\s*(?P<go>\w{{1,80}})\s*\)|\b(?P<side>[A-Za-z_][\w.]{{0,80}})(?:\(\))?)\s*[<>]=?\s*(?:({_OLD_V1_SIZE})|({_V2_SIZE}))\b"
-    r"(?![ \t]*[*/+.<-])"
+    r"(?![ \t]*[*/+.<>,-])"
 )
 _V1_TABLE = re.compile(
-    rf"\b\w*V1_(?:\w+_)?LIMITS?\w*\s*(?::\s*\w+\s*)?=\s*\{{[^{{}}]{{0,300}}?\b(?:bytes|size|max_?bytes|max_?size)\s*:\s*(?:{_OLD_V1_SIZE})\b", re.I
+    r"\b\w{0,60}V1_(?:\w{1,40}_)?LIMITS?\w{0,40}\s*(?::\s*\w+\s*)?=\s*\{(?=[^{}]{0,300}\b(?:signatures|signers|instructions)\b)"
+    rf"[^{{}}]{{0,300}}?\b(?:bytes|size|max_?bytes|max_?size)\s*:\s*(?:{_OLD_V1_SIZE})\b", re.I
 )
-# The V2 maximum from the SDK, or in a table by version.
-_V2_LIMIT = re.compile(rf"\bv2::(?:\{{[^{{}}]*?)?\w*TRANSACTION_SIZE\b|\bv2\s*:\s*(?:{_V2_SIZE})\b")
+# The V2 maximum from the SDK, in a table of transaction limits or in a choice by version.
+_V2_LIMIT = re.compile(
+    r"\bv2::(?:\{[^{}]{0,300}?)?\w{0,60}TRANSACTION_SIZE\b"
+    rf"|\b(?i:\w{{0,60}}(?:tx|transaction)\w{{0,60}}\s*=\s*\{{[^{{}}]{{0,300}}?\bv2\s*:\s*(?:{_V2_SIZE}))\b"
+    rf"|\b(?:2|V2(?:\(\w{{0,20}}\))?)\s*=>\s*(?:{_V2_SIZE})\b"
+)
 _V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 _NOT_A_LIMIT = set(
     "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count".split()
+)
+# Words in a name that says nothing beyond "the size of a transaction". `txHashes` and `tx_cache` say more.
+_PLAIN_SIZE_WORDS = set(
+    "v 1 2 max maximum limit size bytes byte len length mtu tx txn transaction packet data wire raw serialized signed"
+    " unsigned encoded message payload quic base 64 self this".split()
 )
 _SOURCE_FAMILIES = (
     {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}, {".c", ".h"}, {".rs"}, {".go"},
@@ -1259,21 +1271,40 @@ def names_v2_size(name):
     return ("v", "2") in zip(words, words[1:])
 
 
-def inline_sizes(code):
+def names_only_transaction_size(name):
+    return names_transaction_size(name) and all(word.lower() in _PLAIN_SIZE_WORDS for word in _NAME_WORDS.findall(name))
+
+
+def size_constants(code):
+    for m in _SIZE_CONST.finditer(code):
+        # `big ? txBytes : 4096` is a choice, not a field called txBytes.
+        if "=" in m[0] or m[1] or not code[max(0, m.start() - 20) : m.start()].rstrip().endswith("?"):
+            yield m
+
+
+def inline_sizes(code, rust=False):
     """Comparisons of a transaction's size with a bare number, as (offset, whether it is the V2 size)."""
     for m in _INLINE_SIZE.finditer(code):
         side = f"len_{m['go']}" if m["go"] else m["side"]
-        if "payload" not in side.lower() and names_transaction_size(side):
-            yield m.start(), bool(m[4])
+        if "payload" in side.lower() or not names_only_transaction_size(side):
+            continue
+        # In Rust, `tx` is often the sending half of a channel, whose length counts messages.
+        if rust and not re.search(r"bytes|data|wire|raw|serialized|encoded|packet|size", side, re.I):
+            continue
+        yield m.start(), bool(m[4])
 
 
-def has_v2_limit(code):
-    """A size limit named for V2 transactions, or one of 8,192 bytes for transactions or under a V2 name."""
+def has_v2_limit(code, rust=False):
+    """A size limit for V2 transactions, or one of 8,192 bytes for any transaction."""
     return (
         bool(_V2_LIMIT.search(code))
-        or any(names_v2_size(name) and names_transaction_size(name) for name in _V2_NAME.findall(code))
-        or any(is_v2 for _, is_v2 in inline_sizes(code))
-        or any(m[4] and (names_v2_size(m[1] or m[2]) and (m[1] or "=" in m[0]) or names_transaction_size(m[1] or m[2])) for m in _SIZE_CONST.finditer(code))
+        or any(names_v2_size(name) and names_only_transaction_size(name) and "payload" not in name.lower() for name in _V2_NAME.findall(code))
+        or any(is_v2 for _, is_v2 in inline_sizes(code, rust))
+        or any(
+            m[4] and (names_only_transaction_size(name) or names_v2_size(name) and "=" in m[0] and re.search("max|limit", name, re.I))
+            for m in size_constants(code)
+            for name in [m[1] or m[2]]
+        )
     )
 
 
@@ -1281,10 +1312,15 @@ def imports_from_elsewhere(name, rel, text, code, defined):
     """Whether this file takes the name from a package, so that a constant of the same name here is another one."""
     here = {part.replace("-", "_") for path in defined for part in Path(path).with_suffix("").parts}
     if rel.endswith(".rs"):
-        paths = re.findall(rf"\buse\s+(\w+)::[^;]*\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::)*{name}\b", code)
-        return any(root not in here | {"crate", "super", "self", "Self"} for root in paths)
+        paths = re.findall(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::){{0,6}}{name}\b", code)
+        # A capital letter starts a type in this workspace, not a crate.
+        return any(root not in here | {"crate", "super", "self"} and not root[0].isupper() for root in paths)
     if rel.endswith(".go"):
-        return any(package not in here for package in re.findall(rf"\b(\w+)\.{name}\b", code))
+        # `c.MaxTxSize` is a field unless the file imports a package called c.
+        return any(
+            package not in here and re.search(rf"\b{package}\s+\"[^\"\n]+\"|/{package}\"", text)
+            for package in set(re.findall(rf"\b(\w+)\.{name}\b", code))
+        )
     for m in re.finditer(r"\bfrom\s{0,9}['\"]([^'\"\n]+)['\"]", text):
         names = text[max(0, m.start() - 2000) : m.start()].rpartition("import")[2]
         if re.search(rf"\b{name}\b", names) and not m[1].startswith((".", "@/", "~/", "src/")):
@@ -1292,11 +1328,19 @@ def imports_from_elsewhere(name, rel, text, code, defined):
     return False
 
 
+def renamed_imports(name, code):
+    """Other names an import gives it. Outside an import, `NAME as u64` is a cast."""
+    if " as " not in code:
+        return []
+    imports = " ".join(re.findall(r"\buse\s[^;]{0,500};|\bimport\s[^;}]{0,1000}\}", code))
+    return re.findall(rf"\b{name}\s+as\s+(\w+)", imports)[:8]
+
+
 @functools.cache
 def _size_uses(names, base64):
     # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
     name = rf"(?:{'|'.join(names)})"
-    word = rf"(?:\w+(?:::\w+)*\()?(?:(\w+)(?:::|\.))*\b{name}\b"
+    word = rf"(?:\w+(?:::\w+){{0,4}}\()?(?:\w+(?:::|\.)){{0,6}}\b{name}\b"
     # A comparison, a clamp, or a choice of limit by version.
     return re.compile(
         rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?(?=\s)"
@@ -1319,29 +1363,37 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
         code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel]))
         return mask_rust_test_blocks(code) if rel.endswith(".rs") else code
 
+    @functools.cache
+    def lines_of(rel):
+        return [m.start() for m in re.finditer("\n", code_of(rel))], texts[rel].split("\n")
+
     def line_of(rel, at):
-        lno = code_of(rel).count("\n", 0, at) + 1
-        return lno, texts[rel].split("\n")[lno - 1]
+        breaks, lines = lines_of(rel)
+        lno = bisect.bisect_left(breaks, at) + 1
+        return lno, lines[lno - 1]
 
     limits = {}
     inline = None
     for rel, text in texts.items():
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
-        bare = [at for at, is_v2 in inline_sizes(code_of(rel)) if not is_v2] + [m.start() for m in _V1_TABLE.finditer(code_of(rel))]
-        for at in bare:
-            lno, line = line_of(rel, at)
-            if not inline and (rel, line.strip()) not in reviewed:
-                inline = make_evidence(full_name, sha, rel, lno, line)
-        for m in _SIZE_CONST.finditer(code_of(rel)):
+        code, rust = code_of(rel), rel.endswith(".rs")
+        if not inline:
+            bare = itertools.chain(
+                (at for at, is_v2 in inline_sizes(code, rust) if not is_v2), (m.start() for m in _V1_TABLE.finditer(code))
+            )
+            at = next((at for at in bare if (rel, line_of(rel, at)[1].strip()) not in reviewed), None)
+            inline = None if at is None else make_evidence(full_name, sha, rel, *line_of(rel, at))
+        for m in size_constants(code):
             name = m[1] or m[2]
             if m[4] or not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
                 continue
             family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
             limits.setdefault((name, family), {})[rel] = m
-    if not (limits or inline) or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel)) for rel, text in texts.items()):
+    if not (limits or inline) or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel), rel.endswith(".rs")) for rel, text in texts.items()):
         return []
-    for (name, family), defined in limits.items():
+    # Real projects have a few such limits. Following thousands would let one file stall the scan.
+    for (name, family), defined in itertools.islice(limits.items(), 100):
         base64 = any(m[3] in {"5464", "5_464"} for m in defined.values())
         # The file that defines the limit explains it best, so read that one first.
         for rel, text in sorted(texts.items(), key=lambda item: item[0] not in defined):
@@ -1353,7 +1405,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 imports_from_elsewhere(name, rel, text, code, defined) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)
             ):
                 continue
-            for m in size_uses({name, *re.findall(rf"\b{name}\s+as\s+(?!const\b)(\w+)", code)}, base64).finditer(code):
+            for m in size_uses({name, *renamed_imports(name, code)}, base64).finditer(code):
                 lno, line = line_of(rel, m.end())
                 # "Payload" alone could be the body of any request.
                 if (rel, line.strip()) in reviewed or ("payload" in name.lower() and not re.search(r"tx|transaction", line, re.I)):
