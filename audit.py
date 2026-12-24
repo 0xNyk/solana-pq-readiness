@@ -794,9 +794,43 @@ def rejects_directly(body: str) -> bool:
     return False
 
 
+_NON_CODE_START = re.compile(r"""//|/\*|["'`]""")
+_STRING_BODY = {
+    '"': re.compile(r'(?:\\.|[^"\\\n])*+'),
+    "'": re.compile(r"(?:\\.|[^'\\\n])*+"),
+    "`": re.compile(r"(?:\\.|[^`\\])*+"),
+}
+
+
 def mask_non_code(text: str) -> str:
-    """Replace comments and quoted text with whitespace, keeping evidence line numbers."""
-    return NON_CODE.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
+    """Replace comments and quoted text with whitespace, keeping evidence line numbers.
+
+    The same result as NON_CODE.sub. A quote that never closes is scanned once: the escaped quotes after it end at the
+    same place, so trying each of them again would let one file stall the scan.
+    """
+    result = []
+    end = pos = 0
+    unclosed = dict.fromkeys(_STRING_BODY, 0)
+    while start := _NON_CODE_START.search(text, pos):
+        at, mark = start.start(), start[0]
+        pos = at + 1
+        if mark == "//":
+            stop = text.find("\n", at)
+            stop = len(text) if stop < 0 else stop
+        elif mark == "/*":
+            stop = text.find("*/", at + 2) + 2
+            stop = len(text) if stop < 2 else stop
+        elif at < unclosed[mark]:
+            continue
+        else:
+            stop = _STRING_BODY[mark].match(text, at + 1).end()
+            if not text.startswith(mark, stop):
+                unclosed[mark] = stop
+                continue
+            stop += 1
+        result += text[end:at], " " + "\n" * text.count("\n", at, stop)
+        end = pos = stop
+    return "".join(result) + text[end:]
 
 
 _V1_CALL = re.compile(r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)")
@@ -1069,23 +1103,23 @@ def web3_v2_config_lines(code):
 
 
 def mask_rust_test_blocks(code):
+    items = [item for item in _RUST_TEST_BLOCK.finditer(code)]
+    if not items:
+        return code
+    closes, opened = {}, []
+    for brace in re.finditer(r"[{}]", code):
+        if brace[0] == "{":
+            opened.append(brace.start())
+        elif opened:
+            closes[opened.pop()] = brace.end()
     result = []
     end = 0
-    for item in _RUST_TEST_BLOCK.finditer(code):
-        if item.start() < end:
+    for item in items:
+        close = closes.get(item.end() - 1)
+        if item.start() < end or close is None:
             continue
-        depth = 1
-        for brace in re.compile(r"[{}]").finditer(code, item.end()):
-            depth += 1 if brace[0] == "{" else -1
-            if depth == 0:
-                result.extend(
-                    [
-                        code[end : item.start()],
-                        "\n" * code.count("\n", item.start(), brace.end()),
-                    ]
-                )
-                end = brace.end()
-                break
+        result += code[end : item.start()], "\n" * code.count("\n", item.start(), close)
+        end = close
     return "".join(result) + code[end:]
 
 
@@ -1225,8 +1259,8 @@ _SIZE_CONST = re.compile(
 )
 # The same numbers without a name: `tx.length > 4096`, or a table such as `V1_LIMITS = { bytes: 4096 }`.
 _INLINE_SIZE = re.compile(
-    rf"(?:\blen\(\s*(?P<go>\w{{1,80}})\s*\)|\b(?P<side>[A-Za-z_][\w.]{{0,80}})(?:\(\))?)\s*[<>]=?\s*(?:({_OLD_V1_SIZE})|({_V2_SIZE}))\b"
-    r"(?![ \t]*[*/+.<>,-])"
+    rf"(?:\blen\(\s*(?P<go>\w{{1,80}})\s*\)|\b(?P<side>[A-Za-z_][\w.]{{0,80}})(?:\(\))?)(?P<gap>\s{{1,9}})?[<>]=?\s*(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b"
+    r"(?![ \t]*[*/+.<-])(?(gap)|(?!\s*[,>]))"  # `Bytes<4096>` is a type argument.
 )
 _V1_TABLE = re.compile(
     r"\b\w{0,60}V1_(?:\w{1,40}_)?LIMITS?\w{0,40}\s*(?::\s*\w+\s*)?=\s*\{(?=[^{}]{0,300}\b(?:signatures|signers|instructions)\b)"
@@ -1236,13 +1270,14 @@ _V1_TABLE = re.compile(
 _V2_LIMIT = re.compile(
     r"\bv2::(?:\{[^{}]{0,300}?)?\w{0,60}TRANSACTION_SIZE\b"
     rf"|\b(?i:\w{{0,60}}(?:tx|transaction)\w{{0,60}}\s*=\s*\{{[^{{}}]{{0,300}}?\bv2\s*:\s*(?:{_V2_SIZE}))\b"
-    rf"|\b(?:2|V2(?:\(\w{{0,20}}\))?)\s*=>\s*(?:{_V2_SIZE})\b"
+    rf"|\bV2(?:\(\w{{0,20}}\))?\s*=>\s*(?:{_V2_SIZE})\b|\bversion\w{{0,20}}(?:\(\))?\s*\{{[^{{}}]{{0,200}}?\b2\s*=>\s*(?:{_V2_SIZE})\b"
 )
 _V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 _NOT_A_LIMIT = set(
     "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count".split()
 )
+_OTHER_SIZE = set("store read stream header headers estimate recv receive history cache pool hash hashes".split())
 # Words in a name that says nothing beyond "the size of a transaction". `txHashes` and `tx_cache` say more.
 _PLAIN_SIZE_WORDS = set(
     "v 1 2 max maximum limit size bytes byte len length mtu tx txn transaction packet data wire raw serialized signed"
@@ -1253,8 +1288,12 @@ _SOURCE_FAMILIES = (
 )
 
 
+def words_of(name):
+    return {word.lower() for word in _NAME_WORDS.findall(name)}
+
+
 def names_transaction_size(name):
-    words = {word.lower() for word in _NAME_WORDS.findall(name)}
+    words = words_of(name)
     return (
         not words & _NOT_A_LIMIT
         and bool(words & {"size", "bytes", "len", "length", "mtu"})
@@ -1272,7 +1311,7 @@ def names_v2_size(name):
 
 
 def names_only_transaction_size(name):
-    return names_transaction_size(name) and all(word.lower() in _PLAIN_SIZE_WORDS for word in _NAME_WORDS.findall(name))
+    return names_transaction_size(name) and words_of(name) <= _PLAIN_SIZE_WORDS
 
 
 def size_constants(code):
@@ -1291,7 +1330,7 @@ def inline_sizes(code, rust=False):
         # In Rust, `tx` is often the sending half of a channel, whose length counts messages.
         if rust and not re.search(r"bytes|data|wire|raw|serialized|encoded|packet|size", side, re.I):
             continue
-        yield m.start(), bool(m[4])
+        yield m.start(), bool(m["v2"])
 
 
 def has_v2_limit(code, rust=False):
@@ -1301,7 +1340,7 @@ def has_v2_limit(code, rust=False):
         or any(names_v2_size(name) and names_only_transaction_size(name) and "payload" not in name.lower() for name in _V2_NAME.findall(code))
         or any(is_v2 for _, is_v2 in inline_sizes(code, rust))
         or any(
-            m[4] and (names_only_transaction_size(name) or names_v2_size(name) and "=" in m[0] and re.search("max|limit", name, re.I))
+            m[4] and (names_transaction_size(name) and not words_of(name) & _OTHER_SIZE or names_v2_size(name) and "=" in m[0] and re.search("max|limit", name, re.I))
             for m in size_constants(code)
             for name in [m[1] or m[2]]
         )
@@ -1313,14 +1352,14 @@ def imports_from_elsewhere(name, rel, text, code, defined):
     here = {part.replace("-", "_") for path in defined for part in Path(path).with_suffix("").parts}
     if rel.endswith(".rs"):
         paths = re.findall(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::){{0,6}}{name}\b", code)
-        # A capital letter starts a type in this workspace, not a crate.
-        return any(root not in here | {"crate", "super", "self"} and not root[0].isupper() for root in paths)
+        # A capital letter starts a type, which belongs to this workspace unless it is imported from a crate.
+        types = {t: re.search(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{t}\b", code) for t in set(paths) if t[0].isupper()}
+        roots = {types[path][1] if types.get(path) else path for path in paths if path[0].islower() or types.get(path)}
+        return bool(roots - here - {"crate", "super", "self"})
     if rel.endswith(".go"):
         # `c.MaxTxSize` is a field unless the file imports a package called c.
-        return any(
-            package not in here and re.search(rf"\b{package}\s+\"[^\"\n]+\"|/{package}\"", text)
-            for package in set(re.findall(rf"\b(\w+)\.{name}\b", code))
-        )
+        imported = {alias or path.rpartition("/")[2] for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(\w+)?[ \t]*"([^"\n]+)"[ \t]*$', text)}
+        return bool((set(re.findall(rf"\b(\w+)\.{name}\b", code)) & imported) - here)
     for m in re.finditer(r"\bfrom\s{0,9}['\"]([^'\"\n]+)['\"]", text):
         names = text[max(0, m.start() - 2000) : m.start()].rpartition("import")[2]
         if re.search(rf"\b{name}\b", names) and not m[1].startswith((".", "@/", "~/", "src/")):

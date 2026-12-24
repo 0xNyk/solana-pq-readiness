@@ -799,6 +799,8 @@ fn log() { println!("old 1232-byte cap"); }
             "src/b.ts": "if (serializedTx.byteLength>4_096) throw new Error();",
             "src/a.rs": "fn f(wire: &[u8]) -> bool { wire.len() > 4096 }",
             "a.go": "package a\nfunc f(wire []byte) bool { return len(wire) > 4096 }",
+            "src/b.rs": "fn f() { require!(wire.len() <= 4096, Err::TooBig); }",
+            "src/c.ts": "assert(tx.length <= 4096, 'too big');",
             "src/table.ts": "const V1_LIMITS = { bytes: 4096, signatures: 12 } as const;",
         }
         for path, source in capped.items():
@@ -835,6 +837,9 @@ fn log() { println!("old 1232-byte cap"); }
             "export const V2_TX_MAX_BYTES = 8192 as const;",
             "export const V2_MAX_BYTES = 8192;",
             "export const MAX_SIZE_V2 = 8192;",
+            "const MAX_V1_TRANSACTION_SIZE_SIMD_0742 = 8192;",
+            "const LARGE_TRANSACTION_SIZE = 8192;",
+            "assert(tx.length <= 8192, 'too big');",
             "export const TX_LIMITS = { v1: 4096, v2: 8192 };",
             "import { V2_TRANSACTION_SIZE_LIMIT } from '@solana/kit';",
         ):
@@ -927,6 +932,9 @@ fn log() { println!("old 1232-byte cap"); }
             "src/hits.ts": limit + "if(tx.length>4096)f();\n" * 20000,
             "src/path.rs": rust + "a::" * 150000 + "MAX_TX_SIZE",
             "src/uses.rs": rust + "use x::y MAX_TX \n" * 25000,
+            "a.go": "package a\nconst MaxTxSize = 4096\n" + "\n".join(f"var x{i} = a{i}.MaxTxSize" for i in range(12000)),
+            "src/quotes.ts": limit + "`" + "\\`" * 200000,
+            "src/blocks.rs": rust + "#[test]\nfn a() {\n" * 20000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
         }
         for path, source in hostile.items():
