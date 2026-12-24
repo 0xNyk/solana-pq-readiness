@@ -49,6 +49,8 @@ LEADERS = [
     {"id": "agave", "label": "Agave 4.5.1 and later", "bytes": 5 * 2**20},
     {"id": "agave-old", "label": "Agave 4.2 to 4.5.0", "bytes": 10 * 2**20},
     {"id": "firedancer", "label": "Firedancer default", "bytes": firedancer_bytes(8192, FIREDANCER_SHREDS)},
+    # anza-xyz/agave pull request 17390 at 860d890b, not merged: 512 FEC sets less 4 reserved, before padding.
+    {"id": "agave-proposed", "label": "Proposed for Agave", "bytes": (SHRED_CAP // 32 - 4) * 32 * 963},
 ]
 OPTS = {"encoding": "base64", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": False, "commitment": "finalized"}
 

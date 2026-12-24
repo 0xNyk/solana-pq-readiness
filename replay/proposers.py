@@ -29,7 +29,7 @@ DATA, RESULT = HERE / "proposers.csv.gz", HERE / "proposers.json"
 FIELDS = ["slot", "index", "writable"]
 # Scheme byte and signature. The post-quantum schemes add a framing byte and the public key.
 SLOT = {"Ed25519": 1 + 64, "FN-DSA-512": capacity.SIGNER_BYTES["FN-DSA-512"], "ML-DSA-44": capacity.SIGNER_BYTES["ML-DSA-44"]}
-LIMITS, CAPS = [50, 100], {"5 MiB": 5 * 2**20, "10 MiB": 10 * 2**20}
+LIMITS, CAPS = [50, 100], {"5 MiB": 5 * 2**20, "10 MiB": 10 * 2**20, "14.9 MiB": capacity.LEADERS[3]["bytes"]}  # the last is proposed for Agave
 TAG = 16  # authentication tag of the encrypted transaction
 # Transaction ID, fee payer, compute limit, priority fee, target slot, account count, n, t and the fragment index.
 HEADER = 32 + 32 + 4 + 8 + 8 + 1 + 3

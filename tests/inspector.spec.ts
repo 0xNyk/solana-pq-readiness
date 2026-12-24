@@ -278,6 +278,10 @@ test("block capacity follows the chosen data limit", async ({ page }) => {
     );
   await section.getByRole("button", { name: /^Firedancer/ }).click();
   await expect(row.getByRole("cell").last()).toContainText(cell("firedancer"));
+  await section.getByRole("button", { name: /^Proposed for Agave/ }).click();
+  await expect(row.getByRole("cell").last()).toContainText(
+    cell("agave-proposed"),
+  );
 });
 
 test("prices size the way the Python fee model does", async ({ page }) => {

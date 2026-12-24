@@ -40,6 +40,11 @@
    "id": "firedancer",
    "label": "Firedancer default",
    "bytes": 5498552
+  },
+  {
+   "id": "agave-proposed",
+   "label": "Proposed for Agave",
+   "bytes": 15654528
   }
  ],
  "firedancer_ceiling_bytes": 13506152,
@@ -102,6 +107,14 @@
      100.0,
      100.0,
      100.0
+    ],
+    "agave-proposed": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
     ]
    },
    "kept_all_blocks": {
@@ -128,6 +141,14 @@
      97.2,
      94.0,
      89.9
+    ],
+    "agave-proposed": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
     ]
    },
    "transactions_over_pct": {
@@ -200,6 +221,14 @@
      92.4,
      86.3,
      80.1
+    ],
+    "agave-proposed": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
     ]
    },
    "kept_all_blocks": {
@@ -226,6 +255,14 @@
      68.5,
      62.4,
      57.3
+    ],
+    "agave-proposed": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     99.9,
+     99.7
     ]
    },
    "transactions_over_pct": {
@@ -298,6 +335,14 @@
      55.3,
      49.2,
      44.3
+    ],
+    "agave-proposed": [
+     100.0,
+     100.0,
+     100.0,
+     99.8,
+     98.7,
+     96.8
     ]
    },
    "kept_all_blocks": {
@@ -324,6 +369,14 @@
      39.8,
      35.5,
      31.9
+    ],
+    "agave-proposed": [
+     99.8,
+     98.9,
+     95.8,
+     90.8,
+     84.9,
+     79.0
     ]
    },
    "transactions_over_pct": {
