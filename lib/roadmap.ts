@@ -199,10 +199,10 @@ export const past: Milestone[] = [
   },
   {
     date: "Dec 2026",
-    title: "Squads approves a multisig transaction on mainnet",
-    note: "It used ML-DSA-44 and Falcon-512 keys. We found no public release yet.",
+    title: "Squads tests a post-quantum multisig on mainnet",
+    note: "The Foundation lists it with ML-DSA-44 and Falcon-512. We found no public release yet.",
     status: "Tested",
-    href: "https://cryptobriefing.com/squads-post-quantum-multisig-solana-mainnet/",
+    href: announcement,
   },
   {
     date: "Dec 2026",
