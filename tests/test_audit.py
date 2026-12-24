@@ -282,6 +282,24 @@ class ScannerRegressionTest(unittest.TestCase):
                 self.assertEqual(check["points"], 0)
                 self.assertIn("ComputeBudget", check["evidence"][0]["snippet"])
 
+    def test_web3js_transaction_v2_resource_limit_setters_count_as_header_config(self):
+        prefix = "ComputeBudgetProgram.setComputeUnitLimit(args);\n"
+        for body in (
+            "tx.setPriorityFeeLamports(1000n);",
+            "tx.setComputeUnitLimit(200000);",
+            "tx.setLoadedAccountsDataSizeLimit(2097152);",
+            "tx.setHeapSize(256 * 1024);",
+            "await tx.estimateAndSetResourceLimits();",
+        ):
+            with self.subTest(body=body):
+                check = self.score_fixture({"src/fees.ts": prefix + body})[
+                    "checks"
+                ]["txv2_config"]
+                self.assertEqual(check["points"], 20)
+        legacy = self.score_fixture({"src/fees.ts": prefix})["checks"]["txv2_config"]
+        self.assertEqual(legacy["points"], 0)
+        self.assertIn("setPriorityFeeLamports", legacy["fix"])
+
     def test_fee_config_ignores_test_only_legacy_calls_and_preserves_lines(self):
         fixture = {
             "fee.rs": "#[test]\nfn test_ix() { ComputeBudgetInstruction::set_compute_unit_limit(5); }",

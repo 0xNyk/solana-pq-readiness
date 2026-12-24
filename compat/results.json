@@ -1,5 +1,5 @@
 {
- "tested_at": "2026-12-24T00:31+00:00",
+ "tested_at": "2026-12-24T00:48+00:00",
  "manifest": "01ceb770f57a84da68f55c8d8985844234863b89d64bdd5ac8114545bbee94bd",
  "tests": [
   {
@@ -102,49 +102,49 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "ok",
    "error": ""
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "ok",
    "error": ""
@@ -3702,7 +3702,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "outcome": {
     "64": "built",
@@ -3711,7 +3711,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "outcome": {
     "64": "built",
@@ -4720,7 +4720,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Exactly 8,192 bytes",
    "refused_by": "nothing",
@@ -4728,7 +4728,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Exactly 8,192 bytes",
    "refused_by": "nothing",
@@ -4736,7 +4736,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "One signer, one instruction",
    "refused_by": "nothing",
@@ -4744,7 +4744,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "One signer, one instruction",
    "refused_by": "nothing",
@@ -4752,7 +4752,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "64 accounts",
    "refused_by": "nothing",
@@ -4760,7 +4760,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "64 accounts",
    "refused_by": "nothing",
@@ -4768,7 +4768,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "64 instructions",
    "refused_by": "nothing",
@@ -4776,7 +4776,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "64 instructions",
    "refused_by": "nothing",
@@ -4784,7 +4784,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "12 signatures",
    "refused_by": "nothing",
@@ -4792,7 +4792,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "12 signatures",
    "refused_by": "nothing",
@@ -4800,7 +4800,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Priority fee and heap size set",
    "refused_by": "nothing",
@@ -4808,7 +4808,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Priority fee and heap size set",
    "refused_by": "nothing",
@@ -4816,7 +4816,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Last byte missing",
    "refused_by": "read",
@@ -4824,7 +4824,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Last byte missing",
    "refused_by": "read",
@@ -4832,7 +4832,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "One extra byte at the end",
    "refused_by": "read",
@@ -4840,7 +4840,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "One extra byte at the end",
    "refused_by": "read",
@@ -4848,7 +4848,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Unknown config bit set",
    "refused_by": "read",
@@ -4856,7 +4856,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Unknown config bit set",
    "refused_by": "read",
@@ -4864,7 +4864,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Only half of the priority fee set",
    "refused_by": "read",
@@ -4872,7 +4872,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Only half of the priority fee set",
    "refused_by": "read",
@@ -4880,7 +4880,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Unknown signature type",
    "refused_by": "read",
@@ -4888,7 +4888,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "65 accounts",
    "refused_by": "nothing",
@@ -4896,7 +4896,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "65 accounts",
    "refused_by": "read",
@@ -4904,7 +4904,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "65 instructions",
    "refused_by": "nothing",
@@ -4912,7 +4912,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "65 instructions",
    "refused_by": "read",
@@ -4920,7 +4920,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "13 signatures",
    "refused_by": "nothing",
@@ -4928,7 +4928,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "13 signatures",
    "refused_by": "read",
@@ -4936,7 +4936,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "No signers",
    "refused_by": "read",
@@ -4944,7 +4944,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "No signers",
    "refused_by": "read",
@@ -4952,7 +4952,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Read-only fee payer",
    "refused_by": "read",
@@ -4960,7 +4960,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Read-only fee payer",
    "refused_by": "read",
@@ -4968,7 +4968,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Header counts more accounts than exist",
    "refused_by": "read",
@@ -4976,7 +4976,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Header counts more accounts than exist",
    "refused_by": "read",
@@ -4984,7 +4984,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Same account listed twice",
    "refused_by": "nothing",
@@ -4992,7 +4992,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Same account listed twice",
    "refused_by": "read",
@@ -5000,7 +5000,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Program index out of range",
    "refused_by": "read",
@@ -5008,7 +5008,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Program index out of range",
    "refused_by": "read",
@@ -5016,7 +5016,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Fee payer used as the program",
    "refused_by": "nothing",
@@ -5024,7 +5024,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Fee payer used as the program",
    "refused_by": "nothing",
@@ -5032,7 +5032,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Account index out of range",
    "refused_by": "read",
@@ -5040,7 +5040,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Account index out of range",
    "refused_by": "read",
@@ -5048,7 +5048,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Heap size not a multiple of 1,024",
    "refused_by": "nothing",
@@ -5056,7 +5056,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Heap size not a multiple of 1,024",
    "refused_by": "nothing",
@@ -5064,7 +5064,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v1",
    "vector": "Larger than 8,192 bytes",
    "refused_by": "nothing",
@@ -5072,7 +5072,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Larger than 8,192 bytes",
    "refused_by": "read",
@@ -5080,7 +5080,7 @@
   },
   {
    "sdk": "@solana/web3.js",
-   "version": "4.0.0-experimental-20261218223435",
+   "version": "4.0.0-experimental-20261223183733",
    "format": "v2",
    "vector": "Public key does not match the address",
    "refused_by": "read",
