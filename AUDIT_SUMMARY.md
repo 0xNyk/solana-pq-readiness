@@ -1,6 +1,6 @@
 # Solana Post-Quantum Readiness Audit Summary
 
-- **Audit Date:** Dec 23, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
+- **Audit Date:** Dec 24, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 116
 - **Average Score:** 38.5 / 100 over 62 repositories with something to test
 - **Readiness:** BROAD (2), MODERATE (0), LIMITED (56), MINIMAL (4), SOURCE CHECKS ONLY (54)
@@ -11,9 +11,9 @@
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 97 | 2.6% | 16.4% |
 | Legacy wire cap review (1,232 B) | 15 | 17 | 84 | 12.9% | 27.6% |
-| Ed25519 vs PQ Crypto Coupling | 19 | 28 | 69 | 16.4% | 40.5% |
-| ComputeBudget vs TxV2 Header Config | 29 | 5 | 82 | 25.0% | 29.3% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 60 | 36 | 17.2% | 69.0% |
+| Ed25519 vs PQ Crypto Coupling | 19 | 27 | 70 | 16.4% | 39.7% |
+| ComputeBudget vs TxV2 Header Config | 28 | 5 | 83 | 24.1% | 28.4% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 59 | 37 | 17.2% | 68.1% |
 
 ## V2 parser results
 
@@ -129,13 +129,13 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`eebc6088`) | Core SDKs & Frameworks | 708 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
 | LiteSVM | `LiteSVM/litesvm` (`b91f6bdd`) | Core SDKs & Frameworks | 653 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 652 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
-| Surfpool | `solana-foundation/surfpool` (`ab0d7375`) | Core SDKs & Frameworks | 631 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | PARTIAL | FAIL | PASS |
+| Surfpool | `solana-foundation/surfpool` (`da7dbcd8`) | Core SDKs & Frameworks | 630 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PASS |
 | Helius SDK | `helius-labs/helius-sdk` (`41635835`) | Wallets, Infra & Core Baseline | 303 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PASS |
-| Anza Solana SDK | `anza-xyz/solana-sdk` (`05d5c16d`) | Core SDKs & Frameworks | 270 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Anza Solana SDK | `anza-xyz/solana-sdk` (`939e8246`) | Core SDKs & Frameworks | 270 | **40/100** | LIMITED | 70 | 0 | FAILED | PASS | PASS | PASS | PASS | PASS |
 | Yellowstone Vixen (Shipstern) | `solana-rpc/shipstern` (`8646ee67`) | Wallets, Infra & Core Baseline | 270 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Jito ShredStream Proxy | `jito-labs/shredstream-proxy` (`b96e369f`) | Wallets, Infra & Core Baseline | 246 | **40/100** | LIMITED | 63 | 0 | FAILED | PASS | PASS | PASS | PASS | PARTIAL |
 | Metaplex Umi | `metaplex-foundation/umi` (`f442dabb`) | Core SDKs & Frameworks | 243 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PASS |

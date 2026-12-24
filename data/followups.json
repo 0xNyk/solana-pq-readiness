@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "repo": "solana-foundation/explorer",
+    "reason": "packages/parsers/src/transaction changed since the V2 test."
+  },
+  {
+    "repo": "solana-foundation/surfpool",
+    "reason": "surfpool-core 1.12.0 is out. We tested 1.11.0."
+  },
+  {
+    "repo": "tkhq/sdk",
+    "reason": "A check changed: crypto_assumptions: PARTIAL to PASS. Read the new code and update compat."
+  }
+]
