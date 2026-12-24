@@ -4,15 +4,15 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 ## Go code and the Nozomi clients on December 24
 
-The scanner now reads Go. It recognizes Go calls for compute budgets, sending, retries and Ed25519 signatures. It skips `_test.go` files and `fakes` folders. We rescanned the published commits, so upstream changes play no part in these results. Five indexed repositories contain Go files that count, and two of them have new results:
+The scanner now reads Go. It recognizes Go calls for compute budgets, sending, retries and Ed25519 signatures. It skips tests, `fakes` folders and generated `.pb.go` files. We rescanned the published commits, so upstream changes play no part in these results. Five indexed repositories contain Go files that count, and check results change in two of them:
 
-- [Chainlink Solana](https://github.com/smartcontractkit/chainlink-solana) moves from 28 to 21 and from limited to minimal. Its chain writer stops at 1,232 bytes, and its transaction keys require 64-byte signatures. Its fee check now passes, because its transaction manager sets limits in the V1 header. That code also picks the right size limit for V1, so we do not count it as a cap.
-- [Chainlink CCIP](https://github.com/smartcontractkit/chainlink-ccip) stays at 40. Its Go tools set fees through compute budget instructions, so that check now fails. In the Constellation index it moves from 0 to 10. Some of its Ed25519 keys sign reports of its own risk network or belong to a TON development setup. They do not sign Solana transactions, so they do not count.
+- [Chainlink Solana](https://github.com/smartcontractkit/chainlink-solana) moves from 28 to 21 and from limited to minimal. Its transaction keys require 64-byte signatures. Its chain writer stops at 1,232 bytes, which is the right limit for the legacy and v0 transactions it builds. It has no path to a larger format, so it fails the size check like other builders in the index. Its fee check now passes, because its transaction manager sets limits in the V1 header.
+- [Chainlink CCIP](https://github.com/smartcontractkit/chainlink-ccip) stays at 40. It exports Go helpers that add compute budget instructions, so that check now fails. In the code we read, only tests and a test adapter use them. In the Constellation index it moves from 0 to 10.
 
 Two clients for [Nozomi](https://temporal.xyz/services/nozomi), Temporal’s service for landing transactions, enter the index with 49 of 70 points each. Neither decodes transactions, so there is no V2 test to run.
 
-- [temporalxyz/nozomi-sdk](https://github.com/temporalxyz/nozomi-sdk) at `5fcb664e`. The TypeScript batch call refuses transactions above 1,232 bytes. Its single send has no such check. The Go client allows 4,096 bytes, which fits V1 but not V2.
-- [temporalxyz/nozomi-quic-client](https://github.com/temporalxyz/nozomi-quic-client) at `a3a8c37e`. It refuses transactions above 1,232 bytes, while [Nozomi’s documentation](https://use.temporal.xyz/nozomi/batch-send.md) allows 4,096 for V1.
+- [temporalxyz/nozomi-sdk](https://github.com/temporalxyz/nozomi-sdk) at `5fcb664e`. The TypeScript batch call refuses transactions above 1,232 bytes. Its single send adds no limit of its own. The Go client allows 4,096 bytes, which fits V1 but not V2.
+- [temporalxyz/nozomi-quic-client](https://github.com/temporalxyz/nozomi-quic-client) at `a3a8c37e`. Its batch call refuses transactions above 1,232 bytes, while [Nozomi’s documentation](https://use.temporal.xyz/nozomi/batch-send.md) allows 4,096 for V1.
 
 The scanner still does not flag a limit of 4,096 bytes on its own. The index now covers 120 repositories. The average is 38.4 over the repositories with something to test, and 15.8 for Constellation.
 

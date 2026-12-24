@@ -838,6 +838,7 @@ const PACKET_DATA_SIZE = 1232;
         self.assertEqual(wire({"client.go": "package c\n// MaxTxSize = 1232\n"}), "PASS")
         self.assertEqual(wire({"a.go": "package c\n", "a_test.go": "package c\nconst MaxTxSize = 1232\n"}), "PASS")
         self.assertEqual(wire({"a.go": "package c\n", "fakes/a.go": "package c\nconst MaxTxSize = 1232\n"}), "PASS")
+        self.assertEqual(wire({"a.go": "package c\n", "geyser.pb.go": "package c\nconst MaxTxSize = 1232\n"}), "PASS")
 
         switch = (
             "package c\nconst (\n  maxTxSizeLegacy = 1232\n  maxTxSizeV1 = solana.MaxTransactionSizeV1\n)\n"
@@ -846,6 +847,7 @@ const PACKET_DATA_SIZE = 1232;
         # The switch knows V1 only, so it earns half. Another use, or a cap elsewhere, still refuses larger transactions.
         self.assertEqual(wire({"size.go": switch}), "PARTIAL")
         self.assertEqual(wire({"size.go": switch + "func f() bool { return n > maxTxSizeLegacy }\n"}), "FAIL")
+        self.assertEqual(wire({"size.go": switch, "b.go": "package c\nfunc f() bool { return n > maxTxSizeLegacy }\n"}), "FAIL")
         row = self.score_fixture({"size.go": switch, "writer.go": "package c\nconst MaxSolanaTxSize = 1232\n"})
         self.assertEqual([e["file"] for e in row["checks"]["wire_limit"]["evidence"]], ["writer.go"])
         self.assertEqual(row["checks"]["wire_limit"]["status"], "FAIL")
@@ -857,17 +859,17 @@ const PACKET_DATA_SIZE = 1232;
 
         for line in (
             "ok := ed25519.Verify(key, msg, sig)", "var sig [64]byte", "var out [solana.SignatureLength]byte",
-            "if len(sig) != 64 { return }",
+            "if len(sig) != 64 { return }", "if len(resp.Signature) < 64 { return }", "id := solana.Ed25519ProgramID",
         ):
             with self.subTest(line=line):
                 self.assertEqual(crypto(line), "FAIL")
-        for line in ("var digest [64]byte", 'log("ed25519.Verify(")', "// ed25519.Verify(key, msg, sig)", "n := design(x, 32)"):
+        for line in ("var digest [64]byte", "var signerKey [64]byte", "signingDigest := [64]byte{}", 'log("ed25519.Verify(")', "// ed25519.Verify(key, msg, sig)", "n := design(x, 32)"):
             with self.subTest(line=line):
                 self.assertEqual(crypto(line), "PASS")
-        # Chainlink's risk network signs its own reports. The same call elsewhere in the repository still counts.
-        ccip, call = "smartcontractkit/chainlink-ccip", "ok := ed25519.Verify(key, msg, sig)"
-        self.assertEqual(crypto(call, ccip, "commit/merkleroot/rmn/crypto.go"), "PASS")
-        self.assertEqual(crypto(call, ccip, "chains/solana/sign.go"), "FAIL")
+        # A fixed length outweighs an abstract signer. A plain Ed25519 call beside one earns half.
+        abstract = "var s crypto.Signer\n"
+        self.assertEqual(crypto(abstract + "if solana.SignatureLength != len(out) { return }"), "FAIL")
+        self.assertEqual(crypto(abstract + "ok := ed25519.Verify(key, msg, sig)"), "PARTIAL")
 
     def test_go_fees_and_owners(self):
         def status(key, body):
@@ -880,12 +882,15 @@ const PACKET_DATA_SIZE = 1232;
             with self.subTest(call=call):
                 self.assertEqual(status("txv2_config", call), "FAIL")
         self.assertEqual(status("txv2_config", "utils.SetEstimateComputeUnitLimit(true)"), "PASS")
+        self.assertEqual(status("txv2_config", "txmutils.SetComputeUnitLimit(500)"), "PASS")  # an option
         header = "cfg := tx.Message.TransactionConfig.\n  WithComputeUnitLimit(limit)\nfees.SetComputeUnitPrice(tx, price)"
         self.assertEqual(status("txv2_config", header), "PASS")
 
         reject = "if !%s.IsOnCurve() {\n  return errors.New(message)\n}\nreturn nil"
         self.assertEqual(status("off_curve", reject % "owner"), "FAIL")
         self.assertEqual(status("off_curve", reject % "tokenAddr"), "PASS")
+        self.assertEqual(status("off_curve", reject % "cfg.Mint"), "PASS")
+        self.assertEqual(status("off_curve", reject % "tokenOwner"), "FAIL")
         self.assertEqual(status("off_curve", "if !owner.IsOnCurve() {\n  derive(owner)\n}\nreturn nil"), "PASS")
 
     def test_go_names_keep_their_line_numbers(self):

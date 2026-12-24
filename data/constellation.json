@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:34:13Z",
+  "generated_at": "2026-12-24T02:47:08Z",
   "audit_date": "Dec 24, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -2099,10 +2099,6 @@
         ],
         [
           "expiry"
-        ],
-        [
-          "expiry",
-          "limit"
         ],
         [
           "limit"
@@ -5031,7 +5027,7 @@
       "short_sha": "2a6d58da",
       "score": 10,
       "grade": "LIMITED",
-      "files_scanned": 21,
+      "files_scanned": 18,
       "checks": {
         "fee_efficiency": {
           "points": 0,
@@ -5054,10 +5050,10 @@
           "fix": "Bound retries by the transaction lifetime and check for prior execution.",
           "evidence": [
             {
-              "file": "go/proto/geyser.pb.go",
-              "line": 3087,
-              "url": "https://github.com/helius-labs/laserstream-sdk/blob/2a6d58da22f173fd82a63a97c77baaca3b41e015/go/proto/geyser.pb.go#L3087",
-              "snippet": "return x.LastValidBlockHeight"
+              "file": "go/unary.go",
+              "line": 119,
+              "url": "https://github.com/helius-labs/laserstream-sdk/blob/2a6d58da22f173fd82a63a97c77baaca3b41e015/go/unary.go#L119",
+              "snippet": "return g.IsBlockhashValid(ctx, &pb.IsBlockhashValidRequest{Blockhash: blockhash, Commitment: ..."
             }
           ]
         },
@@ -5082,9 +5078,9 @@
         ]
       ],
       "source_check": {
-        "files": 21,
+        "files": 18,
         "manifests": 0,
-        "sha256": "2158fac2dc4e2b010d8dbb1856c63c4f1de454583d2ce3b5503ef74dbba62e91"
+        "sha256": "38654203bf0a2b83e8613e2243986795e6cfda181558feaa68fea7fa97f9e214"
       }
     },
     {

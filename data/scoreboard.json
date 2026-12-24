@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:34:13Z",
+  "generated_at": "2026-12-24T02:47:34Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 120,
@@ -2195,7 +2195,7 @@
       "head_sha": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
       "short_sha": "2a6d58da",
       "pushed_at": "2026-12-08",
-      "files_scanned": 21,
+      "files_scanned": 18,
       "runtime_status": "UNTESTED",
       "source_score": 90,
       "source_points": 63,
@@ -2270,9 +2270,9 @@
         "jsManifest": true
       },
       "source_check": {
-        "files": 21,
+        "files": 18,
         "manifests": 3,
-        "sha256": "b36eba4eb7bf639641b47f390328f768ed1305b41aca6a54922eabd454c0dc47"
+        "sha256": "d835f9cec43162205766605a20cd5185f5cfa0ebe8acda9ca6a92691d176444b"
       },
       "no_reader": {
         "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015"
@@ -4900,7 +4900,7 @@
         "manifests": 1,
         "sha256": "7eb4654f97e56975cfc5453c99d5cd8c884d9a7b1b03597fdb83ad0ac7040798"
       },
-      "review_note": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client still stops at 1,232.",
+      "review_note": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client's batch call still stops at 1,232.",
       "no_reader": {
         "commit": "a3a8c37ec461705446f88394654089f498b75045"
       }
@@ -10258,7 +10258,7 @@
         "sdk_readiness": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "summary": "Go and Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
           "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
           "evidence": [
             {
@@ -10300,6 +10300,7 @@
         "manifests": 22,
         "sha256": "f02ffbfe95b15762ccd51896abfab021a06e52107b03f8820725a70da0c63605"
       },
+      "review_note": "The compute budget calls are in exported helpers. In the code we read, only tests and a test adapter use them.",
       "untested_reason": "It only decodes output from the solana-verify tool during deployment.",
       "library_test": {
         "package": "solana-go",
@@ -15006,6 +15007,7 @@
         "manifests": 23,
         "sha256": "fd1567e502aa0719e308b60a74996f91f8eeb1ba5a8111346dd42154773af7dd"
       },
+      "review_note": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. It sends larger payloads through a buffer instead of a newer format. The transaction manager also accepts V1.",
       "runtime_evidence": {
         "package": "solana-go",
         "versions": [

@@ -212,8 +212,10 @@ CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
 REVIEW_NOTES = {
+    "smartcontractkit/chainlink-solana": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. It sends larger payloads through a buffer instead of a newer format. The transaction manager also accepts V1.",
+    "smartcontractkit/chainlink-ccip": "The compute budget calls are in exported helpers. In the code we read, only tests and a test adapter use them.",
     "temporalxyz/nozomi-sdk": "The 1,232-byte limit is in the TypeScript batch call. The Go client allows 4,096 bytes, which fits V1 but not V2.",
-    "temporalxyz/nozomi-quic-client": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client still stops at 1,232.",
+    "temporalxyz/nozomi-quic-client": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client's batch call still stops at 1,232.",
     "solana-program/zk-elgamal-proof": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
     "anagrambuild/swig-wallet": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
     "fireblocks/solana-web3-adapter": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
@@ -316,7 +318,7 @@ def is_source_file(rel_path: str) -> bool:
     fname = parts[-1].lower()
     if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
         return False
-    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go")):
+    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go", ".pb.go")):
         return False
     for p in parts[:-1]:
         pl = p.lower()
@@ -722,7 +724,12 @@ def plain_budget_calls(code):
     )
 
 
-_GO_BUDGET_CALL = re.compile(r"\b\w+\.(?:New)?S(etComputeUnit(?:Limit|Price))(?:Instruction(?:Builder)?)?\s*\(")
+# NewSetComputeUnitLimitInstruction(units), computebudget.SetComputeUnitLimit(units) or fees.SetComputeUnitLimit(tx, units).
+# With one argument and another package it may only set an option.
+_GO_BUDGET_CALL = re.compile(
+    r"\b(?:\w+\.NewS(etComputeUnit(?:Limit|Price))Instruction(?:Builder)?|(?i:compute_?budget)\.S(etComputeUnit(?:Limit|Price)))\s*\("
+    r"|\b\w+\.S(etComputeUnit(?:Limit|Price))\s*\((?=\s*&?[\w.]{1,80}\s*,)"
+)
 _GO_RPC_CALL = re.compile(
     r"\.(S(?:end(?:AndConfirm)?(?:Raw|Encoded)?Transaction|imulateBundle)|Get(?:Inflight)?BundleStatuses|GetSignatureStatuses"
     r"|IsBlockhashValid|ConfirmTransaction|EstimateComputeUnits?)(?:WithOpts)?\s*\("
@@ -730,31 +737,38 @@ _GO_RPC_CALL = re.compile(
 _GO_FIELD = re.compile(r"\.(UnitsConsumed|LastValidBlockHeight)\b")
 _GO_RETRY_OPTION = re.compile(r"\bMaxRetries\s*:\s*(?:&\s*|(nil)\b)?")
 # A check on a mint says nothing about who may own a token account.
-_GO_OFF_CURVE = re.compile(r"\bif\s+!\s*(?!\w*(?i:token|mint))[\w.]+\.IsOnCurve\s*\([^{}\n]*\{\s*(?:return\b[^\n]*\b(?:\w*[eE]rr\w*|false)\b|panic\s*\()")
+_GO_OFF_CURVE = re.compile(
+    r"\bif\s+!\s*(?![^{}\n]{0,200}(?:[mM]int|[tT]oken(?!\w*[oO]wner)))[\w.]{1,200}\.IsOnCurve\s*\([^{}\n]{0,200}\{\s*"
+    r"(?:return\s+false\b|return\b[^\n]{0,200}?[eE]rr|panic\s*\()"
+)
 _GO_ED25519 = re.compile(
     r"\bed25519\.(?:Verify|Sign|GenerateKey|NewKeyFromSeed|PublicKey|PrivateKey|SignatureSize)\w*"
-    r"|\bsolana\w*\.SignatureLength\b"
-    r"|(?i:\bsig(?:nature)?s?\w*)[^\n]{0,30}\[64\]byte\b|\blen\(\s*\w*(?i:sig)\w*\s*\)\s*[!=]=\s*64\b"
+    r"|\bsolana\w*\.(?:SignatureLength|Ed25519ProgramID)\b"
+    r"|(?:\bs|S)ig(?:nature)?s?(?:Array|Bytes)?\b[^\n]{0,30}\[64\]byte\b"
+    r"|(?:\bs|S)ig(?:nature)?(?:Bytes)?\s*\)\s*(?:[!=]=|<|>)\s*64\b"
 )
 _GO_HEADER_CONFIG = re.compile(r"\bTransactionConfig\s*\.\s*With(?:ComputeUnitLimit|PriorityFee)\s*\(")
-_GO_LEGACY_SIZE = re.compile(r"\b(\w*[lL]egacy\w*)\s*(?:\w+\s*)?=\s*1232\b")
-_GO_SIZE_SWITCH = re.compile(r"\b(\w+)\s*:=\s*(\w+)\s+if\s+[^{};\n]*V1[^{};\n]*\{\s*\1\s*=\s*[\w.]*V1\w*\s*\}")
+_GO_LEGACY_SIZE = re.compile(r"\b(\w{0,40}[lL]egacy\w{0,40})[ \t]*(?:[ \t]\w{1,20}[ \t]*)?=[ \t]*1232\b")
+_GO_SIZE_SWITCH = re.compile(r"\b(\w{1,60})[ \t]*:=[ \t]*(\w{1,80})\s+if\s+[^{};\n]{0,100}?V1[^{};\n]{0,100}\{\s*\1\s*=\s*[\w.]{0,80}?V1\w{0,80}\s*\}")
 _GO_SIGNATURE_SIZE = re.compile(r"\b64\b|Signature(?:Length|Size)\b")
-# Go code whose Ed25519 keys sign something other than Solana transactions. We read these files at 5b75fb3f.
-OTHER_ED25519 = {
-    # Reports of Chainlink's Risk Management Network, and the TON deployer key of the development environment.
-    "smartcontractkit/chainlink-ccip": ("commit/merkleroot/rmn/", "pkg/reader/rmn_home_poller.go", "devenv/"),
-}
 
 
-def go_size_switch(code):
-    """The name and offset of a legacy limit that every use replaces for V1 transactions."""
+def go_size_switch(code, package):
+    """The name and offset of a legacy limit that every use replaces for V1 transactions.
+
+    Files in one folder share their constants, so none of the others may use it either.
+    """
     limit = _GO_LEGACY_SIZE.search(_DIGIT_GROUPS.sub("", code))
     switches = [m for m in _GO_SIZE_SWITCH.finditer(code) if limit and m[2] == limit[1]]
     # The definition and each switch name the limit once. Any other use could be a cap for every version.
-    if switches and len(re.findall(rf"\b{limit[1]}\b", code)) == 1 + len(switches):
-        return limit[1], switches[0].start()
-    return None
+    if not switches:
+        return None
+    name = re.compile(rf"\b{limit[1]}\b")
+    if len(name.findall(code)) != 1 + len(switches):
+        return None
+    if any(name.search(mask_non_code(path.read_text(encoding="utf-8"))) for path in package):
+        return None
+    return limit[1], switches[0].start()
 
 
 def go_calls(code):
@@ -766,7 +780,11 @@ def go_calls(code):
         name = match[1][0].lower() + match[1][1:]
         return "." + name + "(" + "\n" * match[0].count("\n") if match[0].endswith("(") else "." + name
 
-    code = _GO_BUDGET_CALL.sub(lambda m: f"ComputeBudgetProgram.s{m[1]}(" + "\n" * m[0].count("\n"), code)
+    # The matchers skip definitions that start with "function".
+    code = re.sub(r"\bfunc\s+(?:\([^()\n]*\)\s*)?(?=[a-z])", lambda m: "\n" * m[0].count("\n") + "function ", code)
+    code = _GO_BUDGET_CALL.sub(
+        lambda m: f"ComputeBudgetProgram.s{m[1] or m[2] or m[3]}(" + "\n" * m[0].count("\n"), code
+    )
     code = _GO_FIELD.sub(lower, _GO_RPC_CALL.sub(lower, code))
     return _GO_RETRY_OPTION.sub(lambda m: "maxRetries: " + ("null" if m[1] else "") + "\n" * m[0].count("\n"), code)
 
@@ -988,6 +1006,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     has_kit_or_v2_dep = False
     has_mldsa_dep = False
     has_rust_manifest = False
+    has_go = any(rel.endswith(".go") for rel, _ in src_files)
     has_js_manifest = False
     manifest_v1_evidence = None
     cargo_manifest_evidence = None
@@ -1132,7 +1151,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         js_switches[folder] = make_evidence(full_name, sha, rel, lno, lines[lno - 1])
         elif is_go:
             kit_config = {code.count("\n", 0, m.start()) + 1 for m in _GO_HEADER_CONFIG.finditer(code)}
-            if switch := go_size_switch(code):
+            package = [p for r, p in src_files if r != rel and r.endswith(".go") and Path(r).parent == Path(rel).parent]
+            if switch := go_size_switch(code, package):
                 lno = code.count("\n", 0, switch[1]) + 1
                 go_selector = f"{rel}:{switch[0]}"
                 selectors[go_selector] = (make_evidence(full_name, sha, rel, lno, lines[lno - 1]), False)
@@ -1214,7 +1234,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             if re_crypto_pq.search(code_lines[i]) and len(crypto_pq_support) < 3:
                 crypto_pq_support.append(make_evidence(full_name, sha, rel, lno, line))
             match = re_crypto_hard.search(code_lines[i])
-            if not match and is_go and not rel.startswith(OTHER_ED25519.get(full_name.lower(), ())):
+            if not match and is_go:
                 match = _GO_ED25519.search(code_lines[i])
             if not match and is_js and ("ed25519" in line.lower() or "tweetnacl" in line):
                 # Keep quoted module imports and WebCrypto algorithm arguments.
@@ -1537,7 +1557,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         checks["sdk_readiness"] = {
             "status": "PARTIAL",
             "points": 10,
-            "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+            "summary": f"{'Go and Rust' if has_go else 'Rust'} codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
             "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
             "evidence": [cargo_manifest_evidence] if cargo_manifest_evidence else [],
         }
