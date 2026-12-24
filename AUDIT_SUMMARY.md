@@ -11,7 +11,7 @@
 |---|---:|---:|---:|---:|---:|
 | Off-Curve ML-DSA-44 ATA/PDA | 4 | 21 | 221 | 1.6% | 10.2% |
 | Transaction size limits (1,232 B and 4,096 B) | 32 | 28 | 186 | 13.0% | 24.4% |
-| Ed25519 vs PQ Crypto Coupling | 47 | 36 | 163 | 19.1% | 33.7% |
+| Ed25519 vs PQ Crypto Coupling | 48 | 36 | 162 | 19.5% | 34.1% |
 | ComputeBudget vs TxV2 Header Config | 45 | 8 | 193 | 18.3% | 21.5% |
 | Web3.js v2+ / Kit / ML-DSA Readiness | 32 | 146 | 68 | 13.0% | 72.4% |
 
@@ -200,7 +200,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | MagicBlock Ephemeral Rollups | `magicblock-labs/ephemeral-rollups-sdk` (`52a650b3`) | Wallets, Infra & Core Baseline | 25 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PARTIAL | PASS | FAIL | PASS | PARTIAL |
 | Project 0 TS SDK | `0dotxyz/p0-ts-sdk` (`4e33b951`) | Perps, Lending & Staking | 7 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PASS |
 | x402 Solana Payments | `x402-foundation/x402` (`dcd6d4f6`) | Wallets, Infra & Core Baseline | 6,887 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
-| Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,178 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
+| Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,177 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`da86db1a`) | Core SDKs & Frameworks | 2,781 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | FAIL | PASS | PASS |
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`ef32498a`) | Validators & Runtime | 2,025 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Wormhole Core Solana | `wormhole-foundation/wormhole` (`6c77a63b`) | Multisigs, Oracles & Bridges | 1,907 | **40/100** | LIMITED | 42 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | FAIL |
@@ -233,7 +233,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Jito TS SDK | `jito-labs/jito-ts` (`77e94053`) | Perps, Lending & Staking | 200 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Helius Rust SDK | `helius-labs/helius-rust-sdk` (`f3eadb5f`) | Wallets, Infra & Core Baseline | 194 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Yellowstone Old Faithful | `rpcpool/yellowstone-faithful` (`c2c484c9`) | Wallets, Infra & Core Baseline | 191 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PARTIAL |
-| Jupiter Plugin | `jup-ag/plugin` (`fa6f7681`) | DEXs & Aggregators | 186 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
+| Jupiter Plugin | `jup-ag/plugin` (`fa6f7681`) | DEXs & Aggregators | 185 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Mithril | `Overclock-Validator/mithril` (`3bf1df81`) | Validators & Runtime | 175 | **40/100** | LIMITED | 42 | 0 | UNTESTED | PASS | PARTIAL | FAIL | PASS | PARTIAL |
 | Streamflow SDK | `streamflow-finance/js-sdk` (`52898b21`) | Perps, Lending & Staking | 168 | **40/100** | LIMITED | 42 | 0 | FAILED | PARTIAL | PASS | PASS | PARTIAL | FAIL |
 | txtx | `solana-foundation/txtx` (`1c5f76b3`) | Core SDKs & Frameworks | 158 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
@@ -262,7 +262,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Cloudbreak | `solana-rpc/cloudbreak` (`e4d8bc08`) | Wallets, Infra & Core Baseline | 46 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PARTIAL | PASS | PASS | PARTIAL |
 | Squads Smart Accounts | `Squads-Protocol/smart-account-program` (`339f2e28`) | Multisigs, Oracles & Bridges | 46 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | FAIL | PASS | PASS | PARTIAL |
 | Harmonic Agave | `harmonic/salsa` (`cf34bdc4`) | Validators & Runtime | 42 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
-| GMX Solana | `gmsol-labs/gmx-solana` (`32b2a3fb`) | Perps, Lending & Staking | 41 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PARTIAL | PASS | PASS | PARTIAL |
+| GMX Solana | `gmsol-labs/gmx-solana` (`32b2a3fb`) | Perps, Lending & Staking | 41 | **40/100** | LIMITED | 42 | 0 | UNTESTED | PASS | PARTIAL | FAIL | PASS | PARTIAL |
 | Helius Priority Fee Estimator | `helius-labs/atlas-priority-fee-estimator` (`d15db477`) | Wallets, Infra & Core Baseline | 38 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
 | Phoenix Rise SDK | `Ellipsis-Labs/rise-public` (`e181622f`) | Perps, Lending & Staking | 31 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PARTIAL | FAIL | PASS |
 | Astralane Iris | `Astralane/iris-rs` (`9068240c`) | Wallets, Infra & Core Baseline | 30 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |

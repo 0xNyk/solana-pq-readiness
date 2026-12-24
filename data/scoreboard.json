@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:03:38Z",
+  "generated_at": "2026-12-24T23:12:19Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -33,11 +33,11 @@
       "non_pass_pct": 24.4
     },
     "crypto_assumptions": {
-      "fail_count": 47,
+      "fail_count": 48,
       "partial_count": 36,
-      "pass_count": 163,
-      "fail_pct": 19.1,
-      "non_pass_pct": 33.7
+      "pass_count": 162,
+      "fail_pct": 19.5,
+      "non_pass_pct": 34.1
     },
     "txv2_config": {
       "fail_count": 45,
@@ -12819,7 +12819,7 @@
       "repo": "solana-foundation/anchor",
       "url": "https://github.com/solana-foundation/anchor",
       "category": "Core SDKs & Frameworks",
-      "stars": 5178,
+      "stars": 5177,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
@@ -14271,10 +14271,10 @@
               "snippet": ".generateKey('Ed25519', /* extractable */ false, ['sign', 'verify'])"
             },
             {
-              "file": "packages/webcrypto-ed25519-polyfill/src/secrets.ts",
-              "line": 16,
-              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/webcrypto-ed25519-polyfill/src/secrets.ts#L16",
-              "snippet": "import { getPublicKeyAsync, Point, signAsync, utils, verifyAsync } from '@noble/ed25519';"
+              "file": "packages/transactions/src/codecs/transaction-codec.ts",
+              "line": 115,
+              "url": "https://github.com/anza-xyz/kit/blob/eebc60887f8531c53d9e4016eeb99661e5939e61/packages/transactions/src/codecs/transaction-codec.ts#L115",
+              "snippet": "return transaction.messageBytes.length + signatureCount * 64;"
             }
           ]
         },
@@ -17445,7 +17445,7 @@
       "repo": "jup-ag/plugin",
       "url": "https://github.com/jup-ag/plugin",
       "category": "DEXs & Aggregators",
-      "stars": 186,
+      "stars": 185,
       "language": "TypeScript",
       "default_branch": "main",
       "head_sha": "fa6f76813817f031af61c60319f43695a9d7abcc",
@@ -20104,7 +20104,7 @@
         "crypto_assumptions": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "Validator runtime retains Ed25519 program references for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
+          "summary": "Validator runtime retains 64-byte signatures for legacy/v0 backwards compatibility; PQ signature schemes not yet merged on default branch.",
           "fix": "Add ML-DSA-44 / post-quantum signature verification alongside legacy Ed25519 backwards compatibility.",
           "evidence": [
             {
@@ -21151,8 +21151,8 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 532,
       "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 60,
+      "source_points": 42,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -21186,11 +21186,24 @@
           ]
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/solana-utils/src/utils/transaction_size.rs",
+              "line": 63,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/solana-utils/src/utils/transaction_size.rs#L63",
+              "snippet": "+ signers.len() * 64"
+            },
+            {
+              "file": "crates/solana-utils/src/utils/transaction_size.rs",
+              "line": 147,
+              "url": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/crates/solana-utils/src/utils/transaction_size.rs#L147",
+              "snippet": "+ signers.len() * 64"
+            }
+          ]
         },
         "txv2_config": {
           "status": "PASS",
@@ -21233,8 +21246,8 @@
         "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
         "abstractSigner": true,
         "header": true,
         "directBudget": 2,

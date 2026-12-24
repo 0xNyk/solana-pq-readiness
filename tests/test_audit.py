@@ -1330,6 +1330,18 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.rs", "if ix.program_id != crate::ed25519::PROGRAM_ID {}", 0),
             ("src/a.go", "package a\nconst SolanaSignatureLen = 64", 0),
             ("src/a.ts", "const size = signers.size * 64 + message.length;", 0),
+            ("src/a.ts", "const size = 1 + 64 * requiredSigners.length;", 0),
+            ("src/a.ts", "const size = signerCount * 64;", 0),
+            ("src/a.rs", "let size = signers.len() * 64;", 0),
+            ("src/a.rs", "fn verify(signature: &[u8; 64]) -> bool {}", 0),
+            ("src/a.rs", "fn user_signature(&self) -> Result<[u8; 64]> {}", 0),
+            ("src/a.ts", "const size = designers.width * 64;", 20),
+            ("src/a.rs", "fn hash(signature: &Sig) -> [u8; 64] {}", 20),
+            ("src/a.rs", "pub evm_signature: [u8; 64],", 20),
+            ("src/a.rs", "pub struct EvmSignature([u8; 64]);", 20),
+            ("src/a.rs", "pub bls_signature: [u8; 64],", 20),
+            ("src/a.rs", "pub schnorr_signature: [u8; 64],", 20),
+            ("src/a.rs", "let devMode = 1; pub signature: [u8; 64],", 0),
             # A keypair, a list of signers and a hash have the same length.
             ("src/a.rs", "signing_key: [u8; 64],", 20),
             ("src/a.rs", "signers: Vec<[u8; 64]>,", 20),
@@ -1353,12 +1365,26 @@ fn log() { println!("old 1232-byte cap"); }
         files = {"src/secp256k1_recover.rs": "let signature: [u8; 64] = read();"}
         self.assertEqual(self.score_fixture(files, full_name="anza-xyz/agave")["checks"]["crypto_assumptions"]["points"], 20)
 
+    def test_base64_limit_in_a_comment_and_evidence_order(self):
+        files = {"src/a.rs": "if tx.len() > 1232 {}\nif text.len() > MAX_BASE64_SIZE {}"}
+        expected = self.score_fixture(files)["checks"]["wire_limit"]["points"]
+        self.assertGreater(expected, 0)
+        commented = {**files, "src/b.rs": "// old: MAX_BASE64_SIZE = 1644"}
+        self.assertEqual(self.score_fixture(commented)["checks"]["wire_limit"]["points"], expected)
+        defined = {**files, "src/b.rs": "const MAX_BASE64_SIZE: usize = 1644;"}
+        row = self.score_fixture(defined)["checks"]["wire_limit"]
+        self.assertEqual((row["points"], row["evidence"][0]["file"]), (0, "src/b.rs"))
+
     def test_base64_form_of_the_legacy_limit(self):
         for code, points in (
             ("export const MAX_BASE64_SIZE = 1644;\nif (tx.length > MAX_BASE64_SIZE) fail();", 0),
             ("const TX_BASE64_MAX = 1_644;", 0),
             ("const MAX_BASE64_LEGACY_SIZE = 1644;", 20),
             ("const ERRORS = { TRANSACTION_STARTED: 1644 };", 20),
+            ("enum E { TransactionFailed = 1644 }", 20),
+            ("const ctx = 1644;", 20),
+            ("if (b64.length > 1644) fail();", 0),
+            ("const MAX_ENCODED_LEN = 1644;", 0),
         ):
             with self.subTest(code=code):
                 self.assertEqual(self.score_fixture({"src/a.ts": code})["checks"]["wire_limit"]["points"], points)

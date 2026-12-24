@@ -11,7 +11,7 @@ After checking the findings we looked at the passes. Some repositories passed a 
 - Size estimates that count 64 bytes for each signer.
 - The 1,232-byte limit written as 1,644 base64 characters.
 
-We rescanned the published commits, so upstream code changes play no part. We read the cited source lines for each lower result. Thirteen source scores fall, and six of them lower the overall score:
+We rescanned the published commits, so upstream code changes play no part. We read the cited source lines for each lower result. Fourteen source scores fall, and six of them lower the overall score:
 
 | Repository | Score before | Score now | What the code does |
 | --- | --- | --- | --- |
@@ -22,9 +22,9 @@ We rescanned the published commits, so upstream code changes play no part. We re
 | [Paladin](https://github.com/paladin-bladesmith/paladin-solana) | 40 | 35 | Limits RPC transactions to 1,644 base64 characters |
 | [Pyth Crosschain](https://github.com/pyth-network/pyth-crosschain) | 28 | 14 | Counts 64 bytes for each signer |
 
-The other seven stay at 40, because the transaction code we tested for each cannot read V2: [Wormhole](https://github.com/wormhole-foundation/wormhole), [Pay](https://github.com/solana-foundation/pay), [Gem Wallet](https://github.com/gemwalletcom/wallet), [Solana SDK](https://github.com/anza-xyz/solana-sdk), [Superbank](https://github.com/solana-rpc/superbank), [MagicBlock Validator](https://github.com/magicblock-labs/magicblock-validator) and [BitGoWASM](https://github.com/BitGo/BitGoWASM). The average stays at 38.3.
+The other eight stay at 40, because the transaction code we tested for each cannot read V2: [Wormhole](https://github.com/wormhole-foundation/wormhole), [Pay](https://github.com/solana-foundation/pay), [Gem Wallet](https://github.com/gemwalletcom/wallet), [Solana SDK](https://github.com/anza-xyz/solana-sdk), [Superbank](https://github.com/solana-rpc/superbank), [MagicBlock Validator](https://github.com/magicblock-labs/magicblock-validator), [GMX-Solana](https://github.com/gmsol-labs/gmx-solana) and [BitGoWASM](https://github.com/BitGo/BitGoWASM). The average stays at 38.3.
 
-Ethereum-style signatures are also 64 bytes long and do not count. Neither do fields in generated decoders, which do not say which scheme they use. A validator needs 64-byte signatures for older transactions, so that alone costs it half the points and never all of them. The scanner works from patterns and can still miss unusual code.
+Ethereum-style signatures are also 64 bytes long. They do not count when the code around them names Ethereum or its curve. Neither do fields in generated decoders, which do not say which scheme they use. A validator needs 64-byte signatures for older transactions, so that alone costs it half the points and never all of them. The scanner works from patterns and can still miss unusual code.
 
 ## Findings checked against their source on December 24
 
