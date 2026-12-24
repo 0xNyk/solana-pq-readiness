@@ -2,6 +2,20 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Go code and the Nozomi clients on December 24
+
+The scanner now reads Go. It recognizes Go calls for compute budgets, sending, retries and Ed25519 signatures. It skips tests, `fakes` folders and generated `.pb.go` files. We rescanned the published commits, so upstream changes play no part in these results. Five indexed repositories contain Go files that count, and check results change in two of them:
+
+- [Chainlink Solana](https://github.com/smartcontractkit/chainlink-solana) moves from 28 to 21 and from limited to minimal. Its transaction keys require 64-byte signatures. Its chain writer stops at 1,232 bytes, which is the right limit for the legacy and v0 transactions it builds. The writer has no path to a larger format, so the repository fails the size check like other builders in the index. Its fee check now passes, because its transaction manager sets limits in the V1 header.
+- [Chainlink CCIP](https://github.com/smartcontractkit/chainlink-ccip) stays at 40. It exports Go helpers that add compute budget instructions, so that check now fails. In the code we read, only tests and a test adapter use them. In the Constellation index it moves from 0 to 10.
+
+Two clients for [Nozomi](https://temporal.xyz/services/nozomi), Temporal’s service for landing transactions, enter the index with 49 of 70 points each. Neither decodes transactions, so there is no V2 test to run.
+
+- [temporalxyz/nozomi-sdk](https://github.com/temporalxyz/nozomi-sdk) at `5fcb664e`. The TypeScript batch call refuses transactions above 1,232 bytes. Its single send adds no limit of its own. The Go client allows 4,096 bytes, which fits V1 but not V2.
+- [temporalxyz/nozomi-quic-client](https://github.com/temporalxyz/nozomi-quic-client) at `a3a8c37e`. Its batch call refuses transactions above 1,232 bytes, while [Nozomi’s documentation](https://use.temporal.xyz/nozomi/batch-send.md) allows 4,096 for V1.
+
+The scanner still does not flag a limit of 4,096 bytes on its own. The index now covers 120 repositories. The average is 38.4 over the repositories with something to test, and 15.8 for Constellation.
+
 ## Clearer grades and colors on December 24
 
 No score changed. The site used to show every project scored on source checks alone in the same grey, from 21/70 to 70/70. They now show as “Source strong” with at least 56 points, which is 80% of their maximum, and no failed check. The others show as “Source partial”. The feed keeps the grade `SOURCE`. Both grades are blue. In the PQ index, a green grade means that the code passed our V2 test.

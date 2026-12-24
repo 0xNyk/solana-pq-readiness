@@ -106,7 +106,7 @@
       "gossip": "MithrilHarmonic",
       "repo": "Overclock-Validator/mithril",
       "index": [],
-      "note": "Written in Go, which the scanner cannot read.",
+      "note": "Written in Go. The scanner can read it now, but we have not added it yet.",
       "stake_pct": 0.24,
       "validators": 2
     },
@@ -195,7 +195,7 @@
       "gossip": "Mithril",
       "repo": "Overclock-Validator/mithril",
       "index": [],
-      "note": "Written in Go, which the scanner cannot read.",
+      "note": "Written in Go. The scanner can read it now, but we have not added it yet.",
       "stake_pct": 0.0,
       "validators": 0
     }

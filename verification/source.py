@@ -117,6 +117,9 @@ def verify_sources(binary, root, index, row):
                 code = constellation.TOKEN.sub(constellation.mask_token, text)
             if rust:
                 code = audit.mask_rust_test_blocks(code)
+            go = rel.endswith(".go")
+            if con and go:
+                code = audit.go_calls(code)
             if not con:
                 code = audit.prepare_code(row["repo"], rel, code)
             requests.write(
@@ -124,7 +127,7 @@ def verify_sources(binary, root, index, row):
             )
             if con:
                 scopes.append(
-                    (rel, sorted(sorted(s) for s in constellation.signals(text, rust)))
+                    (rel, sorted(sorted(s) for s in constellation.signals(text, rust, go)))
                 )
         if files:
             raise ValueError(f"{row['repo']}: Lean omitted {next(iter(files))}")

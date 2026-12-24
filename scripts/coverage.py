@@ -42,8 +42,8 @@ SOURCES = {
     12: ("FireBAM", "jito-foundation/firebam", ["jito-foundation/firebam"], ""),
     13: ("Raiku", None, [], "We found no public source."),
     14: ("FrankenBAM", "jito-foundation/firebam", ["jito-foundation/firebam"], ""),
-    15: ("Mithril", "Overclock-Validator/mithril", [], "Written in Go, which the scanner cannot read."),
-    16: ("MithrilHarmonic", "Overclock-Validator/mithril", [], "Written in Go, which the scanner cannot read."),
+    15: ("Mithril", "Overclock-Validator/mithril", [], "Written in Go. The scanner can read it now, but we have not added it yet."),
+    16: ("MithrilHarmonic", "Overclock-Validator/mithril", [], "Written in Go. The scanner can read it now, but we have not added it yet."),
 }
 
 

@@ -66,7 +66,7 @@ PLANTED = [
     ("Source", '".test.", ', ""),
     ("Source", '"node_modules", ', ""),
     ("Source", ' && !n.startsWith "test_"', ""),
-    ("Source", '".cjs", ".rs", ".c", ".h"', '".cjs"'),
+    ("Source", '".cjs", ".rs", ".go", ".c", ".h"', '".cjs"'),
     ("Source", '![".test.", ".spec.", ', '![".test.", '),
     ("Source", "!(con && [", "!(false && ["),
     ("Source", '["gen", "generated", ', '["gen", '),

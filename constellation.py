@@ -91,13 +91,15 @@ RETRY_OPTION = re.compile(
 BRACE = re.compile(r"[{}]")
 
 
-def signals(text, rust=False):
+def signals(text, rust=False, go=False):
     """Group matches by enclosing braces, including a separate top-level scope."""
     if not CANDIDATE.search(text):
         return []
     code = TOKEN.sub(mask_token, text)
     if rust:
         code = audit.mask_rust_test_blocks(code)
+    if go:
+        code = audit.go_calls(code)
     scopes = {}
     stack = [-1]
     cursor = 0
@@ -216,7 +218,7 @@ def analyze(root, repo, sha):
         count += 1
         text = path.read_text(encoding="utf-8", errors="replace")
         source = None
-        for hits in signals(text, rel.endswith(".rs")):
+        for hits in signals(text, rel.endswith(".rs"), rel.endswith(".go")):
             # Repeated scopes cannot change the maximum for any check.
             scopes.add(tuple(sorted(hits)))
             for key, points, lines in candidates(hits):

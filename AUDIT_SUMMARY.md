@@ -1,25 +1,25 @@
 # Solana Post-Quantum Readiness Audit Summary
 
 - **Audit Date:** Dec 24, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
-- **Repositories Audited:** 118
-- **Average Score:** 38.5 / 100 over 63 repositories with something to test
-- **Readiness:** BROAD (2), MODERATE (0), LIMITED (57), MINIMAL (4), SOURCE CHECKS ONLY (55)
+- **Repositories Audited:** 120
+- **Average Score:** 38.4 / 100 over 63 repositories with something to test
+- **Readiness:** BROAD (2), MODERATE (0), LIMITED (56), MINIMAL (5), SOURCE CHECKS ONLY (57)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
-| Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 99 | 2.5% | 16.1% |
-| Legacy wire cap review (1,232 B) | 15 | 17 | 86 | 12.7% | 27.1% |
-| Ed25519 vs PQ Crypto Coupling | 19 | 28 | 71 | 16.1% | 39.8% |
-| ComputeBudget vs TxV2 Header Config | 28 | 5 | 85 | 23.7% | 28.0% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 61 | 37 | 16.9% | 68.6% |
+| Off-Curve ML-DSA-44 ATA/PDA | 3 | 16 | 101 | 2.5% | 15.8% |
+| Legacy wire cap review (1,232 B) | 18 | 17 | 85 | 15.0% | 29.2% |
+| Ed25519 vs PQ Crypto Coupling | 20 | 27 | 73 | 16.7% | 39.2% |
+| ComputeBudget vs TxV2 Header Config | 28 | 5 | 87 | 23.3% | 27.5% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 20 | 63 | 37 | 16.7% | 69.2% |
 
 ## V2 parser results
 
 The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall, and so does a project whose transaction library reads none. A repository with no transaction reader has nothing to test. It is scored out of 70 and left out of the average.
 
-2 passed, 0 partial, 42 failed and 74 without a comparable test.
+2 passed, 0 partial, 42 failed and 76 without a comparable test.
 
 - Solana Explorer (Solana Explorer parsers 0af6482b) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
@@ -60,9 +60,9 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
 - Solayer CLI & SDK (@solana/web3.js 1.95.3) passed 0/4 fixtures.
 - Helium Program Library (@helium/spl-utils 0.16.1) passed 0/4 fixtures.
-- Chainlink Solana (solana-go 1.24.0) passed 0/4 fixtures.
 - Hyperlane Solana (@hyperlane-xyz/sealevel-sdk 46.0.0) passed 0/4 fixtures.
 - OKX Solana Wallet SDK (@okxweb3/coin-solana 2.4.12) passed 0/4 fixtures.
+- Chainlink Solana (solana-go 1.24.0) passed 0/4 fixtures.
 - Drift Protocol v2 (@drift-labs/sdk 2.156.0) passed 0/4 fixtures.
 - marginfi TS SDK (marginfi-v2-ui adcfdae4) passed 0/4 fixtures.
 
@@ -117,6 +117,8 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | OpenBook v2 | `openbook-dex/openbook-v2` (`f3e17421`) | DEXs & Aggregators | 264 | **49/70** | SOURCE | 49 | 0 | UNTESTED | PASS | PASS | PASS | PARTIAL | FAIL |
 | Save / Solend Program | `solendprotocol/solana-program-library` (`d04ce00b`) | Perps, Lending & Staking | 115 | **49/70** | SOURCE | 49 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PARTIAL |
 | Kamino Liquidity SDK | `Kamino-Finance/kliquidity-sdk` (`f1ad21b4`) | Perps, Lending & Staking | 8 | **49/70** | SOURCE | 49 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PARTIAL |
+| Nozomi QUIC Client | `temporalxyz/nozomi-quic-client` (`a3a8c37e`) | Wallets, Infra & Core Baseline | 2 | **49/70** | SOURCE | 49 | 0 | UNTESTED | PASS | FAIL | PASS | PASS | PARTIAL |
+| Nozomi SDK | `temporalxyz/nozomi-sdk` (`5fcb664e`) | Wallets, Infra & Core Baseline | 0 | **49/70** | SOURCE | 49 | 0 | UNTESTED | PASS | FAIL | PASS | PASS | PARTIAL |
 | Jito Restaking | `jito-foundation/restaking` (`3ca67182`) | Perps, Lending & Staking | 85 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PASS |
 | MagicBlock Ephemeral Rollups | `magicblock-labs/ephemeral-rollups-sdk` (`52a650b3`) | Wallets, Infra & Core Baseline | 25 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PARTIAL | PASS | FAIL | PASS | PARTIAL |
 | x402 Solana Payments | `x402-foundation/x402` (`dcd6d4f6`) | Wallets, Infra & Core Baseline | 6,882 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
@@ -153,7 +155,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Yellowstone Jet | `rpcpool/yellowstone-jet` (`4773928c`) | Wallets, Infra & Core Baseline | 103 | **40/100** | LIMITED | 42 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
 | Phoenix SDK | `Ellipsis-Labs/phoenix-sdk` (`d722fc16`) | DEXs & Aggregators | 100 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PARTIAL | PASS | PASS | PASS | FAIL |
 | Paladin Validator | `paladin-bladesmith/paladin-solana` (`fae920dd`) | Validators & Runtime | 63 | **40/100** | LIMITED | 42 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
-| Chainlink CCIP Solana | `smartcontractkit/chainlink-ccip` (`5b75fb3f`) | Multisigs, Oracles & Bridges | 54 | **40/100** | LIMITED | 63 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PARTIAL |
+| Chainlink CCIP Solana | `smartcontractkit/chainlink-ccip` (`5b75fb3f`) | Multisigs, Oracles & Bridges | 54 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PASS | FAIL | PARTIAL |
 | Ledger Solana App | `LedgerHQ/app-solana` (`b5359106`) | Wallets, Infra & Core Baseline | 48 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
 | Squads Smart Accounts | `Squads-Protocol/smart-account-program` (`339f2e28`) | Multisigs, Oracles & Bridges | 46 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | FAIL | PASS | PASS | PARTIAL |
 | Harmonic Agave | `harmonic/salsa` (`cf34bdc4`) | Validators & Runtime | 42 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
@@ -178,12 +180,12 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Helium Program Library | `helium/helium-program-library` (`abf491d0`) | Wallets, Infra & Core Baseline | 163 | **28/100** | LIMITED | 28 | 0 | FAILED | FAIL | PARTIAL | FAIL | PASS | PARTIAL |
 | Mango v4 | `blockworks-foundation/mango-v4` (`ee671d24`) | Perps, Lending & Staking | 113 | **28/100** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | FAIL |
 | Jito StakeNet | `jito-foundation/stakenet` (`cad52286`) | Perps, Lending & Staking | 93 | **28/70** | SOURCE | 28 | 0 | UNTESTED | PASS | FAIL | PARTIAL | FAIL | PARTIAL |
-| Chainlink Solana | `smartcontractkit/chainlink-solana` (`2b8b24ff`) | Multisigs, Oracles & Bridges | 92 | **28/100** | LIMITED | 28 | 0 | FAILED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Wormhole TS SDK | `wormhole-foundation/wormhole-sdk-ts` (`74fd69af`) | Multisigs, Oracles & Bridges | 85 | **28/70** | SOURCE | 28 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | FAIL |
 | Hyperlane Solana | `hyperlane-xyz/hyperlane-monorepo` (`bba62cc6`) | Multisigs, Oracles & Bridges | 76 | **28/100** | LIMITED | 28 | 0 | FAILED | PARTIAL | FAIL | FAIL | PASS | PARTIAL |
 | SPL Stake Pool | `solana-program/stake-pool` (`98889d02`) | Perps, Lending & Staking | 40 | **28/70** | SOURCE | 28 | 0 | UNTESTED | FAIL | PASS | PASS | FAIL | FAIL |
 | LazorKit Passkey Wallet | `lazor-kit/lazor-kit` (`20fd18a0`) | Wallets, Infra & Core Baseline | 36 | **28/100** | LIMITED | 28 | 0 | UNTESTED | PASS | FAIL | PARTIAL | PARTIAL | FAIL |
 | OKX Solana Wallet SDK | `okx/js-wallet-sdk` (`8d5e8089`) | Wallets, Infra & Core Baseline | 383 | **21/100** | MINIMAL | 21 | 0 | FAILED | PARTIAL | PASS | FAIL | FAIL | FAIL |
+| Chainlink Solana | `smartcontractkit/chainlink-solana` (`2b8b24ff`) | Multisigs, Oracles & Bridges | 92 | **21/100** | MINIMAL | 21 | 0 | FAILED | PARTIAL | FAIL | FAIL | PASS | FAIL |
 | Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **21/70** | SOURCE | 21 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **14/100** | MINIMAL | 14 | 0 | UNTESTED | PARTIAL | FAIL | FAIL | FAIL | PARTIAL |
 | Drift Protocol v2 | `velocity-exchange/protocol-v2` (`13e8e9b8`) | Perps, Lending & Staking | 410 | **7/100** | MINIMAL | 7 | 0 | FAILED | PARTIAL | FAIL | FAIL | FAIL | FAIL |

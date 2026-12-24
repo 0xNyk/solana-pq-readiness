@@ -122,7 +122,7 @@ Replay fetches the published commit into a temporary directory, runs both extrac
 
 On every fresh scan, [Lean](verification/Source.lean) independently walks the checkout and masks comments and strings. Python compares the selected source paths and masked bytes and checks each evidence snippet against its line. [Constellation](verification/Scopes.lean) compares matches within each code block for all five checks. [PQ](verification/PQ.lean) and [dependency extraction](verification/Dependencies.lean) cover eight of 20 PQ inputs, including signer abstractions, PQ references, compute budgets and SDK dependencies.
 
-These are two implementations of static rules. Both can miss code or agree on a false match. They share Python preprocessing for Rust test blocks, quoted RPC methods, ML-DSA code that signs something other than transactions, such as validator votes or API requests, and legacy compute budget calls that are renamed or wrapped onto a new line. Twelve PQ inputs still rely on Python, including off-curve handling, wire limits and transaction headers. The checks cannot establish runtime compatibility. Switchboard’s two archived rows at `2121341f` predate source receipts. The verifier pins their historical verdicts and checks the arithmetic and grades.
+These are two implementations of static rules. Both can miss code or agree on a false match. They share Python preprocessing for Rust test blocks, quoted RPC methods, ML-DSA code that signs something other than transactions, such as validator votes or API requests, legacy compute budget calls that are renamed or wrapped onto a new line, and Go calls, which are rewritten to their TypeScript names. Twelve PQ inputs still rely on Python, including off-curve handling, wire limits and transaction headers. The checks cannot establish runtime compatibility. Switchboard’s two archived rows at `2121341f` predate source receipts. The verifier pins their historical verdicts and checks the arithmetic and grades.
 
 Both scanners and the PR refresh scripts check the staged JSON before replacing a report. A mismatch, timeout or missing Lean installation stops the write. GitHub Actions repeats the checks on pull requests and pushes to `main`.
 
@@ -137,7 +137,7 @@ python3 solpq.py check ../kit --repo anza-xyz/kit --index constellation --base H
 
 A limit set before an estimate earns no adjustment credit. A confirmation check must follow a bundle signal in the same scope. The CLI reports a regression if any check loses points. On the dashboard, select a check and evidence level to export just the matching rows.
 
-The [Constellation index](https://solpq.xyz/constellation/) scores all 118 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
+The [Constellation index](https://solpq.xyz/constellation/) scores all 120 repositories separately against client patterns relevant to the [New Constellation proposal](https://acrux.computer/paper/new-constellation-v1.0.pdf#page=26). It leaves the post-quantum score unchanged. Each check contributes up to 20 points.
 
 | Check | 10 points | 20 points |
 | --- | --- | --- |
