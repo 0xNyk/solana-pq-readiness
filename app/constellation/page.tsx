@@ -78,8 +78,8 @@ function Intro() {
             means no matching code was found. Some projects leave submission to
             a wallet or another SDK. The average leaves out the{" "}
             {total - counted} repositories where our scan and review found no
-            code that sends or prices transactions. Most are on-chain programs,
-            libraries or tools.
+            code that sends or prices transactions, apart from developer tools
+            and demos. Most are on-chain programs, libraries or tools.
           </p>
           <a href="#scoring">How scoring works ↓</a>
           {" · "}
