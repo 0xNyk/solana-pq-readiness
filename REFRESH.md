@@ -4,17 +4,13 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 ## Limits of 4,096 bytes on December 24
 
-Until now the size check only looked for the old 1,232-byte limit. V1 transactions can have 4,096 bytes and V2 transactions 8,192, so code that stops at 4,096 is ready for V1 but refuses the largest V2 transactions. The scanner now gives such a limit half the points, 7 of 14.
+Until now the size check only looked for the old 1,232-byte limit. V1 transactions can have up to 4,096 bytes today. V2 transactions can have 8,192, and [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md) raises V1 to the same size. Code that stops at 4,096 has to change for both. The scanner now gives such a limit half the points, 7 of 14.
 
-It counts when all of these are true:
+It looks for a named transaction size that is written out as 4,096 bytes, or as the 5,464 characters they take in base64. The code must also compare something with that name or pick it for a transaction version. The rule does not apply when the repository also has a limit for V2.
 
-- A constant named like a transaction size is written out as 4,096, or as the 5,464 characters that 4,096 bytes take in base64.
-- The code compares something with it or picks it for a transaction version.
-- No constant for a transaction size in the repository is written out as 8,192.
+Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. The scanner works from patterns, so it still misses some limits, for example a number written straight into a comparison. If a flagged limit is correct, a person can clear it, as with the 1,232-byte limits.
 
-Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. Code that spells the number inside a comparison, without a constant, is still missed.
-
-We rescanned the published commits, so upstream changes play no part. We read each new match. Nine checks go from pass to partial, and three scores fall by 7 points:
+We rescanned the published commits, so upstream code changes play no part. We read each new match. Nine checks go from pass to partial, and three scores fall by 7 points:
 
 - [Vector](https://github.com/blueshift-gg/vector) moves from 70 to 63 of 70. Its TypeScript SDK builds V1 transactions and stops at 4,096 bytes.
 - [bloXroute’s QUIC client](https://github.com/bloXroute-Labs/solana-trader-quic-client-rust) moves from 63 to 56 of 70. It refuses to send a transaction above 4,096 bytes.

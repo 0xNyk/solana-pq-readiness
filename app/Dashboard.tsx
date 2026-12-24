@@ -18,7 +18,7 @@ const pqChecks = checks.map((check, index) => ({
   key: check.key,
   column: [
     "Off-curve ATA",
-    "Legacy cap",
+    "Size limit",
     "PQ crypto",
     "TxV2 config",
     "SDK / Kit",

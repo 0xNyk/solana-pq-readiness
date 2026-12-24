@@ -49,7 +49,7 @@ Keep local experiments in `.scratch/`. Commit any fixtures and lockfile changes 
 
 ## How readiness is scored
 
-[Read the 8 and 12 KiB score review and performance test plan](PQ_PERFORMANCE.md). The wire check flags legacy limits. Validators receive partial credit when size handling and an unresolved cap appear together. The scored V2 fixtures stop at 8,192 B. Even a perfect score cannot certify network acceptance at 12 KiB.
+[Read the 8 and 12 KiB score review and performance test plan](PQ_PERFORMANCE.md). The wire check flags limits of 1,232 and 4,096 bytes. Validators receive partial credit when size handling and an unresolved cap appear together. The scored V2 fixtures stop at 8,192 B. Even a perfect score cannot certify network acceptance at 12 KiB.
 
 The scanner checks off-curve account handling, transaction size limits, signature formats, TxV2 compute budgets and priority fees, and SDK compatibility.
 

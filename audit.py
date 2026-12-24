@@ -1211,27 +1211,49 @@ def js_version_selectors(src_files, full_name, sha):
     return found
 
 
-# A limit written out as 4,096 bytes, or as the 5,464 characters they take in base64, fits V1 and refuses the
-# largest V2 transactions. A limit imported from the SDK rises with the SDK, so only written-out numbers count.
+# A limit written out as 4,096 bytes, or as the 5,464 characters they take in base64, is today's V1 maximum. V2 needs
+# up to 8,192, and SIMD-0742 raises V1 to the same size. A limit imported from the SDK rises with the SDK, so only
+# written-out numbers count.
+_OLD_V1_SIZE = r"4_?096|5_?464|4 ?\* ?1024|0x1000|1 ?<< ?12"
+_V2_SIZE = r"8_?192|10_?924|8 ?\* ?1024|0x2000|1 ?<< ?13"
 _SIZE_CONST = re.compile(
-    r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut)\b)([A-Za-z_]\w*)[ \t]*(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=\s*)"
-    r"(4096|5464|8192|10924)\b(?![ \t]*[*/+.\w-])"
+    r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut)\b)([A-Za-z_]\w*)[ \t]*"
+    r"(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=\s*)"
+    rf"\(?(?:({_OLD_V1_SIZE})|({_V2_SIZE}))(?:_?[ui](?:size|\d+)|n|[uU]?[lL]*)\b\)?(?![ \t]*(?:[*/+.<-]|(?!as\b)\w))"
+)
+# A limit for V2 under any common name, from the SDK or in a table by version.
+_V2_LIMIT = re.compile(
+    r"\bv2::(?:\{[^{}]*?)?\w*MAX_\w*SIZE\b|\b(?:\w+_)?V2_(?:\w+_)?(?:SIZE|BYTES|LEN|LENGTH|MTU)(?:_\w+)?\b"
+    rf"|\b\w*(?:v2|V2)\w*\s*:\s*(?:{_V2_SIZE})\b"
 )
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
-_SDK_LIMIT = re.compile(r"\bv1::(?:\{[^{}]*?)?\bMAX_TRANSACTION_SIZE\b")
+_NOT_A_LIMIT = set(
+    "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count".split()
+)
+_SOURCE_FAMILIES = (
+    {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}, {".c", ".h"}, {".rs"}, {".go"},
+)
 
 
 def names_transaction_size(name):
     words = {word.lower() for word in _NAME_WORDS.findall(name)}
-    if words & {"chunk", "capacity", "unit", "window", "buffer", "queue", "instruction", "account"}:
-        return False
-    return bool(words & {"size", "limit", "bytes", "len", "length", "max"}) and bool(
-        words & {"tx", "txn", "transaction", "packet", "payload", "wire"} or {"base", "64"} <= words
+    return (
+        not words & _NOT_A_LIMIT
+        and bool(words & {"size", "bytes", "len", "length", "mtu"})
+        and bool(words & {"tx", "txn", "transaction", "packet", "payload", "wire"} or {"base", "64"} <= words)
     )
 
 
-def newer_size_cap(src_files, full_name, sha):
-    """Evidence for a transaction limit that stops at 4,096 bytes, in source that sets none at 8,192."""
+def imports_from_elsewhere(name, rel, text, code):
+    """Whether this file takes the name from a package, so that a constant of the same name here is another one."""
+    if rel.endswith(".rs"):
+        paths = re.findall(rf"\buse\s+(\w+)::[^;]*\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::)*{name}\b", code)
+        return any(root not in {"crate", "super", "self"} for root in paths)
+    return bool(re.search(rf"\bimport\b[^;'\"]*\b{name}\b[^;'\"]*\bfrom\s*['\"][^.'\"]", text))
+
+
+def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
+    """Evidence for a transaction limit that stops at 4,096 bytes, in source that has none for V2."""
     texts = {rel: path.read_text(encoding="utf-8", errors="ignore") for rel, path in src_files}
 
     @functools.cache
@@ -1239,43 +1261,56 @@ def newer_size_cap(src_files, full_name, sha):
         code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel]))
         return mask_rust_test_blocks(code) if rel.endswith(".rs") else code
 
+    def line_of(rel, at):
+        lno = code_of(rel).count("\n", 0, at) + 1
+        return lno, texts[rel].split("\n")[lno - 1]
+
     limits = {}
     for rel, text in texts.items():
-        if not re.search(r"4_?096|5_?464|8_?192|10_?924", text):
+        if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
-        code = code_of(rel)
-        for m in _SIZE_CONST.finditer(code):
+        for m in _SIZE_CONST.finditer(code_of(rel)):
             name = m[1] or m[2]
-            if not names_transaction_size(name):
+            if not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
                 continue
-            if m[3] in {"8192", "10924"}:
+            if m[4]:
                 return []
-            limits.setdefault((name, Path(rel).suffix.lower()), {})[rel] = m
-    for (name, suffix), defined in limits.items():
-        base64 = any(m[3] == "5464" for m in defined.values())
-        word = rf"(?:\w+(?:::|\.))*\b{name}\b"
-        # A comparison, or a choice of limit by version. `<NAME>` is a type argument.
+            family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
+            limits.setdefault((name, family), {})[rel] = m
+    if not limits or any(re.search("v2", text, re.I) and _V2_LIMIT.search(code_of(rel)) for rel, text in texts.items()):
+        return []
+    for (name, family), defined in limits.items():
+        base64 = any(m[3] in {"5464", "5_464"} for m in defined.values())
+        # A cast may wrap the name. The space before the operator tells a comparison from a type argument or an arrow.
+        word = rf"(?:\w+(?:::\w+)*\()?(?:(\w+)(?:::|\.))*\b{name}\b"
+        # A comparison, or a choice of limit by version.
         use = re.compile(
-            rf"[<>]=?\s*{word}(?!\s*>)|\b{name}\s+[<>]=?\s|\?\s*{word}\s*:" + (rf"|[(,]\s*{word}\s*[,)]" if base64 else "")
+            rf"\s[<>]=?\s*{word}|\b{name}\)?\s+[<>]=?\s|\?\s*{word}\s*:|\?\s*[\w.]+\s*:\s*{word}|\bV1\b[^\n]{{0,20}}=>\s*{word}"
+            + (rf"|[(,]\s*{word}\s*[,)]" if base64 else "")
         )
         # The file that defines the limit explains it best, so read that one first.
         for rel, text in sorted(texts.items(), key=lambda item: item[0] not in defined):
-            if name not in text or (rel not in defined and suffix != Path(rel).suffix.lower()):
+            if name not in text or (rel not in defined and Path(rel).suffix.lower() not in _SOURCE_FAMILIES[family]):
                 continue
-            code, lines = code_of(rel), text.split("\n")
+            code = code_of(rel)
             # Elsewhere the same name can be another constant.
-            if rel not in defined and (_SDK_LIMIT.search(code) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)):
+            if rel not in defined and (
+                imports_from_elsewhere(name, rel, text, code) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)
+            ):
                 continue
             for m in use.finditer(code):
-                lno = code.count("\n", 0, code.index(name, m.start())) + 1
+                lno, line = line_of(rel, code.index(name, m.start()))
                 # "Payload" alone could be the body of any request.
-                if "payload" in name.lower() and not re.search(r"tx|transaction", lines[lno - 1], re.I):
+                if (rel, line.strip()) in reviewed or ("payload" in name.lower() and not re.search(r"tx|transaction", line, re.I)):
                     continue
-                source = rel if rel in defined else next(iter(defined))
-                at = code_of(source).count("\n", 0, defined[source].start(3)) + 1
+                source = rel if rel in defined else max(defined, key=lambda path: len(os.path.commonprefix([path, rel])))
+                package = re.search(rf"\b(\w+)\.{name}\b", m[0])
+                if rel.endswith(".go") and package and package[1] != Path(source).parent.name:
+                    continue
+                at, definition = line_of(source, defined[source].end())
                 return [
-                    make_evidence(full_name, sha, rel, lno, lines[lno - 1]),
-                    make_evidence(full_name, sha, source, at, texts[source].split("\n")[at - 1]),
+                    make_evidence(full_name, sha, rel, lno, line),
+                    make_evidence(full_name, sha, source, at, definition),
                 ]
     return []
 
@@ -1328,8 +1363,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     other_js_size_use = False
     wire_txv2_support = []
     selectors = js_version_selectors(src_files, full_name, sha)
-    newer_cap = newer_size_cap(src_files, full_name, sha)
     reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
+    newer_cap = newer_size_cap(src_files, full_name, sha, reviewed_limits)
     reviewed_seen = False
 
     crypto_hard_ed25519 = []
@@ -1721,8 +1756,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         checks["wire_limit"] = {
             "status": "PARTIAL",
             "points": 10,
-            "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-            "fix": "Add an 8,192-byte limit for V2 transactions.",
+            "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+            "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
             "evidence": newer_cap,
         }
     elif reviewed_seen and not wire_hardcaps:

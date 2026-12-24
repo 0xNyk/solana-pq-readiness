@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:20:31Z",
+  "generated_at": "2026-12-24T12:37:01Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -4526,8 +4526,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "sdk/ts/src/execute.ts",
@@ -10346,8 +10346,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "src/lib.rs",
@@ -13653,7 +13653,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
-        "newerCap": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -14640,8 +14640,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "crates/core/src/rpc/utils.rs",
@@ -17524,8 +17524,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "pkg/tpu/wire/wire.go",
@@ -19241,7 +19241,7 @@
         "hardCap": false,
         "v1Only": false,
         "partialSelector": true,
-        "newerCap": true,
+        "newerCap": false,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -19548,8 +19548,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "packages/connector/src/lib/transaction/transaction-validator.ts",
@@ -20835,8 +20835,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "crates/api/src/methods/simulate_transaction.rs",
@@ -21260,8 +21260,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "crates/decode/src/decoder/decoder_impl/v1_codec.rs",
@@ -22653,7 +22653,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
-        "newerCap": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -23520,7 +23520,7 @@
         "hardCap": true,
         "v1Only": false,
         "partialSelector": false,
-        "newerCap": false,
+        "newerCap": true,
         "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
@@ -24124,8 +24124,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "deploy/relayer/src/policy.mjs",
@@ -26010,8 +26010,8 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "A transaction size limit stops at 4,096 bytes. That fits V1 but not the largest V2 transactions.",
-          "fix": "Add an 8,192-byte limit for V2 transactions.",
+          "summary": "A transaction size limit stops at 4,096 bytes, today's V1 maximum. V2 transactions can have up to 8,192 bytes.",
+          "fix": "Allow 8,192 bytes for V2. V1 gets the same maximum once SIMD-0742 is active on the cluster.",
           "evidence": [
             {
               "file": "modules/sdk-coin-sol/src/lib/serialization/parseWireTransaction.ts",
