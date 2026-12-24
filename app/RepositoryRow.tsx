@@ -154,6 +154,9 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span>
               {row.name}
               <small>{row.repo}</small>
+              {row.no_client && (
+                <small className="runtime-state">No sending code found</small>
+              )}
               {row.runtime_status && (
                 <small
                   className="runtime-state"

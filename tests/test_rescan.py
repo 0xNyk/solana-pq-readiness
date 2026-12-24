@@ -23,6 +23,13 @@ class RescanTest(unittest.TestCase):
             rescan.changes(old, {"checks": {"wire_limit": {"status": "FAIL", "points": 0}}}), ["wire_limit: PARTIAL to FAIL"]
         )
 
+    def test_new_or_removed_sending_code_counts_as_a_change(self):
+        checks = {"checks": {"routing": {"status": "UNOBSERVED", "points": 0}}}
+        silent = {**checks, "no_client": True}
+        self.assertEqual(rescan.changes(silent, checks), ["sending code: none to found"])
+        self.assertEqual(rescan.changes(checks, silent), ["sending code: found to none"])
+        self.assertEqual(rescan.changes(silent, silent), [])
+
     def test_a_network_failure_is_not_a_missing_repository(self):
         row = ROWS["anza-xyz/kit"]
         for reply, expected in (

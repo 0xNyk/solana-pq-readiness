@@ -16,6 +16,7 @@ export const metadata = pageMetadata(
   description,
 );
 const { repos, total_repos: total } = snapshot;
+const counted = repos.filter((r) => !("no_client" in r)).length;
 const rows = repos.map((repo) => summarize(repo, "constellation"));
 const rules = {
   fee_efficiency:
@@ -48,8 +49,9 @@ function Intro() {
             <span>/100</span>
           </strong>
           <p>
-            {repos.filter((r) => r.score > 0).length} of {total} repositories
-            show at least one signal.
+            Over the {counted} repositories where we found code that sends,
+            prices or tracks transactions.{" "}
+            {repos.filter((r) => r.score > 0).length} of them score above zero.
           </p>
         </div>
         <div className="con-bars">
@@ -74,7 +76,10 @@ function Intro() {
           <p>
             This separate score measures source evidence for a proposal. A zero
             means no matching code was found. Some projects leave submission to
-            a wallet or another SDK.
+            a wallet or another SDK. The average leaves out the{" "}
+            {total - counted} repositories where our scan and review found no
+            code that sends or prices transactions, apart from developer tools
+            and demos. Most are on-chain programs, libraries or tools.
           </p>
           <a href="#scoring">How scoring works ↓</a>
           {" · "}

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T11:18:09Z",
+  "generated_at": "2026-12-24T11:55:03Z",
   "audit_date": "Dec 24, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "8b3442b8a829a629f7c67e015e2cfd22011991978a8ed3a309dee86b7510c9f0",
+  "scanner_sha256": "25f1e490895946b7db2df0c7914888e06ed6d887ba34c1af0f4cf834e91caad6",
   "total_repos": 246,
-  "avg_score": 11.5,
+  "avg_score": 18.6,
   "repos": [
     {
       "name": "Paladin Validator",
@@ -104,6 +104,12 @@
           "adjusted_limit",
           "estimate",
           "limit"
+        ],
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
         ],
         [
           "bundle"
@@ -235,6 +241,12 @@
           "limit"
         ],
         [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
+        ],
+        [
           "bundle"
         ],
         [
@@ -362,6 +374,12 @@
           "limit"
         ],
         [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
+        ],
+        [
           "bundle"
         ],
         [
@@ -471,6 +489,12 @@
           "limit"
         ],
         [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
+        ],
+        [
           "estimate"
         ],
         [
@@ -575,6 +599,12 @@
           "adjusted_limit",
           "estimate",
           "limit"
+        ],
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
         ],
         [
           "estimate"
@@ -686,6 +716,12 @@
           "limit"
         ],
         [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
+        ],
+        [
           "estimate"
         ],
         [
@@ -792,6 +828,12 @@
           "limit"
         ],
         [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
+        ],
+        [
           "estimate"
         ],
         [
@@ -896,6 +938,12 @@
           "adjusted_limit",
           "estimate",
           "limit"
+        ],
+        [
+          "adjusted_limit",
+          "estimate",
+          "limit",
+          "send"
         ],
         [
           "estimate"
@@ -2108,6 +2156,15 @@
           "price"
         ],
         [
+          "limit",
+          "price",
+          "send"
+        ],
+        [
+          "limit",
+          "send"
+        ],
+        [
           "price"
         ],
         [
@@ -2213,6 +2270,9 @@
         ],
         [
           "price"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -3130,6 +3190,9 @@
         ],
         [
           "price"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -4540,6 +4603,10 @@
         ],
         [
           "price"
+        ],
+        [
+          "retry",
+          "send"
         ],
         [
           "send"
@@ -6860,6 +6927,10 @@
           "expiry"
         ],
         [
+          "expiry",
+          "send"
+        ],
+        [
           "limit"
         ],
         [
@@ -7534,6 +7605,84 @@
       }
     },
     {
+      "name": "Solana Wallet Standard",
+      "repo": "anza-xyz/wallet-standard",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/anza-xyz/wallet-standard",
+      "stars": 138,
+      "language": "TypeScript",
+      "default_branch": "master",
+      "head_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "short_sha": "c4d06f9f",
+      "score": 10,
+      "grade": "LIMITED",
+      "files_scanned": 33,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "packages/wallet-adapter/base/src/adapter.ts",
+              "line": 308,
+              "url": "https://github.com/anza-xyz/wallet-standard/blob/c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f/packages/wallet-adapter/base/src/adapter.ts#L308",
+              "snippet": "].signAndSendTransaction({"
+            },
+            {
+              "file": "packages/wallet-adapter/base/src/adapter.ts",
+              "line": 317,
+              "url": "https://github.com/anza-xyz/wallet-standard/blob/c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f/packages/wallet-adapter/base/src/adapter.ts#L317",
+              "snippet": "maxRetries: sendOptions.maxRetries,"
+            }
+          ]
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "retry",
+          "send"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 33,
+        "manifests": 0,
+        "sha256": "628c309db08fc6e92da2b75cee1ee8abbaab96c040d70482c231b65b3b03e15f"
+      }
+    },
+    {
       "name": "Astralane Iris",
       "repo": "Astralane/iris-rs",
       "category": "Wallets, Infra & Core Baseline",
@@ -7944,7 +8093,11 @@
       },
       "scanner_inputs": [
         [
-          "limit"
+          "limit",
+          "send"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -8737,6 +8890,9 @@
       "scanner_inputs": [
         [
           "limit"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -8805,6 +8961,9 @@
       "scanner_inputs": [
         [
           "expiry"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -9311,6 +9470,162 @@
       }
     },
     {
+      "name": "Solana Mobile Wallet Adapter",
+      "repo": "solana-mobile/mobile-wallet-adapter",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
+      "stars": 329,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+      "short_sha": "6dd6f876",
+      "score": 10,
+      "grade": "LIMITED",
+      "files_scanned": 79,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "js/packages/wallet-adapter-mobile/src/adapter.ts",
+              "line": 349,
+              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/wallet-adapter-mobile/src/adapter.ts#L349",
+              "snippet": "await this.#wallet.features[SolanaSignAndSendTransaction].signAndSendTransaction({"
+            },
+            {
+              "file": "js/packages/wallet-adapter-mobile/src/adapter.ts",
+              "line": 356,
+              "url": "https://github.com/solana-mobile/mobile-wallet-adapter/blob/6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd/js/packages/wallet-adapter-mobile/src/adapter.ts#L356",
+              "snippet": "maxRetries: options.maxRetries,"
+            }
+          ]
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "retry",
+          "send"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 79,
+        "manifests": 0,
+        "sha256": "dda378190f5bddc4ba1c797ff887c1b4c826ec10c79e2f326be02ca051ac043a"
+      }
+    },
+    {
+      "name": "Seeker Connect",
+      "repo": "solana-mobile/seeker-connect",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/solana-mobile/seeker-connect",
+      "stars": 3,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "86cce47afb87ce816d9bbdf776dc2942391923c9",
+      "short_sha": "86cce47a",
+      "score": 10,
+      "grade": "LIMITED",
+      "files_scanned": 17,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Only one signal found for expiry tracking or transaction retries.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": [
+            {
+              "file": "js/packages/web/src/mwa-adapter/index.ts",
+              "line": 206,
+              "url": "https://github.com/solana-mobile/seeker-connect/blob/86cce47afb87ce816d9bbdf776dc2942391923c9/js/packages/web/src/mwa-adapter/index.ts#L206",
+              "snippet": "const result = await wallet.signAndSendTransactions({"
+            },
+            {
+              "file": "js/packages/web/src/mwa-adapter/index.ts",
+              "line": 214,
+              "url": "https://github.com/solana-mobile/seeker-connect/blob/86cce47afb87ce816d9bbdf776dc2942391923c9/js/packages/web/src/mwa-adapter/index.ts#L214",
+              "snippet": "max_retries: options.maxRetries,"
+            }
+          ]
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "retry",
+          "send"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 17,
+        "manifests": 0,
+        "sha256": "9be68f1e6c2a490bdc99dff56df5b725dc0613532fa2690e8a250126bbe53ca5"
+      }
+    },
+    {
       "name": "Program Metadata Program",
       "repo": "solana-program/program-metadata",
       "category": "Core SDKs & Frameworks",
@@ -9509,6 +9824,9 @@
       "scanner_inputs": [
         [
           "estimate"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -9577,6 +9895,9 @@
       "scanner_inputs": [
         [
           "estimate"
+        ],
+        [
+          "send"
         ]
       ],
       "source_check": {
@@ -9779,7 +10100,8 @@
         "files": 42,
         "manifests": 0,
         "sha256": "cced0f957c51c88b9c43e3c94b5c81cf77d31a4ad940ffd6edcac3aaa6d8c151"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Mollusk SVM",
@@ -9836,7 +10158,8 @@
         "files": 53,
         "manifests": 0,
         "sha256": "d2c8d08f5f8029ba1cbe6b2f96cb1f6e8db812801857a9826db64e2d1d24fb72"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Pinocchio",
@@ -9893,7 +10216,8 @@
         "files": 162,
         "manifests": 0,
         "sha256": "c05c501e85ce165e01b0e1db0ec9dabc2e43d40c208326d3982a2fe4f0139932"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Anza Solana SDK",
@@ -9950,7 +10274,8 @@
         "files": 309,
         "manifests": 0,
         "sha256": "e97c1c3b526fd93d4011a46a75f7d9641420215bb45a6d1e182766d9fef64448"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Anza SVM",
@@ -10007,7 +10332,8 @@
         "files": 236,
         "manifests": 0,
         "sha256": "f80b25f03691e1745eb4b48f87bad9b2420ee907f2af02ea2517dbda78040fe8"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Solana Wallet Adapter",
@@ -10068,67 +10394,6 @@
         "files": 124,
         "manifests": 0,
         "sha256": "fca26fd38850a9fcb9f2c37891b721b48de7a5ec90da73ff85918f7b78e26933"
-      }
-    },
-    {
-      "name": "Solana Wallet Standard",
-      "repo": "anza-xyz/wallet-standard",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/anza-xyz/wallet-standard",
-      "stars": 138,
-      "language": "TypeScript",
-      "default_branch": "master",
-      "head_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
-      "short_sha": "c4d06f9f",
-      "score": 0,
-      "grade": "UNOBSERVED",
-      "files_scanned": 33,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": []
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 33,
-        "manifests": 0,
-        "sha256": "628c309db08fc6e92da2b75cee1ee8abbaab96c040d70482c231b65b3b03e15f"
       }
     },
     {
@@ -10247,7 +10512,8 @@
         "files": 140,
         "manifests": 0,
         "sha256": "3d749f2d19a48fe4df309bf5152dbeb3567b4ac5d9242d27759dbd216063798b"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "BitGo Solana WASM",
@@ -10307,7 +10573,8 @@
       },
       "scanned_paths": [
         "packages/wasm-solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "Blockdaemon Kafka Plugin",
@@ -10364,7 +10631,8 @@
         "files": 9,
         "manifests": 0,
         "sha256": "93be0e8f35429206fb8f7595b1dd2eb2bc4a11824e7b1591bf75b9f1d32879a2"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "bloXroute Solana Gateway",
@@ -10421,7 +10689,8 @@
         "files": 23,
         "manifests": 0,
         "sha256": "c9e36c053e6ed8c779968a560293b974dd1b0343d1c4b44816b2d334edb60efe"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "bloXroute QUIC Client",
@@ -10592,7 +10861,8 @@
         "files": 11,
         "manifests": 0,
         "sha256": "5620929acc69c89726d8f354c644a353383fc6eca045d984f2b10fbd94367924"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Vector",
@@ -10649,7 +10919,8 @@
         "files": 28,
         "manifests": 0,
         "sha256": "1d86fc036b5ad7d8c3fabc3343544ec6f8feada25246b31e563cc5fa1e6410ed"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Bulk Client",
@@ -10763,7 +11034,8 @@
         "files": 115,
         "manifests": 0,
         "sha256": "be0b38de90ac0ae483d267222f8d4a3c92b80a6381c34a3b97035acb1d7d9949"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Circle Gateway Solana",
@@ -10820,7 +11092,8 @@
         "files": 52,
         "manifests": 0,
         "sha256": "ff69dfb10e9895f5dbad111ed954c6ebcdc1eb8bb1ff1aa531ea65165d6a7a31"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Codama IDL",
@@ -10877,7 +11150,8 @@
         "files": 370,
         "manifests": 0,
         "sha256": "869dcaca00b4d67535cbfdd962bc61987b8a69733f36b8aad539a4755adde128"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Coinbase CDP Solana SDK",
@@ -11061,7 +11335,8 @@
         "files": 46,
         "manifests": 0,
         "sha256": "0a0ed08eda5fbdf7785da8437cce0d96fab1c46c207d2e1698eb418237cfd7da"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "deBridge Solana SDK",
@@ -11118,7 +11393,8 @@
         "files": 13,
         "manifests": 0,
         "sha256": "54340aa522ab1e20179713fc6f0035ca7814164dda932916cfb9c43d42718680"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "deBridge Transaction Parser",
@@ -11175,7 +11451,8 @@
         "files": 21,
         "manifests": 0,
         "sha256": "816338f60881e8defab55c67abbe6d7c06c6b421b27b7f43183367c93b32b10f"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Phoenix SDK",
@@ -11289,7 +11566,8 @@
         "files": 44,
         "manifests": 0,
         "sha256": "02117d6d1f0eceb736b8d68a76a00a6a0373523b17a94ba54946371f65e0f084"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Plasma AMM",
@@ -11346,7 +11624,8 @@
         "files": 30,
         "manifests": 0,
         "sha256": "b7dd1c9831a8db66ac1a03d7bca258bcff843ee0137d48e345ed2aef0446620e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Exponent",
@@ -11403,7 +11682,8 @@
         "files": 76,
         "manifests": 0,
         "sha256": "7a29b5fcaecf9b9a206e570e5a029bd5d1be3d2368744163aedf804382fd79e1"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Fireblocks Web3 Adapter",
@@ -11517,7 +11797,8 @@
         "files": 1445,
         "manifests": 0,
         "sha256": "d7a8565bb28801f2f4a4d37224083e5500c4e7e5cd2ed75b3857d026e8cb9a8e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Harmonic Firedancer",
@@ -11574,7 +11855,8 @@
         "files": 1413,
         "manifests": 0,
         "sha256": "c5216bb1f5fc8cd2dd8b2deb9323037f24643d54920c33e99dee20ad75be3578"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Helius Priority Fee Estimator",
@@ -11688,7 +11970,8 @@
         "files": 117,
         "manifests": 0,
         "sha256": "31d539df0da17097444ec67c297edabde8bb2d07df3a252a41536e7e1c99bfb5"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Sanctum INF 1.5",
@@ -11745,7 +12028,8 @@
         "files": 456,
         "manifests": 0,
         "sha256": "af330cf7ec782f26305a98f7c18bfefd61a776657e032f6d4d5560e53c238dc3"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Sanctum Router SDK",
@@ -11802,7 +12086,8 @@
         "files": 68,
         "manifests": 0,
         "sha256": "321510a734ccac9796a9dd2e871af06052ca945a4d192135f25e1d00be694426"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Lighthouse",
@@ -11859,7 +12144,8 @@
         "files": 92,
         "manifests": 0,
         "sha256": "2711433fb0169ad6296a0c51750655fdba3c57fad9f699e08fcf335f92ab48b3"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "FireBAM",
@@ -11916,7 +12202,8 @@
         "files": 1490,
         "manifests": 0,
         "sha256": "077f05c8fb21f8259b78a0f817a368ac871db94f346e2803d39a3ba475ce598e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Jito Geyser gRPC Plugin",
@@ -11973,7 +12260,8 @@
         "files": 13,
         "manifests": 0,
         "sha256": "9775410c124f9aa26f2bb3d76d32d322028a99cae449b496e7fc10f04a93f4d9"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Jito ShredStream Proxy",
@@ -12030,7 +12318,8 @@
         "files": 9,
         "manifests": 0,
         "sha256": "551f86e9d90ab9890bbfe2047cee622426517dded6b39997d26462cb00eef6fc"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Jupiter CLI",
@@ -12144,7 +12433,8 @@
         "files": 3,
         "manifests": 0,
         "sha256": "bad26efaf965e3a8738e1c9fa6bf2b28c546fa7432cd4abf8e5b7ac23a66619b"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Jupiter Quote API SDK",
@@ -12201,7 +12491,8 @@
         "files": 1,
         "manifests": 0,
         "sha256": "76024c5982c4f9a945b36d52972ed4122757b460731f9e547ea9ff90d806c79c"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "JupUSD Program",
@@ -12376,7 +12667,8 @@
         "files": 42,
         "manifests": 0,
         "sha256": "9d1d554a56d04f695f6648198c7e28c91461502016eb07324575b47b3cabfd0a"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Kamino Lend Program",
@@ -12433,7 +12725,8 @@
         "files": 153,
         "manifests": 0,
         "sha256": "43462297e2c6c87eb2265bb7d4e3ba991ab261a40c306bbbffc5c3169cc0b8f2"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Kamino Vaults",
@@ -12490,7 +12783,8 @@
         "files": 72,
         "manifests": 0,
         "sha256": "3204d4db88c7e488ae23034c17e7536c5dae2506ac09573a4b398a3b19668bb0"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Kamino Scope Oracle",
@@ -12547,7 +12841,8 @@
         "files": 95,
         "manifests": 0,
         "sha256": "c0a103b4da3d68cce21b5aa54c9ca6d0eda8a7bf3df30d524783150cc8e67b1d"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Keystone Solana App",
@@ -12607,7 +12902,8 @@
       },
       "scanned_paths": [
         "rust/apps/solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "LayerZero v2",
@@ -12664,7 +12960,8 @@
         "files": 254,
         "manifests": 0,
         "sha256": "ebe3cbc0bfdb28fa45dee3d59cb3e243a9f1998da42321ced86c826d708e0bb7"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Ledger Solana App",
@@ -12721,7 +13018,8 @@
         "files": 162,
         "manifests": 0,
         "sha256": "b45d1fc984dd859b0888582ea36adbbe435a8be2725b649f80cff545f54b0995"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Ledger Device SDK Solana",
@@ -12783,7 +13081,8 @@
         "packages/signer/signer-solana",
         "packages/tools/solana-tools",
         "packages/signer/context-module/src/modules/solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "LiteSVM",
@@ -12901,7 +13200,8 @@
         "files": 210,
         "manifests": 0,
         "sha256": "5f2886dcb9e4a93b425d7176af6f4c92d43472b03054f66269c9433b44e23429"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Magic Solana Extension",
@@ -12961,7 +13261,8 @@
       },
       "scanned_paths": [
         "packages/@magic-ext/solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "Marinade Liquid Staking",
@@ -13018,7 +13319,8 @@
         "files": 52,
         "manifests": 0,
         "sha256": "e82dd65757fb4ff585df9aa01c91c01f1e22dea57422ef7ace2bb5da4c9de24f"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Marinade TS SDK",
@@ -13075,7 +13377,8 @@
         "files": 33,
         "manifests": 0,
         "sha256": "e49aa6aa88a23c04df31b9fbe65b6c54329566e947d0e1117f59a4035b5798c9"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Marinade Validator Bonds",
@@ -13192,7 +13495,8 @@
       },
       "scanned_paths": [
         "packages/connect-solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "MetaMask Solana Wallet Standard",
@@ -13367,7 +13671,8 @@
         "files": 86,
         "manifests": 0,
         "sha256": "ff4b71b123831331119adc5d549ba51a64c2e6130d36a3d5d01fef5af3e85b16"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Candy Machine",
@@ -13424,7 +13729,8 @@
         "files": 126,
         "manifests": 0,
         "sha256": "cb03db191db46a4aee14d0d1631e93cb018f567c1303d6842a0a2109c8522eb9"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Core",
@@ -13481,7 +13787,8 @@
         "files": 171,
         "manifests": 0,
         "sha256": "a80962c47098a908bfba2a5f67188fb6684f1e51a4cc1446219529a82c0739b3"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Core Candy Machine",
@@ -13538,7 +13845,8 @@
         "files": 126,
         "manifests": 0,
         "sha256": "3430571052ac900984533134ca2b13b3b51beb592e60bf3cc0cd36794f16ef95"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Hybrid (MPL-404)",
@@ -13595,7 +13903,8 @@
         "files": 32,
         "manifests": 0,
         "sha256": "a7a8b5711baed201c40d866b67c698855000078a3bd9dff5d3fa074d7df28e0c"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Token Metadata",
@@ -13652,7 +13961,8 @@
         "files": 155,
         "manifests": 0,
         "sha256": "45da3aba3a5f2697849dc71f4062c37df04da850ce1d73b6d7eca13d8989ce6b"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Toolbox",
@@ -13709,7 +14019,8 @@
         "files": 164,
         "manifests": 0,
         "sha256": "f8664271a6b18711c780e8e2595593519e751751f697e1a2d716a3c986d8f2ea"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Metaplex Umi",
@@ -13827,7 +14138,8 @@
         "files": 99,
         "manifests": 0,
         "sha256": "af08759f42749050959438e3c0fc835054d39463d6e2535b2467854ae5b6cf12"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Meteora DAMM v2 SDK",
@@ -13884,7 +14196,8 @@
         "files": 35,
         "manifests": 0,
         "sha256": "a73313d1cd7cf11f1218c0bfdf2ea38f8dae810c17469d65ba35923a620fde89"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Meteora Dynamic Bonding Curve",
@@ -13941,7 +14254,8 @@
         "files": 109,
         "manifests": 0,
         "sha256": "5d07d8b9a057e020c9f694ff6788a4871f11b266ae3e6ba3d641c382cdc9b489"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Meteora Bonding Curve SDK",
@@ -13998,7 +14312,8 @@
         "files": 43,
         "manifests": 0,
         "sha256": "cb7f24cf65e92391c97ba8d505d48b1568584dfec5e56860b00ef0c98e106b99"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Governance SDK",
@@ -14055,7 +14370,8 @@
         "files": 31,
         "manifests": 0,
         "sha256": "972c133c6496de937b3e20587e0f8f10e2eb234acd824745f8e880cdace6ec35"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Governance",
@@ -14115,7 +14431,8 @@
       },
       "scanned_paths": [
         "governance"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "Nosana Programs",
@@ -14172,7 +14489,8 @@
         "files": 83,
         "manifests": 0,
         "sha256": "ddc7e3f8a9b1be78e24cd7c0719d0ebbb2db9957e245a30e6aa873ff32a4abca"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "OneKey Hardware Solana SDK",
@@ -14232,7 +14550,8 @@
       },
       "scanned_paths": [
         "packages/core/src/api/solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "Mithril",
@@ -14468,7 +14787,8 @@
         "files": 54,
         "manifests": 0,
         "sha256": "8d3348a985035d99d9cc3dd2c3826438b363c25707aadf4efddc5ddec9359101"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Raydium AMM v4",
@@ -14525,7 +14845,8 @@
         "files": 9,
         "manifests": 0,
         "sha256": "459c7bbad153e01d4e55b75af559ea4a91681b3dee48a0031919d0c3de554711"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Raydium CP Swap",
@@ -14577,7 +14898,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 48,
         "manifests": 0,
@@ -14639,7 +14964,8 @@
         "files": 24,
         "manifests": 0,
         "sha256": "6cedb5a42cdcc991669a48abfe137833aa9668abe76a4c20d4a5d5902dcbc22d"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Triton Preconfs Client",
@@ -14696,7 +15022,8 @@
         "files": 10,
         "manifests": 0,
         "sha256": "df9c0941f4d93e22b646dcd157bea6a2022b3842742832260995b97927015767"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Yellowstone Old Faithful",
@@ -14753,7 +15080,8 @@
         "files": 255,
         "manifests": 0,
         "sha256": "8503cd7c8d855f0f06f024db8ec56fd1b0d787c25d3b91b1c3732a3731fab21e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Yellowstone Shield",
@@ -14805,7 +15133,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 20,
         "manifests": 0,
@@ -14867,7 +15199,8 @@
         "files": 4,
         "manifests": 0,
         "sha256": "2c1304f089c4dd8dacb8840855466750ffce4e77faf1998faa2f4e3cb11e8274"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Carbon Indexer",
@@ -14924,7 +15257,8 @@
         "files": 12055,
         "manifests": 0,
         "sha256": "a35a964589f85d6728ba56b6cb2c69da05445cda27d70580d2a5aee8ea176c94"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Chainlink Data Streams",
@@ -15042,7 +15376,8 @@
         "files": 45,
         "manifests": 0,
         "sha256": "a6736e0fe2740c4ced79880f183202f9a75c5dbe184d1ec7b541c249f55b623e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Solana Attestation Service",
@@ -15099,7 +15434,8 @@
         "files": 35,
         "manifests": 0,
         "sha256": "d41a9c6e7b8cce092ea77d6fb976ee4abe48f56b0dfd2fd478b53cf41d477505"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Subscriptions Program",
@@ -15212,7 +15548,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 36,
         "manifests": 0,
@@ -15281,124 +15621,6 @@
       }
     },
     {
-      "name": "Solana Mobile Wallet Adapter",
-      "repo": "solana-mobile/mobile-wallet-adapter",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
-      "stars": 329,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
-      "short_sha": "6dd6f876",
-      "score": 0,
-      "grade": "UNOBSERVED",
-      "files_scanned": 79,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": []
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 79,
-        "manifests": 0,
-        "sha256": "dda378190f5bddc4ba1c797ff887c1b4c826ec10c79e2f326be02ca051ac043a"
-      }
-    },
-    {
-      "name": "Seeker Connect",
-      "repo": "solana-mobile/seeker-connect",
-      "category": "Wallets, Infra & Core Baseline",
-      "url": "https://github.com/solana-mobile/seeker-connect",
-      "stars": 3,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "86cce47afb87ce816d9bbdf776dc2942391923c9",
-      "short_sha": "86cce47a",
-      "score": 0,
-      "grade": "UNOBSERVED",
-      "files_scanned": 17,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": []
-        },
-        "expiry_retry": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": []
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [],
-      "source_check": {
-        "files": 17,
-        "manifests": 0,
-        "sha256": "9be68f1e6c2a490bdc99dff56df5b725dc0613532fa2690e8a250126bbe53ca5"
-      }
-    },
-    {
       "name": "Account Compression",
       "repo": "solana-program/account-compression",
       "category": "Core SDKs & Frameworks",
@@ -15453,7 +15675,8 @@
         "files": 36,
         "manifests": 0,
         "sha256": "f36ecdb3470b7062f5daaad7c44b42cc5d4b0de0b4fa1e44009817b0adf77761"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Address Lookup Table Program",
@@ -15510,7 +15733,8 @@
         "files": 11,
         "manifests": 0,
         "sha256": "9899cb6a3c247ce182bb8d628b24e747853e6b5b55741c892d58b120bf087b66"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Associated Token Account",
@@ -15567,7 +15791,8 @@
         "files": 24,
         "manifests": 0,
         "sha256": "6963fdcc22f819bcf4d28a8d6c725a57f9080180a7534f3dcfa06a6efe6dfca7"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Ed25519 Program",
@@ -15624,7 +15849,8 @@
         "files": 9,
         "manifests": 0,
         "sha256": "0a42363e83ae73aedfcc8aff6822465ae6488a52249877a332050a11a83ae997"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Ed25519 Proof of Seed Program",
@@ -15681,7 +15907,8 @@
         "files": 42,
         "manifests": 0,
         "sha256": "a75138ad3faf1d19d07f111a9c533b4a88e608bbca504a9926e407af723746f2"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Feature Gate Program",
@@ -15738,7 +15965,8 @@
         "files": 8,
         "manifests": 0,
         "sha256": "1b955b330e1bf5ca67caa9cd3e4644a8558a2150dc3ceacb9704b0097dcf59fb"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Libraries",
@@ -15795,7 +16023,8 @@
         "files": 56,
         "manifests": 0,
         "sha256": "5b0b6441235b728560e1f9dc0c09b8a6d293f577e7a37c6c10f5c97d72adb9fa"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Upgradeable Loader v3",
@@ -15913,7 +16142,8 @@
         "files": 4,
         "manifests": 0,
         "sha256": "444a9d7cbe3108936cfd44e1d93ec5c7064a97cd16beaa36b9ed3bbb69e3edb1"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Memo",
@@ -15970,7 +16200,8 @@
         "files": 11,
         "manifests": 0,
         "sha256": "1fb5d3de4cabc84a621f13decb533f2c0ad5d30ee7aaf46cf68767e2598f07f4"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "PQ Key Registry Program",
@@ -16149,7 +16380,8 @@
         "files": 10,
         "manifests": 0,
         "sha256": "b6878128f394205ddca855cb0386b7d458da9082733a56cfef868435172fb099"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Stake Program",
@@ -16206,7 +16438,8 @@
         "files": 24,
         "manifests": 0,
         "sha256": "aa33a360d46c39363ed17aebeb8cf8094339d0fb5216c9c2aa774ba51f60a17e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "System Program Clients",
@@ -16263,7 +16496,8 @@
         "files": 4,
         "manifests": 0,
         "sha256": "846a42f498bdef9177c05a04ce0cf6f101550c5fcef2c6a77053b38505a1c67e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Token",
@@ -16320,7 +16554,8 @@
         "files": 72,
         "manifests": 0,
         "sha256": "effa757272d4d8104fa81be44d8404a5b0846f7ac50369891ea40c224972141b"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Token Group",
@@ -16377,7 +16612,8 @@
         "files": 13,
         "manifests": 0,
         "sha256": "18b5c94a80fe7a8ae9910905705eaff4687c7cd7796c820454a7bff6ca94c551"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Token Metadata",
@@ -16434,7 +16670,8 @@
         "files": 12,
         "manifests": 0,
         "sha256": "b033f6f51fb958cbde41f6dc09ce173acff4883537814fb3f79873f49a06bf1d"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SPL Transfer Hook",
@@ -16486,7 +16723,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 11,
         "manifests": 0,
@@ -16548,7 +16789,8 @@
         "files": 131,
         "manifests": 0,
         "sha256": "76bfb2bf8f684de55720c64bdf412396e52f8c08d70208b7092be0766f072d4a"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Cloudbreak",
@@ -16605,7 +16847,8 @@
         "files": 204,
         "manifests": 0,
         "sha256": "38173eda22bd0c0ffb22049c66badb1c25cd5bb1e0f8bc4eb0d92e34293c709e"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Yellowstone Vixen (Shipstern)",
@@ -16662,7 +16905,8 @@
         "files": 114,
         "manifests": 0,
         "sha256": "e93ff6747c773c1ca85490b56e5b66d1a8cdcbafcf8af1e3cf3b15f560ac374f"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Superbank",
@@ -16719,7 +16963,8 @@
         "files": 156,
         "manifests": 0,
         "sha256": "63d04607667dd1eb924163938a89cfd166547a6fd9a8f95356a6fddf36a5f0d7"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Solana Name Service SDK",
@@ -16832,7 +17077,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 8,
         "manifests": 0,
@@ -16894,7 +17143,8 @@
         "files": 111,
         "manifests": 0,
         "sha256": "0485ebcd9becd74265405cfbac971d07c1f9c38b74bcdcde991c6267b522c072"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Firehose Solana",
@@ -16951,7 +17201,8 @@
         "files": 15,
         "manifests": 0,
         "sha256": "aef9642364ce4365da994d5fee36ee84ae703b103947224b716725c25ee15001"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "Substreams Solana",
@@ -17008,7 +17259,8 @@
         "files": 13,
         "manifests": 0,
         "sha256": "07686d05e77664663f8ca8012964b22897d1b65a2511f15b8d7ee782440abbec"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "SQD Solana SDK",
@@ -17068,7 +17320,8 @@
       },
       "scanned_paths": [
         "solana"
-      ]
+      ],
+      "no_client": true
     },
     {
       "name": "Nozomi QUIC Client",
@@ -17418,7 +17671,8 @@
         "files": 11,
         "manifests": 0,
         "sha256": "e12010eb9cc6d1c1a25e9115293312eb16086c70073b4e00bb60405b6c04c339"
-      }
+      },
+      "no_client": true
     },
     {
       "name": "WalletConnect Solana Adapter",
@@ -17470,7 +17724,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 8,
         "manifests": 0,
@@ -17530,7 +17788,11 @@
           "evidence": []
         }
       },
-      "scanner_inputs": [],
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
       "source_check": {
         "files": 35,
         "manifests": 0,
@@ -18398,13 +18660,7 @@
       },
       "updated_at": "2026-12-21",
       "url": "https://github.com/anza-xyz/wallet-standard/pull/106",
-      "days_open": 3,
-      "impact": {
-        "base_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
-        "result_sha": "3527e2a4bddf981e5f127634ca56e63e19e10857",
-        "before": 0,
-        "after": 0
-      }
+      "days_open": 3
     }
   ],
   "closed_prs": [

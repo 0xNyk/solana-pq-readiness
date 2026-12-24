@@ -122,7 +122,10 @@ def sendNames : List String := [
   "sendTransaction", "sendAndConfirmTransaction", "sendRawTransaction",
   "sendAndConfirmRawTransaction", "sendAndConfirmEncodedTransaction", "sendAndConfirmVersionedTransaction", "send_and_confirm_transaction_with_config", "sendEncodedTransaction", "sendVersionedTransaction", "send_transaction",
   "send_and_confirm_transaction", "send_transaction_with_config",
-  "send_and_confirm_transactions_in_parallel"
+  "send_and_confirm_transactions_in_parallel",
+  "send_and_confirm_transaction_with_spinner", "send_and_confirm_transaction_with_spinner_and_commitment",
+  "send_and_confirm_transaction_with_spinner_and_config",
+  "signAndSendTransaction", "signAndSendTransactions"
 ]
 def retryNames : List String := ["resendTransaction", "retrySendTransaction", "resend_transactions", "retry_transactions"]
 def fanoutNames : List String := ["unique_leader_tpu_sockets", "leader_send_fanout", "send_to_leaders", "sendTransactionToLeaders", "get_leader_sockets"]

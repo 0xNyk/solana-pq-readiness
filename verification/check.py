@@ -34,8 +34,8 @@ ARCHIVE = {
 
 
 def average(rows):
-    """Rows with nothing to test have another maximum, so only the others are averaged."""
-    scored = [r["score"] for r in rows if r["grade"] != "SOURCE"] or [r["score"] for r in rows]
+    """Average only the rows that have something to measure: a transaction reader or client code."""
+    scored = [r["score"] for r in rows if r["grade"] != "SOURCE" and "no_client" not in r] or [r["score"] for r in rows]
     return round(sum(scored) / len(scored), 1)
 
 
@@ -113,6 +113,11 @@ def propositions(index, row):
         raise ValueError("Missing scanner inputs")
     score = natural(row["score"])
     if con:
+        from constellation import SENDERS
+
+        nothing = row.get("scanner_inputs") == [] and row["repo"] not in SENDERS
+        if row.get("no_client", False) is not nothing:
+            raise ValueError("Client marker disagrees with the scanner inputs")
         claims.append(f"total {' '.join(inputs)} = {score}")
     else:
         from verification.runtime import runtime_fields
