@@ -1032,6 +1032,101 @@ fn log() { println!("old 1232-byte cap"); }
             with self.subTest(files=files):
                 self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
 
+    def test_a_transaction_version_switch_names_the_v2_limit(self):
+        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
+        same = {
+            "ts": (
+                "switch (tx.version) { case 1: return 4096; case 2: return 8192; }",
+                "switch (tx.version) {\n  case 1: { return 4096; }\n  case 2: { return 8192; }\n}",
+                "switch (version) { case 1: limit = 4096; break; case 2: limit = 8192; break; }",
+                "switch (Number(tx.version())) { case 2:\n case 3: return 8_192; default: return 1232; }",
+                "switch (version) { case 1: return 4096; default: return 8192; }",
+                "switch (v) { case TransactionVersion.V2: return 8192; }",
+                "switch (rpcMessage.version) { case 2: return 8192; }",
+                "const limit = version === 2 ? 8192 : 4096;",
+                "if (tx.version === 2) { return 8192; }",
+                "if (tx.version >= 2) return 8192;",
+                "const limit = getVersion(tx) === 2 ? BigInt(8192) : 4096n;",
+                "const limit = version === 1 ? 4096 : 8192;",
+                "const sizes = new Map([[1, 4096], [2, 8192]]);\nconst SIZE_BY_VERSION = new Map<number, number>([[1, 4096], [2, 8192]]);",
+                "const SIZE_LIMITS: Record<TransactionVersion, number> = { 1: 4096, 2: 8192 };",
+                "const pageSize = 10\nconst limit = version === 2 ? 8192 : 4096",
+                "const pageSize = 10; const o = { maxBytes: Math.max(version === 2 ? 8192 : 4096, x) };",
+                "switch (decoded.version) { case 1: return 4096; case 2: return 8192; }",
+                "const txSizeMap = { 1: 4096, 2: 8192 };",
+                "function f(tx) {\n  if (tx.keys.length > MAX_ACCOUNTS) return 0\n  switch (tx.version) { case 2: return 8192 }\n}",
+                "function limit(tx, minLength) { switch (tx.version) { case 2: return 8192; } }",
+                "const LIMIT_BY_VERSION = { 0: 1232, 1: 4096, 2: 8192 };",
+            ),
+            "rs": (
+                "fn f(v: V) -> usize { match v { TransactionVersion::Number(1) => 4096, TransactionVersion::Number(2) => 8192 } }",
+                "fn f(v: V) -> usize { match v { TxVersion::V1 => { 4096 }\n TxVersion::V2 => { 8192 } } }",
+                "fn f(m: M) -> usize { match m { VersionedMessage::V1(_) => 4096, VersionedMessage::V2(_) => 8192 } }",
+                "fn f(m: M) -> usize { match m.version() { 1 => 4096, 2u8 | 3 => 8192, _ => 1232 } }",
+                "fn f(m: M) -> usize { match m.version() { Some(1) => 4096, Some(2) => return 8192, _ => 1232 } }",
+                "fn f(m: M) { match m.version() { 1 => limit = 4096, 2 => { limit = 8192; } _ => {} } }",
+                "fn f(m: M) -> usize { match m.version() {\n 1 => 4096,\n 2\n | 3 => 8192usize,\n _ => 1232 } }",
+                "fn max_size(&self) -> usize {\n match self.version { 1 => 4096, 2 => 8192, _ => 1232 } }",
+                "fn f(m: M) { let limit = if m.version() == 2 { 8192 } else { 4096 }; }",
+                "impl M { pub fn limit(&self, min_len: usize) -> usize { match self.version() { TransactionVersion::V2 => 8192, _ => 4096 } } }",
+                "fn f(m: M) -> usize { if m.version() == 2 { 8192 } else { 4096 } }",
+            ),
+            "go": (
+                "package a\nfunc f(tx T) int {\n\tswitch tx.Version {\n\tcase 1:\n\t\treturn 4096\n\tcase 2:\n\t\treturn 8192\n\t}\n\treturn 1232\n}",
+                "package a\nfunc f(tx T) int {\n\tswitch {\n\tcase tx.Version == 1:\n\t\treturn 4096\n\tcase tx.Version == 2:\n\t\treturn 8192\n\t}\n\treturn 0\n}",
+                "package a\nvar sizeByVersion = map[int]int{1: 4096, 2: 8192}",
+            ),
+        }
+        other = {
+            "ts": (
+                "switch (apiVersion) { case 2: return 8192; }",
+                "switch (config.schemaVersion) { case 1: return 4096; case 2: return 8192; }",
+                "switch (kind) { case 2: return 8192; }",
+                "switch (version) { case 1: return 8192; case 2: return 4096; }",
+                "switch (version) { case 2: return 1232; case 3: return 8192; }",
+                "switch (version) { case 2: heapSize = 8192; }",
+                "switch (version) { case 2: return 8192 * 1024; }",
+                "const limit = apiVersion === 2 ? 8192 : 4096;",
+                "const size = version === 12 ? 8192 : 4096;",
+                "const HEAP_BY_API_VERSION = { 1: 4096, 2: 8192 };",
+                "const heapSize = version >= 2 ? 8192 : 4096;",
+                "const pageSize = header.version === 2 ? 8192 : 4096;",
+                "if (lookupTable.version === 2) return 8192;",
+                "const size = oracle.version === 2 ? 8192 : 4096;",
+                "if (majorVersion >= 2) return 8192;",
+                "const n = uuidVersion === 2 ? 8192 : 0;",
+                "const limit = version === 1 ? 8192 : 4096;",
+                "const limit = version === 2 ? 4096 : 8192;",
+                "switch (version) { case 2: return 1232; default: return 8192; }",
+                "switch (cacheVersion) { case 0: return 16; default: return 8192; }",
+                "const POOL_SIZES: Record<PoolVersion, number> = { 1: 4096, 2: 8192 };",
+                "const SNAPSHOT_VERSION_SIZES = { 1: 4096, 2: 8192 };",
+                "const nftVersionLength = { 1: 4096, 2: 8192 };",
+                "const lookupVersionSize = { 1: 4096, 2: 8192 };",
+                "const o = { heapSize: version === 2 ? 8192 : 4096 };",
+                "const pageSize = (version: number) => version === 2 ? 8192 : 4096;",
+                "class A { pageSize(version) { if (version === 2) return 8192; return 1; } }",
+                "const heapSize = Math.max(version === 2 ? 8192 : 4096, x);",
+                "const heapSize = tx.version === 2 ? 8192 : 4096;",
+                "const PAGES = { 1: 4096, 2: 8192 };",
+            ),
+            "rs": (
+                "fn f(v: V) -> usize { match v { ApiVersion::Number(2) => 8192, _ => 0 } }",
+                "fn f(v: V) -> usize { match v { PoolVersion::V2 => 8192, _ => 0 } }",
+                "fn f() { let heap_size = if version == 2 { 8192 } else { 4096 }; }",
+                "fn f() { let buffer_size = match version { 2 => 8192, _ => 4096 }; }",
+                "fn page_size(&self) -> usize { match self.version { 1 => 4096, 2 => 8192 } }",
+                "fn f(k: K) -> usize { match k { Kind::V2 => 8192, _ => 0 } }",
+                "fn f(k: K) -> usize { match k { 2 => 8192, _ => 0 } }",
+            ),
+        }
+        for points, group in ((20, same), (10, other)):
+            for suffix, sources in group.items():
+                for source in sources:
+                    with self.subTest(source=source):
+                        files = {"src/a.ts": capped, f"src/b.{suffix}": source}
+                        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
+
     def test_a_limit_is_followed_through_imports(self):
         ts, rs = "export const MAX_TX_SIZE = 4096;", "pub const MAX_TX_SIZE: usize = 4096;"
         go = "package wire\nconst MaxTxSize = 4096"
@@ -1093,6 +1188,13 @@ fn log() { println!("old 1232-byte cap"); }
             "src/fields.ts": limit + "abcd: " * 80000 + "a ?? 1",
             "src/sizes.ts": limit + "txSize: " * 60000 + "a ?? 1",
             "src/versions.ts": limit + "V1&&tx.length>4096;" * 25000,
+            "src/switch.ts": limit + "switch (version) { case 2: " * 18000 + "8192",
+            "src/cases.ts": limit + "switch (version) {" + "case 2: " * 60000 + "x = 8192 }",
+            "src/arms.rs": rust + "match version {" + "2 | " * 100000 + "=> 8192 * 2",
+            "src/checks.ts": limit + "version == 2 ? " * 30000 + "8192 * 2",
+            "src/spaces.ts": limit + "const isNew = tx.version === 2\n" + "    // kept for reference\n" * 9000 + "export const CHUNK = 8192",
+            "src/gap.ts": limit + ("version == 2" + " " * 300) * 1000 + "x = 8192",
+            "src/tables.ts": limit + "version = { 2: " * 30000 + "8192 * 2",
             "src/open.rs": rust + "#[arg(default_value = " * 20000,
             "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),

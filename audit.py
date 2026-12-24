@@ -1306,9 +1306,6 @@ _V1_TABLE = re.compile(
 _V2_LIMIT = re.compile(
     r"\bv2::(?:\{[^{}]{0,300}?)?\w{0,60}TRANSACTION_SIZE\b"
     rf"|\b(?i:\w{{0,60}}(?:tx|transaction)\w{{0,60}}\s*=\s*\{{[^{{}}]{{0,300}}?\bv2\s*:\s*(?:{_V2_SIZE}))\b"
-    rf"|\bV2(?:\(\w{{0,20}}\))?\s*=>\s*(?:{_V2_SIZE})\b|\b\w{{0,20}}version\w{{0,20}}(?:\(\))?\s*\{{[^{{}}]{{0,200}}?\b2\s*=>\s*(?:{_V2_SIZE})\b"
-    rf"|Version::\w{{1,20}}\(2\)\s*=>\s*(?:{_V2_SIZE})\b"
-    rf"|\bswitch\s*\([^(){{}}]{{0,80}}(?i:version)[^{{}}]{{0,20}}\)\s*\{{[^{{}}]{{0,300}}?\bcase 2:\s*(?:return\s+)?(?:{_V2_SIZE})\b"
 )
 _V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
@@ -1375,10 +1372,116 @@ def inline_sizes(code, rust=False):
         yield m.start(), bool(m["v2"])
 
 
+_VERSION_SWITCH = re.compile(r"\b(?:switch|match)\b([^{}]{1,120})\{")
+_SWITCH_LABEL = re.compile(
+    r"\bcase\b(?P<case>[^:{}\n]{1,120}):(?!:)|\b(?P<default>default)\s*:"
+    r"|(?P<arm>(?:[^\n,{}=]|(?<=\|)\n|(?<!\|)\n(?=[ \t]{0,60}\|)|(?<=\w )\{[^{}\n;]{0,60}\}){1,120})=>"
+)
+_LARGER_VALUE = rf"(?:\w{{0,20}}\(\s*)?(?:{_V2_SIZE})(?:n|_?usize|_?u\d\d)?\b(?![ \t]*[*/+.<-])"
+_SWITCH_VALUE = re.compile(rf"(?:\breturn\s+|\b(?P<name>[A-Za-z_]\w*)\s*:?=\s*){_LARGER_VALUE}")
+_ARM_VALUE = re.compile(rf"\s*(?:\{{\s*)?{_LARGER_VALUE}")
+# Every space belongs to one token here. Comments become long runs of spaces, which must not be tried in many ways.
+_VERSION_CHECK = re.compile(
+    r"(?<![\w.:])(?P<subject>[\w.:]{1,80}(?:\([\w.]{0,40}\))?)\s*(?:={2,3}|>=)\s*(?P<version>\w{1,60}(?:(?:\.|::)\w{1,60}){0,4})\s*"
+    r"(?:\?\s*(?P<first>[\w.]{1,60}\s*:\s*)?|:\s*return\s+|(?:\)\s*)?(?:\{\s*)?(?:return\b\s*)?)" + _LARGER_VALUE
+)
+_VERSION_TABLE = re.compile(
+    r"\b(?!(?:const|let|var|static|final|export)\b)(?P<name>\w{1,60})\b(?P<type>[ \t]*:[^={};\n]{0,60})?[ \t]*:?=\s*"
+    rf"(?:(?:map\[\w+\]\w+)?\{{[^{{}}]{{0,300}}?(?<![\w.])2\s*:|new Map\b[^={{}};\n(]{{0,60}}\(\[[^{{}};]{{0,300}}?\[\s*2\s*,)\s*{_LARGER_VALUE}"
+)
+_ASSIGNED_TO = re.compile(r"\b(\w{1,60})[ \t]*(?::[^={};\n]{0,60})?:?=\s*$|\b(?:fn|func|function)\s+(\w{1,60})[^{};]{0,160}\{\s*(?:return\s*)?$")
+_TRANSACTION_WORDS = {"tx", "txn", "txv", "vtx", "transaction", "message", "msg", "versioned"}
+# Words that say nothing about what has the version.
+_PLAIN_VERSION_WORDS = set("version ver number some ok self this get as usize parse int to string trunc decoded compiled parsed signed wire".split())
+_SIZE_WORDS = set("max maximum size sizes limit limits byte bytes len length lengths by per for".split())
+_STATEMENT_START = re.compile(r"[;}]|\n[ \t]*(?=(?:const|let|var|export|pub|fn|func|function|static|type|async)\b)")
+
+
+def is_transaction_version(text, ignored=frozenset()):
+    """Whether this can be the version of a transaction. A plain `version` can. `apiVersion` and `lookupTable.version` cannot."""
+    words = words_of(text) - ignored
+    return bool(words & _TRANSACTION_WORDS) or all(len(word) == 1 or word.isdigit() or word in _PLAIN_VERSION_WORDS for word in words)
+
+
+def is_version(label, number):
+    """Whether one of the values in a switch label is this version, as a number or as a name such as `TxVersion::V2`."""
+    for value in re.split(r"[|,]", label.partition(" if ")[0]):
+        value = value.strip()
+        if re.fullmatch(rf"(?:[\w.:]+\()?{number}(?:n|_?[ui]\d+)?\)?", value):
+            return True
+        name = re.match(r"(?:\w+(?:::|\.))*(\w+)", value)
+        if name and re.search(rf"(?:^|_|[a-z]|TX)(?:V|v|Version_?|VERSION_){number}$", name[1]):
+            return True
+    return False
+
+
+def sets_a_limit(code, at, version):
+    """Whether the size chosen here can be a limit. `heapSize` and `pageSize` are other sizes."""
+    before = code[max(0, at - 260) : at]
+    target = _ASSIGNED_TO.search(before)
+    if target and not is_limit_target(target[1] or target[2]):
+        return False
+    if words_of(version) & _TRANSACTION_WORDS:
+        return True
+    # The name can also stand further ahead, as in `heapSize: Math.max(version === 2 ? 8192 : 4096, x)` or the head of a method.
+    starts = [m.end() for m in _STATEMENT_START.finditer(before)]
+    return all(is_limit_target(name) or not words_of(name) & _SIZE_WORDS for name in re.findall(r"[A-Za-z_]\w*", before[starts[-1] if starts else 0 :]))
+
+
+def switches_to_larger_limit(code):
+    """Whether the code picks a limit of 8,192 bytes for version 2 of a transaction."""
+    # A real file has a few such switches. The limit keeps thousands of nested ones from stalling the scan.
+    for switch in itertools.islice(_VERSION_SWITCH.finditer(code), 300):
+        subject = switch[1]
+        numbered = "version" in subject.lower()
+        body = code[switch.end() : closing_delimiter(code, switch.end(), "{", "}")]
+        if not re.search(_LARGER_VALUE, body):
+            continue
+        labels = list(_SWITCH_LABEL.finditer(body))
+        texts = [label["case"] or label["arm"] or "" for label in labels]
+        if not sets_a_limit(code, switch.start(), " ".join([subject, *texts])):
+            continue
+        # The default covers version 2 only when no label does.
+        by_default = numbered and is_transaction_version(subject) and not any(is_version(text, 2) for text in texts)
+        selected = False
+        for label, text, following in itertools.zip_longest(labels, texts, labels[1:]):
+            if label["default"] or text.strip() == "_":
+                selected |= by_default
+            elif is_version(text, 2) and is_transaction_version(f"{subject} {text}"):
+                # A bare number is a version only when the code switches on one.
+                selected |= numbered or not re.fullmatch(r"[\W\d]*(?:\w+\()?[\d\W]*", text) or "version" in text.lower()
+            value = body[label.end() : following.start() if following else len(body)]
+            if selected and (label["arm"] and _ARM_VALUE.match(value) or any(is_limit_target(m["name"]) for m in _SWITCH_VALUE.finditer(value))):
+                return True
+            # An empty case falls through to the next one.
+            selected = selected and not value.strip()
+    return any(
+        "version" in m["subject"].lower()
+        and is_transaction_version(f"{m['subject']} {m['version']}")
+        # In `version === 1 ? 4096 : 8192` the larger size is for the versions after 1.
+        and (is_version(m["version"], 1) and ">=" not in m[0] if m["first"] else is_version(m["version"], 2))
+        and sets_a_limit(code, m.start(), f"{m['subject']} {m['version']}")
+        for m in _VERSION_CHECK.finditer(code)
+    ) or any(
+        is_limit_target(m["name"])
+        and (
+            names_transaction_size(re.sub(r"_?map$", "", m["name"], flags=re.I))
+            or "version" in m["name"].lower() and is_transaction_version(m["name"], _SIZE_WORDS)
+            or "version" in (m["type"] or "").lower() and bool(words_of(m["type"]) & _TRANSACTION_WORDS)
+        )
+        for m in _VERSION_TABLE.finditer(code)
+    )
+
+
+def is_limit_target(name):
+    return not name or not words_of(name) & ((_NOT_A_LIMIT | _OTHER_SIZE | {"page", "block", "pages"}) - {"map", "set"})
+
+
 def has_v2_limit(code):
     """A size limit whose name says that it is for V2 transactions or for the raise in SIMD-0742."""
     return (
         bool(_V2_LIMIT.search(code))
+        or bool(_LARGER_SIZE.search(code)) and switches_to_larger_limit(code)
         or any(names_v2_size(name) and names_only_transaction_size(name) and "payload" not in name.lower() for name in _V2_NAME.findall(code))
         or any(
             m[4] and is_v2_limit_name(name, "=" in m[0])
