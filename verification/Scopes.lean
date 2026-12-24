@@ -148,9 +148,14 @@ def signalOrder : List Signal := [
 def renderScope (scope : Scope) : List String :=
   (signalOrder.filter (fun signal => scope.contains signal)).map Signal.text
 
+/-- `x.unitsConsumed = 1` stores a value. `==` and `=>` still read it. -/
+def assigned : List String → Bool
+  | "=" :: next :: _ => next != "=" && next != ">"
+  | _ => false
+
 def callSignal (rust : Bool) (previous name : String) (tail : List String) : List Signal :=
   if name == "unitsConsumed" || name == "units_consumed" then
-    if previous == "." then [.estimate] else []
+    if previous == "." && !assigned tail then [.estimate] else []
   else if name == "lastValidBlockHeight" || name == "last_valid_block_height" then
     if previous == "." || [",", "}"].contains (tail.headD "") then [.expiry] else []
   else if !nextIsCall tail || ["function", "static", "fn"].contains previous then []

@@ -115,6 +115,7 @@ interface Rpc {
 }
 function send() {
  const n = sim.unitsConsumed;
+ log.unitsConsumed = n;
  setComputeUnitLimit({units: n});
  rpc.sendRawTransaction(tx, {maxRetries: 2});
 }

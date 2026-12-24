@@ -320,5 +320,35 @@
    "swqos/actions/swqos.ts": "e86ba745d1f22523574d297356e98889f17682cc",
    "yarn.lock": "2e8227b772e640d606117102c72f4d3564966ad8"
   }
+ },
+ "paulmillr/micro-sol-signer": {
+  "package": "micro-sol-signer",
+  "version": "0.8.2",
+  "entry": "TransactionRaw.decode",
+  "used_at": "src/index.ts",
+  "objects": {
+   "src/index.ts": "9ebe65da32cc34b0d4170895eaaf50ed01420558"
+  }
+ },
+ "tkhq/solana-parser": {
+  "package": "solana_parser",
+  "entry": "parse_transaction",
+  "source_built": true,
+  "version": "89e43c85",
+  "commit": "89e43c852e05d610fe0bea253e57b25de0d9a629",
+  "objects": {
+   "src/solana/parser.rs": "0fedfe6830cd999b4f6025d02a678b64c4856751"
+  }
+ },
+ "gemwalletcom/wallet": {
+  "package": "gem_solana",
+  "entry": "transaction::decode_transaction",
+  "source_built": true,
+  "version": "c47d7523",
+  "commit": "c47d75232ec5cabac0ee109c757e212c3e3b2d06",
+  "objects": {
+   "core/crates/gem_solana/src/transaction.rs": "5597d72c17eeae828516506fba318b32f7d42e41",
+   "core/crates/gem_solana/src/types": "3beb35378fcde7bdaeab8420410a666a20fb8919"
+  }
  }
 }

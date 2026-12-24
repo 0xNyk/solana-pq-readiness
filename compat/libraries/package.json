@@ -3,14 +3,27 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "kit-2.3.0": "npm:@solana/kit@2.3.0",
+    "kit-5.4.0": "npm:@solana/kit@5.4.0",
+    "kit-6.10.0": "npm:@solana/kit@6.10.0",
+    "kit-6.7.0": "npm:@solana/kit@6.7.0",
+    "kit-7.1.1": "npm:@solana/kit@7.1.1",
     "kit-8.3.0": "npm:@solana/kit@8.3.0",
+    "kit-8.4.0": "npm:@solana/kit@8.4.0",
     "kit-8.6.0": "npm:@solana/kit@8.6.0",
+    "micro-sol-signer": "0.8.2",
+    "transactions-8.2.0": "npm:@solana/transactions@8.2.0",
+    "transactions-8.3.0": "npm:@solana/transactions@8.3.0",
     "transactions-8.5.0": "npm:@solana/transactions@8.5.0",
     "typescript": "5.9.3",
     "web3js-1.70.3": "npm:@solana/web3.js@1.70.3",
     "web3js-1.73.3": "npm:@solana/web3.js@1.73.3",
+    "web3js-1.87.6": "npm:@solana/web3.js@1.87.6",
     "web3js-1.95.2": "npm:@solana/web3.js@1.95.2",
     "web3js-1.95.3": "npm:@solana/web3.js@1.95.3",
+    "web3js-1.98.0": "npm:@solana/web3.js@1.98.0",
+    "web3js-1.98.1": "npm:@solana/web3.js@1.98.1",
+    "web3js-1.98.2": "npm:@solana/web3.js@1.98.2",
     "web3js-1.98.4": "npm:@solana/web3.js@1.98.4",
     "web3js-1.99.0": "npm:@solana/web3.js@1.99.0"
   },
@@ -19,6 +32,9 @@
       "rpc-websockets": "7.5.1"
     },
     "web3js-1.70.3": {
+      "rpc-websockets": "7.5.1"
+    },
+    "web3js-1.87.6": {
       "rpc-websockets": "7.5.1"
     }
   }

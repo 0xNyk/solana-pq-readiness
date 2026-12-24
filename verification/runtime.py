@@ -19,6 +19,7 @@ PACKAGES = {
     "metaplex-foundation/umi": "@metaplex-foundation/umi-bundle-defaults",
     "anza-xyz/solana-sdk": "solana-transaction",
     "kevinheavey/solders": "solders",
+    "solana-foundation/solana-go": "solana-go",
     "firedancer-io/firedancer": "Firedancer",
     "harmonic/samba": "Harmonic Firedancer",
     "jito-foundation/firebam": "FireBAM",

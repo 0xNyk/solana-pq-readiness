@@ -640,7 +640,9 @@ test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({
   }
   await page.goto("/");
   const row = (name: string) =>
-    page.locator("#rows button.row").filter({ hasText: name });
+    page
+      .locator("#rows button.row")
+      .filter({ has: page.getByText(name, { exact: true }) });
   await expect(row("solana-foundation/explorer").locator(".answer")).toHaveText(
     [/Yes$/, /Yes$/, /Yes$/],
   );

@@ -2,7 +2,7 @@
   "checked_at": "2026-12-23T04:44:58Z",
   "registry": "https://github.com/solana-foundation/solana-validator-client-ids",
   "mainnet_slot": 484870108,
-  "indexed_stake_pct": 99.3,
+  "indexed_stake_pct": 99.5,
   "clients": [
     {
       "id": 6,
@@ -105,8 +105,10 @@
       "name": "MithrilHarmonic",
       "gossip": "MithrilHarmonic",
       "repo": "Overclock-Validator/mithril",
-      "index": [],
-      "note": "Written in Go. The scanner can read it now, but we have not added it yet.",
+      "index": [
+        "Overclock-Validator/mithril"
+      ],
+      "note": "",
       "stake_pct": 0.24,
       "validators": 2
     },
@@ -194,8 +196,10 @@
       "name": "Mithril",
       "gossip": "Mithril",
       "repo": "Overclock-Validator/mithril",
-      "index": [],
-      "note": "Written in Go. The scanner can read it now, but we have not added it yet.",
+      "index": [
+        "Overclock-Validator/mithril"
+      ],
+      "note": "",
       "stake_pct": 0.0,
       "validators": 0
     }

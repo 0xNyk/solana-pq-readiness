@@ -3813,7 +3813,7 @@ dialog li a {
       5,
       minmax(48px, 0.6fr)
     )
-    minmax(110px, 1.2fr) 20px;
+    minmax(146px, 1.2fr) 20px;
 }
 .head {
   line-height: 1.25;
