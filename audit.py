@@ -1307,6 +1307,8 @@ _V2_LIMIT = re.compile(
     r"\bv2::(?:\{[^{}]{0,300}?)?\w{0,60}TRANSACTION_SIZE\b"
     rf"|\b(?i:\w{{0,60}}(?:tx|transaction)\w{{0,60}}\s*=\s*\{{[^{{}}]{{0,300}}?\bv2\s*:\s*(?:{_V2_SIZE}))\b"
     rf"|\bV2(?:\(\w{{0,20}}\))?\s*=>\s*(?:{_V2_SIZE})\b|\b\w{{0,20}}version\w{{0,20}}(?:\(\))?\s*\{{[^{{}}]{{0,200}}?\b2\s*=>\s*(?:{_V2_SIZE})\b"
+    rf"|Version::\w{{1,20}}\(2\)\s*=>\s*(?:{_V2_SIZE})\b"
+    rf"|\bswitch\s*\([^(){{}}]{{0,80}}(?i:version)[^{{}}]{{0,20}}\)\s*\{{[^{{}}]{{0,300}}?\bcase 2:\s*(?:return\s+)?(?:{_V2_SIZE})\b"
 )
 _V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
@@ -1341,9 +1343,13 @@ def names_transaction_size(name):
     )
 
 
-def names_v2_size(name):
+def names_version(name, version):
     words = [word.lower() for word in _NAME_WORDS.findall(name)]
-    return ("v", "2") in zip(words, words[1:])
+    return any(pair in (("v", version), ("txv", version)) for pair in zip(words, words[1:]))
+
+
+def names_v2_size(name):
+    return names_version(name, "2")
 
 
 def names_only_transaction_size(name):
@@ -1369,18 +1375,29 @@ def inline_sizes(code, rust=False):
         yield m.start(), bool(m["v2"])
 
 
-def has_v2_limit(code, rust=False):
-    """A size limit for V2 transactions, or one of 8,192 bytes for any transaction."""
+def has_v2_limit(code):
+    """A size limit whose name says that it is for V2 transactions or for the raise in SIMD-0742."""
     return (
         bool(_V2_LIMIT.search(code))
         or any(names_v2_size(name) and names_only_transaction_size(name) and "payload" not in name.lower() for name in _V2_NAME.findall(code))
-        or any(is_v2 for _, is_v2 in inline_sizes(code, rust))
         or any(
-            m[4] and (names_transaction_size(name) and not words_of(name) & _OTHER_SIZE or names_v2_size(name) and "=" in m[0] and re.search("max|limit", name, re.I))
+            m[4] and is_v2_limit_name(name, "=" in m[0])
             for m in size_constants(code)
             for name in [m[1] or m[2]]
         )
     )
+
+
+def is_v2_limit_name(name, assigned=True):
+    if names_transaction_size(name) and not words_of(name) & _OTHER_SIZE:
+        return names_v2_size(name) or "0742" in name
+    return names_v2_size(name) and assigned and bool(re.search("max|limit", name, re.I))
+
+
+def larger_limits(code, rust=False):
+    """Names of the limits of 8,192 bytes that may not say which transactions they are for. A bare number has no name."""
+    names = {name for m in size_constants(code) if m[4] and names_transaction_size(name := m[1] or m[2]) and not words_of(name) & _OTHER_SIZE}
+    return names | {None} if any(is_v2 for _, is_v2 in inline_sizes(code, rust)) else names
 
 
 # The default has to belong to the name: no comma, brace or second assignment may stand between them.
@@ -1569,6 +1586,16 @@ def imported_text(rel, text, code):
     return " ".join(rust_imports(code)) if rel.endswith(".rs") else " ".join(names for names, _ in script_imports(text))
 
 
+_LARGER_SIZE = re.compile(r"8_?192|10_?924|8 ?\* ?1_?024|0x2000|<< ?13")
+
+
+def names_path_version(rel, version):
+    """Whether a path such as `v2/limits.rs` or `message_v2.ts` names a transaction version, not one of an API or a program."""
+    return bool(re.search(rf"(?:^|/|(?:tx|txn|transaction|message|wire|limits?|size)s?[_.-]?)v{version}(?=[/_.-])", rel, re.I)) and not re.search(
+        r"(?:^|/)(?:apis?|routes?|routers?|endpoints?|handlers?|controllers?|rest|https?|pages|programs?)/", rel, re.I
+    )
+
+
 def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
     """Evidence for a transaction limit that stops at 4,096 bytes, in source that has none for V2."""
     texts = {rel: path.read_text(encoding="utf-8", errors="ignore") for rel, path in src_files}
@@ -1602,30 +1629,54 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
         return bool(re.search(rf"\b{known}\b", imported_text(rel, texts[rel], code_of(rel)))) and any(known in exports_of(source) for source in sources)
 
     limits = {}
-    inline = None
-    v2_setting = False
+    inline = []
+    larger = set()
+    larger_names = set()
     for rel, text in texts.items():
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
         code, rust = code_of(rel), rel.endswith(".rs")
+        defaults = list(setting_defaults(text, code.split("\n")))
+        names = {name for name, _, is_v2 in defaults if is_v2} | (larger_limits(code, rust) if _LARGER_SIZE.search(text) else set())
+        if names:
+            larger.add(rel)
+            larger_names |= names
+            # `v2/limits.rs` says in its path which transactions the limit is for.
+            if names_path_version(rel, "2") or any(is_v2 and is_v2_limit_name(name) for name, _, is_v2 in defaults):
+                return []
         family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
-        if not inline:
+        # A larger limit in the same file suggests that the code picks one by version.
+        if rel not in larger and all(versioned for _, versioned in inline):
             bare = itertools.chain(
                 (at for at, is_v2 in inline_sizes(code, rust) if not is_v2), (m.start() for m in _V1_TABLE.finditer(code))
             )
-            at = next((at for at in bare if (rel, line_of(rel, at)[1].strip()) not in reviewed), None)
-            inline = None if at is None else make_evidence(full_name, sha, rel, *line_of(rel, at))
+            for at in bare:
+                lno, line = line_of(rel, at)
+                if (rel, line.strip()) in reviewed:
+                    continue
+                near = code[max(0, at - 200) : at].rpartition("\n")[2] + code[at : at + 200].lstrip("\n").partition("\n")[0]
+                versioned = names_path_version(rel, "1") or bool(re.search(r"\bv1\b|(?<![a-z])v1_", near, re.I))
+                if not versioned or not inline:
+                    inline.append((make_evidence(full_name, sha, rel, lno, line), versioned))
+                if not versioned:
+                    break
         for m in size_constants(code):
             name = m[1] or m[2]
             if m[4] or not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
                 continue
             limits.setdefault((name, family), {})[rel] = line_of(rel, m.end())[0], m[3] in {"5464", "5_464"}
-        for name, lno, is_v2 in setting_defaults(text, code.split("\n")):
-            v2_setting |= is_v2
+        for name, lno, is_v2 in defaults:
             if not is_v2 and (rel, lines_of(rel)[1][lno - 1].strip()) not in reviewed:
                 limits.setdefault((name, family), {}).setdefault(rel, (lno, False))
-    if not (limits or inline) or v2_setting or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel), rel.endswith(".rs")) for rel, text in texts.items()):
+    if not (limits or inline) or any((re.search("v2|0742", text, re.I) or _LARGER_SIZE.search(text)) and has_v2_limit(code_of(rel)) for rel, text in texts.items()):
         return []
+    # A larger limit covers the limits next to it, and those that are only for V1. Any other one still stops at 4,096.
+    limits = {
+        (name, family): kept
+        for (name, family), defined in limits.items()
+        if (kept := {rel: at for rel, at in defined.items() if rel not in larger and not (larger and (names_version(name, "1") or names_path_version(rel, "1")))})
+    }
+    inline = next((evidence for evidence, versioned in inline if not (larger and versioned)), None)
     # Real projects have a few such limits. Following thousands would let one file stall the scan.
     for (name, family), defined in itertools.islice(limits.items(), 100):
         base64 = any(in_base64 for _, in_base64 in defined.values())
@@ -1640,6 +1691,9 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 or bool(re.search(rf"\b{known}\s*(?::\s*\w+\s*)?=(?!=)", code_of(rel)))
             )
 
+        # When a larger limit has the same name, other files could mean that one.
+        if name in larger_names:
+            in_family = {rel: texts[rel] for rel in defined}
         # A name that its file only defines has no use or alias there.
         unused = {rel for rel in defined if code_of(rel).count(name) == 1}
         # Another file can use the limit under a name that this repository exports.
