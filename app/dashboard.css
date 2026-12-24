@@ -3929,8 +3929,14 @@ dialog li a {
   }
 }
 
+.bench-table .one-line {
+  white-space: nowrap;
+}
 .show-all {
   display: none;
+}
+.show-all:focus-visible {
+  outline-offset: -3px;
 }
 @media (max-width: 900px) {
   #rows[data-short] > :nth-child(n + 21) {
@@ -3957,24 +3963,39 @@ dialog li a {
   .replay-table tbody td:first-child {
     font-family: var(--ui-font);
   }
-  /* Keep the row name in view while the other columns scroll. */
+  /*
+   * Keep the row name in view while the other columns scroll. When a name spans
+   * several rows, the first cell of the later rows belongs to another column.
+   */
   .replay-table-wrap[role="group"]
-    .replay-table
+    table:not(:has(tbody [rowspan]))
     tr
-    > :first-child:not([colspan]) {
+    > :first-child:not([colspan]),
+  .replay-table-wrap[role="group"] table thead tr > :first-child,
+  .replay-table-wrap[role="group"] table tr > [rowspan]:first-child {
     position: sticky;
     left: 0;
     z-index: 1;
-    min-width: 100px;
+    min-width: var(--name-width, 100px);
     max-width: 40vw;
     white-space: normal;
     overflow-wrap: break-word;
     background: var(--panel);
     box-shadow: 1px 0 var(--line);
   }
-  .replay-table-wrap[role="group"] .replay-table thead tr > :first-child {
+  .replay-table-wrap[role="group"] table thead tr > :first-child {
     z-index: 2;
     background: var(--raised);
+  }
+  .replay-table-wrap[role="group"]
+    table:not(:has(tbody [rowspan]))
+    tr:is(.is-overall, .overall)
+    > td:first-child:not([colspan]) {
+    background: var(--raised);
+    box-shadow: inset 3px 0 var(--ink);
+  }
+  .probes-table {
+    --name-width: 0;
   }
   .replay-table .test-result {
     min-width: 200px;

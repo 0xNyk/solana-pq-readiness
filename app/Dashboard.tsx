@@ -172,7 +172,7 @@ export default function Dashboard({
         </div>
         <div className="legend flex" id="legend">
           <span id="legend-summary" role="status">
-            Showing {visible.length} of {rows.length} audited repositories
+            {visible.length} of {rows.length} audited repositories
             <span className="assistive">
               {[
                 category,

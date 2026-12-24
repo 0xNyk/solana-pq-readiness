@@ -262,7 +262,7 @@ export default function BlockCapacity() {
           <tbody>
             {schemes.map(({ name }) => (
               <tr key={name}>
-                <td style={{ whiteSpace: "nowrap" }}>
+                <td className="one-line">
                   <strong>{name}</strong>
                   <span className={styles.need}>Typical data needed</span>
                 </td>

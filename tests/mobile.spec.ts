@@ -44,20 +44,42 @@ for (const path of ["/transactions/", "/ecosystem/", "/research/"]) {
       .evaluateAll((cells) =>
         cells
           .filter((c) => c.getClientRects().length && c.textContent!.length > 6)
-          .filter((c) => c.getBoundingClientRect().width < 75)
+          .filter(
+            (c) =>
+              c.getBoundingClientRect().width < 75 ||
+              c.scrollWidth > c.clientWidth + 1,
+          )
           .map((c) => c.textContent),
       );
     expect(narrow).toEqual([]);
   });
 }
 
-test("wide tables keep the first column in view", async ({ page }) => {
-  await page.goto("/transactions/");
-  const box = page.locator('.replay-table-wrap[role="group"]').first();
-  const name = box.locator("tbody tr > :first-child").first();
-  await name.scrollIntoViewIfNeeded();
-  const before = (await name.boundingBox())!.x;
-  await box.evaluate((e) => (e.scrollLeft = 100));
-  await expect.poll(() => box.evaluate((e) => e.scrollLeft)).toBe(100);
-  expect(Math.abs((await name.boundingBox())!.x - before)).toBeLessThan(2);
-});
+for (const path of ["/transactions/", "/ecosystem/", "/research/"]) {
+  test(`${path} keeps only the names in view while tables scroll`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const wide = page.locator('.replay-table-wrap[role="group"]');
+    await expect(wide.first()).toBeVisible();
+    const problems = await wide.evaluateAll((boxes) =>
+      boxes.flatMap((box, i) => {
+        const cells = [...box.querySelectorAll("tr > :first-child")].filter(
+          (c) => c.getClientRects().length && !c.hasAttribute("colspan"),
+        );
+        const left = (c: Element) => c.getBoundingClientRect().left;
+        const edge = left(box);
+        const start = cells.map(left);
+        box.scrollLeft = 80;
+        const moved = box.scrollLeft;
+        return cells.flatMap((c, j) => {
+          const name = start[j] - edge < 5;
+          const shift = start[j] - left(c);
+          const good = name ? Math.abs(shift) < 2 : Math.abs(shift - moved) < 2;
+          return good ? [] : [`table ${i}: ${c.textContent}`];
+        });
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+}

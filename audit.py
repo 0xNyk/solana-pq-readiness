@@ -668,8 +668,8 @@ _WRAPPED_BUDGET_CALL = re.compile(
 _BUDGET_PROPERTY = re.compile(r"[{,]\s*ComputeBudgetProgram\s*:\s*([A-Za-z$][\w$]*)\s*(?=[,}=])")
 _BRACKET = re.compile(r"[()\[\]{};]")
 # { X: Y } = web3, { X: Y }: Web3 = web3, { X: Y }: { X: Api } = web3
-_ASSIGNED = re.compile(r"\s*(?::[^=;(){}]*(?:\{[^{}]{0,400}\}[\s\[\]]*)?)?=(?![=>])|\s+of\b")
-_FUNCTION_BODY = re.compile(r"\s*(?::\s*(?:\{[^{}]{0,400}\}|[^\s=;(){}])[^=;(){}]*)?(?:=>|\{)")  # ({ X: Y }) =>, f({ X: Y }: Web3) {
+_ASSIGNED = re.compile(r"\s*(?::[^=;(){}]*(?:\{(?:[^{}]|\{[^{}]{0,200}\}){0,400}\}[\s\[\]]*)?)?=(?![=>])|\s+of\b")
+_FUNCTION_BODY = re.compile(r"\s*(?::\s*(?:\{(?:[^{}]|\{[^{}]{0,200}\}){0,400}\}|[^\s=;(){}])[^=;(){}]*)?(?:=>|\{)")  # ({ X: Y }) =>, f({ X: Y }: Web3) {
 
 
 def is_destructured(code, at):
