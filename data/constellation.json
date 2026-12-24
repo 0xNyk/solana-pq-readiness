@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T01:28:00Z",
+  "generated_at": "2026-12-24T01:38:27Z",
   "audit_date": "Dec 24, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
   "scanner_sha256": "56ac8e85d439af7fd20156d1b38da942bd491c74c7527f5ab9950c37ac2d8869",
-  "total_repos": 117,
-  "avg_score": 16.1,
+  "total_repos": 118,
+  "avg_score": 15.9,
   "repos": [
     {
       "name": "Paladin Validator",
@@ -7949,6 +7949,63 @@
         "files": 24,
         "manifests": 0,
         "sha256": "6cedb5a42cdcc991669a48abfe137833aa9668abe76a4c20d4a5d5902dcbc22d"
+      }
+    },
+    {
+      "name": "Triton Preconfs Client",
+      "repo": "rpcpool/preconfs-client",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/rpcpool/preconfs-client",
+      "stars": 3,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "f5d656640354b8fa2216f1fa625396d069f01c23",
+      "short_sha": "f5d65664",
+      "score": 0,
+      "grade": "UNOBSERVED",
+      "files_scanned": 10,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [],
+      "source_check": {
+        "files": 10,
+        "manifests": 0,
+        "sha256": "df9c0941f4d93e22b646dcd157bea6a2022b3842742832260995b97927015767"
       }
     },
     {

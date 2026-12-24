@@ -1,57 +1,57 @@
 {
-  "generated_at": "2026-12-24T01:26:36Z",
+  "generated_at": "2026-12-24T01:38:46Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
-  "total_repos": 117,
+  "total_repos": 118,
   "avg_score": 38.5,
   "grade_counts": {
     "BROAD": 2,
     "MODERATE": 0,
-    "LIMITED": 56,
+    "LIMITED": 57,
     "MINIMAL": 4,
     "SOURCE": 55
   },
   "runtime_counts": {
     "PASSED": 2,
     "PARTIAL": 0,
-    "FAILED": 41,
+    "FAILED": 42,
     "UNTESTED": 74
   },
   "check_stats": {
     "off_curve": {
       "fail_count": 3,
       "partial_count": 16,
-      "pass_count": 98,
-      "fail_pct": 2.6,
-      "non_pass_pct": 16.2
+      "pass_count": 99,
+      "fail_pct": 2.5,
+      "non_pass_pct": 16.1
     },
     "wire_limit": {
       "fail_count": 15,
       "partial_count": 17,
-      "pass_count": 85,
-      "fail_pct": 12.8,
-      "non_pass_pct": 27.4
+      "pass_count": 86,
+      "fail_pct": 12.7,
+      "non_pass_pct": 27.1
     },
     "crypto_assumptions": {
       "fail_count": 19,
       "partial_count": 28,
-      "pass_count": 70,
-      "fail_pct": 16.2,
-      "non_pass_pct": 40.2
+      "pass_count": 71,
+      "fail_pct": 16.1,
+      "non_pass_pct": 39.8
     },
     "txv2_config": {
       "fail_count": 28,
       "partial_count": 5,
-      "pass_count": 84,
-      "fail_pct": 23.9,
-      "non_pass_pct": 28.2
+      "pass_count": 85,
+      "fail_pct": 23.7,
+      "non_pass_pct": 28.0
     },
     "sdk_readiness": {
       "fail_count": 20,
-      "partial_count": 60,
+      "partial_count": 61,
       "pass_count": 37,
-      "fail_pct": 17.1,
-      "non_pass_pct": 68.4
+      "fail_pct": 16.9,
+      "non_pass_pct": 68.6
     }
   },
   "repos": [
@@ -11705,6 +11705,143 @@
         "passed": 0,
         "unreadable": 4,
         "tested_at": "2026-12-24T00:48+00:00"
+      }
+    },
+    {
+      "name": "Triton Preconfs Client",
+      "repo": "rpcpool/preconfs-client",
+      "url": "https://github.com/rpcpool/preconfs-client",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 3,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "f5d656640354b8fa2216f1fa625396d069f01c23",
+      "short_sha": "f5d65664",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 10,
+      "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "solana-transaction",
+        "versions": [
+          "4.3.0"
+        ],
+        "version": "4.3.0",
+        "entry": "parse::parse",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T00:48+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "solana-transaction",
+        "versions": [
+          "4.3.0"
+        ],
+        "version": "4.3.0",
+        "entry": "parse::parse",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T00:48+00:00"
+      },
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 40,
+      "max_score": 100,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/rpcpool/preconfs-client/blob/f5d656640354b8fa2216f1fa625396d069f01c23/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 10,
+        "manifests": 3,
+        "sha256": "2ab906662392fe9ba309201deb30a293053c3ff8369cc668fd65e0d634e82fe4"
       }
     },
     {

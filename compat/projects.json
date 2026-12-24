@@ -286,6 +286,19 @@
    "datasources/jetstreamer-datasource/src/jetstreamer_firehose/transaction.rs": "7196ab5d983dabafde182d254f35fa523ff7add0"
   }
  },
+ "rpcpool/preconfs-client": {
+  "package": "solana-transaction",
+  "version": "4.3.0",
+  "entry": "parse::parse",
+  "used_at": "preconfs-client/src/parse.rs",
+  "lock": [
+   "name = \"solana-transaction\"\nversion = \"4.3.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"444a979f617ef7ed4e01aa228800df52d0af55f533e1840e8d48d468e607885f\"\n",
+   "name = \"wincode\"\nversion = \"0.6.1\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"bfc6339f1ba427bf7ad7c42403b28e524832ba2ddb5eef1bb2cc3b85db6b7b75\"\n"
+  ],
+  "objects": {
+   "preconfs-client/src/parse.rs": "aac19dd21f836ae6a4431b44a5881b90a96b723b"
+  }
+ },
  "solana-rpc/shipstern": {
   "package": "solana-transaction",
   "version": "4.3.0",

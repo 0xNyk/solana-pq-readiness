@@ -2,13 +2,15 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
-## Solana Keychain and Programmatic Signer v3 on December 24
+## Solana Keychain, Preconfs Client, and Programmatic Signer v3 on December 24
 
 [solana-foundation/solana-keychain](https://github.com/solana-foundation/solana-keychain) enters the index at `554715b9`. It is a multi-backend signing library with opt-in experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends. Source checks score 100 (70/70). There is no transaction reader to test, so the published score is 70 with grade SOURCE. The 1,232-byte check in its programmatic module applies only to legacy and v0, which is correct for those formats.
 
+[rpcpool/preconfs-client](https://github.com/rpcpool/preconfs-client) enters at `f5d65664` (`client-v0.5.0`), Triton's Preconfs gRPC Rust client with Harmonic and BAM feeds including the second Frankfurt Harmonic region `fra2`. Source checks score 90 (63 points). Its shipped `parse::parse` path decodes wire bytes with `solana-transaction` 4.3.0 via wincode and reads none of the four V2 fixtures, so the score is 40 with grade LIMITED. Constellation finds no matching client signals (0).
+
 [solana-program/programmatic-signer](https://github.com/solana-program/programmatic-signer) moves from `09b85cfb` to `be4bc842` (clients-js and CLI v3.0.0). Source checks stay at 100 (70 points). It still decodes only its own v1 payloads, and `solana-transaction` 5.1.0 reads none of the four V2 fixtures, so the score stays at 40. The only on-chain verifier in the repository remains Ed25519. The program is on Devnet at `PgSigCFDRvhwqYKf7zxFeyKX3uk3u3Q8wPifH3HqQFJ`.
 
-The index now covers 117 repositories. The average stays at 38.5 over the repositories with something to test. Constellation covers the same 117 and averages 16.1.
+The index now covers 118 repositories. The average stays at 38.5 over the repositories with something to test. Constellation covers the same 118 and averages 15.9.
 
 ## ML-DSA that does not sign transactions on December 24
 

@@ -79,6 +79,7 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "helius-labs/helius-sdk", "Helius SDK", None),
     ("Wallets, Infra & Core Baseline", "Lightprotocol/light-protocol", "Light Protocol", None),
     ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-grpc", "Yellowstone gRPC", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/preconfs-client", "Triton Preconfs Client", None),
     ("Wallets, Infra & Core Baseline", "solana-rpc/shipstern", "Yellowstone Vixen (Shipstern)", None),
     ("Wallets, Infra & Core Baseline", "sevenlabs-hq/carbon", "Carbon Indexer", None),
     ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
