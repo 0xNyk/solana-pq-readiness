@@ -1391,15 +1391,15 @@ _VERSION_TABLE = re.compile(
 )
 _ASSIGNED_TO = re.compile(r"\b(\w{1,60})[ \t]*(?::[^={};\n]{0,60})?:?=\s*$|\b(?:fn|func|function)\s+(\w{1,60})[^{};]{0,160}\{\s*(?:return\s*)?$")
 _TRANSACTION_WORDS = {"tx", "txn", "txv", "vtx", "transaction", "message", "msg", "versioned"}
-# Things other than transactions that have versions.
-_OTHER_VERSION = set("account api config file format idl layout oracle pool program protocol rpc schema state".split())
 # Words that say nothing about what has the version.
-_PLAIN_VERSION_WORDS = set("version ver number some ok self this get as usize parse int to string trunc".split())
+_PLAIN_VERSION_WORDS = set("version ver number some ok self this get as usize parse int to string trunc decoded compiled parsed signed wire".split())
+_SIZE_WORDS = set("max maximum size sizes limit limits byte bytes len length lengths by per for".split())
+_STATEMENT_START = re.compile(r"[;}]|\n[ \t]*(?=(?:const|let|var|export|pub|fn|func|function|static|type|async)\b)")
 
 
-def is_transaction_version(text):
+def is_transaction_version(text, ignored=frozenset()):
     """Whether this can be the version of a transaction. A plain `version` can. `apiVersion` and `lookupTable.version` cannot."""
-    words = words_of(text)
+    words = words_of(text) - ignored
     return bool(words & _TRANSACTION_WORDS) or all(len(word) == 1 or word.isdigit() or word in _PLAIN_VERSION_WORDS for word in words)
 
 
@@ -1415,10 +1415,17 @@ def is_version(label, number):
     return False
 
 
-def sets_a_limit(code, at):
-    """Whether the expression here goes to a name that can be a size limit. `heapSize` and `pageSize` are other sizes."""
-    target = _ASSIGNED_TO.search(code[max(0, at - 260) : at])
-    return not target or is_limit_target(target[1] or target[2])
+def sets_a_limit(code, at, version):
+    """Whether the size chosen here can be a limit. `heapSize` and `pageSize` are other sizes."""
+    before = code[max(0, at - 260) : at]
+    target = _ASSIGNED_TO.search(before)
+    if target and not is_limit_target(target[1] or target[2]):
+        return False
+    if words_of(version) & _TRANSACTION_WORDS:
+        return True
+    # The name can also stand further ahead, as in `heapSize: Math.max(version === 2 ? 8192 : 4096, x)` or the head of a method.
+    starts = [m.end() for m in _STATEMENT_START.finditer(before)]
+    return all(is_limit_target(name) or not words_of(name) & _SIZE_WORDS for name in re.findall(r"[A-Za-z_]\w*", before[starts[-1] if starts else 0 :]))
 
 
 def switches_to_larger_limit(code):
@@ -1428,10 +1435,12 @@ def switches_to_larger_limit(code):
         subject = switch[1]
         numbered = "version" in subject.lower()
         body = code[switch.end() : closing_delimiter(code, switch.end(), "{", "}")]
-        if not re.search(_LARGER_VALUE, body) or not sets_a_limit(code, switch.start()):
+        if not re.search(_LARGER_VALUE, body):
             continue
         labels = list(_SWITCH_LABEL.finditer(body))
         texts = [label["case"] or label["arm"] or "" for label in labels]
+        if not sets_a_limit(code, switch.start(), " ".join([subject, *texts])):
+            continue
         # The default covers version 2 only when no label does.
         by_default = numbered and is_transaction_version(subject) and not any(is_version(text, 2) for text in texts)
         selected = False
@@ -1451,19 +1460,21 @@ def switches_to_larger_limit(code):
         and is_transaction_version(f"{m['subject']} {m['version']}")
         # In `version === 1 ? 4096 : 8192` the larger size is for the versions after 1.
         and (is_version(m["version"], 1) and ">=" not in m[0] if m["first"] else is_version(m["version"], 2))
-        and sets_a_limit(code, m.start())
+        and sets_a_limit(code, m.start(), f"{m['subject']} {m['version']}")
         for m in _VERSION_CHECK.finditer(code)
     ) or any(
-        (names_transaction_size(m["name"]) or "version" in (m["name"] + (m["type"] or "")).lower())
-        and (is_transaction_version(m["type"] or "x") or is_transaction_version(m["name"]))
-        and is_limit_target(m["name"])
-        and not words_of(m["name"]) & _OTHER_VERSION
+        is_limit_target(m["name"])
+        and (
+            names_transaction_size(re.sub(r"_?map$", "", m["name"], flags=re.I))
+            or "version" in m["name"].lower() and is_transaction_version(m["name"], _SIZE_WORDS)
+            or "version" in (m["type"] or "").lower() and bool(words_of(m["type"]) & _TRANSACTION_WORDS)
+        )
         for m in _VERSION_TABLE.finditer(code)
     )
 
 
 def is_limit_target(name):
-    return not name or not words_of(name) & (_NOT_A_LIMIT | _OTHER_SIZE | {"page", "block", "pages"})
+    return not name or not words_of(name) & ((_NOT_A_LIMIT | _OTHER_SIZE | {"page", "block", "pages"}) - {"map", "set"})
 
 
 def has_v2_limit(code):
