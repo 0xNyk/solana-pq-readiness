@@ -848,6 +848,9 @@ const PACKET_DATA_SIZE = 1232;
         self.assertEqual(wire({"size.go": switch}), "PARTIAL")
         self.assertEqual(wire({"size.go": switch + "func f() bool { return n > maxTxSizeLegacy }\n"}), "FAIL")
         self.assertEqual(wire({"size.go": switch, "b.go": "package c\nfunc f() bool { return n > maxTxSizeLegacy }\n"}), "FAIL")
+        self.assertEqual(wire({"size.go": switch + "const legacyMaxSize = 1232\nfunc g() bool { return n > legacyMaxSize }\n"}), "FAIL")
+        self.assertEqual(wire({"size.go": switch.replace("maxTxSizeLegacy", "MaxTxSizeLegacy")}), "FAIL")
+        self.assertEqual(wire({"size.go": switch.replace("if isV1Tx", "if !isV1Tx")}), "FAIL")
         row = self.score_fixture({"size.go": switch, "writer.go": "package c\nconst MaxSolanaTxSize = 1232\n"})
         self.assertEqual([e["file"] for e in row["checks"]["wire_limit"]["evidence"]], ["writer.go"])
         self.assertEqual(row["checks"]["wire_limit"]["status"], "FAIL")
@@ -891,6 +894,7 @@ const PACKET_DATA_SIZE = 1232;
         self.assertEqual(status("off_curve", reject % "tokenAddr"), "PASS")
         self.assertEqual(status("off_curve", reject % "cfg.Mint"), "PASS")
         self.assertEqual(status("off_curve", reject % "tokenOwner"), "FAIL")
+        self.assertEqual(status("off_curve", reject % "mintAuthority"), "FAIL")
         self.assertEqual(status("off_curve", "if !owner.IsOnCurve() {\n  derive(owner)\n}\nreturn nil"), "PASS")
 
     def test_go_names_keep_their_line_numbers(self):

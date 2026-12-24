@@ -28,8 +28,8 @@ BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
 # Both indexes score this list.
-# Only repos with TypeScript, JavaScript, Rust or C source belong here, because the scanner reads nothing else.
-# compat/ runs the Go, Python, .NET and JVM libraries instead.
+# Only repos with TypeScript, JavaScript, Rust, Go or C source belong here, because the scanner reads nothing else.
+# compat/ also runs the Go library, and the Python, .NET and JVM libraries instead.
 REPOS = [
     # 1. Core SDKs & Frameworks
     ("Core SDKs & Frameworks", "anza-xyz/kit", "Anza Kit (@solana/kit)", None),
@@ -141,7 +141,7 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "solana-foundation/explorer", "Solana Explorer", None),
     ("Wallets, Infra & Core Baseline", "metaplex-foundation/digital-asset-rpc-infrastructure", "Metaplex DAS API", None),
     # Validator clients that report their own ID in gossip. scripts/coverage.py compares this list with
-    # the client ID registry and mainnet stake. Zig and Go clients cannot be scanned.
+    # the client ID registry and mainnet stake. Zig clients cannot be scanned.
     # Harmonic's default branches lag behind its releases, so these two follow the branch validators run.
     ("Validators & Runtime", "harmonic/salsa", "Harmonic Agave", "v4.5-harmonic"),
     ("Validators & Runtime", "harmonic/samba", "Harmonic Firedancer", "v26.11-harmonic"),
@@ -212,7 +212,7 @@ CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
 REVIEW_NOTES = {
-    "smartcontractkit/chainlink-solana": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. It sends larger payloads through a buffer instead of a newer format. The transaction manager also accepts V1.",
+    "smartcontractkit/chainlink-solana": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. The check still fails because it has no path to a larger transaction. Methods can be set up to send larger payloads through a buffer. The transaction manager also accepts V1.",
     "smartcontractkit/chainlink-ccip": "The compute budget calls are in exported helpers. In the code we read, only tests and a test adapter use them.",
     "temporalxyz/nozomi-sdk": "The 1,232-byte limit is in the TypeScript batch call. The Go client allows 4,096 bytes, which fits V1 but not V2.",
     "temporalxyz/nozomi-quic-client": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client's batch call still stops at 1,232.",
@@ -738,7 +738,7 @@ _GO_FIELD = re.compile(r"\.(UnitsConsumed|LastValidBlockHeight)\b")
 _GO_RETRY_OPTION = re.compile(r"\bMaxRetries\s*:\s*(?:&\s*|(nil)\b)?")
 # A check on a mint says nothing about who may own a token account.
 _GO_OFF_CURVE = re.compile(
-    r"\bif\s+!\s*(?![^{}\n]{0,200}(?:[mM]int|[tT]oken(?!\w*[oO]wner)))[\w.]{1,200}\.IsOnCurve\s*\([^{}\n]{0,200}\{\s*"
+    r"\bif\s+!\s*(?![^{}\n]{0,200}(?:[mM]int(?!\w*[aA]uthority)|[tT]oken(?!\w*[oO]wner)))[\w.]{1,200}\.IsOnCurve\s*\([^{}\n]{0,200}\{\s*"
     r"(?:return\s+false\b|return\b[^\n]{0,200}?[eE]rr|panic\s*\()"
 )
 _GO_ED25519 = re.compile(
@@ -749,19 +749,20 @@ _GO_ED25519 = re.compile(
 )
 _GO_HEADER_CONFIG = re.compile(r"\bTransactionConfig\s*\.\s*With(?:ComputeUnitLimit|PriorityFee)\s*\(")
 _GO_LEGACY_SIZE = re.compile(r"\b(\w{0,40}[lL]egacy\w{0,40})[ \t]*(?:[ \t]\w{1,20}[ \t]*)?=[ \t]*1232\b")
-_GO_SIZE_SWITCH = re.compile(r"\b(\w{1,60})[ \t]*:=[ \t]*(\w{1,80})\s+if\s+[^{};\n]{0,100}?V1[^{};\n]{0,100}\{\s*\1\s*=\s*[\w.]{0,80}?V1\w{0,80}\s*\}")
+_GO_SIZE_SWITCH = re.compile(r"\b(\w{1,60})[ \t]*:=[ \t]*(\w{1,80})\s+if\s+(?!!)[^{};\n]{0,100}?V1[^{};\n]{0,100}\{\s*\1\s*=\s*[\w.]{0,80}?V1\w{0,80}\s*\}")
 _GO_SIGNATURE_SIZE = re.compile(r"\b64\b|Signature(?:Length|Size)\b")
 
 
 def go_size_switch(code, package):
     """The name and offset of a legacy limit that every use replaces for V1 transactions.
 
-    Files in one folder share their constants, so none of the others may use it either.
+    Files in one folder share their constants, so none of the others may use it either. Any package can use an
+    exported name, so those are never exempt.
     """
     limit = _GO_LEGACY_SIZE.search(_DIGIT_GROUPS.sub("", code))
     switches = [m for m in _GO_SIZE_SWITCH.finditer(code) if limit and m[2] == limit[1]]
     # The definition and each switch name the limit once. Any other use could be a cap for every version.
-    if not switches:
+    if not switches or limit[1][0].isupper():
         return None
     name = re.compile(rf"\b{limit[1]}\b")
     if len(name.findall(code)) != 1 + len(switches):
@@ -1205,7 +1206,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                             fallback = ("js", Path(rel).parent)
                     elif is_js and (name := _JS_CONST_1232.search(wire_line)):
                         fallback = ("selector", name[1])
-                    elif go_selector and _GO_LEGACY_SIZE.search(wire_line):
+                    elif go_selector and (name := _GO_LEGACY_SIZE.search(wire_line)) and go_selector == f"{rel}:{name[1]}":
                         fallback = ("selector", go_selector)
                     wire_hardcaps.append((fallback, make_evidence(full_name, sha, rel, lno, line)))
             if len(wire_txv2_support) < 3 and re_wire_txv2.search(wire_line):

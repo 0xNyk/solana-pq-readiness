@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:47:34Z",
+  "generated_at": "2026-12-24T02:53:15Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 120,
@@ -15007,7 +15007,7 @@
         "manifests": 23,
         "sha256": "fd1567e502aa0719e308b60a74996f91f8eeb1ba5a8111346dd42154773af7dd"
       },
-      "review_note": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. It sends larger payloads through a buffer instead of a newer format. The transaction manager also accepts V1.",
+      "review_note": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. The check still fails because it has no path to a larger transaction. Methods can be set up to send larger payloads through a buffer. The transaction manager also accepts V1.",
       "runtime_evidence": {
         "package": "solana-go",
         "versions": [
