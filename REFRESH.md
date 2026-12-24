@@ -4,9 +4,9 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 ## Limits of 4,096 bytes on December 24
 
-Until now the size check only looked for the old 1,232-byte limit. V1 transactions can have up to 4,096 bytes today. V2 transactions can have 8,192, and [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md) raises V1 to the same size. Code that stops at 4,096 has to change for both. The scanner now gives such a limit half the points, 7 of 14.
+Until now the size check only looked for the old 1,232-byte limit. V1 and V2 transactions share a newer maximum of 4,096 bytes. [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md) raises it to 8,192 and is active on Edgenet, where we test. Code that stops at 4,096 has to change before it can handle the largest transactions there. The scanner now gives such a limit half the points, 7 of 14.
 
-It looks for a named transaction size that is written out as 4,096 bytes, or as the 5,464 characters they take in base64. The code must also compare something with that name or pick it for a transaction version. The rule does not apply when the repository also has a limit for V2.
+It looks for a named transaction size that is written out as 4,096 bytes, or as the 5,464 characters they take in base64. The code must also compare something with that name or pick it for a transaction version. The rule does not apply when the repository also names a size limit for V2 transactions or sets one of 8,192 bytes.
 
 Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. The scanner works from patterns, so it still misses some limits, for example a number written straight into a comparison. If a flagged limit is correct, a person can clear it, as with the 1,232-byte limits.
 
