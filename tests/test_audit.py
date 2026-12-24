@@ -1032,6 +1032,63 @@ fn log() { println!("old 1232-byte cap"); }
             with self.subTest(files=files):
                 self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
 
+    def test_a_transaction_version_switch_names_the_v2_limit(self):
+        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
+        same = {
+            "ts": (
+                "switch (tx.version) { case 1: return 4096; case 2: return 8192; }",
+                "switch (tx.version) {\n  case 1: { return 4096; }\n  case 2: { return 8192; }\n}",
+                "switch (version) { case 1: limit = 4096; break; case 2: limit = 8192; break; }",
+                "switch (Number(tx.version())) { case 2:\n case 3: return 8_192; default: return 1232; }",
+                "switch (version) { case 1: return 4096; default: return 8192; }",
+                "switch (v) { case TransactionVersion.V2: return 8192; }",
+                "switch (rpcMessage.version) { case 2: return 8192; }",
+                "const limit = version === 2 ? 8192 : 4096;",
+                "if (tx.version === 2) { return 8192; }",
+                "if (tx.version >= 2) return 8192;",
+                "const LIMIT_BY_VERSION = { 0: 1232, 1: 4096, 2: 8192 };",
+            ),
+            "rs": (
+                "fn f(v: V) -> usize { match v { TransactionVersion::Number(1) => 4096, TransactionVersion::Number(2) => 8192 } }",
+                "fn f(v: V) -> usize { match v { TxVersion::V1 => { 4096 }\n TxVersion::V2 => { 8192 } } }",
+                "fn f(m: M) -> usize { match m { VersionedMessage::V1(_) => 4096, VersionedMessage::V2(_) => 8192 } }",
+                "fn f(m: M) -> usize { match m.version() { 1 => 4096, 2u8 | 3 => 8192, _ => 1232 } }",
+                "fn f(m: M) -> usize { match m.version() { Some(1) => 4096, Some(2) => return 8192, _ => 1232 } }",
+                "fn f(m: M) { match m.version() { 1 => limit = 4096, 2 => { limit = 8192; } _ => {} } }",
+                "fn f(m: M) -> usize { if m.version() == 2 { 8192 } else { 4096 } }",
+            ),
+            "go": (
+                "package a\nfunc f(tx T) int {\n\tswitch tx.Version {\n\tcase 1:\n\t\treturn 4096\n\tcase 2:\n\t\treturn 8192\n\t}\n\treturn 1232\n}",
+                "package a\nvar sizeByVersion = map[int]int{1: 4096, 2: 8192}",
+            ),
+        }
+        other = {
+            "ts": (
+                "switch (apiVersion) { case 2: return 8192; }",
+                "switch (config.schemaVersion) { case 1: return 4096; case 2: return 8192; }",
+                "switch (kind) { case 2: return 8192; }",
+                "switch (version) { case 1: return 8192; case 2: return 4096; }",
+                "switch (version) { case 2: return 1232; case 3: return 8192; }",
+                "switch (version) { case 2: heapSize = 8192; }",
+                "switch (version) { case 2: return 8192 * 1024; }",
+                "const limit = apiVersion === 2 ? 8192 : 4096;",
+                "const size = version === 12 ? 8192 : 4096;",
+                "const HEAP_BY_API_VERSION = { 1: 4096, 2: 8192 };",
+                "const PAGES = { 1: 4096, 2: 8192 };",
+            ),
+            "rs": (
+                "fn f(v: V) -> usize { match v { ApiVersion::Number(2) => 8192, _ => 0 } }",
+                "fn f(v: V) -> usize { match v { PoolVersion::V2 => 8192, _ => 0 } }",
+                "fn f(k: K) -> usize { match k { 2 => 8192, _ => 0 } }",
+            ),
+        }
+        for points, group in ((20, same), (10, other)):
+            for suffix, sources in group.items():
+                for source in sources:
+                    with self.subTest(source=source):
+                        files = {"src/a.ts": capped, f"src/b.{suffix}": source}
+                        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
+
     def test_a_limit_is_followed_through_imports(self):
         ts, rs = "export const MAX_TX_SIZE = 4096;", "pub const MAX_TX_SIZE: usize = 4096;"
         go = "package wire\nconst MaxTxSize = 4096"
@@ -1093,6 +1150,11 @@ fn log() { println!("old 1232-byte cap"); }
             "src/fields.ts": limit + "abcd: " * 80000 + "a ?? 1",
             "src/sizes.ts": limit + "txSize: " * 60000 + "a ?? 1",
             "src/versions.ts": limit + "V1&&tx.length>4096;" * 25000,
+            "src/switch.ts": limit + "switch (version) { case 2: " * 18000 + "8192",
+            "src/cases.ts": limit + "switch (version) {" + "case 2: " * 60000 + "x = 8192 }",
+            "src/arms.rs": rust + "match version {" + "2 | " * 100000 + "=> 8192 * 2",
+            "src/checks.ts": limit + "version == 2 ? " * 30000 + "8192 * 2",
+            "src/tables.ts": limit + "version = { 2: " * 30000 + "8192 * 2",
             "src/open.rs": rust + "#[arg(default_value = " * 20000,
             "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
