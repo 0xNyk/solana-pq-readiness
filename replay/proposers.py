@@ -7,11 +7,13 @@ encrypted, erasure coded into n fragments of which any t rebuild it, and every f
 public header signed by the fee payer. The proposers share the capacity of a slot, and duplicates are removed only when
 the blocks are merged, so every copy and every fragment uses block data.
 
-Measured: the transactions of the nearly full mainnet blocks in capacity.csv.gz, and how many accounts each one writes.
-Modeled: every transaction as V2 with one scheme for every signer, sent in one of the ways below, with each block scaled
-to a compute limit with its own mix. The paper gives no value for its block size limit and no wire format. The model spreads Agave's 5 MiB
-per 200 ms over the four 50 ms slots, which leaves the ratio unchanged, and uses a plain layout of the fields the
-paper names. The fee payer's address and post-quantum key each appear twice in a private fragment. Slice padding, inclusion fees and changes in behavior are left out.
+Measured: the transactions of the nearly full mainnet blocks in capacity.csv.gz, and how many accounts each one
+writes.
+Modeled: every transaction as V2 with one scheme for every signer, sent in one of the ways below, with each block
+scaled to a compute limit with its own mix. The paper gives no value for its block size limit and no wire format. The
+model spreads Agave's 5 MiB per 200 ms over the four 50 ms slots, which leaves the ratio unchanged, and uses a plain
+layout of the fields the paper names. The fee payer's address and post-quantum key each appear twice in a private
+fragment. Slice padding, inclusion fees and changes in behavior are left out.
 """
 import argparse, csv, gzip, io, json, sys, time
 from datetime import datetime, timezone
