@@ -530,6 +530,11 @@ REVIEWED_LIMITS = {
         }),
 }
 
+# The reviewed lines use a constant that another file sets. They count again when its value changes.
+REVIEWED_DEFINITIONS = {
+    "rpcpool/yellowstone-jet": ("crates/tpu-client/src/core.rs", "pub const PACKET_DATA_SIZE: usize = 4096;"),
+}
+
 VALIDATOR_RUNTIME_REPOS = {
     "anza-xyz/agave-block-production",
     "anza-xyz/agave",
@@ -905,8 +910,8 @@ def has_legacy_sdk_call(code_lines, i, line=""):
     for call in _V1_CALL.finditer(code_lines[i]):
         if call[0].startswith("PublicKey"):
             return True
-        # Masking blanks a quoted argument. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
-        if re.match(r"\.\s*toBuffer\s*\(\s*['\"`]", line[call.start():]):
+        # Masking turns a quoted argument into a space. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
+        if call[0].endswith(" )") and re.search(r"\.\s*toBuffer\s*\(\s*['\"`]", line):
             continue
         # Inspect the receiver of this call only. The same expression can
         # serialize a big number or an image as well as a public key.
@@ -985,7 +990,11 @@ _RUST_TEST_BLOCK = re.compile(
 # ML-DSA code that signs something other than transactions. We read each file at the commit named here.
 OTHER_ML_DSA = {
     "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
-    "crossmint/crossmint-sdk": ("packages/wallets/src/",),  # ML-DSA-87 and ML-DSA-65 keys of device signers, 849a2151
+    "crossmint/crossmint-sdk": (  # Keys of device signers, 849a215a
+        "packages/wallets/src/testing/device-signer-sandbox.ts",
+        "packages/wallets/src/utils/device-signers/IframeDeviceSignerKeyStorage.ts",
+        "packages/wallets/src/utils/device-signers/device-keys.ts",
+    ),
 }
 # The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
 _VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface(?:-\d[^/]*)?/")
@@ -1905,6 +1914,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = []
     selectors = js_version_selectors(src_files, full_name, sha)
     reviewed_reason, reviewed_limits = REVIEWED_LIMITS.get(full_name, ("", set()))
+    if definition := REVIEWED_DEFINITIONS.get(full_name):
+        rel, line = definition
+        if not any(r == rel and line in map(str.strip, p.read_text(encoding="utf-8").split("\n")) for r, p in src_files):
+            reviewed_limits = set()
     newer_cap = newer_size_cap(src_files, full_name, sha, reviewed_limits)
     reviewed_seen = False
 

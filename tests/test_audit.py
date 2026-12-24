@@ -380,7 +380,15 @@ class ScannerRegressionTest(unittest.TestCase):
 
     def test_sdk_ignores_buffers_with_an_argument(self):
         files = {"package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}'}
-        for call, points in (("TAG.toBuffer('le')", 20), ('TAG.toBuffer("le", 8)', 20), ("owner.toBuffer()", 10), ("TAG.toBuffer('le').equals(owner.toBuffer())", 10)):
+        for call, points in (
+            ("TAG.toBuffer('le')", 20),
+            ('TAG.toBuffer("le", 8)', 20),
+            ("owner.toBuffer()", 10),
+            ("TAG.toBuffer('le').equals(owner.toBuffer())", 10),
+            ("m('a long string', /* note */ TAG.toBuffer('le'))", 20),
+            ("log('zzzzzzzzzzzzzzzzzz'); new BN(x).toBuffer('le'), owner.toBuffer()", 10),
+            ("owner.toBuffer( )", 10),
+        ):
             with self.subTest(call=call):
                 files["src/client.ts"] = f"const bytes = {call};"
                 self.assertEqual(self.score_fixture(files)["checks"]["sdk_readiness"]["points"], points)
@@ -714,7 +722,8 @@ fn log() { println!("old 1232-byte cap"); }
             (sdk, "typed-signature/Cargo.toml", '[dependencies]\nfips204 = "1"', 20),
             ("tkhq/sdk", "packages/api-key-stamper/src/a.ts", "ml_dsa44.sign(body, key);", 0),
             ("tkhq/sdk", "packages/solana/src/a.ts", "ml_dsa44.sign(message, key);", 20),
-            ("Crossmint/crossmint-sdk", "packages/wallets/src/testing/a.ts", "const ML_DSA_87_PUBLIC_KEY_BYTES = 2592;", 0),
+            ("Crossmint/crossmint-sdk", "packages/wallets/src/utils/device-signers/device-keys.ts", "const ML_DSA_87_PUBLIC_KEY_BYTES = 2592;", 0),
+            ("Crossmint/crossmint-sdk", "packages/wallets/src/wallets/solana.ts", "ml_dsa44.sign(message, key);", 20),
         ):
             with self.subTest(repo=repo, path=path, code=code):
                 row = self.score_fixture({"signature/src/lib.rs": signature, path: code}, full_name=repo)
@@ -1290,6 +1299,18 @@ fn log() { println!("old 1232-byte cap"); }
                     # A new legacy limit elsewhere still counts.
                     other = {**files, "src/other.ts": "const MAX_TX_SIZE = 1232;\nif (tx.length > MAX_TX_SIZE) reject();"}
                     self.assertEqual(self.score_fixture(other)["checks"]["wire_limit"]["points"], 0)
+
+    def test_reviewed_lines_count_again_when_their_constant_changes(self):
+        definition = "crates/tpu-client/src/core.rs"
+        use = "use crate::core::PACKET_DATA_SIZE;\nfn f(wire_output: &[u8]) {\n    if wire_output.len() > PACKET_DATA_SIZE {\n    }\n}"
+        files = {definition: "pub const PACKET_DATA_SIZE: usize = 4096;", "apps/jet/src/solana.rs": use}
+        repo = "rpcpool/yellowstone-jet"
+        check = self.score_fixture(files, full_name=repo)["checks"]["wire_limit"]
+        self.assertGreater(check["points"], 0)
+        for changed in ("pub const PACKET_DATA_SIZE: usize = 1232;", "pub use solana_packet::PACKET_DATA_SIZE;"):
+            with self.subTest(changed=changed):
+                files[definition] = changed
+                self.assertEqual(self.score_fixture(files, full_name=repo)["checks"]["wire_limit"]["points"], 0)
 
     def test_keypair_owner_is_always_on_curve(self):
         for owner, points in (("keypair.publicKey", 20), ("this.payerKeypair.publicKey", 20), ("owner", 0), ("wallet.publicKey", 0)):
