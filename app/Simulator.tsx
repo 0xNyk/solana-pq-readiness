@@ -409,9 +409,8 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
             <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/742">
               SIMD-0742
             </a>
-            . We model the{" "}
-            <a href="/research/#pq-roadmap">12 KB roadmap target</a> as 12 KiB
-            (12,288 B), the size that{" "}
+            . We model the <a href="/roadmap/">12 KB roadmap target</a> as 12
+            KiB (12,288 B), the size that{" "}
             <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/791">
               SIMD-0791
             </a>{" "}

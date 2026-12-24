@@ -1,4 +1,17 @@
 export const reportPages = {
+  "/roadmap/": {
+    name: "Roadmap",
+    title: "The post-quantum roadmap for Solana",
+    description:
+      "What is live, what is planned and what you need to do, for larger transactions, ML-DSA-44 signatures, post-quantum finality and Quantumglow. Checked against the original sources.",
+    sections: {
+      "pq-roadmap": "Where Solana stands",
+      "upgrade-progress": "Upgrade progress",
+      "roadmap-timeline": "Timeline",
+      "what-to-do": "What to do",
+      "roadmap-risks": "What could change",
+    },
+  },
   "/transactions/": {
     name: "Transactions",
     title: "Post-quantum transactions on Solana",
@@ -45,7 +58,6 @@ export const reportPages = {
       "beyond-signatures": "Beyond signatures",
       "qday-velocity": "Q-Day scenarios",
       "pq-storage": "Storage and payloads",
-      "pq-roadmap": "Migration roadmap",
       "tpu-operator-reqs": "TPU requirements",
       "falcon512-bench": "Signature benchmarks",
       "edgenet-probes": "Edgenet probes",
