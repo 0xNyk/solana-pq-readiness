@@ -199,7 +199,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Jito Restaking | `jito-foundation/restaking` (`3ca67182`) | Perps, Lending & Staking | 85 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PASS |
 | MagicBlock Ephemeral Rollups | `magicblock-labs/ephemeral-rollups-sdk` (`52a650b3`) | Wallets, Infra & Core Baseline | 25 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PARTIAL | PASS | FAIL | PASS | PARTIAL |
 | Project 0 TS SDK | `0dotxyz/p0-ts-sdk` (`4e33b951`) | Perps, Lending & Staking | 7 | **42/70** | SOURCE | 42 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PASS |
-| x402 Solana Payments | `x402-foundation/x402` (`dcd6d4f6`) | Wallets, Infra & Core Baseline | 6,886 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
+| x402 Solana Payments | `x402-foundation/x402` (`dcd6d4f6`) | Wallets, Infra & Core Baseline | 6,887 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
 | Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,178 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`da86db1a`) | Core SDKs & Frameworks | 2,781 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | FAIL | PASS | PASS |
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`ef32498a`) | Validators & Runtime | 2,026 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
@@ -212,7 +212,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Anza Kit (@solana/kit) | `anza-xyz/kit` (`eebc6088`) | Core SDKs & Frameworks | 707 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
 | LiteSVM | `LiteSVM/litesvm` (`b91f6bdd`) | Core SDKs & Frameworks | 653 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Carbon Indexer | `sevenlabs-hq/carbon` (`b16c0331`) | Wallets, Infra & Core Baseline | 650 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | PASS | FAIL | PASS | PARTIAL |
-| Surfpool | `solana-foundation/surfpool` (`da7dbcd8`) | Core SDKs & Frameworks | 630 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PASS |
+| Surfpool | `solana-foundation/surfpool` (`da7dbcd8`) | Core SDKs & Frameworks | 631 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PASS |
 | OKX Go Solana SDK | `okx/go-wallet-sdk` (`89c5153f`) | Wallets, Infra & Core Baseline | 570 | **40/100** | LIMITED | 42 | 0 | UNTESTED | PASS | PASS | FAIL | PARTIAL | PARTIAL |
 | Web3Auth Solana | `Web3Auth/web3auth-web` (`96c23154`) | Wallets, Infra & Core Baseline | 493 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
@@ -297,7 +297,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Solayer CLI & SDK | `solayer-labs/solayer-cli` (`3ddf68db`) | Perps, Lending & Staking | 45 | **35/100** | LIMITED | 35 | 0 | FAILED | PARTIAL | PASS | PASS | FAIL | FAIL |
 | Jupiter RFQ Toolkit | `jup-ag/rfq-webhook-toolkit` (`845dee63`) | DEXs & Aggregators | 31 | **35/100** | LIMITED | 35 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PARTIAL |
 | Jito Tip Router | `jito-foundation/jito-tip-router` (`59b44702`) | Perps, Lending & Staking | 21 | **35/70** | SOURCE | 35 | 0 | UNTESTED | PASS | FAIL | PASS | FAIL | PARTIAL |
-| Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,457 | **28/100** | LIMITED | 28 | 0 | UNTESTED | FAIL | PASS | FAIL | FAIL | PASS |
+| Reown AppKit Solana | `reown-com/appkit` (`6ee9c0af`) | Wallets, Infra & Core Baseline | 5,458 | **28/100** | LIMITED | 28 | 0 | UNTESTED | FAIL | PASS | FAIL | FAIL | PASS |
 | Orca Whirlpools | `orca-so/whirlpools` (`044d0828`) | DEXs & Aggregators | 576 | **28/70** | SOURCE | 28 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | PARTIAL |
 | BitGo Solana SDK | `BitGo/BitGoJS` (`b18240cf`) | Wallets, Infra & Core Baseline | 406 | **28/100** | LIMITED | 28 | 0 | FAILED | PARTIAL | PARTIAL | FAIL | PASS | FAIL |
 | Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **28/70** | SOURCE | 28 | 0 | UNTESTED | PARTIAL | PARTIAL | PASS | FAIL | FAIL |
