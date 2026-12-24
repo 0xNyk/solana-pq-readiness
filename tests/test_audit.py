@@ -937,9 +937,16 @@ fn log() { println!("old 1232-byte cap"); }
             "src/radix_lines.ts": "const maxTxSize = parseInt(\n  process.env.MAX_TX_SIZE,\n  10\n) || 4096;\nif (n > maxTxSize) fail();",
             "src/assign.ts": "opts.maxTxSize ??= 4096;\nif (n > opts.maxTxSize) fail();",
             "src/union.ts": "const maxTxSize: number | undefined = opts.x ?? 4096;\nif (n > maxTxSize) fail();",
+            "src/ternary.ts": "const maxTxSize = process.env.X ? Number(process.env.X) : 4096;\nif (n > maxTxSize) fail();",
+            "src/ternary_lines.ts": "const maxTxSize = process.env.X\n  ? Number(process.env.X)\n  : opts.y ?? 4096;\nif (n > maxTxSize) fail();",
+            "src/note.ts": "const maxTxSize =\n  // Can be raised\n  /* later,\n     or not */\n  Number(process.env.X) || // the usual size\n  // for V1\n  4096;\nif (n > maxTxSize) fail();",
+            "src/note.rs": "fn f(n: usize) {\n    let max_tx_size = env(KEY) // optional\n        .ok()\n        // The default, for now\n        .unwrap_or(4096);\n    if n > max_tx_size {}\n}",
+            "src/note_arg.rs": "struct Args {\n    #[arg(\n        long,\n        // [for now]\n        default_value_t = 4096\n    )]\n    /// The limit: bytes\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
             "src/helper.ts": "const maxTxSize = envNumber('MAX_TX_SIZE', 4096);\nif (n > maxTxSize) fail();",
             "src/chain.rs": "fn f(n: usize) {\n    let max_tx_size = env(KEY)\n        .ok()\n        .unwrap_or(4096);\n    if n > max_tx_size {}\n}",
             "src/arg.rs": "struct Args {\n    #[arg(\n        long,\n        default_value_t = 4096\n    )]\n    max_tx_size: usize,\n}\nfn f(a: Args, n: usize) -> bool { n > a.max_tx_size }",
+            "pointer.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > *maxTxSize }',
+            "cast.go": 'package a\nvar maxTxSize = flag.Uint("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > int(*maxTxSize) }',
             "a.go": 'package a\nvar maxTxSize = flag.Int("max-tx-size", 4096, "limit")\nfunc f(n int) bool { return n > maxTxSize }',
         }.items():
             with self.subTest(source=source):
@@ -955,10 +962,17 @@ fn log() { println!("old 1232-byte cap"); }
             "const maxTxSize = read()\nconst depth = options.depth ?? 4096\nif (n > maxTxSize) fail()",
             "const depth = options.depth ?? 4096;\nif (n > depth) fail();",
             "const maxTxSize = sdk.LIMIT\nstream.setHighWaterMark(opts.hwm || 4096)\nif (n > maxTxSize) fail()",
+            "const v = big ? maxTxSize : opts.chunk || 4096;\nif (n > maxTxSize) fail();",
+            "const maxTxSize = big ? 8192 : 4096;\nif (n > maxTxSize) fail();",
             "const maxTxSize = sdk.LIMIT // was env || 4096\nif (n > maxTxSize) fail()",
         ):
             with self.subTest(source=source):
                 self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_evidence_keeps_its_line_after_comments(self):
+        source = "/* a\n * b\n */\n// c\nconst a = 1; // d\n\nconst maxTxSize = /* e\n */ env ?? // f\n  4096;\nif (n > maxTxSize) fail();"
+        evidence = self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["evidence"]
+        self.assertEqual([item["line"] for item in evidence], [10, 7])
 
     def test_unrelated_settings_do_not_clear_a_limit(self):
         capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
@@ -1028,6 +1042,11 @@ fn log() { println!("old 1232-byte cap"); }
             "src/comments.rs": rust + ("#[arg(default_value_t = 4096)]\n" + "// a\n" * 20) * 3000,
             "src/lines.ts": limit + "const maxTxSize = " + ".\n" * 150000 + "|| 1",
             "src/radixes.ts": limit + "const maxTxSize = " + ", 10)" * 60000 + "|| 1",
+            "src/notes.ts": limit + "const maxTxSize = a ? // b\n" * 15000,
+            "src/marks.ts": limit + "const maxTxSize = " + "a ? b : " * 50000 + "1",
+            "src/blocks.ts": limit + "/**/" * 100000 + "a ?? 1",
+            "src/fields.ts": limit + "abcd: " * 80000 + "a ?? 1",
+            "src/sizes.ts": limit + "txSize: " * 60000 + "a ?? 1",
             "src/open.rs": rust + "#[arg(default_value = " * 20000,
             "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),

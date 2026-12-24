@@ -802,14 +802,13 @@ _STRING_BODY = {
 }
 
 
-def mask_non_code(text: str) -> str:
-    """Replace comments and quoted text with whitespace, keeping evidence line numbers.
+def non_code_spans(text: str):
+    """Each comment and quoted text, as (start, end, opening mark).
 
-    The same result as NON_CODE.sub. A quote that never closes is scanned once: the escaped quotes after it end at the
+    The same matches as NON_CODE. A quote that never closes is scanned once: the escaped quotes after it end at the
     same place, so trying each of them again would let one file stall the scan.
     """
-    result = []
-    end = pos = 0
+    pos = 0
     unclosed = dict.fromkeys(_STRING_BODY, 0)
     while start := _NON_CODE_START.search(text, pos):
         at, mark = start.start(), start[0]
@@ -828,9 +827,46 @@ def mask_non_code(text: str) -> str:
                 unclosed[mark] = stop
                 continue
             stop += 1
+        yield at, stop, mark
+        pos = stop
+
+
+def mask_non_code(text: str) -> str:
+    """Replace comments and quoted text with whitespace, keeping evidence line numbers."""
+    result = []
+    end = 0
+    for at, stop, _ in non_code_spans(text):
         result += text[end:at], " " + "\n" * text.count("\n", at, stop)
-        end = pos = stop
+        end = stop
     return "".join(result) + text[end:]
+
+
+def without_comments(text: str) -> tuple[str, list[int]]:
+    """The text with its comments cut out, and where each line of the original ends in it."""
+    result, breaks = [], []
+    end = size = 0
+
+    def keep(part):
+        nonlocal size
+        result.append(part)
+        breaks.extend(size + m.start() for m in re.finditer("\n", part))
+        size += len(part)
+
+    for at, stop, mark in non_code_spans(text):
+        if mark not in ("//", "/*"):
+            continue
+        before = text[end:at].rstrip(" \t")
+        # A comment on its own line takes the line with it.
+        alone = before.endswith("\n") or not before and (not end or text[end - 1] == "\n")
+        keep(before)
+        end = stop
+        if alone and (rest := re.compile(r"[ \t]*\n").match(text, stop)):
+            end = rest.end()
+        elif not text[stop : stop + 1].isspace():
+            keep(" ")
+        breaks.extend([size - 1] * text.count("\n", at, end))
+    keep(text[end:])
+    return "".join(result), breaks
 
 
 _V1_CALL = re.compile(r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)")
@@ -1349,15 +1385,33 @@ def has_v2_limit(code, rust=False):
 
 # The default has to belong to the name: no comma, brace or second assignment may stand between them.
 # A value goes on to the next line only around an operator, and `parseInt(x, 10)` may hold a comma.
+_DEFAULT_MARK = r"(?P<op>\?\?|\|\||(?<!:):(?!:)|\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],)"
+_DEFAULT_SIZE = rf"\s{{0,40}}[\"']?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b"
+_SIZE_DEFAULT = re.compile(rf"(?:(?:\?\?|\|\|)=|{_DEFAULT_MARK}){_DEFAULT_SIZE}")
+_SETTING_NAME = re.compile(r"\b(?=\w{0,100}(?i:size|bytes|len|mtu))(?=\w{0,100}(?i:tx|transaction|packet|payload|wire|64|message))[A-Za-z_]\w{3,}")
 _SETTING = re.compile(
-    r"\b([A-Za-z_]\w{3,})\s{0,9}(?::\s{0,9}\w+(?:\s?\|\s?\w+){0,3}\s{0,9})?(?:(?P<assign>\?\?|\|\|)=|(?::?=|:)\s{0,40}"
-    r"(?P<value>(?:[^;,{}=\n]|,\s{0,40}1[06]\s{0,40}\)|\n(?:(?<=[(.?|&:]\n)|(?<![(.?|&:]\n)(?=\s{0,80}[.?|&)]))){0,300}?)"
-    r"(?P<op>\?\?|\|\||\bunwrap_or\s?\(|\b[fF]lags?(?:\(\))?\.\w{1,30}\([^\n]{0,80}?,|\b\w{0,30}[eE]nv\w{0,30}\(\s{0,40}[\"'][^\"'\n]{0,80}[\"'],))"
-    rf"\s{{0,40}}[\"']?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[\"']?(?![ \t]*[*/+.<-])"
+    r"([A-Za-z_]\w{3,})\s{0,9}(?::\s{0,9}\w+(?:\s?\|\s?\w+){0,3}\s{0,9})?(?:(?P<assign>\?\?|\|\|)=|(?::?=|:)\s{0,40}"
+    r"(?P<value>(?:[^;,{}=\n]|,\s{0,40}1[06]\s{0,40}\)|\n(?:(?<=[(.?|&:]\n)|(?<![(.?|&:]\n)(?=\s{0,80}[.?|&:)]))){0,300}?)"
+    rf"{_DEFAULT_MARK}){_DEFAULT_SIZE}[\"']?(?![ \t]*[*/+.<-])"
 )
+
+
+def settings(text):
+    """Matches of _SETTING. It is slow on long lists of fields, so it only runs on names shortly before a default."""
+    defaults = [m.end() for m in _SIZE_DEFAULT.finditer(text)]
+    end = 0
+    for name in _SETTING_NAME.finditer(text) if defaults else ():
+        following = bisect.bisect_right(defaults, name.end())
+        if name.start() < end or following == len(defaults) or defaults[following] - name.end() > 900:
+            continue
+        if m := _SETTING.match(text, name.start()):
+            end = m.end()
+            yield m
+
+
 _ARGUMENT_DEFAULT = re.compile(
     rf"#\[\w+\([^\]]{{0,400}}?\bdefault_value(?:_t)?\s*=\s*\"?(?:(?:{_OLD_V1_SIZE})|(?P<v2>{_V2_SIZE}))\b[^\]]{{0,400}}\]\s*"
-    r"(?:(?:#\[[^\]]{0,300}\]|//[^\n]{0,300}\n)\s*){0,9}(?:pub(?:\(\w+\))?\s+)?(?P<name>\w+)\s*:"
+    r"(?:#\[[^\]]{0,300}\]\s*){0,9}(?:pub(?:\(\w+\))?\s+)?(?P<name>\w+)\s*:"
 )
 
 
@@ -1366,11 +1420,10 @@ def setting_defaults(text, code_lines):
 
     The default is often a string, which the mask blanks, so this reads the original text and checks that the name is code.
     """
-    if not re.search(r"\?\?|\|\||unwrap_or|default_value|[fF]lags?|[eE]nv", text):
+    if not re.search(r"\?|\|\||unwrap_or|default_value|[fF]lags?|[eE]nv", text):
         return
-    text = _DIGIT_GROUPS.sub("", text)
-    breaks = None
-    for m in itertools.chain(_SETTING.finditer(text), _ARGUMENT_DEFAULT.finditer(text)):
+    text, breaks = without_comments(_DIGIT_GROUPS.sub("", text))
+    for m in itertools.chain(settings(text), _ARGUMENT_DEFAULT.finditer(text)):
         argument = m.re is _ARGUMENT_DEFAULT
         name = m["name"] if argument else m[1]
         if not names_transaction_size(name) or words_of(name) & _OTHER_SIZE or "payload" in name.lower():
@@ -1378,16 +1431,24 @@ def setting_defaults(text, code_lines):
         # `serialized_size(&tx).unwrap_or(4096)` is a measured size, not a limit.
         if not argument and re.search(r"seriali[sz]e|\blen\b|\blength\b", m["value"] or ""):
             continue
-        breaks = breaks or [b.start() for b in re.finditer("\n", text)]
+        is_v2 = bool(m["v2"])
+        if not argument and m["op"] == ":":
+            # Only the last branch of a ternary is a default. An earlier branch can hold the V2 size.
+            if not re.search(r"(?<!\?)\?(?![?.])", m["value"]):
+                continue
+            is_v2 |= bool(re.search(rf"(?:{_V2_SIZE})\b", m["value"]))
+        # In `big ? maxTxSize : chunk || 4096` the name is a branch, not what the default belongs to.
+        if not argument and re.match(r"\s*:(?!=)", text[m.end(1) : m.end(1) + 12]) and re.search(r"(?<!\?)\?[\s\w.]*$", text[max(0, m.start() - 80) : m.start()]):
+            continue
         lno = bisect.bisect_left(breaks, m.start("name") if argument else m.start()) + 1
         if not re.search(rf"\b{name}\b", code_lines[lno - 1]):
             continue
-        # A fallback inside a comment is not one.
+        # A fallback inside a string is not one.
         if not argument and m["op"]:
             operator = re.match(r"\W+|\w+", m["op"])[0]
             if operator not in code_lines[bisect.bisect_left(breaks, m.start("op"))]:
                 continue
-        yield name, lno, bool(m["v2"])
+        yield name, lno, is_v2
 
 
 @functools.lru_cache(maxsize=256)
@@ -1483,7 +1544,8 @@ def other_names(name, rel, code):
 def _size_uses(names, base64):
     # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
     name = rf"(?:{'|'.join(names)})"
-    word = rf"(?:\w+(?:::\w+){{0,4}}\()?(?:\w+(?:::|\.)){{0,6}}\b{name}\b"
+    # A Go flag is a pointer, so its value is `*NAME`.
+    word = rf"\*?(?:\w+(?:::\w+){{0,4}}\()?\*?(?:\w+(?:::|\.)){{0,6}}\b{name}\b"
     # A comparison, a clamp, or a choice of limit by version.
     return re.compile(
         rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?(?=\s)"
@@ -1578,10 +1640,12 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 or bool(re.search(rf"\b{known}\s*(?::\s*\w+\s*)?=(?!=)", code_of(rel)))
             )
 
+        # A name that its file only defines has no use or alias there.
+        unused = {rel for rel in defined if code_of(rel).count(name) == 1}
         # Another file can use the limit under a name that this repository exports.
         known_as = {name: set(defined)}
         for rel, text in in_family.items():
-            if name in text and not is_other(name, rel):
+            if name in text and rel not in unused and not is_other(name, rel):
                 for other in other_names(name, rel, code_of(rel)):
                     if len(known_as) < 9 or other in known_as:
                         known_as.setdefault(other, set()).add(rel)
@@ -1591,7 +1655,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
             code = None
             names = set()
             for known, sources in known_as.items():
-                if known not in text:
+                if known not in text or known == name and rel in unused:
                     continue
                 code = code_of(rel)
                 # Only an exported name reaches other files. The others stay where they were given.
