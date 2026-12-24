@@ -2,6 +2,12 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## The Constellation average counts code that sends transactions on December 24
+
+The average used to include every repository, so on-chain programs and libraries that send nothing pulled it down as zeros. It now covers the 145 repositories where we found code that sends, prices or tracks transactions. The other 101 keep their zero and say “No sending code found”. The average moves from 11.5 to 19.7. Almost all of that comes from the new method, not from better code. The feed marks the 101 rows with `no_client`.
+
+The scanner missed some senders, so we first searched the repositories without any signal again. It now knows the `send_and_confirm_transaction_with_spinner` calls in Rust and a wallet’s `signAndSendTransaction`. Six repositories send through their own transport or an API that no pattern shows. We read those and count them. Three scores change: [wallet-standard](https://github.com/anza-xyz/wallet-standard), [Mobile Wallet Adapter](https://github.com/solana-mobile/mobile-wallet-adapter) and [Seeker Connect](https://github.com/solana-mobile/seeker-connect) move from 0 to 10, because they pass on a retry limit when they send.
+
 ## 126 more repositories on December 24
 
 The index grows from 120 to 246 repositories. We searched the organizations already in the index, GitHub, the npm registry and the Solana protocols on DefiLlama. A repository qualifies when it meets all of these:

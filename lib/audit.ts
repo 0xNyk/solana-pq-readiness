@@ -308,6 +308,7 @@ export type Repository = {
   scanned_paths?: string[];
   score: number;
   /** 70 when there is no transaction reader to test. */
+  no_client?: boolean;
   max_score?: number;
   grade: string;
   checks: Record<string, Check>;
@@ -329,6 +330,7 @@ export type Summary = Pick<
   | "grade"
   | "score"
   | "max_score"
+  | "no_client"
 > & {
   statuses: string[];
   kind: IndexKind;
@@ -350,6 +352,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     grade,
     score,
     max_score = 100,
+    no_client,
     checks: results,
   } = row;
   const found = kind === "pq" ? support(row) : undefined;
@@ -377,6 +380,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     grade,
     score,
     max_score,
+    no_client,
     kind,
     statuses: checksFor(kind).map(({ key }) => results[key].status),
   };

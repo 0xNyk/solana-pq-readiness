@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import audit
 import constellation as scan
+from verification.check import average
 from verification.source import extractor, verify_sources
 
 
@@ -131,6 +132,30 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
         )
         self.assertLess(c["fee_efficiency"]["points"], 20)
 
+    def test_only_repositories_without_client_code_leave_the_average(self):
+        def row(code, repo="example/repo"):
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "a.rs").write_text(code)
+                return scan.analyze(Path(d), repo, "0" * 40)
+
+        nothing = row("fn transaction() {}")
+        self.assertTrue(nothing["no_client"])
+        self.assertNotIn("no_client", row("fn transaction() {}", "temporalxyz/nozomi-sdk"))
+        for call in (
+            "send_and_confirm_transaction_with_spinner",
+            "send_and_confirm_transaction_with_spinner_and_commitment",
+            "send_and_confirm_transaction_with_spinner_and_config",
+            "signAndSendTransaction",
+            "signAndSendTransactions",
+        ):
+            with self.subTest(call=call):
+                sender = row(f"fn main() {{ client.{call}(&tx); }}")
+                self.assertNotIn("no_client", sender)
+                self.assertEqual(sender["scanner_inputs"], [["send"]])
+        paid = row("fn main() { set_compute_unit_price(5); }")
+        self.assertEqual(average([nothing, paid]), 10)
+        self.assertEqual(average([nothing]), 0)
+
     def test_storing_measured_compute_is_not_an_estimate(self):
         for code, points in (
             ("logs[i].unitsConsumed = Number(match.units);", 0),
@@ -220,8 +245,13 @@ class Client {
             [row["repo"].lower() for row in repos], [r[1].lower() for r in audit.REPOS]
         )
         self.assertEqual(
-            d["avg_score"], round(sum(r["score"] for r in repos) / len(repos), 1)
+            d["avg_score"], average(repos)
         )
+        for r in repos:
+            if r.get("no_client"):
+                self.assertEqual((r["score"], r["scanner_inputs"]), (0, []))
+                self.assertNotIn(r["repo"], scan.SENDERS)
+        self.assertLessEqual(scan.SENDERS, {r["repo"] for r in repos})
         for r in repos:
             self.assertEqual(r["score"], sum(c["points"] for c in r["checks"].values()))
             self.assertEqual(

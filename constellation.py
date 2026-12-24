@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import audit
-from verification.check import verify_snapshot
+from verification.check import average, verify_snapshot
 from verification.source import extractor, verify_sources
 
 PAPER = "https://acrux.computer/paper/new-constellation-v1.0.pdf"
@@ -57,7 +57,7 @@ SIGNALS = {
     "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
     "estimate": r"\.(?:unitsConsumed|units_consumed)\b(?!\s*=[^=>])|\b(?:estimateComputeUnits?|estimateComputeBudgetLimit|estimate_compute_units|estimateComputeUnitLimitFactory|estimateComputeUnitLimit|simulate_and_update_compute_unit_limit|getComputeUnitEstimate(?:ForTransactionMessageFactory)?)\s*\(",
     "expiry": r"\.(?:lastValidBlockHeight|last_valid_block_height)\b|\b(?:lastValidBlockHeight|last_valid_block_height)\s*[,}]|\b(?:isBlockhashValid|is_blockhash_valid|assertTransactionWithinBlockheightLimit|waitForBlockHeightExceedence)\s*\(",
-    "send": r"\b(?:send(?:AndConfirm)?(?:Raw|Encoded|Versioned)?Transaction|send_(?:and_confirm_)?transaction(?:_with_config)?|send_and_confirm_transactions_in_parallel)\s*\(",
+    "send": r"\b(?:send(?:AndConfirm)?(?:Raw|Encoded|Versioned)?Transaction|send_(?:and_confirm_)?transaction(?:_with_config)?|send_and_confirm_transaction_with_spinner(?:_and_(?:commitment|config))?|signAndSendTransactions?|send_and_confirm_transactions_in_parallel)\s*\(",
     "retry": r"\b(?:resendTransaction|retrySendTransaction|resend_transactions|retry_transactions)\s*\(",
     "fanout": r"\b(?:unique_leader_tpu_sockets|leader_send_fanout|send_to_leaders|sendTransactionToLeaders|get_leader_sockets)\s*\(",
     "proposers": r"\b(?:send(?:Raw)?TransactionToProposers|send_transaction_to_proposers|broadcastToProposers|broadcast_to_proposers)\s*\(",
@@ -210,6 +210,18 @@ def source_files(root):
             yield rel, path
 
 
+# These send transactions through their own transport or an API, where no known call shows it.
+# A person read each one. They count in the average although the scan finds no signal.
+SENDERS = {
+    "bloXroute-Labs/solana-trader-quic-client-rust",
+    "Bulk-trade/bulk-client",
+    "jup-ag/cli",
+    "paulmillr/micro-sol-signer",
+    "temporalxyz/nozomi-quic-client",
+    "temporalxyz/nozomi-sdk",
+}
+
+
 def analyze(root, repo, sha):
     best = {}
     scopes = set()
@@ -264,6 +276,7 @@ def analyze(root, repo, sha):
         files_scanned=count,
         checks=checks,
         scanner_inputs=[list(scope) for scope in sorted(scopes)],
+        **({} if scopes or repo in SENDERS else {"no_client": True}),
     )
 
 
@@ -359,7 +372,7 @@ def write_report(results, output, now):
         "rubric_version": 1,
         "scanner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "total_repos": len(results),
-        "avg_score": round(sum(r["score"] for r in results) / len(results), 1),
+        "avg_score": average(results),
         "repos": results,
     }
     # Keep the independently verified PR feed when refreshing only the score.
@@ -372,7 +385,8 @@ def write_report(results, output, now):
         )
         verify_snapshot("constellation", json.loads(staged.read_text()))
         staged.replace(output)
-    print(f"Scanned {len(results)} repositories, average {snapshot['avg_score']}/100")
+    counted = sum("no_client" not in r for r in results)
+    print(f"Scanned {len(results)} repositories, average {snapshot['avg_score']}/100 over {counted}")
 
 
 if __name__ == "__main__":
