@@ -769,6 +769,10 @@ fn log() { println!("old 1232-byte cap"); }
             "src/kib.ts": "const MAX_TX_SIZE = 4 * 1024;\nif (raw.length > MAX_TX_SIZE) throw new Error();",
             "src/big.ts": "const MAX_TX_SIZE = 4096n as const;\nconst max = legacy ? OLD : MAX_TX_SIZE;",
             "src/arm.rs": "const MAX_TX_SIZE: usize = 4096;\nfn f() -> usize { match m { V1(_) => MAX_TX_SIZE, _ => old } }",
+            "src/clamp.ts": "const MAX_TX_SIZE = 4096;\nconst room = Math.min(MAX_TX_SIZE, wanted);",
+            "src/anchor.rs": "const MAX_TX_SIZE: usize = 4096;\nfn f(n: usize) { require_gte!(MAX_TX_SIZE, n); }",
+            "src/field.ts": "const config = { maxTransactionSize: 4096 };\nif (raw.length > config.maxTransactionSize) fail();",
+            "src/message.rs": "const MAX_V1_MESSAGE_SIZE: usize = 4096;\nfn f(n: usize) -> bool { n > MAX_V1_MESSAGE_SIZE }",
             "src/txn.c": "#define TXN_MAX_SIZE 4096\nint f(int n) { return n > TXN_MAX_SIZE; }",
         }
         for path, source in capped.items():
@@ -788,6 +792,38 @@ fn log() { println!("old 1232-byte cap"); }
         files["src/limits.ts"] = files["src/limits.ts"].split("\n")[0]
         check = self.score_fixture(files)["checks"]["wire_limit"]
         self.assertEqual((check["points"], [e["file"] for e in check["evidence"]]), (10, ["src/check.ts", "src/limits.ts"]))
+
+    def test_bare_v1_numbers_are_partial(self):
+        capped = {
+            "src/a.ts": "if (tx.length > 4096) throw new Error();",
+            "src/b.ts": "if (serializedTx.byteLength>4_096) throw new Error();",
+            "src/a.rs": "fn f(wire: &[u8]) -> bool { wire.len() > 4096 }",
+            "a.go": "package a\nfunc f(wire []byte) bool { return len(wire) > 4096 }",
+            "src/table.ts": "const V1_LIMITS = { bytes: 4096, signatures: 12 } as const;",
+        }
+        for path, source in capped.items():
+            with self.subTest(source=source):
+                check = self.score_fixture({path: source})["checks"]["wire_limit"]
+                self.assertEqual((check["points"], len(check["evidence"])), (10, 1))
+                raised = {path: source, "src/v2" + Path(path).suffix: source.replace("4096", "8192").replace("4_096", "8_192")}
+                if "LIMITS" not in source:
+                    self.assertEqual(self.score_fixture(raised)["checks"]["wire_limit"]["points"], 20)
+        for source in (
+            "if (raw.length > 4096) return raw.slice(0, 4096);",
+            "if (payload.length > 4096) reject();",
+            "if (txLogs.length > 4096) trim();",
+            "if (tx.length > 4096 * 1024) reject();",
+            "const ACCOUNT_V1 = { bytes: 4096 };",
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["points"], 20)
+
+    def test_renamed_import_of_a_v1_limit_is_partial(self):
+        files = {
+            "src/limits.ts": "export const MAX_TX_SIZE = 4096;",
+            "src/a.ts": "import { MAX_TX_SIZE as LIMIT } from './limits';\nif (n > LIMIT) throw new Error();",
+        }
+        self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], 10)
 
     def test_any_v2_limit_clears_the_v1_limit(self):
         capped = "const V1_TX_MAX_BYTES = 4096;\nif (tx.length > V1_TX_MAX_BYTES) throw new Error();\n"

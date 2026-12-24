@@ -1218,8 +1218,16 @@ _OLD_V1_SIZE = r"4_?096|5_?464|4 ?\* ?1024|0x1000|1 ?<< ?12"
 _V2_SIZE = r"8_?192|10_?924|8 ?\* ?1024|0x2000|1 ?<< ?13"
 _SIZE_CONST = re.compile(
     r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut)\b)([A-Za-z_]\w*)[ \t]*"
-    r"(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=\s*)"
+    r"(?:(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=|:)\s*)"
     rf"\(?(?:({_OLD_V1_SIZE})|({_V2_SIZE}))(?:_?[ui](?:size|\d+)|n|[uU]?[lL]*)\b\)?+(?![ \t]*(?:[*/+.<-]|(?!as\b)\w))"
+)
+# The same numbers without a name: `tx.length > 4096`, or a table such as `V1_LIMITS = { bytes: 4096 }`.
+_INLINE_SIZE = re.compile(
+    rf"(?:\blen\(\s*(?P<go>\w{{1,80}})\s*\)|\b(?P<side>[A-Za-z_][\w.]{{0,80}})(?:\(\))?)\s*[<>]=?\s*(?:({_OLD_V1_SIZE})|({_V2_SIZE}))\b"
+    r"(?![ \t]*[*/+.<-])"
+)
+_V1_TABLE = re.compile(
+    rf"\b\w*V1_(?:\w+_)?LIMITS?\w*\s*(?::\s*\w+\s*)?=\s*\{{[^{{}}]{{0,300}}?\b(?:bytes|size|max_?bytes|max_?size)\s*:\s*(?:{_OLD_V1_SIZE})\b", re.I
 )
 # The V2 maximum from the SDK, or in a table by version.
 _V2_LIMIT = re.compile(rf"\bv2::(?:\{{[^{{}}]*?)?\w*TRANSACTION_SIZE\b|\bv2\s*:\s*(?:{_V2_SIZE})\b")
@@ -1238,7 +1246,11 @@ def names_transaction_size(name):
     return (
         not words & _NOT_A_LIMIT
         and bool(words & {"size", "bytes", "len", "length", "mtu"})
-        and bool(words & {"tx", "txn", "transaction", "packet", "payload", "wire"} or {"base", "64"} <= words)
+        and bool(
+            words & {"tx", "txn", "transaction", "packet", "payload", "wire"}
+            or {"base", "64"} <= words
+            or {"v", "1", "message"} <= words
+        )
     )
 
 
@@ -1247,12 +1259,21 @@ def names_v2_size(name):
     return ("v", "2") in zip(words, words[1:])
 
 
+def inline_sizes(code):
+    """Comparisons of a transaction's size with a bare number, as (offset, whether it is the V2 size)."""
+    for m in _INLINE_SIZE.finditer(code):
+        side = f"len_{m['go']}" if m["go"] else m["side"]
+        if "payload" not in side.lower() and names_transaction_size(side):
+            yield m.start(), bool(m[4])
+
+
 def has_v2_limit(code):
     """A size limit named for V2 transactions, or one of 8,192 bytes for transactions or under a V2 name."""
     return (
         bool(_V2_LIMIT.search(code))
         or any(names_v2_size(name) and names_transaction_size(name) for name in _V2_NAME.findall(code))
-        or any(m[4] and (names_v2_size(m[1] or m[2]) or names_transaction_size(m[1] or m[2])) for m in _SIZE_CONST.finditer(code))
+        or any(is_v2 for _, is_v2 in inline_sizes(code))
+        or any(m[4] and (names_v2_size(m[1] or m[2]) and (m[1] or "=" in m[0]) or names_transaction_size(m[1] or m[2])) for m in _SIZE_CONST.finditer(code))
     )
 
 
@@ -1271,6 +1292,24 @@ def imports_from_elsewhere(name, rel, text, code, defined):
     return False
 
 
+@functools.cache
+def _size_uses(names, base64):
+    # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
+    name = rf"(?:{'|'.join(names)})"
+    word = rf"(?:\w+(?:::\w+)*\()?(?:(\w+)(?:::|\.))*\b{name}\b"
+    # A comparison, a clamp, or a choice of limit by version.
+    return re.compile(
+        rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?(?=\s)"
+        rf"|\?\s*{word}(?=\s*:)|\?\s*[\w.]+\s*:\s*{word}|\bV1\b[^\n]{{0,20}}=>\s*{word}"
+        rf"|\b(?:min|require_\w+!)\s*\([^()\n]{{0,80}}?{word}"
+        + (rf"|[(,]\s*{word}(?=\s*[,)])" if base64 else "")
+    )
+
+
+def size_uses(names, base64):
+    return _size_uses(tuple(sorted(names)), base64)
+
+
 def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
     """Evidence for a transaction limit that stops at 4,096 bytes, in source that has none for V2."""
     texts = {rel: path.read_text(encoding="utf-8", errors="ignore") for rel, path in src_files}
@@ -1285,26 +1324,25 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
         return lno, texts[rel].split("\n")[lno - 1]
 
     limits = {}
+    inline = None
     for rel, text in texts.items():
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
+        bare = [at for at, is_v2 in inline_sizes(code_of(rel)) if not is_v2] + [m.start() for m in _V1_TABLE.finditer(code_of(rel))]
+        for at in bare:
+            lno, line = line_of(rel, at)
+            if not inline and (rel, line.strip()) not in reviewed:
+                inline = make_evidence(full_name, sha, rel, lno, line)
         for m in _SIZE_CONST.finditer(code_of(rel)):
             name = m[1] or m[2]
             if m[4] or not names_transaction_size(name) or (rel, line_of(rel, m.end())[1].strip()) in reviewed:
                 continue
             family = next((i for i, suffixes in enumerate(_SOURCE_FAMILIES) if Path(rel).suffix.lower() in suffixes), None)
             limits.setdefault((name, family), {})[rel] = m
-    if not limits or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel)) for rel, text in texts.items()):
+    if not (limits or inline) or any(re.search(r"v2|8_?192|10_?924|8 ?\* ?1024|0x2000|<< ?13", text, re.I) and has_v2_limit(code_of(rel)) for rel, text in texts.items()):
         return []
     for (name, family), defined in limits.items():
         base64 = any(m[3] in {"5464", "5_464"} for m in defined.values())
-        # A cast may wrap the name. `Wire<NAME>` and `Wire<NAME, u8>` are type arguments.
-        word = rf"(?:\w+(?:::\w+)*\()?(?:(\w+)(?:::|\.))*\b{name}\b"
-        # A comparison, or a choice of limit by version.
-        use = re.compile(
-            rf"\s[<>]=?\s*{word}|(?<=[\w)\]])[<>]=?\s*{word}(?!\s*[,>])|\b{name}\)?\s+[<>]=?\s|\?\s*{word}\s*:|\?\s*[\w.]+\s*:\s*{word}|\bV1\b[^\n]{{0,20}}=>\s*{word}"
-            + (rf"|[(,]\s*{word}\s*[,)]" if base64 else "")
-        )
         # The file that defines the limit explains it best, so read that one first.
         for rel, text in sorted(texts.items(), key=lambda item: item[0] not in defined):
             if name not in text or (rel not in defined and Path(rel).suffix.lower() not in _SOURCE_FAMILIES[family]):
@@ -1315,8 +1353,8 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                 imports_from_elsewhere(name, rel, text, code, defined) or re.search(rf"\b{name}\s*(?::\s*\w+\s*)?=(?!=)", code)
             ):
                 continue
-            for m in use.finditer(code):
-                lno, line = line_of(rel, code.index(name, m.start()))
+            for m in size_uses({name, *re.findall(rf"\b{name}\s+as\s+(?!const\b)(\w+)", code)}, base64).finditer(code):
+                lno, line = line_of(rel, m.end())
                 # "Payload" alone could be the body of any request.
                 if (rel, line.strip()) in reviewed or ("payload" in name.lower() and not re.search(r"tx|transaction", line, re.I)):
                     continue
@@ -1326,7 +1364,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
                     make_evidence(full_name, sha, rel, lno, line),
                     make_evidence(full_name, sha, source, at, definition),
                 ]
-    return []
+    return [inline] if inline else []
 
 
 # Curve checks that a person read and found to test a key that must sign, not the owner of an account.
