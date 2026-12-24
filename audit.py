@@ -428,7 +428,7 @@ REVIEW_NOTES = {
     "solana-program/address-lookup-table": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
     "KeystoneHQ/keystone3-firmware": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
-    "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
+    "rpcpool/yellowstone-jet": "Jet decodes each transaction with solana-transaction 4.3, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
     "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
     "solana-foundation/solana-keychain": "Experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends are opt-in and unaudited. Default backends still sign with Ed25519.",
@@ -492,6 +492,21 @@ REVIEWED_LIMITS = {
     "gmsol-labs/gmx-solana": (
         "Bundles use the 1,232-byte limit unless V1 is turned on, and then they use the V1 maximum.", {
             ("crates/solana-utils/src/bundle_builder.rs", "const TRANSACTION_SIZE_LIMIT: usize = PACKET_DATA_SIZE;"),
+        }),
+    "gemwalletcom/wallet": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("core/crates/gem_solana/src/types/mod.rs", "pub const MAX_TRANSACTION_SIZE: usize = 1232;"),
+        }),
+    "LedgerHQ/device-sdk-ts": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts", "const PACKET_DATA_SIZE = 1232;"),
+            ("packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts", "if (transactionSize > PACKET_DATA_SIZE) {"),
+        }),
+    "rpcpool/yellowstone-jet": (
+        "The checks use a PACKET_DATA_SIZE that the project sets to 4,096 bytes.", {
+            ("apps/jet/src/solana.rs", "if wire_output.len() > PACKET_DATA_SIZE {"),
+            ("apps/jet/src/transaction_handler.rs", "if wire_transaction.len() > PACKET_DATA_SIZE {"),
+            ("crates/tpu-client/src/core.rs", "if tx.wire.len() > PACKET_DATA_SIZE && !self.config.unsafe_allow_arbitrary_txn_size {"),
         }),
     "OneKeyHQ/app-monorepo": ("Two of the 1,232-byte limits apply to off-chain messages.", {
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "maxLength = 1232;"),
@@ -886,10 +901,13 @@ def audit_literal_is_code(line, start, masked):
     )
 
 
-def has_legacy_sdk_call(code_lines, i):
+def has_legacy_sdk_call(code_lines, i, line=""):
     for call in _V1_CALL.finditer(code_lines[i]):
         if call[0].startswith("PublicKey"):
             return True
+        # Masking blanks a quoted argument. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
+        if re.match(r"\.\s*toBuffer\s*\(\s*['\"`]", line[call.start():]):
+            continue
         # Inspect the receiver of this call only. The same expression can
         # serialize a big number or an image as well as a public key.
         prefix = "\n".join([*code_lines[max(0, i - 6):i], code_lines[i][:call.start()]])
@@ -967,6 +985,7 @@ _RUST_TEST_BLOCK = re.compile(
 # ML-DSA code that signs something other than transactions. We read each file at the commit named here.
 OTHER_ML_DSA = {
     "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
+    "crossmint/crossmint-sdk": ("packages/wallets/src/",),  # ML-DSA-87 and ML-DSA-65 keys of device signers, 849a2151
 }
 # The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
 _VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface(?:-\d[^/]*)?/")
@@ -2175,7 +2194,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 if len(cb_direct) < 5:
                     cb_direct.append(make_evidence(full_name, sha, rel, lno, line))
 
-            if is_js and len(v1_breaking_calls) < 5 and has_legacy_sdk_call(code_lines, i):
+            if is_js and len(v1_breaking_calls) < 5 and has_legacy_sdk_call(code_lines, i, line):
                 v1_breaking_calls.append(make_evidence(full_name, sha, rel, lno, line))
 
     if fixed_signature:

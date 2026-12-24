@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:16:38Z",
+  "generated_at": "2026-12-24T22:21:54Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -26,18 +26,18 @@
       "non_pass_pct": 10.2
     },
     "wire_limit": {
-      "fail_count": 33,
-      "partial_count": 27,
+      "fail_count": 31,
+      "partial_count": 29,
       "pass_count": 186,
-      "fail_pct": 13.4,
+      "fail_pct": 12.6,
       "non_pass_pct": 24.4
     },
     "crypto_assumptions": {
       "fail_count": 37,
-      "partial_count": 36,
-      "pass_count": 173,
+      "partial_count": 37,
+      "pass_count": 172,
       "fail_pct": 15.0,
-      "non_pass_pct": 29.7
+      "non_pass_pct": 30.1
     },
     "txv2_config": {
       "fail_count": 45,
@@ -48,10 +48,10 @@
     },
     "sdk_readiness": {
       "fail_count": 32,
-      "partial_count": 145,
-      "pass_count": 69,
+      "partial_count": 146,
+      "pass_count": 68,
       "fail_pct": 13.0,
-      "non_pass_pct": 72.0
+      "non_pass_pct": 72.4
     }
   },
   "repos": [
@@ -794,7 +794,7 @@
       "repo": "solana-foundation/solana-keychain",
       "url": "https://github.com/solana-foundation/solana-keychain",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 79,
+      "stars": 80,
       "language": "Rust",
       "default_branch": "main",
       "head_sha": "554715b9010eb3bf815b42acba2d11ef3e01da21",
@@ -2583,7 +2583,7 @@
       "repo": "subsquid/squid-sdk",
       "url": "https://github.com/subsquid/squid-sdk",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 1347,
+      "stars": 1346,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf",
@@ -6965,22 +6965,22 @@
           "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
           "evidence": [
             {
-              "file": "packages/validator-bonds-cli-core/src/commands/show.ts",
-              "line": 658,
-              "url": "https://github.com/marinade-finance/validator-bonds/blob/27b039720c59f333b401af767043339314db746f/packages/validator-bonds-cli-core/src/commands/show.ts#L658",
-              "snippet": "if (disc.equals(eventIxTag.toBuffer('le'))) {"
-            },
-            {
-              "file": "packages/validator-bonds-sdk/src/cpiEvent.ts",
-              "line": 17,
-              "url": "https://github.com/marinade-finance/validator-bonds/blob/27b039720c59f333b401af767043339314db746f/packages/validator-bonds-sdk/src/cpiEvent.ts#L17",
-              "snippet": "return buffer.subarray(0, 8).equals(EVENT_IX_TAG.toBuffer('le'))"
-            },
-            {
               "file": "packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts",
               "line": 41,
               "url": "https://github.com/marinade-finance/validator-bonds/blob/27b039720c59f333b401af767043339314db746f/packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts#L41",
               "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts",
+              "line": 57,
+              "url": "https://github.com/marinade-finance/validator-bonds/blob/27b039720c59f333b401af767043339314db746f/packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts#L57",
+              "snippet": "hasher.update(stakeAuthority.toBuffer())"
+            },
+            {
+              "file": "packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts",
+              "line": 58,
+              "url": "https://github.com/marinade-finance/validator-bonds/blob/27b039720c59f333b401af767043339314db746f/packages/validator-bonds-sdk/src/instructions/v1/settlementClaimV1.ts#L58",
+              "snippet": "hasher.update(withdrawAuthority.toBuffer())"
             }
           ]
         }
@@ -13094,7 +13094,7 @@
       "repo": "anza-xyz/agave",
       "url": "https://github.com/anza-xyz/agave",
       "category": "Validators & Runtime",
-      "stars": 2026,
+      "stars": 2025,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
@@ -15167,6 +15167,109 @@
       "pushed_at": "2026-12-24",
       "files_scanned": 125,
       "runtime_status": "FAILED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
+      "score": 40,
+      "max_score": 100,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. SIMD-0742 raises the V1 and V2 maximum to 8,192.",
+          "fix": "Allow 8,192 bytes for V1 and V2 where SIMD-0742 is active, as on Edgenet.",
+          "evidence": [
+            {
+              "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
+              "line": 18,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L18",
+              "snippet": "if bytes.len() > MAX_V1_TRANSACTION_SIZE {"
+            },
+            {
+              "file": "core/crates/gem_solana/src/types/mod.rs",
+              "line": 26,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/mod.rs#L26",
+              "snippet": "pub(crate) const MAX_V1_TRANSACTION_SIZE: usize = 4096;"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
+              "line": 163,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
+              "snippet": "if mask & !V1_CONFIG_MASK != 0 || TransactionConfig::has_invalid_priority_fee(mask) {"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "core/crates/gem_solana/Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/Cargo.toml#L1",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": true,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": true,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "scanned_paths": [
+        "core/crates/gem_solana",
+        "core/crates/swapper/src/solana_dex",
+        "core/crates/payment/src/solana_pay"
+      ],
+      "source_check": {
+        "files": 125,
+        "manifests": 1,
+        "sha256": "7eee5992db69c68dc70befa5edc758a1e3cd6c3e6fb2acd49e8117c20a7af598"
+      },
       "runtime_evidence": {
         "package": "gem_solana",
         "versions": [
@@ -15214,103 +15317,6 @@
         "passed": 0,
         "unreadable": 4,
         "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "score": 40,
-      "max_score": 100,
-      "grade": "LIMITED",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "core/crates/gem_solana/src/types/mod.rs",
-              "line": 25,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/mod.rs#L25",
-              "snippet": "pub const MAX_TRANSACTION_SIZE: usize = 1232;"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Found transaction header configuration code for a config mask, priority fee or compute limit.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
-              "line": 163,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
-              "snippet": "if mask & !V1_CONFIG_MASK != 0 || TransactionConfig::has_invalid_priority_fee(mask) {"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "core/crates/gem_solana/Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/Cargo.toml#L1",
-              "snippet": "[package]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": true,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": true,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "scanned_paths": [
-        "core/crates/gem_solana",
-        "core/crates/swapper/src/solana_dex",
-        "core/crates/payment/src/solana_pay"
-      ],
-      "source_check": {
-        "files": 125,
-        "manifests": 1,
-        "sha256": "7eee5992db69c68dc70befa5edc758a1e3cd6c3e6fb2acd49e8117c20a7af598"
       }
     },
     {
@@ -15965,7 +15971,7 @@
       "repo": "anza-xyz/solana-sdk",
       "url": "https://github.com/anza-xyz/solana-sdk",
       "category": "Core SDKs & Frameworks",
-      "stars": 270,
+      "stars": 269,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "05d5c16dd241989e4b4b273e4658a971da23b680",
@@ -18855,26 +18861,20 @@
         "wire_limit": {
           "status": "PARTIAL",
           "points": 10,
-          "summary": "Found a size limit for newer transactions next to a 1,232-byte limit. Check that each applies only to its own version.",
-          "fix": "Route ML-DSA-44 transactions through the 8,192-byte TxV2 path and keep 1,232 B scoped strictly to legacy/v0.",
+          "summary": "A transaction size limit stops at 4,096 bytes. SIMD-0742 raises the V1 and V2 maximum to 8,192.",
+          "fix": "Allow 8,192 bytes for V1 and V2 where SIMD-0742 is active, as on Edgenet.",
           "evidence": [
             {
               "file": "apps/jet/src/solana.rs",
-              "line": 70,
-              "url": "https://github.com/rpcpool/yellowstone-jet/blob/4773928cda91885ffd4179b8276f96c25ffdd1f8/apps/jet/src/solana.rs#L70",
-              "snippet": "if wire_output.len() > PACKET_DATA_SIZE {"
+              "line": 51,
+              "url": "https://github.com/rpcpool/yellowstone-jet/blob/4773928cda91885ffd4179b8276f96c25ffdd1f8/apps/jet/src/solana.rs#L51",
+              "snippet": "if encoded.len() > MAX_BASE64_SIZE {"
             },
             {
-              "file": "apps/jet/src/transaction_handler.rs",
-              "line": 121,
-              "url": "https://github.com/rpcpool/yellowstone-jet/blob/4773928cda91885ffd4179b8276f96c25ffdd1f8/apps/jet/src/transaction_handler.rs#L121",
-              "snippet": "if wire_transaction.len() > PACKET_DATA_SIZE {"
-            },
-            {
-              "file": "apps/jet/src/transaction_handler.rs",
-              "line": 154,
-              "url": "https://github.com/rpcpool/yellowstone-jet/blob/4773928cda91885ffd4179b8276f96c25ffdd1f8/apps/jet/src/transaction_handler.rs#L154",
-              "snippet": "if wire_transaction.len() > PACKET_DATA_SIZE {"
+              "file": "apps/jet/src/solana.rs",
+              "line": 21,
+              "url": "https://github.com/rpcpool/yellowstone-jet/blob/4773928cda91885ffd4179b8276f96c25ffdd1f8/apps/jet/src/solana.rs#L21",
+              "snippet": "const MAX_BASE64_SIZE: usize = 5464;"
             }
           ]
         },
@@ -18945,7 +18945,7 @@
         "unsafeAta": false,
         "safeAta": false,
         "sizeSupport": true,
-        "hardCap": true,
+        "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
         "newerCap": true,
@@ -18967,7 +18967,7 @@
         "manifests": 4,
         "sha256": "4d92091afcc3451b79c0c2cd8b9904503180de7e3cb3db776f6f8e9898c53067"
       },
-      "review_note": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
+      "review_note": "Jet decodes each transaction with solana-transaction 4.3, which has no V2 format.",
       "runtime_evidence": {
         "package": "yellowstone-jet",
         "versions": [
@@ -20424,8 +20424,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 689,
       "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -20446,16 +20446,22 @@
           "evidence": []
         },
         "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
-          "fix": "",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
           "evidence": [
             {
-              "file": "packages/wallets/src/testing/device-signer-sandbox.ts",
-              "line": 7,
-              "url": "https://github.com/Crossmint/crossmint-sdk/blob/849a215ab0f50ab4d59d35eba9c4e91a67046212/packages/wallets/src/testing/device-signer-sandbox.ts#L7",
-              "snippet": "const ML_DSA_87_PUBLIC_KEY_BYTES = 2592;"
+              "file": "packages/common/base/src/apiKey/validateAPIKey.ts",
+              "line": 1,
+              "url": "https://github.com/Crossmint/crossmint-sdk/blob/849a215ab0f50ab4d59d35eba9c4e91a67046212/packages/common/base/src/apiKey/validateAPIKey.ts#L1",
+              "snippet": "import * as ed25519 from \"@noble/ed25519\";"
+            },
+            {
+              "file": "packages/wallets/src/utils/ed25519.ts",
+              "line": 1,
+              "url": "https://github.com/Crossmint/crossmint-sdk/blob/849a215ab0f50ab4d59d35eba9c4e91a67046212/packages/wallets/src/utils/ed25519.ts#L1",
+              "snippet": "import { ed25519 } from \"@noble/curves/ed25519\";"
             }
           ]
         },
@@ -20467,11 +20473,18 @@
           "evidence": []
         },
         "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
+          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": [
+            {
+              "file": "apps/wallets/quickstart-devkit/package.json",
+              "line": 21,
+              "url": "https://github.com/Crossmint/crossmint-sdk/blob/849a215ab0f50ab4d59d35eba9c4e91a67046212/apps/wallets/quickstart-devkit/package.json#L21",
+              "snippet": "\"@solana/web3.js\": \"1.98.1\","
+            }
+          ]
         }
       },
       "scanner_inputs": {
@@ -20484,7 +20497,7 @@
         "v1Only": false,
         "partialSelector": false,
         "newerCap": false,
-        "pqSource": true,
+        "pqSource": false,
         "pqDependency": false,
         "legacyCrypto": true,
         "fixedSignature": false,
@@ -20525,8 +20538,8 @@
       "pushed_at": "2026-12-23",
       "files_scanned": 254,
       "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -20553,16 +20566,22 @@
           ]
         },
         "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "A transaction size limit stops at 4,096 bytes. SIMD-0742 raises the V1 and V2 maximum to 8,192.",
+          "fix": "Allow 8,192 bytes for V1 and V2 where SIMD-0742 is active, as on Edgenet.",
           "evidence": [
             {
-              "file": "packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts",
-              "line": 122,
-              "url": "https://github.com/LedgerHQ/device-sdk-ts/blob/075877e4cad6851417503d533c7643359ecd03cb/packages/tools/solana-tools/src/internal/services/TransactionCrafterService.ts#L122",
-              "snippet": "if (transactionSize > PACKET_DATA_SIZE) {"
+              "file": "packages/signer/signer-solana/src/internal/app-binder/services/utils/v1Message.ts",
+              "line": 212,
+              "url": "https://github.com/LedgerHQ/device-sdk-ts/blob/075877e4cad6851417503d533c7643359ecd03cb/packages/signer/signer-solana/src/internal/app-binder/services/utils/v1Message.ts#L212",
+              "snippet": "if (transactionSize > MAX_TRANSACTION_SIZE) {"
+            },
+            {
+              "file": "packages/signer/signer-solana/src/internal/app-binder/services/utils/v1Message.ts",
+              "line": 38,
+              "url": "https://github.com/LedgerHQ/device-sdk-ts/blob/075877e4cad6851417503d533c7643359ecd03cb/packages/signer/signer-solana/src/internal/app-binder/services/utils/v1Message.ts#L38",
+              "snippet": "const MAX_TRANSACTION_SIZE = 4096;"
             }
           ]
         },
@@ -20613,7 +20632,7 @@
         "unsafeAta": true,
         "safeAta": true,
         "sizeSupport": false,
-        "hardCap": true,
+        "hardCap": false,
         "v1Only": false,
         "partialSelector": false,
         "newerCap": true,
@@ -24476,50 +24495,6 @@
       "pushed_at": "2026-12-16",
       "files_scanned": 463,
       "runtime_status": "FAILED",
-      "runtime_evidence": {
-        "package": "solana-go",
-        "versions": [
-          "2.4.0"
-        ],
-        "version": "2.4.0",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "solana-go",
-        "versions": [
-          "2.4.0"
-        ],
-        "version": "2.4.0",
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
       "source_score": 50,
       "source_points": 35,
       "runtime_points": 0,
@@ -24629,29 +24604,13 @@
         "files": 463,
         "manifests": 2,
         "sha256": "351d0b2b25def55a5816c4c07bea341ef87e586dc4e8662c90ec80c7cb076650"
-      }
-    },
-    {
-      "name": "Keystone Solana App",
-      "repo": "KeystoneHQ/keystone3-firmware",
-      "url": "https://github.com/KeystoneHQ/keystone3-firmware",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 233,
-      "language": "C",
-      "default_branch": "master",
-      "head_sha": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
-      "short_sha": "fb78f3f6",
-      "pushed_at": "2026-12-24",
-      "files_scanned": 56,
-      "runtime_status": "FAILED",
+      },
       "runtime_evidence": {
-        "package": "Keystone Solana app",
+        "package": "solana-go",
         "versions": [
-          "fb78f3f6"
+          "2.4.0"
         ],
-        "version": "fb78f3f6",
-        "entry": "message::Message::read_exact",
-        "source_built": true,
+        "version": "2.4.0",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
@@ -24680,18 +24639,30 @@
         ]
       },
       "v2_failure": {
-        "package": "Keystone Solana app",
+        "package": "solana-go",
         "versions": [
-          "fb78f3f6"
+          "2.4.0"
         ],
-        "version": "fb78f3f6",
-        "entry": "message::Message::read_exact",
-        "source_built": true,
+        "version": "2.4.0",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
         "tested_at": "2026-12-24T20:16+00:00"
-      },
+      }
+    },
+    {
+      "name": "Keystone Solana App",
+      "repo": "KeystoneHQ/keystone3-firmware",
+      "url": "https://github.com/KeystoneHQ/keystone3-firmware",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 233,
+      "language": "C",
+      "default_branch": "master",
+      "head_sha": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
+      "short_sha": "fb78f3f6",
+      "pushed_at": "2026-12-24",
+      "files_scanned": 56,
+      "runtime_status": "FAILED",
       "source_score": 50,
       "source_points": 35,
       "runtime_points": 0,
@@ -24791,7 +24762,6 @@
         "legacySdk": false,
         "jsManifest": false
       },
-      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
       "scanned_paths": [
         "rust/apps/solana"
       ],
@@ -24799,6 +24769,55 @@
         "files": 56,
         "manifests": 1,
         "sha256": "f680d4efa11922140e6fd64b6bfe963585125b4e90a17b93185fe31408163e8d"
+      },
+      "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
+      "runtime_evidence": {
+        "package": "Keystone Solana app",
+        "versions": [
+          "fb78f3f6"
+        ],
+        "version": "fb78f3f6",
+        "entry": "message::Message::read_exact",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "Keystone Solana app",
+        "versions": [
+          "fb78f3f6"
+        ],
+        "version": "fb78f3f6",
+        "entry": "message::Message::read_exact",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00"
       }
     },
     {
