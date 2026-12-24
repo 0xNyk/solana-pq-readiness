@@ -145,6 +145,13 @@ for (const mapConfig of maps) {
     const last = repos[repos.length - 1];
 
     await expect(slider).toHaveAttribute("aria-valuemin", "1");
+    // The first project stays selected when the layer changes before any click.
+    await map.getByRole("combobox").selectOption(mapConfig.checks[4].key);
+    await expect(map.locator("[data-selected]")).toHaveAttribute(
+      "data-repo",
+      mapConfig.snapshot.repos[0].repo,
+    );
+    await map.getByRole("combobox").selectOption("overall");
     await expect(slider).toHaveAttribute("aria-valuemax", String(repos.length));
     await slider.press("End");
     await expect(slider).toHaveAttribute("aria-valuenow", String(repos.length));

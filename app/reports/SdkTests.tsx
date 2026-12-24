@@ -138,7 +138,11 @@ function Table({ label, rows }: { label: string; rows: typeof all }) {
                 </small>
               </td>
               {s.cells.map((tests, i) => (
-                <td key={formats[i].key} style={{ whiteSpace: "normal" }}>
+                <td
+                  key={formats[i].key}
+                  className="test-result"
+                  style={{ whiteSpace: "normal" }}
+                >
                   <Cell tests={tests} />
                 </td>
               ))}

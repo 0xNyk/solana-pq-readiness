@@ -29,7 +29,7 @@ const labels: Record<string, string> = {
 
 export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
-  const [repo, setRepo] = useState("");
+  const [repo, setRepo] = useState(all[0]?.repo ?? "");
   if (!all.length) return null;
   const { kind } = all[0];
   const isCon = kind === "constellation";

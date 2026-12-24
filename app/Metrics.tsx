@@ -29,8 +29,10 @@ const metrics = [
       " moderate · " +
       (g.LIMITED + g.MINIMAL) +
       " limited or minimal · " +
-      g.SOURCE +
-      " source checks only",
+      strong +
+      " source strong · " +
+      (g.SOURCE - strong) +
+      " source partial",
     bars: {
       mint: (g.BROAD / total) * 100,
       gold: (g.MODERATE / total) * 100,

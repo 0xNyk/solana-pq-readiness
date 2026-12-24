@@ -649,6 +649,8 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.ts", "const { a: { b }, ComputeBudgetProgram: CB } = web3;\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const { web3: { ComputeBudgetProgram: CB }, b } = sdk;\nCB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "function f({ ComputeBudgetProgram: CB }: Web3, n: number): void {\n  CB.setComputeUnitLimit(x); }", 2),
+            ("src/a.ts", "function f({ ComputeBudgetProgram: CB }: Web3): { a: B } {\n  CB.setComputeUnitLimit(x); }", 2),
+            ("src/a.ts", "const f = ({ ComputeBudgetProgram: CB }): { a: B }[] =>\n  CB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "const f = ({ ComputeBudgetProgram: CB }) =>\n  CB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "for (const { ComputeBudgetProgram: CB } of all)\n  CB.setComputeUnitLimit(x);", 2),
             ("src/a.ts", "tx.add((web3.ComputeBudgetProgram).setComputeUnitLimit(x));", 1),

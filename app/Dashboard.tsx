@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
+import { flushSync } from "react-dom";
 import {
   csv,
   runtimeLabels,
@@ -33,6 +34,9 @@ function download(rows: Summary[], kind: IndexKind) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
+/** Phones start with this many rows. Wider screens show them all. */
+const shortList = 20;
+
 export default function Dashboard({
   rows,
   kind = "pq",
@@ -53,6 +57,8 @@ export default function Dashboard({
   const [signal, setSignal] = useState("");
   const [coverage, setCoverage] = useState("");
   const [sort, setSort] = useState(initialSort);
+  const [full, setFull] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
   const columns = isCon ? constellationChecks : pqChecks;
   const signalIndex = columns.findIndex((c) => c.key === signal);
   const query = search.trim().toLowerCase();
@@ -77,6 +83,13 @@ export default function Dashboard({
         (sort === "high" ? b.score - a.score : a.score - b.score) || byName
       );
     });
+  const short = !full && visible.length > shortList;
+  function showAll() {
+    flushSync(() => setFull(true));
+    list.current?.children[shortList]
+      ?.querySelector<HTMLElement>("button")
+      ?.focus({ preventScroll: true });
+  }
   return (
     <main id="content" tabIndex={-1}>
       {intro}
@@ -181,9 +194,7 @@ export default function Dashboard({
               setCoverage("");
             }}
           >
-            <option value="">
-              {isCon ? "All checks" : "All source checks"}
-            </option>
+            <option value="">All checks</option>
             {columns.map((c) => (
               <option key={c.key} value={c.key}>
                 {c.column}
@@ -229,6 +240,12 @@ export default function Dashboard({
               {s}
             </div>
           ))}
+          {!isCon && (
+            <div className="flex">
+              <span aria-hidden="true">–</span>
+              Doesn’t apply
+            </div>
+          )}
         </div>
         {visible.map((row) =>
           row.source_note ? (
@@ -275,7 +292,12 @@ export default function Dashboard({
             <span className="head-score">Score</span>
             <span aria-hidden="true" />
           </div>
-          <div id="rows" role={visible.length ? "list" : undefined}>
+          <div
+            id="rows"
+            ref={list}
+            data-short={short || undefined}
+            role={visible.length ? "list" : undefined}
+          >
             {visible.length ? (
               visible.map((row) => <RepositoryRow key={row.repo} row={row} />)
             ) : (
@@ -285,6 +307,11 @@ export default function Dashboard({
               </div>
             )}
           </div>
+          {short && (
+            <button type="button" className="show-all" onClick={showAll}>
+              Show all {visible.length} repositories
+            </button>
+          )}
         </div>
       </section>
       {children}

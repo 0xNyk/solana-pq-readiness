@@ -177,7 +177,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
                   {row.support![key] === "NOT_APPLICABLE" ? (
                     <span title={answers.NOT_APPLICABLE}>
                       <span aria-hidden="true">–</span>
-                      <span className="assistive">
+                      <span className="assistive not-applicable">
                         {answers.NOT_APPLICABLE}
                       </span>
                     </span>

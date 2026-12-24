@@ -37,7 +37,7 @@ export default function Community() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Submit via PR or Issue -&gt;
+            Submit via PR or issue →
           </a>
         </div>
 

@@ -24,8 +24,8 @@ html {
   --mint: #34d399;
   --gold: #f2cc4d;
   --orange: #f08a3c;
-  --red: #e84560;
-  /* Source checks only: nothing was run, so never green. */
+  --red: #ea4c6b;
+  /* PQ grades from source checks only. Green there needs a passed V2 test. */
   --blue: #6cb6ff;
   --indigo: #5a78e8;
   /* No data. */

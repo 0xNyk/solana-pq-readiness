@@ -165,7 +165,7 @@ article {
   border-right: 1px solid var(--line);
 }
 
-article:last-child {
+:where(#kpi-strip) article:last-child {
   border: 0;
 }
 
@@ -583,7 +583,7 @@ option {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 2px 7px;
+  padding: 4px 8px;
 }
 
 .details-meta .meta-actions {
@@ -873,13 +873,13 @@ dialog small a:hover {
     grid-template-columns: repeat(6, 1fr);
     row-gap: 25px;
   }
-  article {
+  :where(#kpi-strip) article {
     grid-column: span 2;
   }
-  article:nth-child(-n + 2) {
+  :where(#kpi-strip) article:nth-child(-n + 2) {
     grid-column: span 3;
   }
-  article:nth-child(2) {
+  :where(#kpi-strip) article:nth-child(2) {
     border: 0;
   }
   .grid {
@@ -1273,17 +1273,17 @@ input.sim-num:focus {
 
 .sim-status-pill.is-gold {
   color: var(--gold);
-  background: rgba(217, 160, 91, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .sim-status-pill.is-orange {
   color: var(--orange);
-  background: rgba(221, 133, 99, 0.12);
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
 }
 
 .sim-status-pill.is-red {
   color: var(--red);
-  background: rgba(224, 108, 117, 0.12);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
 }
 
 .sim-gauge-wrap {
@@ -1364,8 +1364,8 @@ input.sim-num:focus {
 }
 
 .sim-th.is-exceeded {
-  border-color: rgba(224, 108, 117, 0.35);
-  background: rgba(224, 108, 117, 0.06);
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+  background: color-mix(in srgb, var(--red) 6%, transparent);
 }
 
 .sim-th.is-exceeded b {
@@ -1373,8 +1373,8 @@ input.sim-num:focus {
 }
 
 .sim-th.is-warn {
-  border-color: rgba(217, 160, 91, 0.38);
-  background: rgba(217, 160, 91, 0.06);
+  border-color: color-mix(in srgb, var(--gold) 38%, transparent);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
 }
 
 .sim-th.is-warn b {
@@ -2010,8 +2010,8 @@ input.sim-num:focus {
 }
 .replay-table .tag-red {
   color: var(--red);
-  background: rgba(224, 108, 117, 0.1);
-  border: 1px solid rgba(224, 108, 117, 0.28);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 28%, transparent);
   border-radius: 6px;
   padding: 2px 7px;
 }
@@ -2136,8 +2136,8 @@ input.sim-num:focus {
   min-height: 24px;
   padding: 0 9px;
   border-radius: 999px;
-  border: 1px solid rgba(217, 160, 91, 0.42);
-  background: rgba(217, 160, 91, 0.1);
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
   color: var(--gold);
   font: 700 12px var(--mono-font);
   letter-spacing: 0.06em;
@@ -2229,8 +2229,8 @@ input.sim-num:focus {
 
 .cp-badge-unscored {
   color: var(--gold);
-  border: 1px solid rgba(217, 160, 91, 0.35);
-  background: rgba(217, 160, 91, 0.08);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
 }
 
 .cp-badge-meta {
@@ -2291,9 +2291,9 @@ input.sim-num:focus {
 .cp-boundary {
   padding: 11px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(217, 160, 91, 0.22);
+  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
   border-left: 3px solid var(--gold);
-  background: rgba(217, 160, 91, 0.04);
+  background: color-mix(in srgb, var(--gold) 4%, transparent);
 }
 
 .cp-boundary-label {
@@ -2518,8 +2518,8 @@ input.sim-num:focus {
 
 .tag-gold {
   color: var(--gold);
-  background: rgba(217, 160, 91, 0.1);
-  border: 1px solid rgba(217, 160, 91, 0.34);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
 }
 
 .tx-muted {
@@ -2595,8 +2595,8 @@ input.sim-num:focus {
 
 .bench-badge.is-gold {
   color: var(--gold);
-  background: rgba(217, 160, 91, 0.12);
-  border: 1px solid rgba(217, 160, 91, 0.36);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
 }
 
 .bench-badge.is-mint {
@@ -2636,8 +2636,8 @@ input.sim-num:focus {
   letter-spacing: 0.03em;
   white-space: nowrap;
   color: var(--red);
-  background: rgba(224, 108, 117, 0.12);
-  border: 1px solid rgba(224, 108, 117, 0.36);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 36%, transparent);
 }
 
 .replay-kpi-val.is-red {
@@ -3089,8 +3089,8 @@ input.sim-num {
 }
 
 .ratum-status-pill.is-warn {
-  border-color: rgba(221, 133, 99, 0.38);
-  background: rgba(221, 133, 99, 0.08);
+  border-color: color-mix(in srgb, var(--orange) 38%, transparent);
+  background: color-mix(in srgb, var(--orange) 8%, transparent);
   color: var(--orange);
 }
 
@@ -3883,7 +3883,7 @@ dialog li a {
 }
 @media (max-width: 900px) {
   .table[data-index="pq"] .grid {
-    grid-template-columns: minmax(0, 1fr) 130px 18px;
+    grid-template-columns: minmax(0, 1fr) 146px 18px;
   }
   .answers {
     display: flex;
@@ -3893,9 +3893,23 @@ dialog li a {
     order: 1;
     padding-top: 4px;
   }
-  /* "No transaction reader" already says it. */
+  /* "No transaction reader" already says it on screen. Screen readers still get the answers. */
   .answers:not(:has(.answer:not([data-answer="NOT_APPLICABLE"]))) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* No legend here explains the dash, so use words. */
+  .answer [aria-hidden="true"] {
     display: none;
+  }
+  .answer .not-applicable {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
   }
   .answer-name {
     position: static;
@@ -3909,5 +3923,65 @@ dialog li a {
 @media (max-width: 650px) {
   .table[data-index="pq"] .grid {
     grid-template-columns: minmax(0, 1fr) 84px 14px;
+  }
+  .identity .runtime-state {
+    font-family: var(--ui-font);
+  }
+}
+
+.show-all {
+  display: none;
+}
+@media (max-width: 900px) {
+  #rows[data-short] > :nth-child(n + 21) {
+    display: none;
+  }
+  .show-all {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+}
+:where(.replay-table) a {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .long-report .replay-table th,
+  .long-report .replay-table td {
+    padding-inline: 8px;
+  }
+  .replay-table tbody td:first-child {
+    font-family: var(--ui-font);
+  }
+  /* Keep the row name in view while the other columns scroll. */
+  .replay-table-wrap[role="group"]
+    .replay-table
+    tr
+    > :first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 100px;
+    max-width: 40vw;
+    white-space: normal;
+    overflow-wrap: break-word;
+    background: var(--panel);
+    box-shadow: 1px 0 var(--line);
+  }
+  .replay-table-wrap[role="group"] .replay-table thead tr > :first-child {
+    z-index: 2;
+    background: var(--raised);
+  }
+  .replay-table .test-result {
+    min-width: 200px;
+  }
+}
+@media (max-width: 720px) {
+  .replay-section .receipt-links {
+    justify-content: flex-start;
   }
 }

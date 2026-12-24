@@ -4,9 +4,11 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 ## Clearer grades and colors on December 24
 
-No score changed. The site used to show all 54 projects scored on source checks alone in the same grey, from 21/70 to 70/70. They now show as “Source strong” with at least 56 points, which is 80% of their maximum, and no failed check. The others show as “Source partial”. The feed keeps the grade `SOURCE`. Both use blue, because green means that we ran the code.
+No score changed. The site used to show all 54 projects scored on source checks alone in the same grey, from 21/70 to 70/70. They now show as “Source strong” with at least 56 points, which is 80% of their maximum, and no failed check. The others show as “Source partial”. The feed keeps the grade `SOURCE`. Both grades are blue. In the PQ index, a green grade means that the code passed our V2 test.
 
 Minimal is now red. Grey only marks missing data. The old orange and red were too close to tell apart, so gold, orange and red have new values. The readiness map groups its strips by color.
+
+On phones, the repository list opens with 20 rows and a button for the rest. Wide tables keep the first column in view while you scroll sideways.
 
 ## ML-DSA that does not sign transactions on December 24
 
