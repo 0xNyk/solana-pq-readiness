@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:49:25Z",
+  "generated_at": "2026-12-24T11:18:09Z",
   "audit_date": "Dec 24, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
@@ -19,11 +19,11 @@
   },
   "check_stats": {
     "off_curve": {
-      "fail_count": 5,
-      "partial_count": 22,
-      "pass_count": 219,
-      "fail_pct": 2.0,
-      "non_pass_pct": 11.0
+      "fail_count": 4,
+      "partial_count": 21,
+      "pass_count": 221,
+      "fail_pct": 1.6,
+      "non_pass_pct": 10.2
     },
     "wire_limit": {
       "fail_count": 33,
@@ -13124,26 +13124,19 @@
       "pushed_at": "2026-12-08",
       "files_scanned": 219,
       "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
+      "source_score": 80,
+      "source_points": 56,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls getAssociatedTokenAddress without allowOwnerOffCurve = true (or rejects off-curve pubkeys).",
-          "fix": "Check whether the owner can be a PDA. Allow off-curve derivation for supported owners and retain signer validation.",
-          "evidence": [
-            {
-              "file": "clients/js/src/solana.ts",
-              "line": 363,
-              "url": "https://github.com/wormhole-foundation/wormhole/blob/6c77a63b2cbc16b645f5a4398df3299392755b1f/clients/js/src/solana.ts#L363",
-              "snippet": "await getAssociatedTokenAddress("
-            }
-          ]
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
         },
         "wire_limit": {
           "status": "PASS",
@@ -13196,7 +13189,7 @@
       "scanner_inputs": {
         "validator": false,
         "reject": false,
-        "unsafeAta": true,
+        "unsafeAta": false,
         "safeAta": false,
         "sizeSupport": false,
         "hardCap": false,
@@ -23819,36 +23812,24 @@
       "pushed_at": "2026-12-01",
       "files_scanned": 100,
       "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
       "grade": "LIMITED",
       "checks": {
         "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 3+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
           "evidence": [
             {
-              "file": "sdk/sdk-legacy/src/utils/client.ts",
-              "line": 3084,
-              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/sdk/sdk-legacy/src/utils/client.ts#L3084",
-              "snippet": "const destOf = (t: V1VaultToken) => getAssociatedTokenAddress(t.mint, v2Vault, t.tokenProgram);"
-            },
-            {
-              "file": "sdk/sdk-legacy/src/utils/client.ts",
-              "line": 3145,
-              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/sdk/sdk-legacy/src/utils/client.ts#L3145",
-              "snippet": "const destAta = getAssociatedTokenAddress(t.mint, v2Vault, t.tokenProgram);"
-            },
-            {
-              "file": "sdk/sdk-legacy/src/utils/ownership.ts",
-              "line": 789,
-              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/sdk/sdk-legacy/src/utils/ownership.ts#L789",
-              "snippet": "address: getAssociatedTokenAddress(mint, vault, TOKEN_PROGRAM_ID),"
+              "file": "sdk/sdk-kit/src/client.ts",
+              "line": 517,
+              "url": "https://github.com/lazor-kit/lazorkit-protocol/blob/78c85f397beaccdb0b2f0d3441972ca499b4722d/sdk/sdk-kit/src/client.ts#L517",
+              "snippet": "return Promise.all(mints.map((mint) => getAssociatedTokenAddress(mint, vault, TOKEN_PROGRAM_A..."
             }
           ]
         },
@@ -23910,7 +23891,7 @@
       "scanner_inputs": {
         "validator": false,
         "reject": false,
-        "unsafeAta": true,
+        "unsafeAta": false,
         "safeAta": true,
         "sizeSupport": false,
         "hardCap": false,

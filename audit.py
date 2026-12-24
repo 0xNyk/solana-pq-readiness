@@ -701,7 +701,7 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
         r"\bfunction\s+getAssociatedTokenAddress\s*\([^,]*,[^,]*,"
         r"\s*allowOwnerOffCurve\s*(?::\s*boolean\s*)?=\s*true\b"
     )
-    # Kit's address functions have no curve check, so a local helper around them accepts PDA owners.
+    # These address functions have no curve check on their seeds, so a local helper around them accepts PDA owners.
     pda_helper = re.compile(
         r"\bfunction\s+getAssociatedTokenAddress\s*\([^(){};]*\)\s*"
         r"(?::\s*[\w.<>]+\s*)?\{"
@@ -712,7 +712,7 @@ def local_ata_defaults(src_files: list[tuple[str, Path]]) -> set[str]:
             end = closing_delimiter(code, match.end(), "{", "}")
             body = code[match.end():end]
             if (body.endswith("}") and body.count("{") + 1 == body.count("}")
-                    and re.search(r"\b(?:findAssociatedTokenPda|getProgramDerivedAddress)\s*\(", body)
+                    and re.search(r"\b(?:findAssociatedTokenPda|getProgramDerivedAddress|findProgramAddress(?:Sync)?)\s*\(", body)
                     and not re.search(r"\bisOnCurve\b", body)):
                 return True
         return False
@@ -1496,7 +1496,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         and idx_call and idx_call.group().startswith("getAssociatedTokenAddress(")
                         and not chunk[:idx_call.start()].rstrip().endswith(".")
                     )
-                    if local_default or (len(args) >= 3 and re.search(r"\btrue\b|\ballow\w*(?:OffCurve|PDA)\w*", args[2])):
+                    # A keypair can sign, so its address is always on the curve.
+                    if len(args) >= 2 and re.fullmatch(r"(?:\w+\.)*\w*[kK]eypair\.publicKey", args[1].strip()):
+                        pass
+                    elif local_default or (len(args) >= 3 and re.search(r"\btrue\b|\ballow\w*(?:OffCurve|PDA)\w*", args[2])):
                         if len(ata_safe) < 3:
                             ata_safe.append(make_evidence(full_name, sha, rel, lno, line))
                     else:

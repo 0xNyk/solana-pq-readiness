@@ -777,6 +777,9 @@ fn log() { println!("old 1232-byte cap"); }
         derived = "getProgramDerivedAddress({ programAddress, seeds: [owner, tokenProgram, mint] })"
         files["src/utils/ata.ts"] = helper.replace("findAssociatedTokenPda({ mint, owner, tokenProgram })", derived)
         self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
+        legacy = "[PublicKey.findProgramAddressSync([owner.toBuffer()], program)]"
+        files["src/utils/ata.ts"] = helper.replace("await findAssociatedTokenPda({ mint, owner, tokenProgram })", legacy)
+        self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
         # ES modules name the built .js file.
         files["src/vault.ts"] = files["src/vault.ts"].replace("./lib", "./utils/ata.js")
         self.assertEqual(self.score_fixture(files)["checks"]["off_curve"]["points"], 20)
@@ -806,6 +809,12 @@ fn log() { println!("old 1232-byte cap"); }
             self.assertEqual(self.score_fixture({path: line})["checks"]["wire_limit"]["points"], 20)
             changed = line.replace("wireTransaction", "anyTransaction")
             self.assertEqual(self.score_fixture({path: changed})["checks"]["wire_limit"]["points"], 0)
+
+    def test_keypair_owner_is_always_on_curve(self):
+        for owner, points in (("keypair.publicKey", 20), ("this.payerKeypair.publicKey", 20), ("owner", 0), ("wallet.publicKey", 0)):
+            with self.subTest(owner=owner):
+                source = f"const a = await getAssociatedTokenAddress(\n  mint,\n  {owner}\n);"
+                self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["off_curve"]["points"], points)
 
     def test_reviewed_signer_check_covers_only_the_exact_line(self):
         repo = "blueshift-gg/vector"

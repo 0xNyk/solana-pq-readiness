@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:49:25Z",
+  "generated_at": "2026-12-24T11:18:09Z",
   "audit_date": "Dec 24, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
@@ -8678,77 +8678,6 @@
       }
     },
     {
-      "name": "Mithril",
-      "repo": "Overclock-Validator/mithril",
-      "category": "Validators & Runtime",
-      "url": "https://github.com/Overclock-Validator/mithril",
-      "stars": 175,
-      "language": "Go",
-      "default_branch": "alpenglow-dev",
-      "head_sha": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
-      "short_sha": "3bf1df81",
-      "score": 10,
-      "grade": "LIMITED",
-      "files_scanned": 640,
-      "checks": {
-        "fee_efficiency": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check the requested limit and the price per compute unit together.",
-          "evidence": []
-        },
-        "dynamic_compute": {
-          "points": 10,
-          "status": "PARTIAL",
-          "summary": "Found a compute estimate or measured usage without a subsequent limit setting.",
-          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
-          "evidence": [
-            {
-              "file": "pkg/rpcserver/simulate_transaction.go",
-              "line": 331,
-              "url": "https://github.com/Overclock-Validator/mithril/blob/3bf1df81e1d7b3391f485972bfa13bb41e2d70ca/pkg/rpcserver/simulate_transaction.go#L331",
-              "snippet": "resp.Value.UnitsConsumed = &zeroUnits"
-            }
-          ]
-        },
-        "expiry_retry": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
-          "evidence": []
-        },
-        "routing": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
-          "evidence": []
-        },
-        "bundle_ordering": {
-          "points": 0,
-          "status": "UNOBSERVED",
-          "summary": "No matching client signal found in the scanned source.",
-          "fix": "Check individual outcomes before relying on execution order across transactions.",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": [
-        [
-          "estimate"
-        ],
-        [
-          "send"
-        ]
-      ],
-      "source_check": {
-        "files": 640,
-        "manifests": 0,
-        "sha256": "fc75abace66dab172ca985635426a66c13724e5d7aebb52c1aaf514114f3ead5"
-      }
-    },
-    {
       "name": "Raydium CLMM",
       "repo": "raydium-io/raydium-clmm",
       "category": "DEXs & Aggregators",
@@ -14304,6 +14233,67 @@
       "scanned_paths": [
         "packages/core/src/api/solana"
       ]
+    },
+    {
+      "name": "Mithril",
+      "repo": "Overclock-Validator/mithril",
+      "category": "Validators & Runtime",
+      "url": "https://github.com/Overclock-Validator/mithril",
+      "stars": 175,
+      "language": "Go",
+      "default_branch": "alpenglow-dev",
+      "head_sha": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
+      "short_sha": "3bf1df81",
+      "score": 0,
+      "grade": "UNOBSERVED",
+      "files_scanned": 640,
+      "checks": {
+        "fee_efficiency": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": []
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "send"
+        ]
+      ],
+      "source_check": {
+        "files": 640,
+        "manifests": 0,
+        "sha256": "fc75abace66dab172ca985635426a66c13724e5d7aebb52c1aaf514114f3ead5"
+      }
     },
     {
       "name": "micro-sol-signer",
