@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: 0xNyk/solana-pq-readiness
-          ref: 5b1a3c0e90584999fbf54fa0e362f88c0a4853c2
+          ref: 74b95b615719d99403e0d7bca738269196b77912
           path: solpq
           persist-credentials: false
       - name: Fail if a readiness check loses points
