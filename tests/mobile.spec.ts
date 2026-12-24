@@ -46,7 +46,9 @@ for (const path of ["/transactions/", "/ecosystem/", "/research/"]) {
       .locator(".replay-table-wrap tr > :first-child")
       .evaluateAll((cells) =>
         cells
-          .filter((c) => c.getClientRects().length && c.textContent!.length > 12)
+          .filter(
+            (c) => c.getClientRects().length && c.textContent!.length > 12,
+          )
           .filter(
             (c) =>
               c.getBoundingClientRect().width < 75 ||
