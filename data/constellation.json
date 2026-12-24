@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T11:47:29Z",
+  "generated_at": "2026-12-24T11:55:03Z",
   "audit_date": "Dec 24, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "5c554ff0f101fe7a6e0cc7f6a7ac2757bd80fdda22cd3084f8febb1104d9ffe2",
+  "scanner_sha256": "25f1e490895946b7db2df0c7914888e06ed6d887ba34c1af0f4cf834e91caad6",
   "total_repos": 246,
-  "avg_score": 19.7,
+  "avg_score": 18.6,
   "repos": [
     {
       "name": "Paladin Validator",
@@ -10804,8 +10804,7 @@
         "files": 201,
         "manifests": 0,
         "sha256": "3c1caf6a514810a6a50f76e86e10083e572b1bc7ea9ab339f1108e32195f815a"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Solana Falcon-512",
@@ -11510,8 +11509,7 @@
         "files": 91,
         "manifests": 0,
         "sha256": "2bbe2c0a4729ba4f07c31cde7e7cca875d4944ca8c88e32448ed57e55bbd2ea6"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Phoenix v1 CLOB",
@@ -11742,8 +11740,7 @@
         "files": 5,
         "manifests": 0,
         "sha256": "0919c264b29615b568da49fa6b28249718edbb5b545861059c2f44677f03008b"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Firedancer Validator",
@@ -11916,8 +11913,7 @@
         "files": 12,
         "manifests": 0,
         "sha256": "1c34fa78dc389a3828c3fc82ee94fe62938ae9b7d2c847b4e284f340a54d753f"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Photon Indexer",
@@ -12614,8 +12610,7 @@
         "files": 200,
         "manifests": 0,
         "sha256": "d782116e8067ef9febe4346b1e7dd59ae180a2551469307cb2b7cc05a7deee03"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Kamino Farms",
@@ -13440,8 +13435,7 @@
         "files": 392,
         "manifests": 0,
         "sha256": "da5c0edde15951bc6ac697c45a688ff223a1b4e93c6d717f255d482a2111dc08"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "MetaMask Connect Solana",
@@ -13559,8 +13553,7 @@
         "files": 5,
         "manifests": 0,
         "sha256": "fdb936517a91e3dc8a2dec7a2f780f4fa55aec761d1c1bdea4f2dda5b030428e"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Metaplex DAS API",
@@ -17499,8 +17492,7 @@
         "files": 70,
         "manifests": 0,
         "sha256": "48ca8806c18bea9a38b173348b46d756e808bd69877aee3fed75eabaca0e47d9"
-      },
-      "no_client": true
+      }
     },
     {
       "name": "Tether WDK Solana",
@@ -17879,8 +17871,7 @@
         "solana",
         "cli/src/solana",
         "cli/src/commands/solana.ts"
-      ],
-      "no_client": true
+      ]
     }
   ],
   "open_prs": [

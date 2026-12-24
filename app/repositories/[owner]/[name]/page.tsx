@@ -127,7 +127,7 @@ export default async function Report(props: Props) {
               This independent score measures transaction handling in source
               code. An unobserved signal earns zero points.{" "}
               {client.no_client &&
-                "We found no code here that sends, prices or tracks transactions, so it is not counted in the average. "}
+                "Our scan and review found no code here that sends or prices transactions, so it is not counted in the average. "}
               <a href="/constellation/#scoring">Read the five rules</a> or{" "}
               <a href="/constellation/#repositories">compare repositories</a>.{" "}
               <a

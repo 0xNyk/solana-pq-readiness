@@ -210,15 +210,24 @@ def source_files(root):
             yield rel, path
 
 
-# These send transactions through their own transport or an API, where no known call shows it.
-# A person read each one. They count in the average although the scan finds no signal.
+# These send or price transactions in a way that no known call shows, such as their own transport,
+# an API or a wrapper. A person read the named file. They count in the average without a signal.
 SENDERS = {
-    "bloXroute-Labs/solana-trader-quic-client-rust",
-    "Bulk-trade/bulk-client",
-    "jup-ag/cli",
-    "paulmillr/micro-sol-signer",
-    "temporalxyz/nozomi-quic-client",
-    "temporalxyz/nozomi-sdk",
+    "bloXroute-Labs/solana-trader-quic-client-rust": "src/lib.rs",
+    "blueshift-gg/quasar": "cli/src/deploy.rs",
+    "Bulk-trade/bulk-client": "crates/cli/src/handlers/solana.rs",
+    "Ellipsis-Labs/phoenix-sdk": "rust/crates/phoenix-sdk/src/sdk_client.rs",
+    "fireblocks/solana-web3-adapter": "src/FireblocksConnectionAdapter.ts",
+    "helius-labs/atlas-priority-fee-estimator": "src/rpc_server.rs",
+    "jup-ag/cli": "src/clients/SwapClient.ts",
+    "jup-ag/plugin": "src/data/UltraSwapService.ts",
+    "marinade-finance/validator-bonds": "settlement-pipelines/src/init.rs",
+    "MetaMask/solana-wallet-standard": "src/wallet.ts",
+    "paulmillr/micro-sol-signer": "src/net.ts",
+    "temporalxyz/nozomi-quic-client": "src/lib.rs",
+    "temporalxyz/nozomi-sdk": "go/nozomi.go",
+    "tensor-foundation/marketplace": "clients/anchor/src/tcomp/sdk.ts",
+    "wormhole-foundation/native-token-transfers": "cli/src/solana/deploy.ts",
 }
 
 
@@ -317,6 +326,8 @@ def scan_repo(row, checkouts, binary):
                 "default_branch",
             )
         }
+        if repo in SENDERS and not (root / SENDERS[repo]).is_file():
+            raise ValueError(f"{SENDERS[repo]} is gone. Read the new sending code and update SENDERS")
         result = dict(
             **metadata, head_sha=sha, short_sha=sha[:8], **analyze(root, repo, sha)
         )

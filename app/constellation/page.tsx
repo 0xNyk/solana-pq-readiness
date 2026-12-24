@@ -77,8 +77,9 @@ function Intro() {
             This separate score measures source evidence for a proposal. A zero
             means no matching code was found. Some projects leave submission to
             a wallet or another SDK. The average leaves out the{" "}
-            {total - counted} repositories where we found no such code. Most are
-            on-chain programs, libraries or tools.
+            {total - counted} repositories where our scan and review found no
+            code that sends or prices transactions. Most are on-chain programs,
+            libraries or tools.
           </p>
           <a href="#scoring">How scoring works ↓</a>
           {" · "}

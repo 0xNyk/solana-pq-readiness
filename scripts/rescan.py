@@ -54,11 +54,15 @@ def results(row):
 def changes(old, new):
     """Describe each check whose result moved."""
     before, after = results(old), results(new)
-    return [
+    moves = [
         f"{key}: {before.get(key, ('none', 0))[0]} to {after[key][0]}"
         for key in after
         if before.get(key) != after[key]
     ]
+    # A lone send scores nothing, but it decides whether a row counts in the Constellation average.
+    if old.get("no_client", False) != new.get("no_client", False):
+        moves.append("sending code: " + ("found to none" if new.get("no_client") else "none to found"))
+    return moves
 
 
 def head(row):

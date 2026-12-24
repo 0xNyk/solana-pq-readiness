@@ -152,6 +152,12 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
                 sender = row(f"fn main() {{ client.{call}(&tx); }}")
                 self.assertNotIn("no_client", sender)
                 self.assertEqual(sender["scanner_inputs"], [["send"]])
+        # The declaration and an unrelated option give no retry credit.
+        for code in (
+            "fn send_and_confirm_transaction_with_spinner(max_retries: Some(5)) {}",
+            "fn main() { client.signAndSendTransaction(&tx); let c = Config { max_retries: Some(5) }; }",
+        ):
+            self.assertEqual(row(code)["score"], 0)
         paid = row("fn main() { set_compute_unit_price(5); }")
         self.assertEqual(average([nothing, paid]), 10)
         self.assertEqual(average([nothing]), 0)
@@ -237,6 +243,13 @@ class Client {
         self.assertEqual(clone.call_args.args[3], ["governance"])
         self.assertEqual(done["scanned_paths"], ["governance"])
 
+    def test_a_reviewed_sender_needs_its_file(self):
+        row = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
+        row = next(r for r in row if r["repo"] == "temporalxyz/nozomi-sdk")
+        with patch.object(audit, "clone_snapshot", return_value="0" * 40):
+            with self.assertRaisesRegex(ValueError, "go/nozomi.go is gone"):
+                scan.scan_repo(row, None, None)
+
     def test_all_repos_scored_and_evidence_pinned(self):
         d = json.loads((audit.DATA_DIR / "constellation.json").read_text())
         repos = d["repos"]
@@ -251,7 +264,7 @@ class Client {
             if r.get("no_client"):
                 self.assertEqual((r["score"], r["scanner_inputs"]), (0, []))
                 self.assertNotIn(r["repo"], scan.SENDERS)
-        self.assertLessEqual(scan.SENDERS, {r["repo"] for r in repos})
+        self.assertLessEqual(set(scan.SENDERS), {r["repo"] for r in repos})
         for r in repos:
             self.assertEqual(r["score"], sum(c["points"] for c in r["checks"].values()))
             self.assertEqual(

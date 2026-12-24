@@ -151,6 +151,8 @@ def scan(root, item, sha, lean, index, base=False):
             "files_scanned": row["files_scanned"],
             "checks": row["checks"],
         }
+        if con:
+            result["no_client"] = row.get("no_client", False)
         if lean:
             result["source_check"] = row["source_check"]
         return result
