@@ -136,11 +136,13 @@ function probe() { rpc.request("getBundleStatuses", ids); rpc.confirmTransaction
                 self.verify(row, "constellation")
 
     def test_other_uses_of_ml_dsa_do_not_count_in_either_scan(self):
-        self.write("src/lib.rs", "pub struct RegisterMlDsa44PubkeyArgs;")
+        self.write("src/lib.rs", "use solana_vote_interface::state::ML_DSA_44_SIGNATURE_SIZE; pub struct RegisterMlDsa44PubkeyArgs;")
         self.write("vote-interface/src/lib.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;")
         self.write("vote-interface/Cargo.toml", '[dependencies]\nfips204 = "1"\n')
-        for repo, counts in (("anza-xyz/solana-sdk", False), ("example/client", True)):
-            self.repo = repo
+        for counts in (False, True):
+            if counts:
+                self.write("src/sign.rs", "fn sign(key: &MlDsa44Keypair) {}")
+                self.write("Cargo.toml", '[dependencies]\nfips204 = "1"\n')
             row = self.pq()
             self.assertEqual(row["scanner_inputs"]["pqSource"], counts)
             self.assertEqual(row["scanner_inputs"]["pqDependency"], counts)

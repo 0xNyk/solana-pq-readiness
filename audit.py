@@ -621,28 +621,37 @@ _RUST_TEST_BLOCK = re.compile(
 )
 
 
-# ML-DSA code that signs something other than transactions. We read these files at the commits in the index.
+# ML-DSA code that signs something other than transactions. We read each file at the commit named here.
 OTHER_ML_DSA = {
-    "anza-xyz/solana-sdk": ("vote-interface/",),  # validator votes, SIMD-0772
-    "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # requests to Turnkey's API
+    "tkhq/sdk": ("packages/api-key-stamper/", "packages/crypto/src/mldsa.ts"),  # API requests, f017cd6c
 }
+# The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
+_VOTE_CRATE = re.compile(r"(?:^|/)(?:solana-)?vote-interface/")
 _ML_DSA_NAME = re.compile(r"\b\w*(?:ml_?dsa|fips204|post_?quantum)\w*", re.I)
-# The SIMD-0772 names, wherever validators and clients use them.
+# SIMD-0772 names, in the spellings of Rust, web3.js and generated Kit clients.
 _VOTE_KEY_NAME = re.compile(
-    r"\b(?:\w*(?:un)?register_ml_dsa_44_pubkey\w*|(?:Unr|R)egisterMlDsa44Pubkey\w*"
-    r"|derive_ml_dsa_44_pubkey_address|generate_ml_dsa_44_pop\w*|ML_DSA_44_POP\w*)"
+    r"\b\w*(?:register_?ml_?dsa_?44_?pubkey|ml_?dsa_?44_?pubkey_?(?:address|registration)|ml_?dsa_?44_?pop(?![a-z]))\w*", re.I
 )
+# A transaction signer needs these sizes too, so they are vote names only next to an import of that crate.
+_VOTE_KEY_SIZE = re.compile(r"\bML_DSA_44_(?:PUBLIC_KEY|SIGNATURE)_SIZE\b")
+_VOTE_IMPORT = re.compile(r"\bsolana_vote_interface\b")
 
 
 def signs_other_data(repo, rel):
     """Whether we read this file and found that its ML-DSA code does not sign transactions."""
-    return rel.startswith(OTHER_ML_DSA.get(repo.lower(), ()))
+    return bool(_VOTE_CRATE.search(rel)) or rel.startswith(OTHER_ML_DSA.get(repo.lower(), ()))
 
 
 def mask_other_ml_dsa(repo, rel, code):
     """Blank ML-DSA names that say nothing about signing transactions."""
-    names = _ML_DSA_NAME if signs_other_data(repo, rel) else _VOTE_KEY_NAME
-    return names.sub(lambda m: "_" * len(m[0]), code)
+    def blank(match):
+        return "_" * len(match[0])
+
+    if signs_other_data(repo, rel):
+        return _ML_DSA_NAME.sub(blank, code)
+    if _VOTE_IMPORT.search(code):
+        code = _VOTE_KEY_SIZE.sub(blank, code)
+    return _VOTE_KEY_NAME.sub(blank, code)
 
 
 def mask_rust_test_blocks(code):

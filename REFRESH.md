@@ -6,7 +6,7 @@ The site no longer shows the PQ pull request feed, so `#open-prs` links in these
 
 Two repositories added ML-DSA code that has nothing to do with transactions. The Solana SDK now has the instructions that register a validator’s post-quantum vote key, from [SIMD-0772](https://github.com/solana-foundation/solana-improvement-documents/pull/772). [Turnkey’s SDK](https://github.com/tkhq/sdk) can sign requests to its own API with ML-DSA-44. The scanner would have counted both as support for post-quantum transactions.
 
-It now ignores the vote key names in every repository. It also skips the files in these two repositories that we read and found to sign votes or API requests. Neither score changes.
+It now ignores the vote key names in every repository. It also skips the Solana SDK’s vote crate, including copies of it, and the Turnkey files that we read and found to sign API requests. Neither score changes.
 
 Surfpool 1.12.0 reads none of the four V2 transactions, like 1.11.0. It accepts transactions up to version 1. Its compute budget check now passes, because the new code reads the V1 transaction config. The score stays at 40. Solana Explorer’s newer commit still reads all four and still handles 12,288 bytes.
 

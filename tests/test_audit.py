@@ -605,18 +605,28 @@ fn log() { println!("old 1232-byte cap"); }
         signer = "pub fn sign_transaction(key: &MlDsa44Keypair) {}"
         sdk, other = "anza-xyz/solana-sdk", "example/repo"
         for repo, path, code, points in (
-            # The vote key names of SIMD-0772 never count.
-            (other, "src/a.rs", "pub struct RegisterMlDsa44PubkeyArgs;", 0),
-            (other, "src/a.rs", "VoteInstruction::UnregisterMlDsa44Pubkey => {}", 0),
-            (other, "src/a.rs", "use solana_vote_interface::instruction::{register_ml_dsa_44_pubkey, ML_DSA_44_POP_CONTEXT};", 0),
+            # The vote key names of SIMD-0772 never count, in any spelling.
+            *((other, path, code, 0) for path, code in (
+                ("src/a.rs", "pub struct RegisterMlDsa44PubkeyArgs;"),
+                ("src/a.rs", "VoteInstruction::UnregisterMlDsa44Pubkey => {}"),
+                ("src/a.rs", "register_ml_dsa_44_pubkey(ML_DSA_44_POP_CONTEXT); verify_ml_dsa_44_pop(&args);"),
+                ("src/a.rs", "derive_ml_dsa_44_pubkey_address(vote);"),
+                ("src/a.ts", "getRegisterMlDsa44PubkeyInstruction({});"),
+                ("src/a.ts", "VoteProgram.registerMlDsa44Pubkey(params); createUnregisterMlDsa44PubkeyInstruction();"),
+                ("src/a.rs", "use solana_vote_interface::state::ML_DSA_44_SIGNATURE_SIZE;"),
+                ("programs/vote-interface/src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;"),
+            )),
+            # Other ML-DSA names do.
             (other, "src/a.rs", signer, 20),
             (other, "src/a.rs", f"fn a() {{ register_ml_dsa_44_pubkey(); }} {signer}", 20),
-            # Any ML-DSA name counts, except in files we have read.
-            (other, "vote-interface/src/a.rs", signer, 20),
-            (sdk, "vote-interface/src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;", 0),
+            (other, "src/a.rs", f"use solana_vote_interface::state::VoteState; {signer}", 20),
+            (other, "src/a.rs", "pub const ML_DSA_44_SIGNATURE_SIZE: usize = 2420;", 20),
+            (other, "src/a.rs", "fn check(key: &MlDsa44Pubkey) {}", 20),
             (sdk, "vote-interface/Cargo.toml", '[dependencies]\nfips204 = "1"', 0),
             (sdk, "typed-signature/src/a.rs", signer, 20),
             (sdk, "typed-signature/Cargo.toml", '[dependencies]\nfips204 = "1"', 20),
+            ("tkhq/sdk", "packages/api-key-stamper/src/a.ts", "ml_dsa44.sign(body, key);", 0),
+            ("tkhq/sdk", "packages/solana/src/a.ts", "ml_dsa44.sign(message, key);", 20),
         ):
             with self.subTest(repo=repo, path=path, code=code):
                 row = self.score_fixture({"signature/src/lib.rs": signature, path: code}, full_name=repo)
