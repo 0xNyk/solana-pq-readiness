@@ -654,17 +654,41 @@ def mask_other_ml_dsa(repo, rel, code):
     return _VOTE_KEY_NAME.sub(blank, code)
 
 
+_BUDGET_ALIAS = re.compile(
+    r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)\s*(?:\bas\b|:(?!:))\s*([A-Za-z$][\w$]*)"  # import { X as Y }, use X as Y, { X: Y }
+    r"|\b(?:const|let|var)\s+([A-Za-z$][\w$]*)\s*=\s*(?:\w+\s*\.\s*)?(ComputeBudgetProgram)\s*(?:;|$)", re.M
+)
+_WRAPPED_BUDGET_CALL = re.compile(r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)(\s*)[!?]?(\.|::)(\s*)(set\w+\s*\()")
+
+
+def plain_budget_calls(code):
+    """Write renamed and wrapped legacy compute budget calls in the usual form. Every line keeps its number."""
+    if "ComputeBudget" not in code:
+        return code
+    for m in list(_BUDGET_ALIAS.finditer(code)):
+        name, alias = (m[1], m[2]) if m[1] else (m[4], m[3])
+        code = re.sub(rf"(?<![\w$.]){re.escape(alias)}(?=\s*(?:\.|::)\s*set)", name, code)
+    return _WRAPPED_BUDGET_CALL.sub(
+        lambda m: m[1] + m[3] + m[5] + "\n" * (m[2] + m[4]).count("\n"), code
+    )
+
+
+def prepare_code(repo, rel, code):
+    """The last step before matching. The Lean scan reads the same result."""
+    return plain_budget_calls(mask_other_ml_dsa(repo, rel, code))
+
+
 _V2_SETTER = re.compile(
     r"(?:\b([\w$]+)|[)\]!?])\s*\.\s*(set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize))\s*\("
 )
 
 
 def web3_v2_config_lines(code):
-    """Lines that set a limit on a web3.js TransactionV2. The legacy compute budget program has methods with the same names."""
+    """Lines that set a limit on a web3.js TransactionV2. The legacy compute budget program shares some method names."""
     if not re.search(r"\bTransactionV2\b", code):
         return set()
-    legacy = {"ComputeBudgetProgram", *re.findall(r"\bComputeBudgetProgram\s+as\s+([\w$]+)", code)}
-    return {code.count("\n", 0, m.start(2)) + 1 for m in _V2_SETTER.finditer(code) if m[1] not in legacy}
+    code = plain_budget_calls(code)
+    return {code.count("\n", 0, m.start(2)) + 1 for m in _V2_SETTER.finditer(code) if m[1] != "ComputeBudgetProgram"}
 
 
 def mask_rust_test_blocks(code):
@@ -982,7 +1006,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         code = mask_non_code(text)
         if full_path.suffix == ".rs":
             code = mask_rust_test_blocks(code)
-        code_lines = mask_other_ml_dsa(full_name, rel, code).split("\n")
+        code_lines = prepare_code(full_name, rel, code).split("\n")
         kit_config = set()
         offchain_lines = set()
         if is_js:

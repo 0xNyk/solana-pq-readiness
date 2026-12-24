@@ -148,6 +148,12 @@ function probe() { rpc.request("getBundleStatuses", ids); rpc.confirmTransaction
             self.assertEqual(row["scanner_inputs"]["pqDependency"], counts)
             self.verify(row)
 
+    def test_wrapped_and_renamed_budget_calls_match(self):
+        self.write("src/a.ts", "import { ComputeBudgetProgram as CB } from 'web3';\nCB.setComputeUnitLimit(x);\nComputeBudgetProgram\n  .setComputeUnitPrice(x);")
+        row = self.pq()
+        self.assertEqual(row["scanner_inputs"]["directBudget"], 2)
+        self.verify(row)
+
     def test_pq_counts_and_citations(self):
         self.write(
             "src/client.ts",
