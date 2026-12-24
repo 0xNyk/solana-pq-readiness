@@ -8,7 +8,7 @@ Until now the size check only looked for the old 1,232-byte limit. V1 and V2 tra
 
 It mainly looks for a named transaction size that is written out as 4,096 bytes, or as the 5,464 characters they take in base64. The code must also compare something with that name or pick it for a transaction version. The rule does not apply when the repository also names a size limit for V2 transactions or sets one of 8,192 bytes.
 
-Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. A bare 4,096 counts when code compares the size of a transaction with it. The scanner works from patterns, so it can still miss a limit, for example one that arrives through a setting. If a flagged limit is correct, a person can clear it, as with the 1,232-byte limits.
+Page sizes, buffers, upload chunks and message limits of key services do not count. A limit imported from the Solana SDK does not count either, because it rises when the SDK raises it. A bare 4,096 counts when code compares the size of a transaction with it. For a setting it reads a default written in one of the common forms, such as a fallback next to an environment variable. A value that is only set when the software runs is not in the source, so no scan of the source can see it. The scanner works from patterns and can still miss unusual code. If a flagged limit is correct, a person can clear it, as with the 1,232-byte limits.
 
 We rescanned the published commits, so upstream code changes play no part. We read each new match. Nine checks go from pass to partial, and three scores fall by 7 points:
 
