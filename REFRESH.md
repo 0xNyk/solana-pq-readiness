@@ -2,6 +2,20 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## A formal 12 KiB proposal and the first Agave 5.0 beta on December 24
+
+[SIMD-0791](https://github.com/solana-foundation/solana-improvement-documents/pull/791) proposes a limit of 12,288 bytes for V1 and V2 transactions, the size that our 12 KiB model already uses. An Anza engineer opened it on December 23. It is still open, so the site calls it a proposal. With one ML-DSA-44 signer it leaves 8,554 bytes for the message, compared with 4,458 at 8 KiB.
+
+The Solana Foundation names Agave 5.0 as the release that will support V2. The first beta, [v5.0.0-beta.0](https://github.com/anza-xyz/agave/blob/v5.0.0-beta.0/runtime-transaction/src/transaction_limits.rs), does not support it yet. Its size check refuses every version above 1 and stops V1 at 4,096 bytes. We found no feature gate for SIMD-0742, SIMD-0759 or SIMD-0772 in its source. Edgenet runs a separate development build that does accept V2.
+
+We read the feature accounts on mainnet, testnet, Devnet and Edgenet again. Nothing changed since December 23.
+
+42 repositories have newer commits, and no source check changed. Three needed a new V2 test. All three read V1 and refuse V2, as before, so their scores stay the same:
+
+- [solana-go](https://github.com/solana-foundation/solana-go) 2.4.0. We tested 1.27.0 before. Version 2 has its own module path, and both versions gave the same result in every test.
+- [Gem Wallet](https://github.com/gemwalletcom/wallet) at `75c07372`. Its reader now also lists token approvals.
+- [Keystone](https://github.com/KeystoneHQ/keystone3-firmware) at `fb78f3f6`. The changes cover staking and compute budget instructions.
+
 ## Limits of 4,096 bytes on December 24
 
 Until now the size check only looked for the old 1,232-byte limit. V1 and V2 transactions share a newer maximum of 4,096 bytes. [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md) raises it to 8,192 and is active on Edgenet, where we test. Code that stops at 4,096 has to change before it can handle the largest transactions there. The scanner now gives such a limit half the points, 7 of 14.

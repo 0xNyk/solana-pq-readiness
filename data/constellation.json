@@ -17922,7 +17922,7 @@
       "base_branch": "main",
       "base_sha": "e5782b1c25fc3007f0d81d84d655a24a56a4b90e",
       "head_sha": "b7668c435384d6b83a2b6703e3f9ef88388f7f5e",
-      "merge_sha": "47a11e41c9edfad665d149817f272bd1f2b0bb2c",
+      "merge_sha": "7c39c85a063f9af2e11a8d530b65b3c610c9e7a8",
       "scope": "Compute budgets",
       "created_at": "2026-12-21T18:41:33Z",
       "maintainers": {
@@ -18343,7 +18343,7 @@
       "base_branch": "main",
       "base_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
       "head_sha": "bae10b7d7dffff2751ba034e7e6e6a467fcfc5d8",
-      "merge_sha": "2db8f8cebbcb648ef6d550d9ce974c4cd3e6b525",
+      "merge_sha": "0f80a8282468473e18c9d0bc66f6fc3ac4472c6a",
       "scope": "Priority fees",
       "created_at": "2026-12-21T09:38:31Z",
       "maintainers": {

@@ -34,7 +34,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - Carbon Indexer (solana-transaction (wincode) 5.1.0) passed 0/4 fixtures.
 - Surfpool (surfpool-core 1.12.0) passed 0/4 fixtures.
 - Solders Python SDK (solders 0.29.0) passed 0/4 fixtures.
-- Gem Wallet Solana (gem_solana c47d7523) passed 0/4 fixtures.
+- Gem Wallet Solana (gem_solana 75c07372) passed 0/4 fixtures.
 - Gill SDK (gill 0.14.0) passed 0/4 fixtures.
 - Helius SDK (helius-sdk 5.0.0) passed 0/4 fixtures.
 - Anza Solana SDK (solana-transaction 6.0.0) passed 0/4 fixtures.
@@ -58,8 +58,8 @@ The five source checks contribute up to 70 points. The newest stable build teste
 - FireBAM (FireBAM 26.12.1) passed 0/4 fixtures.
 - Triton Preconfs Client (solana-transaction 4.3.0) passed 0/4 fixtures.
 - Agave Block Production (agave-transaction-view 7.0.0) passed 0/4 fixtures.
-- Solana Go SDK (solana-go 1.27.0) passed 0/4 fixtures.
-- Keystone Solana App (Keystone Solana app 1df3d22d) passed 0/4 fixtures.
+- Solana Go SDK (solana-go 2.4.0) passed 0/4 fixtures.
+- Keystone Solana App (Keystone Solana app fb78f3f6) passed 0/4 fixtures.
 - micro-sol-signer (micro-sol-signer 0.8.2) passed 0/4 fixtures.
 - Solayer CLI & SDK (@solana/web3.js 1.95.3) passed 0/4 fixtures.
 - BitGo Solana SDK (@bitgo/sdk-coin-sol 8.23.1) passed 0/4 fixtures.
@@ -216,7 +216,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | OKX Go Solana SDK | `okx/go-wallet-sdk` (`89c5153f`) | Wallets, Infra & Core Baseline | 570 | **40/100** | LIMITED | 42 | 0 | UNTESTED | PASS | PASS | FAIL | PARTIAL | PARTIAL |
 | Web3Auth Solana | `Web3Auth/web3auth-web` (`96c23154`) | Wallets, Infra & Core Baseline | 493 | **40/100** | LIMITED | 70 | 0 | UNTESTED | PASS | PASS | PASS | PASS | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
-| Gem Wallet Solana | `gemwalletcom/wallet` (`c47d7523`) | Wallets, Infra & Core Baseline | 438 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | FAIL | PASS | PASS | PARTIAL |
+| Gem Wallet Solana | `gemwalletcom/wallet` (`75c07372`) | Wallets, Infra & Core Baseline | 438 | **40/100** | LIMITED | 49 | 0 | FAILED | PASS | FAIL | PASS | PASS | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **40/100** | LIMITED | 56 | 0 | FAILED | PASS | PASS | PASS | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | PASS | PASS | FAIL |
 | Solana Mobile Wallet Adapter | `solana-mobile/mobile-wallet-adapter` (`6dd6f876`) | Wallets, Infra & Core Baseline | 329 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PASS |
@@ -290,7 +290,7 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | MetaMask Solana Snap | `MetaMask/internal-snaps` (`37588020`) | Wallets, Infra & Core Baseline | 2 | **40/100** | LIMITED | 49 | 0 | UNTESTED | PASS | PASS | PARTIAL | FAIL | PASS |
 | Tether WDK Solana | `tetherto/wdk-wallet-solana` (`90b46515`) | Wallets, Infra & Core Baseline | 1 | **40/100** | LIMITED | 56 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | PASS |
 | Solana Go SDK | `solana-foundation/solana-go` (`4f34c4da`) | Core SDKs & Frameworks | 1,587 | **35/100** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
-| Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`1df3d22d`) | Wallets, Infra & Core Baseline | 233 | **35/100** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
+| Keystone Solana App | `KeystoneHQ/keystone3-firmware` (`fb78f3f6`) | Wallets, Infra & Core Baseline | 233 | **35/100** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
 | SPL Token-2022 | `solana-program/token-2022` (`23050008`) | Core SDKs & Frameworks | 231 | **35/70** | SOURCE | 35 | 0 | UNTESTED | PARTIAL | PASS | PARTIAL | FAIL | PARTIAL |
 | micro-sol-signer | `paulmillr/micro-sol-signer` (`e721ac0b`) | Core SDKs & Frameworks | 84 | **35/100** | LIMITED | 35 | 0 | FAILED | PASS | FAIL | FAIL | PASS | PARTIAL |
 | Realms Governance App | `Mythic-Project/governance-ui` (`8c2aa483`) | Multisigs, Oracles & Bridges | 48 | **35/70** | SOURCE | 35 | 0 | UNTESTED | PARTIAL | PASS | PASS | FAIL | FAIL |

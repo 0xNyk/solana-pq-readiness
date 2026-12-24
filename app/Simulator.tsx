@@ -411,7 +411,11 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
             </a>
             . We model the{" "}
             <a href="/research/#pq-roadmap">12 KB roadmap target</a> as 12 KiB
-            (12,288 B). A size estimate cannot establish network acceptance.
+            (12,288 B), the size that{" "}
+            <a href="https://github.com/solana-foundation/solana-improvement-documents/pull/791">
+              SIMD-0791
+            </a>{" "}
+            proposes. A size estimate cannot establish network acceptance.
           </p>
         </div>
         <div
