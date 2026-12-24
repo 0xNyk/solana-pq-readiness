@@ -8,7 +8,8 @@ fn main() {
     let wires: serde_json::Value = serde_json::from_str(include_str!("../wires.json")).unwrap();
     for w in wires.as_array().unwrap() {
         let bytes = STANDARD.decode(w["wire"].as_str().unwrap()).unwrap();
-        // Shipstern's preconf source decodes its feed with this same call at 4.3.0.
+        // Shipstern's preconf source and Triton's preconfs client decode feeds
+        // with this same call at 4.3.0.
         let (result, error) = match wincode::deserialize_exact::<VersionedTransaction>(&bytes) {
             Ok(tx) if wincode::serialize(&tx).unwrap() == bytes => ("ok", String::new()),
             Ok(_) => ("different bytes", String::new()),
@@ -20,6 +21,7 @@ fn main() {
         };
         row("carrier", "crates");
         if version == "4.3.0" {
+            row("project", "rpcpool/preconfs-client");
             row("project", "solana-rpc/shipstern");
         }
     }

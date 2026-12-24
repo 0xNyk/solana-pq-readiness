@@ -79,6 +79,7 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "helius-labs/helius-sdk", "Helius SDK", None),
     ("Wallets, Infra & Core Baseline", "Lightprotocol/light-protocol", "Light Protocol", None),
     ("Wallets, Infra & Core Baseline", "rpcpool/yellowstone-grpc", "Yellowstone gRPC", None),
+    ("Wallets, Infra & Core Baseline", "rpcpool/preconfs-client", "Triton Preconfs Client", None),
     ("Wallets, Infra & Core Baseline", "solana-rpc/shipstern", "Yellowstone Vixen (Shipstern)", None),
     ("Wallets, Infra & Core Baseline", "sevenlabs-hq/carbon", "Carbon Indexer", None),
     ("Wallets, Infra & Core Baseline", "magicblock-labs/ephemeral-rollups-sdk", "MagicBlock Ephemeral Rollups", None),
@@ -155,6 +156,7 @@ REPOS = [
     ("Core SDKs & Frameworks", "solana-program/loader-v3", "Upgradeable Loader v3", None),
     ("Core SDKs & Frameworks", "solana-program/loader-v4", "Loader v4", None),
     ("Core SDKs & Frameworks", "solana-program/programmatic-signer", "Programmatic Signer", None),
+    ("Wallets, Infra & Core Baseline", "solana-foundation/solana-keychain", "Solana Keychain", None),
 ]
 
 # These repos cover many chains. The audit checks out and scores only their Solana code.
@@ -218,7 +220,8 @@ REVIEW_NOTES = {
     "anza-xyz/wallet-adapter": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
     "rpcpool/yellowstone-jet": "The cited checks use Jet's own PACKET_DATA_SIZE, which is 4,096 bytes. That covers size only. Jet then decodes each transaction with solana-transaction 4.3, which has no V2 format.",
     "solana-program/compute-budget": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
-    "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own.",
+    "solana-program/programmatic-signer": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
+    "solana-foundation/solana-keychain": "Experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends are opt-in and unaudited. Default backends still sign with Ed25519.",
     "firedancer-io/agave": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
     "paladin-bladesmith/paladin-solana": "The last commit on the default branch dates from December 2025.",
     "kevinheavey/solders": "Our tests confirm that Solders reads V1 and refuses V2.",
@@ -248,6 +251,10 @@ REVIEWED_LIMITS = {
     "BitGo/BitGoJS": ("The SDK declares a 1,232-byte limit but only a benchmark script uses it.", {
         ("modules/sdk-coin-sol/src/lib/constants.ts", "export const SOLANA_TRANSACTION_MAX_SIZE = 1232;"),
     }),
+    "solana-foundation/solana-keychain": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("rust/src/programmatic/mod.rs", "VersionedMessage::Legacy(_) | VersionedMessage::V0(_) => PACKET_DATA_SIZE,"),
+        }),
 }
 
 VALIDATOR_RUNTIME_REPOS = {

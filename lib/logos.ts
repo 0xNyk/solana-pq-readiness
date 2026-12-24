@@ -7,6 +7,7 @@ export const logos: Record<string, string> = {
   "solana-foundation/surfpool": "solana-foundation",
   "solana-foundation/solana-web3.js": "solana-foundation",
   "rpcpool/yellowstone-grpc": "rpcpool",
+  "rpcpool/preconfs-client": "rpcpool",
   "solana-rpc/shipstern": "rpcpool",
   "anza-xyz/pinocchio": "anza",
   "anza-xyz/wallet-adapter": "anza",
@@ -109,4 +110,5 @@ export const logos: Record<string, string> = {
   "solana-program/loader-v3": "solana-program",
   "solana-program/loader-v4": "solana-program",
   "solana-program/programmatic-signer": "solana-program",
+  "solana-foundation/solana-keychain": "solana-foundation",
 };

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@noble/post-quantum": "0.4.1",
     "web3js-v1": "npm:@solana/web3.js@1.99.0",
     "web3js-latest": "npm:@solana/web3.js@3.2.1",
     "web3js-experimental": "npm:@solana/web3.js@4.0.0-experimental-20261223183733",

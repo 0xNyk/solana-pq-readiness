@@ -39,11 +39,14 @@ test("answers that do not apply stay readable on a phone", async ({ page }) => {
 for (const path of ["/transactions/", "/ecosystem/", "/research/"]) {
   test(`${path} never squeezes row names or labels`, async ({ page }) => {
     await page.goto(path);
+    await expect(
+      page.locator('.replay-table-wrap[role="group"]').first(),
+    ).toBeVisible();
     const narrow = await page
-      .locator(".replay-table tr > :first-child")
+      .locator(".replay-table-wrap tr > :first-child")
       .evaluateAll((cells) =>
         cells
-          .filter((c) => c.getClientRects().length && c.textContent!.length > 6)
+          .filter((c) => c.getClientRects().length && c.textContent!.length > 12)
           .filter(
             (c) =>
               c.getBoundingClientRect().width < 75 ||

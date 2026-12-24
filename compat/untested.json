@@ -140,7 +140,7 @@
     }
   },
   "solana-program/programmatic-signer": {
-    "commit": "09b85cfb15144ef1db7db4f968ac05db3137da39",
+    "commit": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
     "reason": "It decodes messages for its own v1 payloads.",
     "label": "v1-only decoder",
     "library": {
