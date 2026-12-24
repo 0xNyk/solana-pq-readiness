@@ -857,6 +857,8 @@ fn log() { println!("old 1232-byte cap"); }
             "const HEAP = { v2: 8192 };",
             "const options = { txStoreSize: 8192 };",
             "const TX_READ_BYTES = 8192;",
+            "const TX_CHANNEL_SIZE = 8192;",
+            "const SOCKET_PACKET_SIZE = 8192;",
             "function estimateTransactionV2Size() {}",
             "const ORACLE_V2_PAYLOAD_LEN = 64;",
         ):
@@ -892,6 +894,7 @@ fn log() { println!("old 1232-byte cap"); }
             "src/choice.ts": "const n = big ? txBytes : 4096;\nif (m > txBytes) f();",
             "src/channel.rs": "fn f(tx: &Sender<u8>) -> bool { tx.len() > 4096 }",
             "src/cache.rs": "fn f(&self) -> bool { self.tx_cache.len() >= 4096 }",
+            "src/queue.rs": "const TX_CHANNEL_SIZE: usize = 4096;\nfn f(n: usize) -> bool { n > TX_CHANNEL_SIZE }",
             "src/type.rs": "type T = PacketBytes<4096>;",
             "src/log.rs": "const MAX_TX_LOG_BYTES: usize = 4096;\nfn f(n: usize) -> bool { n > MAX_TX_LOG_BYTES }",
             "src/page.ts": "const TX_LIMIT_MAX = 4096;\nif (limit > TX_LIMIT_MAX) reject();",
@@ -934,6 +937,10 @@ fn log() { println!("old 1232-byte cap"); }
             "src/uses.rs": rust + "use x::y MAX_TX \n" * 25000,
             "a.go": "package a\nconst MaxTxSize = 4096\n" + "\n".join(f"var x{i} = a{i}.MaxTxSize" for i in range(12000)),
             "src/quotes.ts": limit + "`" + "\\`" * 200000,
+            "b.go": "package a\nconst MaxTxSize = 4096\nvar x = c.MaxTxSize\nimport" + " " * 400000 + "x",
+            "src/types.rs": rust + "\n".join(f"const X{i}: usize = T{i}::MAX_TX_SIZE;" for i in range(12000)),
+            "src/attributes.rs": rust + "#[test]#[a]" * 40000,
+            "src/heads.rs": rust + "#[test] fn a " * 35000,
             "src/blocks.rs": rust + "#[test]\nfn a() {\n" * 20000,
             "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
         }

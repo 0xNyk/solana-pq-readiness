@@ -923,8 +923,8 @@ def off_curve_rejections(text: str, *, masked=False):
 
 
 _RUST_TEST_BLOCK = re.compile(
-    r"#\[\s*(?:cfg\s*\(\s*test\s*\)|test)\s*\]\s*(?:#\[[^\]]+\]\s*)*"
-    r"(?:pub(?:\([^)]*\))?\s+)?(?:mod\s+\w+|(?:async\s+)?fn\s+\w+[^;{}]*|impl\b[^;{}]*)\s*\{"
+    r"#\[\s*(?:cfg\s*\(\s*test\s*\)|test)\s*\]\s*(?:#\[[^\]]{1,300}\]\s*){0,9}"
+    r"(?:pub(?:\([^)]{0,99}\))?\s+)?(?:mod\s+\w+|(?:async\s+)?fn\s+\w+[^;{}]{0,1000}|impl\b[^;{}]{0,1000})\s*\{"
 )
 
 
@@ -1270,14 +1270,14 @@ _V1_TABLE = re.compile(
 _V2_LIMIT = re.compile(
     r"\bv2::(?:\{[^{}]{0,300}?)?\w{0,60}TRANSACTION_SIZE\b"
     rf"|\b(?i:\w{{0,60}}(?:tx|transaction)\w{{0,60}}\s*=\s*\{{[^{{}}]{{0,300}}?\bv2\s*:\s*(?:{_V2_SIZE}))\b"
-    rf"|\bV2(?:\(\w{{0,20}}\))?\s*=>\s*(?:{_V2_SIZE})\b|\bversion\w{{0,20}}(?:\(\))?\s*\{{[^{{}}]{{0,200}}?\b2\s*=>\s*(?:{_V2_SIZE})\b"
+    rf"|\bV2(?:\(\w{{0,20}}\))?\s*=>\s*(?:{_V2_SIZE})\b|\b\w{{0,20}}version\w{{0,20}}(?:\(\))?\s*\{{[^{{}}]{{0,200}}?\b2\s*=>\s*(?:{_V2_SIZE})\b"
 )
 _V2_NAME = re.compile(r"\b(?=\w*[vV]2)[A-Za-z_]\w*")
 _NAME_WORDS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 _NOT_A_LIMIT = set(
-    "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count".split()
+    "chunk capacity unit window buffer queue instruction account accounts log logs return heap batch compress min page count channel map set ring mempool dedup broadcast".split()
 )
-_OTHER_SIZE = set("store read stream header headers estimate recv receive history cache pool hash hashes".split())
+_OTHER_SIZE = set("store read stream header headers estimate recv receive history cache pool hash hashes socket".split())
 # Words in a name that says nothing beyond "the size of a transaction". `txHashes` and `tx_cache` say more.
 _PLAIN_SIZE_WORDS = set(
     "v 1 2 max maximum limit size bytes byte len length mtu tx txn transaction packet data wire raw serialized signed"
@@ -1353,12 +1353,14 @@ def imports_from_elsewhere(name, rel, text, code, defined):
     if rel.endswith(".rs"):
         paths = re.findall(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{name}\b", code) + re.findall(rf"\b(\w+)::(?:\w+::){{0,6}}{name}\b", code)
         # A capital letter starts a type, which belongs to this workspace unless it is imported from a crate.
-        types = {t: re.search(rf"\buse\s+(\w+)::[^;]{{0,300}}?\b{t}\b", code) for t in set(paths) if t[0].isupper()}
-        roots = {types[path][1] if types.get(path) else path for path in paths if path[0].islower() or types.get(path)}
+        types = {
+            word: crate for crate, rest in re.findall(r"\buse\s+(\w+)::([^;]{0,300})", code) for word in re.findall(r"[A-Z]\w*", rest)
+        }
+        roots = {types.get(path, path) for path in paths if path[0].islower() or types.get(path)}
         return bool(roots - here - {"crate", "super", "self"})
     if rel.endswith(".go"):
         # `c.MaxTxSize` is a field unless the file imports a package called c.
-        imported = {alias or path.rpartition("/")[2] for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(\w+)?[ \t]*"([^"\n]+)"[ \t]*$', text)}
+        imported = {alias or path.rpartition("/")[2] for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(?:(\w+)[ \t]+)?"([^"\n]+)"', text)}
         return bool((set(re.findall(rf"\b(\w+)\.{name}\b", code)) & imported) - here)
     for m in re.finditer(r"\bfrom\s{0,9}['\"]([^'\"\n]+)['\"]", text):
         names = text[max(0, m.start() - 2000) : m.start()].rpartition("import")[2]
