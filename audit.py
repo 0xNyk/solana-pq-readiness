@@ -656,7 +656,6 @@ def mask_other_ml_dsa(repo, rel, code):
 
 _BUDGET_ALIASES = [re.compile(p) for p in (
     r"\b(ComputeBudgetProgram|ComputeBudgetInstruction)\s+as\s+([A-Za-z$][\w$]*)",  # import { X as Y } or use X as Y
-    r"\{[^{}]*\b(ComputeBudgetProgram)\s*:\s*([A-Za-z$][\w$]*)[^{}]*\}\s*=(?!=)",  # const { X: Y } =
     r"\b(?:const|let|var)\s+(?=[^=;]{0,200}=\s*(?:\w+\s*\.\s*)?(ComputeBudgetProgram)[ \t]*(?:[;,]|\Z|\n(?!\s*[.?!(\[])))"
     r"([A-Za-z$][\w$]*)\s*(?::\s*typeof\s+[\w.]+\s*)?=",  # const Y = X
 )]
@@ -666,11 +665,38 @@ _WRAPPED_BUDGET_CALL = re.compile(
 )
 
 
+_BUDGET_PROPERTY = re.compile(r"[{,]\s*ComputeBudgetProgram\s*:\s*([A-Za-z$][\w$]*)\s*(?=[,}=])")
+_BRACKET = re.compile(r"[()\[\]{};]")
+_ASSIGNED = re.compile(r"\s*(?::[^=;(){}]*)?=(?![=>])|\s+of\b")  # { X: Y } = web3, { X: Y }: Web3 = web3
+_FUNCTION_BODY = re.compile(r"\s*(?::[^=;(){}]*)?(?:=>|\{)")  # ({ X: Y }) =>, f({ X: Y }: Web3) {
+
+
+def is_destructured(code, at):
+    """Whether { X: Y } around this position gives X a new name. An object with a property X looks the same inside."""
+    depth = 0
+    for m in _BRACKET.finditer(code, at, at + 4000):
+        if m[0] in "([{":
+            depth += 1
+        elif depth and m[0] != ";":
+            depth -= 1
+        elif not depth:
+            if m[0] == ";":
+                return False
+            if m[0] == ")":
+                return bool(_FUNCTION_BODY.match(code, m.end()))
+            if _ASSIGNED.match(code, m.end()):
+                return True
+            if not re.compile(r"\s*[,:)\]}]").match(code, m.end()):
+                return False
+    return False
+
+
 def plain_budget_calls(code):
     """Write renamed and wrapped legacy compute budget calls in the usual form. Every line keeps its number."""
     if "ComputeBudget" not in code:
         return code
     names = {m[2]: m[1] for pattern in _BUDGET_ALIASES for m in pattern.finditer(code)}
+    names |= {m[1]: "ComputeBudgetProgram" for m in _BUDGET_PROPERTY.finditer(code) if is_destructured(code, m.end())}
     if names:
         code = re.sub(
             r"(?<![\w$.])([A-Za-z$][\w$]*)(?=\s*[!?]?(?:\.|::)\s*set)", lambda m: names.get(m[1], m[1]), code
@@ -687,7 +713,7 @@ def prepare_code(repo, rel, code):
 
 
 _V2_SETTER = re.compile(
-    r"(?:\b([\w$]+)|[)\]!?])\s*\.\s*(set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize))\s*\("
+    r"(?:\b([\w$]+)|[)\]!?])\s*\.\s*(set(?:PriorityFeeLamports|ComputeUnitLimit|LoadedAccountsDataSizeLimit|HeapSize))\s*(?:\?\.\s*)?\("
 )
 
 

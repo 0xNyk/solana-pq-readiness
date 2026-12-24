@@ -12,7 +12,7 @@ Surfpool 1.12.0 reads none of the four V2 transactions, like 1.11.0. It accepts 
 
 The newest experimental web3.js sets V2 limits with methods such as `setComputeUnitLimit`. The legacy compute budget program shares some of those names, so the scanner counts them only on another object in a file that uses `TransactionV2`.
 
-It also finds legacy compute budget calls that are renamed on import or wrapped onto a new line.
+It also finds legacy compute budget calls that are renamed or wrapped onto a new line.
 
 The tracked pull requests are refreshed too. SIMD-0772 merged on December 23.
 
