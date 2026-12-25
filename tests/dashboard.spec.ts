@@ -74,13 +74,10 @@ test("simulator presets match the sampled mainnet transactions", () => {
 });
 
 test.describe("readiness dashboard", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-  });
-
   test("renders the canonical snapshot and labels low scores as source coverage", async ({
     page,
   }) => {
+    await page.goto("/");
     await expect(
       page.getByRole("heading", { name: "Solana PQ Readiness Index" }),
     ).toBeVisible();
@@ -95,6 +92,7 @@ test.describe("readiness dashboard", () => {
   });
 
   test("filters, sorts, and expands repository evidence", async ({ page }) => {
+    await page.goto("/");
     await page.locator("#search-input").fill("marginfi TS SDK");
     await expect(page.locator("#repo-count")).toHaveText("1");
 
@@ -126,6 +124,7 @@ test.describe("readiness dashboard", () => {
   test("exports the currently filtered repositories as CSV", async ({
     page,
   }) => {
+    await page.goto("/");
     await page.locator("#search-input").fill("marginfi TS SDK");
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export").click();
@@ -258,7 +257,10 @@ test.describe("readiness dashboard", () => {
     const table = page.locator("#sdk-tests table").filter({
       hasNot: page.getByText("anza-xyz/agave", { exact: true }),
     });
-    for (const { sdk, version } of sdkResults.tests) {
+    const tested = new Map<string, { sdk: string; version: string }>();
+    for (const { sdk, version } of sdkResults.tests)
+      tested.set(`${sdk}\0${version}`, { sdk, version });
+    for (const { sdk, version } of tested.values()) {
       const tests = sdkResults.tests.filter(
         (t) => t.sdk === sdk && t.version === version,
       );
@@ -341,6 +343,7 @@ test.describe("readiness dashboard", () => {
   });
 
   test("leads with the measured results", async ({ page }) => {
+    await page.goto("/");
     const { ml_dsa_44 } = study.groups["All non-vote transactions"].schemes;
     await expect(
       page.getByRole("heading", {
@@ -436,6 +439,7 @@ test.describe("readiness dashboard", () => {
   });
 
   test("opens and closes the methodology", async ({ page }) => {
+    await page.goto("/");
     await page.locator("#methodology-btn").click();
     await expect(page.locator("#info")).toBeVisible();
     await expect(page.locator("#methodology-list li")).toHaveCount(5);
@@ -445,7 +449,7 @@ test.describe("readiness dashboard", () => {
 
   test("keeps the dashboard usable on a narrow viewport", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.reload();
+    await page.goto("/");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(375);
@@ -460,6 +464,7 @@ test.describe("readiness dashboard", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
     await expect(page.locator("#rows .row").first()).toHaveAccessibleName(
       /Off-curve.*TxV2.*kit usage.*\/100/,
     );
@@ -482,7 +487,7 @@ test.describe("readiness dashboard", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 930, height: 900 });
-    await page.reload();
+    await page.goto("/");
     const overflow = await page.locator("#rows .identity").evaluateAll(
       (nodes) =>
         nodes.filter((node) => {
@@ -496,6 +501,7 @@ test.describe("readiness dashboard", () => {
   test("retries malformed evidence and caches the successful result", async ({
     page,
   }) => {
+    await page.goto("/");
     const repo = snapshot.repos[0];
     await page.locator("#search-input").fill(repo.repo);
     const row = page.locator("#rows button.row").filter({ hasText: repo.repo });
@@ -605,9 +611,15 @@ test("exports one consistent snapshot and all pinned evidence", async ({
     ...feed,
     repos: feed.repos.map(({ support, ...repo }: { support: object }) => repo),
   }).toEqual(published);
-  for (const repo of snapshot.repos) {
-    const evidence = await request.get("/evidence/" + repo.head_sha + ".json");
-    expect(await evidence.json()).toEqual(repo);
+  for (let i = 0; i < snapshot.repos.length; i += 24) {
+    await Promise.all(
+      snapshot.repos.slice(i, i + 24).map(async (repo) => {
+        const evidence = await request.get(
+          "/evidence/" + repo.head_sha + ".json",
+        );
+        expect(await evidence.json()).toEqual(repo);
+      }),
+    );
   }
 });
 test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({

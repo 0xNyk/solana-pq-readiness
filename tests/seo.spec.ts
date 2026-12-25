@@ -3,6 +3,7 @@ import { reportPages } from "../lib/sections";
 import { origin as siteUrl, reportPath } from "../lib/site";
 import snapshot from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
+import { waitForPageEffects } from "./helpers";
 
 type JsonLdEntry = {
   "@type"?: string;
@@ -136,8 +137,8 @@ test.describe("technical SEO", () => {
       if (/vercel|va\.vercel-scripts|analytics/i.test(request.url()))
         analyticsRequests.push(request.url());
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto("/", { waitUntil: "load" });
+    await waitForPageEffects(page);
     expect(analyticsRequests).toEqual([]);
   });
 });

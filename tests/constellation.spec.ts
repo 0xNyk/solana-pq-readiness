@@ -14,14 +14,11 @@ const checks = [
 ] as const;
 
 test.describe("Constellation readiness dashboard", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/constellation/");
-  });
-
   test("publishes a separate proposal-based score for every repository", async ({
     page,
     request,
   }) => {
+    await page.goto("/constellation/");
     await expect(
       page.getByRole("heading", { name: /Constellation Readiness/i }),
     ).toBeVisible();
@@ -38,6 +35,7 @@ test.describe("Constellation readiness dashboard", () => {
   test("filters, sorts, expands evidence, and exports only Constellation rows", async ({
     page,
   }) => {
+    await page.goto("/constellation/");
     await page.locator("#search-input").fill("marginfi TS SDK");
     await expect(page.locator("#repo-count")).toHaveText("1");
     const row = page.locator("#rows button.row").first();
@@ -82,6 +80,7 @@ test.describe("Constellation readiness dashboard", () => {
 
   test("keeps proposal-based checks usable on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/constellation/");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(375);
@@ -94,6 +93,7 @@ test.describe("Constellation readiness dashboard", () => {
   test("links every row to its repository report and keeps evidence pinned", async ({
     page,
   }) => {
+    await page.goto("/constellation/");
     const repo = constellation.repos[0];
     await expect(
       page.locator(
