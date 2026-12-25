@@ -35,6 +35,38 @@ SUITE = json.loads((COMPAT / "runtime-suite.json").read_text())
 STABLE = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
 
 
+def _outcomes_fields(fixtures, lookup, tested_at):
+    items = [
+        {
+            "transaction": w["transaction"],
+            "bytes": w["bytes"],
+            "result": lookup(w),
+        }
+        for w in sorted(fixtures, key=lambda w: w["bytes"])
+    ]
+    return {
+        "fixtures": len(items),
+        "passed": sum(item["result"] == "ok" for item in items),
+        "unreadable": sum(item["result"] == "cannot read" for item in items),
+        "tested_at": tested_at,
+        "outcomes": items,
+    }
+
+
+def _size_probes(tested_at, items):
+    items = list(items)
+    return {
+        "tested_at": tested_at,
+        "exact_at_limit": {
+            str(limit): {
+                "passed": sum(ok for size, ok in items if size == limit),
+                "tested": sum(size == limit for size, _ in items),
+            }
+            for limit in (8192, 12288)
+        },
+    }
+
+
 def collect(results, wires):
     fixtures = [w for w in wires if w["format"] == "v2"]
     transactions = {w["transaction"] for w in fixtures}
@@ -71,17 +103,14 @@ def collect(results, wires):
         wallet = package == "@solflare-wallet/sdk"
 
         def key_for(w):
-            return f"v2 {w['bytes']} B" if wallet else w["transaction"]
+            return f"{w['format']} {w['bytes']} B" if wallet else w["transaction"]
 
         ids = {key_for(w) for w in fixtures}
-        known = {
-            f"{w['format']} {w['bytes']} B" if wallet else w["transaction"]
-            for w in wires
-        }
+        known = {key_for(w) for w in wires}
         if len(known) != len(wires):
             raise ValueError("Ambiguous V2 wallet fixture sizes")
         controls = {
-            f"{w['format']} {w['bytes']} B" if wallet else w["transaction"]: w["format"]
+            key_for(w): w["format"]
             for w in wires
             if w["format"] in ("legacy", "v0")
         }
@@ -176,24 +205,11 @@ def collect(results, wires):
             }
             for version in sorted(versions.keys() - set(ordered))
         ]
-        passed = sum(outcome == "ok" for outcome in current.values())
-        unreadable = sum(outcome == "cannot read" for outcome in current.values())
         evidence[repo] = {
             "package": package,
             "versions": ordered,
             "version": ordered[-1],
-            "fixtures": len(ids),
-            "passed": passed,
-            "unreadable": unreadable,
-            "tested_at": results["tested_at"],
-            "outcomes": [
-                {
-                    "transaction": w["transaction"],
-                    "bytes": w["bytes"],
-                    "result": current[key_for(w)],
-                }
-                for w in sorted(fixtures, key=lambda w: w["bytes"])
-            ],
+            **_outcomes_fields(fixtures, lambda w: current[key_for(w)], results["tested_at"]),
             **({"experimental": experimental} if experimental else {}),
             **({"decoder": decoders[ordered[-1]]} if wallet else {}),
         }
@@ -259,37 +275,19 @@ def collect_projects(results, wires):
         if repo.lower() in PACKAGES:
             raise ValueError(f"{repo}: mapped twice")
         project = PROJECTS[repo]
-        v2 = [outcomes[w["transaction"]] for w in fixtures]
         evidence[repo.lower()] = {
             "package": project["package"],
             "versions": [project["version"]],
             "version": project["version"],
             "entry": project["entry"],
             **({"source_built": True} if project.get("source_built") else {}),
-            "fixtures": len(v2),
-            "passed": v2.count("ok"),
-            "unreadable": v2.count("cannot read"),
-            "tested_at": results["tested_at"],
-            "outcomes": [
-                {
-                    "transaction": w["transaction"],
-                    "bytes": w["bytes"],
-                    "result": outcomes[w["transaction"]],
-                }
-                for w in fixtures
-            ],
+            **_outcomes_fields(fixtures, lambda w: outcomes[w["transaction"]], results["tested_at"]),
         }
         if sizes[repo]:
-            evidence[repo.lower()]["size_probes"] = {
-                "tested_at": results["tested_at"],
-                "exact_at_limit": {
-                    str(limit): {
-                        "passed": sum(ok for (size, _), ok in sizes[repo].items() if size == limit),
-                        "tested": sum(size == limit for size, _ in sizes[repo]),
-                    }
-                    for limit in (8192, 12288)
-                },
-            }
+            evidence[repo.lower()]["size_probes"] = _size_probes(
+                results["tested_at"],
+                ((size, ok) for (size, _), ok in sizes[repo].items()),
+            )
     return evidence
 
 
@@ -393,19 +391,10 @@ def attach_boundaries(evidence, profile):
                     item for item in proof["experimental"] if item["version"] == version
                 )
             )
-            target["size_probes"] = {
-                "tested_at": profile["tested_at"],
-                "exact_at_limit": {
-                    str(limit): {
-                        "passed": sum(
-                            r["bytes"] == limit and r["boundary"] == "exact"
-                            for r in rows
-                        ),
-                        "tested": sum(r["bytes"] == limit for r in rows),
-                    }
-                    for limit in (8192, 12288)
-                },
-            }
+            target["size_probes"] = _size_probes(
+                profile["tested_at"],
+                ((r["bytes"], r["boundary"] == "exact") for r in rows),
+            )
     if builds:
         raise ValueError(f"Unmatched boundary builds: {sorted(builds)}")
     return evidence
@@ -429,9 +418,11 @@ def runtime_fields(repo, head=None):
     evidence = measurements().get(repo.lower())
     if not evidence:
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
-        why = next((w for r, w in UNSCORED.items() if r.lower() == repo.lower()), None)
         # Both claims cover only the commit we read. A newer scan drops them.
-        name = next((r for r in UNSCORED if r.lower() == repo.lower()), None)
+        name, why = next(
+            ((r, w) for r, w in UNSCORED.items() if r.lower() == repo.lower()),
+            (None, None),
+        )
         if head and head != read_at:
             read_at = None
         if why and head and head != why["commit"]:

@@ -3,15 +3,18 @@ import argparse
 import base64
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from mainnet import unbase58  # noqa: E402
+
 MAINNET = "https://api.mainnet-beta.solana.com"
 EDGENET = "https://edgenet.solana.com"
 LOADER = "BPFLoaderUpgradeab1e11111111111111111111111"
-ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
 def rpc(url, method, params):
@@ -22,13 +25,6 @@ def rpc(url, method, params):
     if response.get("result") is None:
         raise ValueError(f"{method} returned no result")
     return response["result"]
-
-
-def address_bytes(value):
-    n = 0
-    for char in value:
-        n = n * 58 + ALPHABET.index(char)
-    return n.to_bytes(32, "big")
 
 
 def verify_programs(programs):
@@ -54,13 +50,13 @@ def verify_programs(programs):
                 raise ValueError("Loader changed")
             continue
         data = accounts[address]
-        expected = b"\x02\0\0\0" + address_bytes(address)
+        expected = b"\x02\0\0\0" + unbase58(address)
         if not data or data["owner"] != LOADER or program["owner"] != LOADER or base64.b64decode(program["data"][0]) != expected:
             raise ValueError("ProgramData reference changed")
         record = base64.b64decode(data["data"][0])
         authority = p["upgrade_authority"]
         prefix = b"\x03\0\0\0" + p["last_deployed_slot"].to_bytes(8, "little")
-        prefix += b"\x01" + address_bytes(authority) if authority else b"\x00"
+        prefix += b"\x01" + unbase58(authority) if authority else b"\x00"
         if not record.startswith(prefix):
             raise ValueError("Deployment metadata changed. Review before updating the snapshot.")
     return min(slots)

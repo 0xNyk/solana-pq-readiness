@@ -2598,21 +2598,17 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "fix": "Check the version dispatch and run signed V2 transactions at 8,191, 8,192 and 8,193 bytes through RPC and TPU.",
             "evidence": [wire_hardcaps[0], wire_txv2_support[0]],
         }
-    elif incomplete is not None and not wire_hardcaps:
+    elif not wire_hardcaps and (incomplete is not None or scanner_inputs["partialSelector"]):
         checks["wire_limit"] = {
             "status": "PARTIAL",
             "points": 10,
             "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
             "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
-            "evidence": [js_switches[incomplete], js_limits[incomplete]],
-        }
-    elif selected and not wire_hardcaps and not all(full for _, full in selected.values()):
-        checks["wire_limit"] = {
-            "status": "PARTIAL",
-            "points": 10,
-            "summary": "The size check distinguishes v1 from legacy transactions. The scanner could not confirm an 8,192-byte v2 path.",
-            "fix": "Check the v2 version byte and apply the 8,192-byte limit to both transactions and transaction messages.",
-            "evidence": [ev for ev, _ in selected.values()][:2],
+            "evidence": (
+                [js_switches[incomplete], js_limits[incomplete]]
+                if incomplete is not None
+                else [ev for ev, _ in selected.values()][:2]
+            ),
         }
     elif newer_cap and not wire_hardcaps:
         checks["wire_limit"] = {

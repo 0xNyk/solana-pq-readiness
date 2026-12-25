@@ -5,9 +5,8 @@ Random blocks hold too few transactions of rarely used programs. This lists ever
 signature that mentions the program in the window, draws a seeded random sample
 and measures it exactly like blocks.py. Results are not comparable with network shares.
 """
-import argparse, csv, gzip, io, json, random, time
+import argparse, csv, gzip, json, random, time
 from datetime import datetime, timezone
-from pathlib import Path
 
 import blocks
 
@@ -56,9 +55,7 @@ def main():
         rows.append([str(v) for v in row])
         if i % 50 == 49: print(f"{i + 1}/{len(chosen)}", flush=True)
         time.sleep(0.4)
-    buffer = io.StringIO(); w = csv.writer(buffer, lineterminator="\n")
-    w.writerow(["row", *blocks.FIELDS[1:11], "slot", *blocks.FIELDS[12:]]); w.writerows(rows)
-    data.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+    blocks.write_rows(data, ["row", *blocks.FIELDS[1:11], "slot", *blocks.FIELDS[12:]], rows)
     out = {"collected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "program": a.name, "days": a.days, "seed": blocks.SEED, "listed": len(found), "summary": summary(rows)}
     result.write_text(json.dumps(out, indent=1) + "\n")
     print(f"saved {len(rows)} of {len(found):,}")

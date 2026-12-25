@@ -4,7 +4,7 @@
 Draws random blocks from blocks.json, then random transactions inside each one,
 and adds transactions that the model puts over 8,192 B.
 """
-import base64, csv, gzip, json, random, struct, time
+import base64, csv, gzip, json, random, time
 from pathlib import Path
 
 import blocks
@@ -20,13 +20,12 @@ def main():
     study = json.loads((HERE / "blocks.json").read_text())
     with gzip.open(HERE / "blocks.csv.gz", "rt", newline="") as f: rows = list(csv.DictReader(f))
     rng, out = random.Random(blocks.SEED), []
-    options = {"encoding": "base64", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": False, "commitment": "finalized"}
     for number in sorted(rng.sample(range(len(study["blocks"])), PICK_BLOCKS)):
         slot = study["blocks"][number]["slot"]
         mine = [r for r in rows if int(r["block"]) == number]
         fits, over = [r for r in mine if wire_size(r) <= 8192], [r for r in mine if wire_size(r) > 8192]
         chosen = rng.sample(fits, min(FITTING, len(fits))) + rng.sample(over, min(OVERSIZED, len(over)))
-        transactions = blocks.rpc("getBlock", [slot, options])["result"]["transactions"]
+        transactions = blocks.rpc("getBlock", [slot, blocks.OPTS])["result"]["transactions"]
         for r in chosen:
             tx = transactions[int(r["index"])]
             decoded = blocks.decode_wire_transaction(base64.b64decode(tx["transaction"][0]), tx.get("version"))

@@ -5,9 +5,8 @@ Agave 5.0 ranks a transaction by what the leader earns divided by its cost, and 
 as a share of the block (core/src/transaction_priority.rs at v5.0.0-beta.0). Older releases and the other clients
 leave bytes out. Fees, requested compute and sizes are measured. The post-quantum sizes and ranks are modeled.
 """
-import argparse, base64, csv, gzip, io, json, struct, sys, time
+import argparse, base64, gzip, json, struct, sys, time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -145,9 +144,7 @@ def collect():
 
 
 def save(rows):
-    buffer = io.StringIO()
-    w = csv.writer(buffer, lineterminator="\n"); w.writerow(FIELDS); w.writerows(rows)
-    DATA.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+    replay.write_rows(DATA, FIELDS, rows)
 
 
 class Sample:
@@ -231,15 +228,9 @@ def main():
     p.add_argument("--check", action="store_true", help="recompute the saved summary from the saved rows")
     a = p.parse_args()
     if a.collect: save(collect())
-    old = json.loads(RESULT.read_text()) if RESULT.exists() else {}
     sample = load()
-    result = {"collected_at": old.get("collected_at"), **summarize(sample)}
-    if a.collect or not result["collected_at"]: result["collected_at"] = datetime.now(timezone.utc).date().isoformat()
-    if a.check:
-        if result != old: raise SystemExit("the saved summary does not match the rows")
-        print(f"verified {len(sample.slot):,} transactions in {len(sample.slots):,} blocks"); return
-    RESULT.write_text(json.dumps(result, indent=1) + "\n")
-    print(f"saved {len(sample.slot):,} transactions in {len(sample.slots):,} blocks")
+    desc = f"{len(sample.slot):,} transactions in {len(sample.slots):,} blocks"
+    replay.finish(RESULT, summarize(sample), check=a.check, collected=a.collect, verified=f"verified {desc}", saved=f"saved {desc}")
 
 
 if __name__ == "__main__": main()

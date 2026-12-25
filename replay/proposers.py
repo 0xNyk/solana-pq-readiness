@@ -15,8 +15,7 @@ model spreads Agave's 5 MiB per 200 ms over the four 50 ms slots, which leaves t
 layout of the fields the paper names. The fee payer's address and post-quantum key each appear twice in a private
 fragment. Slice padding, inclusion fees and changes in behavior are left out.
 """
-import argparse, csv, gzip, io, json, sys, time
-from datetime import datetime, timezone
+import argparse, gzip, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -69,22 +68,12 @@ def collect(s):
         wanted = set(s.index[s.block == np.searchsorted(s.slots, slot)].tolist())
         rows += [[slot, i, len(inclusion.writable(tx)[1])] for i, tx in enumerate(block["transactions"]) if i in wanted]
         time.sleep(1)
-    buffer = io.StringIO()
-    w = csv.writer(buffer, lineterminator="\n"); w.writerow(FIELDS); w.writerows(rows)
-    DATA.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
-
-
-def load_sample():
-    """Load the block sample and per-transaction indexes from capacity.csv.gz."""
-    s = capacity.load()
-    with gzip.open(capacity.DATA, "rt") as f:
-        f.readline(); s.index = np.loadtxt(f, delimiter=",", dtype=np.int64)[:, 1]
-    return s
+    capacity.replay.write_rows(DATA, FIELDS, rows)
 
 
 def load():
     """The rows of the nearly full blocks, with the writable accounts of each."""
-    s = load_sample()
+    s = capacity.load()
     if not DATA.exists(): return s, None
     with gzip.open(DATA, "rt") as f:
         if f.readline().strip().split(",") != FIELDS: raise ValueError("unexpected columns")
@@ -110,11 +99,7 @@ def summarize(s, picked):
             for m in LIMITS:
                 entry["need_mib"][str(m)] = round(float(np.median(per_unit * m * 1e6)) / 2**20, 1)
                 entry["kept"][str(m)] = {name: pct(capacity.kept(per_unit * m * 1e6, cap).mean()) for name, cap in CAPS.items()}
-            # Full blocks cluster in time, so whole days are resampled. Few days make the range indicative.
-            share, rng = capacity.kept(per_unit * 100e6, CAPS["5 MiB"]), np.random.default_rng(capacity.DRAW_SEED)
-            groups = [share[day == d] for d in np.unique(day)]
-            draws = [np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))]).mean() for _ in range(3000)]
-            entry["kept_at_100m_range"] = [pct(v) for v in np.percentile(draws, [2.5, 97.5])]
+            entry["kept_at_100m_range"] = capacity.day_range(capacity.kept(per_unit * 100e6, CAPS["5 MiB"]), day)
             # Part of every block's transactions uses this way and the rest sends one copy.
             entry["kept_at_100m_by_share"] = [pct(capacity.kept((x * per_unit + (100 - x) * need["one"]) * 1e6, CAPS["5 MiB"]).mean()) for x in SHARES]
             out["schemes"][scheme][way] = entry
@@ -130,15 +115,10 @@ def main():
     p.add_argument("--collect", action="store_true", help="fetch the nearly full blocks again")
     p.add_argument("--check", action="store_true", help="recompute the saved summary from the saved rows")
     a = p.parse_args()
-    old = json.loads(RESULT.read_text()) if RESULT.exists() else {}
-    if a.collect: collect(load_sample())
-    result = {"collected_at": old.get("collected_at"), **summarize(*load())}
-    if a.collect or not result["collected_at"]: result["collected_at"] = datetime.now(timezone.utc).date().isoformat()
-    if a.check:
-        if result != old: raise SystemExit("the saved summary does not match the rows")
-        print(f"verified {result['transactions']:,} transactions in {result['blocks']} nearly full blocks"); return
-    RESULT.write_text(json.dumps(result, indent=1) + "\n")
-    print(f"saved {result['transactions']:,} transactions in {result['blocks']} nearly full blocks")
+    if a.collect: collect(capacity.load())
+    payload = summarize(*load())
+    desc = f"{payload['transactions']:,} transactions in {payload['blocks']} nearly full blocks"
+    capacity.replay.finish(RESULT, payload, check=a.check, collected=a.collect, verified=f"verified {desc}", saved=f"saved {desc}")
 
 
 if __name__ == "__main__": main()

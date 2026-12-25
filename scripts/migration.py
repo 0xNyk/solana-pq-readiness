@@ -4,13 +4,15 @@
 The default run recomputes data/migration.json from its saved inputs. --record reads the inputs again
 from mainnet and the pinned sources, stops if a pinned source no longer says what we quote, and rewrites the file.
 """
-import argparse, base64, json, re, subprocess, sys, urllib.request
+import argparse, base64, json, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.verify_snapshot import MAINNET, rpc  # noqa: E402
+
 FILE = ROOT / "data/migration.json"
-RPC = "https://api.mainnet-beta.solana.com"
 AGAVE_VERSION = "4.5.1"
 AGAVE = ("anza-xyz/agave", "71c3b6a03aa6cb829635b3a1b57c5be3a4352250")  # the release most stake runs
 REGISTRY = ("solana-program/pq-key-registry", "c9fedb9979a0d928b78c2cc9db03fadb90734958")
@@ -34,13 +36,6 @@ KEY_AND_SIGNATURE = {"ML-DSA-44": 1_312 + 2_420, "FN-DSA-512": 897 + 666}
 TRANSFER_MESSAGE = 42 + 8 + 3 * 32 + 4 + 2 + 12
 
 
-def rpc(method, params=()):
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-    request = urllib.request.Request(RPC, body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)["result"]
-
-
 def source(repo, path):
     slug, commit = repo
     return subprocess.run(["gh", "api", f"repos/{slug}/contents/{path}?ref={commit}", "-H", "Accept: application/vnd.github.raw"],
@@ -61,7 +56,7 @@ def block_limits(params, active_100m):
 
 def record():
     for name, address in FEATURES.items():
-        account = rpc("getAccountInfo", [address, {"encoding": "base64"}])["value"]
+        account = rpc(MAINNET, "getAccountInfo", [address, {"encoding": "base64"}])["value"]
         if not account or base64.b64decode(account["data"][0])[0] != 1:
             raise ValueError(f"{name} is not active")
     if json.loads(subprocess.run(["gh", "api", f"repos/{AGAVE[0]}/commits/v{AGAVE_VERSION}"], check=True, capture_output=True, text=True, timeout=60).stdout)["sha"] != AGAVE[1]:
@@ -74,14 +69,14 @@ def record():
     rows = {n: int(v) for n, v in re.findall(r"\| ([^|]+?) \| (\d+) \|", bench)}
     if (rows["create (bump 255)"], rows["create (bump 254)"], rows["update"]) != (2_025, 2_357, 1_337_419):
         raise ValueError("The registry benchmark changed")
-    samples = rpc("getRecentPerformanceSamples", [360])
+    samples = rpc(MAINNET, "getRecentPerformanceSamples", [360])
     seconds, slots = sum(s["samplePeriodSecs"] for s in samples), sum(s["numSlots"] for s in samples)
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "limits": block_limits(source(AGAVE, "runtime/src/slot_params.rs"), True),
         "observed": {"hours": round(seconds / 3600, 1), "slot_ms": round(1000 * seconds / slots, 1),
                      "transactions_per_second": round(sum(s["numNonVoteTransactions"] for s in samples) / seconds)},
-        "deposit_lamports": rpc("getMinimumBalanceForRentExemption", [74]),
+        "deposit_lamports": rpc(MAINNET, "getMinimumBalanceForRentExemption", [74]),
     }
 
 
