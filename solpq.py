@@ -286,10 +286,7 @@ def render(result):
                         for limit, item in counts.items()
                     )
                     print(f"Offline exact round trips · {build['version']} · {summary} · unscored")
-            print(
-                "https://solpq.xyz/transactions/#"
-                + ("code-matrix" if f.get("decoder") else "sdk-tests")
-            )
+            print(compatibility_link(f))
     elif result["kind"] != "snapshot":
         print(
             "Source only. No local runtime test. Lean cross-check "
@@ -307,6 +304,17 @@ def render(result):
             print("  Next: " + c["fix"])
     if "regressions" in result:
         print("\nRegressions: " + (", ".join(result["regressions"]) or "none"))
+
+
+def compatibility_link(evidence):
+    # Same table as the report page in app/Evidence.tsx.
+    if evidence.get("entry"):
+        anchor = "project-tests"
+    elif evidence.get("decoder"):
+        anchor = "code-matrix"
+    else:
+        anchor = "sdk-tests"
+    return "https://solpq.xyz/transactions/#" + anchor
 
 
 def main():
