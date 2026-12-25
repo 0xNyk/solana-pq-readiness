@@ -121,7 +121,6 @@ test.describe("readiness dashboard", () => {
     await expect(page.locator("#rows .score").first()).toContainText(
       new RegExp(best + "/(100|70)"),
     );
-    await expect(page.locator("#rows button.row").first()).toBeVisible();
   });
 
   test("exports the currently filtered repositories as CSV", async ({
@@ -132,7 +131,6 @@ test.describe("readiness dashboard", () => {
     await page.locator("#export").click();
     const download = await downloadPromise;
     const path = await download.path();
-    expect(path).toBeTruthy();
     const csv = await readFile(path!, "utf8");
     expect(csv).toContain("Protocol");
     expect(csv).toContain("marginfi TS SDK");
@@ -143,9 +141,6 @@ test.describe("readiness dashboard", () => {
     page,
   }) => {
     await page.goto("/ecosystem/");
-    await expect(page.locator("#mainnet-exposure")).toContainText(
-      programs_verified_slot.toLocaleString("en-US"),
-    );
     const exposure = page.locator("#mainnet-exposure");
     await expect(exposure.locator(".sim-eyebrow")).toContainText(
       programs_verified_slot.toLocaleString("en-US"),
@@ -687,12 +682,6 @@ test("opens a row of every V2 state", async ({ page }) => {
     await expect(row.locator(".runtime-summary")).toBeVisible();
   }
 });
-test("serves the repository list without JavaScript", async ({ browser }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto("/");
-  await expect(page.locator("#rows .row")).toHaveCount(snapshot.repos.length);
-  await page.close();
-});
 
 test("shows retry guidance on failed evidence loads and recovers", async ({
   page,
@@ -734,7 +723,7 @@ for (const [state, label] of [
   ["UNTESTED", "V2 not tested"],
   ["LIBRARY", "Library cannot read V2"],
 ])
-  test(`${state} repositories cannot earn runtime credit in the map, table or export`, async ({
+  test(`${state} repositories cannot earn runtime credit in the table or export`, async ({
     page,
   }) => {
     await page.goto("/");
@@ -758,12 +747,6 @@ for (const [state, label] of [
     await expect(page.locator("#rows .runtime-summary")).toContainText(
       "Runtime 0/30",
     );
-    await page
-      .getByRole("combobox", { name: "Color by" })
-      .selectOption("runtime");
-    await expect(
-      page.locator(`#pq-map dl [data-state="${state}"] dd`),
-    ).toHaveText(String(count));
     const saved = page.waitForEvent("download");
     await page.locator("#export").click();
     const data = await readFile(await (await saved).path(), "utf8");

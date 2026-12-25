@@ -17,13 +17,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LeanSnapshotVerificationTests(unittest.TestCase):
-    def _fixture_root(self, source: str) -> Path:
+    def _fixture_root(self, files: str | dict[str, str]) -> Path:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
-        path = root / "src" / "client.ts"
-        path.parent.mkdir(parents=True)
-        path.write_text(source, encoding="utf-8")
+        items = {"src/client.ts": files} if isinstance(files, str) else files
+        for rel, source in items.items():
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(source, encoding="utf-8")
         return root
 
     def _scoreboard_row(self):
@@ -48,27 +50,31 @@ const tx = new TransactionMessage().setTransactionMessageFeePayerSigner(owner);
         row["source_check"] = verify_sources(extractor(), root, "scoreboard", row)
         return row
 
-    def _constellation_row(self):
-        root = self._fixture_root(
-            """const estimate = await simulateAndUpdateComputeUnitLimit(tx);
-setComputeUnitPrice({ microLamports: 1n });
-setComputeUnitLimit({ units: estimate });
-await sendTransaction(tx, { maxRetries: 3 });
-await getSignatureStatuses([signature]);
-"""
-        )
-        row = constellation.analyze(root, "example/constellation", "b" * 40)
+    def _constellation_row(
+        self,
+        files: str | dict[str, str] = (
+            "const estimate = await simulateAndUpdateComputeUnitLimit(tx);\n"
+            "setComputeUnitPrice({ microLamports: 1n });\n"
+            "setComputeUnitLimit({ units: estimate });\n"
+            "await sendTransaction(tx, { maxRetries: 3 });\n"
+            "await getSignatureStatuses([signature]);\n"
+        ),
+        repo="example/constellation",
+        sha="b" * 40,
+    ):
+        root = self._fixture_root(files)
+        row = constellation.analyze(root, repo, sha)
         row.update(
             {
                 "name": "Fixture",
-                "repo": "example/constellation",
+                "repo": repo,
                 "category": "Fixture",
-                "url": "https://github.com/example/constellation",
+                "url": f"https://github.com/{repo}",
                 "stars": 1,
                 "language": "TypeScript",
                 "default_branch": "main",
-                "head_sha": "b" * 40,
-                "short_sha": "b" * 8,
+                "head_sha": sha,
+                "short_sha": sha[:8],
             }
         )
         row["source_check"] = verify_sources(extractor(), root, "constellation", row)
@@ -105,24 +111,14 @@ await getSignatureStatuses([signature]);
             verifier.verify_snapshot("scoreboard", snapshot)
 
     def test_rejects_false_constellation_pass_across_scopes(self):
-        root = self._fixture_root("setComputeUnitPrice({ microLamports: 1n });")
-        second = root / "src" / "limit.ts"
-        second.write_text("setComputeUnitLimit({ units: 1000 });", encoding="utf-8")
-        row = constellation.analyze(root, "example/cross-scope", "c" * 40)
-        row.update(
+        row = self._constellation_row(
             {
-                "name": "Fixture",
-                "repo": "example/cross-scope",
-                "category": "Fixture",
-                "url": "https://github.com/example/cross-scope",
-                "stars": 1,
-                "language": "TypeScript",
-                "default_branch": "main",
-                "head_sha": "c" * 40,
-                "short_sha": "c" * 8,
-            }
+                "src/client.ts": "setComputeUnitPrice({ microLamports: 1n });",
+                "src/limit.ts": "setComputeUnitLimit({ units: 1000 });",
+            },
+            repo="example/cross-scope",
+            sha="c" * 40,
         )
-        row["source_check"] = verify_sources(extractor(), root, "constellation", row)
         self.assertEqual(row["checks"]["fee_efficiency"]["points"], 10)
         row["checks"]["fee_efficiency"].update({"status": "PASS", "points": 20})
         row["score"] += 10
@@ -197,6 +193,7 @@ await getSignatureStatuses([signature]);
                 self.assertEqual(prior, path.read_bytes())
 
     def test_missing_lean_does_not_replace_scoreboard_files(self):
+        row = self._scoreboard_row()
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             snapshot = root / "scoreboard.json"
@@ -206,26 +203,21 @@ await getSignatureStatuses([signature]);
             with (
                 patch.object(audit, "DATA_DIR", root),
                 patch.object(audit, "BASE_DIR", root),
-                patch.object(verifier, "LEAN", "missing-lean", create=True),
+                patch.object(verifier, "LEAN", "missing-lean"),
             ):
-                with self.assertRaises((FileNotFoundError, RuntimeError)):
-                    audit.write_reports(
-                        [self._scoreboard_row()], datetime.now(timezone.utc)
-                    )
+                with self.assertRaisesRegex(RuntimeError, "Cannot run Lean"):
+                    audit.write_reports([row], datetime.now(timezone.utc))
             self.assertEqual(snapshot.read_text(), '{"previous": true}\n')
             self.assertEqual(summary.read_text(), "previous summary\n")
 
     def test_missing_lean_does_not_replace_constellation_file(self):
+        row = self._constellation_row()
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "constellation.json"
             path.write_text('{"previous": true}\n', encoding="utf-8")
-            with (
-                patch.object(verifier, "LEAN", "missing-lean", create=True),
-            ):
-                with self.assertRaises((FileNotFoundError, RuntimeError)):
-                    constellation.write_report(
-                        [self._constellation_row()], path, datetime.now(timezone.utc)
-                    )
+            with patch.object(verifier, "LEAN", "missing-lean"):
+                with self.assertRaisesRegex(RuntimeError, "Cannot run Lean"):
+                    constellation.write_report([row], path, datetime.now(timezone.utc))
             self.assertEqual(path.read_text(), '{"previous": true}\n')
 
 

@@ -7,16 +7,61 @@ function scan(repo: string) {
   return row;
 }
 
-const figures = [
-  "5.01x",
-  "150,000",
-  "0/100",
-  "2,048 B",
-  "225.8 ms",
-  "231.1 ms",
-  "221.9 ms",
-  "13/13",
-  "96.6 us",
+const receiptChecks: [string, (string | (() => string))[]][] = [
+  ["#jito-bundle-receipt", ["Measured", "Source"]],
+  [
+    "#falcon512-diff-receipt",
+    ["0/100", "16.8%", "34,034,726", "34,034,727", "Round 3 Falcon"],
+  ],
+  [
+    "#firedancer-quic-receipt",
+    [
+      () => scan("firedancer-io/firedancer").short_sha,
+      "f37f01eb",
+      "Modeled",
+      "2,048 B",
+      "14,208 B",
+      "8,036 B",
+      "7,200 B",
+      "5,283 B",
+      "12.5x",
+    ],
+  ],
+  [
+    "#quantumglow-stark-receipt",
+    [
+      () => scan("apfitzge/agave").short_sha,
+      () => scan("anza-xyz/agave").short_sha,
+      "These timings do not measure Quantumglow itself.",
+      "2,552 B",
+      "3,239.8 KiB",
+      "252.2 KiB",
+      "12.85x",
+      "Modeled",
+      "231.1 ms",
+      "585.0 ms",
+      "2.61x",
+      "2.10 GiB",
+      "681.1 ms",
+      "14.5 ms",
+      "240.9 KiB",
+      "208.5 ms",
+      "2,420 B signature",
+      "three 44 B headers",
+      "XMSS signatures",
+    ],
+  ],
+  [
+    "#simd-0772-verifier-receipt",
+    [
+      "Measured",
+      "13/13",
+      "008d6ffe",
+      "96.6 us",
+      "late-proof-across-rotation",
+      "simd-0772-verifier",
+    ],
+  ],
 ];
 
 test("Dec 22 receipts are reachable from the index", async ({ page }) => {
@@ -24,59 +69,29 @@ test("Dec 22 receipts are reachable from the index", async ({ page }) => {
   await page.getByRole("button", { name: "Sections" }).click();
   await page.getByRole("link", { name: "Dec 22 receipts" }).click();
   await expect(page).toHaveURL("/research/#dec22-receipts");
-  await expect(page.locator("#firedancer-quic-receipt")).toContainText(
-    scan("firedancer-io/firedancer").short_sha,
-  );
-  await expect(page.locator("#firedancer-quic-receipt")).toContainText(
-    "f37f01eb",
-  );
-  for (const repo of ["apfitzge/agave", "anza-xyz/agave"]) {
-    await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
-      scan(repo).short_sha,
-    );
-  }
-  const section = page.locator("#dec22-receipts");
-  await expect(section).toBeVisible();
+  await expect(page.locator("#dec22-receipts")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Dec 22, 2026 PQ Research Receipts" }),
   ).toBeVisible();
-  for (const figure of figures) {
-    await expect(page.locator("body")).toContainText(figure);
+  for (const [selector, expected] of receiptChecks) {
+    const receipt = page.locator(selector);
+    for (const item of expected) {
+      await expect(receipt).toContainText(
+        typeof item === "function" ? item() : item,
+      );
+    }
   }
-  const comparison = page.locator("#quantumglow-stark-receipt");
-  await expect(comparison).toContainText(
-    "These timings do not measure Quantumglow itself.",
-  );
-  for (const figure of ["2,552 B", "3,239.8 KiB", "252.2 KiB", "12.85x"]) {
-    await expect(comparison).toContainText(figure);
-  }
-  await expect(page.locator("#jito-bundle-receipt")).toContainText("Measured");
-  await expect(page.locator("#jito-bundle-receipt")).toContainText("Source");
-  await expect(page.locator("#firedancer-quic-receipt")).toContainText(
-    "Modeled",
-  );
-  await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
-    "Modeled",
-  );
-  await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
-    "14.5 ms",
-  );
-  await expect(page.locator("#quantumglow-stark-receipt")).toContainText(
-    "240.9 KiB",
-  );
-  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
-    "Measured",
-  );
-  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
-    "008d6ffe",
-  );
-  await expect(page.locator("#simd-0772-verifier-receipt")).toContainText(
-    "late-proof-across-rotation",
-  );
   await page.goto("/ecosystem/");
-  await expect(page.locator("#community-prototypes")).toContainText(
+  const community = page.locator("#community-prototypes");
+  for (const text of [
     "0xNyk/simd-0772-verifier",
-  );
+    "13/13 tests",
+    "008d6ffe",
+    "late-proof-across-rotation",
+    "fips204 v0.4.6",
+  ]) {
+    await expect(community).toContainText(text);
+  }
 });
 
 test("protocol rows link to the matching Dec 22 receipt", async ({ page }) => {

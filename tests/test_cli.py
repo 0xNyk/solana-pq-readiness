@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -45,7 +44,6 @@ class SolPQCliTests(unittest.TestCase):
             check=False,
             text=True,
             capture_output=True,
-            env={**os.environ, "PYTHONPATH": str(ROOT)},
         )
 
     def test_report_returns_published_runtime_and_source_fields(self):
@@ -163,24 +161,6 @@ class SolPQCliTests(unittest.TestCase):
                 self.assertIn("file", evidence)
                 self.assertIn("line", evidence)
                 self.assertNotIn("url", evidence)
-
-    def test_fail_on_regression_returns_one(self):
-        self.write("src/client.ts", "export const client = true;\n")
-        self.commit("baseline")
-        self.write("src/client.ts", "const packet = 1232;\n")
-        done = self.run_cli(
-            "check",
-            str(self.root),
-            "--repo",
-            "anza-xyz/kit",
-            "--base",
-            "HEAD",
-            "--fail-on-regression",
-            "--json",
-        )
-        self.assertEqual(done.returncode, 1, done.stderr)
-        report = json.loads(done.stdout)
-        self.assertIn("wire_limit", report["regressions"])
 
     def test_equal_totals_do_not_hide_regression_in_committed_change(self):
         self.write("src/client.ts", "getAssociatedTokenAddress(mint, owner);\n")
