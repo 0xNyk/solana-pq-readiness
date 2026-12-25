@@ -367,7 +367,7 @@ class ScannerRegressionTest(unittest.TestCase):
             const example = "PublicKey.findProgramAddressSync(args)";
         """
         files = {
-            "package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}',
+            "src/kit.ts": "import \'@solana/kit\';", "package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}',
             "src/client.ts": source,
         }
         self.assertEqual(self.score_fixture(files)["checks"]["sdk_readiness"]["points"], 20)
@@ -379,7 +379,7 @@ class ScannerRegressionTest(unittest.TestCase):
                 self.assertEqual([e["line"] for e in check["evidence"]], [9])
 
     def test_sdk_ignores_buffers_with_an_argument(self):
-        files = {"package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}'}
+        files = {"src/kit.ts": "import \'@solana/kit\';", "package.json": '{"dependencies":{"@solana/kit":"^5.0.0"}}'}
         for call, points in (
             ("TAG.toBuffer('le')", 20),
             ('TAG.toBuffer("le", 8)', 20),
@@ -652,6 +652,50 @@ fn log() { println!("old 1232-byte cap"); }
         for path in ("src/__fixtures__/b.ts", "src/__stories__/b.ts", "src/b.stories.tsx"):
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
+
+    def test_helpers_that_build_budget_instructions(self):
+        for path, code, points in (
+            # A single fee instruction counts as optional.
+            ("src/a.ts", "tx.add(setComputeUnitPrice(umi, { microLamports: 1 }));", 10),
+            ("src/a.ts", "setComputeUnitLimit(this.context.umi, { units: 1 });", 0),
+            ("src/a.ts", "export function setComputeUnitLimit(\n  context: Pick<Context>,\n  input: Args\n) {}", 0),
+            ("src/a.rs", "ixs.extend(ComputeBudgetIxs::new(limit, price));", 0),
+            ("src/a.rs", "vec![compute_budget(2, STEP_LIMIT), compute_budget(1, STEP_HEAP)]", 0),
+            ("src/a.rs", "data.push(SET_COMPUTE_UNIT_LIMIT);", 0),
+            # Local setters, heap requests and decoders send no fee instruction.
+            ("src/a.ts", "setComputeUnitLimit(event.target.value);", 20),
+            ("src/a.rs", "vec![compute_budget(1, STEP_HEAP)]", 20),
+            ("src/a.rs", "match data[0] { SET_COMPUTE_UNIT_LIMIT => parse(data) }", 20),
+        ):
+            with self.subTest(code=code):
+                self.assertEqual(self.score_fixture({path: code})["checks"]["txv2_config"]["points"], points)
+
+    def test_modern_sdk_counts_only_when_the_source_imports_it(self):
+        kit, v3 = '{"dependencies":{"@solana/kit":"^8.0.0"}}', '{"peerDependencies":{"@solana/web3.js":"^3.2.1"}}'
+        both = '{"dependencies":{"@solana/kit":"^8.0.0","@solana/web3.js":"^1.98.0"}}'
+        call = "PublicKey.findProgramAddressSync(seeds, id);"
+        for manifest, code, points in (
+            (kit, "import { address } from '@solana/kit';", 20),
+            (kit, "import {\n  address,\n} from \"@solana/addresses\";", 20),
+            (kit, "const kit = require('@solana/kit');", 20),
+            (kit, "const kit = await import('@solana/kit');", 20),
+            (kit, "export const x = 1;", 10),
+            (kit, "// import { address } from '@solana/kit';", 10),
+            (kit, "import { AccountLayout } from '@solana/spl-token';", 10),
+            (v3, "import { PublicKey } from '@solana/web3.js';", 20),
+            (both, "import { PublicKey } from '@solana/web3.js';", 10),
+            (both, "import { PublicKey } from '@solana/web3.js';\n" + call, 0),
+            (both, "import { address } from '@solana/kit';\n" + call, 10),
+            (both, "import { address } from '@solana/kit';\nWeb3JsPublicKey.findProgramAddressSync(seeds, id);", 10),
+        ):
+            with self.subTest(code=code, manifest=manifest):
+                row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
+                self.assertEqual(row["checks"]["sdk_readiness"]["points"], points)
+        generated = '{"devDependencies":{"@solana/kit":"^8.0.0","@codama/renderers-js":"^2.2.0"}}'
+        row = self.score_fixture({"package.json": generated, "src/lib.rs": ""})
+        self.assertEqual(row["checks"]["sdk_readiness"]["points"], 20)
+        row = self.score_fixture({"package.json": kit, "src/a.ts": "", "tests/a.ts": "import '@solana/kit';"})
+        self.assertIn("no scanned source file imports it", row["checks"]["sdk_readiness"]["summary"])
 
     def test_wrapped_and_renamed_budget_calls_are_legacy(self):
         for path, code, line in (

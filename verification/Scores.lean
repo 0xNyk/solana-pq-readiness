@@ -123,6 +123,7 @@ structure PQFacts where
   directBudget : Nat
   optionalBudget : Nat
   modernSdk : Bool
+  sdkImported : Bool
   legacyCall : Bool
   legacySdk : Bool
   jsManifest : Bool
@@ -155,8 +156,8 @@ def budgetRule (f : PQFacts) : Signal :=
 
 def sdkRule (f : PQFacts) : Signal :=
   if f.legacyCall then
-    if !f.modernSdk && (f.legacySdk || f.jsManifest) then absent else partialMatch
-  else if f.modernSdk || f.pqDependency || f.pqSource then full else partialMatch
+    if !(f.modernSdk && f.sdkImported) && (f.legacySdk || f.jsManifest) then absent else partialMatch
+  else if (f.modernSdk && f.sdkImported) || f.pqDependency || f.pqSource then full else partialMatch
 
 def pqRules (f : PQFacts) : List Signal :=
   [ownerRule f, wireRule f, signatureRule f, budgetRule f, sdkRule f]
@@ -237,7 +238,7 @@ def nothingFound : PQFacts :=
     newerCap := false,
     pqSource := false, pqDependency := false, legacyCrypto := false, fixedSignature := false,
     abstractSigner := false, header := false, directBudget := 0, optionalBudget := 0,
-    modernSdk := false, legacyCall := false, legacySdk := false, jsManifest := false }
+    modernSdk := false, sdkImported := false, legacyCall := false, legacySdk := false, jsManifest := false }
 
 example : ownerRule { nothingFound with reject := true, safeAta := true } = absent :=
   rejection_overrides_safe _ (by decide)
@@ -268,9 +269,14 @@ example : budgetRule nothingFound = full ∧
     budgetRule { nothingFound with directBudget := 2, optionalBudget := 1 } = absent ∧
     budgetRule { nothingFound with directBudget := 3, validator := true } = partialMatch ∧
     budgetRule { nothingFound with directBudget := 3, header := true } = full := by decide
-example : sdkRule { nothingFound with legacyCall := true, modernSdk := true } ≠ full :=
+example : sdkRule { nothingFound with legacyCall := true, modernSdk := true, sdkImported := true } ≠ full :=
   legacy_calls_prevent_full _ (by decide)
-example : sdkRule { nothingFound with modernSdk := true } = full ∧
+example : sdkRule { nothingFound with modernSdk := true, sdkImported := true } = full ∧
+    sdkRule { nothingFound with modernSdk := true } = partialMatch ∧
+    sdkRule { nothingFound with sdkImported := true } = partialMatch ∧
+    sdkRule { nothingFound with
+      legacyCall := true, legacySdk := true, modernSdk := true, sdkImported := true } = partialMatch ∧
+    sdkRule { nothingFound with legacyCall := true, legacySdk := true, modernSdk := true } = absent ∧
     sdkRule nothingFound = partialMatch ∧
     sdkRule { nothingFound with pqSource := true } = full ∧
     sdkRule { nothingFound with pqDependency := true } = full ∧

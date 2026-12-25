@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T23:20:04Z",
-  "audit_date": "Dec 24, 2026",
+  "generated_at": "2026-12-25T00:06:59Z",
+  "audit_date": "Dec 25, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
-  "avg_score": 38.3,
+  "avg_score": 38.2,
   "grade_counts": {
     "BROAD": 2,
     "MODERATE": 0,
@@ -40,18 +40,18 @@
       "non_pass_pct": 34.1
     },
     "txv2_config": {
-      "fail_count": 45,
+      "fail_count": 50,
       "partial_count": 8,
-      "pass_count": 193,
-      "fail_pct": 18.3,
-      "non_pass_pct": 21.5
+      "pass_count": 188,
+      "fail_pct": 20.3,
+      "non_pass_pct": 23.6
     },
     "sdk_readiness": {
-      "fail_count": 32,
-      "partial_count": 146,
-      "pass_count": 68,
-      "fail_pct": 13.0,
-      "non_pass_pct": 72.4
+      "fail_count": 35,
+      "partial_count": 149,
+      "pass_count": 62,
+      "fail_pct": 14.2,
+      "non_pass_pct": 74.8
     }
   },
   "repos": [
@@ -60,7 +60,7 @@
       "repo": "solana-foundation/explorer",
       "url": "https://github.com/solana-foundation/explorer",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 900,
+      "stars": 901,
       "language": "TypeScript",
       "default_branch": "master",
       "head_sha": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
@@ -144,6 +144,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -304,6 +305,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -424,6 +426,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -512,6 +515,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -600,6 +604,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -611,182 +616,6 @@
       },
       "no_reader": {
         "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939"
-      }
-    },
-    {
-      "name": "Meteora DAMM v2 Program",
-      "repo": "MeteoraAg/damm-v2",
-      "url": "https://github.com/MeteoraAg/damm-v2",
-      "category": "DEXs & Aggregators",
-      "stars": 116,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce",
-      "short_sha": "ebaab5e3",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 99,
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "score": 70,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 99,
-        "manifests": 6,
-        "sha256": "2872b6450b95826b957ac1e36638cf68ffbe6b4e7f292bc22ae79a463d633fc5"
-      },
-      "no_reader": {
-        "commit": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce"
-      }
-    },
-    {
-      "name": "Meteora Dynamic Bonding Curve",
-      "repo": "MeteoraAg/dynamic-bonding-curve",
-      "url": "https://github.com/MeteoraAg/dynamic-bonding-curve",
-      "category": "DEXs & Aggregators",
-      "stars": 100,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127",
-      "short_sha": "4d8f638b",
-      "pushed_at": "2026-12-23",
-      "files_scanned": 109,
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "score": 70,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 109,
-        "manifests": 9,
-        "sha256": "47396dfcc21a0ddf9f831b52996b2996d742a17cf33a475f7f1a686c2864d329"
-      },
-      "no_reader": {
-        "commit": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127"
       }
     },
     {
@@ -871,6 +700,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -960,6 +790,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1048,6 +879,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1136,6 +968,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1224,6 +1057,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1312,6 +1146,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1400,6 +1235,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1488,6 +1324,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1583,6 +1420,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1671,6 +1509,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -1682,94 +1521,6 @@
       },
       "no_reader": {
         "commit": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2"
-      }
-    },
-    {
-      "name": "CubeSigner Solana SDK",
-      "repo": "cubist-labs/CubeSigner-TypeScript-SDK",
-      "url": "https://github.com/cubist-labs/CubeSigner-TypeScript-SDK",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 23,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "29db4857f25bb971f183efce012283eb97c45885",
-      "short_sha": "29db4857",
-      "pushed_at": "2026-09-09",
-      "files_scanned": 46,
-      "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
-      "runtime_points": 0,
-      "score": 70,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 46,
-        "manifests": 10,
-        "sha256": "3805c3ddd4099aec612e91104a6f1706fbdeab3287585cb91f5de357816bc73e"
-      },
-      "no_reader": {
-        "commit": "29db4857f25bb971f183efce012283eb97c45885"
       }
     },
     {
@@ -1847,6 +1598,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -1935,6 +1687,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -2023,6 +1776,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2111,6 +1865,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2199,6 +1954,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2287,6 +2043,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -2389,6 +2146,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -2477,6 +2235,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2565,6 +2324,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2663,6 +2423,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -2758,6 +2519,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -2853,6 +2615,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -2951,6 +2714,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -3046,6 +2810,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -3141,6 +2906,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -3236,6 +3002,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -3331,6 +3098,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -3426,6 +3194,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -3437,120 +3206,6 @@
       },
       "no_reader": {
         "commit": "412225a7feb01dde9eca7bb282279b21228ae595"
-      }
-    },
-    {
-      "name": "Manifest CLOB",
-      "repo": "Bonasa-Tech/manifest",
-      "url": "https://github.com/Bonasa-Tech/manifest",
-      "category": "DEXs & Aggregators",
-      "stars": 161,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "10054177ef241ceaac49831a7de86a5c2cea5ce4",
-      "short_sha": "10054177",
-      "pushed_at": "2026-12-21",
-      "files_scanned": 272,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": [
-            {
-              "file": "client/ts/src/client.ts",
-              "line": 979,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/client.ts#L979",
-              "snippet": "const traderTokenAccount: PublicKey = getAssociatedTokenAddressSync("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
-          "evidence": [
-            {
-              "file": "client/ts/src/liquidityWrapper.ts",
-              "line": 190,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L190",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "client/ts/src/liquidityWrapper.ts",
-              "line": 193,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L193",
-              "snippet": "owner.toBuffer(),"
-            },
-            {
-              "file": "client/ts/src/liquidityWrapper.ts",
-              "line": 194,
-              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L194",
-              "snippet": "market.toBuffer(),"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": true,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": true,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 272,
-        "manifests": 22,
-        "sha256": "0ed9bec8ad68ffec4516cfa106b47e15a846efd9014df029577cd8ed7426c77f"
-      },
-      "no_reader": {
-        "commit": "10054177ef241ceaac49831a7de86a5c2cea5ce4"
       }
     },
     {
@@ -3635,6 +3290,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -3730,6 +3386,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -3825,6 +3482,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -3836,6 +3494,95 @@
       },
       "no_reader": {
         "commit": "c85a8f2749db92dba69111b79916df1cf523fded"
+      }
+    },
+    {
+      "name": "Meteora DAMM v2 Program",
+      "repo": "MeteoraAg/damm-v2",
+      "url": "https://github.com/MeteoraAg/damm-v2",
+      "category": "DEXs & Aggregators",
+      "stars": 116,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce",
+      "short_sha": "ebaab5e3",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 99,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+          "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 99,
+        "manifests": 6,
+        "sha256": "2872b6450b95826b957ac1e36638cf68ffbe6b4e7f292bc22ae79a463d633fc5"
+      },
+      "no_reader": {
+        "commit": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce"
       }
     },
     {
@@ -3920,6 +3667,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -4015,6 +3763,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -4026,6 +3775,95 @@
       },
       "no_reader": {
         "commit": "0244d066c0e85526c4a138655160821380866a95"
+      }
+    },
+    {
+      "name": "Meteora Dynamic Bonding Curve",
+      "repo": "MeteoraAg/dynamic-bonding-curve",
+      "url": "https://github.com/MeteoraAg/dynamic-bonding-curve",
+      "category": "DEXs & Aggregators",
+      "stars": 100,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127",
+      "short_sha": "4d8f638b",
+      "pushed_at": "2026-12-23",
+      "files_scanned": 109,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+          "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 109,
+        "manifests": 9,
+        "sha256": "47396dfcc21a0ddf9f831b52996b2996d742a17cf33a475f7f1a686c2864d329"
+      },
+      "no_reader": {
+        "commit": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127"
       }
     },
     {
@@ -4110,6 +3948,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -4205,6 +4044,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -4300,6 +4140,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -4395,6 +4236,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -4503,6 +4345,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -4598,6 +4441,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -4696,6 +4540,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -4791,6 +4636,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -4802,101 +4648,6 @@
       },
       "no_reader": {
         "commit": "ec16e95d28ee47f7832df4203ae07b5981d146fc"
-      }
-    },
-    {
-      "name": "Sanctum Infinity (S)",
-      "repo": "igneous-labs/S",
-      "url": "https://github.com/igneous-labs/S",
-      "category": "Perps, Lending & Staking",
-      "stars": 51,
-      "language": "Rust",
-      "default_branch": "master",
-      "head_sha": "66de438b9e049aacc193b5795d26ac055d86d770",
-      "short_sha": "66de438b",
-      "pushed_at": "2025-11-19",
-      "files_scanned": 341,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/igneous-labs/S/blob/66de438b9e049aacc193b5795d26ac055d86d770/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 341,
-        "manifests": 48,
-        "sha256": "5fec2cc89910674d7010a90721fb8f89d5489971492a1add9015213c64e5e1d6"
-      },
-      "no_reader": {
-        "commit": "66de438b9e049aacc193b5795d26ac055d86d770"
       }
     },
     {
@@ -4981,6 +4732,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -5076,6 +4828,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5171,6 +4924,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -5259,6 +5013,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -5357,6 +5112,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5464,6 +5220,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5560,6 +5317,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5655,6 +5413,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5750,6 +5509,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -5864,6 +5624,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -5875,6 +5636,95 @@
       },
       "no_reader": {
         "commit": "8be7f2c3d60c18871e0913b5f837408eeb69047d"
+      }
+    },
+    {
+      "name": "CubeSigner Solana SDK",
+      "repo": "cubist-labs/CubeSigner-TypeScript-SDK",
+      "url": "https://github.com/cubist-labs/CubeSigner-TypeScript-SDK",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 23,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "29db4857f25bb971f183efce012283eb97c45885",
+      "short_sha": "29db4857",
+      "pushed_at": "2026-09-09",
+      "files_scanned": 46,
+      "runtime_status": "UNTESTED",
+      "source_score": 90,
+      "source_points": 63,
+      "runtime_points": 0,
+      "score": 63,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+          "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 46,
+        "manifests": 10,
+        "sha256": "3805c3ddd4099aec612e91104a6f1706fbdeab3287585cb91f5de357816bc73e"
+      },
+      "no_reader": {
+        "commit": "29db4857f25bb971f183efce012283eb97c45885"
       }
     },
     {
@@ -5952,6 +5802,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -5963,101 +5814,6 @@
       },
       "no_reader": {
         "commit": "7960a14a5a760abc41db3ed1395dc5cb56a1f8db"
-      }
-    },
-    {
-      "name": "Metaplex Toolbox",
-      "repo": "metaplex-foundation/mpl-toolbox",
-      "url": "https://github.com/metaplex-foundation/mpl-toolbox",
-      "category": "Core SDKs & Frameworks",
-      "stars": 19,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "8853c6ce5b35919442bc70c06853f4ab8f1cc053",
-      "short_sha": "8853c6ce",
-      "pushed_at": "2026-12-16",
-      "files_scanned": 242,
-      "runtime_status": "UNTESTED",
-      "source_score": 90,
-      "source_points": 63,
-      "runtime_points": 0,
-      "score": 63,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
-          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
-          "evidence": [
-            {
-              "file": "clients/js/package.json",
-              "line": 55,
-              "url": "https://github.com/metaplex-foundation/mpl-toolbox/blob/8853c6ce5b35919442bc70c06853f4ab8f1cc053/clients/js/package.json#L55",
-              "snippet": "\"@solana/web3.js\": \"^1.73.0\","
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 242,
-        "manifests": 7,
-        "sha256": "2d8c9d18785c49ca61bb17bb5752e3d5bbfe0ea19b9fb366c2ed5aa385f374b1"
-      },
-      "no_reader": {
-        "commit": "8853c6ce5b35919442bc70c06853f4ab8f1cc053"
       }
     },
     {
@@ -6142,6 +5898,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -6237,6 +5994,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -6325,6 +6083,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -6420,6 +6179,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -6508,6 +6268,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -6606,6 +6367,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -6707,6 +6469,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -6802,6 +6565,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -6916,6 +6680,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -7011,6 +6776,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -7106,6 +6872,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -7202,6 +6969,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -7297,6 +7065,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -7395,6 +7164,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -7490,6 +7260,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -7585,6 +7356,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -7673,6 +7445,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -7768,6 +7541,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -7863,6 +7637,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -7965,6 +7740,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -8073,6 +7849,7 @@
         "directBudget": 5,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -8084,113 +7861,6 @@
       },
       "no_reader": {
         "commit": "60a7606d20dce8235679512a974482cef71836df"
-      }
-    },
-    {
-      "name": "marginfi v2 Program",
-      "repo": "0dotxyz/marginfi-v2",
-      "url": "https://github.com/0dotxyz/marginfi-v2",
-      "category": "Perps, Lending & Staking",
-      "stars": 313,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
-      "short_sha": "a0b08053",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 252,
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "score": 56,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "p0-cli/src/utils.rs",
-              "line": 187,
-              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/p0-cli/src/utils.rs#L187",
-              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_price(cu_price));"
-            },
-            {
-              "file": "p0-cli/src/utils.rs",
-              "line": 190,
-              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/p0-cli/src/utils.rs#L190",
-              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_limit(cu_limit));"
-            },
-            {
-              "file": "test-utils/src/marginfi_account.rs",
-              "line": 671,
-              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/test-utils/src/marginfi_account.rs#L671",
-              "snippet": "let compute_budget_ix = ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 3,
-        "modernSdk": true,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 252,
-        "manifests": 17,
-        "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
-      },
-      "no_reader": {
-        "commit": "a0b0805315605651c8480d43442f68a1e56f20dd"
       }
     },
     {
@@ -8288,6 +7958,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -8299,6 +7970,121 @@
       },
       "no_reader": {
         "commit": "b0de7db4cd271654a2dcf78807dd865e98e0b339"
+      }
+    },
+    {
+      "name": "Manifest CLOB",
+      "repo": "Bonasa-Tech/manifest",
+      "url": "https://github.com/Bonasa-Tech/manifest",
+      "category": "DEXs & Aggregators",
+      "stars": 161,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "10054177ef241ceaac49831a7de86a5c2cea5ce4",
+      "short_sha": "10054177",
+      "pushed_at": "2026-12-21",
+      "files_scanned": 272,
+      "runtime_status": "UNTESTED",
+      "source_score": 80,
+      "source_points": 56,
+      "runtime_points": 0,
+      "score": 56,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": [
+            {
+              "file": "client/ts/src/client.ts",
+              "line": 979,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/client.ts#L979",
+              "snippet": "const traderTokenAccount: PublicKey = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 190,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L190",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 193,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L193",
+              "snippet": "owner.toBuffer(),"
+            },
+            {
+              "file": "client/ts/src/liquidityWrapper.ts",
+              "line": 194,
+              "url": "https://github.com/Bonasa-Tech/manifest/blob/10054177ef241ceaac49831a7de86a5c2cea5ce4/client/ts/src/liquidityWrapper.ts#L194",
+              "snippet": "market.toBuffer(),"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 272,
+        "manifests": 22,
+        "sha256": "0ed9bec8ad68ffec4516cfa106b47e15a846efd9014df029577cd8ed7426c77f"
+      },
+      "no_reader": {
+        "commit": "10054177ef241ceaac49831a7de86a5c2cea5ce4"
       }
     },
     {
@@ -8395,6 +8181,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -8509,6 +8296,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -8618,6 +8406,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -8714,6 +8503,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -8809,6 +8599,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -8911,6 +8702,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -9018,6 +8810,7 @@
         "directBudget": 5,
         "optionalBudget": 4,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -9127,6 +8920,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -9229,6 +9023,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -9336,6 +9131,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -9443,6 +9239,7 @@
         "directBudget": 5,
         "optionalBudget": 1,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -9454,114 +9251,6 @@
       },
       "no_reader": {
         "commit": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7"
-      }
-    },
-    {
-      "name": "Quicknode SDK",
-      "repo": "quicknode/sdk",
-      "url": "https://github.com/quicknode/sdk",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 3,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "8344bd0899652cba121d61ae949f7964fd121a7e",
-      "short_sha": "8344bd08",
-      "pushed_at": "2026-12-09",
-      "files_scanned": 61,
-      "runtime_status": "UNTESTED",
-      "source_score": 80,
-      "source_points": 56,
-      "runtime_points": 0,
-      "score": 56,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
-          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "crates/core/src/rpc/payment/signer/svm.rs",
-              "line": 28,
-              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L28",
-              "snippet": "use ed25519_dalek::{Signer as _, SigningKey};"
-            },
-            {
-              "file": "crates/core/src/rpc/payment/signer/svm.rs",
-              "line": 290,
-              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L290",
-              "snippet": "ed25519_dalek::VerifyingKey::from_bytes(bytes).is_ok()"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 61,
-        "manifests": 7,
-        "sha256": "1177a782e925e474fe743e78e92761ca88ec6cfccec8ad393891b03793df1028"
-      },
-      "no_reader": {
-        "commit": "8344bd0899652cba121d61ae949f7964fd121a7e"
       }
     },
     {
@@ -9658,6 +9347,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -9772,6 +9462,7 @@
         "directBudget": 4,
         "optionalBudget": 4,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -9879,6 +9570,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -10012,6 +9704,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -10120,6 +9813,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -10234,6 +9928,7 @@
         "directBudget": 4,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -10348,6 +10043,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -10462,6 +10158,7 @@
         "directBudget": 3,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -10473,6 +10170,114 @@
       },
       "no_reader": {
         "commit": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6"
+      }
+    },
+    {
+      "name": "marginfi v2 Program",
+      "repo": "0dotxyz/marginfi-v2",
+      "url": "https://github.com/0dotxyz/marginfi-v2",
+      "category": "Perps, Lending & Staking",
+      "stars": 313,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
+      "short_sha": "a0b08053",
+      "pushed_at": "2026-12-22",
+      "files_scanned": 252,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "p0-cli/src/utils.rs",
+              "line": 187,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/p0-cli/src/utils.rs#L187",
+              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_price(cu_price));"
+            },
+            {
+              "file": "p0-cli/src/utils.rs",
+              "line": 190,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/p0-cli/src/utils.rs#L190",
+              "snippet": "final_ixs.push(ComputeBudgetInstruction::set_compute_unit_limit(cu_limit));"
+            },
+            {
+              "file": "test-utils/src/marginfi_account.rs",
+              "line": 671,
+              "url": "https://github.com/0dotxyz/marginfi-v2/blob/a0b0805315605651c8480d43442f68a1e56f20dd/test-utils/src/marginfi_account.rs#L671",
+              "snippet": "let compute_budget_ix = ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+          "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 3,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 252,
+        "manifests": 17,
+        "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
+      },
+      "no_reader": {
+        "commit": "a0b0805315605651c8480d43442f68a1e56f20dd"
       }
     },
     {
@@ -10570,6 +10375,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -10697,6 +10503,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -10805,6 +10612,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -10907,6 +10715,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -10918,6 +10727,109 @@
       },
       "no_reader": {
         "commit": "71221ce5cf7c798fdccbd9cf0d62792253291d3f"
+      }
+    },
+    {
+      "name": "Sanctum Infinity (S)",
+      "repo": "igneous-labs/S",
+      "url": "https://github.com/igneous-labs/S",
+      "category": "Perps, Lending & Staking",
+      "stars": 51,
+      "language": "Rust",
+      "default_branch": "master",
+      "head_sha": "66de438b9e049aacc193b5795d26ac055d86d770",
+      "short_sha": "66de438b",
+      "pushed_at": "2025-11-19",
+      "files_scanned": 341,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "cli/s-cli-utils/src/lib.rs",
+              "line": 80,
+              "url": "https://github.com/igneous-labs/S/blob/66de438b9e049aacc193b5795d26ac055d86d770/cli/s-cli-utils/src/lib.rs#L80",
+              "snippet": "ComputeBudgetIxs::new(cu_limit, micro_lamports_per_cu)"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/igneous-labs/S/blob/66de438b9e049aacc193b5795d26ac055d86d770/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 341,
+        "manifests": 48,
+        "sha256": "5fec2cc89910674d7010a90721fb8f89d5489971492a1add9015213c64e5e1d6"
+      },
+      "no_reader": {
+        "commit": "66de438b9e049aacc193b5795d26ac055d86d770"
       }
     },
     {
@@ -11021,6 +10933,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -11037,6 +10950,115 @@
       },
       "no_reader": {
         "commit": "cea0383e8ab83952f4eec7cb0d750153a806cec2"
+      }
+    },
+    {
+      "name": "Metaplex Toolbox",
+      "repo": "metaplex-foundation/mpl-toolbox",
+      "url": "https://github.com/metaplex-foundation/mpl-toolbox",
+      "category": "Core SDKs & Frameworks",
+      "stars": 19,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "8853c6ce5b35919442bc70c06853f4ab8f1cc053",
+      "short_sha": "8853c6ce",
+      "pushed_at": "2026-12-16",
+      "files_scanned": 242,
+      "runtime_status": "UNTESTED",
+      "source_score": 70,
+      "source_points": 49,
+      "runtime_points": 0,
+      "score": 49,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "clients/js/src/generated/instructions/setComputeUnitLimit.ts",
+              "line": 70,
+              "url": "https://github.com/metaplex-foundation/mpl-toolbox/blob/8853c6ce5b35919442bc70c06853f4ab8f1cc053/clients/js/src/generated/instructions/setComputeUnitLimit.ts#L70",
+              "snippet": "export function setComputeUnitLimit("
+            },
+            {
+              "file": "clients/js/src/generated/instructions/setComputeUnitPrice.ts",
+              "line": 70,
+              "url": "https://github.com/metaplex-foundation/mpl-toolbox/blob/8853c6ce5b35919442bc70c06853f4ab8f1cc053/clients/js/src/generated/instructions/setComputeUnitPrice.ts#L70",
+              "snippet": "export function setComputeUnitPrice("
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
+          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": [
+            {
+              "file": "clients/js/package.json",
+              "line": 55,
+              "url": "https://github.com/metaplex-foundation/mpl-toolbox/blob/8853c6ce5b35919442bc70c06853f4ab8f1cc053/clients/js/package.json#L55",
+              "snippet": "\"@solana/web3.js\": \"^1.73.0\","
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 242,
+        "manifests": 7,
+        "sha256": "2d8c9d18785c49ca61bb17bb5752e3d5bbfe0ea19b9fb366c2ed5aa385f374b1"
+      },
+      "no_reader": {
+        "commit": "8853c6ce5b35919442bc70c06853f4ab8f1cc053"
       }
     },
     {
@@ -11134,6 +11156,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -11145,108 +11168,6 @@
       },
       "no_reader": {
         "commit": "7f0089886d309ad9af5b7880321777fb14656592"
-      }
-    },
-    {
-      "name": "Metaplex CLI",
-      "repo": "metaplex-foundation/cli",
-      "url": "https://github.com/metaplex-foundation/cli",
-      "category": "Core SDKs & Frameworks",
-      "stars": 11,
-      "language": "TypeScript",
-      "default_branch": "main",
-      "head_sha": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
-      "short_sha": "50b6ae4b",
-      "pushed_at": "2026-12-24",
-      "files_scanned": 228,
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "score": 49,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "src/lib/cm/insertItems.ts",
-              "line": 72,
-              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/src/lib/cm/insertItems.ts#L72",
-              "snippet": "const maxConfigLinesPerInstruction = Math.floor((1232 - 200) / (maxUriLength + maxNameLength ..."
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
-          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
-          "evidence": [
-            {
-              "file": "package.json",
-              "line": 48,
-              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/package.json#L48",
-              "snippet": "\"@solana/web3.js\": \"^1.99.0\","
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 228,
-        "manifests": 1,
-        "sha256": "a0a494e5aadac22c1f70809b22bf2dccd9f3b5d27bab2c1e9dddf314fa0c260a"
-      },
-      "no_reader": {
-        "commit": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176"
       }
     },
     {
@@ -11363,6 +11284,7 @@
         "directBudget": 3,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
@@ -11477,6 +11399,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -11578,6 +11501,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -11680,6 +11604,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -11783,6 +11708,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -11795,108 +11721,6 @@
       "review_note": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client's batch call still stops at 1,232.",
       "no_reader": {
         "commit": "a3a8c37ec461705446f88394654089f498b75045"
-      }
-    },
-    {
-      "name": "Ed25519 Proof of Seed Program",
-      "repo": "solana-program/ed25519-pokos-program",
-      "url": "https://github.com/solana-program/ed25519-pokos-program",
-      "category": "Core SDKs & Frameworks",
-      "stars": 0,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "7dfab6fd35a6d69329cfbbc234346fb974274001",
-      "short_sha": "7dfab6fd",
-      "pushed_at": "2026-12-17",
-      "files_scanned": 42,
-      "runtime_status": "UNTESTED",
-      "source_score": 70,
-      "source_points": 49,
-      "runtime_points": 0,
-      "score": 49,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "prover/src/prover.rs",
-              "line": 14,
-              "url": "https://github.com/solana-program/ed25519-pokos-program/blob/7dfab6fd35a6d69329cfbbc234346fb974274001/prover/src/prover.rs#L14",
-              "snippet": "use solana_ed25519::ed_sigs::{SigningKey, VerificationKeyBytes};"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-          "evidence": [
-            {
-              "file": "Cargo.toml",
-              "line": 1,
-              "url": "https://github.com/solana-program/ed25519-pokos-program/blob/7dfab6fd35a6d69329cfbbc234346fb974274001/Cargo.toml#L1",
-              "snippet": "[workspace]"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": false,
-        "safeAta": false,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": false,
-        "abstractSigner": false,
-        "header": false,
-        "directBudget": 0,
-        "optionalBudget": 0,
-        "modernSdk": false,
-        "legacyCall": false,
-        "legacySdk": false,
-        "jsManifest": false
-      },
-      "source_check": {
-        "files": 42,
-        "manifests": 6,
-        "sha256": "65ffde7ae59d718274af732048f4f362fdd41110121fac31a3ad926bb8049e7b"
-      },
-      "no_reader": {
-        "commit": "7dfab6fd35a6d69329cfbbc234346fb974274001"
       }
     },
     {
@@ -11988,6 +11812,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -12122,6 +11947,7 @@
         "directBudget": 5,
         "optionalBudget": 3,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -12133,151 +11959,6 @@
       },
       "no_reader": {
         "commit": "5386170f55d32deed0b4a128a36fd6a34d339610"
-      }
-    },
-    {
-      "name": "MetaDAO Programs",
-      "repo": "metaDAOproject/programs",
-      "url": "https://github.com/metaDAOproject/programs",
-      "category": "DEXs & Aggregators",
-      "stars": 117,
-      "language": "TypeScript",
-      "default_branch": "develop",
-      "head_sha": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a",
-      "short_sha": "9736d016",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 339,
-      "runtime_status": "UNTESTED",
-      "source_score": 60,
-      "source_points": 42,
-      "runtime_points": 0,
-      "score": 42,
-      "max_score": 70,
-      "grade": "SOURCE",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "sdk/src/amm/v0.3/AmmClient.ts",
-              "line": 207,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L207",
-              "snippet": "const userLpAccount = getAssociatedTokenAddressSync(lpMint, user);"
-            },
-            {
-              "file": "sdk/src/amm/v0.3/AmmClient.ts",
-              "line": 220,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L220",
-              "snippet": "userBaseAccount: getAssociatedTokenAddressSync(baseMint, user),"
-            },
-            {
-              "file": "sdk/src/amm/v0.3/AmmClient.ts",
-              "line": 221,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L221",
-              "snippet": "userQuoteAccount: getAssociatedTokenAddressSync(quoteMint, user),"
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
-          "fix": "",
-          "evidence": []
-        },
-        "crypto_assumptions": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-          "fix": "",
-          "evidence": []
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
-              "line": 225,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L225",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
-            },
-            {
-              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
-              "line": 228,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L228",
-              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({"
-            },
-            {
-              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
-              "line": 699,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L699",
-              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 4_000 * ixs.length }),"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
-          "evidence": [
-            {
-              "file": "sdk/src/amm/v0.3/pda.ts",
-              "line": 10,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L10",
-              "snippet": "return PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "sdk/src/amm/v0.3/pda.ts",
-              "line": 13,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L13",
-              "snippet": "baseMint.toBuffer(),"
-            },
-            {
-              "file": "sdk/src/amm/v0.3/pda.ts",
-              "line": 14,
-              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L14",
-              "snippet": "quoteMint.toBuffer(),"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": false,
-        "hardCap": false,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": false,
-        "fixedSignature": false,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 5,
-        "modernSdk": true,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 339,
-        "manifests": 16,
-        "sha256": "da6c86a60e65d96dc75e21f94cd28891b3b972bb8f945a0f1371925b6435e79a"
-      },
-      "no_reader": {
-        "commit": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a"
       }
     },
     {
@@ -12375,6 +12056,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -12520,6 +12202,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -12634,6 +12317,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -12645,6 +12329,128 @@
       },
       "no_reader": {
         "commit": "4e33b951d1a24b33856a6e1687d7dc0e199da071"
+      }
+    },
+    {
+      "name": "Quicknode SDK",
+      "repo": "quicknode/sdk",
+      "url": "https://github.com/quicknode/sdk",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 3,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "8344bd0899652cba121d61ae949f7964fd121a7e",
+      "short_sha": "8344bd08",
+      "pushed_at": "2026-12-09",
+      "files_scanned": 61,
+      "runtime_status": "UNTESTED",
+      "source_score": 60,
+      "source_points": 42,
+      "runtime_points": 0,
+      "score": 42,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Uses signer interfaces in parts of the codebase but still couples to Ed25519Program or Ed25519 primitives.",
+          "fix": "Abstract signature verification and signing behind a scheme-agnostic interface supporting 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "crates/core/src/rpc/payment/signer/svm.rs",
+              "line": 28,
+              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L28",
+              "snippet": "use ed25519_dalek::{Signer as _, SigningKey};"
+            },
+            {
+              "file": "crates/core/src/rpc/payment/signer/svm.rs",
+              "line": 290,
+              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L290",
+              "snippet": "ed25519_dalek::VerifyingKey::from_bytes(bytes).is_ok()"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "crates/core/src/rpc/payment/signer/svm.rs",
+              "line": 143,
+              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L143",
+              "snippet": "cu_limit_data.push(SET_COMPUTE_UNIT_LIMIT);"
+            },
+            {
+              "file": "crates/core/src/rpc/payment/signer/svm.rs",
+              "line": 147,
+              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/crates/core/src/rpc/payment/signer/svm.rs#L147",
+              "snippet": "cu_price_data.push(SET_COMPUTE_UNIT_PRICE);"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/quicknode/sdk/blob/8344bd0899652cba121d61ae949f7964fd121a7e/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 2,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 61,
+        "manifests": 7,
+        "sha256": "1177a782e925e474fe743e78e92761ca88ec6cfccec8ad393891b03793df1028"
+      },
+      "no_reader": {
+        "commit": "8344bd0899652cba121d61ae949f7964fd121a7e"
       }
     },
     {
@@ -12755,6 +12561,7 @@
         "directBudget": 5,
         "optionalBudget": 4,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -12819,7 +12626,7 @@
       "repo": "solana-foundation/anchor",
       "url": "https://github.com/solana-foundation/anchor",
       "category": "Core SDKs & Frameworks",
-      "stars": 5177,
+      "stars": 5178,
       "language": "Rust",
       "default_branch": "master",
       "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
@@ -12915,6 +12722,7 @@
         "directBudget": 5,
         "optionalBudget": 3,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -13035,6 +12843,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -13244,6 +13053,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -13401,6 +13211,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -13541,6 +13352,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -13704,6 +13516,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -13852,6 +13665,7 @@
         "directBudget": 4,
         "optionalBudget": 4,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14009,6 +13823,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14149,6 +13964,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -14319,6 +14135,7 @@
         "directBudget": 4,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14480,6 +14297,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14595,6 +14413,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14753,6 +14572,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14916,6 +14736,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -15013,6 +14834,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -15140,6 +14962,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -15304,6 +15127,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -15461,6 +15285,7 @@
         "directBudget": 3,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -15629,6 +15454,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -15742,6 +15568,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -15850,6 +15677,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -15988,6 +15816,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -16115,6 +15944,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -16251,6 +16081,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -16382,6 +16213,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -16486,6 +16318,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -16555,8 +16388,8 @@
       "pushed_at": "2026-12-18",
       "files_scanned": 211,
       "runtime_status": "FAILED",
-      "source_score": 80,
-      "source_points": 56,
+      "source_score": 70,
+      "source_points": 49,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -16617,11 +16450,18 @@
           "evidence": []
         },
         "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
-          "evidence": []
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
+          "evidence": [
+            {
+              "file": "packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts",
+              "line": 35,
+              "url": "https://github.com/metaplex-foundation/umi/blob/f442dabbe69d5e43cdb0e61e9703268b6ec227fe/packages/umi-eddsa-web3js/src/createWeb3JsEddsa.ts#L35",
+              "snippet": "const [key, bump] = Web3JsPublicKey.findProgramAddressSync("
+            }
+          ]
         }
       },
       "scanner_inputs": {
@@ -16643,7 +16483,8 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
-        "legacyCall": false,
+        "sdkImported": true,
+        "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
       },
@@ -16785,6 +16626,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -16898,6 +16740,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -17006,6 +16849,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -17151,6 +16995,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -17301,6 +17146,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -17421,6 +17267,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -17522,6 +17369,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -17655,6 +17503,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -17788,6 +17637,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -17933,6 +17783,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18041,6 +17892,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18174,6 +18026,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18282,6 +18135,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18390,6 +18244,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -18526,6 +18381,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18646,6 +18502,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -18865,6 +18722,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -19011,6 +18869,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -19177,6 +19036,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
@@ -19304,6 +19164,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -19412,6 +19273,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -19552,6 +19414,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -19679,6 +19542,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -19787,6 +19651,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -19914,6 +19779,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -20041,6 +19907,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -20163,6 +20030,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -20277,6 +20145,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -20395,6 +20264,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -20534,6 +20404,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
@@ -20659,6 +20530,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -20808,6 +20680,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -20942,6 +20815,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -21082,6 +20956,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -21253,6 +21128,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -21361,6 +21237,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -21481,6 +21358,7 @@
         "directBudget": 3,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -21589,6 +21467,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -21710,6 +21589,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -21823,6 +21703,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -21954,6 +21835,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -22048,6 +21930,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -22156,6 +22039,7 @@
         "directBudget": 5,
         "optionalBudget": 3,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -22257,6 +22141,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -22380,6 +22265,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -22415,8 +22301,8 @@
       "pushed_at": "2026-12-22",
       "files_scanned": 8,
       "runtime_status": "UNTESTED",
-      "source_score": 100,
-      "source_points": 70,
+      "source_score": 90,
+      "source_points": 63,
       "runtime_points": 0,
       "score": 40,
       "max_score": 100,
@@ -22451,10 +22337,10 @@
           "evidence": []
         },
         "sdk_readiness": {
-          "status": "PASS",
-          "points": 20,
-          "summary": "Uses @solana/kit, web3.js v2 or later, or an ML-DSA crate. The scanner found no web3.js v1 calls that later versions removed.",
-          "fix": "",
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+          "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
           "evidence": []
         }
       },
@@ -22477,6 +22363,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -22603,6 +22490,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -22751,6 +22639,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -22891,6 +22780,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -23029,6 +22919,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -23204,6 +23095,7 @@
         "directBudget": 1,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -23343,6 +23235,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -23470,6 +23363,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -23599,6 +23493,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -23693,6 +23588,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -23794,6 +23690,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -23971,6 +23868,7 @@
         "directBudget": 4,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -24148,6 +24046,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -24268,6 +24167,7 @@
         "directBudget": 5,
         "optionalBudget": 4,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -24384,6 +24284,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -24517,6 +24418,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -24679,6 +24581,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -24886,6 +24789,7 @@
         "directBudget": 4,
         "optionalBudget": 1,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -24897,6 +24801,152 @@
       },
       "no_reader": {
         "commit": "23050008d15d60009e59f751df398b20ee801fa8"
+      }
+    },
+    {
+      "name": "MetaDAO Programs",
+      "repo": "metaDAOproject/programs",
+      "url": "https://github.com/metaDAOproject/programs",
+      "category": "DEXs & Aggregators",
+      "stars": 117,
+      "language": "TypeScript",
+      "default_branch": "develop",
+      "head_sha": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a",
+      "short_sha": "9736d016",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 339,
+      "runtime_status": "UNTESTED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
+      "score": 35,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "sdk/src/amm/v0.3/AmmClient.ts",
+              "line": 207,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L207",
+              "snippet": "const userLpAccount = getAssociatedTokenAddressSync(lpMint, user);"
+            },
+            {
+              "file": "sdk/src/amm/v0.3/AmmClient.ts",
+              "line": 220,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L220",
+              "snippet": "userBaseAccount: getAssociatedTokenAddressSync(baseMint, user),"
+            },
+            {
+              "file": "sdk/src/amm/v0.3/AmmClient.ts",
+              "line": 221,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/AmmClient.ts#L221",
+              "snippet": "userQuoteAccount: getAssociatedTokenAddressSync(quoteMint, user),"
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
+              "line": 225,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L225",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({"
+            },
+            {
+              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
+              "line": 228,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L228",
+              "snippet": "ComputeBudgetProgram.setComputeUnitPrice({"
+            },
+            {
+              "file": "sdk/src/autocrat/v0.3/AutocratClient.ts",
+              "line": 699,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/autocrat/v0.3/AutocratClient.ts#L699",
+              "snippet": "ComputeBudgetProgram.setComputeUnitLimit({ units: 4_000 * ixs.length }),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "sdk/src/amm/v0.3/pda.ts",
+              "line": 10,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L10",
+              "snippet": "return PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "sdk/src/amm/v0.3/pda.ts",
+              "line": 13,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L13",
+              "snippet": "baseMint.toBuffer(),"
+            },
+            {
+              "file": "sdk/src/amm/v0.3/pda.ts",
+              "line": 14,
+              "url": "https://github.com/metaDAOproject/programs/blob/9736d016c3d1ee39560d8aee6a1148769f3e2e3a/sdk/src/amm/v0.3/pda.ts#L14",
+              "snippet": "quoteMint.toBuffer(),"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 339,
+        "manifests": 16,
+        "sha256": "da6c86a60e65d96dc75e21f94cd28891b3b972bb8f945a0f1371925b6435e79a"
+      },
+      "no_reader": {
+        "commit": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a"
       }
     },
     {
@@ -24994,6 +25044,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -25189,6 +25240,7 @@
         "directBudget": 5,
         "optionalBudget": 3,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -25378,6 +25430,7 @@
         "directBudget": 5,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -25511,6 +25564,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -25669,6 +25723,7 @@
         "directBudget": 2,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": false
@@ -25802,6 +25857,7 @@
         "directBudget": 5,
         "optionalBudget": 4,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -25813,6 +25869,238 @@
       },
       "no_reader": {
         "commit": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1"
+      }
+    },
+    {
+      "name": "Metaplex CLI",
+      "repo": "metaplex-foundation/cli",
+      "url": "https://github.com/metaplex-foundation/cli",
+      "category": "Core SDKs & Frameworks",
+      "stars": 11,
+      "language": "TypeScript",
+      "default_branch": "main",
+      "head_sha": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
+      "short_sha": "50b6ae4b",
+      "pushed_at": "2026-12-24",
+      "files_scanned": 228,
+      "runtime_status": "UNTESTED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
+      "score": 35,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "src/lib/cm/insertItems.ts",
+              "line": 72,
+              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/src/lib/cm/insertItems.ts#L72",
+              "snippet": "const maxConfigLinesPerInstruction = Math.floor((1232 - 200) / (maxUriLength + maxNameLength ..."
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
+          "fix": "",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "src/commands/genesis/create.ts",
+              "line": 162,
+              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/src/commands/genesis/create.ts#L162",
+              "snippet": "setComputeUnitLimit(this.context.umi, { units: GENESIS_CREATE_COMPUTE_UNIT_LIMIT }),"
+            },
+            {
+              "file": "src/lib/genesis/operations.ts",
+              "line": 148,
+              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/src/lib/genesis/operations.ts#L148",
+              "snippet": "setComputeUnitLimit(umi, { units: GENESIS_CREATE_COMPUTE_UNIT_LIMIT }),"
+            },
+            {
+              "file": "src/lib/umi/sendTransaction.ts",
+              "line": 35,
+              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/src/lib/umi/sendTransaction.ts#L35",
+              "snippet": "setComputeUnitPrice(umi, {"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
+          "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+          "evidence": [
+            {
+              "file": "package.json",
+              "line": 48,
+              "url": "https://github.com/metaplex-foundation/cli/blob/50b6ae4b70e75e4bf37c2bd31a6f8205b2271176/package.json#L48",
+              "snippet": "\"@solana/web3.js\": \"^1.99.0\","
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 3,
+        "optionalBudget": 1,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 228,
+        "manifests": 1,
+        "sha256": "a0a494e5aadac22c1f70809b22bf2dccd9f3b5d27bab2c1e9dddf314fa0c260a"
+      },
+      "no_reader": {
+        "commit": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176"
+      }
+    },
+    {
+      "name": "Ed25519 Proof of Seed Program",
+      "repo": "solana-program/ed25519-pokos-program",
+      "url": "https://github.com/solana-program/ed25519-pokos-program",
+      "category": "Core SDKs & Frameworks",
+      "stars": 0,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "7dfab6fd35a6d69329cfbbc234346fb974274001",
+      "short_sha": "7dfab6fd",
+      "pushed_at": "2026-12-17",
+      "files_scanned": 42,
+      "runtime_status": "UNTESTED",
+      "source_score": 50,
+      "source_points": 35,
+      "runtime_points": 0,
+      "score": 35,
+      "max_score": 70,
+      "grade": "SOURCE",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No hardcoded 1,232-byte transaction size limit found in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "prover/src/prover.rs",
+              "line": 14,
+              "url": "https://github.com/solana-program/ed25519-pokos-program/blob/7dfab6fd35a6d69329cfbbc234346fb974274001/prover/src/prover.rs#L14",
+              "snippet": "use solana_ed25519::ed_sigs::{SigningKey, VerificationKeyBytes};"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "interface/src/instruction.rs",
+              "line": 306,
+              "url": "https://github.com/solana-program/ed25519-pokos-program/blob/7dfab6fd35a6d69329cfbbc234346fb974274001/interface/src/instruction.rs#L306",
+              "snippet": "compute_budget(2, STEP_COMPUTE_UNIT_LIMIT),"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/solana-program/ed25519-pokos-program/blob/7dfab6fd35a6d69329cfbbc234346fb974274001/Cargo.toml#L1",
+              "snippet": "[workspace]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": false,
+        "abstractSigner": false,
+        "header": false,
+        "directBudget": 1,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "source_check": {
+        "files": 42,
+        "manifests": 6,
+        "sha256": "65ffde7ae59d718274af732048f4f362fdd41110121fac31a3ad926bb8049e7b"
+      },
+      "no_reader": {
+        "commit": "7dfab6fd35a6d69329cfbbc234346fb974274001"
       }
     },
     {
@@ -25929,6 +26217,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": true,
         "jsManifest": true
@@ -26090,6 +26379,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -26249,6 +26539,7 @@
         "directBudget": 2,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -26435,6 +26726,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -26606,6 +26898,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -26789,6 +27082,7 @@
         "directBudget": 5,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -26940,6 +27234,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -27080,6 +27375,7 @@
         "directBudget": 5,
         "optionalBudget": 4,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -27226,6 +27522,7 @@
         "directBudget": 2,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -27379,6 +27676,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
@@ -27582,6 +27880,7 @@
         "directBudget": 4,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -27716,6 +28015,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -27869,6 +28169,7 @@
         "directBudget": 2,
         "optionalBudget": 2,
         "modernSdk": true,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -28039,6 +28340,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": false,
         "jsManifest": true
@@ -28240,6 +28542,7 @@
         "directBudget": 5,
         "optionalBudget": 3,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -28436,6 +28739,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -28576,6 +28880,7 @@
         "directBudget": 5,
         "optionalBudget": 1,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -28757,6 +29062,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -28780,189 +29086,6 @@
         "package": "@solana/web3.js",
         "version": "1.98.2",
         "uses": "It decodes the transactions that apps send with this version of web3.js.",
-        "fixtures": 4,
-        "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      }
-    },
-    {
-      "name": "Light Protocol",
-      "repo": "Lightprotocol/light-protocol",
-      "url": "https://github.com/Lightprotocol/light-protocol",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 341,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
-      "short_sha": "bec7b830",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 1658,
-      "runtime_status": "UNTESTED",
-      "source_score": 20,
-      "source_points": 14,
-      "runtime_points": 0,
-      "score": 14,
-      "max_score": 100,
-      "grade": "MINIMAL",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "cli/src/commands/compress-spl/index.ts",
-              "line": 61,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/cli/src/commands/compress-spl/index.ts#L61",
-              "snippet": "const sourceAta = getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/v3/get-account-interface.ts",
-              "line": 615,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L615",
-              "snippet": "getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/v3/get-account-interface.ts",
-              "line": 646,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L646",
-              "snippet": "const splTokenAta = getAssociatedTokenAddressSync("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
-              "line": 4,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L4",
-              "snippet": "export const MAX_TRANSACTION_SIZE = 1232;"
-            },
-            {
-              "file": "sdk-libs/client/src/interface/tx_size.rs",
-              "line": 48,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L48",
-              "snippet": "let max_size = max_size.unwrap_or(PACKET_DATA_SIZE);"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
-              "line": 78,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L78",
-              "snippet": "const signaturesSize = compactU16Size(numSigners) + 64 * numSigners;"
-            },
-            {
-              "file": "sdk-libs/client/src/interface/tx_size.rs",
-              "line": 134,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L134",
-              "snippet": "size += compact_len(num_signers) + num_signers * 64;"
-            },
-            {
-              "file": "sdk-libs/program-test/src/logging/mod.rs",
-              "line": 352,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/program-test/src/logging/mod.rs#L352",
-              "snippet": "let sig_bytes: [u8; 64] = signature.as_ref().try_into().unwrap_or([0u8; 64]);"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "forester/src/rollover/operations.rs",
-              "line": 307,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/rollover/operations.rs#L307",
-              "snippet": "let compute_budget_instruction = ComputeBudgetInstruction::set_compute_unit_limit(500_000);"
-            },
-            {
-              "file": "forester/src/smart_transaction.rs",
-              "line": 196,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L196",
-              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_price(price));"
-            },
-            {
-              "file": "forester/src/smart_transaction.rs",
-              "line": 199,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L199",
-              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(limit));"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
-          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 677,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L677",
-              "snippet": "const seeds = [POOL_SEED, mint.toBuffer()];"
-            },
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 678,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L678",
-              "snippet": "const [address, _] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 742,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L742",
-              "snippet": "seeds = [Buffer.from('pool'), mint.toBuffer(), Buffer.from([])]; // legacy, 1st"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": false,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 5,
-        "modernSdk": true,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 1658,
-        "manifests": 91,
-        "sha256": "289c6ac0f131e2b806e9d8f6dfe372583ded9b5eb1f7fc2a1fba02db98e006f4"
-      },
-      "untested_reason": "Its client asks the RPC server for legacy transactions only.",
-      "library_test": {
-        "package": "@solana/web3.js",
-        "version": "1.98.4",
-        "uses": "Its TypeScript clients are built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
         "tested_at": "2026-12-24T20:16+00:00"
@@ -29114,6 +29237,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -29273,6 +29397,7 @@
         "directBudget": 5,
         "optionalBudget": 0,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -29444,6 +29569,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -29497,6 +29623,190 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
+        "tested_at": "2026-12-24T20:16+00:00"
+      }
+    },
+    {
+      "name": "Light Protocol",
+      "repo": "Lightprotocol/light-protocol",
+      "url": "https://github.com/Lightprotocol/light-protocol",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 341,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "short_sha": "bec7b830",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 1658,
+      "runtime_status": "UNTESTED",
+      "source_score": 10,
+      "source_points": 7,
+      "runtime_points": 0,
+      "score": 7,
+      "max_score": 100,
+      "grade": "MINIMAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "cli/src/commands/compress-spl/index.ts",
+              "line": 61,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/cli/src/commands/compress-spl/index.ts#L61",
+              "snippet": "const sourceAta = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/v3/get-account-interface.ts",
+              "line": 615,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L615",
+              "snippet": "getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/v3/get-account-interface.ts",
+              "line": 646,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L646",
+              "snippet": "const splTokenAta = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
+              "line": 4,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L4",
+              "snippet": "export const MAX_TRANSACTION_SIZE = 1232;"
+            },
+            {
+              "file": "sdk-libs/client/src/interface/tx_size.rs",
+              "line": 48,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L48",
+              "snippet": "let max_size = max_size.unwrap_or(PACKET_DATA_SIZE);"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
+              "line": 78,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L78",
+              "snippet": "const signaturesSize = compactU16Size(numSigners) + 64 * numSigners;"
+            },
+            {
+              "file": "sdk-libs/client/src/interface/tx_size.rs",
+              "line": 134,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L134",
+              "snippet": "size += compact_len(num_signers) + num_signers * 64;"
+            },
+            {
+              "file": "sdk-libs/program-test/src/logging/mod.rs",
+              "line": 352,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/program-test/src/logging/mod.rs#L352",
+              "snippet": "let sig_bytes: [u8; 64] = signature.as_ref().try_into().unwrap_or([0u8; 64]);"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "forester/src/rollover/operations.rs",
+              "line": 307,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/rollover/operations.rs#L307",
+              "snippet": "let compute_budget_instruction = ComputeBudgetInstruction::set_compute_unit_limit(500_000);"
+            },
+            {
+              "file": "forester/src/smart_transaction.rs",
+              "line": 196,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L196",
+              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_price(price));"
+            },
+            {
+              "file": "forester/src/smart_transaction.rs",
+              "line": 199,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L199",
+              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(limit));"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
+          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 677,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L677",
+              "snippet": "const seeds = [POOL_SEED, mint.toBuffer()];"
+            },
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 678,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L678",
+              "snippet": "const [address, _] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 742,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L742",
+              "snippet": "seeds = [Buffer.from('pool'), mint.toBuffer(), Buffer.from([])]; // legacy, 1st"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "sdkImported": false,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 1658,
+        "manifests": 91,
+        "sha256": "289c6ac0f131e2b806e9d8f6dfe372583ded9b5eb1f7fc2a1fba02db98e006f4"
+      },
+      "untested_reason": "Its client asks the RPC server for legacy transactions only.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.98.4",
+        "uses": "Its TypeScript clients are built on this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
         "tested_at": "2026-12-24T20:16+00:00"
       }
     },
@@ -29670,6 +29980,7 @@
         "directBudget": 5,
         "optionalBudget": 5,
         "modernSdk": false,
+        "sdkImported": false,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true

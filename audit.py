@@ -906,10 +906,22 @@ def without_comments(text: str) -> tuple[str, list[int]]:
     return "".join(result), breaks
 
 
-_V1_CALL = re.compile(r"\bPublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)")
+_V1_CALL = re.compile(r"\b\w{0,40}PublicKey\.findProgramAddressSync\s*\(|\.\s*toBuffer\s*\(\s*\)")
 _NON_KEY_RECEIVER = re.compile(
     r"(?:\bnew\s+BN\s*\([^()]*\)|\bsharp\s*\([^()]*\)(?:\s*\.\w+\s*\([^()]*\))*)\s*$"
 )
+
+
+# Kit also ships as separate packages, such as @solana/transactions.
+_KIT_IMPORT = re.compile(
+    r"""(?:\bfrom|\bimport|\b(?:require|import)\s*\()\s*['"](?:gill|@solana/(?:kit|accounts|addresses|codecs|instructions|keys|programs|rpc|signers|transactions|transaction-messages))(?:/[^'"\n]*)?['"]"""
+)
+_WEB3_IMPORT = re.compile(r"""(?:\bfrom|\bimport|\b(?:require|import)\s*\()\s*['"]@solana/web3\.js(?:/[^'"\n]*)?['"]""")
+
+
+def imports_package(pattern, text):
+    """Whether the code imports a package. A commented import does not count."""
+    return bool(pattern.search(text) and pattern.search(without_comments(text)[0]))
 
 
 def audit_literal_is_code(line, start, masked):
@@ -926,7 +938,7 @@ def audit_literal_is_code(line, start, masked):
 def has_legacy_sdk_call(code_lines, i, line=""):
     quoted = len(re.findall(r"\.\s*toBuffer\s*\(\s*['\"`]", line))
     for call in _V1_CALL.finditer(code_lines[i]):
-        if call[0].startswith("PublicKey"):
+        if "findProgramAddressSync" in call[0]:
             return True
         # Masking turns a quoted argument into a space. `tag.toBuffer('le')` is a big number, because a public key takes no argument.
         if call[0].endswith(" )") and quoted:
@@ -1082,8 +1094,18 @@ def is_destructured(code, at):
     return False
 
 
+# Other ways to build the same instructions: the Umi helpers from mpl-toolbox, the Rust helper from sanctum-solana-utils,
+# and instruction data written by hand, where 2 sets the compute unit limit and 3 sets the price.
+_UMI_BUDGET_CALL = re.compile(r"(?<![\w$.])(setComputeUnit(?:Price|Limit)\s*\()(?=\s*(?:(?:[\w$]{1,40}\.){0,4}umi\s*,|context\s*:))")
+_RUST_BUDGET_HELPER = re.compile(r"\bComputeBudgetIxs::new\(|\bcompute_budget\((?=\s*[23]\s*,)")
+_RUST_BUDGET_DATA = re.compile(r"\.push\((?=\s*SET_COMPUTE_UNIT_(?:LIMIT|PRICE)\b)")
+
+
 def plain_budget_calls(code):
     """Write renamed and wrapped legacy compute budget calls in the usual form. Every line keeps its number."""
+    code = _UMI_BUDGET_CALL.sub(r"ComputeBudgetProgram.\1", code)
+    code = _RUST_BUDGET_HELPER.sub("ComputeBudgetInstruction::set_compute_unit_limit(", code)
+    code = _RUST_BUDGET_DATA.sub(".push(ComputeBudgetInstruction::set_compute_unit_limit(), ", code)
     if "ComputeBudget" not in code:
         return code
     names = {m[2]: m[1] for pattern in _BUDGET_ALIASES for m in pattern.finditer(code)}
@@ -1976,6 +1998,8 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     v1_breaking_calls = []
     has_web3_v1_dep = False
     has_kit_or_v2_dep = False
+    has_web3_v2_dep = False
+    generates_kit_client = False
     has_mldsa_dep = False
     has_rust_manifest = False
     has_go = any(rel.endswith(".go") for rel, _ in src_files)
@@ -2004,12 +2028,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                     for k in ("dependencies", "peerDependencies", "devDependencies"):
                         if isinstance(pkg.get(k), dict):
                             deps.extend(pkg[k].items())
+                    # Codama's JavaScript renderer writes Kit clients, which many repositories do not commit.
+                    generates_kit_client |= {"@solana/kit", "@codama/renderers-js"} <= {dn for dn, _ in deps}
                     for dn, version in deps:
                         if dn == "@solana/kit":
                             has_kit_or_v2_dep = True
                         if dn == "@solana/web3.js" and isinstance(version, str):
                             if re.search(r"(^|[^\d])(2|3|4)\.", version) or "experimental" in version:
-                                has_kit_or_v2_dep = True
+                                has_kit_or_v2_dep = has_web3_v2_dep = True
                             elif re.search(r"(^|[^\d])1\.", version) or version in ("*", "latest"):
                                 has_web3_v1_dep = True
                                 if manifest_v1_evidence is None:
@@ -2323,6 +2349,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support = list(size_switches.values()) + wire_txv2_support
     wire_txv2_support.extend(js_switches.values())
     incomplete = next((f for f in js_switches if f in js_v1_only), None)
+    # A dependency that no source file imports is test tooling or a leftover.
+    js_texts = [p.read_text(encoding="utf-8") for r, p in src_files if r.endswith((".ts", ".tsx", ".js", ".mjs", ".cjs"))]
+    sdk_imported = generates_kit_client or any(
+        imports_package(_KIT_IMPORT, text) or has_web3_v2_dep and imports_package(_WEB3_IMPORT, text) for text in js_texts
+    )
+    uses_modern_sdk = has_kit_or_v2_dep and sdk_imported
     # Record facts before verdicts. Lean independently applies the decision rules.
     scanner_inputs = {
         "validator": is_validator_runtime,
@@ -2343,6 +2375,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         "directBudget": len(cb_direct),
         "optionalBudget": len(cb_optional),
         "modernSdk": has_kit_or_v2_dep,
+        "sdkImported": sdk_imported,
         "legacyCall": bool(v1_breaking_calls),
         "legacySdk": has_web3_v1_dep,
         "jsManifest": has_js_manifest,
@@ -2528,7 +2561,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         }
 
     # Check 5: sdk_readiness
-    if (has_kit_or_v2_dep and not v1_breaking_calls) or ((has_mldsa_dep or crypto_pq_support) and not v1_breaking_calls):
+    if (uses_modern_sdk and not v1_breaking_calls) or ((has_mldsa_dep or crypto_pq_support) and not v1_breaking_calls):
         checks["sdk_readiness"] = {
             "status": "PASS",
             "points": 20,
@@ -2537,7 +2570,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "evidence": [],
         }
     elif v1_breaking_calls and (has_web3_v1_dep or has_js_manifest):
-        if has_kit_or_v2_dep:
+        if uses_modern_sdk:
             checks["sdk_readiness"] = {
                 "status": "PARTIAL",
                 "points": 10,
@@ -2553,6 +2586,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
                 "evidence": v1_breaking_calls[:3],
             }
+    elif has_kit_or_v2_dep and not v1_breaking_calls:
+        checks["sdk_readiness"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "Lists @solana/kit or web3.js v2+ as a dependency, but no scanned source file imports it.",
+            "fix": "Build transactions with @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
+            "evidence": [],
+        }
     elif has_web3_v1_dep:
         checks["sdk_readiness"] = {
             "status": "PARTIAL",
