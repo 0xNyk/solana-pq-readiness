@@ -31,7 +31,7 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
   const [repo, setRepo] = useState(all[0]?.repo ?? "");
   if (!all.length) return null;
-  const { kind } = all[0];
+  const kind = all[0].kind ?? "pq";
   const isCon = kind === "constellation";
   const checks = checksFor(kind);
   const mapId = kind + "-map";
@@ -63,7 +63,7 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const selected = rows[index];
   const value =
     labels[states[index]] +
-    (overall ? ` · ${selected.score}/${selected.max_score}` : "");
+    (overall ? ` · ${selected.score}/${selected.max_score ?? 100}` : "");
   const description = selected.name + " " + value;
   const last = rows.length - 1;
   const step = (direction: number) =>
@@ -155,7 +155,7 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
                       " · " +
                       row.score +
                       "/" +
-                      row.max_score
+                      (row.max_score ?? 100)
                     }
                   />
                 );

@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { agentBlock, firstPrompt } from "../lib/agents";
+import type { Summary } from "../lib/audit";
 import Command from "./CopyCommand";
 import styles from "./developers/guide.module.css";
 
-export default function AgentSetup({ repos }: { repos: string[] }) {
+export default function AgentSetup({ rows }: { rows: Summary[] }) {
+  const repos = useMemo(() => rows.map((r) => r.repo).sort(), [rows]);
   const [value, setValue] = useState("");
   const typed = value.trim();
   const valid = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(typed);

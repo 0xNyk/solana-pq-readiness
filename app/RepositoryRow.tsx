@@ -3,6 +3,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import {
   answers,
   checksFor,
+  runtimeEvidenceDigest,
   runtimeLabels,
   runtimeState,
   supportColumns,
@@ -18,7 +19,46 @@ import { logos } from "../lib/logos";
 // Only retain verified responses for the lifetime of this dashboard snapshot.
 const evidence = new WeakMap<Summary, Repository>();
 
+function matchesRuntimeEvidence(
+  data: Repository["runtime_evidence"],
+  expected: Summary["runtime_evidence"],
+) {
+  if (!expected) return data === undefined;
+  if (!data) return false;
+  if (
+    data.package !== expected.package ||
+    data.version !== expected.version ||
+    data.passed !== expected.passed ||
+    data.unreadable !== expected.unreadable ||
+    data.fixtures !== expected.fixtures ||
+    data.tested_at !== expected.tested_at ||
+    !Array.isArray(data.outcomes) ||
+    data.outcomes.length !== expected.fixtures
+  ) {
+    return false;
+  }
+  let passed = 0;
+  let unreadable = 0;
+  for (const outcome of data.outcomes) {
+    if (
+      typeof outcome?.transaction !== "string" ||
+      typeof outcome.bytes !== "number" ||
+      typeof outcome.result !== "string"
+    ) {
+      return false;
+    }
+    if (outcome.result === "ok") passed += 1;
+    else if (outcome.result === "cannot read") unreadable += 1;
+  }
+  return (
+    passed === expected.passed &&
+    unreadable === expected.unreadable &&
+    runtimeEvidenceDigest(data) === expected.digest
+  );
+}
+
 function matchesRow(data: Repository, row: Summary) {
+  const kind = row.kind ?? "pq";
   return (
     data?.repo === row.repo &&
     data.head_sha === row.head_sha &&
@@ -28,21 +68,22 @@ function matchesRow(data: Repository, row: Summary) {
     data.category === row.category &&
     data.language === row.language &&
     data.score === row.score &&
-    (data.max_score ?? 100) === row.max_score &&
+    (data.max_score ?? 100) === (row.max_score ?? 100) &&
     data.source_score === row.source_score &&
     data.source_points === row.source_points &&
-    data.runtime_points === row.runtime_points &&
+    (kind === "constellation"
+      ? data.runtime_points === undefined
+      : typeof data.runtime_points === "number" &&
+        data.runtime_points === (row.runtime_points ?? 0)) &&
     (data.kib12_points ?? 0) === (row.kib12_points ?? 0) &&
     (data.pq_runtime_points ?? 0) === (row.pq_runtime_points ?? 0) &&
-    (row.kind === "constellation" ||
-      runtimeState(data) === row.runtime_status) &&
-    JSON.stringify(data.runtime_evidence) ===
-      JSON.stringify(row.runtime_evidence) &&
+    (kind === "constellation" || runtimeState(data) === row.runtime_status) &&
+    matchesRuntimeEvidence(data.runtime_evidence, row.runtime_evidence) &&
     data.grade === row.grade &&
     typeof data.stars === "number" &&
     typeof data.files_scanned === "number" &&
     data.url === "https://github.com/" + row.repo &&
-    checksFor(row.kind).every(({ key }, index) => {
+    checksFor(kind).every(({ key }, index) => {
       const item = data.checks?.[key];
       return (
         item?.status === row.statuses[index] &&
@@ -64,6 +105,7 @@ function matchesRow(data: Repository, row: Summary) {
 }
 
 function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
+  const kind = row.kind ?? "pq";
   const [repo, setRepo] = useState(() => evidence.get(row));
   const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState(false);
@@ -72,7 +114,7 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
     const controller = new AbortController();
     async function load() {
       const response = await fetch(
-        (row.kind === "constellation" ? "/constellation" : "") +
+        (kind === "constellation" ? "/constellation" : "") +
           "/evidence/" +
           row.head_sha +
           ".json",
@@ -91,7 +133,7 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
       if (!controller.signal.aborted) setError(true);
     });
     return () => controller.abort();
-  }, [row, repo, attempt]);
+  }, [row, kind, repo, attempt]);
   if (!repo)
     return (
       <div className="details flex evidence-error">
@@ -114,9 +156,11 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
         )}
       </div>
     );
-  return <Evidence repo={repo} kind={row.kind} />;
+  return <Evidence repo={repo} kind={kind} />;
 }
 export default memo(function RepositoryRow({ row }: { row: Summary }) {
+  const kind = row.kind ?? "pq";
+  const maxScore = row.max_score ?? 100;
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -193,7 +237,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
               ))}
             </span>
           )}
-          {checksFor(row.kind).map(({ key, label }, i) => (
+          {checksFor(kind).map(({ key, label }, i) => (
             <Badge key={key} status={row.statuses[i]} label={label} />
           ))}
           <span
@@ -202,14 +246,14 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
             <span className="score">
               <em>
                 {row.score}
-                <span>/{row.max_score}</span>
+                <span>/{maxScore}</span>
               </em>
               {grade}
             </span>
             <span className="bar track">
               <i
                 style={{
-                  width: (row.score / (row.max_score ?? 100)) * 100 + "%",
+                  width: (row.score / maxScore) * 100 + "%",
                 }}
               />
             </span>
@@ -220,7 +264,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
           className="report-link"
           href={
             reportPath(row.repo) +
-            (row.kind === "constellation" ? "#constellation" : "")
+            (kind === "constellation" ? "#constellation" : "")
           }
           aria-label={"Audit report for " + row.name}
           title={"Open " + row.name + " audit report"}

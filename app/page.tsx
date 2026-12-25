@@ -61,7 +61,7 @@ export default function Home() {
       <SiteHeader page="pq" />
       <Dashboard rows={rows} intro={<Intro />}>
         <ScoringExplainer />
-        <AgentSetup repos={repos.map((r) => r.repo).sort()} />
+        <AgentSetup rows={rows} />
         <RatumFeed />
       </Dashboard>
       <SiteFooter kind="pq" />
