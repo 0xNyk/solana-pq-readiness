@@ -26,6 +26,15 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y elan python3-numpy python3-requests
+      - name: Read pinned Lean toolchain
+        id: lean
+        run: |
+          python3 -c 'import re, verification.check as c; print("toolchain=" + re.sub(r"[^A-Za-z0-9._-]+", "-", c.TOOLCHAIN))' >> "$GITHUB_OUTPUT"
+      - name: Cache Elan toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan
+          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ steps.lean.outputs.toolchain }}
       - name: Replay both indexes with Lean
         run: python3 verification/check.py
       - name: Test scanner rules and refresh failures
