@@ -187,7 +187,8 @@ export class ReferencePqWallet implements PqWalletStandardWallet {
       },
       [SolanaSignTypedTransaction]: {
         version: "1.0.0",
-        supportedTransactionVersions: ["legacy", 0, 1, 2],
+        // Only SIMD-0759 V2 messages and transactions are signed.
+        supportedTransactionVersions: [2],
         supportedSignatureSchemes: [
           SIGNATURE_SCHEME_ED25519,
           SIGNATURE_SCHEME_ML_DSA_44,
@@ -381,7 +382,18 @@ export class ReferencePqWallet implements PqWalletStandardWallet {
   ): Promise<readonly SolanaSignTypedMessageOutput[]> {
     return inputs.map((input) => {
       const kp = this.requireKeypair(input.account.address);
-      const ctx = input.context ?? kp.addressBytes;
+      let ctx: Uint8Array;
+      if (kp.schemeId === SIGNATURE_SCHEME_ED25519) {
+        // Ed25519 signs without a context, so refuse one rather than drop it.
+        if (input.context && input.context.length > 0) {
+          throw new Error(
+            "solana:signTypedMessage does not accept a signing context for Ed25519 accounts",
+          );
+        }
+        ctx = new Uint8Array(0);
+      } else {
+        ctx = input.context ?? kp.addressBytes;
+      }
       const envelope = this.signRaw(kp, input.message, ctx);
       return {
         signedMessage: new Uint8Array(input.message),

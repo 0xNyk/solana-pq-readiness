@@ -14,7 +14,31 @@ import {
   type SolanaSignInPQInput,
   type SolanaSignInPQOutput,
 } from "./wallet";
-import { parseSignInMessagePQ, type SignInMessagePQFields } from "./message";
+import {
+  createSignInMessagePQ,
+  parseSignInMessagePQ,
+  type SignInMessagePQFields,
+} from "./message";
+import { bytesEqual } from "./pda";
+
+// Fields the signed message must repeat exactly. Domain and address are
+// checked separately because the wallet may fill them in (as in upstream SIWS).
+const EXACT_FIELDS = [
+  ["statement", "Statement"],
+  ["uri", "URI"],
+  ["version", "Version"],
+  ["chainId", "Chain ID"],
+  ["nonce", "Nonce"],
+  ["issuedAt", "Issued At"],
+  ["expirationTime", "Expiration Time"],
+  ["notBefore", "Not Before"],
+  ["requestId", "Request ID"],
+] as const;
+
+/** The message format omits empty values, so treat them as absent. */
+function present(value: string | undefined): string | undefined {
+  return value ? value : undefined;
+}
 
 export interface VerifySignInPQOptions {
   /** Override current timestamp (ms) for expirationTime / notBefore checks. */
@@ -118,29 +142,33 @@ export function verifySignInPQ(
       parsed,
     );
   }
-  if (input.nonce && parsed.nonce !== input.nonce) {
+  // Every other field must match, including absence, so a signature issued
+  // for one request cannot verify against another.
+  for (const [key, label] of EXACT_FIELDS) {
+    const expected = present(input[key]);
+    const actual = present(parsed[key]);
+    if (expected !== actual) {
+      return fail(
+        `${label} mismatch: expected ${expected ?? "(none)"}, got ${actual ?? "(none)"}`,
+        parsed,
+      );
+    }
+  }
+  const expectedResources = input.resources ?? [];
+  const actualResources = parsed.resources ?? [];
+  if (
+    expectedResources.length !== actualResources.length ||
+    expectedResources.some((r, i) => r !== actualResources[i])
+  ) {
     return fail(
-      `Nonce mismatch: expected ${input.nonce}, got ${parsed.nonce ?? "(none)"}`,
+      "Resources mismatch between SIWS input and signed message",
       parsed,
     );
   }
-  if (input.statement && parsed.statement !== input.statement) {
-    return fail(
-      "Statement mismatch between SIWS input and signed message",
-      parsed,
-    );
-  }
-  if (input.uri && parsed.uri !== input.uri) {
-    return fail(
-      `URI mismatch: expected ${input.uri}, got ${parsed.uri ?? "(none)"}`,
-      parsed,
-    );
-  }
-  if (input.chainId && parsed.chainId !== input.chainId) {
-    return fail(
-      `Chain ID mismatch: expected ${input.chainId}, got ${parsed.chainId ?? "(none)"}`,
-      parsed,
-    );
+  // The parser skips unknown lines and keeps the last of repeated fields, so
+  // require the signed bytes to be exactly the message these fields produce.
+  if (!bytesEqual(createSignInMessagePQ(parsed).bytes, output.signedMessage)) {
+    return fail("Signed SIWS message is not in canonical form", parsed);
   }
   checks.messageMatchesInput = true;
 
