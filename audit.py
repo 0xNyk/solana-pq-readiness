@@ -794,8 +794,187 @@ def audit_repo(item: tuple[str, str, str, str | None]) -> dict:
         verify_pins(result["repo"], root)
         return result
 
+def split_lines(text: str) -> list[str]:
+    """Split on LF/CRLF only, matching GitHub line anchors and Lean verification."""
+    return text.replace("\r\n", "\n").split("\n")
+
+
+def _parse_semver(token: str):
+    """Parse a semver comparator version into (major, minor, patch, has_prerelease)."""
+    if token.startswith(("v", "V")):
+        token = token[1:]
+    token = token.split("+", 1)[0]
+    has_pre = "-" in token
+    core = token.split("-", 1)[0]
+    parts = core.split(".")
+    if not (1 <= len(parts) <= 3) or any(not p for p in parts):
+        return None
+    if not (parts[0].isascii() and parts[0].isdigit()):
+        return None
+    major = int(parts[0])
+    minor = patch = None
+    if len(parts) >= 2 and parts[1] not in ("x", "X", "*"):
+        if not (parts[1].isascii() and parts[1].isdigit()):
+            return None
+        minor = int(parts[1])
+    if len(parts) == 3 and minor is not None and parts[2] not in ("x", "X", "*"):
+        if not (parts[2].isascii() and parts[2].isdigit()):
+            return None
+        patch = int(parts[2])
+    return major, minor, patch, has_pre
+
+
+def _branch_comparators(branch: str):
+    """Tokenize one `||` branch of an npm semver range into (operator, version) pairs."""
+    s = branch.strip()
+    if not s:
+        return None
+    if s.startswith("npm:"):
+        at = s.rfind("@")
+        if at > 4:
+            s = s[at + 1 :].strip()
+    elif s.startswith("workspace:"):
+        s = s[len("workspace:") :].strip()
+    words = s.split()
+    if len(words) == 3 and words[1] == "-":
+        return [(">=", words[0]), ("<=", words[2])]
+    out = []
+    i, n = 0, len(s)
+    while i < n:
+        while i < n and (s[i].isspace() or s[i] == ","):
+            i += 1
+        if i >= n:
+            break
+        if s.startswith(("<=", ">="), i):
+            op, i = s[i : i + 2], i + 2
+        elif s[i] in "<>=^~":
+            op, i = s[i], i + 1
+        else:
+            op = ""
+        while i < n and s[i].isspace():
+            i += 1
+        start = i
+        while i < n and not s[i].isspace() and s[i] not in ",<>=^~":
+            i += 1
+        if i == start:
+            return None
+        out.append((op, s[start:i]))
+    return out or None
+
+
+def _comparator_bounds(op: str, parsed):
+    """Return (low, high) bounds on (major, minor, patch, release_flag) for one comparator."""
+    major, minor, patch, has_pre = parsed
+    m0 = 0 if minor is None else minor
+    p0 = 0 if patch is None else patch
+    rel = 0 if has_pre else 1
+    if op in ("", "="):
+        if minor is None:
+            return ((major, 0, 0, 1), True), ((major + 1, 0, 0, 0), False)
+        if patch is None:
+            return ((major, minor, 0, 1), True), ((major, minor + 1, 0, 0), False)
+        ver = (major, minor, patch, rel)
+        return (ver, True), (ver, True)
+    if op == ">=":
+        return ((major, m0, p0, rel), True), None
+    if op == ">":
+        if minor is None:
+            return ((major + 1, 0, 0, 1), True), None
+        if patch is None:
+            return ((major, minor + 1, 0, 1), True), None
+        return ((major, minor, patch, rel), False), None
+    if op == "<":
+        return None, ((major, m0, p0, 0), False)
+    if op == "<=":
+        if minor is None:
+            return None, ((major + 1, 0, 0, 0), False)
+        if patch is None:
+            return None, ((major, minor + 1, 0, 0), False)
+        return None, ((major, minor, patch, rel), True)
+    if op == "^":
+        low = ((major, m0, p0, rel), True)
+        if major > 0:
+            high = ((major + 1, 0, 0, 0), False)
+        elif minor is not None and minor > 0:
+            high = ((0, minor + 1, 0, 0), False)
+        elif patch is not None:
+            high = ((0, 0, patch + 1, 0), False)
+        elif minor is not None:
+            high = ((0, 1, 0, 0), False)
+        else:
+            high = ((1, 0, 0, 0), False)
+        return low, high
+    # op == "~"
+    low = ((major, m0, p0, rel), True)
+    high = ((major + 1, 0, 0, 0), False) if minor is None else ((major, minor + 1, 0, 0), False)
+    return low, high
+
+
+def _intersect_bounds(low, high, c_low, c_high):
+    if c_low is not None:
+        if low is None or c_low[0] > low[0]:
+            low = c_low
+        elif c_low[0] == low[0]:
+            low = (low[0], low[1] and c_low[1])
+    if c_high is not None:
+        if high is None or c_high[0] < high[0]:
+            high = c_high
+        elif c_high[0] == high[0]:
+            high = (high[0], high[1] and c_high[1])
+    return low, high
+
+
+def _bounds_non_empty(low, high) -> bool:
+    if low is None or high is None:
+        return True
+    if low[0] < high[0]:
+        return True
+    return low[0] == high[0] and low[1] and high[1]
+
+
+def _branch_allows_web3(branch: str, target_major: int) -> bool:
+    comparators = _branch_comparators(branch)
+    if not comparators:
+        return False
+    parsed = []
+    for op, raw_ver in comparators:
+        ver = _parse_semver(raw_ver)
+        if ver is None:
+            return False
+        parsed.append((op, ver))
+    if target_major >= 2 and not any(v[0] >= 2 for _, v in parsed):
+        return False
+    has_target_pre = any(v[0] == target_major and v[3] and op != "<" for op, v in parsed)
+    low = ((target_major, 0, 0, 0 if has_target_pre else 1), True)
+    high = None if target_major >= 2 else ((2, 0, 0, 0), False)
+    for op, ver in parsed:
+        c_low, c_high = _comparator_bounds(op, ver)
+        low, high = _intersect_bounds(low, high, c_low, c_high)
+    return _bounds_non_empty(low, high)
+
+
+def web3_allows_v2(version: str) -> bool:
+    """Whether a @solana/web3.js semver range explicitly allows a 2.x or later release."""
+    return "experimental" in version or any(
+        _branch_allows_web3(branch, 2) for branch in version.split("||")
+    )
+
+
+def web3_allows_v1(version: str) -> bool:
+    """Whether a @solana/web3.js semver range allows a 1.x release."""
+    return version in ("*", "latest") or any(
+        _branch_allows_web3(branch, 1) for branch in version.split("||")
+    )
+
+
 NON_CODE = re.compile(
     r"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"""
+)
+_RUST_CHAR = re.compile(
+    r"""'(?:[^'\\\n\r\t]|\\(?:[nrt\\0'"]|x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}))'"""
+)
+NON_CODE_RUST = re.compile(
+    rf"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|{_RUST_CHAR.pattern}|`(?:\\.|[^`\\])*`"""
 )
 _NEGATIVE_CURVE = re.compile(
     r"!\s*(?:PublicKey\.)?isOnCurve\s*\(|"
@@ -839,10 +1018,12 @@ _STRING_BODY = {
 }
 
 
-def non_code_spans(text: str):
+def non_code_spans(text: str, *, rust: bool = False):
     """Each comment and quoted text, as (start, end, opening mark).
 
-    The same matches as NON_CODE. A quote that never closes is scanned once: the escaped quotes after it end at the
+    The same matches as NON_CODE (or NON_CODE_RUST when rust=True, where single quotes
+    only open character literals so lifetimes like 'a and labels like 'outer: stay code).
+    A quote that never closes is scanned once: the escaped quotes after it end at the
     same place, so trying each of them again would let one file stall the scan.
     """
     pos = 0
@@ -856,6 +1037,11 @@ def non_code_spans(text: str):
         elif mark == "/*":
             stop = text.find("*/", at + 2) + 2
             stop = len(text) if stop < 2 else stop
+        elif rust and mark == "'":
+            match = _RUST_CHAR.match(text, at)
+            if not match:
+                continue
+            stop = match.end()
         elif at < unclosed[mark]:
             continue
         else:
@@ -868,17 +1054,17 @@ def non_code_spans(text: str):
         pos = stop
 
 
-def mask_non_code(text: str) -> str:
+def mask_non_code(text: str, *, rust: bool = False) -> str:
     """Replace comments and quoted text with whitespace, keeping evidence line numbers."""
     result = []
     end = 0
-    for at, stop, _ in non_code_spans(text):
+    for at, stop, _ in non_code_spans(text, rust=rust):
         result += text[end:at], " " + "\n" * text.count("\n", at, stop)
         end = stop
     return "".join(result) + text[end:]
 
 
-def without_comments(text: str) -> tuple[str, list[int]]:
+def without_comments(text: str, *, rust: bool = False) -> tuple[str, list[int]]:
     """The text with its comments cut out, and where each line of the original ends in it."""
     result, breaks = [], []
     end = size = 0
@@ -889,7 +1075,7 @@ def without_comments(text: str) -> tuple[str, list[int]]:
         breaks.extend(size + m.start() for m in re.finditer("\n", part))
         size += len(part)
 
-    for at, stop, mark in non_code_spans(text):
+    for at, stop, mark in non_code_spans(text, rust=rust):
         if mark not in ("//", "/*"):
             continue
         before = text[end:at].rstrip(" \t")
@@ -1625,14 +1811,14 @@ _ARGUMENT_DEFAULT = re.compile(
 )
 
 
-def setting_defaults(text, code_lines):
+def setting_defaults(text, code_lines, *, rust: bool = False):
     """Transaction size settings whose default is written in the code, as (name, line number, whether it is the V2 size).
 
     The default is often a string, which the mask blanks, so this reads the original text and checks that the name is code.
     """
     if not re.search(r"\?|\|\||unwrap_or|default_value|[fF]lags?|[eE]nv", text):
         return
-    text, breaks = without_comments(_DIGIT_GROUPS.sub("", text))
+    text, breaks = without_comments(_DIGIT_GROUPS.sub("", text), rust=rust)
     for m in itertools.chain(settings(text), _ARGUMENT_DEFAULT.finditer(text)):
         argument = m.re is _ARGUMENT_DEFAULT
         name = m["name"] if argument else m[1]
@@ -1795,8 +1981,9 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
 
     @functools.cache
     def code_of(rel):
-        code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel]))
-        return mask_rust_test_blocks(code) if rel.endswith(".rs") else code
+        is_rust = rel.endswith(".rs")
+        code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel], rust=is_rust))
+        return mask_rust_test_blocks(code) if is_rust else code
 
     @functools.cache
     def lines_of(rel):
@@ -1829,7 +2016,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
         code, rust = code_of(rel), rel.endswith(".rs")
-        defaults = list(setting_defaults(text, code.split("\n")))
+        defaults = list(setting_defaults(text, code.split("\n"), rust=rel.endswith(".rs")))
         names = {name for name, _, is_v2 in defaults if is_v2} | (larger_limits(code, rust) if _LARGER_SIZE.search(text) else set())
         if names:
             larger.add(rel)
@@ -1983,7 +2170,11 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     reviewed_seen = False
     # Agave uses this name for its V1 maximum. Elsewhere it can hold the old one.
     small = re.compile(r"\bMAX_BASE64_SIZE\b[^\n=]{0,20}=\s*1_?644\b")
-    small_base64 = any(small.search(text) and small.search(mask_non_code(text)) for text in (p.read_text(encoding="utf-8") for _, p in src_files))
+    small_base64 = any(
+        small.search(text) and small.search(mask_non_code(text, rust=p.suffix == ".rs"))
+        for _, p in src_files
+        for text in (p.read_text(encoding="utf-8"),)
+    )
 
     crypto_hard_ed25519 = []
     legacy_signatures = []
@@ -2034,14 +2225,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         if dn == "@solana/kit":
                             has_kit_or_v2_dep = True
                         if dn == "@solana/web3.js" and isinstance(version, str):
-                            if re.search(r"(?<![\d.])(2|3|4)\.", version) or "experimental" in version:
+                            if web3_allows_v2(version):
                                 has_kit_or_v2_dep = True
                                 web3_v2_folders[Path(rel).parent] = True
-                            elif re.search(r"(?<![\d.])1\.", version) or version in ("*", "latest"):
+                            elif web3_allows_v1(version):
                                 has_web3_v1_dep = True
                                 web3_v2_folders.setdefault(Path(rel).parent, False)
                                 if manifest_v1_evidence is None:
-                                    for idx, l in enumerate(raw.splitlines(), 1):
+                                    for idx, l in enumerate(split_lines(raw), 1):
                                         if "@solana/web3.js" in l:
                                             manifest_v1_evidence = make_evidence(full_name, sha, rel, idx, l)
                                             break
@@ -2056,7 +2247,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 try:
                     raw = p.read_text(encoding="utf-8", errors="ignore")
                     if cargo_manifest_evidence is None:
-                        for idx, l in enumerate(raw.splitlines(), 1):
+                        for idx, l in enumerate(split_lines(raw), 1):
                             if "solana-" in l or "[package]" in l or "[workspace]" in l:
                                 cargo_manifest_evidence = make_evidence(full_name, sha, rel, idx, l)
                                 break
@@ -2125,7 +2316,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         lines = text.split("\n")
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         is_go = full_path.suffix.lower() == ".go"
-        code = mask_non_code(text)
+        code = mask_non_code(text, rust=full_path.suffix == ".rs")
         if full_path.suffix == ".rs":
             code = mask_rust_test_blocks(code)
         code_lines = prepare_code(full_name, rel, code).split("\n")

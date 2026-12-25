@@ -68,7 +68,43 @@ def commentEnd (src : ByteArray) (start : Nat) (block : Bool) : Nat := Id.run do
     else if src[i]! == 10 then return i
   return src.size
 
-def mask (src : ByteArray) : ByteArray := Id.run do
+private def isHex (b : UInt8) : Bool :=
+  (48 ≤ b && b ≤ 57) || (65 ≤ b && b ≤ 70) || (97 ≤ b && b ≤ 102)
+
+-- Match a Rust character literal (`'x'`, `'\n'`, `'\''`, `'\x7f'`, `'\u{...}'`)
+-- so lifetimes like `'a` and labels like `'outer:` never open a string.
+def rustCharEnd (src : ByteArray) (start : Nat) : Option Nat := Id.run do
+  let i := start + 1
+  if i >= src.size then return none
+  let b := src[i]!
+  if b == 92 then
+    let j := start + 2
+    if j >= src.size then return none
+    let e := src[j]!
+    if e == 110 || e == 114 || e == 116 || e == 92 || e == 48 || e == 39 || e == 34 then
+      if j + 1 < src.size && src[j + 1]! == 39 then return some (j + 2)
+      return none
+    if e == 120 then
+      if j + 3 < src.size && isHex src[j + 1]! && isHex src[j + 2]! && src[j + 3]! == 39 then
+        return some (j + 4)
+      return none
+    if e == 117 && j + 1 < src.size && src[j + 1]! == 123 then
+      let mut k := j + 2
+      while k < src.size && (isHex src[k]! || src[k]! == 95) do
+        k := k + 1
+      if k > j + 2 && k + 1 < src.size && src[k]! == 125 && src[k + 1]! == 39 then
+        return some (k + 2)
+    return none
+  let next :=
+    if b < 128 then
+      if b == 39 || b == 10 || b == 13 || b == 9 then src.size else i + 1
+    else if b < 224 then i + 2
+    else if b < 240 then i + 3
+    else i + 4
+  if next < src.size && src[next]! == 39 then return some (next + 1)
+  return none
+
+def mask (src : ByteArray) (rust : Bool := false) : ByteArray := Id.run do
   let mut out := ByteArray.emptyWithCapacity src.size
   let mut stop := 0
   for i in [:src.size] do
@@ -78,6 +114,8 @@ def mask (src : ByteArray) : ByteArray := Id.run do
       continue
     if c == 47 && i + 1 < src.size && (src[i+1]! == 47 || src[i+1]! == 42) then
       stop := commentEnd src i (src[i+1]! == 42)
+    else if c == 39 && rust then
+      stop := (rustCharEnd src i).getD i
     else if c == 34 || c == 39 || c == 96 then
       stop := (quotedEnd src i c).getD i
     out := out.push (if stop > i then 32 else c)
@@ -94,6 +132,8 @@ private def serverDir (path : String) : Bool :=
 #guard extraDir "generated" && !extraDir "src"
 #guard serverDir "rpc/src" && !serverDir "client/src"
 #guard String.fromUTF8! (mask "a // b\n\"c\" d /* e */ f".toUTF8) == "a  \n  d   f"
+#guard String.fromUTF8! (mask "fn verify<'a>(sig: &[u8; 64], msg: &'a [u8])".toUTF8 true) == "fn verify<'a>(sig: &[u8; 64], msg: &'a [u8])"
+#guard String.fromUTF8! (mask "let c = 'x'; let q = '\\''; let u = '\\u{41}'; 'outer: loop {}".toUTF8 true) == "let c =  ; let q =  ; let u =  ; 'outer: loop {}"
 
 -- Read the tree independently. No upstream code is ever compiled or imported.
 partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit := do
@@ -114,7 +154,7 @@ partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit
       else if includeFile n info.byteSize.toNat con then
         let raw ← IO.FS.readBinFile e.path
         let some text := String.fromUTF8? raw | throw (IO.userError s!"Invalid UTF-8: {path}")
-        let clean := mask ((text.replace "\r\n" "\n").replace "\r" "\n").toUTF8
+        let clean := mask ((text.replace "\r\n" "\n").replace "\r" "\n").toUTF8 (n.endsWith ".rs")
         out.putStrLn (Lean.toJson (path, clean.size)).compress
         out.write clean
     | _ => pure ()

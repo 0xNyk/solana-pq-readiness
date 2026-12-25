@@ -52,6 +52,7 @@ RPC_METHOD = re.compile(
 )
 # Preserve RPC calls in the same lexical pass that masks strings and comments.
 TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{audit.NON_CODE.pattern}")
+RUST_TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{audit.NON_CODE_RUST.pattern}")
 SIGNALS = {
     "price": r"\b(?:set(?:TransactionMessage)?(?:ComputeUnitPrice|PriorityFeeLamports)|set_compute_unit_price|getSetComputeUnitPriceInstruction)\s*\(",
     "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
@@ -81,10 +82,12 @@ def mask_token(match):
 
 
 ZERO_SETTING = re.compile(
-    r"\s*(?:\{\s*(?:units|microLamports)\s*:\s*)?0(?:n|u32|u64)?\b"
+    r"\s*(?:\{\s*(?:units|microLamports)\s*:\s*0(?:n|u32|u64)?\s*[,}]|0(?:n|u32|u64)?\s*[,)])"
 )
 # A one-unit budget is used for message sizing before building the real instructions.
-SIZE_PLACEHOLDER = re.compile(r"\s*(?:\{\s*units\s*:\s*)?1(?:n|u32)?\b")
+SIZE_PLACEHOLDER = re.compile(
+    r"\s*(?:\{\s*units\s*:\s*1(?:n|u32)?\s*[,}]|1(?:n|u32)?\s*[,)])"
+)
 RETRY_OPTION = re.compile(
     r"\b(?:maxRetries|max_retries)\s*:\s*(?:Some\(\s*)?([a-zA-Z_]\w*|\d+n?)"
 )
@@ -95,7 +98,7 @@ def signals(text, rust=False, go=False):
     """Group matches by enclosing braces, including a separate top-level scope."""
     if not CANDIDATE.search(text):
         return []
-    code = TOKEN.sub(mask_token, text)
+    code = (RUST_TOKEN if rust else TOKEN).sub(mask_token, text)
     if rust:
         code = audit.mask_rust_test_blocks(code)
     if go:

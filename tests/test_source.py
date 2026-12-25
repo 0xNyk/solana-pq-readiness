@@ -74,7 +74,7 @@ fn example<'a>(value: &'a str) { /* MLDSA44
         result = self.verify(row)
         self.assertEqual(result["files"], 2)
         self.assertEqual(len(result["sha256"]), 64)
-        with patch.object(audit, "mask_non_code", side_effect=lambda raw: raw):
+        with patch.object(audit, "mask_non_code", side_effect=lambda raw, **_kw: raw):
             with self.assertRaisesRegex(ValueError, "mask differs"):
                 self.verify(row)
 
@@ -102,12 +102,60 @@ fn example<'a>(value: &'a str) { /* MLDSA44
 
     def test_lean_and_python_read_the_same_major_version(self):
         self.write("src/main.ts", "export const version = 1")
-        for version, modern in (("^1.2.0", False), ("~1.3.4", False), ("^3.2.1", True), ("1.x || 2.x", True)):
+        for version, modern, legacy in (
+            ("^1.2.0", False, True),
+            ("~1.3.4", False, True),
+            ("^3.2.1", True, False),
+            ("1.x || 2.x", True, False),
+            (">=1.90.0 <2.0.0", False, True),
+            (">= 1.90.0 < 2.0.0", False, True),
+            ("1.90.0 - 1.98.0", False, True),
+            ("<2.0.0", False, True),
+            (">=1.90.0 <=2.0.0", True, False),
+            (">=1.90.0 <2.1.0", True, False),
+            ("1.90.0 - 2.0.0", True, False),
+            (">=1.90.0 <2.0.0 || >=2.0.0 <3.0.0", True, False),
+        ):
             with self.subTest(version=version):
                 self.write("package.json", json.dumps({"dependencies": {"@solana/web3.js": version}}))
                 row = self.pq()
                 self.assertEqual(row["scanner_inputs"]["modernSdk"], modern)
+                self.assertEqual(row["scanner_inputs"]["legacySdk"], legacy)
                 self.verify(row)
+
+    def test_lean_and_python_agree_on_rust_lifetimes_and_char_literals(self):
+        self.write(
+            "src/lib.rs",
+            (
+                "fn verify<'a>(signature: &[u8; 64], s: &TransactionSigner, msg: &'a [u8]) {\n"
+                "    let (a, b, c, d, e, q) = ('x', '\\n', '\\'', '\\x7f', '\\u{41}', '\"');\n"
+                "    'outer: loop { set_compute_unit_limit(cu); let _: &'static str = \"\"; break 'outer; }\n"
+                "}\n"
+            ),
+        )
+        row = self.pq()
+        self.assertTrue(row["scanner_inputs"]["abstractSigner"])
+        self.verify(row)
+        con = self.con()
+        self.assertEqual(con["checks"]["fee_efficiency"]["points"], 10)
+        self.verify(con, "constellation")
+
+    def test_lean_and_python_agree_on_decimal_compute_multiplier(self):
+        self.write(
+            "src/fees.ts",
+            (
+                "function adjust(sim) {\n"
+                "  const cu = sim.unitsConsumed;\n"
+                "  setComputeUnitLimit({units: 1.1 * cu});\n"
+                "  setComputeUnitPrice({microLamports: 100});\n"
+                "}\n"
+                "function dummy() { setComputeUnitLimit({units: 1}); }\n"
+            ),
+        )
+        con = self.con()
+        self.assertEqual(con["checks"]["fee_efficiency"]["points"], 20)
+        self.assertEqual(con["checks"]["dynamic_compute"]["points"], 20)
+        self.verify(con, "constellation")
 
     def test_malformed_manifest_stops_refresh(self):
         self.write("src/main.ts", "export const version = 1")
