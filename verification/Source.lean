@@ -14,16 +14,19 @@ def skipDir (part : String) : Bool :=
     "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks",
     "__mocks__", "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
-    "target_test", "migrations", "idl", "fakes"].contains part.toLower
+    "target_test", "migrations", "idl", "fakes",
+    "commontest", "jvmtest", "jstest", "nativetest", "androidtest"].contains part.toLower
 
 def includeFile (name : String) (bytes : Nat) (con : Bool) : Bool :=
   let n := name.toLower
   bytes ≤ 512000 && !n.startsWith "test_" &&
-    !["tests.rs", "test.rs", "mod_test.rs"].contains n &&
-    [".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"].any
+    !["tests.rs", "test.rs", "mod_test.rs", "test.cs", "tests.cs", "test.java", "tests.java", "test.kt", "tests.kt"].contains n &&
+    [".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h", ".cs", ".java", ".kt"].any
       (fun ext => n.endsWith ext && n != ext) &&
     ![".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.",
-      ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go", ".pb.go"].any (n.contains ·) &&
+      ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go", ".pb.go",
+      "_test.cs", "_tests.cs", "_test.java", "_tests.java", "_test.kt", "_tests.kt"].any (n.contains ·) &&
+    !["Test.cs", "Tests.cs", "Test.java", "Tests.java", "Test.kt", "Tests.kt"].any (name.endsWith ·) &&
     !(con && [".generated.ts", "_test.c", "_test.h"].any (name.endsWith ·))
 
 theorem file_size_bound (n : String) (size : Nat) (con : Bool)
@@ -48,6 +51,10 @@ example : skipDir ".git" = true := ignore_hidden ".git" (by simp)
 #guard includeFile "client.go" 400 false && !includeFile "client_test.go" 400 false && !includeFile "geyser.pb.go" 400 false
 #guard !includeFile "test_client.ts" 400 false
 #guard includeFile "api.generated.ts" 400 false && !includeFile "api.generated.ts" 400 true
+#guard includeFile "Transaction.cs" 400 false && !includeFile "TransactionTest.cs" 400 false && !includeFile "TransactionTests.cs" 400 false && !includeFile "test.cs" 400 false && !includeFile "tx_test.cs" 400 false
+#guard includeFile "TxBuilderImpl.java" 400 false && includeFile "Latest.java" 400 false && !includeFile "PublicKeyTest.java" 400 false && !includeFile "SignerTests.java" 400 false
+#guard includeFile "Message.kt" 400 false && !includeFile "MessageTests.kt" 400 false && !includeFile "MainActivityTest.kt" 400 false && !includeFile "tx_test.kt" 400 false
+#guard skipDir "commonTest" && skipDir "jvmTest" && skipDir "androidTest"
 
 -- Match the supported lexical subset. An unmatched apostrophe (e.g. a
 -- Rust lifetime) must not consume the remainder of the source.

@@ -114,7 +114,7 @@ RETRY_OPTION = re.compile(
 BRACE = re.compile(r"[{}]")
 
 
-def signals(text, rust=False, go=False):
+def signals(text, rust=False, go=False, csharp=False):
     """Group matches by enclosing braces, including a separate top-level scope."""
     if not CANDIDATE.search(text):
         return []
@@ -123,6 +123,8 @@ def signals(text, rust=False, go=False):
         code = audit.mask_rust_test_blocks(code)
     if go:
         code = audit.go_calls(code)
+    elif csharp:
+        code = audit.csharp_calls(code)
     scopes = {}
     stack = [-1]
     cursor = 0
@@ -138,14 +140,17 @@ def signals(text, rust=False, go=False):
         line += code.count("\n", cursor, pos)
         cursor = pos
         prefix = code[code.rfind("\n", 0, pos) + 1 : pos]
-        if re.search(r"\b(?:fn|function|static)\s+$", prefix):
+        if re.search(r"\b(?:fn|function|static|fun)\s+$", prefix):
             continue
         # Class methods and interface signatures may use the same names as calls.
         if (
             not rust
             and match[0].endswith("(")
             and re.fullmatch(
-                r"\s*(?:(?:async|public|private|protected|readonly|abstract)\s+)*",
+                r"\s*(?:@\w+(?:\([^)]*\))?\s+)*"
+                r"(?:(?:async|public|private|protected|internal|readonly|abstract|final|static|override|virtual|sealed|suspend|synchronized|default|inline|open|partial|extern|native|fun)\s+)*"
+                r"(?:<[\w\s,?]+>\s+)?"
+                r"(?:(?!(?:return|await|yield|throw|case|else|new)\b)\w[\w.<>\[\]?]*(?:\s*,\s*\w[\w.<>\[\]?]*)*\s+)?",
                 prefix,
             )
         ):
@@ -262,7 +267,12 @@ def analyze(root, repo, sha):
         count += 1
         text = path.read_text(encoding="utf-8", errors="replace")
         source = None
-        for hits in signals(text, rel.lower().endswith(".rs"), rel.lower().endswith(".go")):
+        for hits in signals(
+            text,
+            rel.lower().endswith(".rs"),
+            rel.lower().endswith(".go"),
+            rel.lower().endswith(".cs"),
+        ):
             # Repeated scopes cannot change the maximum for any check.
             scopes.add(tuple(sorted(hits)))
             for key, points, lines in candidates(hits):
