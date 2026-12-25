@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -272,6 +273,460 @@ class SolPQCliTests(unittest.TestCase):
         done = self.run_cli("check", str(self.root), "--repo", "x/y", "--json")
         self.assertEqual(done.returncode, 2)
         self.assertIn("Unsupported Git path", done.stderr)
+
+    def test_check_sarif_pq_schema_evidence_and_empty_evidence(self):
+        self.write("src/client.ts", "const packet = 1232;\n")
+        head = self.commit("wire limit")
+        done = self.run_cli("check", str(self.root), "--repo", "example/local", "--sarif")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stderr, "")
+        sarif = json.loads(done.stdout)
+        self.assertEqual(sarif["$schema"], "https://json.schemastore.org/sarif-2.1.0.json")
+        self.assertEqual(sarif["version"], "2.1.0")
+        self.assertEqual(len(sarif["runs"]), 1)
+        run = sarif["runs"][0]
+        driver = run["tool"]["driver"]
+        self.assertEqual(driver["name"], "SolPQ")
+        self.assertEqual(driver["informationUri"], "https://solpq.xyz")
+        rule_ids = [r["id"] for r in driver["rules"]]
+        self.assertEqual(
+            rule_ids,
+            [
+                "solpq/pq/off_curve",
+                "solpq/pq/wire_limit",
+                "solpq/pq/crypto_assumptions",
+                "solpq/pq/txv2_config",
+                "solpq/pq/sdk_readiness",
+            ],
+        )
+        for rule in driver["rules"]:
+            self.assertTrue(rule["name"])
+            self.assertTrue(rule["shortDescription"]["text"])
+            self.assertEqual(rule["helpUri"], "https://solpq.xyz/#scoring")
+
+        wire_results = [r for r in run["results"] if r["ruleId"] == "solpq/pq/wire_limit"]
+        self.assertEqual(len(wire_results), 1)
+        self.assertEqual(wire_results[0]["level"], "error")
+        self.assertEqual(
+            wire_results[0]["locations"],
+            [
+                {
+                    "physicalLocation": {
+                        "artifactLocation": {"uri": "src/client.ts"},
+                        "region": {"startLine": 1},
+                    }
+                }
+            ],
+        )
+        self.assertIn("Fix:", wire_results[0]["message"]["text"])
+        self.assertIn("src/client.ts:1", wire_results[0]["message"]["text"])
+
+        # Every emitted SARIF result MUST carry a valid artifactLocation.uri (GitHub GH1001).
+        for item in run["results"]:
+            locs = item.get("locations") or []
+            self.assertTrue(locs, f"SARIF result missing locations: {item}")
+            uri = locs[0]["physicalLocation"]["artifactLocation"]["uri"]
+            self.assertIsInstance(uri, str)
+            self.assertTrue(uri.strip())
+            self.assertTrue(item["message"]["text"].strip())
+
+        # Evidence-less non-PASS checks are omitted from results (avoiding GH1001)
+        # and preserved with full metadata under runs[0].properties.checks.
+        self.assertEqual(
+            [r for r in run["results"] if r["ruleId"] == "solpq/pq/crypto_assumptions"],
+            [],
+        )
+        # PASS checks emit no results.
+        self.assertEqual(
+            [r for r in run["results"] if r["ruleId"] == "solpq/pq/off_curve"], []
+        )
+
+        props = run["properties"]
+        self.assertEqual(props["repo"], "example/local")
+        self.assertEqual(props["index"], "pq")
+        self.assertEqual(props["head_sha"], head)
+        self.assertIsInstance(props["source_score"], int)
+        self.assertNotIn("base_sha", props)
+        self.assertEqual(
+            set(props["checks"]),
+            {
+                "off_curve",
+                "wire_limit",
+                "crypto_assumptions",
+                "txv2_config",
+                "sdk_readiness",
+            },
+        )
+        self.assertEqual(props["checks"]["wire_limit"]["status"], "FAIL")
+        self.assertEqual(props["checks"]["wire_limit"]["evidence_count"], 1)
+        self.assertEqual(props["checks"]["crypto_assumptions"]["status"], "PARTIAL")
+        self.assertEqual(props["checks"]["crypto_assumptions"]["evidence_count"], 0)
+        self.assertTrue(props["checks"]["crypto_assumptions"]["summary"])
+
+    def test_check_sarif_constellation_and_regression_exit_code(self):
+        self.write(
+            "src/client.ts",
+            "estimateComputeUnits(message);\nsetComputeUnitLimit(200_000);\n",
+        )
+        base = self.commit("estimation first")
+        self.write(
+            "src/client.ts",
+            "setComputeUnitLimit(200_000);\nestimateComputeUnits(message);\n",
+        )
+        done = self.run_cli(
+            "check",
+            str(self.root),
+            "--repo",
+            "example/local",
+            "--index",
+            "constellation",
+            "--base",
+            "HEAD",
+            "--fail-on-regression",
+            "--sarif",
+        )
+        self.assertEqual(done.returncode, 1, done.stderr)
+        self.assertEqual(done.stderr, "")
+        sarif = json.loads(done.stdout)
+        run = sarif["runs"][0]
+        driver = run["tool"]["driver"]
+        self.assertEqual(
+            [r["id"] for r in driver["rules"]],
+            [
+                "solpq/constellation/fee_efficiency",
+                "solpq/constellation/dynamic_compute",
+                "solpq/constellation/expiry_retry",
+                "solpq/constellation/routing",
+                "solpq/constellation/bundle_ordering",
+            ],
+        )
+        for rule in driver["rules"]:
+            self.assertEqual(rule["helpUri"], "https://solpq.xyz/constellation/#scoring")
+
+        props = run["properties"]
+        self.assertEqual(props["index"], "constellation")
+        self.assertEqual(props["base_sha"], base)
+        self.assertEqual(props["regressions"], ["dynamic_compute"])
+        self.assertEqual(props["point_changes"]["dynamic_compute"], -10)
+        self.assertEqual(props["checks"]["routing"]["status"], "UNOBSERVED")
+        self.assertEqual(props["checks"]["routing"]["evidence_count"], 0)
+
+        for item in run["results"]:
+            uri = item["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+            self.assertTrue(uri.strip())
+
+        dyn = [
+            r for r in run["results"] if r["ruleId"] == "solpq/constellation/dynamic_compute"
+        ]
+        self.assertTrue(dyn)
+        self.assertEqual(dyn[0]["level"], "warning")
+
+    def test_check_sarif_and_json_are_mutually_exclusive(self):
+        self.write("src/client.ts", "export const client = true;\n")
+        self.commit("baseline")
+        done = self.run_cli(
+            "check", str(self.root), "--repo", "example/local", "--json", "--sarif"
+        )
+        self.assertEqual(done.returncode, 2)
+        self.assertEqual(done.stdout, "")
+        self.assertIn("--sarif", done.stderr)
+        self.assertIn("--json", done.stderr)
+
+    def test_sarif_uri_normalization_and_encoding(self):
+        sys.path.insert(0, str(ROOT))
+        import solpq
+
+        self.assertEqual(
+            solpq._sarif_uri(".github/workflows/ci.yml"), ".github/workflows/ci.yml"
+        )
+        self.assertEqual(solpq._sarif_uri("./src/a.ts"), "src/a.ts")
+        self.assertEqual(solpq._sarif_uri("././.github/a.yml"), ".github/a.yml")
+        self.assertEqual(solpq._sarif_uri("/src/a.ts"), "src/a.ts")
+        self.assertEqual(
+            solpq._sarif_uri("src/dir/file with spaces#1.ts"),
+            "src/dir/file%20with%20spaces%231.ts",
+        )
+        self.assertEqual(solpq._sarif_uri("src\\win\\file.ts"), "src/win/file.ts")
+        for invalid in (None, "", "   ", "/", "./", 123):
+            with self.subTest(raw=invalid):
+                self.assertIsNone(solpq._sarif_uri(invalid))
+
+    def test_to_sarif_handles_non_positive_line_snippet_unobserved_and_bad_paths(self):
+        sys.path.insert(0, str(ROOT))
+        import solpq
+
+        fake = {
+            "repo": "example/local",
+            "index": "constellation",
+            "head_sha": "abc123",
+            "source_score": 40,
+            "files_scanned": 2,
+            "checks": {
+                "fee_efficiency": {
+                    "status": "PASS",
+                    "points": 20,
+                    "summary": "ok",
+                    "fix": "",
+                    "evidence": [],
+                },
+                "dynamic_compute": {
+                    "status": "FAIL",
+                    "points": 0,
+                    "summary": "Found issue.",
+                    "fix": "Fix it.",
+                    "evidence": [
+                        {"file": "./src/file #1.ts", "line": 0, "snippet": "const MAX = 1232;"},
+                        {"file": ".github/workflows/ci.yml", "line": 7, "snippet": "const CAP = 1232;"},
+                        {"file": "   ", "line": 3},
+                    ],
+                },
+                "expiry_retry": {
+                    "status": "PARTIAL",
+                    "points": 10,
+                    "summary": "No evidence.",
+                    "fix": "Add retries.",
+                    "evidence": [],
+                },
+                "routing": {
+                    "status": "UNOBSERVED",
+                    "points": 0,
+                    "summary": "",
+                    "fix": "",
+                    "evidence": [{"file": "src/router.ts", "line": 2}],
+                },
+                "bundle_ordering": {
+                    "status": "UNOBSERVED",
+                    "points": 0,
+                    "summary": "None observed.",
+                    "fix": "",
+                    "evidence": [],
+                },
+            },
+        }
+        sarif = solpq.to_sarif(fake)
+        run = sarif["runs"][0]
+        results = run["results"]
+        dyn = [r for r in results if r["ruleId"] == "solpq/constellation/dynamic_compute"]
+        self.assertEqual(len(dyn), 2)
+        self.assertEqual(
+            dyn[0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+            "src/file%20%231.ts",
+        )
+        self.assertNotIn("region", dyn[0]["locations"][0]["physicalLocation"])
+        self.assertIn("const MAX = 1232;", dyn[0]["message"]["text"])
+        self.assertEqual(
+            dyn[1]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+            ".github/workflows/ci.yml",
+        )
+        self.assertEqual(
+            dyn[1]["locations"][0]["physicalLocation"]["region"], {"startLine": 7}
+        )
+        # UNOBSERVED with evidence maps to "note" and never produces an empty message.
+        routing = [r for r in results if r["ruleId"] == "solpq/constellation/routing"]
+        self.assertEqual(len(routing), 1)
+        self.assertEqual(routing[0]["level"], "note")
+        self.assertTrue(routing[0]["message"]["text"].strip())
+        # Evidence-less checks are in properties.checks, not results.
+        self.assertEqual(
+            [r for r in results if r["ruleId"] == "solpq/constellation/expiry_retry"], []
+        )
+        self.assertEqual(run["properties"]["checks"]["expiry_retry"]["status"], "PARTIAL")
+        self.assertEqual(run["properties"]["checks"]["bundle_ordering"]["status"], "UNOBSERVED")
+
+    def test_action_yml_valid_safe_and_executes_cleanly(self):
+        action_path = ROOT / "action.yml"
+        raw = action_path.read_text(encoding="utf-8")
+        try:
+            import yaml
+        except ImportError:
+            yaml = None
+        if yaml is not None:
+            doc = yaml.safe_load(raw)
+            self.assertEqual(doc["runs"]["using"], "composite")
+            for name in (
+                "path",
+                "repo",
+                "base",
+                "index",
+                "fail-on-regression",
+                "lean",
+                "sarif-file",
+                "python-version",
+            ):
+                self.assertIn(name, doc["inputs"])
+            for name in ("source-score", "regressions", "sarif-path"):
+                self.assertIn(name, doc["outputs"])
+            run_steps = [s for s in doc["runs"]["steps"] if "run" in s]
+            self.assertEqual(len(run_steps), 1)
+            script = run_steps[0]["run"]
+        else:
+            for name in (
+                "path:",
+                "repo:",
+                "base:",
+                "index:",
+                "fail-on-regression:",
+                "lean:",
+                "sarif-file:",
+                "python-version:",
+                "source-score:",
+                "regressions:",
+                "sarif-path:",
+            ):
+                self.assertIn(name, raw)
+            marker = "      run: |\n"
+            self.assertIn(marker, raw)
+            lines = raw.split(marker, 1)[1].splitlines()
+            script = "\n".join(line[8:] if line.startswith("        ") else line for line in lines)
+
+        # Security invariant: never interpolate any GitHub expression inside run:.
+        self.assertNotIn("${{", script)
+
+        # Execute the composite bash step against a checkout whose path contains spaces.
+        spaced_root = self.root / "my checkout dir"
+        spaced_root.mkdir()
+        def sgit(*args):
+            return subprocess.run(
+                ["git", "-C", str(spaced_root), *args],
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+        sgit("init", "-q")
+        sgit("config", "user.name", "SolPQ tests")
+        sgit("config", "user.email", "solpq-tests@example.invalid")
+        sgit("config", "commit.gpgsign", "false")
+        (spaced_root / "src").mkdir()
+        (spaced_root / "src" / "client.ts").write_text("export const ok = true;\n", encoding="utf-8")
+        sgit("add", "-A")
+        sgit("commit", "-q", "-m", "clean baseline")
+        base = sgit("rev-parse", "HEAD").stdout.strip()
+        (spaced_root / "src" / "client.ts").write_text("const packet = 1232;\n", encoding="utf-8")
+        sgit("add", "-A")
+        sgit("commit", "-q", "-m", "introduce wire limit")
+
+        gh_out = self.root / ".github-output-sarif"
+        sarif_out = self.root / "my reports" / "solpq out.sarif"
+        env = {
+            **dict(os.environ),
+            "GITHUB_OUTPUT": str(gh_out),
+            "SOLPQ_ACTION_PATH": str(ROOT),
+            "INPUT_PATH": str(spaced_root),
+            "INPUT_REPO": "example/local",
+            "INPUT_BASE": base,
+            "INPUT_INDEX": "pq",
+            "INPUT_FAIL_ON_REGRESSION": "true",
+            "INPUT_LEAN": "false",
+            "INPUT_SARIF_FILE": str(sarif_out),
+        }
+        proc = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env=env,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertTrue(sarif_out.exists())
+        sarif_doc = json.loads(sarif_out.read_text(encoding="utf-8"))
+        self.assertEqual(sarif_doc["version"], "2.1.0")
+        self.assertEqual(sarif_doc["runs"][0]["properties"]["regressions"], ["wire_limit"])
+        outputs = dict(
+            line.split("=", 1) for line in gh_out.read_text(encoding="utf-8").splitlines()
+        )
+        self.assertEqual(outputs["regressions"], "wire_limit")
+        self.assertEqual(outputs["sarif-path"], str(sarif_out))
+        self.assertTrue(outputs["source-score"].isdigit())
+
+        # fail-on-regression=false exits 0 on regression while still writing SARIF and outputs.
+        gh_out_nofail = self.root / ".github-output-nofail"
+        sarif_nofail = self.root / "my reports" / "nofail.sarif"
+        proc_nofail = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env={
+                **env,
+                "GITHUB_OUTPUT": str(gh_out_nofail),
+                "INPUT_FAIL_ON_REGRESSION": "false",
+                "INPUT_SARIF_FILE": str(sarif_nofail),
+            },
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_nofail.returncode, 0, proc_nofail.stderr)
+        self.assertTrue(sarif_nofail.exists())
+        outputs_nofail = dict(
+            line.split("=", 1) for line in gh_out_nofail.read_text(encoding="utf-8").splitlines()
+        )
+        self.assertEqual(outputs_nofail["regressions"], "wire_limit")
+
+        # rc=2 (invalid base) exits 2 and leaves sarif-file absent.
+        sarif_missing = self.root / "my reports" / "never-written.sarif"
+        proc_err = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env={
+                **env,
+                "INPUT_BASE": "does-not-exist-ref",
+                "INPUT_SARIF_FILE": str(sarif_missing),
+            },
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_err.returncode, 2)
+        self.assertFalse(sarif_missing.exists())
+
+        # Invalid boolean input exits 2.
+        proc_bad_bool = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env={**env, "INPUT_FAIL_ON_REGRESSION": "yes"},
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_bad_bool.returncode, 2)
+        self.assertIn("must be 'true' or 'false'", proc_bad_bool.stderr)
+
+        # Newline in sarif-file exits 2.
+        proc_nl = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env={**env, "INPUT_SARIF_FILE": "a.sarif\ninjected=1"},
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc_nl.returncode, 2)
+        self.assertIn("newline", proc_nl.stderr)
+
+        # Default no-base JSON invocation (fail-on-regression=true with empty base must succeed).
+        gh_out2 = self.root / ".github-output-json"
+        env2 = {
+            **env,
+            "GITHUB_OUTPUT": str(gh_out2),
+            "INPUT_BASE": "",
+            "INPUT_SARIF_FILE": "",
+        }
+        proc2 = subprocess.run(
+            ["bash", "-c", script],
+            cwd=ROOT,
+            env=env2,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc2.returncode, 0, proc2.stderr)
+        parsed = json.loads(proc2.stdout)
+        outputs2 = dict(
+            line.split("=", 1) for line in gh_out2.read_text(encoding="utf-8").splitlines()
+        )
+        self.assertEqual(int(outputs2["source-score"]), parsed["source_score"])
+        self.assertEqual(outputs2["regressions"], "")
+        self.assertEqual(outputs2["sarif-path"], "")
 
 
 if __name__ == "__main__":

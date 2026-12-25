@@ -10,6 +10,7 @@ import sys
 import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
+from urllib.parse import quote
 
 import audit
 import constellation
@@ -311,6 +312,175 @@ def render(result):
         print("\nRegressions: " + (", ".join(result["regressions"]) or "none"))
 
 
+SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
+SARIF_RULES = {
+    "pq": (
+        (
+            "off_curve",
+            "Off-curve accounts",
+            "Checks for off-curve / PDA account handling issues such as missing allowOwnerOffCurve or strict curve checks.",
+        ),
+        (
+            "wire_limit",
+            "Transaction size limits",
+            "Checks for hardcoded 1,232-byte or 4,096-byte transaction wire limits incompatible with 8-12 KiB TxV2 transactions.",
+        ),
+        (
+            "crypto_assumptions",
+            "Cryptographic signature assumptions",
+            "Checks for hardcoded 64-byte signature sizes, Ed25519 coupling, or missing post-quantum signature support.",
+        ),
+        (
+            "txv2_config",
+            "TxV2 compute & priority fees",
+            "Checks for TxV2 transaction configuration, compute unit budgets, and priority fee handling.",
+        ),
+        (
+            "sdk_readiness",
+            "SDK & dependency readiness",
+            "Checks Solana SDK versions and legacy web3.js / spl-token dependency patterns for TxV2 readiness.",
+        ),
+    ),
+    "constellation": (
+        (
+            "fee_efficiency",
+            "Fee efficiency",
+            "Checks that priority fee and compute unit limit settings are configured together.",
+        ),
+        (
+            "dynamic_compute",
+            "Dynamic compute",
+            "Checks that compute usage is estimated before setting a compute unit limit.",
+        ),
+        (
+            "expiry_retry",
+            "Expiry and retries",
+            "Checks for transaction blockhash lifetime tracking paired with bounded retry controls.",
+        ),
+        (
+            "routing",
+            "Multi-proposer routing",
+            "Checks for leader fanout or multi-proposer transaction submission calls.",
+        ),
+        (
+            "bundle_ordering",
+            "Bundle handling",
+            "Checks that bundle simulation or status observation is paired with individual transaction confirmation.",
+        ),
+    ),
+}
+
+
+def _sarif_uri(raw_path):
+    if not isinstance(raw_path, str) or not raw_path.strip():
+        return None
+    path = raw_path.replace("\\", "/")
+    while path.startswith("./"):
+        path = path[2:]
+    path = path.lstrip("/")
+    if not path or not path.strip():
+        return None
+    return quote(path, safe="/-._~")
+
+
+def to_sarif(result):
+    index = result["index"]
+    help_uri = (
+        "https://solpq.xyz/constellation/#scoring"
+        if index == "constellation"
+        else "https://solpq.xyz/#scoring"
+    )
+    rules = [
+        {
+            "id": f"solpq/{index}/{key}",
+            "name": name,
+            "shortDescription": {"text": description},
+            "helpUri": help_uri,
+        }
+        for key, name, description in SARIF_RULES[index]
+    ]
+    sarif_results = []
+    checks_summary = {}
+    for key, check in result["checks"].items():
+        status = check["status"]
+        evidence = check.get("evidence") or []
+        checks_summary[key] = {
+            "status": status,
+            "points": check["points"],
+            "summary": check.get("summary", ""),
+            "fix": check.get("fix", ""),
+            "evidence_count": len(evidence),
+        }
+        if status == "PASS":
+            continue
+        level = (
+            "error"
+            if status == "FAIL"
+            else "note"
+            if status == "UNOBSERVED"
+            else "warning"
+        )
+        rule_id = f"solpq/{index}/{key}"
+        base_parts = []
+        if check.get("summary"):
+            base_parts.append(check["summary"])
+        if check.get("fix"):
+            base_parts.append(f"Fix: {check['fix']}")
+        for ev in evidence:
+            uri = _sarif_uri(ev.get("file"))
+            if uri is None:
+                continue
+            parts = list(base_parts)
+            line = ev.get("line")
+            has_line = isinstance(line, int) and not isinstance(line, bool) and line > 0
+            if ev.get("snippet"):
+                parts.append(f"Snippet: {ev['snippet']}")
+            else:
+                loc = f"{ev['file']}:{line}" if has_line else ev["file"]
+                parts.append(f"Location: {loc}")
+            physical = {"artifactLocation": {"uri": uri}}
+            if has_line:
+                physical["region"] = {"startLine": line}
+            sarif_results.append(
+                {
+                    "ruleId": rule_id,
+                    "level": level,
+                    "message": {"text": " ".join(parts) or f"{key} ({status})"},
+                    "locations": [{"physicalLocation": physical}],
+                }
+            )
+    properties = {
+        "repo": result["repo"],
+        "index": index,
+        "head_sha": result["head_sha"],
+        "source_score": result["source_score"],
+        "files_scanned": result["files_scanned"],
+        "checks": checks_summary,
+    }
+    if "base_sha" in result:
+        properties["base_sha"] = result["base_sha"]
+        properties["base_source_score"] = result["base_source_score"]
+        properties["point_changes"] = result["point_changes"]
+        properties["regressions"] = result["regressions"]
+    return {
+        "$schema": SARIF_SCHEMA,
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "SolPQ",
+                        "informationUri": "https://solpq.xyz",
+                        "rules": rules,
+                    }
+                },
+                "results": sarif_results,
+                "properties": properties,
+            }
+        ],
+    }
+
+
 def compatibility_link(evidence):
     # Same table as the report page in app/Evidence.tsx.
     if evidence.get("entry"):
@@ -354,12 +524,19 @@ def main():
         action="store_true",
         help="Cross-check extraction and verdicts with pinned Lean",
     )
+    local.add_argument(
+        "--sarif",
+        action="store_true",
+        help="Write one SARIF 2.1.0 document to stdout",
+    )
     for command in [local, published]:
         command.add_argument("--index", choices=("pq", "constellation"), default="pq")
         command.add_argument(
             "--json", action="store_true", help="Write one JSON document to stdout"
         )
     args = parser.parse_args()
+    if args.command == "check" and args.json and args.sarif:
+        parser.error("--sarif cannot be combined with --json")
     if args.command == "check" and args.fail_on_regression and not args.base:
         parser.error("--fail-on-regression requires --base")
     try:
@@ -368,6 +545,8 @@ def main():
         parser.error(str(error))
     if args.json:
         print(json.dumps(result, indent=2))
+    elif getattr(args, "sarif", False):
+        print(json.dumps(to_sarif(result), indent=2))
     else:
         render(result)
     return int(

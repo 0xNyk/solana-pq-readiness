@@ -101,7 +101,19 @@ Use a full target checkout. Replace `origin/main` with the actual base ref or co
 
 To let coding agents run these checks in your own repository, copy the [AGENTS.md block](https://solpq.xyz/#add-to-your-repo).
 
-To run this gate on every pull request, copy [public/solpq.yml](public/solpq.yml) to `.github/workflows/solpq.yml`.
+To run this gate on every pull request, copy [public/solpq.yml](public/solpq.yml) to `.github/workflows/solpq.yml`, or use the composite GitHub Action in [action.yml](action.yml) pinned to a commit SHA:
+
+```yaml
+# Use actions/checkout with fetch-depth: 2 when comparing against HEAD^1.
+- uses: 0xNyk/solana-pq-readiness@<pinned-sha>
+  with:
+    base: HEAD^1
+    sarif-file: solpq.sarif
+```
+
+Pass `--sarif` to `solpq.py check` to emit SARIF 2.1.0 directly to stdout (mutually exclusive with `--json`, preserving `--fail-on-regression` exit code 1 semantics).
+
+When updating a single compatibility probe, run `python3 compat/run.py --list-probes` to inspect available probe names, then run `python3 compat/run.py --only <probe>` or `python3 compat/run.py --repo <owner/repo>` to re-run only the matching probe(s) and merge their updated rows into `compat/results.json`. Keep `python3 compat/run.py --check` for strict full-suite verification.
 
 ## Which branches and releases count?
 
