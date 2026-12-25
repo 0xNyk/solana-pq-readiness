@@ -1,13 +1,106 @@
+import boundaries from "../compat/boundaries.json";
+import scoreboard from "../data/scoreboard.json";
 import { checks, kib12CapFor, type Repository } from "./audit";
 import { reportPath, source, officialOrigin } from "./site";
 
 export type Step = { key: string; gain: number; title: string; detail: string };
 
-/** Preview builds that read every V2 fixture. tests/path.spec.ts compares them with the snapshot. */
-export const previews: Record<string, string> = {
-  "@solana/kit": "8.7.0-experimental-20261222145545",
-  "@solana/web3.js": "4.0.0-experimental-20261223183733",
+export type BoundaryCliff = {
+  sdk: string;
+  version: string;
+  maxExactBytes: number;
+  firstFailBytes: number;
+  firstFailBoundary: string;
+  failsAt12288: boolean;
 };
+
+const snapshotRepos = scoreboard.repos as unknown as Repository[];
+
+function compareVersions(a: string, b: string): number {
+  const [aCore, ...aRest] = a.split("-");
+  const [bCore, ...bRest] = b.split("-");
+  const aParts = aCore.split(".").map((n) => Number.parseInt(n, 10));
+  const bParts = bCore.split(".").map((n) => Number.parseInt(n, 10));
+  const len = Math.max(aParts.length, bParts.length);
+  for (let i = 0; i < len; i++) {
+    const av = Number.isNaN(aParts[i]) ? 0 : (aParts[i] ?? 0);
+    const bv = Number.isNaN(bParts[i]) ? 0 : (bParts[i] ?? 0);
+    if (av !== bv) return av - bv;
+  }
+  const aPre = aRest.join("-");
+  const bPre = bRest.join("-");
+  if (!aPre && bPre) return 1;
+  if (aPre && !bPre) return -1;
+  return aPre.localeCompare(bPre);
+}
+
+/** Preview builds that read every V2 fixture, picking the latest passing version per package. */
+export const previews: Record<string, string> = (() => {
+  const passingByPkg = new Map<string, string[]>();
+  for (const { runtime_evidence: t } of snapshotRepos) {
+    if (!t || t.fixtures <= 0) continue;
+    for (const b of t.experimental ?? []) {
+      if (b.passed !== t.fixtures) continue;
+      const list = passingByPkg.get(t.package) ?? [];
+      list.push(b.version);
+      passingByPkg.set(t.package, list);
+    }
+  }
+  const out: Record<string, string> = {};
+  for (const [pkg, versions] of passingByPkg.entries()) {
+    const latest = [...versions].sort(compareVersions).at(-1);
+    if (latest) out[pkg] = latest;
+  }
+  return out;
+})();
+
+/** Latest experimental preview per SDK that passes up to 8,192 B and fails above it in compat/boundaries.json. */
+export const previewCliffs: Record<string, BoundaryCliff> = (() => {
+  const experimentalBySdk = Map.groupBy(
+    boundaries.tests.filter((t) => !/^\d+\.\d+\.\d+$/.test(t.version)),
+    (t) => t.sdk,
+  );
+  const out: Record<string, BoundaryCliff> = {};
+  for (const [sdk, sdkRows] of experimentalBySdk.entries()) {
+    const versions = [...new Set(sdkRows.map((r) => r.version))].sort(
+      compareVersions,
+    );
+    const latestVersion = versions.at(-1);
+    if (!latestVersion) continue;
+    const rows = sdkRows.filter((r) => r.version === latestVersion);
+    const atOrBelow8k = rows.filter((r) => r.bytes <= 8192);
+    const above8k = rows
+      .filter((r) => r.bytes > 8192)
+      .sort((a, b) => a.bytes - b.bytes);
+    if (
+      !atOrBelow8k.length ||
+      !atOrBelow8k.every((r) => r.boundary === "exact")
+    )
+      continue;
+    const firstFail = above8k.find((r) => r.boundary !== "exact");
+    if (!firstFail) continue;
+    const maxExactBytes = Math.max(...atOrBelow8k.map((r) => r.bytes));
+    const failsAt12288 = rows.some(
+      (r) => r.bytes === 12288 && r.boundary !== "exact",
+    );
+    out[sdk] = {
+      sdk,
+      version: latestVersion,
+      maxExactBytes,
+      firstFailBytes: firstFail.bytes,
+      firstFailBoundary: firstFail.boundary,
+      failsAt12288,
+    };
+  }
+  return out;
+})();
+
+function cliffForPackage(pkg?: string): BoundaryCliff | undefined {
+  if (!pkg) return undefined;
+  const canonical = pkg === "@solana/transactions" ? "@solana/kit" : pkg;
+  return previewCliffs[canonical];
+}
+
 const preview = (name: string) =>
   previews[name]
     ? ` The preview ${previews[name]} reads all of them, but only a stable release counts.`
@@ -186,6 +279,16 @@ export function agentPrompt(repo: Repository) {
     );
   });
   const v2 = steps.some((step) => step.key.startsWith("v2"));
+  const needsKib12 = steps.some((step) => step.key === "kib12");
+  const cliff =
+    cliffForPackage(repo.runtime_evidence?.package) ??
+    cliffForPackage(repo.library_test?.package);
+  const cliffNote = cliff
+    ? ` Note: ${cliff.sdk} ${cliff.version} passes up to ${cliff.maxExactBytes.toLocaleString("en-US")} B and fails at ${cliff.firstFailBytes.toLocaleString("en-US")} B (${cliff.firstFailBoundary}), so do not assume the experimental preview covers 12 KiB.`
+    : "";
+  const kib12Line = needsKib12
+    ? `- For 12 KiB (SIMD-0791), distinguish the 8,192 B Edgenet limit from the 12,288 B target. Check size guards and buffers against both limits.${cliffNote}\n`
+    : "";
   return `Help me get this repository ready for Solana V2 transactions and ML-DSA-44 signatures. SolPQ scores it ${repo.score}/${max} at commit ${repo.short_sha}: ${officialOrigin}${reportPath(repo.repo)}
 
 Open points:
@@ -200,8 +303,9 @@ ${
 - If the library we need has no stable release that reads V2, tell me, skip the V2 points and continue with the others. Do not ship a preview build.
 `
     : ""
-}- Keep the 1,232-byte limit for legacy and v0 transactions.
+}${kib12Line}- Keep the 1,232-byte limit for legacy and v0 transactions.
 - Never rename, move or hide code to raise the score.
+- Verify locally with a SolPQ checkout (${officialOrigin}/developers/#local-check): python3 ../solpq/solpq.py check . --repo ${repo.repo} --base HEAD
 - Show me the diff and the test results before you commit.
 `;
 }
