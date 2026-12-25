@@ -49,11 +49,11 @@ test.describe("Constellation readiness dashboard", () => {
     await page.locator("#search-input").fill("");
     const scores = constellation.repos.map((r) => r.score);
     await page.locator("#sort").selectOption("low");
-    await expect(page.locator("#rows .score").first()).toContainText(
+    await expect(page.locator("#rows .score em").first()).toHaveText(
       `${Math.min(...scores)}/100`,
     );
     await page.locator("#sort").selectOption("high");
-    await expect(page.locator("#rows .score").first()).toContainText(
+    await expect(page.locator("#rows .score em").first()).toHaveText(
       `${Math.max(...scores)}/100`,
     );
     await page.locator("#search-input").fill("marginfi TS SDK");
@@ -107,9 +107,10 @@ test.describe("Constellation readiness dashboard", () => {
         page.locator("#rows .check").nth(checks.indexOf(check)),
       ).toContainText(new RegExp(check.replaceAll("_", ".*"), "i"));
     }
-    await expect(
-      page.locator("#rows .evidence-link").first(),
-    ).toHaveAttribute("href", new RegExp(`/blob/${repo.head_sha}/`));
+    await expect(page.locator("#rows .evidence-link").first()).toHaveAttribute(
+      "href",
+      new RegExp(`/blob/${repo.head_sha}/`),
+    );
   });
 });
 

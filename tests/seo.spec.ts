@@ -103,9 +103,7 @@ test.describe("technical SEO", () => {
       "href",
       `${siteUrl}${reportPath(repo.repo)}`,
     );
-    await expect(
-      page.getByRole("heading", { name: repo.name }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: repo.name })).toBeVisible();
     await expect(page.locator("#pq-evidence .check")).toHaveCount(5);
     await expect(page.locator("#constellation .check")).toHaveCount(5);
     const graph = await jsonLd(page);

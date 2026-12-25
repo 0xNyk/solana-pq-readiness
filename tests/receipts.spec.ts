@@ -8,10 +8,10 @@ function scan(repo: string) {
 }
 
 const receiptChecks: [string, (string | (() => string))[]][] = [
-  ["#jito-bundle-receipt", ["Measured", "Source"]],
+  ["#jito-bundle-receipt", ["5.01x", "Measured", "Source"]],
   [
     "#falcon512-diff-receipt",
-    ["0/100", "16.8%", "34,034,726", "34,034,727", "Round 3 Falcon"],
+    ["150,000", "0/100", "16.8%", "34,034,726", "34,034,727", "Round 3 Falcon"],
   ],
   [
     "#firedancer-quic-receipt",
@@ -25,6 +25,7 @@ const receiptChecks: [string, (string | (() => string))[]][] = [
       "7,200 B",
       "5,283 B",
       "12.5x",
+      "225.8 ms",
     ],
   ],
   [
@@ -45,6 +46,7 @@ const receiptChecks: [string, (string | (() => string))[]][] = [
       "681.1 ms",
       "14.5 ms",
       "240.9 KiB",
+      "221.9 ms",
       "208.5 ms",
       "2,420 B signature",
       "three 44 B headers",
