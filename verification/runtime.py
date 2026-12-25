@@ -26,6 +26,7 @@ PACKAGES = {
     "anza-xyz/agave-sdk": "agave-transaction-view",
     "ledgerhq/app-solana": "Ledger Solana app",
     "solflare-wallet/solflare-sdk": "@solflare-wallet/sdk",
+    "trustwallet/wallet-core": "Trust Wallet Core",
 }
 
 

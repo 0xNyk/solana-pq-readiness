@@ -1,57 +1,57 @@
 {
-  "generated_at": "2026-12-25T00:16:50Z",
+  "generated_at": "2026-12-25T22:58:53Z",
   "audit_date": "Dec 25, 2026",
   "edgenet_version": "5.0.0-alpha.2",
-  "total_repos": 246,
+  "total_repos": 247,
   "avg_score": 28.3,
   "grade_counts": {
     "BROAD": 0,
     "MODERATE": 2,
-    "LIMITED": 93,
+    "LIMITED": 94,
     "MINIMAL": 16,
     "SOURCE": 135
   },
   "runtime_counts": {
     "PASSED": 2,
     "PARTIAL": 0,
-    "FAILED": 46,
+    "FAILED": 47,
     "UNTESTED": 198
   },
   "check_stats": {
     "off_curve": {
       "fail_count": 4,
       "partial_count": 21,
-      "pass_count": 221,
+      "pass_count": 222,
       "fail_pct": 1.6,
-      "non_pass_pct": 10.2
+      "non_pass_pct": 10.1
     },
     "wire_limit": {
       "fail_count": 32,
       "partial_count": 28,
-      "pass_count": 186,
+      "pass_count": 187,
       "fail_pct": 13.0,
-      "non_pass_pct": 24.4
+      "non_pass_pct": 24.3
     },
     "crypto_assumptions": {
       "fail_count": 48,
-      "partial_count": 195,
+      "partial_count": 196,
       "pass_count": 3,
-      "fail_pct": 19.5,
+      "fail_pct": 19.4,
       "non_pass_pct": 98.8
     },
     "txv2_config": {
       "fail_count": 50,
       "partial_count": 8,
-      "pass_count": 188,
-      "fail_pct": 20.3,
-      "non_pass_pct": 23.6
+      "pass_count": 189,
+      "fail_pct": 20.2,
+      "non_pass_pct": 23.5
     },
     "sdk_readiness": {
       "fail_count": 34,
-      "partial_count": 150,
+      "partial_count": 151,
       "pass_count": 62,
       "fail_pct": 13.8,
-      "non_pass_pct": 74.8
+      "non_pass_pct": 74.9
     }
   },
   "repos": [
@@ -160,6 +160,8 @@
         "manifests": 30,
         "sha256": "793b1a2913def953be80aec70525ac7738eb26f4d719e0972e840f69cd7d3949"
       },
+      "kib12_points": 10,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "Solana Explorer parsers",
         "versions": [
@@ -171,7 +173,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -195,7 +197,7 @@
           }
         ],
         "size_probes": {
-          "tested_at": "2026-12-24T20:16+00:00",
+          "tested_at": "2026-12-25T22:56+00:00",
           "exact_at_limit": {
             "8192": {
               "passed": 2,
@@ -207,9 +209,7 @@
             }
           }
         }
-      },
-      "kib12_points": 10,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Agave Edgenet (PQ Baseline)",
@@ -323,6 +323,8 @@
         "manifests": 192,
         "sha256": "aa4a96989ae96d0c416a9686a1947c7bc584bc620e7a5e8f70c3577d513c1c7a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -334,7 +336,7 @@
         "fixtures": 4,
         "passed": 4,
         "unreadable": 0,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -357,9 +359,7 @@
             "result": "ok"
           }
         ]
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Falcon-512",
@@ -446,11 +446,11 @@
         "manifests": 3,
         "sha256": "5c223aa721845b94965ba5e5d651307dd850fe02ec6ba2887067225eb37047c5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "0ee114f669c08bbaa37a607eb596db0214bd762f"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "PQ Key Registry Program",
@@ -551,11 +551,11 @@
         "manifests": 7,
         "sha256": "f0b54f87739335a7e0132a0365978953feffbdeb6561089cbb155ac6b6a772e8"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "c9fedb9979a0d928b78c2cc9db03fadb90734958"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Codama IDL",
@@ -642,11 +642,11 @@
         "manifests": 19,
         "sha256": "e8829df1bfd4751463b53021cc4ab9edb3cac693fbc72bfc9382ba797618df48"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Token Metadata",
@@ -733,11 +733,11 @@
         "manifests": 8,
         "sha256": "887e37c77d4f4547c42deb603bc3d627532be8b2d10270032c8cffc447db2add"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "99fe7d181c73bb659d24002945cf4f01a6a5b216"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Token",
@@ -824,11 +824,11 @@
         "manifests": 8,
         "sha256": "3eda4318b8f1a778e12151322b443409c72ed811152f48468952616a3a92da1e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Keychain",
@@ -928,12 +928,12 @@
         "manifests": 22,
         "sha256": "d2d6913ba9b577c7267b172896c15bdc83cc11ac49d1e9f2aa7f30eda8e0043b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "Experimental ML-DSA, Falcon-512, Vector and SPL Programmatic Signer backends are opt-in and unaudited. Default backends still sign with Ed25519.",
       "no_reader": {
         "commit": "554715b9010eb3bf815b42acba2d11ef3e01da21"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Attestation Service",
@@ -1020,11 +1020,11 @@
         "manifests": 6,
         "sha256": "4659a6c3cd3c27ad30d5f3d7c498d75242037d9e3ff0609b232e53b1b3c17661"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "System Program Clients",
@@ -1111,11 +1111,11 @@
         "manifests": 4,
         "sha256": "ad00482b3ff1e80ce61880ecad4225950230061dc4253fa213deb98bfdf63d5c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "664c4f9ee93d12ad278c1e602e4ba4bcb369deca"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Stake Program",
@@ -1202,11 +1202,11 @@
         "manifests": 6,
         "sha256": "88664e542e51a99c295d8054710123cdce2f8172d483cc9706b5add7c38b1243"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7e6eeb5645a104a6dcb87aded81851d1c983297c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Program Metadata Program",
@@ -1293,11 +1293,11 @@
         "manifests": 5,
         "sha256": "bd43919d11dd9465695fee88fd4bf85ab92d63b9c520b2470d8286a7ad6792d1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "e08d477014f897e3a3cbdabfb01ea26e86260262"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Meteora DAMM v2 SDK",
@@ -1384,11 +1384,11 @@
         "manifests": 1,
         "sha256": "42b531763d3ef4a27f198f97b0e821c4a1f3793683aec3fdbb65fe9e9d1504d6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Meteora Bonding Curve SDK",
@@ -1475,11 +1475,11 @@
         "manifests": 3,
         "sha256": "d817ca19f25f42478f4a0836e1d159ea02adecf4b0a7b12a466a418a64e30b33"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3d6bdafa6a943058987dc2a218010cc4a45eb764"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "ZK ElGamal Proof SDK",
@@ -1585,12 +1585,12 @@
         "manifests": 9,
         "sha256": "a23bff47cdda77017e38bc3eed01c347ce6c3ae50d1664fb8e74aecdc550ef12"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The encryption itself rests on Curve25519, so a quantum computer could decrypt stored amounts. See Beyond signatures on the Research page.",
       "no_reader": {
         "commit": "eac70cf565329e608b3d4b94458417434c0bfef7"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Yellowstone Shield",
@@ -1677,11 +1677,11 @@
         "manifests": 8,
         "sha256": "bd5f41f92aafc334839cf9a50bdf5305c2fa213ca58eeb0c5b4366eaec36b983"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "816425e2e3e2a47fe524e6ded661cc55a26550a7"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kit Plugins",
@@ -1775,11 +1775,11 @@
         "manifests": 6,
         "sha256": "6e2a3772caeba51b2939a4b55a51c0b005f45c9c759e91b00e1b731d39359fb3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "2a165a9a043b27c9cc3c9b72676332959c9f1d91"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Memo",
@@ -1866,11 +1866,11 @@
         "manifests": 7,
         "sha256": "6837d910e2cd2f27a1af82cd2b932db1ca742b19a94186f910eb7e216b50b57e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Token Wrap",
@@ -1957,11 +1957,11 @@
         "manifests": 7,
         "sha256": "5e5a9d83225c1cdeef62b335538dadb6373237d0b48daa69dc0ff79bd1fde488"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6f5da9e873664ff76cc158a9f65f1cd1d13404cd"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Payment Channels",
@@ -2055,11 +2055,11 @@
         "manifests": 6,
         "sha256": "f0415f9d189c42a186f1552708a459bcdf147bf25f92304c3d2ec758ec7aa77f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Feature Gate Program",
@@ -2146,11 +2146,11 @@
         "manifests": 5,
         "sha256": "2f78759cca404f231a53a4914538a5f1f8d31ca7ebff396f9744d8ab077f17df"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "b3af994251045828648fd32efe2ac4978e16cb9c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Token ACL",
@@ -2237,11 +2237,11 @@
         "manifests": 7,
         "sha256": "1e5b534195db749e5e165a64550882707539cbedcf3835df94ed3b81f69412fd"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "36e16b12d0b78c0ba9e7ec590642dd5068d713be"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Upgradeable Loader v3",
@@ -2328,11 +2328,11 @@
         "manifests": 4,
         "sha256": "e5405ee8330a5fff31a3690493a41320a256aef5ceab7e77be8ae3abc611b1ef"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "dab80b6b2a179bdc6981f4b90e163805b413f396"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Record",
@@ -2419,11 +2419,11 @@
         "manifests": 5,
         "sha256": "ceb4a833d16237cc58b335eaf1fb89fe5adf7467fffc0482aec133e957966a01"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "c1b4c3f64a71f06cf718695649ff8de671d0fa72"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Loader v4",
@@ -2510,11 +2510,11 @@
         "manifests": 4,
         "sha256": "9018148d37266f10dbf216013afa217cf852ce1714aaba791e09b0fe52965ccb"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "b49f57575b9bb6c46a57e843c06768ab5a524da6"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Wallet Adapter",
@@ -2615,12 +2615,12 @@
         "manifests": 43,
         "sha256": "92c7529d8f0a4fa60c35585aa8627f7f65e4d07071425df7daf842f2b341b4e6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The only Ed25519 code is in the unsafe-burner wallet, which exists for development.",
       "no_reader": {
         "commit": "3663416165b9a1af734c451e588b40cacd7091c1"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SQD Solana SDK",
@@ -2710,11 +2710,11 @@
         "manifests": 11,
         "sha256": "2e7ab1b8e8b122f04366ed7bfc77ab19ba56b03df829e7090302bb9e35d65509"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Pinocchio",
@@ -2808,11 +2808,11 @@
         "manifests": 8,
         "sha256": "582c435bd34ac08b2a4fbd81a4faab0441676ff8a5e683e0158a8311f4cc8e97"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "545b17efcbc2552e4e64127c38ef65b73de7f249"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "LayerZero v2",
@@ -2906,11 +2906,11 @@
         "manifests": 29,
         "sha256": "b96564fc009cb9aa0a037aab5724b4311bf8a3b62341f70c883fe6308e63f329"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "9c741e7f9790639537b1710a203bcdfd73b0b9ac"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Magic Solana Extension",
@@ -3007,11 +3007,11 @@
         "manifests": 1,
         "sha256": "e2ba91d4fe46089c69cd333fd8b00f132a2de43d9f06a6241fdfbf3e68fe1124"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "cd41433d93aad58ce6af8829c9676daeec840e84"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Raydium AMM v4",
@@ -3105,11 +3105,11 @@
         "manifests": 2,
         "sha256": "eb73169e5a955885b34cd689a147e8b8453e9c9a5df63e1e7587e8f5b5afde44"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "4287e6fc88afa10554db0e1bfe61704a131b0f10"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Phoenix v1 CLOB",
@@ -3203,11 +3203,11 @@
         "manifests": 1,
         "sha256": "265e7cd4388baa40df8d9066f22fc04f295842237a776995bdacc50bc4863430"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Steel Framework",
@@ -3301,11 +3301,11 @@
         "manifests": 3,
         "sha256": "2fbb41a79c90f22214673c9ac257011ea22cc3c0b5d8023e2eeb8a51c0c77c64"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "03159e546e88207b7a3f17ca368e4282f8053d74"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Raydium CP Swap",
@@ -3399,11 +3399,11 @@
         "manifests": 4,
         "sha256": "c02d2cba978623c7e4b6443cb68325421fa2c68a9a9a42d77ef28e837cd1faac"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3d69122790e97cd6aff24e8ba95940793773f58c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jupiter Quote API SDK",
@@ -3497,11 +3497,11 @@
         "manifests": 1,
         "sha256": "b5b9d22e4c338105698da1553bb457eac3807004a11707283cb8e89aecdc2001"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Lend Program",
@@ -3595,11 +3595,11 @@
         "manifests": 5,
         "sha256": "8a38381a57b2280df0008bf10f3fce8d671d2786d1924de24a09b1ba4b1020e4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "412225a7feb01dde9eca7bb282279b21228ae595"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Quasar Framework",
@@ -3706,11 +3706,11 @@
         "manifests": 8,
         "sha256": "bad31dabc9a04cedfd7ab1515ae5b74d44539e694020435dc25fd6e3f78215ac"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "b0de7db4cd271654a2dcf78807dd865e98e0b339"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Marinade Liquid Staking",
@@ -3804,11 +3804,11 @@
         "manifests": 2,
         "sha256": "1c172a983235772b9f0ecbedc0cfd47b9f0a067fd7afc0eacbcd66d7d291e4da"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "ee498aa559e9def323ea87d8f84c2e7a3b5ccca2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Blockdaemon Kafka Plugin",
@@ -3902,11 +3902,11 @@
         "manifests": 1,
         "sha256": "ef720a6c90651420e0259d6b9ad11c5937ca513f2fcc5dfb13189cfe7350e14b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "893c0d35f1e4a8ecfffa9353647141c107413ea2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Core",
@@ -4000,11 +4000,11 @@
         "manifests": 5,
         "sha256": "028867af2974f4bd4dd7ac70e52aab9b676828ee97b4074c843ccbc38ceaef40"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "c85a8f2749db92dba69111b79916df1cf523fded"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Meteora DAMM v2 Program",
@@ -4091,11 +4091,11 @@
         "manifests": 6,
         "sha256": "2872b6450b95826b957ac1e36638cf68ffbe6b4e7f292bc22ae79a463d633fc5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Nosana Programs",
@@ -4189,11 +4189,11 @@
         "manifests": 8,
         "sha256": "099ab46ad637677cb87ec6cba6f877ba04f68ae01f5628eff646ea698a2c4936"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "79b69715642e650538995ac78d5920885f1929fe"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Candy Machine",
@@ -4287,11 +4287,11 @@
         "manifests": 9,
         "sha256": "6c0aa0fd020078ebe11f9e463546abb28d50b107f1e9948e9d80ab70a0693499"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "0244d066c0e85526c4a138655160821380866a95"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Meteora Dynamic Bonding Curve",
@@ -4378,11 +4378,11 @@
         "manifests": 9,
         "sha256": "47396dfcc21a0ddf9f831b52996b2996d742a17cf33a475f7f1a686c2864d329"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Plasma AMM",
@@ -4476,11 +4476,11 @@
         "manifests": 5,
         "sha256": "1bbfe308673d047f7f82a82c8304b3308ef3bccbf8ae1180d2e0dce6446d1c64"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "86fb3503e3a02c1dea2e8b6c2ed156d61a0b4a1b"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Scope Oracle",
@@ -4574,11 +4574,11 @@
         "manifests": 12,
         "sha256": "1f629c0a5d9abd7fc1be093797aa393d19222410ab385db34049359208a504af"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "eff5d61b35f21246c02c263087c57f80238f52e7"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Crucible Fuzzer",
@@ -4672,11 +4672,11 @@
         "manifests": 10,
         "sha256": "fe0535fb4ff22acf21bdc67ed1baa3836ccb77e5f1d68de4f6c88a0a1c74bd15"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "1edb139154e3dbeabd26eb8ff1835ef35cd85451"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Star Frame",
@@ -4770,11 +4770,11 @@
         "manifests": 10,
         "sha256": "9902f3e30983b33ee51aaf9c7c51a223183ebfcdd9240d25d81388888bef3f19"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d13c1f13a76e7fb106ab62876989899b300e4727"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Vector",
@@ -4881,11 +4881,11 @@
         "manifests": 7,
         "sha256": "16d164fe0094da5f49465b278ea79edeb066284eaa51702113b4e6798c4b901a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "07d7ca379268e9fad099725ae10c0f5ec957e1af"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Relay Solana Adapter",
@@ -4982,11 +4982,11 @@
         "manifests": 1,
         "sha256": "7b49cf6c7be7d47cf168a8e8e8f61ea8e34e32d0cbb0233f222e6c759fba0b8f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "11c03bf72c96d09017198a8eef143e774bee8174"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Helius LaserStream SDK",
@@ -5080,11 +5080,11 @@
         "manifests": 3,
         "sha256": "d835f9cec43162205766605a20cd5185f5cfa0ebe8acda9ca6a92691d176444b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Circle CCTP Solana",
@@ -5178,11 +5178,11 @@
         "manifests": 8,
         "sha256": "3ba3840554c698a3fa97b48d65d570705d9c43f86819b860c89345bce9c9bebe"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "ec16e95d28ee47f7832df4203ae07b5981d146fc"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Swig Smart Wallet",
@@ -5290,12 +5290,12 @@
         "manifests": 11,
         "sha256": "392b734645578ecedfabd21266e37bd6bdd0d9ddfcf0da2948a760ca60a301af"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The header fee setting is only in the release tool. The wallet SDK still sets fees through compute budget instructions.",
       "no_reader": {
         "commit": "42f1662cbbc1505737861de274fb793b2e8d89e4"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Hybrid (MPL-404)",
@@ -5389,11 +5389,11 @@
         "manifests": 5,
         "sha256": "5e7af03afba6d99830b01196d39e38c4def77611c84664310488cfd81f673065"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8ed3cce6c50fb55fe32fc495171896d6902e2041"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Exponent",
@@ -5487,11 +5487,11 @@
         "manifests": 10,
         "sha256": "86201dca52cd0e8358868e0233baee7a6cb43f9a408ce69adeb3e7253419d741"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8a429680adfae32d74b4e4a3757730d0727b3a1a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Core Candy Machine",
@@ -5585,11 +5585,11 @@
         "manifests": 6,
         "sha256": "cdae0765bc2fcaac7176dacd9be1ecc87c066e53b915fc718e94c886baaa564d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "f3df373339a16ee647a4cbb6cf79ef6815e81283"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "OneKey Hardware Solana SDK",
@@ -5679,11 +5679,11 @@
         "manifests": 0,
         "sha256": "4cc8e40780042d16b396605d20ce6c42dd8507658594198f2cb17a32046e3cae"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "00259aa6d4048950f08afb82deccdeb5d97a2ce4"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Associated Token Account",
@@ -5777,11 +5777,11 @@
         "manifests": 7,
         "sha256": "dd3bb44fb8676262e71e16b538f63bd8833627d328a0bd0339054754bb56a1dd"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Farms",
@@ -5875,11 +5875,11 @@
         "manifests": 3,
         "sha256": "3e939a94bac4fd94bc20199a110bf0c1105ad2f9fef5b35bc72d048e60e2ec8e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "f4191331df7d3085e10183a280c00389d6e628c2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Yellowstone Fumarole",
@@ -5973,11 +5973,11 @@
         "manifests": 6,
         "sha256": "7643324a4afcf29ea345ea34ad748c2c33f4448f126c987eeb3216768a43ab97"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "MagicBlock Delegation Program",
@@ -6071,11 +6071,11 @@
         "manifests": 7,
         "sha256": "0fc252bfad110db5c5d4fe33431c809818114087c7598954dc7af63b90e278b7"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "2f5322b969da5c4393e506f78bc3fc72c22b134c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Tensor Marketplace",
@@ -6188,11 +6188,11 @@
         "manifests": 7,
         "sha256": "63d2d63a062b02494d078a2f1c28b196b21fa217b66c59f0651339b5b4313626"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8be7f2c3d60c18871e0913b5f837408eeb69047d"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "CubeSigner Solana SDK",
@@ -6279,11 +6279,11 @@
         "manifests": 10,
         "sha256": "3805c3ddd4099aec612e91104a6f1706fbdeab3287585cb91f5de357816bc73e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "29db4857f25bb971f183efce012283eb97c45885"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jupiter Lend",
@@ -6370,11 +6370,11 @@
         "manifests": 0,
         "sha256": "bad26efaf965e3a8738e1c9fa6bf2b28c546fa7432cd4abf8e5b7ac23a66619b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7960a14a5a760abc41db3ed1395dc5cb56a1f8db"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Substreams Solana",
@@ -6468,11 +6468,11 @@
         "manifests": 4,
         "sha256": "1e926d07225eb75da45d5b1a29d21519dedcfdaf215c7b5ef497fd60cdaf47ac"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "f000294c8a5ae398f375554bb39290b1b3bf1cd1"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Libraries",
@@ -6566,11 +6566,11 @@
         "manifests": 17,
         "sha256": "b11f32e3ca68f722fd1889083f9b2f42f6dc0781e73a18ac3606b8265c3cca11"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3eee6b1e46c2a53fb8081d6971554eceb9b2b51a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "bloXroute Solana Gateway",
@@ -6657,11 +6657,11 @@
         "manifests": 0,
         "sha256": "c9e36c053e6ed8c779968a560293b974dd1b0343d1c4b44816b2d334edb60efe"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6768347d682efde465055b5d67391b29e54d9ed2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Vaults",
@@ -6755,11 +6755,11 @@
         "manifests": 4,
         "sha256": "e7b6998bd0918d5641cb1973cb6b733f3f60053b56adc92456c5084dcc40157b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "59d29856a6e0182a116f1733518ce9f47e84b787"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "MetaMask Connect Solana",
@@ -6849,11 +6849,11 @@
         "manifests": 1,
         "sha256": "18b370586bd66cf14c0cc8935c00838e7db877dc841e35fc4a852931fe4c5b0f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "b606a24752e1f5f8eb4c686cc630d08ae80da51d"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Single Pool",
@@ -6953,11 +6953,11 @@
         "manifests": 6,
         "sha256": "f9f2992a8507ee50824038d58c2c56400cde6caba4c11d4d4f35504e0d01b9c7"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "39576cdc008f9f24216b306447a3c954a18c6ef8"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Yellowstone Whirligig Client",
@@ -7051,11 +7051,11 @@
         "manifests": 1,
         "sha256": "307bd15c824e89e9abdfc0da365c63d051ef50f7b7952b09111a81b3b4c43668"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3c0f6df984406ec20cb35142307385852a86eedd"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Marinade Validator Bonds",
@@ -7168,11 +7168,11 @@
         "manifests": 21,
         "sha256": "d21bc56b3e4b6daf1364a650f9a1f4f106f8e3a5489e1d73beb180d89be0d0fb"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "27b039720c59f333b401af767043339314db746f"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Transfer Hook",
@@ -7266,11 +7266,11 @@
         "manifests": 5,
         "sha256": "4b4011da58c5c8106990704a40306973c73db662254e5205b48a65f709111560"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "31aedef13c78aa4343de8aeea15e76f2e9783943"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Fireblocks Web3 Adapter",
@@ -7364,12 +7364,12 @@
         "manifests": 1,
         "sha256": "b2618b4662886c6a1061150f38d50632d71c134765b59e28aa430b992ffbcd9a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "This is a thin client. Signing happens inside Fireblocks, which this scan cannot see.",
       "no_reader": {
         "commit": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Anza SVM",
@@ -7476,11 +7476,11 @@
         "manifests": 82,
         "sha256": "3d90552705a7ea44e93275ab165b69af93c6723542fb0ae4700296aae31dfb3e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "11d56df5e356e0a68ac9cef4a001346b4c9475d8"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "deBridge Solana SDK",
@@ -7574,11 +7574,11 @@
         "manifests": 5,
         "sha256": "b8af911e57afd0e05589acc40f1229c792054b1cb9acb151539b350c0ac7c172"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "e442dd77f2cab1082a7140be3602314567e4b4b6"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Governance",
@@ -7675,11 +7675,11 @@
         "manifests": 6,
         "sha256": "d060739a4b291cab35d666a6de1dd3cc7e3d7caac6011a6a6ec417275e434865"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "5afaf6f5c85700277a54584d85ef737fda0a8903"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Sanctum INF 1.5",
@@ -7773,11 +7773,11 @@
         "manifests": 48,
         "sha256": "bc7938b86ef0378b3347a90b6d38c9134b6624c2ebb96ec11e945a415123966b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d057423a6999adf65f67710748ad5d1a3f083a80"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Chainlink Data Streams",
@@ -7871,11 +7871,11 @@
         "manifests": 6,
         "sha256": "5eb717e0f94066f3612527f0b88794111a144c7eb2aa509310103ad9b4e4ef68"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "893d2340254935fb947c95b6aa8e9e245c65ddc4"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Axelar Solana",
@@ -7969,11 +7969,11 @@
         "manifests": 14,
         "sha256": "4038eacb59f00c37cd97f5fdcfb2c73260dba325d7347a595c35788290e35e6f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "007229e5c441c2a3ce571cdcf85011251180df0e"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "MetaMask Solana Wallet Standard",
@@ -8060,11 +8060,11 @@
         "manifests": 1,
         "sha256": "ce463f55a1af7cc3821f7cae136f7d76ec2b5a5c68bcc40608dfc178b2b2b442"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "5307d405b2588a69b1a1064c5ab17aa87af09f51"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Sanctum Router SDK",
@@ -8158,11 +8158,11 @@
         "manifests": 6,
         "sha256": "c042bc4727453fa6517afb382070cf1bb8baad0bcaa57d8c6fe71db00d9484b9"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "86b987abc1d179210a9a6bb26158341470add27a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Name Service SDK",
@@ -8294,11 +8294,11 @@
         "manifests": 8,
         "sha256": "c664fdcaa06ebd49df8ce7a9e8e180cbfb22d5a0af386e0a8862ea97c5f8a9b3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "536f0cbf3c882bc3e4b22396fe8d2213eb00bf25"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Secp256r1 Program",
@@ -8392,11 +8392,11 @@
         "manifests": 3,
         "sha256": "f0eb47258d56ef81e43da076d17900165d7a39488e3dc9412e64c3c9649698b4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "55f37c42d6caab17e6d281626793fe1808b7772f"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Meteora DLMM SDK",
@@ -8502,11 +8502,11 @@
         "manifests": 6,
         "sha256": "8ea52d75461c489aeb9582db34bf5e55b83961a8d7a97996654ca9a522804703"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "60a7606d20dce8235679512a974482cef71836df"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Mollusk SVM",
@@ -8613,11 +8613,11 @@
         "manifests": 17,
         "sha256": "503150fb5af2d1eca7761d5475e1b9bfb957768bfff658478c730e8e659046a7"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "01995b1103c3d53b8a7e675afe44457ad6570baf"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Manifest CLOB",
@@ -8730,11 +8730,11 @@
         "manifests": 22,
         "sha256": "0ed9bec8ad68ffec4516cfa106b47e15a846efd9014df029577cd8ed7426c77f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "10054177ef241ceaac49831a7de86a5c2cea5ce4"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex Bubblegum (cNFTs)",
@@ -8840,11 +8840,11 @@
         "manifests": 8,
         "sha256": "85742e7aeec89e488bd9c7d98a84220653977748e4d5db6dbce86ebcc2367fc1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Lend SDK",
@@ -8957,11 +8957,11 @@
         "manifests": 1,
         "sha256": "9e3384544f55c8c8dacdaa5071efcdbea8b6d76911b3bcb8ed80de39ac2de1f9"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Subscriptions Program",
@@ -9055,11 +9055,11 @@
         "manifests": 7,
         "sha256": "070d69868e4c8230e05124ada69ceff48036cdd2cf7bad47e4fd38674178ebfd"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "282c0151ce2d1c9c8af85105543842268bcb63e1"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Address Lookup Table Program",
@@ -9153,12 +9153,12 @@
         "manifests": 5,
         "sha256": "5cbd17ad30e857cfc82694992e7f8b8e134991e4d475c1bb64dd69ecf7f870be"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The 1,232-byte limit applies to instruction data. Post-quantum signatures do not count against it, but larger instructions are refused.",
       "no_reader": {
         "commit": "5ce921dc33031948b8faa6df19440c9022e8b662"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Token Metadata",
@@ -9258,11 +9258,11 @@
         "manifests": 5,
         "sha256": "5c5e74da722eefa9802dd45ad232d93f9593b83e53483292d691a4cb455548de"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "a8f510a4bdf2936da89fe561730466c7302b6af9"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Bulk Client",
@@ -9369,11 +9369,11 @@
         "manifests": 5,
         "sha256": "2fdebd22184fef1ccc04491f62fab8c433e5e5cfd6e48f20d006f8ccfc5d2dca"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7f0089886d309ad9af5b7880321777fb14656592"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Compute Budget Program Clients",
@@ -9479,12 +9479,12 @@
         "manifests": 4,
         "sha256": "e15a3f7ba5e8f633c6d864c40981d61daeb674855229c11aa12b638cfc1f1d2e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "This repository builds the compute budget instructions that the check looks for. V2 transactions carry these settings in the header instead.",
       "no_reader": {
         "commit": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Farms SDK",
@@ -9585,11 +9585,11 @@
         "manifests": 1,
         "sha256": "54afbd9e7adc6e4b4731095fba933dbfdcee01c9613b690831be470bc7017053"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "cbfc66771d39f2d3ec698eb19e0f25c7a8ee8dce"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Governance SDK",
@@ -9695,11 +9695,11 @@
         "manifests": 1,
         "sha256": "ee277f0674d894b3302b5c6e0896eedca31ef7f2506ffc97abcb8c5ae521ac5c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7a36450c45ef52fd52b857df18a456cea9fa23fc"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Circle Gateway Solana",
@@ -9812,11 +9812,11 @@
         "manifests": 5,
         "sha256": "914657c83a8eb42f75f05c3467cb7019ebcbf3ec4f20f90bce6caeae34215805"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7509ee04ac16dae3887e2f32b01fb03c77768479"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Orca Transaction Sender",
@@ -9922,11 +9922,11 @@
         "manifests": 4,
         "sha256": "ea5f8971597f63d2bffae9b147e9536fd4226d1f5a973301d7e8700656529ac5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Seeker Connect",
@@ -10026,11 +10026,11 @@
         "manifests": 6,
         "sha256": "84018d15de0d40168b1e59a72b2e4e60282b80066034e4618fa0976ac8349307"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "86cce47afb87ce816d9bbdf776dc2942391923c9"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "SPL Token Group",
@@ -10136,11 +10136,11 @@
         "manifests": 5,
         "sha256": "cca14e095c010ae9d2d32ad641f4ba65bd30aa244081622ad6504af8e9acced2"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "389c0dcf44a5b0720788eb29d07fc73092726c3c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Ed25519 Program",
@@ -10241,12 +10241,12 @@
         "manifests": 3,
         "sha256": "497650212eded63c0130db2dffdefbdd5b7ab6861accab5eef7bbda0c9836b4e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "This program exists to verify Ed25519 signatures, so the signature check cannot pass here. That is no defect.",
       "no_reader": {
         "commit": "8caacdc07085c8fb4a929a255f42bedbd0678317"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Kamino Limit Orders SDK",
@@ -10359,11 +10359,11 @@
         "manifests": 1,
         "sha256": "9de0f5fb82fdc159e0818ed04032e16a172dc2f6089ba476c3ff7d48ec04fb69"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "a88fb0f05262bdf51baecea105c13ec9bcb963dc"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Account Compression",
@@ -10469,11 +10469,11 @@
         "manifests": 6,
         "sha256": "2b579a9533df9e59289d88d99f323104fa4d27aa04da007de5961b32dfd1ac98"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d9c46a98cb54b20c08082ff1ab47697847576005"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "bloXroute QUIC Client",
@@ -10580,11 +10580,11 @@
         "manifests": 1,
         "sha256": "816c9c94eb1f16241030cd6ace0222889442859d1d23111c1bb7d15d062e30ef"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d693c29e42a9df943ea981d258c57ce993bad990"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "x402 Solana Payments",
@@ -10707,6 +10707,8 @@
         "manifests": 1,
         "sha256": "4e40230be1aea09bf0364582efe6ab77a55a565b9296e35daea3ce19e0e406b3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@x402/svm",
         "versions": [
@@ -10717,7 +10719,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -10751,10 +10753,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Anchor Framework",
@@ -10867,6 +10867,8 @@
         "manifests": 38,
         "sha256": "a4afeb8eb5ddebb72351570370724a523a90362caf56f54b5e4e6285678d16df"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its decoder is a helper for v1 transactions.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -10874,10 +10876,154 @@
         "uses": "Its TypeScript client is built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
+    },
+    {
+      "name": "Trust Wallet Core",
+      "repo": "trustwallet/wallet-core",
+      "url": "https://github.com/trustwallet/wallet-core",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 3607,
+      "language": "C++",
+      "default_branch": "master",
+      "head_sha": "71059267f03eaf5f4024da36aa9717857ebdadc7",
+      "short_sha": "71059267",
+      "pushed_at": "2026-12-17",
+      "files_scanned": 45,
+      "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "Trust Wallet Core",
+        "versions": [
+          "4.11.2"
+        ],
+        "version": "4.11.2",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-25T22:56+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
       },
+      "v2_failure": {
+        "package": "Trust Wallet Core",
+        "versions": [
+          "4.11.2"
+        ],
+        "version": "4.11.2",
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-25T22:56+00:00"
+      },
+      "source_score": 80,
+      "source_points": 40,
+      "runtime_points": 0,
       "kib12_points": 0,
-      "pq_runtime_points": 0
+      "pq_runtime_points": 0,
+      "score": 30,
+      "max_score": 100,
+      "grade": "LIMITED",
+      "checks": {
+        "off_curve": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "No on-curve owner rejection or unsafe default ATA derivation detected in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "wire_limit": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "The 1,232-byte limit applies to off-chain messages.",
+          "fix": "",
+          "evidence": []
+        },
+        "crypto_assumptions": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "No classical Ed25519 coupling found, but no post-quantum signature support detected in source.",
+          "fix": "Add or verify ML-DSA / post-quantum signature support where transactions or keys are handled.",
+          "evidence": []
+        },
+        "txv2_config": {
+          "status": "PASS",
+          "points": 20,
+          "summary": "Does not hardcode legacy ComputeBudgetProgram instructions in source.",
+          "fix": "",
+          "evidence": []
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Rust codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
+          "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
+          "evidence": [
+            {
+              "file": "rust/chains/tw_solana/Cargo.toml",
+              "line": 1,
+              "url": "https://github.com/trustwallet/wallet-core/blob/71059267f03eaf5f4024da36aa9717857ebdadc7/rust/chains/tw_solana/Cargo.toml#L1",
+              "snippet": "[package]"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": false,
+        "safeAta": false,
+        "sizeSupport": false,
+        "hardCap": false,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": false,
+        "fixedSignature": false,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 0,
+        "optionalBudget": 0,
+        "modernSdk": false,
+        "sdkImported": false,
+        "legacyCall": false,
+        "legacySdk": false,
+        "jsManifest": false
+      },
+      "scanned_paths": [
+        "rust/chains/tw_solana",
+        "rust/wallet_core_rs/src/ffi/solana",
+        "src/Solana",
+        "include/TrustWalletCore/TWSolanaAddress.h",
+        "include/TrustWalletCore/TWSolanaMessageSigner.h"
+      ],
+      "source_check": {
+        "files": 45,
+        "manifests": 1,
+        "sha256": "32ca036c6c59f69015eceff7c26c853b9bb2cd7319261e86e63355817b84a784"
+      }
     },
     {
       "name": "Solana Web3.js",
@@ -10990,6 +11136,8 @@
         "manifests": 5,
         "sha256": "a6354c9c297b3ba455fc678ee77ffbdc8852269f6e59bc51ffaf3ce6b05bfeb0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@solana/web3.js",
         "versions": [
@@ -11000,7 +11148,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11066,10 +11214,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Agave Validator (Mainnet)",
@@ -11202,6 +11348,8 @@
         "manifests": 191,
         "sha256": "6e34ee1161c823fe0ee4dd58e0522bc889511fce3003eb29a4f891856d2d2ffd"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -11212,7 +11360,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11246,10 +11394,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Wormhole Core Solana",
@@ -11369,6 +11515,8 @@
         "manifests": 26,
         "sha256": "2a6ae14b2e363e878033c0cd71bcab4f2c3dc191b8afb65c3a73d31ee8ba6c05"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its guardian node asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-go",
@@ -11376,10 +11524,8 @@
         "uses": "It decodes the transactions in those replies with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solana Pay",
@@ -11505,6 +11651,8 @@
         "manifests": 21,
         "sha256": "fa5fed5115fb60b0cd012de45cef4b1dfe32f1969f3608f9504db707cacb0456"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@solana/pay",
         "versions": [
@@ -11515,7 +11663,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11549,10 +11697,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Firedancer Validator",
@@ -11671,6 +11817,8 @@
         "manifests": 1,
         "sha256": "dbd5e361b9791442aee7dd2488b1d690851d51f4c8194f94b4ae8112975a67d3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "Firedancer",
         "versions": [
@@ -11680,7 +11828,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11713,10 +11861,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Trezor Suite Solana",
@@ -11833,6 +11979,8 @@
         "manifests": 8,
         "sha256": "5ae8ea912545ae3b0b9090c22466252b719988314a52aca8bfafa958eda5823f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "This is the desktop side. Signing happens on the Trezor device, whose Python firmware this scan cannot read.",
       "runtime_evidence": {
         "package": "@trezor/network-solana",
@@ -11844,7 +11992,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -11878,10 +12026,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Yellowstone gRPC",
@@ -11982,6 +12128,8 @@
         "manifests": 10,
         "sha256": "adf7d9cfb4b6bfed4dd76639b430a0ae91dd4f5d0ea5885cd0ea32cbb959032a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It passes on transactions that the validator decoded.",
       "library_test": {
         "package": "solana-transaction",
@@ -11989,10 +12137,8 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "ORE Protocol",
@@ -12105,11 +12251,11 @@
         "manifests": 4,
         "sha256": "ac52b1960e9baf13b6f323316f7ea69f7eeb589b9b0d01f9113f8509211d5156"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jito-Solana Validator",
@@ -12242,6 +12388,8 @@
         "manifests": 199,
         "sha256": "2cb4b414b0ac8d6d7218cfdc65c6d26c48201fd41f2d901f7212effe931a442b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -12252,7 +12400,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12286,10 +12434,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Metaboss",
@@ -12402,11 +12548,11 @@
         "manifests": 1,
         "sha256": "1cf4603139c8b94fe8fc0d804a09121bc452f8d9499601a2f5c5115d8aa3646b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "923db032dd2f041495efdcf16a05457286093c5e"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Anza Kit (@solana/kit)",
@@ -12532,6 +12678,8 @@
         "manifests": 60,
         "sha256": "0547f25a96f21c209842b51f8cd1e91d6a330749a8f70d0aa32c81165e7a63ee"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@solana/kit",
         "versions": [
@@ -12541,7 +12689,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12606,10 +12754,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "LiteSVM",
@@ -12696,6 +12842,8 @@
         "manifests": 15,
         "sha256": "a1cdcd3d0e4aae551780e703d61ee0e407da320f6728a9a833d74f70e0c03549"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its public Node method takes a decoded transaction.",
       "library_test": {
         "package": "solana-transaction",
@@ -12703,10 +12851,8 @@
         "uses": "It runs transactions in this type, and its Node package refuses versions above v1.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Carbon Indexer",
@@ -12814,6 +12960,8 @@
         "manifests": 89,
         "sha256": "6cc2e6306f812cc6a51c3efbaa1221e7543768f642179bec8c301349c0ccee2a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-transaction (wincode)",
         "versions": [
@@ -12824,7 +12972,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -12858,10 +13006,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Surfpool",
@@ -12975,6 +13121,8 @@
         "manifests": 10,
         "sha256": "17bb915fb91fc4ba8518e17cc27f938c54a70ca9009859afaae0db5bbec3db10"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "surfpool-core",
         "versions": [
@@ -12985,7 +13133,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13019,10 +13167,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "OKX Go Solana SDK",
@@ -13144,6 +13290,8 @@
         "manifests": 0,
         "sha256": "cbe805d8dec6487f53448301696ad9713d3e8f6ccb0efcf37e11c13e51c4a36a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "blocto/solana-go-sdk",
@@ -13151,10 +13299,8 @@
         "uses": "It decodes raw transactions with this library. It also has a decoder of its own, which we did not test.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Web3Auth Solana",
@@ -13253,6 +13399,8 @@
         "manifests": 2,
         "sha256": "2a8ae7d156586f883d1419a2a1848c26a3691788e2ee501d753cd8cbd69007f5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/kit",
@@ -13260,10 +13408,8 @@
         "uses": "It decodes the transactions it signs with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solders Python SDK",
@@ -13371,6 +13517,8 @@
         "manifests": 55,
         "sha256": "4925d19e72c653765b7324f6dcfd20b57e9db0ce0423cd1a475285ffead6e8e6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "Our tests confirm that Solders reads V1 and refuses V2.",
       "runtime_evidence": {
         "package": "solders",
@@ -13381,7 +13529,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13414,10 +13562,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Gem Wallet Solana",
@@ -13427,14 +13573,64 @@
       "stars": 438,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "75c073723c1740033b55359424a7733477d22960",
-      "short_sha": "75c07372",
-      "pushed_at": "2026-12-24",
+      "head_sha": "0d81e0e122cdea86e84835cf994cab72f899e43e",
+      "short_sha": "0d81e0e1",
+      "pushed_at": "2026-12-25",
       "files_scanned": 125,
       "runtime_status": "FAILED",
+      "runtime_evidence": {
+        "package": "gem_solana",
+        "versions": [
+          "9226882a"
+        ],
+        "version": "9226882a",
+        "entry": "transaction::decode_transaction",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-25T22:56+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "cannot read"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "cannot read"
+          }
+        ]
+      },
+      "v2_failure": {
+        "package": "gem_solana",
+        "versions": [
+          "9226882a"
+        ],
+        "version": "9226882a",
+        "entry": "transaction::decode_transaction",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 0,
+        "unreadable": 4,
+        "tested_at": "2026-12-25T22:56+00:00"
+      },
       "source_score": 60,
       "source_points": 30,
       "runtime_points": 0,
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "score": 30,
       "max_score": 100,
       "grade": "LIMITED",
@@ -13455,13 +13651,13 @@
             {
               "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
               "line": 18,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L18",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/src/types/transaction/decoder.rs#L18",
               "snippet": "if bytes.len() > MAX_V1_TRANSACTION_SIZE {"
             },
             {
               "file": "core/crates/gem_solana/src/types/mod.rs",
               "line": 26,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/mod.rs#L26",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/src/types/mod.rs#L26",
               "snippet": "pub(crate) const MAX_V1_TRANSACTION_SIZE: usize = 4096;"
             }
           ]
@@ -13475,7 +13671,7 @@
             {
               "file": "core/crates/gem_solana/src/types/signature.rs",
               "line": 2,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/signature.rs#L2",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/src/types/signature.rs#L2",
               "snippet": "pub struct SignatureBytes([u8; 64]);"
             }
           ]
@@ -13489,7 +13685,7 @@
             {
               "file": "core/crates/gem_solana/src/types/transaction/decoder.rs",
               "line": 163,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/src/types/transaction/decoder.rs#L163",
               "snippet": "if mask & !V1_CONFIG_MASK != 0 || TransactionConfig::has_invalid_priority_fee(mask) {"
             }
           ]
@@ -13503,7 +13699,7 @@
             {
               "file": "core/crates/gem_solana/Cargo.toml",
               "line": 1,
-              "url": "https://github.com/gemwalletcom/wallet/blob/75c073723c1740033b55359424a7733477d22960/core/crates/gem_solana/Cargo.toml#L1",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/Cargo.toml#L1",
               "snippet": "[package]"
             }
           ]
@@ -13541,58 +13737,8 @@
       "source_check": {
         "files": 125,
         "manifests": 1,
-        "sha256": "7eee5992db69c68dc70befa5edc758a1e3cd6c3e6fb2acd49e8117c20a7af598"
-      },
-      "runtime_evidence": {
-        "package": "gem_solana",
-        "versions": [
-          "75c07372"
-        ],
-        "version": "75c07372",
-        "entry": "transaction::decode_transaction",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "cannot read"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "cannot read"
-          }
-        ]
-      },
-      "v2_failure": {
-        "package": "gem_solana",
-        "versions": [
-          "75c07372"
-        ],
-        "version": "75c07372",
-        "entry": "transaction::decode_transaction",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 0,
-        "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "sha256": "8c4ebadbcb1ad2edb4d55c3653c590e37821e9ae715cd7820cecae108b5eed12"
+      }
     },
     {
       "name": "Raydium CLMM",
@@ -13705,11 +13851,11 @@
         "manifests": 4,
         "sha256": "8d938a0c9ce67da8b379dcafe43955adc32102ada3c3f4a6efd5e5baf340aed4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Gill SDK",
@@ -13815,6 +13961,8 @@
         "manifests": 10,
         "sha256": "fefbb256144a0fd018c6ee72044e04cda3fea5b242f0ab03864352021556228e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "gill",
         "versions": [
@@ -13824,7 +13972,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -13870,10 +14018,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Raydium SDK V2",
@@ -13986,6 +14132,8 @@
         "manifests": 1,
         "sha256": "fe230f2147e8d2b57e4cd2b41798708aaae31098c605ee9bec177818ed4bb1e1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its decoder is a helper for v1 transactions.",
       "library_test": {
         "package": "@solana/transactions",
@@ -13993,10 +14141,8 @@
         "uses": "It builds and reads its newest format, v1, with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solana Mobile Wallet Adapter",
@@ -14102,6 +14248,8 @@
         "manifests": 7,
         "sha256": "1c0a0bd3ad7a3c11fd39f35e23a2c83e952e2009b7237e91b9cdf63bb6fed409"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -14109,10 +14257,8 @@
         "uses": "Its web3.js package reads signed transactions with this version.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "marginfi v2 Program",
@@ -14218,11 +14364,11 @@
         "manifests": 17,
         "sha256": "01555c6b2c0766921f5edf1848151a1c314d5e7428803fc46ca55b840e0f2446"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "a0b0805315605651c8480d43442f68a1e56f20dd"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Helius SDK",
@@ -14323,6 +14469,8 @@
         "manifests": 1,
         "sha256": "519606e4945805ac9190be2bb2694a758643982e4e6173e3dec5dc2a70954a56"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "helius-sdk",
         "versions": [
@@ -14333,7 +14481,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14367,10 +14515,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "deBridge Transaction Parser",
@@ -14464,6 +14610,8 @@
         "manifests": 1,
         "sha256": "6c812de4ab6c0ff22d3fca84c23c32a5eaebb483f5426e20fbd7e6c26b0e263b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -14471,10 +14619,8 @@
         "uses": "It decodes the transactions it parses with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Anza Solana SDK",
@@ -14594,6 +14740,8 @@
         "manifests": 118,
         "sha256": "2ca788fff579b3b78fdf3fb4f1dc72d77930f9557c55155e7a59d998eda571fe"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-transaction",
         "versions": [
@@ -14603,7 +14751,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14636,10 +14784,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Yellowstone Vixen (Shipstern)",
@@ -14733,6 +14879,8 @@
         "manifests": 23,
         "sha256": "de0018a22e875559b0b81c514b9fc162adc0989296d88a4f41634f63e6ece7c3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-transaction",
         "versions": [
@@ -14743,7 +14891,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -14777,10 +14925,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "LI.FI Solana SDK",
@@ -14870,6 +15016,8 @@
         "manifests": 1,
         "sha256": "4bbcbcbc501b006696f3a9ea24e17a8d27a0b868124151a4e234e2eaa64a996c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/kit",
@@ -14877,10 +15025,8 @@
         "uses": "Its wallet adapter decodes the transactions that apps send with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "OpenBook v2",
@@ -15006,11 +15152,11 @@
         "manifests": 4,
         "sha256": "7532557e007507e2f9c8c738ffaffe9ba9da1903708a542ff99fec9be211bfb0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "f3e17421e675b083b584867594bf3cf4f675d156"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jito ShredStream Proxy",
@@ -15104,6 +15250,8 @@
         "manifests": 3,
         "sha256": "77d3608ab31739b36bf965524e645574fb270bbd61d25c6e100bb93f06ef120a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-entry",
         "versions": [
@@ -15114,7 +15262,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15148,10 +15296,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Metaplex Umi",
@@ -15271,6 +15417,8 @@
         "manifests": 31,
         "sha256": "5230ace9e144d1ca31ed98e3b6d617f869de5e33b804aa78fd5b71f5ff67ae5b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@metaplex-foundation/umi-bundle-defaults",
         "versions": [
@@ -15280,7 +15428,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15326,10 +15474,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Coinbase CDP Solana SDK",
@@ -15421,6 +15567,8 @@
         "manifests": 1,
         "sha256": "df69c1dd74da7fdb7f5cf66cdfd08e8825691bdb4eb564c1d61da51f9c7ff8b7"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "This is a thin client. Signing happens inside Coinbase, which this scan cannot see.",
       "untested_reason": "It reads a signature out of the bytes without decoding the transaction.",
       "library_test": {
@@ -15429,10 +15577,8 @@
         "uses": "Its x402 signer checks the transaction version with this release of Kit before it looks for the signature.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Lighthouse",
@@ -15532,6 +15678,8 @@
         "manifests": 11,
         "sha256": "540a2f7d855f83ec572064a861cc1ebf7a70e01ba73eaf13a95b2086921b7df6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -15539,10 +15687,8 @@
         "uses": "Its Rust client decodes transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Kora Relayer",
@@ -15643,6 +15789,8 @@
         "manifests": 6,
         "sha256": "14dcf6225996a82e7788768caa1c71e5f06d442e087e6c1388beeaaf766b60ff"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "kora-lib",
         "versions": [
@@ -15653,7 +15801,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15687,10 +15835,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jito TS SDK",
@@ -15791,6 +15937,8 @@
         "manifests": 1,
         "sha256": "1d61b5137e90c661ebf67cb5a865d0cfa754c74551abac69c84a059a24b2101c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "jito-ts",
         "versions": [
@@ -15800,7 +15948,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -15833,10 +15981,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Helius Rust SDK",
@@ -15944,6 +16090,8 @@
         "manifests": 1,
         "sha256": "418f021e1aa709ce68d3f8c44fb4723f667d6d96b9beaee1cc851b6d4efd18f1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -15951,10 +16099,8 @@
         "uses": "It decodes the transactions in Helius pre-confirmations into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Yellowstone Old Faithful",
@@ -16067,6 +16213,8 @@
         "manifests": 7,
         "sha256": "a41f151ef8488fd321329552942bf936c1650731308a41aaeb8abd83fcd84b6c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-go",
@@ -16074,10 +16222,8 @@
         "uses": "It decodes the transactions in archived blocks with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jupiter Plugin",
@@ -16171,6 +16317,8 @@
         "manifests": 1,
         "sha256": "07d22d37de594d37b5e7a07b6b72ce79fa895cb151723567fe08b77d1107cd65"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -16178,10 +16326,8 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Mithril",
@@ -16307,6 +16453,8 @@
         "manifests": 1,
         "sha256": "7038ce5f90e66e87962821155711d00e7370f608c30823d3a056cf95970c51d6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its own packet check lets through legacy, v0 and v1 transactions only.",
       "library_test": {
         "package": "solana-go",
@@ -16314,10 +16462,8 @@
         "uses": "It decodes the transactions that pass its packet check with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "txtx",
@@ -16418,6 +16564,8 @@
         "manifests": 11,
         "sha256": "85a45957b975c1239710488f00046b67d725974416d8458f93efce4e748d5afc"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -16425,10 +16573,8 @@
         "uses": "It reads transactions given to its runbooks into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "OpenZeppelin Relayer Solana",
@@ -16541,6 +16687,8 @@
         "manifests": 1,
         "sha256": "24a4ab22d54b85a1b8aca480e75766f75de14d05c2d5235f405af38d5916b291"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The 1,232-byte limit applies to the data of one instruction in an API request, not to the whole transaction.",
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
@@ -16549,10 +16697,8 @@
         "uses": "It decodes the transactions that API clients send into this crate's types.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Richat",
@@ -16665,6 +16811,8 @@
         "manifests": 9,
         "sha256": "c1137ec1361b68bcbd643ef81db86a5792c123afa34790a8476af2857b9e3122"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It passes on transactions that the validator decoded.",
       "library_test": {
         "package": "solana-transaction",
@@ -16672,10 +16820,8 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jito Geyser gRPC Plugin",
@@ -16776,6 +16922,8 @@
         "manifests": 5,
         "sha256": "37cbd6d0f46addc65bf59955da27e799c4df7fd647018487af3d080317cfe635"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It passes on transactions that the validator decoded.",
       "library_test": {
         "package": "solana-transaction",
@@ -16783,10 +16931,8 @@
         "uses": "It converts transactions that the validator hands over in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solana Wallet Standard",
@@ -16887,6 +17033,8 @@
         "manifests": 10,
         "sha256": "071eb1a1a3a2feb9835d1ac481681e25609ef9cca6be029e94a52eb74306ac93"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@solana/wallet-standard-wallet-adapter-base",
         "versions": [
@@ -16896,7 +17044,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -16929,10 +17077,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Metaplex DAS API",
@@ -17026,6 +17172,8 @@
         "manifests": 17,
         "sha256": "12d2df5e1af9135dc24ab098f034339a29bcfdc480d4a6fa51e69d5b7d87a9f6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its indexer asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-transaction",
@@ -17033,10 +17181,8 @@
         "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Photon Indexer",
@@ -17149,6 +17295,8 @@
         "manifests": 1,
         "sha256": "7297298b410f07dae1aba48cf7295948415b3e0276ccdce7436be1e36f3b10f3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its indexer asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-transaction",
@@ -17156,10 +17304,8 @@
         "uses": "It decodes the transactions in those replies into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Save / Solend Program",
@@ -17266,11 +17412,11 @@
         "manifests": 6,
         "sha256": "0a258b9ac1ac175ebab1f0aae3e64ef6b386485735bf102eacdb619c570c4740"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Switchboard Solana SDK",
@@ -17374,6 +17520,8 @@
       "source_points": 30,
       "runtime_points": 0,
       "max_score": 100,
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "The repository no longer opens on GitHub.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -17381,10 +17529,8 @@
         "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Turnkey SDK",
@@ -17484,6 +17630,8 @@
         "manifests": 30,
         "sha256": "0aa287582ab9213357da5d754e3e535a3d27125ca3341737083db2e2a00ec777"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -17491,10 +17639,8 @@
         "uses": "Its Solana signer handles transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Yellowstone Jet",
@@ -17633,6 +17779,8 @@
         "manifests": 4,
         "sha256": "4d92091afcc3451b79c0c2cd8b9904503180de7e3cb3db776f6f8e9898c53067"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "Jet decodes each transaction with solana-transaction 4.3, which has no V2 format.",
       "runtime_evidence": {
         "package": "yellowstone-jet",
@@ -17645,7 +17793,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -17680,10 +17828,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Phoenix SDK",
@@ -17802,6 +17948,8 @@
         "manifests": 4,
         "sha256": "0592c0058f503d2b5d4fed8d84adc7e60aa099106d90d5bfe794666b4cd2fdca"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its Rust SDK leaves decoding to an outside crate, which we did not test.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -17809,10 +17957,8 @@
         "uses": "Its TypeScript SDK asks RPC servers for transactions up to v1 only, through this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jito Tip Programs",
@@ -17913,11 +18059,11 @@
         "manifests": 14,
         "sha256": "7142ab1c6d30fa6a15fc5ce00fcc359d9c3fee14d8fc0e4c59ce63b3e2007ee3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "71221ce5cf7c798fdccbd9cf0d62792253291d3f"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Pay Kit",
@@ -18037,6 +18183,8 @@
         "manifests": 15,
         "sha256": "318b8fa5bd3103c4527167629d3fa0b826ab4a6af3d07fa60d0c86082e99bea3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its servers refuse any version above v1.",
       "library_test": {
         "package": "@solana/kit",
@@ -18044,10 +18192,8 @@
         "uses": "Its TypeScript server decodes payments with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Turnkey Solana Parser",
@@ -18148,6 +18294,8 @@
         "manifests": 2,
         "sha256": "731148a1df2ff64bbef06e6fc891b9a0882cfb659d344f1ff71c7a998ad3d6f6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana_parser",
         "versions": [
@@ -18159,7 +18307,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -18194,10 +18342,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jupiter CLI",
@@ -18291,6 +18437,8 @@
         "manifests": 1,
         "sha256": "c5002588422c3c2121142da44bfa7dd822a8a0ef4b23adc09433d05261a6fd8a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/kit",
@@ -18298,10 +18446,8 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "ConnectorKit",
@@ -18421,6 +18567,8 @@
         "manifests": 3,
         "sha256": "e78e3ad317762a207bc9caad97cff2ec1b8e5967414c19158baf9fd42f9975ac"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/transactions",
@@ -18428,10 +18576,8 @@
         "uses": "It decodes the transactions that apps send over WalletConnect with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solana Private Channels",
@@ -18532,6 +18678,8 @@
         "manifests": 20,
         "sha256": "4b42960449ec8fc63691578002fb4204b7714c8135bf5e86d0206000b317bd93"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -18539,10 +18687,8 @@
         "uses": "Its RPC server decodes incoming transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Superbank",
@@ -18662,6 +18808,8 @@
         "manifests": 6,
         "sha256": "7f3be0562c9afc429a314caaa36131e479a3dd48030d65184545112c5df39ccf"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its indexer asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-transaction",
@@ -18669,10 +18817,8 @@
         "uses": "It decodes the transactions in those replies into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solana Developer Platform",
@@ -18792,6 +18938,8 @@
         "manifests": 30,
         "sha256": "ec05f0e4d73fe88d47fa64fd8d91bc682826cb995d4ed26d80118d14ca18d4ab"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/kit",
@@ -18799,10 +18947,8 @@
         "uses": "Its API decodes the transactions it is asked to sign with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "MagicBlock Validator",
@@ -18917,6 +19063,8 @@
         "manifests": 21,
         "sha256": "badfeb5ab53ed028bdfee03266e22d2c9dd4c5fb79fc59ebe996b7a693b75a76"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "agave-transaction-view",
@@ -18924,10 +19072,8 @@
         "uses": "Its RPC server reads incoming transactions with this crate.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Chainlink CCIP Solana",
@@ -19037,6 +19183,8 @@
         "manifests": 22,
         "sha256": "f02ffbfe95b15762ccd51896abfab021a06e52107b03f8820725a70da0c63605"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The compute budget calls are in exported helpers. In the code we read, only tests and a test adapter use them.",
       "untested_reason": "It only decodes output from the solana-verify tool during deployment.",
       "library_test": {
@@ -19045,10 +19193,8 @@
         "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Crossmint Solana Wallets",
@@ -19155,6 +19301,8 @@
         "manifests": 24,
         "sha256": "f6d14c3b495a346452a9722d4297691770f221fe1e51e5c0255bb4cdfe3bf6f0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -19162,10 +19310,8 @@
         "uses": "It decodes the transactions it is asked to sign with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Sanctum Infinity (S)",
@@ -19266,11 +19412,11 @@
         "manifests": 48,
         "sha256": "5fec2cc89910674d7010a90721fb8f89d5489971492a1add9015213c64e5e1d6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "66de438b9e049aacc193b5795d26ac055d86d770"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Ledger Device SDK Solana",
@@ -19407,6 +19553,8 @@
         "manifests": 2,
         "sha256": "552c286ed78f6f399039e09ea0b326f703e8a2b2114b42ee794515216cee52b4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It refuses any version above v1. It reads v1 through Kit.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -19414,10 +19562,8 @@
         "uses": "It decodes legacy and v0 transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Ledger Solana App",
@@ -19530,6 +19676,8 @@
         "manifests": 1,
         "sha256": "7dcddae9b1c18d181c862e0dde5777317066da223ab393eb487c0a3dc61a2e36"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "Ledger Solana app",
         "versions": [
@@ -19539,7 +19687,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -19572,10 +19720,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Wormhole NTT Solana",
@@ -19693,11 +19839,11 @@
         "manifests": 7,
         "sha256": "92bff4cb87125a0d444214559dae5ee8af2613b3750644cc3b2b106b38f6f666"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "cea0383e8ab83952f4eec7cb0d750153a806cec2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Cloudbreak",
@@ -19804,6 +19950,8 @@
         "manifests": 11,
         "sha256": "c713641350caea8b64a07d8a938a166b55bba2e65f0e3380dc8efe871f58ce87"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -19811,10 +19959,8 @@
         "uses": "Its simulation method decodes incoming transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Squads Smart Accounts",
@@ -19941,6 +20087,8 @@
         "manifests": 5,
         "sha256": "715d52ad97a26e8326781e7c56bc0d39242163a3f35009cfefb2293720a429ad"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its SDK asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -19948,10 +20096,8 @@
         "uses": "Its main SDK is locked to this version of web3.js. Its core SDK uses @solana/kit 8.6.0, which reads none either.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Harmonic Agave",
@@ -20084,6 +20230,8 @@
         "manifests": 201,
         "sha256": "cf083f0e8da2a6050cb72c509ea253db7fe88e2aa4ab71a797f7e198b7ad3440"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -20094,7 +20242,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -20128,10 +20276,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "GMX Solana",
@@ -20258,6 +20404,8 @@
         "manifests": 21,
         "sha256": "039e71047e60e8f2da8dd0bdb82b4ab5ee78f4bb27bf8fa8205be5d13fdef77d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-sdk",
@@ -20265,10 +20413,8 @@
         "uses": "It reads legacy and v0 transactions into this type. Its own v1 decoder accepts only the v1 prefix.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Helius Priority Fee Estimator",
@@ -20369,6 +20515,8 @@
         "manifests": 1,
         "sha256": "a8c497ccfc327fc5a36ee50bc3c217fc3fa0d29f91b874d94c0f66a1e3d893f0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -20376,10 +20524,8 @@
         "uses": "It decodes the transactions that callers send into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Phoenix Rise SDK",
@@ -20492,6 +20638,8 @@
         "manifests": 16,
         "sha256": "501d2abe2b63b9bdaf2b90f253394ec967e90b51750f1c2062ad7db54d565e4d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It accepts only v0 and v1 swaps from its API.",
       "library_test": {
         "package": "@solana/kit",
@@ -20499,10 +20647,8 @@
         "uses": "It decodes those swaps with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Astralane Iris",
@@ -20603,6 +20749,8 @@
         "manifests": 1,
         "sha256": "4c4306ad4435ae3727c55864ee65b08e939bed2af31a338cc36dc78853e9c2f5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "agave-transaction-view",
@@ -20610,10 +20758,8 @@
         "uses": "It reads the signature of each incoming transaction with this crate.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Squads v4 Public Client",
@@ -20727,6 +20873,8 @@
         "manifests": 1,
         "sha256": "a365b47f0d87b0c228faa124b1ebd4adf7fab366d327b434db081247889f607f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -20734,10 +20882,8 @@
         "uses": "It decodes the messages that users import with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "MagicBlock Ephemeral Rollups",
@@ -20881,11 +21027,11 @@
         "manifests": 13,
         "sha256": "43ea9c35fbc2935669a54b4113f610acfa28c7763767e77cfde773a5a6c86364"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Marinade TS SDK",
@@ -20991,6 +21137,8 @@
         "manifests": 1,
         "sha256": "982e0b4d227e3790438d5cfb9a6621beeae6161acb0e5f9402289310aff42c37"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@marinade.finance/marinade-ts-sdk",
         "versions": [
@@ -21001,7 +21149,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -21035,10 +21183,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Mosaic Token SDK",
@@ -21125,6 +21271,8 @@
         "manifests": 4,
         "sha256": "ad7ac79647840206ddbc8a7a4b0376f9fe27a11fd3ca2dd91027cf4b4ba6bed0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/transactions",
@@ -21132,10 +21280,8 @@
         "uses": "Its SDK decodes transactions for inspection with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Firehose Solana",
@@ -21222,6 +21368,8 @@
         "manifests": 0,
         "sha256": "aef9642364ce4365da994d5fee36ee84ae703b103947224b716725c25ee15001"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It asks the RPC server for transactions up to v1 only.",
       "library_test": {
         "package": "solana-go",
@@ -21229,10 +21377,8 @@
         "uses": "It decodes the transactions in those replies with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Anza TPU Tools",
@@ -21333,6 +21479,8 @@
         "manifests": 4,
         "sha256": "58959622889485745e06c409dee74a8d8348cda52fe0ed53fc14c46864a43071"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its benchmark only decodes transactions that it built itself.",
       "library_test": {
         "package": "solana-transaction",
@@ -21340,10 +21488,8 @@
         "uses": "It decodes those transactions into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "WalletConnect Solana Adapter",
@@ -21440,6 +21586,8 @@
         "manifests": 1,
         "sha256": "da65ada85a11d92af00eaa17217db2112f7c7cef4eddbeae434d87aa2f3ed261"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -21447,10 +21595,8 @@
         "uses": "It decodes signed transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Metaplex Toolbox",
@@ -21557,11 +21703,11 @@
         "manifests": 7,
         "sha256": "2d8c9d18785c49ca61bb17bb5752e3d5bbfe0ea19b9fb366c2ed5aa385f374b1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8853c6ce5b35919442bc70c06853f4ab8f1cc053"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "BitGo Solana WASM",
@@ -21677,6 +21823,8 @@
         "manifests": 2,
         "sha256": "c244f6543cabc24548628da14237ffce530a41f40d0f90297967d0eaf332f1f9"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -21684,10 +21832,8 @@
         "uses": "It decodes transactions that JavaScript callers pass in into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Solflare Wallet SDK",
@@ -21774,6 +21920,8 @@
         "manifests": 1,
         "sha256": "feb64d58e1d2eb48a07b40d58b2819839661dcb375b200be0233bf7555e2b6cc"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/kit",
@@ -21781,10 +21929,8 @@
         "uses": "Its published package handles transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Harmonic Firedancer",
@@ -21903,6 +22049,8 @@
         "manifests": 1,
         "sha256": "fc55b70bd449a2b0c7752feff3ad57d0bb800cd3c2d643f5640189a8784e2797"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "Harmonic Firedancer",
         "versions": [
@@ -21912,7 +22060,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -21945,10 +22093,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Swig TypeScript SDK",
@@ -22054,6 +22200,8 @@
         "manifests": 11,
         "sha256": "477a7c6aa3eea7a8c13245250ac146922be71299246987297eec9cb5b281db7f"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/kit",
@@ -22061,10 +22209,8 @@
         "uses": "Its paymaster package decodes transactions with this version of Kit. Its developer package uses web3.js 1.98.4, which reads no V2 either.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Kamino Liquidity SDK",
@@ -22190,11 +22336,11 @@
         "manifests": 1,
         "sha256": "abd311a7d47c105496a2bd8e0fd12fd455751fb6a1cefb43f88c939e4e78ccf6"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "f1ad21b4dea987dc3b5e17b615550d195d3d2934"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Rakurai Validator",
@@ -22327,6 +22473,8 @@
         "manifests": 208,
         "sha256": "8e83731be2c23a96e396de02492416e94db875826248f89f8edbd4dea38e1d67"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -22337,7 +22485,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -22371,10 +22519,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Agave SDK (Transaction View)",
@@ -22468,6 +22614,8 @@
         "manifests": 7,
         "sha256": "83158217a7734ee6e205326211c4b569491b69250e33fccf7ce8b2ad481d4a3e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -22477,7 +22625,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -22510,10 +22658,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Frankendancer Agave Runtime",
@@ -22646,6 +22792,8 @@
         "manifests": 196,
         "sha256": "13b6d6ded0d90902134413f35320e8e3adb9719f3fd53da0898f866abdfd55fa"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "Frankendancer pairs this Agave fork with Firedancer networking code, which has its own entry.",
       "runtime_evidence": {
         "package": "agave-transaction-view",
@@ -22657,7 +22805,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -22691,10 +22839,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Programmatic Signer",
@@ -22788,6 +22934,8 @@
         "manifests": 8,
         "sha256": "7cdcc3273e998eaa501dfaf1603aaf80445bbb6d23ef675f064a3e8135b82b77"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
       "untested_reason": "It decodes messages for its own v1 payloads.",
       "library_test": {
@@ -22796,10 +22944,8 @@
         "uses": "Its command line tool builds and signs transactions in this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "FireBAM",
@@ -22918,6 +23064,8 @@
         "manifests": 1,
         "sha256": "fc7891ead767fb83a390c54d4a0e36b7f6a2ea8bbfa6370e72ff324c90b7dec1"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "FireBAM",
         "versions": [
@@ -22927,7 +23075,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -22960,10 +23108,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Privy Node SDK",
@@ -23050,6 +23196,8 @@
         "manifests": 1,
         "sha256": "5d6dafeff22cd3ba577b53a531430efd5bd15bcbb7e8d8f11c45097fc3114c97"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what Privy's service returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/kit",
@@ -23057,10 +23205,8 @@
         "uses": "It decodes signed transactions with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "JupUSD Program",
@@ -23147,6 +23293,8 @@
         "manifests": 7,
         "sha256": "847b0b568a14b57604ac98e0843a53389ca8a03e17d1af8adf3ee4a84f91d36e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its command line tool only decodes transactions that it built itself.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -23154,10 +23302,8 @@
         "uses": "It decodes those transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Quicknode SDK",
@@ -23277,11 +23423,11 @@
         "manifests": 7,
         "sha256": "1177a782e925e474fe743e78e92761ca88ec6cfccec8ad393891b03793df1028"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8344bd0899652cba121d61ae949f7964fd121a7e"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Triton Preconfs Client",
@@ -23375,6 +23521,8 @@
         "manifests": 3,
         "sha256": "2ab906662392fe9ba309201deb30a293053c3ff8369cc668fd65e0d634e82fe4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-transaction",
         "versions": [
@@ -23385,7 +23533,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23419,10 +23567,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Agave Block Production",
@@ -23555,6 +23701,8 @@
         "manifests": 194,
         "sha256": "5da81db16790037a371772fc30bf29a50769ebe9aec526c9b1293a07132d7f65"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "agave-transaction-view",
         "versions": [
@@ -23565,7 +23713,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -23599,10 +23747,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "LazorKit Protocol",
@@ -23735,6 +23881,8 @@
         "manifests": 10,
         "sha256": "a2f6da4572f1e119771edc045ab62436b4b42c829b2afe373ba8a1b88a7c4846"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -23742,10 +23890,8 @@
         "uses": "Its relayer decodes the transactions it is asked to pay for with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "MetaMask Solana Snap",
@@ -23861,6 +24007,8 @@
         "manifests": 1,
         "sha256": "c7a4a898b1f0a72980a3997491b3bdc7164c7382aa95add4fbb38e1d3ba4e0ed"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its fee check refuses v1, and its library knows no newer format.",
       "library_test": {
         "package": "@solana/kit",
@@ -23868,10 +24016,8 @@
         "uses": "It decodes the transactions that apps send with this version of Kit.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Nozomi QUIC Client",
@@ -23972,12 +24118,12 @@
         "manifests": 1,
         "sha256": "7eb4654f97e56975cfc5453c99d5cd8c884d9a7b1b03597fdb83ad0ac7040798"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "Nozomi's documentation allows 4,096 bytes for V1 transactions. This client's batch call still stops at 1,232.",
       "no_reader": {
         "commit": "a3a8c37ec461705446f88394654089f498b75045"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Tether WDK Solana",
@@ -24083,6 +24229,8 @@
         "manifests": 1,
         "sha256": "913dc88a0698fcb3f5edee3b87701a72f89f0dbd8f874920c638095c162a69fe"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/transactions",
@@ -24090,10 +24238,8 @@
         "uses": "It decodes the transactions it is asked to sign with this library.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Nozomi SDK",
@@ -24194,12 +24340,12 @@
         "manifests": 1,
         "sha256": "92cb6e4d93e4ad325948b59bd478d8c4ca09da331a4e7a0fd880310f7b0e8398"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The 1,232-byte limit is in the TypeScript batch call. The Go client allows 4,096 bytes, which fits V1 but not V2.",
       "no_reader": {
         "commit": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Go SDK",
@@ -24325,6 +24471,8 @@
         "manifests": 2,
         "sha256": "351d0b2b25def55a5816c4c07bea341ef87e586dc4e8662c90ec80c7cb076650"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "solana-go",
         "versions": [
@@ -24334,7 +24482,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -24367,10 +24515,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Keystone Solana App",
@@ -24493,6 +24639,8 @@
         "manifests": 1,
         "sha256": "f680d4efa11922140e6fd64b6bfe963585125b4e90a17b93185fe31408163e8d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The 1,232-byte limit applies to the data of one instruction. The app checks V1 transactions against 4,096 bytes.",
       "runtime_evidence": {
         "package": "Keystone Solana app",
@@ -24505,7 +24653,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -24540,10 +24688,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "SPL Token-2022",
@@ -24700,11 +24846,11 @@
         "manifests": 21,
         "sha256": "0d8acbfb28e5f6cb6ab8293d2005bbdd0626fe8af807244b7e48740c0b92cdd2"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "23050008d15d60009e59f751df398b20ee801fa8"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Streamflow SDK",
@@ -24830,6 +24976,8 @@
         "manifests": 7,
         "sha256": "d412c03e405decddfa2d047ad920e91fdbe45a8950756781ff1dadfce561710d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@streamflow/common",
         "versions": [
@@ -24840,7 +24988,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -24874,10 +25022,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Meteora DAMM v1 SDK",
@@ -25009,11 +25155,11 @@
         "manifests": 7,
         "sha256": "ca953c2e947d7de7577db5675d6895e54c6d68f5ecc3833e76f68c5be84b3890"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "5386170f55d32deed0b4a128a36fd6a34d339610"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jito Restaking",
@@ -25120,11 +25266,11 @@
         "manifests": 18,
         "sha256": "d558bc0c1585c476ebbc8657d0def2b7de95a016f53ed033c243ca4d1ad66657"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "3ca67182bc6294edf996dc13508555a80bc1fbe1"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "micro-sol-signer",
@@ -25231,6 +25377,8 @@
         "manifests": 1,
         "sha256": "862bb76e104d5da1f682bc321eac92623c0a2fe307d16e360dcfcfa98354a4df"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "micro-sol-signer",
         "versions": [
@@ -25241,7 +25389,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -25275,10 +25423,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Paladin Validator",
@@ -25429,6 +25575,8 @@
         "manifests": 212,
         "sha256": "944ec77f21cf80ec8e4f72eef391d06a5dcf2c0a06c85c92d025397131ecc518"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The last commit on the default branch dates from December 2025.",
       "runtime_evidence": {
         "package": "agave-transaction-view",
@@ -25440,7 +25588,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -25474,10 +25622,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Project 0 TS SDK",
@@ -25590,11 +25736,11 @@
         "manifests": 1,
         "sha256": "3e5a308d1166f4337199e5880bab8d8ba8125c69359e5845b0ef580ce2dd99a8"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "4e33b951d1a24b33856a6e1687d7dc0e199da071"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Ed25519 Proof of Seed Program",
@@ -25702,11 +25848,11 @@
         "manifests": 6,
         "sha256": "65ffde7ae59d718274af732048f4f362fdd41110121fac31a3ad926bb8049e7b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "7dfab6fd35a6d69329cfbbc234346fb974274001"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Reown AppKit Solana",
@@ -25835,6 +25981,8 @@
         "manifests": 1,
         "sha256": "0bfdf3fcba0ef6501ce3bbe60b330be4f24b91b52c06d73675b119e1b6f65b51"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -25842,10 +25990,8 @@
         "uses": "It reads signed transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "BitGo Solana SDK",
@@ -26006,17 +26152,19 @@
         "manifests": 1,
         "sha256": "99cef7d47d4d5ac139e93939af25dc8f74031c62351f4076e342a37beaa8aa3b"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@bitgo/sdk-coin-sol",
         "versions": [
-          "8.23.1"
+          "8.24.0"
         ],
-        "version": "8.23.1",
+        "version": "8.24.0",
         "entry": "Transaction.fromRawTransaction",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -26043,17 +26191,15 @@
       "v2_failure": {
         "package": "@bitgo/sdk-coin-sol",
         "versions": [
-          "8.23.1"
+          "8.24.0"
         ],
-        "version": "8.23.1",
+        "version": "8.24.0",
         "entry": "Transaction.fromRawTransaction",
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Helium Program Library",
@@ -26223,6 +26369,8 @@
         "manifests": 83,
         "sha256": "3b1df2270d2f5326a7449ca697c273bb3ec994a207a312ce49ca9860298d3855"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@helium/spl-utils",
         "versions": [
@@ -26233,7 +26381,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -26267,10 +26415,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "MetaDAO Programs",
@@ -26414,11 +26560,11 @@
         "manifests": 16,
         "sha256": "da6c86a60e65d96dc75e21f94cd28891b3b972bb8f945a0f1371925b6435e79a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "ORAO VRF",
@@ -26562,11 +26708,11 @@
         "manifests": 5,
         "sha256": "67ef8ecc2a769a2f5d3c1cfbc96a423b7404bda50b601f0196525e336fe8e035"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "d274a8e55e356e5148467c95009534dbb2c5bdd6"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Jito StakeNet",
@@ -26705,11 +26851,11 @@
         "manifests": 9,
         "sha256": "d713ad91a1051fba6a06b351f539221b45dfc26744ba7a002de74befa86b67c0"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "cad5228658cd5530a6039c5b3534175613ecb7a8"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Wormhole TS SDK",
@@ -26854,11 +27000,11 @@
         "manifests": 37,
         "sha256": "e27c9f452f33990895738829a9c9f134d121af7190d6fa6a1926adc79c664928"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "74fd69af7ced3d6a43770ee60a3e60c6c078117a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Hyperlane Solana",
@@ -27025,6 +27171,8 @@
         "manifests": 33,
         "sha256": "2edec0fc5ad03d30ae3b08298326ad7946b208ba4b682d3b310b00135cbb86db"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@hyperlane-xyz/sealevel-sdk",
         "versions": [
@@ -27035,7 +27183,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -27069,10 +27217,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Realms Governance App",
@@ -27216,11 +27362,11 @@
         "manifests": 1,
         "sha256": "1a1a42f85bcf76e17ac5ee65023ef714a11067a8101380d0d057ca8b36fcb192"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8c2aa483af7a876dee901625e5a9ed1098e59e88"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solayer CLI & SDK",
@@ -27352,6 +27498,8 @@
         "manifests": 1,
         "sha256": "bc041f29d7495524723c2fc19313fd1405b98202d2ed898163e671c39515cb1c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@solana/web3.js",
         "versions": [
@@ -27362,7 +27510,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -27396,10 +27544,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "LazorKit Passkey Wallet",
@@ -27532,6 +27678,8 @@
         "manifests": 6,
         "sha256": "56fa86ed53ac85e4a6ec9af99d763f5bb4ef37881524c53ad70168d028de3f1a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -27539,10 +27687,8 @@
         "uses": "Its wallet reads transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jupiter RFQ Toolkit",
@@ -27656,6 +27802,8 @@
         "manifests": 6,
         "sha256": "f393aea2b44fb601b0a59f3a1dd838a02602cb792a1ea4060632fa8bbdec32c9"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "solana-transaction",
@@ -27663,10 +27811,8 @@
         "uses": "It decodes the transactions that Jupiter's order engine sends into this type.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Jito Tip Router",
@@ -27792,11 +27938,11 @@
         "manifests": 17,
         "sha256": "7be6d9a7686c6071b210ccdb3f5773c4deac193c1379ab7b326e04fa0eceaadc"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Metaplex CLI",
@@ -27916,11 +28062,11 @@
         "manifests": 1,
         "sha256": "a0a494e5aadac22c1f70809b22bf2dccd9f3b5d27bab2c1e9dddf314fa0c260a"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Solana Playground",
@@ -28066,6 +28212,8 @@
         "manifests": 57,
         "sha256": "088a2a9f234a1836857b4afd29ada484d5cc4f4211a6cc4c34e59e35fc95d0be"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -28073,10 +28221,8 @@
         "uses": "Its client decodes transactions with this version of web3.js. Its in-browser test network reads legacy transactions only.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Orca Whirlpools",
@@ -28227,11 +28373,11 @@
         "manifests": 22,
         "sha256": "b32f85b4e187b75408b365d76b2c243770462f173c9a546bb14fd95201f9cf5d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "OKX Solana Wallet SDK",
@@ -28397,6 +28543,8 @@
         "manifests": 1,
         "sha256": "c5676efc272e097f3d7e002b7585bc8c93aae4a285b4c6531dda06da3ee5c625"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@okxweb3/coin-solana",
         "versions": [
@@ -28408,7 +28556,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -28443,10 +28591,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Squads v4",
@@ -28585,11 +28731,11 @@
         "manifests": 6,
         "sha256": "494e13d16bb6e013f15549146c95b7b99b3bc9697c4b3820c960e9682d52d748"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "8c41b259aea113d2160f2581498262e32c440dba"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Mango v4",
@@ -28728,6 +28874,8 @@
         "manifests": 17,
         "sha256": "2080627b2fd8c351cba7e950c1464fa087bb6aa84d1a6248ef1870003b4b24a4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -28735,10 +28883,8 @@
         "uses": "Its router reads swap transactions with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Chainlink Solana",
@@ -28890,6 +29036,8 @@
         "manifests": 23,
         "sha256": "fd1567e502aa0719e308b60a74996f91f8eeb1ba5a8111346dd42154773af7dd"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "review_note": "The chain writer builds only legacy and v0 transactions, and 1,232 bytes is the right limit for those. The check still fails because it has no path to a larger transaction. Methods can be set up to send larger payloads through a buffer. The transaction manager also accepts V1.",
       "runtime_evidence": {
         "package": "solana-go",
@@ -28901,7 +29049,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -28935,10 +29083,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "SPL Stake Pool",
@@ -29082,11 +29228,11 @@
         "manifests": 5,
         "sha256": "6a7c9c3c45dc608af2a05b6156e805610835955534310942f20226dcb17b57d3"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "98889d02bcc3c59e5184fe6ec2586261f6ac109a"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "OneKey Wallet Solana",
@@ -29259,6 +29405,8 @@
         "manifests": 1,
         "sha256": "411ae9cc60a110e53fedc1be7938d9f8e5122648c7b628df378754ab52411e3e"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -29266,10 +29414,8 @@
         "uses": "It decodes the transactions that apps send with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Light Protocol",
@@ -29445,6 +29591,8 @@
         "manifests": 91,
         "sha256": "289c6ac0f131e2b806e9d8f6dfe372583ded9b5eb1f7fc2a1fba02db98e006f4"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "Its client asks the RPC server for legacy transactions only.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -29452,10 +29600,8 @@
         "uses": "Its TypeScript clients are built on this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Pyth Crosschain",
@@ -29613,11 +29759,11 @@
         "manifests": 99,
         "sha256": "6bdc2ebcc6d2f83b6eea4dc09a0160008fc9c7c120df63763b93a26b0f6814a2"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Helium Tuktuk",
@@ -29775,11 +29921,11 @@
         "manifests": 19,
         "sha256": "6c1cf6832536797bec9fe147dce33702f3e280d8e623a14b890fff84e90b24a5"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "482e9afe08188312e8bca3dc463f4a75ce2db011"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Mayan Swap SDK",
@@ -29930,11 +30076,11 @@
         "manifests": 1,
         "sha256": "3a27dc18febc36ff6a66a13778ee6480fcf62c8565a1f79a561dcd642ec31803"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "no_reader": {
         "commit": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+      }
     },
     {
       "name": "Allbridge Core Solana SDK",
@@ -30083,6 +30229,8 @@
         "manifests": 1,
         "sha256": "27ac99749431854c9dbc7c6138791ef0ebd6be7e60d80f2b06ec2729857ae994"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "untested_reason": "We tested the library that reads its transactions, not its own code.",
       "library_test": {
         "package": "@solana/web3.js",
@@ -30090,10 +30238,8 @@
         "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
         "fixtures": 4,
         "passed": 0,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "Drift Protocol v2",
@@ -30263,6 +30409,8 @@
         "manifests": 11,
         "sha256": "11031d4741d6bfa93253d1f6234d0a84fc63f975ca59a9ab66e5fa6a5287ef1d"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "@drift-labs/sdk",
         "versions": [
@@ -30273,7 +30421,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -30307,10 +30455,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     },
     {
       "name": "marginfi TS SDK",
@@ -30492,6 +30638,8 @@
         "manifests": 16,
         "sha256": "128dc5dbcc3cfb082a9e7c33f6c5e102ec00f4482ef8592ab41ce9b51c19936c"
       },
+      "kib12_points": 0,
+      "pq_runtime_points": 0,
       "runtime_evidence": {
         "package": "marginfi-v2-ui",
         "versions": [
@@ -30503,7 +30651,7 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00",
+        "tested_at": "2026-12-25T22:56+00:00",
         "outcomes": [
           {
             "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
@@ -30538,10 +30686,8 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      },
-      "kib12_points": 0,
-      "pq_runtime_points": 0
+        "tested_at": "2026-12-25T22:56+00:00"
+      }
     }
   ],
   "open_prs": [

@@ -41,6 +41,7 @@ TAGS = {
     "solana-foundation/kora": "",
     "solana-foundation/solana-go": "",
     "solana-foundation/surfpool": "",
+    "trustwallet/wallet-core": "",
 }
 # Tested with the npm library version they lock. verify_pins notices when that lock changes.
 LOCKED = {"solayer-labs/solayer-cli"}

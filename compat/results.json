@@ -1,6 +1,6 @@
 {
- "tested_at": "2026-12-24T20:16+00:00",
- "manifest": "622f08586e6ba045d5df9386b910c730088517c58e0fd805beaa3e2928e2b653",
+ "tested_at": "2026-12-25T22:56+00:00",
+ "manifest": "e637de09704a6c36b6a974cdf340346eb34773fcf0045a2ef06b12e93f308bfa",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1701,7 +1701,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "ok",
    "error": ""
@@ -1709,7 +1709,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "cannot read",
    "error": "Versioned messages must be deserialized with VersionedMessage.deserialize()"
@@ -1717,7 +1717,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "read only",
    "error": "Decoded, then refused an unsupported instruction"
@@ -1725,7 +1725,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "cannot read",
    "error": "Reached end of buffer unexpectedly"
@@ -1733,7 +1733,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "cannot read",
    "error": "Reached end of buffer unexpectedly"
@@ -1741,7 +1741,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "cannot read",
    "error": "Reached end of buffer unexpectedly"
@@ -1749,7 +1749,7 @@
   {
    "project": "BitGo/BitGoJS",
    "sdk": "@bitgo/sdk-coin-sol",
-   "version": "8.23.1",
+   "version": "8.24.0",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "Reached end of buffer unexpectedly"
@@ -2933,7 +2933,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "read only",
    "error": ""
@@ -2941,7 +2941,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "read only",
    "error": ""
@@ -2949,7 +2949,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "read only",
    "error": ""
@@ -2957,7 +2957,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2965,7 +2965,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2973,7 +2973,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "cannot read",
    "error": "failed to decode transaction"
@@ -2981,7 +2981,7 @@
   {
    "project": "gemwalletcom/wallet",
    "sdk": "gem_solana",
-   "version": "75c07372",
+   "version": "9226882a",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "cannot read",
    "error": "failed to decode transaction"

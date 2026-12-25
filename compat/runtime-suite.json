@@ -53,6 +53,9 @@
     ],
     "solana-go": [
       "2.4.0"
+    ],
+    "Trust Wallet Core": [
+      "4.11.2"
     ]
   }
 }

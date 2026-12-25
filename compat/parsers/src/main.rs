@@ -14,7 +14,7 @@ fn gem(wire: &[u8]) -> Result<(), String> {
 fn main() {
     let projects: [(&str, &str, &str, Read); 2] = [
         ("tkhq/solana-parser", "solana_parser", "89e43c85", turnkey),
-        ("gemwalletcom/wallet", "gem_solana", "75c07372", gem),
+        ("gemwalletcom/wallet", "gem_solana", "9226882a", gem),
     ];
     let wires: Vec<Value> = serde_json::from_str(include_str!("../../wires.json")).unwrap();
     for (project, sdk, version, read) in projects {

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@bitgo/sdk-coin-sol": "8.23.1",
+    "@bitgo/sdk-coin-sol": "8.24.0",
     "@bitgo/statics": "59.42.0",
     "@drift-labs/sdk": "2.156.0",
     "@helium/spl-utils": "0.16.1",
