@@ -26,13 +26,16 @@ const mimeTypes = {
 const cache = new Map();
 
 async function lookup(pathname) {
-  let cached = cache.get(pathname);
+  const cached = cache.get(pathname);
   if (cached) return cached;
 
   let decoded;
   try {
     decoded = decodeURIComponent(pathname);
   } catch {
+    return { status: 400, headers: {}, body: Buffer.alloc(0) };
+  }
+  if (decoded.includes("\0")) {
     return { status: 400, headers: {}, body: Buffer.alloc(0) };
   }
 
@@ -46,13 +49,14 @@ async function lookup(pathname) {
     const info = await stat(file);
     if (info.isDirectory()) {
       if (!pathname.endsWith("/")) {
-        cached = {
+        const redirect = {
           status: 301,
-          headers: { location: pathname + "/" },
+          redirectTo: pathname + "/",
+          headers: {},
           body: Buffer.alloc(0),
         };
-        cache.set(pathname, cached);
-        return cached;
+        cache.set(pathname, redirect);
+        return redirect;
       }
       file = resolve(file, "index.html");
     }
@@ -67,16 +71,16 @@ async function lookup(pathname) {
     } else if (pathname.startsWith("/logos/")) {
       headers["cache-control"] = "public, max-age=86400";
     }
-    cached = { status: 200, headers, body };
+    const entry = { status: 200, headers, body };
+    cache.set(pathname, entry);
+    return entry;
   } catch {
-    cached = {
+    return {
       status: 404,
       headers: { "content-type": "text/plain; charset=utf-8" },
       body: Buffer.from("Not Found"),
     };
   }
-  cache.set(pathname, cached);
-  return cached;
 }
 
 const server = createServer(async (req, res) => {
@@ -84,9 +88,16 @@ const server = createServer(async (req, res) => {
     res.writeHead(405).end();
     return;
   }
-  const pathname = (req.url ?? "/").split("?", 1)[0];
+  const rawUrl = req.url ?? "/";
+  const queryStart = rawUrl.indexOf("?");
+  const rawPath = queryStart === -1 ? rawUrl : rawUrl.slice(0, queryStart);
+  const search = queryStart === -1 ? "" : rawUrl.slice(queryStart);
+  const pathname = rawPath.replace(/^\/+/, "/");
   const entry = await lookup(pathname);
-  res.writeHead(entry.status, entry.headers);
+  const headers = entry.redirectTo
+    ? { location: entry.redirectTo + search }
+    : entry.headers;
+  res.writeHead(entry.status, headers);
   if (req.method === "HEAD") res.end();
   else res.end(entry.body);
 });
@@ -96,5 +107,6 @@ server.listen(port, host, 511);
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {
     server.close(() => process.exit(0));
+    server.closeAllConnections();
   });
 }

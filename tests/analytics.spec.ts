@@ -1,23 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import snapshot from "../data/scoreboard.json";
 import { officialOrigin, origin, reportPath } from "../lib/site";
+import { waitForPageEffects } from "./helpers";
 
 const report = reportPath(snapshot.repos[0].repo);
-
-/** Wait for Next.js client hydration and two animation frames so mount and state-update effects run. */
-async function waitForPageEffects(page: Page) {
-  await page.waitForFunction(() =>
-    Object.keys(document.body).some((key) => key.startsWith("__react")),
-  );
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) =>
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => setTimeout(resolve, 0)),
-        ),
-      ),
-  );
-}
 
 for (const production of [officialOrigin, "https://pq.vardek.xyz"])
   test(`only queues canonical page views on ${production}, without user input`, async ({
@@ -50,7 +36,7 @@ for (const production of [officialOrigin, "https://pq.vardek.xyz"])
     ]) {
       scripts.length = 0;
       await page.goto(production + path + "?ignore=private#sensitive", {
-        waitUntil: "domcontentloaded",
+        waitUntil: "load",
       });
       if (
         path === "/demo/" ||
@@ -92,7 +78,7 @@ for (const production of [officialOrigin, "https://pq.vardek.xyz"])
     await page.addInitScript(() =>
       Object.defineProperty(navigator, "globalPrivacyControl", { value: true }),
     );
-    await page.goto(production + "/", { waitUntil: "domcontentloaded" });
+    await page.goto(production + "/", { waitUntil: "load" });
     await waitForPageEffects(page);
     expect(scripts).toEqual([]);
   });
