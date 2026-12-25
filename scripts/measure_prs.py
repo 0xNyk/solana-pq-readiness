@@ -5,6 +5,7 @@ python3 scripts/measure_prs.py data/scoreboard.json data/constellation.json
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -73,7 +74,7 @@ def materialize(directory, sha, root, paths=None):
         mode, _, oid, size = metadata.split()
         if mode not in (b"100644", b"100755"):
             continue
-        name = raw_path.decode()
+        name = os.fsdecode(raw_path)
         path = Path(name)
         if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
             raise ValueError("Unsafe tree path")
@@ -109,10 +110,14 @@ def scan(directory, row, sha, is_constellation):
         root = Path(temp)
         materialize(directory, sha, root, solana_paths(row["repo"]))
         if is_constellation:
-            return constellation.analyze(root, row["repo"], sha)["score"]
-        item = next(i for i in audit.REPOS if i[1].lower() == row["repo"].lower())
-        meta = {**row, "full_name": row["repo"], "html_url": row["url"]}
-        return audit.analyze_checkout(item, root, meta, sha)["score"]
+            result = constellation.analyze(root, row["repo"], sha)
+        else:
+            item = next(i for i in audit.REPOS if i[1].lower() == row["repo"].lower())
+            meta = {**row, "full_name": row["repo"], "html_url": row["url"]}
+            result = audit.analyze_checkout(item, root, meta, sha)
+        if not result["files_scanned"]:
+            raise ValueError(f"{row['repo']} has no source the scanner can read")
+        return result["score"]
 
 
 def verify_parents(pr, row, parents):

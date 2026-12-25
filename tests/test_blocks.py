@@ -118,6 +118,17 @@ class BlocksTests(unittest.TestCase):
             self.assertEqual(done.returncode, 2, done.stderr)
             self.assertIn("--days", done.stderr)
 
+        from unittest.mock import patch
+
+        def fake_rpc(method, _params):
+            if method == "getSlot":
+                return {"result": 1_000_000}
+            return {"result": [{"numSlots": 150, "samplePeriodSecs": 60}]}
+
+        with patch.object(self.blocks, "rpc", side_effect=fake_rpc):
+            with self.assertRaisesRegex(ValueError, "too small"):
+                self.blocks.collect(10, 1e-9)
+
 
 class SavedStudyTests(unittest.TestCase):
     def test_rows_match_the_sampled_blocks(self):

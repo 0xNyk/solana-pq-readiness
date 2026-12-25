@@ -183,3 +183,28 @@ class ImpactTests(unittest.TestCase):
             )
             self.assertEqual(scan(src, row, tree, False), pq_baseline["score"])
             self.assertEqual(scan(src, row, tree, True), 0)
+
+    def test_scan_rejects_empty_solana_paths_scope(self):
+        with tempfile.TemporaryDirectory() as source:
+            src = Path(source)
+            subprocess.run(["git", "init", "-q", source], check=True)
+            (src / "README.ts").write_text("export const otherChain = 1;\n")
+            subprocess.run(["git", "-C", source, "add", "."], check=True)
+            tree = (
+                subprocess.check_output(["git", "-C", source, "write-tree"])
+                .strip()
+                .decode()
+            )
+            repo = "coinbase/cdp-sdk"
+            row = dict(
+                repo=repo,
+                url=f"https://github.com/{repo}",
+                stars=0,
+                language="TypeScript",
+                default_branch="main",
+                pushed_at=None,
+            )
+            with self.assertRaisesRegex(ValueError, "no source"):
+                scan(src, row, tree, False)
+            with self.assertRaisesRegex(ValueError, "no source"):
+                scan(src, row, tree, True)

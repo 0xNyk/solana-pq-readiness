@@ -65,7 +65,12 @@ export async function simulate(
       simulation: null,
     };
   }
-  if (!reply.result || !("value" in reply.result))
+  if (
+    !reply.result ||
+    typeof reply.result !== "object" ||
+    !reply.result.value ||
+    typeof reply.result.value !== "object"
+  )
     throw new Error("Edgenet RPC simulateTransaction returned no result.value");
   return {
     ...shape,

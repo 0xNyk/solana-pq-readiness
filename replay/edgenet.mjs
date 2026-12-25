@@ -54,6 +54,21 @@ export const decode58 = (s) => {
   for (const c of s) n = n * 58n + BigInt(ALPHABET.indexOf(c));
   return Buffer.from(n.toString(16).padStart(64, "0"), "hex");
 };
+function retryDelay(response, attempt, backoffMs) {
+  const raw = response.headers?.get?.("retry-after");
+  if (raw !== null && raw !== undefined && raw.trim() !== "") {
+    const seconds = Number(raw);
+    if (Number.isFinite(seconds)) {
+      return Math.max(0, Math.min(seconds * 1000, 10_000));
+    }
+    const dateMs = Date.parse(raw);
+    if (Number.isFinite(dateMs)) {
+      return Math.max(0, Math.min(dateMs - Date.now(), 10_000));
+    }
+  }
+  return backoffMs * 2 ** attempt;
+}
+
 export async function rpc(
   method,
   params,
@@ -66,6 +81,7 @@ export async function rpc(
 ) {
   for (let attempt = 0; ; attempt++) {
     let response;
+    let text;
     try {
       response = await fetchImpl(RPC, {
         method: "POST",
@@ -73,6 +89,7 @@ export async function rpc(
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
         signal: AbortSignal.timeout(20_000),
       });
+      text = await response.text();
     } catch (error) {
       if (attempt < retries) {
         await sleep(backoffMs * 2 ** attempt);
@@ -83,18 +100,12 @@ export async function rpc(
         { cause: error },
       );
     }
-    const text = await response.text();
     if (!response.ok) {
       if (
         (response.status === 429 || response.status >= 500) &&
         attempt < retries
       ) {
-        const retryAfter = Number(response.headers?.get?.("retry-after"));
-        const delay =
-          Number.isFinite(retryAfter) && retryAfter > 0
-            ? Math.min(retryAfter * 1000, 10_000)
-            : backoffMs * 2 ** attempt;
-        await sleep(delay);
+        await sleep(retryDelay(response, attempt, backoffMs));
         continue;
       }
       throw new Error(

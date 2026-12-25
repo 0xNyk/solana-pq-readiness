@@ -144,9 +144,12 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
     "idle",
   );
   const copyTimer = useRef<number | null>(null);
+  const mounted = useRef(true);
 
   useEffect(() => {
+    mounted.current = true;
     return () => {
+      mounted.current = false;
       if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
     };
   }, []);
@@ -262,8 +265,10 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
     }
     try {
       await navigator.clipboard.writeText(snippet);
+      if (!mounted.current) return;
       setCopyStatus("copied");
     } catch {
+      if (!mounted.current) return;
       const previous = document.activeElement;
       const textarea = document.createElement("textarea");
       textarea.value = snippet;
@@ -281,6 +286,7 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
           previous.focus({ preventScroll: true });
       }
     }
+    if (!mounted.current) return;
     if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
     copyTimer.current = window.setTimeout(() => {
       copyTimer.current = null;

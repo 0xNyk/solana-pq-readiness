@@ -829,7 +829,8 @@ test("compares the exact 12 KiB boundary with Edgenet and the encoder", async ({
 test("re-clicking simulator copy cancels the previous reset timer", async ({
   page,
 }) => {
-  await page.clock.install();
+  const start = new Date("2026-12-25T00:00:00Z");
+  await page.clock.install({ time: start });
   await page.addInitScript(() => {
     let copies = 0;
     Object.defineProperty(window, "__copyCalls", {
@@ -847,6 +848,7 @@ test("re-clicking simulator copy cancels the previous reset timer", async ({
   await page.goto("/transactions/#simulator");
   const button = page.locator("#sim-copy-btn");
   await expect(button).toHaveText("Copy");
+  await page.clock.pauseAt(new Date(start.getTime() + 60_000));
 
   await button.click();
   await expect(button).toHaveText("Copied");

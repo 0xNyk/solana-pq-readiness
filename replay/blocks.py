@@ -156,9 +156,13 @@ def day_count(days):
 
 def collect(blocks, days, previous=None):
     day_count(days)
+    if blocks <= 0:
+        raise ValueError("blocks must be positive")
     tip = rpc("getSlot", [{"commitment": "finalized"}])["result"]
     rate = [s["numSlots"] / s["samplePeriodSecs"] for s in rpc("getRecentPerformanceSamples", [60])["result"]]
     window = int(days * 86400 * sum(rate) / len(rate))
+    if not previous and window < blocks:
+        raise ValueError(f"window of {window} slots is too small for {blocks} blocks")
     rng, start = random.Random(SEED), tip - window
     edges = [start + window * i // blocks for i in range(blocks + 1)]
     draws = [(i, rng.randrange(edges[i], edges[i + 1]), edges[i + 1]) for i in range(blocks)]
