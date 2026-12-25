@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Address from "../Address";
 import TableScroll from "../TableScroll";
-import Programs from "../Programs";
+import Programs, { type ProgramRow } from "../Programs";
 import Kpi from "./Kpi";
 import {
   programs,
@@ -23,6 +23,18 @@ const v3Since = new Date(sbpf_v3_only.active_since_utc).toLocaleDateString(
   "en-US",
   { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" },
 );
+
+const programRows: ProgramRow[] = programs.map((p) => ({
+  name: p.name,
+  category: p.category,
+  program_id: p.program_id,
+  classification: p.classification,
+  sbpf_version: p.sbpf_version,
+  classical_crypto: p.classical_crypto,
+  reads_instructions: p.reads_instructions,
+  upgrade_authority: p.upgrade_authority,
+  last_deployed_slot: p.last_deployed_slot,
+}));
 
 const oracleRows = [
   {
@@ -144,7 +156,7 @@ export default function Exposure() {
         </Kpi>
       </div>
 
-      <Programs>
+      <Programs programs={programRows}>
         <div>
           <h3 className="exposure-subhead">
             1. Mainnet program check ({programs.length} Programs)

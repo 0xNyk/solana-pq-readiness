@@ -1,9 +1,20 @@
 "use client";
-import TableScroll from "./TableScroll";
-import Address from "./Address";
-
 import { useState } from "react";
-import { programs } from "../public/mainnet-exposure.json";
+import Address from "./Address";
+import TableScroll from "./TableScroll";
+
+export type ProgramRow = {
+  name: string;
+  category: string;
+  program_id: string;
+  classification: string;
+  sbpf_version: number | null;
+  classical_crypto: string[];
+  reads_instructions: boolean;
+  upgrade_authority: string | null;
+  last_deployed_slot: number | null;
+};
+
 const labels: Record<string, string> = {
   ALL: "All",
   EOA_ON_CURVE: "On-Curve EOA",
@@ -46,7 +57,13 @@ function Bytecode({
     </>
   );
 }
-export default function Programs({ children }: { children: React.ReactNode }) {
+export default function Programs({
+  programs,
+  children,
+}: {
+  programs: ProgramRow[];
+  children: React.ReactNode;
+}) {
   const [scope, setScope] = useState("ALL");
   return (
     <>

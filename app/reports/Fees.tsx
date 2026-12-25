@@ -1,5 +1,3 @@
-"use client";
-import { useState } from "react";
 import clients from "../../data/clients.json";
 import rules from "../../data/size-rules.json";
 import estimates from "../../replay/fee-estimates.json";
@@ -8,20 +6,16 @@ import inclusion from "../../replay/inclusion.json";
 import { source } from "../../lib/site";
 import styles from "../Fees.module.css";
 import TableScroll from "../TableScroll";
-import { Choice, kinds } from "./feeParts";
+import type { Kind } from "./feeParts";
+import {
+  FeesInteractive,
+  type FeeScheme,
+  type FeeSchemeData,
+} from "./FeesInteractive";
 import Kpi from "./Kpi";
 import OverfullBlocks from "./OverfullBlocks";
 
-type Scheme = keyof typeof model.schemes;
-type Limit = "50" | "100";
-const schemes = Object.keys(model.schemes) as Scheme[];
-const colors: Record<Scheme, string> = {
-  "FN-DSA-512": "#338ced",
-  "ML-DSA-44": "#e76624",
-  "SLH-DSA-128s": "#00a888",
-};
 const fmt = (n: number) => n.toLocaleString("en-US");
-const times = (n: number) => `${n.toFixed(n < 10 ? 1 : 0)}x`;
 const ml = model.schemes["ML-DSA-44"];
 const [getIn, getInAfter] = inclusion.results["2"]["10"].new_rule.all.map(
   Math.round,
@@ -31,9 +25,6 @@ const gap = Math.max(
     ([small, large]) => 100 * Math.abs(large.medium / small.medium - 1),
   ),
 );
-const ticks = [1, 2, 4, 8, 16];
-const top = 32;
-const at = (n: number) => `${(100 * Math.log2(n)) / Math.log2(top)}%`;
 
 const file = (repo: string, commit: string, path: string) =>
   `https://github.com/${repo}/blob/${commit}/${path}`;
@@ -42,17 +33,41 @@ const stake = (ids: number[]) =>
     .filter((c) => ids.includes(c.id))
     .reduce((sum, c) => sum + c.stake_pct, 0);
 
+const schemeNames = Object.keys(model.schemes) as FeeScheme[];
+const interactiveSchemes = Object.fromEntries(
+  schemeNames.map((name) => {
+    const s = model.schemes[name];
+    const slimLimit = (limit: "50" | "100") =>
+      Object.fromEntries(
+        (Object.keys(s[limit]) as Kind[]).map((k) => [
+          k,
+          { times: s[limit][k].times, extra: s[limit][k].extra },
+        ]),
+      );
+    return [
+      name,
+      {
+        "50": slimLimit("50"),
+        "100": slimLimit("100"),
+        rank_drop: s.rank_drop,
+      },
+    ];
+  }),
+) as Record<FeeScheme, FeeSchemeData>;
+
+const sharePct = Object.fromEntries(
+  (Object.keys(model.kinds) as Kind[]).map((k) => [
+    k,
+    model.kinds[k].share_pct,
+  ]),
+) as Record<Kind, number>;
+
 export default function Fees() {
-  const [scheme, setScheme] = useState<Scheme>("ML-DSA-44");
-  const [limit, setLimit] = useState<Limit>("50");
-  const shown = model.schemes[scheme];
-  const rows = shown[limit];
   return (
     <section
       id="post-quantum-fees"
       className={`replay-section bench-section ${styles.root}`}
       aria-labelledby="post-quantum-fees-heading"
-      style={{ "--scheme": colors[scheme] } as React.CSSProperties}
     >
       <div className="replay-head">
         <div>
@@ -121,94 +136,7 @@ export default function Fees() {
         Payment to the block producer needed for the same rank, compared with
         today
       </p>
-      <div className={styles.controls}>
-        <Choice
-          label="Signature scheme"
-          options={schemes.map((id) => ({ id, name: id }))}
-          value={scheme}
-          pick={setScheme}
-        />
-        <Choice
-          label="Block compute limit"
-          options={[
-            { id: "50" as Limit, name: "50M block (today)" },
-            { id: "100" as Limit, name: "100M block (proposed)" },
-          ]}
-          value={limit}
-          pick={setLimit}
-        />
-      </div>
-      <div className={styles.plot} aria-hidden="true">
-        {kinds.map(({ id, name }) => {
-          const [typical, , high] = rows[id].times;
-          return (
-            <div className={styles.row} key={id}>
-              <span>{name}</span>
-              <div className={styles.track}>
-                {ticks.map((t) => (
-                  <i key={t} style={{ left: at(t) }} />
-                ))}
-                <b
-                  style={{
-                    left: at(typical),
-                    right: `calc(100% - ${at(high)})`,
-                  }}
-                />
-                <em style={{ left: at(typical) }} />
-                <s style={{ left: at(high) }} />
-              </div>
-            </div>
-          );
-        })}
-        <div className={styles.row}>
-          <span />
-          <div className={styles.axis}>
-            {ticks.map((t) => (
-              <span key={t} style={{ left: at(t) }}>
-                {t}x
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className={styles.legend}>
-          <em /> Typical <s /> One in ten needs this much or more
-        </p>
-      </div>
-      <TableScroll>
-        <table
-          className="replay-table bench-table"
-          aria-label="Payment needed for the same rank by transaction type"
-        >
-          <thead>
-            <tr>
-              <th>Transaction</th>
-              <th className="num">Share</th>
-              <th className="num">Typical</th>
-              <th className="num">One in ten</th>
-              <th className="num">Typical extra</th>
-              <th className="num">Rank lost at 50M</th>
-            </tr>
-          </thead>
-          <tbody>
-            {kinds.map(({ id, name }) => (
-              <tr key={id}>
-                <td className="one-line">
-                  <strong>{name}</strong>
-                </td>
-                <td className="num">
-                  {Math.round(model.kinds[id].share_pct)}%
-                </td>
-                <td className="num">{times(rows[id].times[0])}</td>
-                <td className="num">{times(rows[id].times[2])} or more</td>
-                <td className="num">{fmt(rows[id].extra[0])} lamports</td>
-                <td className="num">
-                  {Math.round(shown.rank_drop[id][0])} points
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+      <FeesInteractive schemes={interactiveSchemes} sharePct={sharePct} />
       <p className="replay-footnote">
         <strong>Rank lost</strong> is for a transaction that switches alone at
         the same fee, in the {model.full_blocks} nearly full blocks. A loss of{" "}

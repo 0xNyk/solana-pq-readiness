@@ -11,6 +11,13 @@ export const kinds: { id: Kind; name: string }[] = [
   { id: "other", name: "Everything else" },
 ];
 
+export function duration(seconds: number) {
+  if (seconds < 90) return `${Math.max(1, Math.round(seconds))} s`;
+  if (seconds < 5_400) return `${Math.round(seconds / 60)} min`;
+  if (seconds < 172_800) return `${(seconds / 3_600).toFixed(1)} h`;
+  return `${(seconds / 86_400).toFixed(1)} days`;
+}
+
 export function Choice<T extends string | number>({
   label,
   options,
