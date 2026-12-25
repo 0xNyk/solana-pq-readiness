@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { ed25519 } from "@noble/curves/ed25519";
+import { ed25519 } from "@noble/curves/ed25519.js";
 import { encodeBase58, decodeBase58 } from "../lib/sdk/pda";
 import {
   deserializeTransactionV2,

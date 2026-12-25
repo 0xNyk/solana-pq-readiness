@@ -1,5 +1,5 @@
-import { ed25519 } from "@noble/curves/ed25519";
-import { blake3 } from "@noble/hashes/blake3";
+import { ed25519 } from "@noble/curves/ed25519.js";
+import { blake3 } from "@noble/hashes/blake3.js";
 import { mlDsa44Verify } from "./mldsa";
 import {
   CONFIG_MASK_COMPUTE_UNIT_LIMIT,

@@ -1,4 +1,4 @@
-import { ed25519 } from "@noble/curves/ed25519";
+import { ed25519 } from "@noble/curves/ed25519.js";
 import { decodeBase58 } from "./sdk/base58";
 
 // Sizes a legacy, v0 or V1 transaction as V2. This follows compute_txv2_metrics in replay/replay.py,

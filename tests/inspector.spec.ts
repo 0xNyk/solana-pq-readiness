@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { ed25519 } from "@noble/curves/ed25519";
+import { ed25519 } from "@noble/curves/ed25519.js";
 import { readFile } from "node:fs/promises";
 import squads from "../replay/squads-v4.json";
 import study from "../replay/blocks.json";

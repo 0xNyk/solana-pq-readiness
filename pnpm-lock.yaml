@@ -15,14 +15,14 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@noble/curves':
-        specifier: 1.9.7
-        version: 1.9.7
+        specifier: 2.5.2
+        version: 2.5.2
       '@noble/hashes':
-        specifier: 1.8.2
-        version: 1.8.2
+        specifier: 2.5.1
+        version: 2.5.1
       '@noble/post-quantum':
-        specifier: 0.4.1
-        version: 0.4.1
+        specifier: 0.8.1
+        version: 0.8.1
       '@vercel/analytics':
         specifier: 2.0.1
         version: 2.0.1(next@16.5.3(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -337,20 +337,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@noble/curves@1.9.7':
-    resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
-    engines: {node: ^14.21.3 || >=16}
+  '@noble/curves@2.5.2':
+    resolution: {integrity: sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ==}
+    engines: {node: '>= 20.19.0'}
 
-  '@noble/hashes@1.8.0':
-    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
-    engines: {node: ^14.21.3 || >=16}
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
+    engines: {node: '>= 20.19.0'}
 
-  '@noble/hashes@1.8.2':
-    resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
-    engines: {node: ^14.21.3 || >=16}
-
-  '@noble/post-quantum@0.4.1':
-    resolution: {integrity: sha512-TRXjvnY9jAFNWbxOx+pKt21BNsCEWKFjMbIKwdx9CQXBudDanpY20EfOcooV7DIsRS/+Mf8D8utpUPjfGrQ8fA==}
+  '@noble/post-quantum@0.8.1':
+    resolution: {integrity: sha512-Z0xcFaLfURnLVOv5cr2a++ISaHxYd8a61lJAYjwMYfEWZvhC6tdaacSK5mIuLTnDEjVNq63CHJv9Y4Xm4rDdvg==}
+    engines: {node: '>= 20.19.0'}
 
   '@playwright/test@1.66.1':
     resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
@@ -841,17 +838,16 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.3':
     optional: true
 
-  '@noble/curves@1.9.7':
+  '@noble/curves@2.5.2':
     dependencies:
-      '@noble/hashes': 1.8.0
+      '@noble/hashes': 2.5.1
 
-  '@noble/hashes@1.8.0': {}
+  '@noble/hashes@2.5.1': {}
 
-  '@noble/hashes@1.8.2': {}
-
-  '@noble/post-quantum@0.4.1':
+  '@noble/post-quantum@0.8.1':
     dependencies:
-      '@noble/hashes': 1.8.0
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
 
   '@playwright/test@1.66.1':
     dependencies:

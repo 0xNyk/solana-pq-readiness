@@ -1,4 +1,4 @@
-import { ed25519 } from "@noble/curves/ed25519";
+import { ed25519 } from "@noble/curves/ed25519.js";
 import { mlDsa44Keygen, mlDsa44Sign } from "./mldsa";
 import {
   SIGNATURE_SCHEME_ED25519,
@@ -95,7 +95,7 @@ export function generateEd25519Keypair(
 ): ReferenceKeypairRecord {
   const secretKey = seed
     ? new Uint8Array(seed)
-    : ed25519.utils.randomPrivateKey();
+    : ed25519.utils.randomSecretKey();
   const publicKey = ed25519.getPublicKey(secretKey);
   const derived = deriveTypedSignerAddress(SIGNATURE_SCHEME_ED25519, publicKey);
   return {

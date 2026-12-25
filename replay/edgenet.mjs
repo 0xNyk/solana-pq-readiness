@@ -1,7 +1,7 @@
 // Signing and RPC helpers for the Edgenet scripts. Keys stay in memory.
 import { createHash, randomBytes } from "node:crypto";
-import { ed25519 } from "@noble/curves/ed25519";
-import { ml_dsa44 } from "@noble/post-quantum/ml-dsa";
+import { ed25519 } from "@noble/curves/ed25519.js";
+import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 
 export const RPC = "https://edgenet.solana.com";
 const sha = (...parts) =>
@@ -10,7 +10,7 @@ const sha = (...parts) =>
     .digest();
 const offCurve = (address) => {
   try {
-    ed25519.ExtendedPoint.fromHex(address);
+    ed25519.Point.fromBytes(address, true);
     return false;
   } catch {
     return true;
@@ -37,7 +37,10 @@ export function postQuantum(seed) {
           Buffer.concat([
             Buffer.from([1, bump]),
             key.publicKey,
-            ml_dsa44.sign(key.secretKey, m, new Uint8Array(context)),
+            ml_dsa44.sign(m, key.secretKey, {
+              context: new Uint8Array(context),
+              extraEntropy: false,
+            }),
           ]),
       };
   }

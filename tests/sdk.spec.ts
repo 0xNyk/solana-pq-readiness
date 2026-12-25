@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ed25519 } from "@noble/curves/ed25519";
+import { ed25519 } from "@noble/curves/ed25519.js";
 import {
   SIGNATURE_SCHEME_ED25519,
   SIGNATURE_SCHEME_ML_DSA_44,
