@@ -1,8 +1,20 @@
 "use client";
+import { useState } from "react";
+import Address from "./Address";
 import TableScroll from "./TableScroll";
 
-import { useState } from "react";
-import { programs } from "../public/mainnet-exposure.json";
+export type ProgramRow = {
+  name: string;
+  category: string;
+  program_id: string;
+  classification: string;
+  sbpf_version: number | null;
+  classical_crypto: string[];
+  reads_instructions: boolean;
+  upgrade_authority: string | null;
+  last_deployed_slot: number | null;
+};
+
 const labels: Record<string, string> = {
   ALL: "All",
   EOA_ON_CURVE: "On-Curve EOA",
@@ -45,23 +57,13 @@ function Bytecode({
     </>
   );
 }
-function Address({ value }: { value: string | null }) {
-  return value ? (
-    <a
-      href={"https://explorer.solana.com/address/" + value}
-      target="_blank"
-      rel="noreferrer"
-      title={value}
-    >
-      <code>
-        {value.slice(0, 6)}…{value.slice(-6)}
-      </code>
-    </a>
-  ) : (
-    "None"
-  );
-}
-export default function Programs({ children }: { children: React.ReactNode }) {
+export default function Programs({
+  programs,
+  children,
+}: {
+  programs: ProgramRow[];
+  children: React.ReactNode;
+}) {
   const [scope, setScope] = useState("ALL");
   return (
     <>

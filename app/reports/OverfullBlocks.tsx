@@ -1,13 +1,8 @@
-"use client";
-import { useState } from "react";
 import data from "../../replay/inclusion.json";
 import { source } from "../../lib/site";
 import styles from "../Fees.module.css";
-import TableScroll from "../TableScroll";
-import { Choice, kinds } from "./feeParts";
+import { OverfullInteractive } from "./FeesInteractive";
 
-type Demand = keyof typeof data.results;
-type Share = keyof (typeof data.results)[Demand];
 const pct = (n: number) => `${Math.round(n)}%`;
 const main = data.results["2"]["10"];
 const everyone = data.results["2"]["100"];
@@ -22,15 +17,23 @@ const timing = [
   const [before, after] = data.variants[v]["10"].new_rule;
   return before - after;
 });
+const interactiveResults = Object.fromEntries(
+  Object.entries(data.results).map(([demand, byShare]) => [
+    demand,
+    Object.fromEntries(
+      Object.entries(byShare).map(([share, cell]) => [
+        share,
+        {
+          new_rule: cell.new_rule,
+          less_compute: cell.less_compute,
+          less_compute_today: cell.less_compute_today,
+        },
+      ]),
+    ),
+  ]),
+);
 
 export default function OverfullBlocks() {
-  const [demand, setDemand] = useState<Demand>("2");
-  const [share, setShare] = useState<Share>("10");
-  const {
-    new_rule: same,
-    less_compute: less,
-    less_compute_today: lessToday,
-  } = data.results[demand][share];
   return (
     <div className={styles.overfull}>
       <h3 id="overfull-blocks">Who gets into an overfull block?</h3>
@@ -46,107 +49,11 @@ export default function OverfullBlocks() {
         already pay about {Math.round(data.small_pay_times_median)} times the
         median per unit of cost.
       </p>
-      <div className={styles.controls}>
-        <Choice
-          label="Transactions waiting"
-          options={data.demands.map((d) => ({
-            id: String(d) as Demand,
-            name: `${d}x a full block`,
-          }))}
-          value={demand}
-          pick={setDemand}
-        />
-        <Choice
-          label="Accounts that switch"
-          options={data.shares.map((s) => ({
-            id: String(s) as Share,
-            name: s === 100 ? "Everyone switches" : `${s}% switch`,
-          }))}
-          value={share}
-          pick={setShare}
-        />
-      </div>
-      <p className={styles.legend}>
-        <span>
-          <s /> Current signatures
-        </span>
-        <span>
-          <s className={styles.less} /> Current, less compute
-        </span>
-        <span>
-          <em /> ML-DSA-44
-        </span>
-        <span>
-          <em className={styles.less} /> ML-DSA-44, less compute
-        </span>
-      </p>
-      <div className={styles.plot} aria-hidden="true">
-        {kinds.map(({ id, name }) => {
-          const [before, after] = same[id];
-          const best = less[id][1];
-          const bestToday = lessToday[id][1];
-          const all = [before, after, best, bestToday];
-          return (
-            <div className={styles.row} key={id}>
-              <span>{name}</span>
-              <div className={styles.track}>
-                {[0, 25, 50, 75, 100].map((t) => (
-                  <i key={t} style={{ left: `${t}%` }} />
-                ))}
-                <b
-                  style={{
-                    left: `${Math.min(...all)}%`,
-                    right: `${100 - Math.max(...all)}%`,
-                  }}
-                />
-                <s className={styles.less} style={{ left: `${bestToday}%` }} />
-                <em className={styles.less} style={{ left: `${best}%` }} />
-                <s style={{ left: `${before}%` }} />
-                <em style={{ left: `${after}%` }} />
-              </div>
-            </div>
-          );
-        })}
-        <div className={styles.row}>
-          <span />
-          <div className={styles.axis}>
-            {[0, 25, 50, 75, 100].map((t) => (
-              <span key={t} style={{ left: `${t}%` }}>
-                {t}%
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-      <TableScroll>
-        <table
-          className="replay-table bench-table"
-          aria-label="Share of switched transactions that get into the block"
-        >
-          <thead>
-            <tr>
-              <th>Transaction</th>
-              <th className="num">Current signatures</th>
-              <th className="num">Current, less compute</th>
-              <th className="num">ML-DSA-44</th>
-              <th className="num">ML-DSA-44, less compute</th>
-            </tr>
-          </thead>
-          <tbody>
-            {kinds.map(({ id, name }) => (
-              <tr key={id}>
-                <td className="one-line">
-                  <strong>{name}</strong>
-                </td>
-                <td className="num">{pct(same[id][0])}</td>
-                <td className="num">{pct(lessToday[id][1])}</td>
-                <td className="num">{pct(same[id][1])}</td>
-                <td className="num">{pct(less[id][1])}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+      <OverfullInteractive
+        demands={data.demands}
+        shares={data.shares}
+        results={interactiveResults}
+      />
       <p className="replay-footnote">
         <strong>Modeled:</strong> we mix real transactions from the{" "}
         {data.blocks} nearly full blocks until they need more compute than one

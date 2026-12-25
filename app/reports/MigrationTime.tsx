@@ -1,16 +1,11 @@
-"use client";
-import { useState } from "react";
 import model from "../../data/migration.json";
 import { source } from "../../lib/site";
-import TableScroll from "../TableScroll";
+import { duration } from "./feeParts";
+import MigrationTimeInteractive from "./MigrationTimeInteractive";
+
+export { duration };
 
 const fmt = (n: number) => n.toLocaleString("en-US");
-export function duration(seconds: number) {
-  if (seconds < 90) return `${Math.max(1, Math.round(seconds))} s`;
-  if (seconds < 5_400) return `${Math.round(seconds / 60)} min`;
-  if (seconds < 172_800) return `${(seconds / 3_600).toFixed(1)} h`;
-  return `${(seconds / 86_400).toFixed(1)} days`;
-}
 const at = (id: string, scheme: string, share: number, wallets: number) =>
   model.paths.find((p) => p.id === id && p.scheme === scheme)!.seconds[
     String(share) as "100"
@@ -18,7 +13,6 @@ const at = (id: string, scheme: string, share: number, wallets: number) =>
 const verify = model.verify_compute_units;
 
 export default function MigrationTime() {
-  const [share, setShare] = useState(25);
   return (
     <section
       id="migration-time"
@@ -53,65 +47,11 @@ export default function MigrationTime() {
           Calculation
         </a>
       </div>
-      <div
-        className="sim-presets"
-        style={{ margin: "18px 0 14px" }}
-        role="group"
-        aria-label="Share of each block"
-      >
-        {model.shares.map((s) => (
-          <button
-            key={s}
-            type="button"
-            className={`sim-preset${s === share ? " is-active" : ""}`}
-            aria-pressed={s === share}
-            onClick={() => setShare(s)}
-          >
-            {s === 100 ? "Whole block" : `${s}% of each block`}
-          </button>
-        ))}
-      </div>
-      <TableScroll>
-        <table
-          className="replay-table bench-table"
-          aria-label="Shortest migration time by wallet count"
-        >
-          <thead>
-            <tr>
-              <th>One transaction per wallet</th>
-              <th>New key</th>
-              {model.wallets.map((n) => (
-                <th className="num" key={n}>
-                  {n / 1e6}M wallets
-                </th>
-              ))}
-              <th className="num">Per full block</th>
-              <th>Limited by</th>
-            </tr>
-          </thead>
-          <tbody>
-            {model.paths.map((p) => (
-              <tr key={p.id + p.scheme}>
-                <td>
-                  <strong>{p.label}</strong>
-                </td>
-                <td style={{ whiteSpace: "nowrap" }}>{p.scheme}</td>
-                {p.seconds[String(share) as "100"].map((s, i) => (
-                  <td className="num" key={i}>
-                    {duration(s)}
-                  </td>
-                ))}
-                <td className="num">{fmt(p.per_slot)}</td>
-                <td>
-                  {p.limited_by === "bytes"
-                    ? `Bytes, ${fmt(p.bytes)} B each`
-                    : `Compute, ${fmt(p.compute_units!)} CU each`}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+      <MigrationTimeInteractive
+        shares={model.shares}
+        wallets={model.wallets}
+        paths={model.paths}
+      />
       <p className="replay-footnote">
         A 200 ms block holds{" "}
         <a href={model.sources.limits}>

@@ -1,142 +1,41 @@
-"use client";
-import { useState } from "react";
 import model from "../../replay/capacity.json";
 import { source } from "../../lib/site";
 import styles from "../BlockCapacity.module.css";
-import TableScroll from "../TableScroll";
+import BlockCapacityInteractive, {
+  type CapacityScheme,
+  type CapacitySchemeData,
+} from "./BlockCapacityInteractive";
+import Kpi from "./Kpi";
 
-type Scheme = keyof typeof model.schemes;
-type Leader = keyof (typeof model.schemes)[Scheme]["kept"];
-const schemes: { name: Scheme; color: string; dash?: string }[] = [
-  { name: "FN-DSA-512", color: "var(--fn)", dash: "2 5" },
-  { name: "ML-DSA-44", color: "var(--ml)" },
-  { name: "SLH-DSA-128s", color: "var(--slh)", dash: "9 5" },
-];
 const { limits, leaders } = model;
 const last = limits.length - 1;
 const fmt = (n: number) => n.toLocaleString("en-US");
 const mib = (bytes: number) => `${+(bytes / 2 ** 20).toFixed(1)} MiB`;
 const pct = (n: number) => `${Math.round(n)}%`;
-const need = (scheme: Scheme, limit: number) =>
+const need = (scheme: CapacityScheme, limit: number) =>
   model.schemes[scheme].need_mib[String(limit) as "100"];
-const shreds = (scheme: Scheme) =>
+const shreds = (scheme: CapacityScheme) =>
   model.shreds.find((s) => s.scheme === scheme && s.limit === 100)!;
 const ml = model.schemes["ML-DSA-44"];
 const over = ml.transactions_over_pct;
 
-const box = { width: 860, height: 320, left: 88, right: 36, top: 18, foot: 44 };
-const x = (i: number) =>
-  box.left + (i * (box.width - box.left - box.right)) / last;
-const y = (v: number) =>
-  box.top + (1 - v / 100) * (box.height - box.top - box.foot);
+const schemeData = (name: CapacityScheme): CapacitySchemeData => {
+  const s = model.schemes[name];
+  return {
+    kept: s.kept,
+    needP50: Object.fromEntries(
+      limits.map((l) => [String(l), s.need_mib[String(l) as "100"].p50]),
+    ),
+  };
+};
 
-function Key({ color, dash }: { color: string; dash?: string }) {
-  return (
-    <svg className={styles.key} viewBox="0 0 24 4" aria-hidden="true">
-      <path d="M0 2h24" stroke={color} strokeWidth="2" strokeDasharray={dash} />
-    </svg>
-  );
-}
-
-function Chart({ leader }: { leader: Leader }) {
-  const [at, setAt] = useState<number | null>(null);
-  const name = leaders.find((l) => l.id === leader)!.label;
-  function point(event: React.PointerEvent<SVGSVGElement>) {
-    const area = event.currentTarget.getBoundingClientRect();
-    const px = ((event.clientX - area.left) / area.width) * box.width;
-    const step = (box.width - box.left - box.right) / last;
-    setAt(Math.min(last, Math.max(0, Math.round((px - box.left) / step))));
-  }
-  return (
-    <div className={styles.plot}>
-      <svg
-        viewBox={`0 0 ${box.width} ${box.height}`}
-        role="img"
-        aria-label={`Throughput kept with the ${name} block data limit, by compute limit. The table below lists every value.`}
-        onPointerMove={point}
-        onPointerDown={point}
-        onPointerLeave={(e) => e.pointerType !== "touch" && setAt(null)}
-      >
-        {[0, 25, 50, 75, 100].map((v) => (
-          <g key={v}>
-            <line
-              className={styles.grid}
-              x1={box.left}
-              x2={box.width - box.right}
-              y1={y(v)}
-              y2={y(v)}
-            />
-            <text x={box.left - 10} y={y(v) + 4} textAnchor="end">
-              {v}%
-            </text>
-          </g>
-        ))}
-        {limits.map((limit, i) => (
-          <text key={limit} x={x(i)} y={box.height - 12} textAnchor="middle">
-            {limit}M
-          </text>
-        ))}
-        {at !== null && (
-          <line
-            className={styles.cross}
-            x1={x(at)}
-            x2={x(at)}
-            y1={box.top}
-            y2={y(0)}
-          />
-        )}
-        {schemes.map(({ name, color, dash }) => {
-          const kept = model.schemes[name].kept[leader];
-          return (
-            <g key={name}>
-              <polyline
-                points={kept.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
-                fill="none"
-                stroke={color}
-                strokeWidth="2"
-                strokeDasharray={dash}
-                strokeLinejoin="round"
-              />
-              {kept.map((v, i) => (
-                <circle
-                  key={i}
-                  cx={x(i)}
-                  cy={y(v)}
-                  r={i === at ? 5.5 : 4}
-                  fill={color}
-                  stroke="var(--panel)"
-                  strokeWidth="2"
-                />
-              ))}
-            </g>
-          );
-        })}
-      </svg>
-      {at !== null && (
-        <div
-          className={styles.tip}
-          style={
-            at > last / 2
-              ? { right: `${100 - (x(at) / box.width) * 100 + 2}%` }
-              : { left: `${(x(at) / box.width) * 100 + 2}%` }
-          }
-        >
-          {limits[at]}M compute units
-          {schemes.map(({ name, color, dash }) => (
-            <div key={name}>
-              <Key color={color} dash={dash} />
-              <strong>{pct(model.schemes[name].kept[leader][at])}</strong>
-              {name}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+const interactiveData: Record<CapacityScheme, CapacitySchemeData> = {
+  "FN-DSA-512": schemeData("FN-DSA-512"),
+  "ML-DSA-44": schemeData("ML-DSA-44"),
+  "SLH-DSA-128s": schemeData("SLH-DSA-128s"),
+};
 
 export default function BlockCapacity() {
-  const [leader, setLeader] = useState<Leader>("agave");
   const lost = 100 - Math.round(ml.kept.agave[last]);
   return (
     <section
@@ -182,108 +81,37 @@ export default function BlockCapacity() {
         </a>
       </div>
       <div className="replay-kpis">
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Throughput kept at 100M</span>
-          <strong className="replay-kpi-val">{pct(ml.kept.agave[last])}</strong>
-          <small>
-            Modeled for full blocks with ML-DSA-44 and Agave’s limit. Resampling
-            by day gives {ml.kept_at_100m_range.map(Math.round).join(" to ")}%.
-            Scaling every block gives {pct(ml.kept_all_blocks.agave[last])}
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">With half switched</span>
-          <strong className="replay-kpi-val">
-            {pct(ml.kept_at_100m_half_adopted)}
-          </strong>
-          <small>
-            Modeled. Same limits, with half of fee payers’ transactions switched
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Data needed at 100M</span>
-          <strong className="replay-kpi-val">
-            {need("ML-DSA-44", 100).p50} MiB
-          </strong>
-          <small>
-            Modeled for a typical full block on ML-DSA-44. The largest needs{" "}
-            {need("ML-DSA-44", 100).max} MiB
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Blocks at least 90% full</span>
-          <strong className="replay-kpi-val">{model.full_blocks}</strong>
-          <small>
-            Measured, out of {fmt(model.blocks)}. The typical block is{" "}
-            {pct(model.fullness_p50)} full
-          </small>
-        </div>
+        <Kpi label="Throughput kept at 100M" value={pct(ml.kept.agave[last])}>
+          Modeled for full blocks with ML-DSA-44 and Agave’s limit. Resampling
+          by day gives {ml.kept_at_100m_range.map(Math.round).join(" to ")}%.
+          Scaling every block gives {pct(ml.kept_all_blocks.agave[last])}
+        </Kpi>
+        <Kpi
+          label="With half switched"
+          value={pct(ml.kept_at_100m_half_adopted)}
+        >
+          Modeled. Same limits, with half of fee payers’ transactions switched
+        </Kpi>
+        <Kpi
+          label="Data needed at 100M"
+          value={`${need("ML-DSA-44", 100).p50} MiB`}
+        >
+          Modeled for a typical full block on ML-DSA-44. The largest needs{" "}
+          {need("ML-DSA-44", 100).max} MiB
+        </Kpi>
+        <Kpi label="Blocks at least 90% full" value={model.full_blocks}>
+          Measured, out of {fmt(model.blocks)}. The typical block is{" "}
+          {pct(model.fullness_p50)} full
+        </Kpi>
       </div>
       <p className={styles.lead}>
         Throughput full blocks keep as the compute limit rises
       </p>
-      <div
-        className="sim-presets"
-        style={{ margin: "10px 0 14px" }}
-        role="group"
-        aria-label="Block data limit"
-      >
-        {leaders.map((l) => (
-          <button
-            key={l.id}
-            type="button"
-            className={`sim-preset${l.id === leader ? " is-active" : ""}`}
-            aria-pressed={l.id === leader}
-            onClick={() => setLeader(l.id as Leader)}
-          >
-            {l.label}: {mib(l.bytes)}
-          </button>
-        ))}
-      </div>
-      <ul className={styles.legend}>
-        {schemes.map(({ name, color, dash }) => (
-          <li key={name}>
-            <Key color={color} dash={dash} />
-            {name}
-          </li>
-        ))}
-      </ul>
-      <Chart leader={leader} />
-      <TableScroll>
-        <table
-          className="replay-table bench-table"
-          aria-label="Throughput kept and block data needed by compute limit"
-        >
-          <thead>
-            <tr>
-              <th>Every signer on</th>
-              {limits.map((limit) => (
-                <th className="num" key={limit}>
-                  {limit}M{limit === 50 ? " (today)" : ""}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {schemes.map(({ name }) => (
-              <tr key={name}>
-                <td className="one-line">
-                  <strong>{name}</strong>
-                  <span className={styles.need}>Typical data needed</span>
-                </td>
-                {limits.map((limit, i) => (
-                  <td className="num" key={limit}>
-                    {pct(model.schemes[name].kept[leader][i])}
-                    <span className={styles.need}>
-                      {need(name, limit).p50} MiB
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableScroll>
+      <BlockCapacityInteractive
+        limits={limits}
+        leaders={leaders}
+        data={interactiveData}
+      />
       <p className="replay-footnote">
         <strong>Measured:</strong> the size, signers and compute cost of every
         non-vote transaction in {fmt(model.blocks)} random blocks over seven

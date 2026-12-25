@@ -1,4 +1,5 @@
 import TableScroll from "../TableScroll";
+import Kpi from "./Kpi";
 const crossChainRows = [
   {
     network: "Solana",
@@ -163,26 +164,18 @@ export function CrossChain() {
         </div>
       </div>
       <div className="replay-kpis">
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Mainnet opt-in PQ</span>
-          <strong className="replay-kpi-val is-mint">Aptos</strong>
-          <small>AIP-137 live Dec 21, SLH-DSA-128s</small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Testnet precompiles</span>
-          <strong className="replay-kpi-val is-gold">BNB Chain</strong>
-          <small>Hooke / BEP-736 Chapel Dec 21</small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Solana target</span>
-          <strong className="replay-kpi-val is-gold">Feb 2027</strong>
-          <small>Signatures and finality on mainnet</small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Ethereum target</span>
-          <strong className="replay-kpi-val is-gold">Apr 2027</strong>
-          <small>PQ Orbit, chosen on Dec 22</small>
-        </div>
+        <Kpi label="Mainnet opt-in PQ" value="Aptos" tone="is-mint">
+          AIP-137 live Dec 21, SLH-DSA-128s
+        </Kpi>
+        <Kpi label="Testnet precompiles" value="BNB Chain" tone="is-gold">
+          Hooke / BEP-736 Chapel Dec 21
+        </Kpi>
+        <Kpi label="Solana target" value="Feb 2027" tone="is-gold">
+          Signatures and finality on mainnet
+        </Kpi>
+        <Kpi label="Ethereum target" value="Apr 2027" tone="is-gold">
+          PQ Orbit, chosen on Dec 22
+        </Kpi>
       </div>
       <TableScroll>
         <table className="replay-table bench-table">

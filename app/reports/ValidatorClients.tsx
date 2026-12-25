@@ -3,6 +3,7 @@ import coverage from "../../data/clients.json";
 import { runtimeLabels } from "../../lib/audit";
 import { reportPath, source } from "../../lib/site";
 import TableScroll from "../TableScroll";
+import Kpi from "./Kpi";
 
 const rows = new Map(audit.repos.map((r) => [r.repo, r]));
 const scanned = coverage.clients.filter((c) => c.index.length);
@@ -49,30 +50,24 @@ export default function ValidatorClients() {
         </a>
       </div>
       <div className="replay-kpis">
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Stake on scanned clients</span>
-          <strong className="replay-kpi-val is-mint">
-            {coverage.indexed_stake_pct}%
-          </strong>
-          <small>Share of active mainnet stake</small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Failed the V2 parser test</span>
-          <strong className="replay-kpi-val is-red">
-            {failedStake.toFixed(1)}%
-          </strong>
-          <small>
-            Stake on clients whose transaction reader could not read V2. We
-            tested one build of each, and some validators run another.
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Largest client</span>
-          <strong className="replay-kpi-val">
-            {largest.stake_pct.toFixed(1)}%
-          </strong>
-          <small>{largest.name}</small>
-        </div>
+        <Kpi
+          label="Stake on scanned clients"
+          value={`${coverage.indexed_stake_pct}%`}
+          tone="is-mint"
+        >
+          Share of active mainnet stake
+        </Kpi>
+        <Kpi
+          label="Failed the V2 parser test"
+          value={`${failedStake.toFixed(1)}%`}
+          tone="is-red"
+        >
+          Stake on clients whose transaction reader could not read V2. We tested
+          one build of each, and some validators run another.
+        </Kpi>
+        <Kpi label="Largest client" value={`${largest.stake_pct.toFixed(1)}%`}>
+          {largest.name}
+        </Kpi>
       </div>
       <TableScroll>
         <table
