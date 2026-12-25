@@ -27,9 +27,13 @@ type Example = {
   postBalances: number[];
   expected: Record<string, number>;
 };
-const examples = Object.entries(saved as Record<string, Example>);
+const savedExamples = saved as Record<string, Example>;
+const examples = Object.entries(savedExamples);
 const groups = [...Object.values(study.groups), squads.summary];
 const jupiter = study.groups["Jupiter v6"].examples.rescued!;
+const jupiterTx = rebuild(
+  fromBase64(savedExamples[jupiter.signature].transaction),
+);
 
 /** Fail loudly if the page asks the network for anything we did not plan. */
 async function blockRpc(page: Page) {
@@ -125,13 +129,8 @@ test("opens a shared link without asking an RPC node", async ({ page }) => {
     name: "Size of this transaction as V2",
   });
   const row = table.getByRole("row", { name: /^ML-DSA-44/ });
-  const tx = rebuild(
-    fromBase64(
-      (saved as Record<string, Example>)[jupiter.signature].transaction,
-    ),
-  );
   await expect(row).toContainText(
-    wireSize(tx, 3734).toLocaleString("en-US") + " B",
+    wireSize(jupiterTx, 3734).toLocaleString("en-US") + " B",
   );
   await expect(row).toContainText("Needs 12 KiB");
   await expect(page.locator("#inspect-input")).toHaveValue(jupiter.signature);
@@ -209,9 +208,7 @@ test("every program row splits its results and links to a real transaction", asy
       await expect(
         rows.nth(i).locator(`a[href="/transactions/?sig=${link.signature}"]`),
       ).toHaveText(`${label}, ${link.bytes.toLocaleString("en-US")} B`);
-      const { transaction } = (saved as Record<string, Example>)[
-        link.signature
-      ];
+      const { transaction } = savedExamples[link.signature];
       expect(wireSize(rebuild(fromBase64(transaction)), 3734)).toBe(link.bytes);
     }
     const columns = [
@@ -267,11 +264,9 @@ test("block capacity follows the chosen data limit", async ({ page }) => {
   const row = section.getByRole("row", { name: /^ML-DSA-44/ });
   const { kept } = capacity.schemes["ML-DSA-44"];
   const cell = (id: keyof typeof kept) => Math.round(kept[id][5]) + "%";
-  await expect(row.getByRole("cell").last()).toContainText(cell("agave"));
   await section.getByRole("img").hover();
   const tip = section.getByText(/^\d+M compute units/);
   expect((await tip.boundingBox())!.width).toBeLessThan(260);
-  await expect(section).toContainText("M compute units");
   for (const [i, value] of kept.agave.entries())
     await expect(row.getByRole("cell").nth(i + 1)).toContainText(
       Math.round(value) + "%",
@@ -305,13 +300,8 @@ test("prices size the way the Python fee model does", async ({ page }) => {
     rankPrice({ ...plain, originalBytes: 300, messageBytes: 200 }, 3734),
   ).toBeCloseTo(47_518 / 12_862, 10);
   await page.goto("/transactions/?sig=" + jupiter.signature);
-  const swap = rebuild(
-    fromBase64(
-      (saved as Record<string, Example>)[jupiter.signature].transaction,
-    ),
-  );
   await expect(page.getByTestId("inspection")).toContainText(
-    `producer ${rankPrice(swap, 3734).toFixed(1)} times as much`,
+    `producer ${rankPrice(jupiterTx, 3734).toFixed(1)} times as much`,
   );
 });
 

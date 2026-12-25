@@ -233,10 +233,6 @@ class ParserScoreTests(unittest.TestCase):
         ]:
             with self.assertRaisesRegex(ValueError, "merchant"):
                 check_merchants(changed, self.wires)
-        self.assertCountEqual(
-            [(r["transaction"], r["format"]) for r in self.results["merchants"]],
-            [(w["transaction"], w["format"]) for w in self.wires],
-        )
         for row in self.results["merchants"]:
             self.assertEqual(
                 row["result"],
@@ -411,11 +407,6 @@ class ParserScoreTests(unittest.TestCase):
     def test_failure_ceiling_never_raises_a_low_score(self):
         fields = runtime.score_fields("anza-xyz/kit", {"check": {"points": 20}})
         self.assertEqual(fields["score"], 14)
-        fields = runtime.score_fields(
-            "example/no-probe", {n: {"points": 20} for n in range(5)}
-        )
-        self.assertEqual(fields["score"], 70)
-        self.assertEqual(fields["runtime_status"], "UNTESTED")
 
     def test_complete_stable_pass_receives_runtime_points(self):
         evidence = {

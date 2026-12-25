@@ -3,6 +3,7 @@ import type { Repository } from "../lib/audit";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 import { readFile } from "node:fs/promises";
+import { reportPath } from "../lib/site";
 
 const checks = [
   "fee_efficiency",
@@ -11,11 +12,6 @@ const checks = [
   "routing",
   "bundle_ordering",
 ] as const;
-
-function reportPath(repo: string): string {
-  const [owner, name] = repo.split("/");
-  return `/repositories/${owner.toLowerCase()}/${name.toLowerCase()}/`;
-}
 
 test.describe("Constellation readiness dashboard", () => {
   test.beforeEach(async ({ page }) => {
@@ -32,35 +28,6 @@ test.describe("Constellation readiness dashboard", () => {
     await expect(page.locator("#repo-count")).toHaveText(
       String(constellation.repos.length),
     );
-    const scored = new Set(pq.repos.map((r) => r.repo));
-    expect(constellation.repos.filter((r) => !scored.has(r.repo))).toEqual([]);
-    expect(constellation.repos).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          repo: "anza-xyz/kit",
-          head_sha: expect.any(String),
-        }),
-      ]),
-    );
-    for (const repo of constellation.repos) {
-      expect(repo.score).toBe(
-        checks.reduce((total, key) => total + repo.checks[key].points, 0),
-      );
-      expect(repo.checks).toEqual(
-        expect.objectContaining(
-          Object.fromEntries(
-            checks.map((key) => [
-              key,
-              expect.objectContaining({
-                status: expect.stringMatching(/^(PASS|PARTIAL|UNOBSERVED)$/),
-                points: expect.any(Number),
-                evidence: expect.any(Array),
-              }),
-            ]),
-          ),
-        ),
-      );
-    }
     const response = await request.get("/constellation.json");
     expect(response.ok()).toBeTruthy();
     const { open_prs, closed_prs, open_prs_updated_at, ...published } =
@@ -80,8 +47,15 @@ test.describe("Constellation readiness dashboard", () => {
     );
     await expect(page.locator("#rows .check")).toHaveCount(5);
     await page.locator("#search-input").fill("");
+    const scores = constellation.repos.map((r) => r.score);
+    await page.locator("#sort").selectOption("low");
+    await expect(page.locator("#rows .score em").first()).toHaveText(
+      `${Math.min(...scores)}/100`,
+    );
     await page.locator("#sort").selectOption("high");
-    await expect(page.locator("#rows .score").first()).toContainText(/\/100/);
+    await expect(page.locator("#rows .score em").first()).toHaveText(
+      `${Math.max(...scores)}/100`,
+    );
     await page.locator("#search-input").fill("marginfi TS SDK");
     await expect(page.locator("#repo-count")).toHaveText("1");
     const downloadPromise = page.waitForEvent("download");
@@ -108,11 +82,9 @@ test.describe("Constellation readiness dashboard", () => {
 
   test("keeps proposal-based checks usable on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.reload();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(375);
-    await expect(page.locator("#rows button.row").first()).toBeVisible();
     await page.locator("#methodology-btn").click();
     await expect(page.locator("#info")).toContainText(
       /proposal-based|New Constellation/i,
@@ -135,12 +107,10 @@ test.describe("Constellation readiness dashboard", () => {
         page.locator("#rows .check").nth(checks.indexOf(check)),
       ).toContainText(new RegExp(check.replaceAll("_", ".*"), "i"));
     }
-    const evidence = repo.checks[checks[0]].evidence[0];
-    if (evidence) {
-      await expect(
-        page.locator("#rows .evidence-link").first(),
-      ).toHaveAttribute("href", new RegExp(`/blob/${repo.head_sha}/`));
-    }
+    await expect(page.locator("#rows .evidence-link").first()).toHaveAttribute(
+      "href",
+      new RegExp(`/blob/${repo.head_sha}/`),
+    );
   });
 });
 

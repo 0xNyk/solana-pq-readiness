@@ -5,7 +5,6 @@ test("agent guide and project-specific branch checks stay in sync", async ({
   page,
 }) => {
   const guide = await request.get("/AGENTS.md");
-  expect(guide.ok()).toBeTruthy();
   expect(await guide.text()).toBe(await readFile("AGENTS.md", "utf8"));
   await page.goto("/repositories/anza-xyz/kit/");
   await page.getByRole("link", { name: "Check a local branch" }).click();

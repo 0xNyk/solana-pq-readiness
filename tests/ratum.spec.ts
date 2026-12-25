@@ -34,13 +34,9 @@ test.describe("Ratum Mainnet deployed-ELF strip", () => {
   test("renders live aggregate metrics and cross-links from ratum.xyz/index.json", async ({
     page,
   }) => {
-    await page.route("https://ratum.xyz/index.json", async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify(samplePayload),
-      });
-    });
+    await page.route("https://ratum.xyz/index.json", (route) =>
+      route.fulfill({ json: samplePayload }),
+    );
 
     await page.clock.setFixedTime(new Date("2026-12-22T10:00:00Z"));
     await page.goto("/");

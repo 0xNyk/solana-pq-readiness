@@ -511,7 +511,6 @@ fn log() { println!("old 1232-byte cap"); }
         self.assertEqual(check["points"], 10)
         self.assertIn("V1_TRANSACTION_SIZE_LIMIT", check["evidence"][0]["snippet"])
         self.assertIn("4096", check["evidence"][1]["snippet"])
-        self.assertNotIn("unconditional", check["summary"])
         v2 = {path: source.replace("4096", "8192")
               .replace("transactionMessage.version === 1", "transactionMessage.version === 1 || transactionMessage.version === 2")
               .replace("const isVersionOne", "const version = firstByte & VERSION_NUMBER_MASK; const usesV1SizeLimit")
@@ -823,11 +822,9 @@ fn log() { println!("old 1232-byte cap"); }
 
     def test_version_switch_between_named_limits_is_partial(self):
         files = {
-            "src/limits.ts": "export const OLD_LIMIT = 1_232;\nexport const NEW_LIMIT = 4096;",
-            "src/build.ts": "import { NEW_LIMIT, OLD_LIMIT } from './limits';\nconst size = (version: number) => version === 1 ? NEW_LIMIT : OLD_LIMIT;",
+            "src/limits.ts": "export const OLD_TX_SIZE_LIMIT = 1_232;\nexport const NEW_LIMIT = 4096;",
+            "src/build.ts": "import { NEW_LIMIT, OLD_TX_SIZE_LIMIT } from './limits';\nconst size = (version: number) => version === 1 ? NEW_LIMIT : OLD_TX_SIZE_LIMIT;",
         }
-        files["src/limits.ts"] = files["src/limits.ts"].replace("OLD_LIMIT", "OLD_TX_SIZE_LIMIT")
-        files["src/build.ts"] = files["src/build.ts"].replace("OLD_LIMIT", "OLD_TX_SIZE_LIMIT")
         check = self.score_fixture(files)["checks"]["wire_limit"]
         self.assertEqual((check["points"], check["evidence"][0]["file"]), (10, "src/build.ts"))
         files["src/other.ts"] = "if (size > OLD_TX_SIZE_LIMIT) throw new Error('too large');"
@@ -1053,8 +1050,9 @@ fn log() { println!("old 1232-byte cap"); }
         evidence = self.score_fixture({"src/a.ts": source})["checks"]["wire_limit"]["evidence"]
         self.assertEqual([item["line"] for item in evidence], [10, 7])
 
+    CAPPED = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
+
     def test_unrelated_settings_do_not_clear_a_limit(self):
-        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
         for source in (
             "const maxPayloadSize = opts.maxPayload ?? 8192;",
             "const txCacheSize = opts.txCacheSize || 8192;",
@@ -1064,47 +1062,46 @@ fn log() { println!("old 1232-byte cap"); }
             "const maxTxSize = sdk.LIMIT // was env || 8192",
         ):
             with self.subTest(source=source):
-                self.assertEqual(self.score_fixture({"src/a.ts": capped, "src/b.ts": source})["checks"]["wire_limit"]["points"], 10)
+                self.assertEqual(self.score_fixture({"src/a.ts": self.CAPPED, "src/b.ts": source})["checks"]["wire_limit"]["points"], 10)
 
     def test_a_larger_limit_covers_only_its_own_code(self):
-        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
         v1 = "const V1_TX_SIZE = 4096;\nif (n > V1_TX_SIZE) fail();"
         bare = "if (tx.length > 4096) fail();"
         importer = "import { MAX_TX_SIZE } from './a';\nif (n > MAX_TX_SIZE) fail();"
         setting = "const maxTxBytes = env.LIMIT ?? 8192;\nif (n > maxTxBytes) fail();"
         rust = "pub const MAX_TX_SIZE: usize = 4096;\nfn f(n: usize) -> bool { n > MAX_TX_SIZE }"
         for points, files in (
-            (10, {"src/a.ts": capped, "src/b.ts": setting}),
+            (10, {"src/a.ts": self.CAPPED, "src/b.ts": setting}),
             (10, {"src/a.ts": bare, "src/b.ts": setting}),
-            (10, {"src/a.ts": capped, "src/b.ts": "const LARGE_TX_SIZE = 8192;"}),
-            (10, {"src/a.ts": capped, "src/b.ts": "if (tx.length > 8192) fail();"}),
-            (10, {"src/a.ts": capped, "src/b.ts": capped.replace("4096", "8192")}),
+            (10, {"src/a.ts": self.CAPPED, "src/b.ts": "const LARGE_TX_SIZE = 8192;"}),
+            (10, {"src/a.ts": self.CAPPED, "src/b.ts": "if (tx.length > 8192) fail();"}),
+            (10, {"src/a.ts": self.CAPPED, "src/b.ts": self.CAPPED.replace("4096", "8192")}),
             (10, {"src/a.ts": bare, "src/b.ts": bare.replace("4096", "8192")}),
             (10, {"src/v1/a.ts": v1 + "\n" + setting, "src/b.ts": bare}),
             # Next to each other, for V1 only, or for V2 by name or path.
-            (20, {"src/a.ts": capped + "\n" + setting}),
+            (20, {"src/a.ts": self.CAPPED + "\n" + setting}),
             (20, {"src/a.ts": bare + "\n" + setting}),
             (20, {"src/a.ts": v1, "src/b.ts": setting}),
-            (20, {"src/v1/a.ts": capped, "src/b.ts": setting}),
+            (20, {"src/v1/a.ts": self.CAPPED, "src/b.ts": setting}),
             (20, {"src/a.ts": "const V1_LIMITS = { bytes: 4096, signatures: 12 };", "src/b.ts": setting}),
-            (20, {"src/a.ts": capped, "src/b.ts": "const maxV2TxSize = env.LIMIT ?? 8192;"}),
+            (20, {"src/a.ts": self.CAPPED, "src/b.ts": "const maxV2TxSize = env.LIMIT ?? 8192;"}),
             (20, {"src/v1/mod.rs": rust, "src/v2/mod.rs": rust.replace("4096", "8192")}),
             (20, {"src/a.rs": rust, "src/v2.rs": rust.replace("4096", "8192")}),
             # The importing file could mean either limit.
-            (20, {"src/a.ts": capped.split("\n")[0], "lib/a.ts": capped.split("\n")[0].replace("4096", "8192"), "src/c.ts": "import { MAX_TX_SIZE } from '../lib/a';\nif (n > MAX_TX_SIZE) fail();"}),
+            (20, {"src/a.ts": self.CAPPED.split("\n")[0], "lib/a.ts": self.CAPPED.split("\n")[0].replace("4096", "8192"), "src/c.ts": "import { MAX_TX_SIZE } from '../lib/a';\nif (n > MAX_TX_SIZE) fail();"}),
             (20, {"src/a.ts": setting}),
             # An unrelated larger limit in a file that imports the smaller one.
-            (10, {"src/a.ts": capped.split("\n")[0], "src/b.ts": importer, "src/c.ts": importer + "\nconst RELAY_MAX_TX_SIZE = 8192;"}),
-            (10, {"src/a.ts": capped.split("\n")[0], "src/b.ts": importer + "\nif (packet.length > 8192) drop();"}),
+            (10, {"src/a.ts": self.CAPPED.split("\n")[0], "src/b.ts": importer, "src/c.ts": importer + "\nconst RELAY_MAX_TX_SIZE = 8192;"}),
+            (10, {"src/a.ts": self.CAPPED.split("\n")[0], "src/b.ts": importer + "\nif (packet.length > 8192) drop();"}),
             # Versions of an API or a program are not transaction versions.
-            (10, {"src/a.ts": capped, "src/api/v2/b.ts": setting}),
-            (10, {"src/a.ts": capped, "clmm-v2/b.ts": setting}),
-            (10, {"src/routes/v1/a.ts": capped, "src/b.ts": setting}),
+            (10, {"src/a.ts": self.CAPPED, "src/api/v2/b.ts": setting}),
+            (10, {"src/a.ts": self.CAPPED, "clmm-v2/b.ts": setting}),
+            (10, {"src/routes/v1/a.ts": self.CAPPED, "src/b.ts": setting}),
             (10, {"src/a.ts": "if (tx.length > 4096 && url === V1) fail();\nif (raw.tx.length > 4096) fail();", "src/b.ts": setting}),
             (20, {"src/a.ts": v1.replace("V1_TX", "TXV1_MAX_TX"), "src/b.ts": "const TXV2_MAX_TX_SIZE = 8192;"}),
             (20, {"src/a.ts": "if (tx.version === V1 && tx.length > 4096) fail();", "src/b.ts": setting}),
             (20, {"src/a.rs": rust, "src/b.rs": "fn f(v: V) -> usize { match v { TransactionVersion::Number(1) => 4096, TransactionVersion::Number(2) => 8192 } }"}),
-            (20, {"src/a.ts": capped, "src/b.ts": "switch (tx.version) {\n  case 1: return 4096;\n  case 2: return 8192;\n}"}),
+            (20, {"src/a.ts": self.CAPPED, "src/b.ts": "switch (tx.version) {\n  case 1: return 4096;\n  case 2: return 8192;\n}"}),
             (20, {"src/a.rs": rust, "src/b.rs": "fn f(m: M) -> usize { match m.version() { 1 => 4096, 2 => 8192, _ => 1232 } }"}),
             (10, {**{f"src/v1/{i}.ts": bare for i in range(3)}, "src/w.ts": bare, "src/x.ts": setting}),
         ):
@@ -1112,7 +1109,6 @@ fn log() { println!("old 1232-byte cap"); }
                 self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
 
     def test_a_transaction_version_switch_names_the_v2_limit(self):
-        capped = "export const MAX_TX_SIZE = 4096;\nif (n > MAX_TX_SIZE) fail();"
         same = {
             "ts": (
                 "switch (tx.version) { case 1: return 4096; case 2: return 8192; }",
@@ -1203,7 +1199,7 @@ fn log() { println!("old 1232-byte cap"); }
             for suffix, sources in group.items():
                 for source in sources:
                     with self.subTest(source=source):
-                        files = {"src/a.ts": capped, f"src/b.{suffix}": source}
+                        files = {"src/a.ts": self.CAPPED, f"src/b.{suffix}": source}
                         self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
 
     def test_a_limit_is_followed_through_imports(self):

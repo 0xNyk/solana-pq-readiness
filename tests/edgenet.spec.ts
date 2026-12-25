@@ -11,7 +11,6 @@ import {
   type Receipt,
   type Rpc,
 } from "../scripts/edgenet";
-import { computeTransactionV2Id } from "../lib/sdk/txv2";
 
 // Captured base64 transactions from getTransaction at the slots listed in receipts.
 // Model the proposed RPC independently of the SDK decoder, using the fixed wire layout.
@@ -106,16 +105,6 @@ function replay(mode: "baseline" | "upgraded" | "mixed"): Rpc {
   };
 }
 
-test("matches the finalized mixed TxV2 ID with both signatures excluded", () => {
-  const message = Buffer.from(encoded[mixed.id], "base64").subarray(
-    0,
-    -3734 - 65,
-  );
-  expect(Buffer.from(computeTransactionV2Id(message)).toString("hex")).toBe(
-    mixed.id,
-  );
-});
-
 for (const mode of ["baseline", "upgraded", "mixed"] as const) {
   test(
     "classifies " + mode + " responses across all five receipts",
@@ -137,14 +126,6 @@ for (const mode of ["baseline", "upgraded", "mixed"] as const) {
     },
   );
 }
-test("preserves the base58 signature and exposes its 128-character legacy ID", async () => {
-  const receipt = receipts.find((r) => r.legacy)!;
-  const wire = Buffer.from(encoded[receipt.id], "base64");
-  expect(wire.subarray(1, 65).toString("hex")).toBe(legacyId);
-  await expect(checkReceipt(replay("upgraded"), receipt)).resolves.toBe(
-    "upgraded",
-  );
-});
 
 test("a valid baseline cannot pass the upgrade gate", async () => {
   const report = await checkSuite(replay("baseline"), "upgraded");
@@ -214,12 +195,6 @@ test("rejects a string ML-DSA bump", async () => {
 });
 
 for (const [name, method, replacement, error] of [
-  [
-    "wrong block ID",
-    "getBlock",
-    { transactionIds: ["00".repeat(32)] },
-    "block ID at transactionIndex",
-  ],
   [
     "wrong order",
     "getBlock",

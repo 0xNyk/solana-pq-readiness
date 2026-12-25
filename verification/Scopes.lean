@@ -27,8 +27,6 @@ def tokenizeAux : List Char → List Char → List String → List String
 
 def tokenize (code : String) : List String := tokenizeAux code.toList [] []
 
-def member (names : List String) (token : String) : Bool := names.contains token
-
 def nextIsCall : List String → Bool
   | "(" :: _ => true
   | _ => false
@@ -69,8 +67,6 @@ def declarationTail : Nat → List String → Bool
   | depth, ")" :: xs => if depth = 1 then false else declarationTail (depth - 1) xs
   | depth, _ :: xs => declarationTail depth xs
 
-def declarationCall (tail : List String) : Bool := declarationTail 0 tail
-
 inductive Signal where
   | price | limit | estimate | adjusted_limit | expiry | retry | send
   | fanout | proposers | bundle | confirm
@@ -90,9 +86,6 @@ def text : Signal → String
   | .proposers => "proposers"
   | .bundle => "bundle"
   | .confirm => "confirm"
-
-instance : Ord Signal where
-  compare a b := compare a.text b.text
 end Signal
 
 abbrev Scope := List Signal
@@ -144,14 +137,6 @@ def replaceHead (scopes : Scopes) (signal : Signal) : Scopes :=
 
 def current (scopes : Scopes) : Scope := scopes.headD []
 
-def signalOrder : List Signal := [
-  .adjusted_limit, .bundle, .confirm, .estimate, .expiry, .fanout, .limit,
-  .price, .proposers, .retry, .send
-]
-
-def renderScope (scope : Scope) : List String :=
-  (signalOrder.filter (fun signal => scope.contains signal)).map Signal.text
-
 /-- `x.unitsConsumed = 1` stores a value. `==` and `=>` still read it. -/
 def assigned : List String → Bool
   | "=" :: next :: _ => next != "=" && next != ">"
@@ -163,34 +148,33 @@ def callSignal (rust : Bool) (previous name : String) (tail : List String) : Lis
   else if name == "lastValidBlockHeight" || name == "last_valid_block_height" then
     if previous == "." || [",", "}"].contains (tail.headD "") then [.expiry] else []
   else if !nextIsCall tail || ["function", "static", "fn"].contains previous then []
-  else if !rust && previous != "." && declarationCall tail then []
+  else if !rust && previous != "." && declarationTail 0 tail then []
   else
-  if member priceNames name then
+  if priceNames.contains name then
     if zeroArgument tail then [] else [.price]
-  else if member limitNames name then
+  else if limitNames.contains name then
     if placeholderArgument tail then [] else if name = "simulate_and_update_compute_unit_limit" then [.limit, .estimate, .adjusted_limit] else [.limit]
-  else if (member estimateNames name) then [.estimate]
-  else if member expiryNames name then [.expiry]
-  else if member retryNames name then [.retry]
-  else if member fanoutNames name then [.fanout]
-  else if member proposerNames name then [.proposers]
-  else if member bundleNames name then [.bundle]
-  else if member sendNames name then
+  else if estimateNames.contains name then [.estimate]
+  else if expiryNames.contains name then [.expiry]
+  else if retryNames.contains name then [.retry]
+  else if fanoutNames.contains name then [.fanout]
+  else if proposerNames.contains name then [.proposers]
+  else if bundleNames.contains name then [.bundle]
+  else if sendNames.contains name then
     if nonzeroRetryAux 0 tail then [.send, .retry] else [.send]
-  else if member confirmNames name then [.confirm]
+  else if confirmNames.contains name then [.confirm]
   else []
 
 /-- Pure independent extraction of the source signals used by the Constellation
-    rubric. The `rust` argument is retained for the stable public interface.
+    rubric. When `rust` is false, TypeScript method declarations are skipped.
     Rust test blocks are removed before invoking this function. -/
 def extractScopes (code : String) (rust : Bool) : List (List String) :=
   let rec go : List String → String → Scopes → Scopes → Scopes
     | [], _, stack, closed => stack.reverse ++ closed
     | "{" :: xs, _previous, stack, closed => go xs "{" ([] :: stack) closed
-    | "}" :: xs, _previous, [], closed => go xs "}" [[]] closed
-    | "}" :: xs, _previous, [root], closed => go xs "}" [root] closed
     | "}" :: xs, _previous, scope :: parent :: stack, closed =>
       go xs "}" (parent :: stack) (scope :: closed)
+    | "}" :: xs, _previous, stack, closed => go xs "}" stack closed
     | token :: xs, previous, scopes, closed =>
       let found := callSignal rust previous token xs
       let existing := current scopes
@@ -200,6 +184,6 @@ def extractScopes (code : String) (rust : Bool) : List (List String) :=
       let found := if found.contains .limit && existing.contains .estimate then found ++ [.adjusted_limit] else found
       let scopes := found.foldl replaceHead scopes
       go xs token scopes closed
-  (go (tokenize code) "" [[]] []).map renderScope |>.filter (fun scope => !scope.isEmpty)
+  (go (tokenize code) "" [[]] []).filter (fun scope => !scope.isEmpty) |>.map (·.map Signal.text)
 
 end SolPQ

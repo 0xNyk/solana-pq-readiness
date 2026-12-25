@@ -36,12 +36,14 @@ test("answers that do not apply stay readable on a phone", async ({ page }) => {
   await expect(page.locator("#rows .answer").first()).toBeVisible();
 });
 
-for (const path of [
+const reportPaths = [
   "/roadmap/",
   "/transactions/",
   "/ecosystem/",
   "/research/",
-]) {
+];
+
+for (const path of reportPaths) {
   test(`${path} never squeezes row names or labels`, async ({ page }) => {
     await page.goto(path);
     await expect(
@@ -65,12 +67,7 @@ for (const path of [
   });
 }
 
-for (const path of [
-  "/roadmap/",
-  "/transactions/",
-  "/ecosystem/",
-  "/research/",
-]) {
+for (const path of reportPaths) {
   test(`${path} keeps only the names in view while tables scroll`, async ({
     page,
   }) => {

@@ -1,15 +1,8 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { reportPages } from "../lib/sections";
+import { origin as siteUrl, reportPath } from "../lib/site";
 import snapshot from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
-
-const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://solpq.xyz")
-  .origin;
-
-function reportPath(repo: string): string {
-  const [owner, name] = repo.split("/");
-  return `/repositories/${owner.toLowerCase()}/${name.toLowerCase()}/`;
-}
 
 type JsonLdEntry = {
   "@type"?: string;
@@ -18,8 +11,14 @@ type JsonLdEntry = {
   variableMeasured?: unknown;
 };
 
-function jsonLd(page: Page): Locator {
-  return page.locator('script[type="application/ld+json"]');
+function jsonLd(page: Page): Promise<JsonLdEntry[]> {
+  return page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((scripts) =>
+      scripts.map(
+        (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,
+      ),
+    );
 }
 
 test.describe("technical SEO", () => {
@@ -60,23 +59,18 @@ test.describe("technical SEO", () => {
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
-      /index/,
+      /^index\b/,
     );
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
       /Solana Post-Quantum Readiness/,
     );
-    const graph = await jsonLd(page).evaluateAll((scripts) =>
-      scripts.map(
-        (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,
-      ),
-    );
+    const graph = await jsonLd(page);
     expect(graph.some((entry) => entry["@type"] === "WebSite")).toBeTruthy();
     const datasets = graph.filter((entry) => entry["@type"] === "Dataset");
     const dataset = datasets.find(
       (entry) => !/constellation/i.test(entry.name ?? ""),
     );
-    expect(dataset).toBeTruthy();
     if (!dataset) throw new Error("Dataset JSON-LD is missing");
     expect(dataset.name).toContain("Solana");
     expect(dataset.variableMeasured).toEqual(
@@ -109,18 +103,11 @@ test.describe("technical SEO", () => {
       "href",
       `${siteUrl}${reportPath(repo.repo)}`,
     );
-    await expect(
-      page.getByRole("heading", { name: repo.name }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: repo.name })).toBeVisible();
     await expect(page.locator("#pq-evidence .check")).toHaveCount(5);
     await expect(page.locator("#constellation .check")).toHaveCount(5);
-    const graph = await jsonLd(page).evaluateAll((scripts) =>
-      scripts.map(
-        (script) => JSON.parse(script.textContent ?? "{}") as JsonLdEntry,
-      ),
-    );
+    const graph = await jsonLd(page);
     const report = graph.find((entry) => entry["@type"] === "Report");
-    expect(report).toBeTruthy();
     if (!report) throw new Error("Report JSON-LD is missing");
     expect(report.about?.name ?? report.name).toContain(repo.name);
   });
