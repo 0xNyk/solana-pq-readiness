@@ -1,5 +1,6 @@
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -131,6 +132,50 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
             }
         )
         self.assertLess(c["fee_efficiency"]["points"], 20)
+
+    def test_decimal_compute_multiplier_is_not_a_one_unit_placeholder(self):
+        for body in (
+            "const cu = sim.unitsConsumed; setComputeUnitLimit({units: 1.1 * cu}); setComputeUnitPrice({microLamports: 100});",
+            "const cu = sim.unitsConsumed; setComputeUnitLimit(1.2 * cu); setComputeUnitPrice(100);",
+            "const cu = sim.unitsConsumed; setComputeUnitLimit({units: 1 + cu}); setComputeUnitPrice({microLamports: 0.5 * fee});",
+        ):
+            with self.subTest(body=body):
+                c = self.score({"src/fee.ts": body})
+                self.assertEqual(c["fee_efficiency"]["points"], 20)
+                self.assertEqual(c["dynamic_compute"]["points"], 20)
+        for placeholder in (
+            "setComputeUnitLimit({units: 1});",
+            "setComputeUnitLimit({units: 1n});",
+            "setComputeUnitLimit(1);",
+            "setComputeUnitLimit(1, tx);",
+            "setComputeUnitLimit({units: 0});",
+            "setComputeUnitPrice({microLamports: 0n});",
+        ):
+            with self.subTest(placeholder=placeholder):
+                c = self.score({"src/size.ts": placeholder})
+                self.assertEqual(c["fee_efficiency"]["points"], 0)
+        self.assertEqual(
+            self.score({"src/size.rs": "fn f() { set_compute_unit_limit(1u32); }"})["fee_efficiency"]["points"],
+            0,
+        )
+
+    def test_rust_lifetimes_on_one_line_do_not_hide_constellation_signals(self):
+        c = self.score(
+            {
+                "src/send.rs": "fn build<'a>(cu: u32) { set_compute_unit_limit(cu); let _: &'a u8; }\n"
+            }
+        )
+        self.assertEqual(c["fee_efficiency"]["points"], 10)
+
+    def test_unclosed_escaped_quotes_mask_in_linear_time(self):
+        for suffix in ("", '\nrpc.request("getBundleStatuses", ids);'):
+            with self.subTest(suffix=bool(suffix)):
+                hostile = 'fn f() { set_compute_unit_limit(cu); "' + r'\"' * 20000 + suffix + "\n}\n"
+                start = time.monotonic()
+                hits = scan.signals(hostile, rust=True)
+                elapsed = time.monotonic() - start
+                self.assertLess(elapsed, 1.0)
+                self.assertTrue(any("limit" in s for s in hits))
 
     def test_only_repositories_without_client_code_leave_the_average(self):
         def row(code, repo="example/repo"):
