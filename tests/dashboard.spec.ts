@@ -531,6 +531,46 @@ test.describe("readiness dashboard", () => {
     await expect(page.locator("#rows .check")).toHaveCount(5);
     expect(requests).toBe(2);
   });
+
+  test("rejects evidence whose runtime outcomes or size probes were tampered with", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const repo = snapshot.repos.find(
+      (r) =>
+        r.runtime_evidence?.size_probes &&
+        r.runtime_evidence.outcomes.length > 0,
+    );
+    expect(repo).toBeDefined();
+    await page.locator("#search-input").fill(repo!.repo);
+    const row = page
+      .locator("#rows button.row")
+      .filter({ hasText: repo!.repo });
+    let requests = 0;
+    await page.route(`**/evidence/${repo!.head_sha}.json`, async (route) => {
+      requests += 1;
+      const body = structuredClone(repo!);
+      if (requests === 1) {
+        // Mutate an outcome byte length without changing scalar counts.
+        body.runtime_evidence!.outcomes[0].bytes += 1;
+      } else if (requests === 2) {
+        // Mutate a nested size_probes count without changing outcomes or scalars.
+        body.runtime_evidence!.size_probes!.exact_at_limit["12288"].passed ^= 1;
+      }
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify(body),
+      });
+    });
+
+    await row.click();
+    await expect(page.getByRole("button", { name: /retry/i })).toBeVisible();
+    await page.getByRole("button", { name: /retry/i }).click();
+    await expect(page.getByRole("button", { name: /retry/i })).toBeVisible();
+    await page.getByRole("button", { name: /retry/i }).click();
+    await expect(page.locator("#rows .check")).toHaveCount(5);
+    expect(requests).toBe(3);
+  });
 });
 
 test.describe("post-quantum workbench", () => {

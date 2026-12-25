@@ -315,6 +315,36 @@ export type Repository = {
   checks: Record<string, Check>;
 };
 
+export type RuntimeEvidence = NonNullable<Repository["runtime_evidence"]>;
+export type RuntimeSummary = Pick<
+  RuntimeEvidence,
+  "package" | "version" | "passed" | "unreadable" | "fixtures" | "tested_at"
+> & {
+  digest: string;
+};
+
+/** Compact 64-bit integrity digest over the serialized runtime evidence payload. */
+export function runtimeEvidenceDigest(evidence: RuntimeEvidence): string {
+  const input = JSON.stringify(evidence);
+  let h1 = 0xdeadbeef ^ input.length;
+  let h2 = 0x41c6ce57 ^ input.length;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 =
+    Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+    Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 =
+    Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+    Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (
+    (h2 >>> 0).toString(16).padStart(8, "0") +
+    (h1 >>> 0).toString(16).padStart(8, "0")
+  );
+}
+
 export type Summary = Pick<
   Repository,
   | "repo"
@@ -329,16 +359,16 @@ export type Summary = Pick<
   | "kib12_points"
   | "pq_runtime_points"
   | "runtime_status"
-  | "runtime_evidence"
   | "grade"
   | "score"
   | "max_score"
   | "no_client"
 > & {
   statuses: string[];
-  kind: IndexKind;
+  kind?: IndexKind;
   untested_label?: string;
   support?: Record<keyof Support, Answer>;
+  runtime_evidence?: RuntimeSummary;
 };
 export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
   const {
@@ -360,37 +390,52 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     no_client,
     checks: results,
   } = row;
-  const found = kind === "pq" ? support(row) : undefined;
-  return {
+  const summary: Summary = {
     repo,
     name,
     category,
     language,
     head_sha,
-    source_note,
-    source_score,
-    source_points,
-    runtime_points,
-    kib12_points,
-    pq_runtime_points,
-    runtime_status: kind === "pq" ? runtimeState(row) : undefined,
-    untested_label:
-      kind === "pq" && runtimeState(row) === "UNTESTED" && row.untested_reason
-        ? (untested as Record<string, { label: string }>)[row.repo]?.label
-        : undefined,
-    support: found && {
+    grade,
+    score,
+    statuses: checksFor(kind).map(({ key }) => results[key].status),
+  };
+  if (kind !== "pq") summary.kind = kind;
+  if (max_score !== 100) summary.max_score = max_score;
+  if (source_note !== undefined) summary.source_note = source_note;
+  if (source_score !== undefined) summary.source_score = source_score;
+  if (source_points !== undefined) summary.source_points = source_points;
+  if (runtime_points) summary.runtime_points = runtime_points;
+  if (kib12_points) summary.kib12_points = kib12_points;
+  if (pq_runtime_points) summary.pq_runtime_points = pq_runtime_points;
+  if (no_client !== undefined) summary.no_client = no_client;
+  if (kind === "pq") {
+    const state = runtimeState(row);
+    summary.runtime_status = state;
+    if (state === "UNTESTED" && row.untested_reason) {
+      const label = (untested as Record<string, { label: string }>)[row.repo]
+        ?.label;
+      if (label !== undefined) summary.untested_label = label;
+    }
+    const found = support(row);
+    summary.support = {
       pq: found.pq.answer,
       kib8: found.kib8.answer,
       kib12: found.kib12.answer,
-    },
-    runtime_evidence,
-    grade,
-    score,
-    max_score,
-    no_client,
-    kind,
-    statuses: checksFor(kind).map(({ key }) => results[key].status),
-  };
+    };
+  }
+  if (runtime_evidence) {
+    summary.runtime_evidence = {
+      package: runtime_evidence.package,
+      version: runtime_evidence.version,
+      passed: runtime_evidence.passed,
+      unreadable: runtime_evidence.unreadable,
+      fixtures: runtime_evidence.fixtures,
+      tested_at: runtime_evidence.tested_at,
+      digest: runtimeEvidenceDigest(runtime_evidence),
+    };
+  }
+  return summary;
 }
 
 export function csv(rows: Summary[], kind: IndexKind) {
@@ -432,13 +477,13 @@ export function csv(rows: Summary[], kind: IndexKind) {
         : []),
       ...r.statuses,
       r.score,
-      r.max_score,
+      r.max_score ?? 100,
       r.grade,
       ...(kind === "pq"
         ? [
             r.source_score,
             r.source_points,
-            r.runtime_points,
+            r.runtime_points ?? 0,
             r.kib12_points ?? 0,
             r.pq_runtime_points ?? 0,
             r.runtime_status,
