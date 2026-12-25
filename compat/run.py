@@ -14,81 +14,38 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+NPM_CI = "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2"
+NPM = ["sh", "-c", f"{NPM_CI} && node probe.mjs"]
+CARGO = ["cargo", "run", "--quiet", "--locked"]
+GO = ["go", "run", "-mod=readonly", "."]
 PROBES = [
-    (
-        "js",
-        [
-            "sh",
-            "-c",
-            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs && node limits.mjs && node invalid.mjs",
-        ],
-    ),
-    (
-        "pay",
-        [
-            "sh",
-            "-c",
-            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
-        ],
-    ),
-    (
-        "wallets",
-        [
-            "sh",
-            "-c",
-            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
-        ],
-    ),
-    ("agave", ["cargo", "run", "--quiet", "--locked"]),
-    ("rust", ["cargo", "run", "--quiet", "--locked"]),
-    ("go", ["go", "run", "-mod=readonly", "."]),
-    (
-        "providers",
-        [
-            "sh",
-            "-c",
-            "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs",
-        ],
-    ),
-    ("trust", ["cargo", "run", "--quiet", "--locked"]),
-    ("yellowstone", ["cargo", "run", "--quiet", "--locked"]),
+    ("js", ["sh", "-c", f"{NPM_CI} && node probe.mjs && node limits.mjs && node invalid.mjs"]),
+    ("pay", NPM),
+    ("wallets", NPM),
+    ("agave", CARGO),
+    ("rust", CARGO),
+    ("go", GO),
+    ("providers", NPM),
+    ("trust", CARGO),
+    ("yellowstone", CARGO),
     ("jvm", ["gradle", "--console=plain", "--quiet", "probe"]),
-    (
-        "dotnet",
-        ["sh", "-c", "dotnet restore --locked-mode >&2 && dotnet run --no-restore"],
-    ),
+    ("dotnet", ["sh", "-c", "dotnet restore --locked-mode >&2 && dotnet run --no-restore"]),
     ("c", ["python3", "probe.py"]),
     # Projects tested through their own reader. See projects.json.
-    ("apps", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
-    ("helius", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    ("apps", NPM),
+    ("helius", NPM),
     # Functions that take their bytes from a server or a wallet, run against a local stand-in.
-    ("callers", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
+    ("callers", NPM),
     # Library versions that untested projects depend on. See untested.json.
-    ("libraries", ["sh", "-c", "npm ci --ignore-scripts --no-audit --no-fund --loglevel=error >&2 && node probe.mjs"]),
-    *((f"crates/{v}", ["cargo", "run", "--quiet", "--locked"]) for v in ("2.2.2", "3.0.2", "3.1.0", "4.1.1", "4.1.2", "4.1.6", "4.3.0", "5.1.0", "6.0.0", "sdk-2.1.21")),
-    *((folder, ["go", "run", "-mod=readonly", "."]) for folder in ("ccip", "go-1.23.0", "go-firehose", "blocto")),
-    ("views", ["cargo", "run", "--quiet", "--locked"]),
-    ("edgenet", ["cargo", "run", "--quiet", "--locked"]),
-    ("kora", ["cargo", "run", "--quiet", "--locked"]),
-    ("surfpool", ["cargo", "run", "--quiet", "--locked"]),
-    ("shredstream", ["cargo", "run", "--quiet", "--locked"]),
-    ("carbon", ["cargo", "run", "--quiet", "--locked"]),
-    ("chainlink", ["go", "run", "-mod=readonly", "."]),
-    ("jet", ["cargo", "run", "--quiet", "--locked"]),
+    ("libraries", NPM),
+    *((f"crates/{v}", CARGO) for v in ("2.2.2", "3.0.2", "3.1.0", "4.1.1", "4.1.2", "4.1.6", "4.3.0", "5.1.0", "6.0.0", "sdk-2.1.21")),
+    *((folder, GO) for folder in ("ccip", "go-1.23.0", "go-firehose", "blocto")),
+    *((folder, CARGO) for folder in ("views", "edgenet", "kora", "surfpool", "shredstream", "carbon")),
+    ("chainlink", GO),
+    ("jet", CARGO),
     ("keystone", ["python3", "probe.py"]),
-    ("parsers", ["cargo", "run", "--quiet", "--locked"]),
-    (
-        ".",
-        [
-            "uv",
-            "run",
-            "--no-project",
-            "--with",
-            "solders==0.29.0",
-            "python",
-            "probe.py",
-        ],
-    ),
+    ("parsers", CARGO),
+    (".", ["uv", "run", "--no-project", "--with", "solders==0.29.0", "python", "probe.py"]),
 ]
 
 

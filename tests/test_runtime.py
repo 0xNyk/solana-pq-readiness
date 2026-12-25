@@ -1,5 +1,6 @@
 import base64
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -134,6 +135,133 @@ class ParserScoreTests(unittest.TestCase):
         for changed in (rows[1:], [dict(rows[0], result="maybe"), *rows[1:]], [*rows, rows[0]]):
             with self.assertRaises(ValueError):
                 runtime.collect_libraries({**self.results, "carriers": changed}, self.wires)
+
+    def test_library_test_accepts_read_only_without_counting_as_pass(self):
+        formats = {w["transaction"]: w["format"] for w in self.wires}
+        rows = self.results["carriers"]
+        v1 = next(
+            r for r in rows if r["sdk"] == "@solana/web3.js" and r["version"] == "1.99.0" and formats[r["transaction"]] == "v1"
+        )
+        v2 = next(
+            r for r in rows if r["sdk"] == "@solana/web3.js" and r["version"] == "1.99.0" and formats[r["transaction"]] == "v2"
+        )
+        control = next(
+            r for r in rows if r["sdk"] == "@solana/web3.js" and r["version"] == "1.99.0" and formats[r["transaction"]] == "v0"
+        )
+        # V1 decode-ok / serialize-throws emits "read only" and must be accepted.
+        with_v1_read_only = [dict(r, result="read only") if r is v1 else r for r in rows]
+        evidence = runtime.collect_libraries({**self.results, "carriers": with_v1_read_only}, self.wires)
+        self.assertTrue(evidence)
+        # Negative case: "read only" on a V2 fixture never counts as a pass.
+        with_v2_read_only = [dict(r, result="read only") if r is v2 else r for r in rows]
+        v2_evidence = runtime.collect_libraries({**self.results, "carriers": with_v2_read_only}, self.wires)
+        for info in v2_evidence.values():
+            if (info["package"], info["version"]) == ("@solana/web3.js", "1.99.0"):
+                self.assertEqual(info["passed"], 0)
+        # Negative case: format controls (legacy/v0) must still require "ok".
+        with_control_read_only = [dict(r, result="read only") if r is control else r for r in rows]
+        with self.assertRaisesRegex(ValueError, "format control"):
+            runtime.collect_libraries({**self.results, "carriers": with_control_read_only}, self.wires)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_libraries_probe_distinguishes_read_only_from_cannot_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            lib_dir = root / "libraries"
+            nm = lib_dir / "node_modules"
+            nm.mkdir(parents=True)
+            wires = [
+                {"transaction": "tx-legacy", "format": "legacy", "wire": base64.b64encode(b"\x01ok").decode()},
+                {"transaction": "tx-v0", "format": "v0", "wire": base64.b64encode(b"\x80ok").decode()},
+                {"transaction": "tx-v1", "format": "v1", "wire": base64.b64encode(b"\x81v1").decode()},
+                {"transaction": "tx-v2", "format": "v2", "wire": base64.b64encode(b"\x82v2").decode()},
+                {"transaction": "tx-diff", "format": "v2", "wire": base64.b64encode(b"\x99df").decode()},
+            ]
+            (root / "wires.json").write_text(json.dumps(wires))
+            (lib_dir / "probe.mjs").write_text((runtime.COMPAT / "libraries/probe.mjs").read_text())
+            (lib_dir / "package.json").write_text(
+                json.dumps(
+                    {
+                        "name": "probe-test",
+                        "type": "module",
+                        "dependencies": {
+                            "web3js-1.99.0": "npm:@solana/web3.js@1.99.0",
+                            "kit-8.6.0": "npm:@solana/kit@8.6.0",
+                            "micro-sol-signer": "0.8.2",
+                        },
+                    }
+                )
+            )
+            (nm / "web3js-1.99.0").mkdir()
+            (nm / "web3js-1.99.0/package.json").write_text('{"name":"web3js-1.99.0","main":"index.cjs"}')
+            (nm / "web3js-1.99.0/index.cjs").write_text(
+                """
+exports.VersionedTransaction = {
+  deserialize(bytes) {
+    if (bytes[0] === 0x82) throw new Error("Reached end of buffer unexpectedly");
+    return {
+      serialize() {
+        if (bytes[0] === 0x81) throw new Error("Serialization of version 1 transaction messages is not supported");
+        if (bytes[0] === 0x99) return new Uint8Array([0x00, 0x00, 0x00]);
+        return bytes;
+      },
+    };
+  },
+};
+"""
+            )
+            (nm / "kit-8.6.0").mkdir()
+            (nm / "kit-8.6.0/package.json").write_text('{"name":"kit-8.6.0","main":"index.cjs"}')
+            (nm / "kit-8.6.0/index.cjs").write_text(
+                """
+exports.getTransactionDecoder = () => ({ decode: (bytes) => ({ messageBytes: bytes }) });
+exports.getTransactionVersionDecoder = () => ({
+  decode: (msg) => { if (msg[0] === 0x82) throw new Error("Unsupported version"); return 0; },
+});
+exports.getCompiledTransactionMessageDecoder = () => ({ decode: () => ({}) });
+exports.getTransactionEncoder = () => ({
+  encode: (tx) => {
+    if (tx.messageBytes[0] === 0x81) throw new Error("Encode v1 unsupported");
+    if (tx.messageBytes[0] === 0x99) return new Uint8Array([0x00]);
+    return tx.messageBytes;
+  },
+});
+"""
+            )
+            (nm / "micro-sol-signer").mkdir()
+            (nm / "micro-sol-signer/package.json").write_text('{"name":"micro-sol-signer","type":"module","main":"index.mjs"}')
+            (nm / "micro-sol-signer/index.mjs").write_text(
+                """
+export const TransactionRaw = {
+  decode(bytes) {
+    if (bytes[0] === 0x82) throw new Error("Cannot decode v2");
+    return bytes;
+  },
+  encode(tx) {
+    if (tx[0] === 0x81) throw new Error("Cannot encode v1");
+    if (tx[0] === 0x99) return new Uint8Array([0x00]);
+    return tx;
+  },
+};
+"""
+            )
+            done = subprocess.run(
+                ["node", str(lib_dir / "probe.mjs")],
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=30,
+            )
+            rows = [json.loads(line) for line in done.stdout.splitlines()]
+            by_key = {(r["sdk"], r["transaction"]): r for r in rows}
+            for sdk in ("@solana/web3.js", "@solana/kit", "micro-sol-signer"):
+                self.assertEqual(by_key[(sdk, "tx-legacy")]["result"], "ok", sdk)
+                self.assertEqual(by_key[(sdk, "tx-v0")]["result"], "ok", sdk)
+                self.assertEqual(by_key[(sdk, "tx-v1")]["result"], "read only", sdk)
+                self.assertTrue(by_key[(sdk, "tx-v1")]["error"], sdk)
+                self.assertEqual(by_key[(sdk, "tx-v2")]["result"], "cannot read", sdk)
+                self.assertEqual(by_key[(sdk, "tx-diff")]["result"], "different bytes", sdk)
+                self.assertEqual(by_key[(sdk, "tx-diff")]["error"], "", sdk)
 
     def test_size_results_stay_out_of_the_score_and_must_be_complete(self):
         proof = runtime.measurements()["solana-foundation/explorer"]

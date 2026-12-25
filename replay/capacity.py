@@ -11,9 +11,8 @@ stay as measured, since SIMD-0759 charges every scheme the same signature cost.
 Transactions keep their new size even where it exceeds a transaction size limit.
 The summary also reports how many do, and the result without them.
 """
-import argparse, csv, gzip, io, json, random, subprocess, sys, time
+import argparse, gzip, json, random, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -52,7 +51,7 @@ LEADERS = [
     # anza-xyz/agave pull request 17390 at 860d890b, not merged: 512 FEC sets less 4 reserved, before padding.
     {"id": "agave-proposed", "label": "Proposed for Agave", "bytes": (SHRED_CAP // 32 - 4) * 32 * 963},
 ]
-OPTS = {"encoding": "base64", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": False, "commitment": "finalized"}
+OPTS = replay.OPTS
 
 
 def collect():
@@ -93,15 +92,12 @@ def collect():
 
 def save(rows):
     ids = {}  # payers only need to be told apart
-    buffer = io.StringIO()
-    w = csv.writer(buffer, lineterminator="\n"); w.writerow(FIELDS)
-    w.writerows([*r[:5], ids.setdefault(r[5], len(ids)), r[6]] for r in rows)
-    DATA.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+    replay.write_rows(DATA, FIELDS, ([*r[:5], ids.setdefault(r[5], len(ids)), r[6]] for r in rows))
 
 
 class Sample:
     def __init__(self, table, window):
-        slot, _, self.raw, self.signers, self.message, self.payer, self.cost = table.T
+        slot, self.index, self.raw, self.signers, self.message, self.payer, self.cost = table.T
         self.slots, self.block = np.unique(slot, return_inverse=True)
         self.count, self.window = len(self.slots), list(window)
         self.block_cost = self.total(self.cost)
@@ -126,6 +122,14 @@ def load():
 def kept(need, cap): return np.minimum(1, cap / need)
 
 
+def day_range(share, day, rng=None):
+    """95% range of mean share across resampled whole days. Full blocks cluster in time, so whole days are resampled."""
+    rng = np.random.default_rng(DRAW_SEED) if rng is None else rng
+    groups = [share[day == d] for d in np.unique(day)]
+    draws = [np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))]).mean() for _ in range(3000)]
+    return [round(100 * float(v), 1) for v in np.percentile(draws, [2.5, 97.5])]
+
+
 def summarize(s):
     pct = lambda v: round(100 * float(v), 1)
     mib = lambda v: round(float(v) / 2**20, 1)
@@ -136,7 +140,6 @@ def summarize(s):
     in_full = np.isin(s.block, s.full)
     today = s.density(s.raw)[s.full]
     out["today_mib"] = {str(m): mib(np.median(today * m * 1e6)) for m in LIMITS}
-    days = np.unique(s.day[s.full])
     for scheme, size in SIGNER_BYTES.items():
         every = s.density(s.sizes(scheme))
         own = every[s.full]
@@ -153,11 +156,7 @@ def summarize(s):
         fits = sizes <= 8192
         trimmed = (s.total((sizes + ENTRY_OVERHEAD) * fits) / s.total(s.cost * fits))[s.full]
         entry["kept_at_100m_within_8192"] = pct(kept(trimmed * 100e6, LEADERS[0]["bytes"]).mean())
-        # Full blocks cluster in time, so whole days are resampled. Few days make the range indicative.
-        share = kept(own * 100e6, LEADERS[0]["bytes"])
-        groups = [share[s.day[s.full] == d] for d in days]
-        draws = [np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))]).mean() for _ in range(3000)]
-        entry["kept_at_100m_range"] = [pct(v) for v in np.percentile(draws, [2.5, 97.5])]
+        entry["kept_at_100m_range"] = day_range(kept(own * 100e6, LEADERS[0]["bytes"]), s.day[s.full], rng)
         half = []
         for _ in range(20):
             adopted = (rng.random(s.payer.max() + 1) < 0.5)[s.payer]
@@ -194,14 +193,12 @@ def main():
     if a.collect: save(collect())
     old = json.loads(RESULT.read_text()) if RESULT.exists() else {}
     sample = load()
-    result = {"collected_at": old.get("collected_at"), **summarize(sample), "shred_cap": SHRED_CAP, "shreds": old.get("shreds")}
-    if a.collect or not result["collected_at"]: result["collected_at"] = datetime.now(timezone.utc).date().isoformat()
-    if a.shreds: result["shreds"] = shreds(sample, a.shreds)
-    if a.check:
-        if result != old: raise SystemExit("the saved summary does not match the rows")
-        print(f"verified {len(sample.raw):,} transactions in {sample.count:,} blocks" + ("" if a.shreds else ". Shred counts need --shreds")); return
-    RESULT.write_text(json.dumps(result, indent=1) + "\n")
-    print(f"saved {len(sample.raw):,} transactions in {sample.count:,} blocks, {len(sample.full)} nearly full")
+    payload = {**summarize(sample), "shred_cap": SHRED_CAP, "shreds": shreds(sample, a.shreds) if a.shreds else old.get("shreds")}
+    replay.finish(
+        RESULT, payload, check=a.check, collected=a.collect,
+        verified=f"verified {len(sample.raw):,} transactions in {sample.count:,} blocks" + ("" if a.shreds else ". Shred counts need --shreds"),
+        saved=f"saved {len(sample.raw):,} transactions in {sample.count:,} blocks, {len(sample.full)} nearly full",
+    )
 
 
 if __name__ == "__main__": main()

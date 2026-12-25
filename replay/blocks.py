@@ -51,6 +51,29 @@ PROGRAMS = {
 }
 IDS = {b58decode(a): name for name, addrs in PROGRAMS.items() for a in addrs}
 FIELDS = ["block", "version", "bytes", "signers", "one_off_signers", "accounts", "instructions", "message_bytes", "succeeded", "payer", "programs", "index", "signature", "unfunded_signers", "invoked"]
+OPTS = {"encoding": "base64", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": False, "commitment": "finalized"}
+
+
+def write_rows(path, fields, rows):
+    buffer = io.StringIO()
+    w = csv.writer(buffer, lineterminator="\n")
+    w.writerow(fields)
+    w.writerows(rows)
+    path.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+
+
+def finish(path, payload, *, check, collected, verified, saved=None):
+    old = json.loads(path.read_text()) if path.exists() else {}
+    result = {"collected_at": old.get("collected_at"), **payload}
+    if collected or not result["collected_at"]:
+        result["collected_at"] = datetime.now(timezone.utc).date().isoformat()
+    if check:
+        if result != old:
+            raise SystemExit("the saved summary does not match the rows")
+        print(verified)
+        return
+    path.write_text(json.dumps(result, indent=1) + "\n")
+    print(saved or verified)
 
 
 def rpc(method, params):
@@ -169,13 +192,11 @@ def collect(blocks, days, previous=None):
     if previous:
         start, tip = previous["window"]
         draws = [(i, b["slot"], b["slot"] + 1) for i, b in enumerate(previous["blocks"])]
-    opts = {"encoding": "base64", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": False, "commitment": "finalized"}
-
     def one(job):
         index, slot, end = job
         began = time.monotonic()
         while slot < end:  # a skipped slot moves to the next produced block
-            body = rpc("getBlock", [slot, opts])
+            body = rpc("getBlock", [slot, OPTS])
             if body.get("result"):
                 b, rows, votes = body["result"], [], 0
                 for position, tx in enumerate(b["transactions"]):
@@ -332,9 +353,8 @@ def main():
         print(f"verified {len(rows):,} rows"); return
     previous = json.loads(result.read_text()) if a.same_blocks else None
     sample, rows = collect(len(previous["blocks"]) if previous else a.blocks, previous["days"] if previous else a.days, previous)
-    buffer = io.StringIO(); w = csv.writer(buffer, lineterminator="\n"); w.writerow(FIELDS); w.writerows(rows)
     out = report(sample, [[str(v) for v in r] for r in rows])
-    data.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+    write_rows(data, FIELDS, rows)
     result.write_text(json.dumps(out, indent=1) + "\n")
     print(f"saved {len(rows):,} transactions from {len(sample['blocks'])} blocks")
 

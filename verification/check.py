@@ -248,10 +248,8 @@ def main():
     sys.path.insert(0, str(ROOT))
     import audit
 
-    for index, inventory in (
-        ("scoreboard", audit.REPOS),
-        ("constellation", audit.REPOS),
-    ):
+    inventory = {item[1].lower() for item in audit.REPOS}
+    for index in ("scoreboard", "constellation"):
         data = json.loads((ROOT / "data" / f"{index}.json").read_text())
         if index == "scoreboard" and not {
             "check_stats",
@@ -259,9 +257,7 @@ def main():
             "runtime_counts",
         }.issubset(data):
             raise ValueError(f"Missing publication totals in {index}")
-        if {r["repo"].lower() for r in data["repos"]} != {
-            item[1].lower() for item in inventory
-        }:
+        if {r["repo"].lower() for r in data["repos"]} != inventory:
             raise ValueError(f"Repository inventory mismatch in {index}")
         verify_snapshot(index, data)
 

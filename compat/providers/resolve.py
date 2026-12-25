@@ -4,7 +4,7 @@
 Each package gets its own dependency resolution, as in a real app, and nothing is downloaded or run.
 Ranges move with new releases, so providers.json has a date. Rerun this to refresh it.
 """
-import json, re, subprocess, tempfile
+import json, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path

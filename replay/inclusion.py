@@ -9,7 +9,7 @@ writable account. A transaction that hits a block or account limit waits for the
 its own 56 bytes of entry overhead, where Agave shares that within a batch. The model leaves out threads, lock
 conflicts, bundles, tips and later blocks.
 """
-import argparse, base64, csv, gzip, heapq, io, json, sys, time
+import argparse, base64, csv, gzip, heapq, json, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -45,12 +45,11 @@ def save(found):
     rows = [(int(s.slot[i]), int(s.index[i]), int(s.requested_cost[i])) for i in np.flatnonzero(s.full)]
     for slot, index, cost in rows:
         for a in found[slot, index][1]: total[a] = total.get(a, 0) + cost
-    buffer = io.StringIO()
-    w = csv.writer(buffer, lineterminator="\n"); w.writerow(FIELDS)
+    out = []
     for slot, index, _ in rows:
         payer, accounts = found[slot, index]
-        w.writerow([slot, index, payers.setdefault(payer, len(payers)), " ".join(str(ids.setdefault(a, len(ids))) for a in accounts if total[a] > ACCOUNT_COST)])
-    DATA.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
+        out.append([slot, index, payers.setdefault(payer, len(payers)), " ".join(str(ids.setdefault(a, len(ids))) for a in accounts if total[a] > ACCOUNT_COST)])
+    replay.write_rows(DATA, FIELDS, out)
 
 
 def collect():

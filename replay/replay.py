@@ -520,6 +520,38 @@ def fetch_transaction(sig: str, try_archive_fallback: bool = False) -> Optional[
     return res
 
 
+def build_row(proto: Dict[str, Any], addr: str, sig: str, tx_res: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not tx_res or not tx_res.get("transaction"):
+        return None
+    raw = base64.b64decode(tx_res["transaction"][0])
+    dec = decode_wire_transaction(raw, rpc_version=tx_res.get("version"))
+    meta = tx_res.get("meta") or {}
+    m = compute_txv2_metrics(dec)
+    return {
+        "protocol_key": proto["key"],
+        "protocol": proto["name"],
+        "program_address": addr,
+        "signature": sig,
+        "slot": tx_res.get("slot"),
+        "block_time": tx_res.get("blockTime"),
+        "tx_version": str(dec["version"]),
+        "original_wire_bytes": dec["original_wire_bytes"],
+        "num_signers": dec["num_required_signatures"],
+        "num_static_keys": dec["num_static_keys"],
+        "alt_count": dec["alt_count"],
+        "alt_writable_count": dec["alt_writable_count"],
+        "alt_readonly_count": dec["alt_readonly_count"],
+        "alt_resolved_accounts": dec["alt_resolved_accounts"],
+        "alt_section_bytes": dec["alt_section_bytes"],
+        "num_instructions": dec["num_instructions"],
+        "total_ix_data_bytes": dec["total_ix_data_bytes"],
+        "compute_units_consumed": meta.get("computeUnitsConsumed"),
+        "fee_lamports": meta.get("fee"),
+        "succeeded": meta.get("err") is None,
+        **m,
+    }
+
+
 def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str, Any]]:
     target = proto["target"]
     addresses = proto["addresses"]
@@ -577,44 +609,15 @@ def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str
                     tx_res = fut.result()
                 except Exception:
                     continue
-                if not tx_res or not tx_res.get("transaction"):
-                    continue
-                b64_str = tx_res["transaction"][0]
-                raw = base64.b64decode(b64_str)
                 try:
-                    dec = decode_wire_transaction(raw, rpc_version=tx_res.get("version"))
+                    row = build_row(proto, addr, sig, tx_res)
                 except Exception as e:
                     print(f"  [warn] decode failed for {sig[:12]} (ver={tx_res.get('version')}): {e}", flush=True)
                     continue
-
-                meta = tx_res.get("meta") or {}
-                m = compute_txv2_metrics(dec)
+                if row is None:
+                    continue
                 seen_sigs.add(sig)
-                collected.append(
-                    {
-                        "protocol_key": proto["key"],
-                        "protocol": proto["name"],
-                        "program_address": addr,
-                        "signature": sig,
-                        "slot": tx_res.get("slot"),
-                        "block_time": tx_res.get("blockTime"),
-                        "tx_version": str(dec["version"]),
-                        "original_wire_bytes": dec["original_wire_bytes"],
-                        "num_signers": dec["num_required_signatures"],
-                        "num_static_keys": dec["num_static_keys"],
-                        "alt_count": dec["alt_count"],
-                        "alt_writable_count": dec["alt_writable_count"],
-                        "alt_readonly_count": dec["alt_readonly_count"],
-                        "alt_resolved_accounts": dec["alt_resolved_accounts"],
-                        "alt_section_bytes": dec["alt_section_bytes"],
-                        "num_instructions": dec["num_instructions"],
-                        "total_ix_data_bytes": dec["total_ix_data_bytes"],
-                        "compute_units_consumed": meta.get("computeUnitsConsumed"),
-                        "fee_lamports": meta.get("fee"),
-                        "succeeded": meta.get("err") is None,
-                        **m,
-                    }
-                )
+                collected.append(row)
         if len(collected) % 50 < batch_size:
             print(f"  [{proto['name']}] {len(collected)}/{target}", flush=True)
         time.sleep(0.05)
@@ -636,47 +639,22 @@ def collect_protocol_txs(proto: Dict[str, Any], seen_sigs: set) -> List[Dict[str
             local_seen.add(s)
         candidate_sigs.extend(new_sigs)
         with ThreadPoolExecutor(max_workers=3 if need_archive_fallback else 4) as pool:
-            futs = {pool.submit(fetch_transaction, s): (s, addr) for s, addr in new_sigs[: (target - len(collected) + 10)]}
+            futs = {
+                pool.submit(fetch_transaction, s, need_archive_fallback): (s, addr)
+                for s, addr in new_sigs[: (target - len(collected) + 10)]
+            }
             for fut in as_completed(futs):
                 sig, addr = futs[fut]
                 if len(collected) >= target:
                     continue
                 try:
-                    tx_res = fut.result()
-                    if not tx_res or not tx_res.get("transaction"):
-                        continue
-                    raw = base64.b64decode(tx_res["transaction"][0])
-                    dec = decode_wire_transaction(raw, rpc_version=tx_res.get("version"))
-                    meta = tx_res.get("meta") or {}
-                    m = compute_txv2_metrics(dec)
-                    seen_sigs.add(sig)
-                    collected.append(
-                        {
-                            "protocol_key": proto["key"],
-                            "protocol": proto["name"],
-                            "program_address": addr,
-                            "signature": sig,
-                            "slot": tx_res.get("slot"),
-                            "block_time": tx_res.get("blockTime"),
-                            "tx_version": str(dec["version"]),
-                            "original_wire_bytes": dec["original_wire_bytes"],
-                            "num_signers": dec["num_required_signatures"],
-                            "num_static_keys": dec["num_static_keys"],
-                            "alt_count": dec["alt_count"],
-                            "alt_writable_count": dec["alt_writable_count"],
-                            "alt_readonly_count": dec["alt_readonly_count"],
-                            "alt_resolved_accounts": dec["alt_resolved_accounts"],
-                            "alt_section_bytes": dec["alt_section_bytes"],
-                            "num_instructions": dec["num_instructions"],
-                            "total_ix_data_bytes": dec["total_ix_data_bytes"],
-                            "compute_units_consumed": meta.get("computeUnitsConsumed"),
-                            "fee_lamports": meta.get("fee"),
-                            "succeeded": meta.get("err") is None,
-                            **m,
-                        }
-                    )
+                    row = build_row(proto, addr, sig, fut.result())
                 except Exception:
                     continue
+                if row is None:
+                    continue
+                seen_sigs.add(sig)
+                collected.append(row)
 
     print(f"[{proto['name']}] Done: {len(collected)}/{target} real mainnet txs.", flush=True)
     return collected[:target]
