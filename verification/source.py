@@ -117,7 +117,7 @@ def verify_sources(binary, root, index, row):
                 code = constellation.mask_source(text, rust=rust)
             if rust:
                 code = audit.mask_rust_test_blocks(code)
-            go = rel.endswith(".go")
+            go = rel.lower().endswith(".go")
             if con and go:
                 code = audit.go_calls(code)
             if not con:

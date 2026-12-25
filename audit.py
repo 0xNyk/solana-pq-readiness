@@ -1389,7 +1389,7 @@ def go_calls(code):
 
 def prepare_code(repo, rel, code):
     """The last step before matching. The Lean scan reads the same result."""
-    if rel.endswith(".go"):
+    if rel.lower().endswith(".go"):
         code = go_calls(code)
     return plain_budget_calls(mask_other_ml_dsa(repo, rel, code))
 
@@ -1912,7 +1912,7 @@ def imports_from_elsewhere(name, rel, text, code, here):
         roots |= {root for root, original in imports.values() if original == name}
         return bool(roots - here - {"crate", "super", "self", "use"})
     receivers = set(re.findall(rf"\b(\w+)\.{name}\b", code))
-    if rel.endswith(".go"):
+    if rel.lower().endswith(".go"):
         # `c.MaxTxSize` is a field unless the file imports a package called c. A version suffix is not a package name.
         for alias, path in re.findall(r'(?m)^[ \t]*(?:import[ \t]+)?(?:(\w+)[ \t]+)?"([^"\n]+)"', text):
             package = re.sub(r"/v\d+$", "", path).rpartition("/")[2].replace("-", "_")
@@ -2017,7 +2017,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
 
     def reaches(known, sources, rel):
         """Whether a name that these files give the limit is the one this file uses."""
-        if rel.endswith(".go"):
+        if rel.lower().endswith(".go"):
             return os.path.dirname(rel) in folders_of(sources) or known[0].isupper() and f".{known}" in code_of(rel)
         return bool(re.search(rf"\b{known}\b", imported_text(rel, texts[rel], code_of(rel)))) and any(known in exports_of(source) for source in sources)
 
