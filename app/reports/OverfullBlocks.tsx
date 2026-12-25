@@ -17,6 +17,21 @@ const timing = [
   const [before, after] = data.variants[v]["10"].new_rule;
   return before - after;
 });
+const interactiveResults = Object.fromEntries(
+  Object.entries(data.results).map(([demand, byShare]) => [
+    demand,
+    Object.fromEntries(
+      Object.entries(byShare).map(([share, cell]) => [
+        share,
+        {
+          new_rule: cell.new_rule,
+          less_compute: cell.less_compute,
+          less_compute_today: cell.less_compute_today,
+        },
+      ]),
+    ),
+  ]),
+);
 
 export default function OverfullBlocks() {
   return (
@@ -37,7 +52,7 @@ export default function OverfullBlocks() {
       <OverfullInteractive
         demands={data.demands}
         shares={data.shares}
-        results={data.results}
+        results={interactiveResults}
       />
       <p className="replay-footnote">
         <strong>Modeled:</strong> we mix real transactions from the{" "}

@@ -49,22 +49,31 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-const summaryKeys = [
-  "totalPrograms",
-  "immutableCount",
-  "immutablePct",
-  "mutableCount",
-  "mutablePct",
-  "otterSecVerified",
-  "otterSecPct",
-  "sbpfV3Count",
-  "sbpfV3Pct",
-  "cleanRiskCount",
-  "totalElfMiB",
-  "totalRentSol",
-] as const;
+const summaryShape = {
+  totalPrograms: true,
+  immutableCount: true,
+  immutablePct: true,
+  mutableCount: true,
+  mutablePct: true,
+  otterSecVerified: true,
+  otterSecPct: true,
+  sbpfV3Count: true,
+  sbpfV3Pct: true,
+  cleanRiskCount: true,
+  totalElfMiB: true,
+  totalRentSol: true,
+} satisfies Record<keyof Omit<RatumSummary, "pqcCounts">, true>;
 
-const pqcKeys = ["p0", "p1", "p2", "p3", "p5"] as const;
+const pqcShape = {
+  p0: true,
+  p1: true,
+  p2: true,
+  p3: true,
+  p5: true,
+} satisfies Record<keyof RatumSummary["pqcCounts"], true>;
+
+const summaryKeys = Object.keys(summaryShape) as (keyof typeof summaryShape)[];
+const pqcKeys = Object.keys(pqcShape) as (keyof typeof pqcShape)[];
 
 function parseRatumPayload(raw: unknown): RatumFeedData | null {
   if (!raw || typeof raw !== "object") return null;
