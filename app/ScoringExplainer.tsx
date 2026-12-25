@@ -154,6 +154,7 @@ export default function ScoringExplainer() {
         </a>
         <a href="/transactions/#sdk-tests">SDK runtime tests</a>
         <a href="/transactions/#wire-boundaries">12 KiB wire probes</a>
+        <a href="/ecosystem/#upstream-blockers">Upstream blockers</a>
         <a href="/developers/#local-check">Check a local branch</a>
       </div>
     </section>

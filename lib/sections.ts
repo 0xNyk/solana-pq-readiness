@@ -33,8 +33,9 @@ export const reportPages = {
     name: "Ecosystem",
     title: "Post-quantum work across Solana",
     description:
-      "Validator client coverage, wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
+      "Upstream SDK blockers, validator client coverage, wallet and custody progress, mainnet program exposure, other networks and open-source tools for Solana’s post-quantum migration.",
     sections: {
+      "upstream-blockers": "Upstream blockers",
       "validator-clients": "Validator clients",
       "wallet-custody-matrix": "Wallets and custody",
       "cross-chain-pq": "Other networks",
