@@ -9,9 +9,6 @@ private def hasPqName (name : String) : Bool :=
   let lower := name.toLower
   lower.contains "mldsa" || lower.contains "ml-dsa" || lower.contains "fips204"
 
-private def startsV1 (version : String) : Bool :=
-  version.startsWith "1."
-
 private def hasMajor (digits : List Char) (version : String) : Bool :=
   let chars := version.toList
   let rec go : List Char → Bool
@@ -47,7 +44,7 @@ private def packageFlags (raw : String) : Except String (Bool × Bool × Bool) :
     | some (.str value) => value
     | _ => ""
   let base := (
-    ownName == "@solana/web3.js" && startsV1 ownVersion,
+    ownName == "@solana/web3.js" && ownVersion.startsWith "1.",
     ownName == "@solana/kit",
     false
   )
@@ -71,9 +68,7 @@ private def cargoFlags (raw : String) : Bool × Bool × Bool :=
 
 /-- Independently derive the three manifest flags used by `audit.py`.
 
-Malformed JSON is an error. This deliberately differs from the old scanner's
-silent exception path, which could accidentally turn a malformed dependency
-manifest into a clean result. Cargo TOML is scanned as text because the source
+Malformed JSON is an error. Cargo TOML is scanned as text because the source
 scanner accepts dependency declarations in every Cargo table. -/
 def dependencyFlags (name raw : String) : Except String (Bool × Bool × Bool) :=
   if name == "package.json" then packageFlags raw
