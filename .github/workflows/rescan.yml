@@ -42,7 +42,7 @@ jobs:
       - name: Check the new snapshot
         run: |
           python3 verification/check.py
-          python3 -m unittest discover -s tests
+          python3 scripts/run_tests.py
       - name: Collect changed files
         id: result
         run: |
