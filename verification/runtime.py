@@ -363,7 +363,7 @@ def verify_pins(repo, root):
 
 
 def attach_boundaries(evidence, profile):
-    """Match offline size tests to exact builds. Never feed these into runtime_points."""
+    """Match offline size tests to exact builds. 12 KiB probes only count when V2 runtime tests pass."""
     from compat.run import check_boundaries
 
     tests = profile["tests"]
@@ -450,15 +450,53 @@ def runtime_fields(repo, head=None):
     return fields
 
 
+# Projects whose code outside the tested parser enforces a limit below 12,288 B at the recorded commit.
+KIB12_CAPS = {
+    "apfitzge/agave": {
+        "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "reason": "The validator refuses V2 transactions above 8,192 bytes in runtime-transaction/src/transaction_limits.rs.",
+    },
+}
+
+
+def kib12_capped(repo, head=None):
+    cap = next((c for r, c in KIB12_CAPS.items() if r.lower() == repo.lower()), None)
+    return bool(cap and (head is None or head == cap["commit"]))
+
+
+def kib12_passed(repo, evidence, head=None):
+    if not evidence or kib12_capped(repo, head):
+        return False
+    probe = evidence.get("size_probes", {}).get("exact_at_limit", {}).get("12288")
+    return bool(
+        probe and probe.get("tested", 0) > 0 and probe.get("passed") == probe.get("tested")
+    )
+
+
+def pq_runtime_passed(repo, evidence, head=None):
+    """Whether a stable build passed verified end-to-end PQ signing/verification tests."""
+    pq = (evidence or {}).get("pq_runtime")
+    return bool(pq and pq.get("tested", 0) > 0 and pq.get("passed") == pq.get("tested"))
+
+
 def score_fields(repo, checks, head=None):
     subtotal = sum(c["points"] for c in checks.values())
     fields = runtime_fields(repo, head)
     status = fields["runtime_status"]
-    source_points = subtotal * 7 // 10
-    runtime_points = 30 if status == "PASSED" else 0
-    # A project whose reader or library reads no V2 transaction cannot score above 40.
+    evidence = fields.get("runtime_evidence")
+    source_points = subtotal // 2
+    runtime_points = 20 if status == "PASSED" else 0
+    kib12_points = 10 if status == "PASSED" and kib12_passed(repo, evidence, head) else 0
+    pq_runtime_points = (
+        20 if status == "PASSED" and pq_runtime_passed(repo, evidence, head) else 0
+    )
+    # A project whose reader or library reads no V2 transaction cannot score above 30.
     unread = status == "FAILED" or fields.get("library_test", {}).get("passed") == 0
-    score = min(40, source_points) if unread else source_points + runtime_points
+    score = (
+        min(30, source_points)
+        if unread
+        else source_points + runtime_points + kib12_points + pq_runtime_points
+    )
     # With no reader there is nothing to test, so these rows stay out of the grades and the average.
     source_only = "no_reader" in fields
     grade = (
@@ -477,7 +515,9 @@ def score_fields(repo, checks, head=None):
         "source_score": subtotal,
         "source_points": source_points,
         "runtime_points": runtime_points,
+        "kib12_points": kib12_points,
+        "pq_runtime_points": pq_runtime_points,
         "score": score,
-        "max_score": 70 if source_only else 100,
+        "max_score": 100,
         "grade": grade,
     }

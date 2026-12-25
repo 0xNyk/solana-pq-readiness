@@ -1,4 +1,4 @@
-import { checks, type Repository } from "./audit";
+import { caps, checks, type Repository } from "./audit";
 import { reportPath, source, officialOrigin } from "./site";
 
 export type Step = { key: string; gain: number; title: string; detail: string };
@@ -25,9 +25,9 @@ export const readOnly = [
 
 function v2Steps(repo: Repository): Step[] {
   const source = repo.source_points ?? 0;
-  // A row that reads no V2 stays at 40 or below. Reading one lifts that limit, a full pass adds 30.
+  // A row that reads no V2 stays at 30 or below. Reading one lifts that limit, a full pass adds 20.
   const lift = source - repo.score;
-  const pass = { key: "v2", gain: 30 };
+  const pass = { key: "v2", gain: 20 };
   const test = repo.runtime_evidence;
   if (test) {
     const read =
@@ -37,7 +37,7 @@ function v2Steps(repo: Repository): Step[] {
       return [
         {
           key: "v2",
-          gain: lift + 30,
+          gain: lift + 20,
           title: "Read V2 transactions in a stable release",
           detail: read,
         },
@@ -85,6 +85,44 @@ function v2Steps(repo: Repository): Step[] {
   ];
 }
 
+function kib12Step(repo: Repository): Step {
+  const cap = caps[repo.repo];
+  if (cap?.commit === repo.head_sha) {
+    return {
+      key: "kib12",
+      gain: 10,
+      title: "Raise the 8 KiB transaction cap to 12 KiB",
+      detail: `${cap.why} Raise the limit to 12,288 bytes (SIMD-0791) and pass the 12 KiB wire probes.`,
+    };
+  }
+  if (repo.no_reader) {
+    return {
+      key: "kib12",
+      gain: 10,
+      title: "Verify 12 KiB transaction support",
+      detail:
+        "No shipped transaction reader was found in this repository. Passing the 12,288-byte SIMD-0791 wire probes without an 8 KiB cap earns 10 points once runtime decoding is tested.",
+    };
+  }
+  return {
+    key: "kib12",
+    gain: 10,
+    title: "Pass 12 KiB wire size probes",
+    detail:
+      "Pass the signed 12,288-byte V2 wire probes (SIMD-0791) in a stable release without an 8 KiB cap.",
+  };
+}
+
+function pqRuntimeStep(): Step {
+  return {
+    key: "pq-runtime",
+    gain: 20,
+    title: "Pass verified post-quantum signing and verification tests",
+    detail:
+      "The final 20 points to reach 100/100 full quantum readiness require verified end-to-end ML-DSA-44 signing and verification runtime tests in a stable release.",
+  };
+}
+
 /** The scanner cannot tell which version a named limit belongs to. A person can record that. */
 function reviewNote(key: string, status: string, fix: string) {
   if (key !== "wire_limit" || /^(Check the v2|Raise)/.test(fix)) return "";
@@ -96,19 +134,34 @@ function reviewNote(key: string, status: string, fix: string) {
 /** What is left to earn, in the order that moves the score. The gains add up to the maximum. */
 export function pathToMax(repo: Repository) {
   const max = repo.max_score ?? 100;
-  const steps: Step[] =
-    repo.runtime_status === "PASSED" || repo.no_reader ? [] : v2Steps(repo);
   const open = checks
     .map(({ key, label }) => ({ key, label, check: repo.checks[key] }))
     .filter(({ check }) => check.status !== "PASS")
     .map(({ key, label, check }) => ({
       key,
-      gain: 14 - (check.points * 7) / 10,
+      gain: 10 - check.points / 2,
       title: label,
       detail: check.fix + reviewNote(key, check.status, check.fix),
     }))
     .sort((a, b) => b.gain - a.gain);
-  steps.push(...open);
+  const steps: Step[] = [];
+  if (repo.no_reader) {
+    steps.push(...open);
+    steps.push({
+      key: "v2",
+      gain: 20,
+      title: "Verify V2 8 KiB transaction handling",
+      detail:
+        "No shipped transaction reader was found in this repository. Earning the 20 V2 runtime points requires decoding or executing real Edgenet V2 fixtures in a stable release.",
+    });
+    steps.push(kib12Step(repo));
+    steps.push(pqRuntimeStep());
+  } else {
+    if (repo.runtime_status !== "PASSED") steps.push(...v2Steps(repo));
+    steps.push(...open);
+    if ((repo.kib12_points ?? 0) < 10) steps.push(kib12Step(repo));
+    if ((repo.pq_runtime_points ?? 0) < 20) steps.push(pqRuntimeStep());
+  }
   return {
     max,
     steps,
@@ -117,9 +170,9 @@ export function pathToMax(repo: Repository) {
   };
 }
 
-/** A step without points of its own still lifts the limit of 40. */
+/** A step without points of its own still lifts the limit of 30. */
 export const worth = (step: Step) =>
-  step.gain ? `+${step.gain}` : "needed to go above 40";
+  step.gain ? `+${step.gain}` : "needed to go above 30";
 
 /** A prompt for the project's own coding agent. It repeats the limits from the AGENTS.md block. */
 export function agentPrompt(repo: Repository) {

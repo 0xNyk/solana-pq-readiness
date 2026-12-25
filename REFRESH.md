@@ -2,6 +2,21 @@
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
 
+## Strict 50/20/10/20 PQ scoring ("100 = fully quantum ready") on December 25
+
+We tightened the post-quantum scoring rubric so that 100/100 means full quantum readiness rather than passing static heuristics plus an 8 KiB parser test. Every repository is now scored out of 100 (`max_score = 100`), including repositories with no transaction reader. Constellation scoring is unchanged.
+
+- **Source checks (50 points max):** Raw checks remain 20/10/0 (0-100 subtotal), scaled by `source_score // 2` (10/5/0 per check). `crypto_assumptions` now awards full credit only when post-quantum signature support is present without hardcoded 64-byte signature sizes. Repositories with no classical Ed25519 coupling and no PQ support drop from PASS to PARTIAL (157 repositories), and repositories with PQ primitives plus hardcoded 64-byte sizes (`solana-foundation/explorer` and `solana-foundation/solana-keychain`) also move to PARTIAL. Only three repositories pass `crypto_assumptions` (`apfitzge/agave`, `solana-program/pq-key-registry` and `blueshift-gg/solana-falcon512`).
+- **Runtime & quantum readiness (50 points max):** +20 for passing all valid 8 KiB Edgenet V2 fixtures (`runtime_points`), +10 for passing 12 KiB wire probes without an 8 KiB cap (`kib12_points`, requires V2 pass), and +20 for verified end-to-end post-quantum signing/verification runtime tests (`pq_runtime_points`, requires V2 pass; currently 0 across all 246 repositories).
+- **Failed V2 / unread library ceiling:** Capped at 30 (down from 40).
+- **No-reader repositories:** Scored out of 100 (50 source max), still graded `SOURCE` and left out of the average; "Source strong" requires at least 40 source points (80% of 50) and no failed check.
+
+We re-scored all 246 published commits offline with no upstream code changes, verified by Lean:
+
+- **Average score:** 38.3 → 28.3 / 100 across the 111 repositories with a reader or library test.
+- **Grades:** BROAD 2 → 0, MODERATE 0 → 2, LIMITED 101 → 93, MINIMAL 8 → 16, SOURCE 135 → 135.
+- **Key repositories:** [Solana Explorer](https://github.com/solana-foundation/explorer) 93 → 70 (40 source + 20 V2 + 10 12 KiB + 0 PQ runtime), [Agave Edgenet](https://github.com/apfitzge/agave) 93 → 65 (45 source + 20 V2 + 0 12 KiB cap + 0 PQ runtime), [PQ Key Registry](https://github.com/solana-program/pq-key-registry) and [Solana Falcon-512](https://github.com/blueshift-gg/solana-falcon512) 70/70 → 50/100 (`SOURCE`), [Solana Keychain](https://github.com/solana-foundation/solana-keychain) 70/70 → 45/100 (`SOURCE`), and failed-V2 / unread-library repositories (such as [Anza Kit](https://github.com/anza-xyz/kit), [Agave](https://github.com/anza-xyz/agave), [Kora](https://github.com/solana-foundation/kora) and [LiteSVM](https://github.com/LiteSVM/litesvm)) 40 → 30.
+
 ## Fee and SDK rules that missed code on December 25
 
 We repeated the check of undeserved passes for the last two rules.

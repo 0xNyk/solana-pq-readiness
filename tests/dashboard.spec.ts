@@ -117,7 +117,7 @@ test.describe("readiness dashboard", () => {
         .map((r) => r.score),
     );
     await expect(page.locator("#rows .score").first()).toContainText(
-      new RegExp(best + "/(100|70)"),
+      new RegExp(best + "/100"),
     );
   });
 
@@ -719,12 +719,14 @@ test("failed released V2 decoder caps the score and exposes both measurements", 
   await page.locator("#search-input").fill("solana-foundation/kora");
   const row = page.locator("#rows button.row").first();
   await expect(row).toContainText("V2 read failed");
-  await expect(row).toContainText("40/100");
+  await expect(row).toContainText("30/100");
   await row.click();
   const result = page
     .locator(".runtime-summary")
     .filter({ hasText: "kora-lib" });
-  await expect(result).toContainText("Source 70/70 · Runtime 0/30");
+  await expect(result).toContainText(
+    "Source 45/50 · V2 8 KiB 0/20 · 12 KiB 0/10 · PQ runtime 0/20",
+  );
   await expect(result.getByRole("link")).toHaveAttribute(
     "href",
     "/transactions/#project-tests",
@@ -757,7 +759,7 @@ for (const [state, label] of [
     const row = page.locator("#rows button.row").first();
     await row.click();
     await expect(page.locator("#rows .runtime-summary")).toContainText(
-      "Runtime 0/30",
+      "V2 8 KiB 0/20",
     );
     const saved = page.waitForEvent("download");
     await page.locator("#export").click();

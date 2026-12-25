@@ -74,29 +74,39 @@ export default function Methodology({
           </p>
         ) : (
           <p>
-            Each source check contributes 14 points for a pass, 7 for partial
-            evidence and 0 for a failure. The highest stable version tested must
-            pass every valid V2 fixture to earn 30 runtime points. SDK decoders
-            must reproduce the original bytes. Validator parsers must read the
-            transaction. Ledger must parse the message without blind signing.
-            Partial results and missing tests earn no runtime points. If the
-            build reads none of the fixtures, the overall score cannot exceed
-            40. The same limit applies when a project relies on a library that
-            reads none. A project with no transaction reader has nothing to
-            test. We score it out of 70 and leave it out of the average. It
-            shows as source strong with at least 56 points and no failed check,
-            and as source partial otherwise. Neither says that we ran its code.
-            Experimental builds earn no points. The tested release may differ
-            from the scanned commit. Checks for missing dependencies may have no
-            source line to cite. Readiness is broad at 80-100 points, moderate
-            at 50-79, limited at 25-49 and minimal below 25. A pass can mean the
-            scanner found nothing to flag. The wire check looks for unresolved
-            legacy limits. A V1 constant cannot clear a flagged cap. A pass does
-            not prove larger transactions work. The{" "}
-            <a href="/transactions/#wire-boundaries">8 and 12 KiB probes</a> are
-            separate from the scored Edgenet tests. The SDK check only shows
-            which library a repository uses. For results from running the code,
-            see <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
+            Every repository is scored out of 100, where 100 means fully quantum
+            ready. Five static source checks contribute up to 50 points: 10 for
+            a pass, 5 for partial evidence and 0 for a failure. Full credit on
+            the signature check requires post-quantum signature support without
+            hardcoded 64-byte signature sizes; absence of Ed25519 coupling
+            without post-quantum support earns partial credit (5 points). The
+            remaining 50 points measure runtime and quantum readiness: 20 points
+            for passing every valid 8 KiB V2 fixture on the newest stable build
+            tested, 10 points for passing the{" "}
+            <a href="/transactions/#wire-boundaries">12 KiB wire probes</a>{" "}
+            without an 8 KiB cap (requires a V2 pass), and 20 points for
+            verified end-to-end post-quantum signing and verification runtime
+            tests in a stable release (currently 0 across the index). SDK
+            decoders must reproduce the original bytes. Validator parsers must
+            read the transaction. Ledger must parse the message without blind
+            signing. Partial results and missing tests earn no runtime points.
+            If the build reads none of the V2 fixtures, the overall score cannot
+            exceed 30. The same 30-point ceiling applies when a project relies
+            on a library that reads none. A project with no transaction reader
+            has nothing to test for runtime, so it is scored out of 100 on its
+            source checks (50 max) and left out of the average. It shows as
+            source strong with at least 40 source points (80% of 50) and no
+            failed check, and as source partial otherwise. Neither says that we
+            ran its code. Experimental builds earn no points. The tested release
+            may differ from the scanned commit. Checks for missing dependencies
+            may have no source line to cite. Readiness is broad at 80-100
+            points, moderate at 50-79, limited at 25-49 and minimal below 25. A
+            pass can mean the scanner found nothing to flag. The wire check
+            looks for unresolved legacy limits. A V1 constant cannot clear a
+            flagged cap. A pass does not prove larger transactions work. The SDK
+            check only shows which library a repository uses. For results from
+            running the code, see{" "}
+            <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
             are not scored. The scanner reads TypeScript, JavaScript, Rust, Go
             and C. ML-DSA code that signs something else, such as validator

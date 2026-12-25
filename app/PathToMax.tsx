@@ -13,8 +13,6 @@ export default function PathToMax({ repo }: { repo: Repository }) {
         </h3>
         <p>
           Nothing is left to fix in today’s checks.{" "}
-          {repo.no_reader &&
-            "This project reads no raw transactions, so 70 is its full score. "}
           <a href="/developers/#ci-check">Add the CI check</a> to keep it that
           way.
         </p>
@@ -27,7 +25,7 @@ export default function PathToMax({ repo }: { repo: Repository }) {
       </h3>
       {capped && (
         <p>
-          Start with V2. The score cannot go above 40 until your project reads
+          Start with V2. The score cannot go above 30 until your project reads
           V2 transactions, so other fixes may not show yet.
         </p>
       )}

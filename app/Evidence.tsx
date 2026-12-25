@@ -32,8 +32,8 @@ function BoundaryResults({
         "Offline round trips"
       )}{" "}
       at 8 KiB: {counts["8192"].passed}/{counts["8192"].tested} · at 12 KiB:{" "}
-      {counts["12288"].passed}/{counts["12288"].tested}. These signer tests are
-      unscored.
+      {counts["12288"].passed}/{counts["12288"].tested}. Passing 12 KiB adds 10
+      points when V2 runtime tests also pass and no 8 KiB cap applies.
     </>
   );
 }
@@ -163,13 +163,13 @@ export function Evidence({
             {repo.no_reader ? "from source checks only" : "overall"}
           </strong>
           <p>
-            Source {repo.source_points}/70 ·{" "}
+            Source {repo.source_points}/50 ·{" "}
             {repo.no_reader
               ? "Not counted in the average"
-              : `Runtime ${repo.runtime_points}/30`}
+              : `V2 8 KiB ${repo.runtime_points}/20 · 12 KiB ${repo.kib12_points ?? 0}/10 · PQ runtime ${repo.pq_runtime_points ?? 0}/20`}
             {(repo.runtime_status === "FAILED" ||
               repo.library_test?.passed === 0) &&
-              " · Overall score capped at 40"}
+              " · Overall score capped at 30"}
           </p>
           {repo.runtime_evidence ? (
             <>
@@ -255,7 +255,7 @@ export function Evidence({
                   {repo.library_test && <>We tested its library instead.</>}
                 </>
               )}{" "}
-              Source checks alone can earn up to 70 points.{" "}
+              Source checks alone can earn up to 50 points.{" "}
               <a href="/developers/#runtime-tests">How to test your build</a>
             </p>
           )}
@@ -305,8 +305,8 @@ export function Evidence({
               <Badge status={c.status} />
               <span>{label}</span>
               <span className="check-pts">
-                {kind === "pq" ? (c.points * 7) / 10 : c.points}/
-                {kind === "pq" ? 14 : 20}
+                {kind === "pq" ? c.points / 2 : c.points}/
+                {kind === "pq" ? 10 : 20}
               </span>
             </div>
             <div className="check-summary">{c.summary}</div>

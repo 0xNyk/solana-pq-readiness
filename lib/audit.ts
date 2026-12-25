@@ -118,7 +118,7 @@ const reviewed: Record<
   },
 };
 /** Limits outside the parser we tested, read in the code at one commit. */
-const caps: Record<string, { commit: string; why: string }> = {
+export const caps: Record<string, { commit: string; why: string }> = {
   "apfitzge/agave": {
     commit: "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
     why: "The validator refuses V2 transactions above 8,192 bytes. We read this limit in runtime-transaction/src/transaction_limits.rs.",
@@ -217,7 +217,7 @@ export function support(repo: Repository): Support {
     kib12: size,
   };
 }
-/** How the site shows each grade, best first. The feed has one SOURCE grade. Strong needs 80% and no failed check. */
+/** How the site shows each grade, best first. The feed has one SOURCE grade. Strong needs 40/50 source points (80%) and no failed check. */
 export const tiers = {
   BROAD: { label: "Broad", color: "mint" },
   MODERATE: { label: "Moderate", color: "gold" },
@@ -238,7 +238,7 @@ export function tierOf(row: {
   if (row.grade !== "SOURCE") return row.grade as Tier;
   const statuses =
     row.statuses ?? Object.values(row.checks ?? {}).map((c) => c.status);
-  return row.score >= 0.8 * (row.max_score ?? 70) && !statuses.includes("FAIL")
+  return row.score >= 40 && !statuses.includes("FAIL")
     ? "SOURCE_STRONG"
     : "SOURCE_PARTIAL";
 }
@@ -273,6 +273,8 @@ export type Repository = {
   source_score?: number;
   source_points?: number;
   runtime_points?: number;
+  kib12_points?: number;
+  pq_runtime_points?: number;
   runtime_status?: string;
   runtime_evidence?: {
     version: string;
@@ -307,7 +309,6 @@ export type Repository = {
   review_note?: string;
   scanned_paths?: string[];
   score: number;
-  /** 70 when there is no transaction reader to test. */
   no_client?: boolean;
   max_score?: number;
   grade: string;
@@ -325,6 +326,8 @@ export type Summary = Pick<
   | "source_score"
   | "source_points"
   | "runtime_points"
+  | "kib12_points"
+  | "pq_runtime_points"
   | "runtime_status"
   | "runtime_evidence"
   | "grade"
@@ -348,6 +351,8 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     source_score,
     source_points,
     runtime_points,
+    kib12_points,
+    pq_runtime_points,
     runtime_evidence,
     grade,
     score,
@@ -366,6 +371,8 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     source_score,
     source_points,
     runtime_points,
+    kib12_points,
+    pq_runtime_points,
     runtime_status: kind === "pq" ? runtimeState(row) : undefined,
     untested_label:
       kind === "pq" && runtimeState(row) === "UNTESTED" && row.untested_reason
@@ -400,8 +407,10 @@ export function csv(rows: Summary[], kind: IndexKind) {
     ...(kind === "pq"
       ? [
           "Source subtotal /100",
-          "Source points /70",
-          "Runtime points /30",
+          "Source points /50",
+          "V2 8 KiB points /20",
+          "12 KiB points /10",
+          "PQ runtime points /20",
           "V2 status",
           "Tested parser",
           "Version",
@@ -430,6 +439,8 @@ export function csv(rows: Summary[], kind: IndexKind) {
             r.source_score,
             r.source_points,
             r.runtime_points,
+            r.kib12_points ?? 0,
+            r.pq_runtime_points ?? 0,
             r.runtime_status,
             r.runtime_evidence?.package ?? "",
             r.runtime_evidence?.version ?? "",

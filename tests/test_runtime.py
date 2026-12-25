@@ -416,7 +416,7 @@ export const TransactionRaw = {
             expected = runtime.score_fields(row["repo"], row["checks"], row["head_sha"])
             self.assertEqual({key: row[key] for key in expected}, expected)
             if row["runtime_status"] != "PASSED":
-                self.assertLessEqual(row["score"], 70)
+                self.assertLessEqual(row["score"], 50)
                 self.assertNotEqual(row["grade"], "BROAD")
             if row["runtime_status"] != "UNTESTED":
                 measured.add(row["repo"].lower())
@@ -434,22 +434,31 @@ export const TransactionRaw = {
             "example/not-in-compat", {name: {"points": 20} for name in range(5)}
         )
         self.assertEqual(fields["source_score"], 100)
-        self.assertEqual(fields["score"], 70)
+        self.assertEqual(fields["score"], 50)
+        self.assertEqual(
+            (fields["kib12_points"], fields["pq_runtime_points"]), (0, 0)
+        )
         self.assertEqual((fields["grade"], fields["max_score"]), ("MODERATE", 100))
 
     def test_library_and_no_reader_rows_follow_their_own_limits(self):
         checks = {name: {"points": 20} for name in range(5)}
         library = runtime.score_fields("LiteSVM/litesvm", checks)
-        self.assertEqual((library["score"], library["grade"], library["max_score"]), (40, "LIMITED", 100))
+        self.assertEqual(
+            (library["score"], library["grade"], library["max_score"]),
+            (30, "LIMITED", 100),
+        )
         self.assertEqual(library["runtime_status"], "UNTESTED")
         nothing = runtime.score_fields("codama-idl/codama", checks)
-        self.assertEqual((nothing["score"], nothing["grade"], nothing["max_score"]), (70, "SOURCE", 70))
-        self.assertEqual(check.average([library, nothing]), 40)
-        self.assertEqual(check.average([nothing]), 70)
+        self.assertEqual(
+            (nothing["score"], nothing["grade"], nothing["max_score"]),
+            (50, "SOURCE", 100),
+        )
+        self.assertEqual(check.average([library, nothing]), 30)
+        self.assertEqual(check.average([nothing]), 50)
         # A library that reads V2 lifts the limit but earns nothing.
         read = {"LiteSVM/litesvm": {**runtime.libraries()["LiteSVM/litesvm"], "passed": 4}}
         with patch.object(runtime, "libraries", return_value=read):
-            self.assertEqual(runtime.score_fields("LiteSVM/litesvm", checks)["score"], 70)
+            self.assertEqual(runtime.score_fields("LiteSVM/litesvm", checks)["score"], 50)
 
     def test_newest_stable_build_must_pass_on_its_own(self):
         versions = [
@@ -498,9 +507,11 @@ export const TransactionRaw = {
                         (
                             fields["runtime_status"],
                             fields["runtime_points"],
+                            fields["kib12_points"],
+                            fields["pq_runtime_points"],
                             fields["score"],
                         ),
-                        ("PARTIAL", 0, 70),
+                        ("PARTIAL", 0, 0, 0, 50),
                     )
 
     def test_untested_perfect_source_cannot_claim_runtime_credit(self):
@@ -510,7 +521,7 @@ export const TransactionRaw = {
             for r in rows
             if r["source_score"] == 100 and r["runtime_status"] == "UNTESTED"
         )
-        row.update(score=100, grade="BROAD", runtime_points=30)
+        row.update(score=100, grade="BROAD", runtime_points=20, kib12_points=10, pq_runtime_points=20)
         with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
             check.verify_snapshot(
                 "scoreboard", {"repos": [row], "total_repos": 1, "avg_score": 100}
@@ -534,7 +545,7 @@ export const TransactionRaw = {
 
     def test_failure_ceiling_never_raises_a_low_score(self):
         fields = runtime.score_fields("anza-xyz/kit", {"check": {"points": 20}})
-        self.assertEqual(fields["score"], 14)
+        self.assertEqual(fields["score"], 10)
 
     def test_complete_stable_pass_receives_runtime_points(self):
         evidence = {
@@ -554,13 +565,60 @@ export const TransactionRaw = {
             )
         self.assertEqual(fields["runtime_status"], "PASSED")
         self.assertEqual(
-            (fields["source_points"], fields["runtime_points"], fields["score"]),
-            (70, 30, 100),
+            (
+                fields["source_points"],
+                fields["runtime_points"],
+                fields["kib12_points"],
+                fields["pq_runtime_points"],
+                fields["score"],
+            ),
+            (50, 20, 0, 0, 70),
         )
+        # Adding 12 KiB probes (+10) and PQ runtime (+20) reaches 100/100.
+        full_evidence = {
+            **evidence,
+            "size_probes": {
+                "tested_at": "2026-12-23T01:43+00:00",
+                "exact_at_limit": {
+                    "8192": {"passed": 2, "tested": 2},
+                    "12288": {"passed": 3, "tested": 3},
+                },
+            },
+            "pq_runtime": {"passed": 2, "tested": 2},
+        }
+        with patch.object(
+            runtime, "measurements", return_value={"anza-xyz/kit": full_evidence}
+        ):
+            full_fields = runtime.score_fields(
+                "anza-xyz/kit", {name: {"points": 20} for name in range(5)}
+            )
+        self.assertEqual(
+            (
+                full_fields["source_points"],
+                full_fields["runtime_points"],
+                full_fields["kib12_points"],
+                full_fields["pq_runtime_points"],
+                full_fields["score"],
+                full_fields["grade"],
+            ),
+            (50, 20, 10, 20, 100, "BROAD"),
+        )
+        # An 8 KiB cap prevents 12 KiB credit even if parser size probes pass.
+        agave_head = runtime.KIB12_CAPS["apfitzge/agave"]["commit"]
+        with patch.object(
+            runtime, "measurements", return_value={"apfitzge/agave": full_evidence}
+        ):
+            capped_fields = runtime.score_fields(
+                "apfitzge/agave",
+                {name: {"points": 20} for name in range(5)},
+                agave_head,
+            )
+        self.assertEqual(capped_fields["kib12_points"], 0)
+        self.assertEqual(capped_fields["score"], 90)
 
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
         row = next(r for r in rows if r["repo"] == "solana-foundation/kora")
-        for passed, status, score in [(4, "PASSED", 100), (3, "PARTIAL", 70)]:
+        for passed, status, score in [(4, "PASSED", 65), (3, "PARTIAL", 45)]:
             probe = dict(row["runtime_evidence"], passed=passed, unreadable=0)
             probe["outcomes"] = [
                 {**outcome, "result": "ok" if i < passed else "read only"}
@@ -672,7 +730,7 @@ export const TransactionRaw = {
     def test_snapshot_rejects_missing_evidence_and_uncapped_total(self):
         rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
         r = next(r for r in rows if r["repo"] == "solana-foundation/kora")
-        self.assertEqual((r["source_score"], r["score"]), (100, 40))
+        self.assertEqual((r["source_score"], r["score"]), (90, 30))
         r["score"], r["grade"] = 100, "BROAD"
         with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
             check.verify_snapshot(

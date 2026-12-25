@@ -51,10 +51,23 @@ class SolPQCliTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         report = json.loads(done.stdout)
         self.assertEqual(report["repo"], "anza-xyz/kit")
+        self.assertEqual(report["max_score"], 100)
         self.assertIn("score", report)
         self.assertIn("source_score", report)
+        self.assertIn("kib12_points", report)
+        self.assertIn("pq_runtime_points", report)
         self.assertIn("checks", report)
         self.assertIn("v2_failure", report)
+
+        text = self.run_cli("report", "anza-xyz/kit")
+        self.assertEqual(text.returncode, 0, text.stderr)
+        self.assertIn("Source 35/50 · V2 8 KiB 0/20 · 12 KiB 0/10 · PQ runtime 0/20", text.stdout)
+        self.assertIn("Overall cap 30.", text.stdout)
+
+        explorer = self.run_cli("report", "solana-foundation/explorer")
+        self.assertEqual(explorer.returncode, 0, explorer.stderr)
+        self.assertIn("Published 70/100", explorer.stdout)
+        self.assertIn("Source 40/50 · V2 8 KiB 20/20 · 12 KiB 10/10 · PQ runtime 0/20", explorer.stdout)
 
     def test_report_links_the_same_compatibility_table_as_the_site(self):
         # app/Evidence.tsx: an entry point links project tests, a decoder the code matrix, else SDK tests.

@@ -64,6 +64,8 @@ def replay(index, row, item):
                     "source_score",
                     "source_points",
                     "runtime_points",
+                    "kib12_points",
+                    "pq_runtime_points",
                     "runtime_status",
                     "runtime_evidence",
                     "v2_failure",

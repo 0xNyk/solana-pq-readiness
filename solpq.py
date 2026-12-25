@@ -258,7 +258,11 @@ def render(result):
         )
     if result["kind"] == "snapshot" and result["index"] == "pq":
         print(
-            f"Source {result['source_points']}/70 · Runtime {result['runtime_points']}/30 · V2 {result['runtime_status']}"
+            f"Source {result['source_points']}/50 · "
+            f"V2 8 KiB {result['runtime_points']}/20 · "
+            f"12 KiB {result.get('kib12_points', 0)}/10 · "
+            f"PQ runtime {result.get('pq_runtime_points', 0)}/20 · "
+            f"V2 {result['runtime_status']}"
         )
         if n := result.get("no_reader"):
             print(f"No shipped code decodes a raw transaction. Read at {n['commit'][:8]}.")
@@ -267,9 +271,9 @@ def render(result):
         if test := result.get("library_test"):
             print(f"{test['uses']} {test['package']} {test['version']} read {test['passed']} of {test['fixtures']} V2 tests.")
             if test["passed"] == 0:
-                print("Overall cap 40.")
+                print("Overall cap 30.")
         if result["runtime_status"] == "FAILED":
-            print("No V2 fixtures read. Overall cap 40.")
+            print("No V2 fixtures read. Overall cap 30.")
         if f := result.get("runtime_evidence"):
             print(
                 f"{f['package']} {f['version']} · {f['passed']}/{f['fixtures']} · {f['tested_at']}"
@@ -285,7 +289,8 @@ def render(result):
                         f"{int(limit) // 1024} KiB {item['passed']}/{item['tested']}"
                         for limit, item in counts.items()
                     )
-                    print(f"Offline exact round trips · {build['version']} · {summary} · unscored")
+                    suffix = " · unscored" if build is not f else ""
+                    print(f"Offline exact round trips · {build['version']} · {summary}{suffix}")
             print(compatibility_link(f))
     elif result["kind"] != "snapshot":
         print(

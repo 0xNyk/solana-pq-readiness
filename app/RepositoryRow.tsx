@@ -32,6 +32,8 @@ function matchesRow(data: Repository, row: Summary) {
     data.source_score === row.source_score &&
     data.source_points === row.source_points &&
     data.runtime_points === row.runtime_points &&
+    (data.kib12_points ?? 0) === (row.kib12_points ?? 0) &&
+    (data.pq_runtime_points ?? 0) === (row.pq_runtime_points ?? 0) &&
     (row.kind === "constellation" ||
       runtimeState(data) === row.runtime_status) &&
     JSON.stringify(data.runtime_evidence) ===
