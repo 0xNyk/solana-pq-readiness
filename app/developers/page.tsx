@@ -5,6 +5,7 @@ import { reportPages } from "../../lib/sections";
 import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
 import Command from "../CopyCommand";
+import { scannerCommit } from "../../lib/agents";
 import { rescoreUrl } from "../../lib/path";
 import Commands from "./Commands";
 import styles from "./guide.module.css";
@@ -14,6 +15,14 @@ const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
 export const viewport = { themeColor: "#09090b" };
 const workflow = readFileSync("public/solpq.yml", "utf8").trimEnd();
+const actionSnippet = `- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    fetch-depth: 2
+- uses: 0xNyk/solana-pq-readiness@${scannerCommit}
+  with:
+    base: HEAD^1
+    fail-on-regression: "true"
+    sarif-file: solpq.sarif`;
 export default function Page() {
   return (
     <ReportPage path={path}>
@@ -97,8 +106,21 @@ cd solana-pq-readiness`}</code>
         </section>
         <section id="ci-check">
           <h2>Catch regressions in CI</h2>
+          <h3>Composite GitHub Action (recommended)</h3>
           <p>
-            Save this as <code>.github/workflows/solpq.yml</code>. It fails a
+            Add the pinned SolPQ action to any pull-request workflow without
+            cloning the scanner manually. Set <code>sarif-file</code> to emit
+            SARIF 2.1.0 for GitHub Code Scanning inline PR annotations, and pass{" "}
+            <code>repo</code> to keep upstream rules in a fork.
+          </p>
+          <Command
+            text={actionSnippet}
+            block
+            label="Composite GitHub Action snippet"
+          />
+          <h3>Standalone workflow file</h3>
+          <p>
+            Or save this as <code>.github/workflows/solpq.yml</code>. It fails a
             pull request when any check loses points. Every action and the
             scanner are pinned to a commit. You can also{" "}
             <a href="/solpq.yml">download the file</a>.
@@ -199,6 +221,19 @@ cd solana-pq-readiness`}</code>
             in the suite. Review{" "}
             <a href="/transactions/#invalid-tests">boundary cases</a> alongside
             successful examples.
+          </p>
+          <h3>Post-quantum ML-DSA-44 signing and verification</h3>
+          <p>
+            Run the deterministic FIPS 204 vectors in{" "}
+            <a href={source + "/blob/main/compat/pq-vectors.json"}>
+              pq-vectors.json
+            </a>{" "}
+            through{" "}
+            <code>node compat/pq/run.mjs --verifier &lt;module&gt;</code>{" "}
+            (covering single-signer, 12 KiB two-signer, mixed Ed25519+ML-DSA-44,
+            and three forged/tampered negative controls). Passing all positive
+            and negative vectors on a stable build unlocks the final 20 points
+            toward 100/100.
           </p>
           <p>
             In your PR, include the base and head commits, affected check, file

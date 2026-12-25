@@ -77,6 +77,13 @@ export default function Commands({
         <Command
           text={command + ' --base "$BASE_SHA" --fail-on-regression --json'}
         />
+        <h3>Emit SARIF 2.1.0 for GitHub Code Scanning</h3>
+        <Command
+          text={
+            command +
+            ' --base "$BASE_SHA" --fail-on-regression --sarif > solpq.sarif'
+          }
+        />
       </div>
     </>
   );
