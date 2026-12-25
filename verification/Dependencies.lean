@@ -32,7 +32,7 @@ private def trimChars (cs : List Char) : List Char :=
 
 private def parseAsciiNat (s : String) : Option Nat :=
   let cs := s.toList
-  if cs.isEmpty || !cs.all (fun c => '0' ≤ c && c ≤ '9') then none
+  if cs.isEmpty || cs.length > 18 || !cs.all (fun c => '0' ≤ c && c ≤ '9') then none
   else cs.foldl (fun acc c => some (acc.getD 0 * 10 + (c.toNat - '0'.toNat))) (some 0)
 
 private def isWildcard (s : String) : Bool :=
@@ -56,10 +56,11 @@ private def parseSemver (token : String) : Option Semver := do
     else pure none
   let patch ←
     if h : 2 < parts.length then
-      if minor.isNone then pure none
+      let s := parts[2]
+      if isWildcard s then pure none
       else
-        let s := parts[2]
-        if isWildcard s then pure none else (parseAsciiNat s).map some
+        let p ← parseAsciiNat s
+        pure (if minor.isNone then none else some p)
     else pure none
   pure { major, minor, patch, hasPre }
 
@@ -143,7 +144,9 @@ private def comparatorBounds (op : String) (v : Semver) : Option Bound × Option
     | some m, none => (some ((v.major, m + 1, 0, 1), true), none)
     | some m, some p => (some ((v.major, m, p, rel), false), none)
   else if op == "<" then
-    (none, some ((v.major, m0, p0, 0), false))
+    match v.minor, v.patch with
+    | some m, some p => (none, some ((v.major, m, p, rel), false))
+    | _, _ => (none, some ((v.major, m0, p0, 0), false))
   else if op == "<=" then
     match v.minor, v.patch with
     | none, _ => (none, some ((v.major + 1, 0, 0, 0), false))
@@ -198,13 +201,15 @@ private def branchAllowsWeb3 (branch : String) (targetMajor : Nat) : Bool :=
     match comps.mapM (fun (op, raw) => (parseSemver raw).map (fun v => (op, v))) with
     | none => false
     | some parsed =>
-      if targetMajor ≥ 2 && !parsed.any (fun (_, v) => v.major ≥ 2) then false
+      let bounds := parsed.map (fun (op, v) => comparatorBounds op v)
+      let explicitlyV2 := (parsed.zip bounds).any (fun ((_, v), (cLo, _)) =>
+        v.major ≥ 2 || match cLo with | some (t, _) => t.1 ≥ 2 | none => false)
+      if targetMajor ≥ 2 && !explicitlyV2 then false
       else
         let hasTargetPre := parsed.any (fun (op, v) => v.major == targetMajor && v.hasPre && op != "<")
         let initLow : Option Bound := some ((targetMajor, 0, 0, if hasTargetPre then 0 else 1), true)
         let initHigh : Option Bound := if targetMajor ≥ 2 then none else some ((2, 0, 0, 0), false)
-        let (low, high) := parsed.foldl (fun (lo, hi) (op, v) =>
-          let (cLo, cHi) := comparatorBounds op v
+        let (low, high) := bounds.foldl (fun (lo, hi) (cLo, cHi) =>
           (maxLow lo cLo, minHigh hi cHi)
         ) (initLow, initHigh)
         boundsNonEmpty low high
@@ -225,6 +230,10 @@ private def web3AllowsV1 (version : String) : Bool :=
 #guard web3AllowsV2 ">=1.90.0 <=2.0.0" && web3AllowsV2 ">=1.90.0 <2.1.0"
 #guard web3AllowsV2 "1.90.0 - 2.0.0" && web3AllowsV2 "1.x || 2.x"
 #guard web3AllowsV2 ">=1.90.0 <2.0.0 || >=2.0.0 <3.0.0" && web3AllowsV2 "^3.2.1"
+#guard web3AllowsV2 ">=2.0.0-alpha.1 <2.0.0" && !web3AllowsV2 ">=1.90.0 <2.0.0-0"
+#guard web3AllowsV2 ">1" && web3AllowsV2 ">1.x" && !web3AllowsV2 ">1.99.0" && web3AllowsV1 ">1.99.0"
+#guard !web3AllowsV2 "2.x.garbage" && !web3AllowsV1 "2.x.garbage"
+#guard !web3AllowsV2 "1234567890123456789.0.0" && !web3AllowsV1 "1234567890123456789.0.0"
 
 private def dependencyFlagsFromEntries
     (entries : List (String × Lean.Json)) : Bool × Bool × Bool :=

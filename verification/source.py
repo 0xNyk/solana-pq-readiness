@@ -108,15 +108,13 @@ def verify_sources(binary, root, index, row):
             raw = files.pop(rel).read_bytes()
             digests[rel] = hashlib.sha256(raw).hexdigest()
             text = raw.decode().replace("\r\n", "\n").replace("\r", "\n")
-            rust = rel.endswith(".rs")
+            rust = rel.lower().endswith(".rs")
             masked = output.read(value)
             if masked != audit.mask_non_code(text, rust=rust).encode():
                 raise ValueError(f"{row['repo']}: mask differs in {rel}")
             code = masked.decode()
             if con and constellation.RPC_METHOD.search(text):
-                code = (constellation.RUST_TOKEN if rust else constellation.TOKEN).sub(
-                    constellation.mask_token, text
-                )
+                code = constellation.mask_source(text, rust=rust)
             if rust:
                 code = audit.mask_rust_test_blocks(code)
             go = rel.endswith(".go")

@@ -1588,6 +1588,7 @@ const PACKET_DATA_SIZE = 1232;
             "1.90.0 - 1.98.0",
             "<2.0.0",
             ">=1.78.0",
+            ">1.99.0",
             "*",
             "latest",
         ):
@@ -1604,6 +1605,9 @@ const PACKET_DATA_SIZE = 1232;
             "1.90.0 - 2.0.0",
             "1.x || 2.x",
             ">=1.90.0 <2.0.0 || >=2.0.0 <3.0.0",
+            ">=2.0.0-alpha.1 <2.0.0",
+            ">1",
+            ">1.x",
             "^2.0.0",
             "^2.0.0-rc.1",
             "^3.2.1",
@@ -1615,6 +1619,12 @@ const PACKET_DATA_SIZE = 1232;
                 self.assertTrue(row["scanner_inputs"]["modernSdk"])
                 self.assertFalse(row["scanner_inputs"]["legacySdk"])
                 self.assertEqual(row["checks"]["sdk_readiness"]["points"], 20)
+        for invalid in ("2.x.garbage", "^" + "2" * 5000 + ".0.0", "\u00a0^2.0.0"):
+            with self.subTest(invalid=invalid):
+                manifest = json.dumps({"dependencies": {"@solana/web3.js": invalid}})
+                row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
+                self.assertFalse(row["scanner_inputs"]["modernSdk"])
+                self.assertFalse(row["scanner_inputs"]["legacySdk"])
 
     def test_rust_lifetimes_do_not_mask_code_while_char_literals_still_mask(self):
         line = "fn verify<'a>(signature: &[u8; 64], signer: &TransactionSigner, msg: &'a [u8]) {}"

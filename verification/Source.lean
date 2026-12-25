@@ -154,7 +154,7 @@ partial def visit (root : System.FilePath) (rel : String) (con : Bool) : IO Unit
       else if includeFile n info.byteSize.toNat con then
         let raw ← IO.FS.readBinFile e.path
         let some text := String.fromUTF8? raw | throw (IO.userError s!"Invalid UTF-8: {path}")
-        let clean := mask ((text.replace "\r\n" "\n").replace "\r" "\n").toUTF8 (n.endsWith ".rs")
+        let clean := mask ((text.replace "\r\n" "\n").replace "\r" "\n").toUTF8 (n.toLower.endsWith ".rs")
         out.putStrLn (Lean.toJson (path, clean.size)).compress
         out.write clean
     | _ => pure ()

@@ -799,6 +799,15 @@ def split_lines(text: str) -> list[str]:
     return text.replace("\r\n", "\n").split("\n")
 
 
+_ASCII_WS = " \t\n\r"
+
+
+def _parse_semver_part(part: str):
+    if not (1 <= len(part) <= 18 and part.isascii() and part.isdigit()):
+        return None
+    return int(part)
+
+
 def _parse_semver(token: str):
     """Parse a semver comparator version into (major, minor, patch, has_prerelease)."""
     if token.startswith(("v", "V")):
@@ -809,39 +818,41 @@ def _parse_semver(token: str):
     parts = core.split(".")
     if not (1 <= len(parts) <= 3) or any(not p for p in parts):
         return None
-    if not (parts[0].isascii() and parts[0].isdigit()):
+    major = _parse_semver_part(parts[0])
+    if major is None:
         return None
-    major = int(parts[0])
     minor = patch = None
     if len(parts) >= 2 and parts[1] not in ("x", "X", "*"):
-        if not (parts[1].isascii() and parts[1].isdigit()):
+        minor = _parse_semver_part(parts[1])
+        if minor is None:
             return None
-        minor = int(parts[1])
-    if len(parts) == 3 and minor is not None and parts[2] not in ("x", "X", "*"):
-        if not (parts[2].isascii() and parts[2].isdigit()):
+    if len(parts) == 3 and parts[2] not in ("x", "X", "*"):
+        parsed_patch = _parse_semver_part(parts[2])
+        if parsed_patch is None:
             return None
-        patch = int(parts[2])
+        if minor is not None:
+            patch = parsed_patch
     return major, minor, patch, has_pre
 
 
 def _branch_comparators(branch: str):
     """Tokenize one `||` branch of an npm semver range into (operator, version) pairs."""
-    s = branch.strip()
+    s = branch.strip(_ASCII_WS)
     if not s:
         return None
     if s.startswith("npm:"):
         at = s.rfind("@")
         if at > 4:
-            s = s[at + 1 :].strip()
+            s = s[at + 1 :].strip(_ASCII_WS)
     elif s.startswith("workspace:"):
-        s = s[len("workspace:") :].strip()
-    words = s.split()
+        s = s[len("workspace:") :].strip(_ASCII_WS)
+    words = re.split(r"[ \t\n\r]+", s)
     if len(words) == 3 and words[1] == "-":
         return [(">=", words[0]), ("<=", words[2])]
     out = []
     i, n = 0, len(s)
     while i < n:
-        while i < n and (s[i].isspace() or s[i] == ","):
+        while i < n and (s[i] in _ASCII_WS or s[i] == ","):
             i += 1
         if i >= n:
             break
@@ -851,10 +862,10 @@ def _branch_comparators(branch: str):
             op, i = s[i], i + 1
         else:
             op = ""
-        while i < n and s[i].isspace():
+        while i < n and s[i] in _ASCII_WS:
             i += 1
         start = i
-        while i < n and not s[i].isspace() and s[i] not in ",<>=^~":
+        while i < n and s[i] not in _ASCII_WS and s[i] not in ",<>=^~":
             i += 1
         if i == start:
             return None
@@ -884,6 +895,8 @@ def _comparator_bounds(op: str, parsed):
             return ((major, minor + 1, 0, 1), True), None
         return ((major, minor, patch, rel), False), None
     if op == "<":
+        if minor is not None and patch is not None:
+            return None, ((major, minor, patch, rel), False)
         return None, ((major, m0, p0, 0), False)
     if op == "<=":
         if minor is None:
@@ -942,13 +955,16 @@ def _branch_allows_web3(branch: str, target_major: int) -> bool:
         if ver is None:
             return False
         parsed.append((op, ver))
-    if target_major >= 2 and not any(v[0] >= 2 for _, v in parsed):
+    bounds = [_comparator_bounds(op, ver) for op, ver in parsed]
+    if target_major >= 2 and not any(
+        v[0] >= 2 or (c_low is not None and c_low[0][0] >= 2)
+        for (_, v), (c_low, _) in zip(parsed, bounds)
+    ):
         return False
     has_target_pre = any(v[0] == target_major and v[3] and op != "<" for op, v in parsed)
     low = ((target_major, 0, 0, 0 if has_target_pre else 1), True)
     high = None if target_major >= 2 else ((2, 0, 0, 0), False)
-    for op, ver in parsed:
-        c_low, c_high = _comparator_bounds(op, ver)
+    for c_low, c_high in bounds:
         low, high = _intersect_bounds(low, high, c_low, c_high)
     return _bounds_non_empty(low, high)
 
@@ -972,9 +988,6 @@ NON_CODE = re.compile(
 )
 _RUST_CHAR = re.compile(
     r"""'(?:[^'\\\n\r\t]|\\(?:[nrt\\0'"]|x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}))'"""
-)
-NON_CODE_RUST = re.compile(
-    rf"""//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)|"(?:\\.|[^"\\\n])*"|{_RUST_CHAR.pattern}|`(?:\\.|[^`\\])*`"""
 )
 _NEGATIVE_CURVE = re.compile(
     r"!\s*(?:PublicKey\.)?isOnCurve\s*\(|"
@@ -1021,8 +1034,8 @@ _STRING_BODY = {
 def non_code_spans(text: str, *, rust: bool = False):
     """Each comment and quoted text, as (start, end, opening mark).
 
-    The same matches as NON_CODE (or NON_CODE_RUST when rust=True, where single quotes
-    only open character literals so lifetimes like 'a and labels like 'outer: stay code).
+    The same matches as NON_CODE (with single quotes restricted to Rust char literals
+    when rust=True, so lifetimes like 'a and labels like 'outer: stay code).
     A quote that never closes is scanned once: the escaped quotes after it end at the
     same place, so trying each of them again would let one file stall the scan.
     """
@@ -1981,7 +1994,7 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
 
     @functools.cache
     def code_of(rel):
-        is_rust = rel.endswith(".rs")
+        is_rust = rel.lower().endswith(".rs")
         code = _DIGIT_GROUPS.sub("", mask_non_code(texts[rel], rust=is_rust))
         return mask_rust_test_blocks(code) if is_rust else code
 
@@ -2015,8 +2028,8 @@ def newer_size_cap(src_files, full_name, sha, reviewed=frozenset()):
     for rel, text in texts.items():
         if not re.search(r"4_?096|5_?464|8_?192|10_?924|1_?024|0x[12]000|<< ?1[23]", text):
             continue
-        code, rust = code_of(rel), rel.endswith(".rs")
-        defaults = list(setting_defaults(text, code.split("\n"), rust=rel.endswith(".rs")))
+        code, rust = code_of(rel), rel.lower().endswith(".rs")
+        defaults = list(setting_defaults(text, code.split("\n"), rust=rust))
         names = {name for name, _, is_v2 in defaults if is_v2} | (larger_limits(code, rust) if _LARGER_SIZE.search(text) else set())
         if names:
             larger.add(rel)
@@ -2171,7 +2184,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     # Agave uses this name for its V1 maximum. Elsewhere it can hold the old one.
     small = re.compile(r"\bMAX_BASE64_SIZE\b[^\n=]{0,20}=\s*1_?644\b")
     small_base64 = any(
-        small.search(text) and small.search(mask_non_code(text, rust=p.suffix == ".rs"))
+        small.search(text) and small.search(mask_non_code(text, rust=p.suffix.lower() == ".rs"))
         for _, p in src_files
         for text in (p.read_text(encoding="utf-8"),)
     )
@@ -2316,8 +2329,9 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
         lines = text.split("\n")
         is_js = full_path.suffix.lower() in {".ts", ".tsx", ".js", ".mjs", ".cjs"}
         is_go = full_path.suffix.lower() == ".go"
-        code = mask_non_code(text, rust=full_path.suffix == ".rs")
-        if full_path.suffix == ".rs":
+        is_rust = full_path.suffix.lower() == ".rs"
+        code = mask_non_code(text, rust=is_rust)
+        if is_rust:
             code = mask_rust_test_blocks(code)
         code_lines = prepare_code(full_name, rel, code).split("\n")
         kit_config = set()
@@ -2349,7 +2363,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 lno = code.count("\n", 0, switch[1]) + 1
                 go_selector = f"{rel}:{switch[0]}"
                 selectors[go_selector] = (make_evidence(full_name, sha, rel, lno, lines[lno - 1]), False)
-        elif full_path.suffix == ".rs":
+        elif is_rust:
             offchain_lines = offchain_function_lines(code)
             kit_config = {code.count("\n", 0, m.start("config")) + 1 for m in _RUST_V1_CONFIG.finditer(code)}
             if "MAX_TRANSACTION_SIZE" in code:

@@ -1,5 +1,6 @@
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -165,6 +166,16 @@ fn send() { rpc.request("getBundleStatuses", ids); rpc.get_signature_statuses(id
             }
         )
         self.assertEqual(c["fee_efficiency"]["points"], 10)
+
+    def test_unclosed_escaped_quotes_mask_in_linear_time(self):
+        for suffix in ("", '\nrpc.request("getBundleStatuses", ids);'):
+            with self.subTest(suffix=bool(suffix)):
+                hostile = 'fn f() { set_compute_unit_limit(cu); "' + r'\"' * 20000 + suffix + "\n}\n"
+                start = time.monotonic()
+                hits = scan.signals(hostile, rust=True)
+                elapsed = time.monotonic() - start
+                self.assertLess(elapsed, 1.0)
+                self.assertTrue(any("limit" in s for s in hits))
 
     def test_only_repositories_without_client_code_leave_the_average(self):
         def row(code, repo="example/repo"):

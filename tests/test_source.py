@@ -115,6 +115,15 @@ fn example<'a>(value: &'a str) { /* MLDSA44
             (">=1.90.0 <2.1.0", True, False),
             ("1.90.0 - 2.0.0", True, False),
             (">=1.90.0 <2.0.0 || >=2.0.0 <3.0.0", True, False),
+            (">=2.0.0-alpha.1 <2.0.0", True, False),
+            (">1", True, False),
+            (">1.x", True, False),
+            (">1.99.0", False, True),
+            ("2.x.garbage", False, False),
+            ("^" + "2" * 5000 + ".0.0", False, False),
+            (">=1.90.0\u00a0<2.0.0", False, False),
+            (">=2.0.0\x0c", False, False),
+            ("\u00a0^2.0.0", False, False),
         ):
             with self.subTest(version=version):
                 self.write("package.json", json.dumps({"dependencies": {"@solana/web3.js": version}}))
@@ -124,15 +133,17 @@ fn example<'a>(value: &'a str) { /* MLDSA44
                 self.verify(row)
 
     def test_lean_and_python_agree_on_rust_lifetimes_and_char_literals(self):
-        self.write(
-            "src/lib.rs",
-            (
-                "fn verify<'a>(signature: &[u8; 64], s: &TransactionSigner, msg: &'a [u8]) {\n"
-                "    let (a, b, c, d, e, q) = ('x', '\\n', '\\'', '\\x7f', '\\u{41}', '\"');\n"
-                "    'outer: loop { set_compute_unit_limit(cu); let _: &'static str = \"\"; break 'outer; }\n"
-                "}\n"
-            ),
-        )
+        for rel in ("src/lib.rs", "src/UPPER.RS"):
+            with self.subTest(rel=rel):
+                self.write(
+                    rel,
+                    (
+                        "fn verify<'a>(signature: &[u8; 64], s: &TransactionSigner, msg: &'a [u8]) {\n"
+                        "    let (a, b, c, d, e, q) = ('x', '\\n', '\\'', '\\x7f', '\\u{41}', '\"');\n"
+                        "    'outer: loop { set_compute_unit_limit(cu); let _: &'static str = \"\"; break 'outer; }\n"
+                        "}\n"
+                    ),
+                )
         row = self.pq()
         self.assertTrue(row["scanner_inputs"]["abstractSigner"])
         self.verify(row)
@@ -150,6 +161,7 @@ fn example<'a>(value: &'a str) { /* MLDSA44
                 "  setComputeUnitPrice({microLamports: 100});\n"
                 "}\n"
                 "function dummy() { setComputeUnitLimit({units: 1}); }\n"
+                "function oddSpace() { setComputeUnitLimit({units:\u00a01}); setComputeUnitLimit({units:\x0c1}); }\n"
             ),
         )
         con = self.con()
