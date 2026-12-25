@@ -220,6 +220,53 @@ const tx = new TransactionMessage().setTransactionMessageFeePayerSigner(owner);
                     constellation.write_report([row], path, datetime.now(timezone.utc))
             self.assertEqual(path.read_text(), '{"previous": true}\n')
 
+    def test_manifest_evidence_lines_match_github_anchors_with_unicode_and_crlf(self):
+        item = ("Fixture", "example/lines", "Fixture", None)
+        meta = {
+            "full_name": item[1],
+            "stars": 1,
+            "default_branch": "main",
+            "pushed_at": "2026-12-23",
+            "language": "TypeScript",
+            "html_url": "https://github.com/example/lines",
+        }
+        # Unicode line separator (\u2028) inside JSON/TOML must not increment line numbers.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "src").mkdir()
+            (root / "src" / "a.ts").write_text("export const x = 1;\n", encoding="utf-8")
+            (root / "package.json").write_text(
+                '{\n  "description": "a\u2028b",\n  "dependencies": {\n    "@solana/web3.js": "^1.98.0"\n  }\n}\n',
+                encoding="utf-8",
+            )
+            row = audit.analyze_checkout(item, root, meta, "a" * 40)
+            self.assertEqual(row["checks"]["sdk_readiness"]["evidence"][0]["line"], 4)
+            verify_sources(extractor(), root, "scoreboard", row)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "src").mkdir()
+            (root / "src" / "lib.rs").write_text("pub fn f() {}\n", encoding="utf-8")
+            (root / "Cargo.toml").write_text(
+                "# note\u2028continued\n[package]\nname = \"demo\"\n",
+                encoding="utf-8",
+            )
+            row = audit.analyze_checkout(item, root, meta, "a" * 40)
+            self.assertEqual(row["checks"]["sdk_readiness"]["evidence"][0]["line"], 2)
+            verify_sources(extractor(), root, "scoreboard", row)
+
+        # CRLF endings must count as single line breaks and pass Lean evidence verification.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "src").mkdir()
+            (root / "src" / "a.ts").write_bytes(b"export const x = 1;\r\n")
+            (root / "package.json").write_bytes(
+                b'{\r\n  "dependencies": {\r\n    "@solana/web3.js": "^1.98.0"\r\n  }\r\n}\r\n'
+            )
+            row = audit.analyze_checkout(item, root, meta, "a" * 40)
+            self.assertEqual(row["checks"]["sdk_readiness"]["evidence"][0]["line"], 3)
+            verify_sources(extractor(), root, "scoreboard", row)
+
 
 if __name__ == "__main__":
     unittest.main()

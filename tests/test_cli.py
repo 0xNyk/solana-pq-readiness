@@ -56,6 +56,30 @@ class SolPQCliTests(unittest.TestCase):
         self.assertIn("checks", report)
         self.assertIn("v2_failure", report)
 
+    def test_report_links_the_same_compatibility_table_as_the_site(self):
+        # app/Evidence.tsx: an entry point links project tests, a decoder the code matrix, else SDK tests.
+        for repo, anchor in (
+            ("solana-foundation/explorer", "#project-tests"),
+            ("anza-xyz/kit", "#sdk-tests"),
+        ):
+            done = self.run_cli("report", repo)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            links = [
+                line
+                for line in done.stdout.splitlines()
+                if line.startswith("https://solpq.xyz/transactions/#")
+            ]
+            self.assertEqual(links, ["https://solpq.xyz/transactions/" + anchor])
+        sys.path.insert(0, str(ROOT))
+        import solpq
+
+        link = solpq.compatibility_link
+        self.assertTrue(link({"decoder": "kit"}).endswith("#code-matrix"))
+        self.assertTrue(
+            link({"decoder": "kit", "entry": "decode"}).endswith("#project-tests")
+        )
+        self.assertTrue(link({}).endswith("#sdk-tests"))
+
     def test_constellation_report_uses_its_snapshot_and_url(self):
         done = self.run_cli(
             "report", "anza-xyz/kit", "--index", "constellation", "--json"

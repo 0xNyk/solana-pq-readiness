@@ -22,7 +22,8 @@
   margin: 10px 0;
   max-width: 76ch;
 }
-.guide a {
+.guide a,
+.agents a {
   color: var(--ink);
   text-underline-offset: 3px;
 }
@@ -92,9 +93,6 @@
   grid-template-columns: 32px 1fr;
   gap: 10px 12px;
 }
-.guide dt {
-  color: var(--ink);
-}
 .guide dd {
   margin: 0;
   color: var(--soft);
@@ -160,10 +158,6 @@
 }
 .agents li {
   margin: 6px 0;
-}
-.agents a {
-  color: var(--ink);
-  text-underline-offset: 3px;
 }
 .agents code {
   font: 14px/1.65 var(--mono-font);
