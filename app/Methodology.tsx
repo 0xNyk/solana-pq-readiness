@@ -114,7 +114,11 @@ export default function Methodology({
             libraries in Go, Python, C#, Java and Kotlin. In repositories that
             cover many chains, we scan only the Solana folders. A few size
             limits that belong to the legacy format were checked by hand and do
-            not count.
+            not count.{" "}
+            <a href="/#scoring" onClick={() => dialog.current?.close()}>
+              See the full 50/20/10/20 breakdown
+            </a>
+            .
           </p>
         )}
         <p>

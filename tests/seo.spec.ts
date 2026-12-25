@@ -8,6 +8,7 @@ import { waitForPageEffects } from "./helpers";
 type JsonLdEntry = {
   "@type"?: string;
   name?: string;
+  description?: string;
   about?: { name?: string };
   variableMeasured?: unknown;
 };
@@ -66,6 +67,18 @@ test.describe("technical SEO", () => {
       "content",
       /Solana Post-Quantum Readiness/,
     );
+    const avgScoreText = `${snapshot.avg_score}/100`;
+    const passedText = `${snapshot.runtime_counts.PASSED} passing V2 runtime`;
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      new RegExp(avgScoreText.replace(".", "\\.")),
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", new RegExp(avgScoreText.replace(".", "\\.")));
+    await expect(
+      page.locator('meta[name="twitter:description"]'),
+    ).toHaveAttribute("content", new RegExp(avgScoreText.replace(".", "\\.")));
     const graph = await jsonLd(page);
     expect(graph.some((entry) => entry["@type"] === "WebSite")).toBeTruthy();
     const datasets = graph.filter((entry) => entry["@type"] === "Dataset");
@@ -74,6 +87,8 @@ test.describe("technical SEO", () => {
     );
     if (!dataset) throw new Error("Dataset JSON-LD is missing");
     expect(dataset.name).toContain("Solana");
+    expect(dataset.description).toContain(avgScoreText);
+    expect(dataset.description).toContain(passedText);
     expect(dataset.variableMeasured).toEqual(
       expect.arrayContaining([expect.stringMatching(/TxV2|ML-DSA/i)]),
     );

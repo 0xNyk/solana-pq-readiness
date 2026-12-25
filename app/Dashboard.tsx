@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   csv,
@@ -36,6 +36,7 @@ function download(rows: Summary[], kind: IndexKind) {
 }
 /** Phones start with this many rows. Wider screens show them all. */
 const shortList = 20;
+const nameCollator = new Intl.Collator("en");
 
 export default function Dashboard({
   rows,
@@ -62,27 +63,54 @@ export default function Dashboard({
   const columns = isCon ? constellationChecks : pqChecks;
   const signalIndex = columns.findIndex((c) => c.key === signal);
   const query = search.trim().toLowerCase();
-  const visible = rows
-    .filter(
-      (r) =>
-        (!signal ||
-          (coverage
-            ? r.statuses[signalIndex] === coverage
-            : r.statuses[signalIndex] !== "PASS")) &&
-        (!runtime || runtime === r.runtime_status) &&
-        (!category || category === r.category) &&
-        (!query ||
-          [r.name, r.repo, r.category, r.language].some((s) =>
-            s.toLowerCase().includes(query),
-          )),
-    )
-    .sort((a, b) => {
-      const byName = a.name.localeCompare(b.name, "en");
-      if (sort === "name") return byName;
-      return (
-        (sort === "high" ? b.score - a.score : a.score - b.score) || byName
-      );
-    });
+  const indexed = useMemo(
+    () =>
+      rows.map((row) => ({
+        row,
+        fields: [
+          row.name.toLowerCase(),
+          row.repo.toLowerCase(),
+          row.category.toLowerCase(),
+          row.language.toLowerCase(),
+        ],
+      })),
+    [rows],
+  );
+  const categories = useMemo(
+    () => Array.from(new Set(rows.map((r) => r.category))),
+    [rows],
+  );
+  const runtimeCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const r of rows) {
+      if (r.runtime_status)
+        counts[r.runtime_status] = (counts[r.runtime_status] ?? 0) + 1;
+    }
+    return counts;
+  }, [rows]);
+  const visible = useMemo(
+    () =>
+      indexed
+        .filter(
+          ({ row: r, fields }) =>
+            (!signal ||
+              (coverage
+                ? r.statuses[signalIndex] === coverage
+                : r.statuses[signalIndex] !== "PASS")) &&
+            (!runtime || runtime === r.runtime_status) &&
+            (!category || category === r.category) &&
+            (!query || fields.some((s) => s.includes(query))),
+        )
+        .map(({ row }) => row)
+        .sort((a, b) => {
+          const byName = nameCollator.compare(a.name, b.name);
+          if (sort === "name") return byName;
+          return (
+            (sort === "high" ? b.score - a.score : a.score - b.score) || byName
+          );
+        }),
+    [indexed, signal, coverage, signalIndex, runtime, category, query, sort],
+  );
   const short = !full && visible.length > shortList;
   function showAll() {
     flushSync(() => setFull(true));
@@ -155,7 +183,7 @@ export default function Dashboard({
             aria-label="Category"
           >
             <option value="">All categories</option>
-            {Array.from(new Set(rows.map((r) => r.category))).map((c) => (
+            {categories.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -228,8 +256,7 @@ export default function Dashboard({
               <option value="">All V2 results</option>
               {Object.entries(runtimeLabels).map(([key, label]) => (
                 <option key={key} value={key}>
-                  {label} ({rows.filter((r) => r.runtime_status === key).length}
-                  )
+                  {label} ({runtimeCounts[key] ?? 0})
                 </option>
               ))}
             </select>

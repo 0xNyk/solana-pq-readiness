@@ -20,6 +20,7 @@ const everySection = (page: Page) => ({
   Index: {
     Overview: page === "pq" ? "#content" : "/",
     Repositories: (page === "pq" ? "" : "/") + "#repositories",
+    "Scoring rules": (page === "pq" ? "" : "/") + "#scoring",
     "Mainnet programs": (page === "pq" ? "" : "/") + "#mainnet-elf-layer",
     "Wallet demo": "/demo/",
     "Developer guide": "/developers/",
@@ -54,6 +55,7 @@ const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
       "Repository report": {
         "Post-quantum checks": "#content",
         "Constellation checks": "#constellation",
+        "PQ scoring rules": "/#scoring",
         "PQ repositories": "/#repositories",
         "Constellation repositories": "/constellation/#repositories",
       },
