@@ -1,3 +1,4 @@
+import kib12Caps from "../compat/kib12-caps.json";
 import untested from "../compat/untested.json";
 
 export const checks = [
@@ -118,12 +119,11 @@ const reviewed: Record<
   },
 };
 /** Limits outside the parser we tested, read in the code at one commit. */
-export const caps: Record<string, { commit: string; why: string }> = {
-  "apfitzge/agave": {
-    commit: "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
-    why: "The validator refuses V2 transactions above 8,192 bytes. We read this limit in runtime-transaction/src/transaction_limits.rs.",
-  },
-};
+export const caps: Record<string, { commit: string; why: string }> = kib12Caps;
+export function kib12CapFor(repo: string) {
+  const lower = repo.toLowerCase();
+  return Object.entries(caps).find(([key]) => key.toLowerCase() === lower)?.[1];
+}
 /** Only a test earns a yes. A size limit in the code can earn a no. Other source matches are possible blockers. */
 export function support(repo: Repository): Support {
   const test = repo.runtime_evidence;
@@ -152,7 +152,7 @@ export function support(repo: Repository): Support {
     const full = test.outcomes.filter((o) => o.bytes === 8192);
     const read = full.length > 0 && full.every((o) => o.result === "ok");
     const large = at("12288");
-    const cap = caps[repo.repo];
+    const cap = kib12CapFor(repo.repo);
     return {
       pq: {
         answer: test.passed === test.fixtures ? "YES" : "PARTIAL",
@@ -231,7 +231,6 @@ export type Tier = keyof typeof tiers;
 export function tierOf(row: {
   grade: string;
   score: number;
-  max_score?: number;
   statuses?: string[];
   checks?: Record<string, { status: string }>;
 }): Tier {
@@ -285,6 +284,7 @@ export type Repository = {
     fixtures: number;
     outcomes: { transaction: string; bytes: number; result: string }[];
     size_probes?: SizeProbes;
+    pq_runtime?: { tested: number; passed: number };
     experimental?: {
       version: string;
       passed: number;

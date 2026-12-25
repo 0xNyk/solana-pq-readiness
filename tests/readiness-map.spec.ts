@@ -75,13 +75,11 @@ function stripsFor(map: (typeof maps)[number], key: string) {
 }
 
 test("source strong needs 80% of 50 source points (40) and no failed check", () => {
-  const tier = (score: number) =>
-    tierOf({ grade: "SOURCE", score, max_score: 100 });
+  const tier = (score: number) => tierOf({ grade: "SOURCE", score });
   expect(
     tierOf({
       grade: "SOURCE",
       score: 40,
-      max_score: 100,
       statuses: ["PASS", "FAIL"],
     }),
   ).toBe("SOURCE_PARTIAL");
@@ -94,9 +92,7 @@ test("source strong needs 80% of 50 source points (40) and no failed check", () 
     "SOURCE_PARTIAL",
     "SOURCE_PARTIAL",
   ]);
-  expect(tierOf({ grade: "LIMITED", score: 30, max_score: 100 })).toBe(
-    "LIMITED",
-  );
+  expect(tierOf({ grade: "LIMITED", score: 30 })).toBe("LIMITED");
 });
 
 for (const mapConfig of maps) {

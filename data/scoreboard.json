@@ -96,6 +96,12 @@
           "fix": "Remove fixed 64-byte signature size assumptions so 2,420-byte ML-DSA-44 signatures fit across all paths.",
           "evidence": [
             {
+              "file": "packages/parsers/src/transaction/size.ts",
+              "line": 12,
+              "url": "https://github.com/solana-foundation/explorer/blob/b60cf5c04470b9ceac0bde7d04b036db7c6b59f0/packages/parsers/src/transaction/size.ts#L12",
+              "snippet": "const SIGNATURE_BYTES = 64;"
+            },
+            {
               "file": "app/entities/signature-scheme/lib/signature-scheme.ts",
               "line": 2,
               "url": "https://github.com/solana-foundation/explorer/blob/b60cf5c04470b9ceac0bde7d04b036db7c6b59f0/app/entities/signature-scheme/lib/signature-scheme.ts#L2",
@@ -864,6 +870,12 @@
           "summary": "Includes ML-DSA / post-quantum primitives, but hardcoded 64-byte signature sizes remain in source.",
           "fix": "Remove fixed 64-byte signature size assumptions so 2,420-byte ML-DSA-44 signatures fit across all paths.",
           "evidence": [
+            {
+              "file": "rust/src/ledger/mod.rs",
+              "line": 491,
+              "url": "https://github.com/solana-foundation/solana-keychain/blob/554715b9010eb3bf815b42acba2d11ef3e01da21/rust/src/ledger/mod.rs#L491",
+              "snippet": "let sig_bytes: [u8; 64] = tokio::task::spawn_blocking(move || {"
+            },
             {
               "file": "rust/src/lib.rs",
               "line": 150,

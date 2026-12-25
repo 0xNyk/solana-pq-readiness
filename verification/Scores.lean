@@ -246,7 +246,7 @@ theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
   · split at h <;> contradiction
 
 -- Each theorem applied to concrete values. `by decide` proves every condition, so no theorem can
--- hold only because its conditions are impossible. The named rows are from December 23, 2026.
+-- hold only because its conditions are impossible. The named rows are from December 25, 2026.
 -- tests/test_lean_proofs.py requires an example for every theorem.
 
 -- solana-foundation/explorer: three checks passed and two were partial, four of four V2 tests, 12 KiB passed, no PQ runtime yet.

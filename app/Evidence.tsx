@@ -16,10 +16,12 @@ import { receiptFor } from "../lib/receipts";
 function BoundaryResults({
   probes,
   listed = true,
+  experimental = false,
 }: {
   probes?: SizeProbes;
   /** The transactions page lists the published SDK builds only. */
   listed?: boolean;
+  experimental?: boolean;
 }) {
   if (!probes) return null;
   const counts = probes.exact_at_limit;
@@ -32,8 +34,10 @@ function BoundaryResults({
         "Offline round trips"
       )}{" "}
       at 8 KiB: {counts["8192"].passed}/{counts["8192"].tested} · at 12 KiB:{" "}
-      {counts["12288"].passed}/{counts["12288"].tested}. Passing 12 KiB adds 10
-      points when V2 runtime tests also pass and no 8 KiB cap applies.
+      {counts["12288"].passed}/{counts["12288"].tested}.{" "}
+      {experimental
+        ? "Experimental preview probes are unscored."
+        : "Passing 12 KiB adds 10 points when V2 runtime tests also pass and no 8 KiB cap applies."}
     </>
   );
 }
@@ -218,7 +222,7 @@ export function Evidence({
                   Experimental {build.version} passed {build.passed} of{" "}
                   {repo.runtime_evidence?.fixtures} fixtures. Only the stable
                   release counts toward this score.
-                  <BoundaryResults probes={build.size_probes} />
+                  <BoundaryResults probes={build.size_probes} experimental />
                 </p>
               ))}
               <details>

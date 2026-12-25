@@ -1,4 +1,4 @@
-import { caps, checks, type Repository } from "./audit";
+import { checks, kib12CapFor, type Repository } from "./audit";
 import { reportPath, source, officialOrigin } from "./site";
 
 export type Step = { key: string; gain: number; title: string; detail: string };
@@ -86,7 +86,7 @@ function v2Steps(repo: Repository): Step[] {
 }
 
 function kib12Step(repo: Repository): Step {
-  const cap = caps[repo.repo];
+  const cap = kib12CapFor(repo.repo);
   if (cap?.commit === repo.head_sha) {
     return {
       key: "kib12",

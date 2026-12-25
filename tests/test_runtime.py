@@ -380,7 +380,7 @@ export const TransactionRaw = {
             with self.assertRaises(ValueError):
                 check_boundaries(invalid)
 
-    def test_offline_probes_match_exact_build_and_are_unscored(self):
+    def test_offline_probes_match_exact_build_and_score_12kib(self):
         proof = runtime.measurements()["anza-xyz/kit"]
         release = proof["size_probes"]["exact_at_limit"]
         preview = proof["experimental"][0]["size_probes"]["exact_at_limit"]
@@ -391,6 +391,38 @@ export const TransactionRaw = {
             runtime.runtime_fields("anza-xyz/kit")["runtime_status"], "FAILED"
         )
         self.assertNotIn("size_probes", runtime.measurements()["kevinheavey/solders"])
+        self.assertTrue(
+            runtime.kib12_passed(
+                "solana-foundation/explorer",
+                runtime.measurements()["solana-foundation/explorer"],
+            )
+        )
+        self.assertFalse(
+            runtime.kib12_passed("anza-xyz/kit", proof)
+        )
+        # Strict type guards reject booleans and non-dict structures in kib12/pq_runtime.
+        for bad in (
+            None,
+            "not-a-dict",
+            {"size_probes": {"exact_at_limit": {"12288": {"tested": True, "passed": True}}}},
+            {"size_probes": {"exact_at_limit": {"12288": {"tested": 0, "passed": 0}}}},
+            {"size_probes": "bad"},
+        ):
+            self.assertFalse(runtime.kib12_passed("example/app", bad), bad)
+        for bad in (
+            None,
+            "not-a-dict",
+            {"pq_runtime": {"tested": True, "passed": True}},
+            {"pq_runtime": {"tested": 0, "passed": 0}},
+            {"pq_runtime": "bad"},
+        ):
+            self.assertFalse(runtime.pq_runtime_passed("example/app", bad), bad)
+        # v2_failure strips pq_runtime alongside outcomes/experimental/size_probes.
+        failed_with_pq = {**proof, "pq_runtime": {"tested": 1, "passed": 0}}
+        with patch.object(
+            runtime, "measurements", return_value={"anza-xyz/kit": failed_with_pq}
+        ):
+            self.assertNotIn("pq_runtime", runtime.runtime_fields("anza-xyz/kit")["v2_failure"])
 
     def test_boundary_builds_cannot_disappear_or_cross_versions(self):
         profile = json.loads((runtime.COMPAT / "boundaries.json").read_text())

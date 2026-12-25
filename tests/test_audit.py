@@ -648,11 +648,14 @@ fn log() { println!("old 1232-byte cap"); }
     def test_ml_dsa_44_names_count_but_fixtures_and_stories_do_not(self):
         source = "const SIGNATURE_BYTES = 64;\n"
         support = "if (isMlDsa44Signature(signature)) return scheme.mlDsa44;"
-        # PQ primitives plus a hardcoded 64-byte signature size earn PARTIAL (10); without fixed 64-byte they earn PASS (20).
+        # PQ primitives plus a hardcoded 64-byte signature size earn PARTIAL (10) and cite the 64-byte line first.
         with_fixed = self.score_fixture({"src/a.ts": source + support})["checks"]["crypto_assumptions"]
         self.assertEqual((with_fixed["status"], with_fixed["points"]), ("PARTIAL", 10))
         self.assertIn("64-byte", with_fixed["summary"])
         self.assertTrue(with_fixed["fix"].endswith("."))
+        self.assertEqual(len(with_fixed["evidence"]), 2)
+        self.assertIn("SIGNATURE_BYTES = 64", with_fixed["evidence"][0]["snippet"])
+        self.assertIn("isMlDsa44Signature", with_fixed["evidence"][1]["snippet"])
         without_fixed = self.score_fixture({"src/a.ts": support})["checks"]["crypto_assumptions"]
         self.assertEqual((without_fixed["status"], without_fixed["points"]), ("PASS", 20))
         # No classical Ed25519 coupling and no PQ primitives earn PARTIAL (10).

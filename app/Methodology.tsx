@@ -101,11 +101,11 @@ export default function Methodology({
             may differ from the scanned commit. Checks for missing dependencies
             may have no source line to cite. Readiness is broad at 80-100
             points, moderate at 50-79, limited at 25-49 and minimal below 25. A
-            pass can mean the scanner found nothing to flag. The wire check
-            looks for unresolved legacy limits. A V1 constant cannot clear a
-            flagged cap. A pass does not prove larger transactions work. The SDK
-            check only shows which library a repository uses. For results from
-            running the code, see{" "}
+            pass can mean the scanner found nothing to flag, except on
+            signatures and SDKs. The wire check looks for unresolved legacy
+            limits. A V1 constant cannot clear a flagged cap. A pass does not
+            prove larger transactions work. The SDK check only shows which
+            library a repository uses. For results from running the code, see{" "}
             <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
             are not scored. The scanner reads TypeScript, JavaScript, Rust, Go

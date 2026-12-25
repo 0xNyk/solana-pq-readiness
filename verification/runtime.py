@@ -445,18 +445,13 @@ def runtime_fields(repo, head=None):
         fields["v2_failure"] = {
             k: v
             for k, v in evidence.items()
-            if k not in {"outcomes", "experimental", "size_probes"}
+            if k not in {"outcomes", "experimental", "size_probes", "pq_runtime"}
         }
     return fields
 
 
 # Projects whose code outside the tested parser enforces a limit below 12,288 B at the recorded commit.
-KIB12_CAPS = {
-    "apfitzge/agave": {
-        "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
-        "reason": "The validator refuses V2 transactions above 8,192 bytes in runtime-transaction/src/transaction_limits.rs.",
-    },
-}
+KIB12_CAPS = json.loads((COMPAT / "kib12-caps.json").read_text())
 
 
 def kib12_capped(repo, head=None):
@@ -465,18 +460,24 @@ def kib12_capped(repo, head=None):
 
 
 def kib12_passed(repo, evidence, head=None):
-    if not evidence or kib12_capped(repo, head):
+    if not isinstance(evidence, dict) or kib12_capped(repo, head):
         return False
-    probe = evidence.get("size_probes", {}).get("exact_at_limit", {}).get("12288")
-    return bool(
-        probe and probe.get("tested", 0) > 0 and probe.get("passed") == probe.get("tested")
-    )
+    probes = evidence.get("size_probes")
+    exact = probes.get("exact_at_limit") if isinstance(probes, dict) else None
+    probe = exact.get("12288") if isinstance(exact, dict) else None
+    if not isinstance(probe, dict):
+        return False
+    tested, passed = probe.get("tested"), probe.get("passed")
+    return type(tested) is int and type(passed) is int and tested > 0 and passed == tested
 
 
 def pq_runtime_passed(repo, evidence, head=None):
     """Whether a stable build passed verified end-to-end PQ signing/verification tests."""
-    pq = (evidence or {}).get("pq_runtime")
-    return bool(pq and pq.get("tested", 0) > 0 and pq.get("passed") == pq.get("tested"))
+    pq = evidence.get("pq_runtime") if isinstance(evidence, dict) else None
+    if not isinstance(pq, dict):
+        return False
+    tested, passed = pq.get("tested"), pq.get("passed")
+    return type(tested) is int and type(passed) is int and tested > 0 and passed == tested
 
 
 def score_fields(repo, checks, head=None):

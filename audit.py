@@ -2676,7 +2676,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "points": 10,
                 "summary": "Includes ML-DSA / post-quantum primitives, but hardcoded 64-byte signature sizes remain in source.",
                 "fix": "Remove fixed 64-byte signature size assumptions so 2,420-byte ML-DSA-44 signatures fit across all paths.",
-                "evidence": crypto_pq_support[:1],
+                "evidence": [fixed_signature, *crypto_pq_support[:1]],
             }
         else:
             checks["crypto_assumptions"] = {
