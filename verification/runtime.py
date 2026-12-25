@@ -302,7 +302,7 @@ def collect_libraries(results, wires):
         key = row["transaction"]
         if key not in formats or key in build:
             raise ValueError(f"{row['sdk']} {row['version']}: unknown or duplicate fixture")
-        if row["result"] not in {"ok", "cannot read", "different bytes"}:
+        if row["result"] not in {"ok", "cannot read", "read only", "different bytes"}:
             raise ValueError(f"{row['sdk']} {row['version']}: unknown result {row['result']}")
         if formats[key] in ("legacy", "v0") and row["result"] != "ok":
             raise ValueError(f"{row['sdk']} {row['version']}: failed format control")
