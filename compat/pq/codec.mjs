@@ -3,9 +3,9 @@
  * Mirrors lib/sdk/txv2.ts and lib/sdk/pda.ts byte-for-byte with zero extra dependencies.
  */
 import { createHash } from "node:crypto";
-import { ed25519 } from "@noble/curves/ed25519";
-import { blake3 } from "@noble/hashes/blake3";
-import { ml_dsa44 } from "@noble/post-quantum/ml-dsa";
+import { ed25519 } from "@noble/curves/ed25519.js";
+import { blake3 } from "@noble/hashes/blake3.js";
+import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 
 export const SIGNATURE_SCHEME_ED25519 = 0x00;
 export const SIGNATURE_SCHEME_ML_DSA_44 = 0x01;
@@ -101,7 +101,7 @@ export function encodeBase58(bytes) {
 export function isOnEd25519Curve(bytes) {
   if (bytes.length !== 32) return false;
   try {
-    ed25519.ExtendedPoint.fromHex(bytes);
+    ed25519.Point.fromBytes(bytes, true);
     return true;
   } catch {
     return false;
@@ -238,11 +238,16 @@ export function generateEd25519Keypair(seed) {
 
 /** Deterministic FIPS 204 ML-DSA-44 signing (rnd = 0^32, ctx = 32-byte signer PDA). */
 export function mlDsa44SignDeterministic(secretKey, messageBytes, contextBytes) {
-  return ml_dsa44.sign(secretKey, messageBytes, contextBytes, new Uint8Array(32));
+  return ml_dsa44.sign(messageBytes, secretKey, {
+    context: contextBytes,
+    extraEntropy: false,
+  });
 }
 
 export function mlDsa44Verify(publicKey, messageBytes, signatureBytes, contextBytes) {
-  return ml_dsa44.verify(publicKey, messageBytes, signatureBytes, contextBytes);
+  return ml_dsa44.verify(signatureBytes, messageBytes, publicKey, {
+    context: contextBytes,
+  });
 }
 
 export function computeTransactionV2Id(serializedMessageV2) {

@@ -1,5 +1,5 @@
-import { ed25519 } from "@noble/curves/ed25519";
-import { sha256 } from "@noble/hashes/sha2";
+import { ed25519 } from "@noble/curves/ed25519.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { decodeBase58, encodeBase58 } from "./base58";
 import {
   ED25519_PUBLIC_KEY_BYTES,
@@ -52,7 +52,7 @@ export function toAddressBytes(address: string | Uint8Array): Uint8Array {
 export function isOnEd25519Curve(bytes: Uint8Array): boolean {
   if (bytes.length !== 32) return false;
   try {
-    ed25519.ExtendedPoint.fromHex(bytes);
+    ed25519.Point.fromBytes(bytes, true);
     return true;
   } catch {
     return false;
