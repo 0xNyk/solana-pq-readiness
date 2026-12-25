@@ -40,6 +40,9 @@ const rays = Array.from({ length: 20 }, (_, i) => {
   };
 });
 
+const background = "#09090b";
+const artBox = { x: 600, y: 0, width: 600, height: 510 };
+
 // Drawn once per worker: this SVG took most of each card's render time.
 let art: Promise<string> | undefined;
 
@@ -48,12 +51,16 @@ async function renderArt() {
     <div
       style={{
         display: "flex",
-        background: "#09090b",
+        background,
         width: "100%",
         height: "100%",
       }}
     >
-      <svg width="600" height="510" viewBox="600 0 600 510">
+      <svg
+        width={artBox.width}
+        height={artBox.height}
+        viewBox={`${artBox.x} ${artBox.y} ${artBox.width} ${artBox.height}`}
+      >
         {nodes.map(({ x, y }) => (
           <circle
             key={x + "," + y}
@@ -81,7 +88,7 @@ async function renderArt() {
         <circle cx={focal.x} cy={focal.y} r="5" fill="#fafafa" />
       </svg>
     </div>,
-    { width: 600, height: 510 },
+    { width: artBox.width, height: artBox.height, fonts: [fonts[0]] },
   );
   const png = Buffer.from(await image.arrayBuffer());
   return "data:image/png;base64," + png.toString("base64");
@@ -92,12 +99,15 @@ export async function shareCard(
   label: string,
   metrics: [string, string][],
 ) {
-  art ??= renderArt();
+  art ??= renderArt().catch((error) => {
+    art = undefined;
+    throw error;
+  });
   return new ImageResponse(
     <div
       style={{
         display: "flex",
-        background: "#09090b",
+        background,
         color: "#fafafa",
         width: "100%",
         height: "100%",
@@ -107,12 +117,14 @@ export async function shareCard(
     >
       <img
         src={await art}
-        width={600}
-        height={510}
-        style={{ position: "absolute", top: 0, left: 600 }}
+        alt=""
+        width={artBox.width}
+        height={artBox.height}
+        style={{ position: "absolute", top: artBox.y, left: artBox.x }}
       />
       <div
         style={{
+          position: "relative",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
