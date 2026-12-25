@@ -130,3 +130,56 @@ class ImpactTests(unittest.TestCase):
             self.assertEqual(
                 (root / "index.ts").read_text(), (src / "index.ts").read_text()
             )
+
+    def test_scan_restricts_monorepos_to_solana_paths(self):
+        with (
+            tempfile.TemporaryDirectory() as source,
+            tempfile.TemporaryDirectory() as solana_only,
+        ):
+            src, baseline_root = Path(source), Path(solana_only)
+            subprocess.run(["git", "init", "-q", source], check=True)
+            solana_files = {
+                "typescript/packages/cdp-sdk/package.json": '{"dependencies": {"@solana/kit": "^5.0.0"}}\n',
+                "typescript/packages/cdp-sdk/src/accounts/solana/index.ts": "export const ok = 1;\n",
+            }
+            other_files = {
+                "package.json": '{"dependencies": {"@solana/web3.js": "^1.98.0"}}\n',
+                "typescript/packages/cdp-sdk/src/accounts/solana-extra/bad.ts": (
+                    "const MAX_TX_SIZE = 1232;\n"
+                    "if (bytes.length > MAX_TX_SIZE) throw new Error('too big');\n"
+                    "if (!PublicKey.isOnCurve(owner.toBytes())) throw new Error('off curve');\n"
+                    "ComputeBudgetProgram.setComputeUnitPrice({microLamports: price});\n"
+                ),
+            }
+            for rel, content in {**solana_files, **other_files}.items():
+                path = src / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+            for rel, content in solana_files.items():
+                path = baseline_root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+            subprocess.run(["git", "-C", source, "add", "."], check=True)
+            tree = (
+                subprocess.check_output(["git", "-C", source, "write-tree"])
+                .strip()
+                .decode()
+            )
+            repo = "coinbase/cdp-sdk"
+            row = dict(
+                repo=repo,
+                url=f"https://github.com/{repo}",
+                stars=0,
+                language="TypeScript",
+                default_branch="main",
+                pushed_at=None,
+            )
+            item = next(item for item in REPOS if item[1] == repo)
+            pq_baseline = analyze_checkout(
+                item,
+                baseline_root,
+                dict(row, full_name=repo, html_url=row["url"]),
+                tree,
+            )
+            self.assertEqual(scan(src, row, tree, False), pq_baseline["score"])
+            self.assertEqual(scan(src, row, tree, True), 0)
