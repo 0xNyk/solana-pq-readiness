@@ -912,9 +912,9 @@ _NON_KEY_RECEIVER = re.compile(
 )
 
 
-# Kit also ships as separate packages, such as @solana/transactions.
+# Kit also ships as separate packages, such as @solana/transactions. The packages listed here belong to web3.js v1 or to tooling.
 _KIT_IMPORT = re.compile(
-    r"""(?:\bfrom|\bimport|\b(?:require|import)\s*\()\s*['"](?:gill|@solana/(?:kit|accounts|addresses|codecs|instructions|keys|programs|rpc|signers|transactions|transaction-messages))(?:/[^'"\n]*)?['"]"""
+    r"""(?:\bfrom|\bimport|\b(?:require|import)\s*\()\s*['"](?:gill|@solana-program/[\w-]+|@solana/(?!web3\.js|spl-|wallet-|buffer-layout|pay\b|actions|eslint|prettier|tsconfig)[\w.-]+)(?:/[^'"\n]*)?['"]"""
 )
 _WEB3_IMPORT = re.compile(r"""(?:\bfrom|\bimport|\b(?:require|import)\s*\()\s*['"]@solana/web3\.js(?:/[^'"\n]*)?['"]""")
 
@@ -1096,7 +1096,7 @@ def is_destructured(code, at):
 
 # Other ways to build the same instructions: the Umi helpers from mpl-toolbox, the Rust helper from sanctum-solana-utils,
 # and instruction data written by hand, where 2 sets the compute unit limit and 3 sets the price.
-_UMI_BUDGET_CALL = re.compile(r"(?<![\w$.])(setComputeUnit(?:Price|Limit)\s*\()(?=\s*(?:(?:[\w$]{1,40}\.){0,4}umi\s*,|context\s*:))")
+_UMI_BUDGET_CALL = re.compile(r"(?<![\w$.])(setComputeUnit(?:Price|Limit)\s*\()(?=\s*(?:(?:[\w$]{1,40}\.){0,4}umi\s*,|context\s*:\s*Pick\s*<))")
 _RUST_BUDGET_HELPER = re.compile(r"\bComputeBudgetIxs::new\(|\bcompute_budget\((?=\s*[23]\s*,)")
 _RUST_BUDGET_DATA = re.compile(r"\.push\((?=\s*SET_COMPUTE_UNIT_(?:LIMIT|PRICE)\b)")
 
@@ -1998,7 +1998,7 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     v1_breaking_calls = []
     has_web3_v1_dep = False
     has_kit_or_v2_dep = False
-    has_web3_v2_dep = False
+    web3_v2_folders = {}  # For each package that lists web3.js: whether it is v2 or later.
     generates_kit_client = False
     has_mldsa_dep = False
     has_rust_manifest = False
@@ -2034,10 +2034,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                         if dn == "@solana/kit":
                             has_kit_or_v2_dep = True
                         if dn == "@solana/web3.js" and isinstance(version, str):
-                            if re.search(r"(^|[^\d])(2|3|4)\.", version) or "experimental" in version:
-                                has_kit_or_v2_dep = has_web3_v2_dep = True
-                            elif re.search(r"(^|[^\d])1\.", version) or version in ("*", "latest"):
+                            if re.search(r"(?<![\d.])(2|3|4)\.", version) or "experimental" in version:
+                                has_kit_or_v2_dep = True
+                                web3_v2_folders[Path(rel).parent] = True
+                            elif re.search(r"(?<![\d.])1\.", version) or version in ("*", "latest"):
                                 has_web3_v1_dep = True
+                                web3_v2_folders.setdefault(Path(rel).parent, False)
                                 if manifest_v1_evidence is None:
                                     for idx, l in enumerate(raw.splitlines(), 1):
                                         if "@solana/web3.js" in l:
@@ -2350,9 +2352,12 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
     wire_txv2_support.extend(js_switches.values())
     incomplete = next((f for f in js_switches if f in js_v1_only), None)
     # A dependency that no source file imports is test tooling or a leftover.
-    js_texts = [p.read_text(encoding="utf-8") for r, p in src_files if r.endswith((".ts", ".tsx", ".js", ".mjs", ".cjs"))]
+    # An import of web3.js uses the version that the closest package.json lists.
+    js_texts = [(r, p.read_text(encoding="utf-8")) for r, p in src_files if r.endswith((".ts", ".tsx", ".js", ".mjs", ".cjs"))]
     sdk_imported = generates_kit_client or any(
-        imports_package(_KIT_IMPORT, text) or has_web3_v2_dep and imports_package(_WEB3_IMPORT, text) for text in js_texts
+        imports_package(_KIT_IMPORT, text)
+        or next((web3_v2_folders[d] for d in Path(r).parents if d in web3_v2_folders), False) and imports_package(_WEB3_IMPORT, text)
+        for r, text in js_texts
     )
     uses_modern_sdk = has_kit_or_v2_dep and sdk_imported
     # Record facts before verdicts. Lean independently applies the decision rules.

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T00:06:59Z",
+  "generated_at": "2026-12-25T00:16:50Z",
   "audit_date": "Dec 25, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 246,
-  "avg_score": 38.2,
+  "avg_score": 38.3,
   "grade_counts": {
     "BROAD": 2,
     "MODERATE": 0,
@@ -47,10 +47,10 @@
       "non_pass_pct": 23.6
     },
     "sdk_readiness": {
-      "fail_count": 35,
-      "partial_count": 149,
+      "fail_count": 34,
+      "partial_count": 150,
       "pass_count": 62,
-      "fail_pct": 14.2,
+      "fail_pct": 13.8,
       "non_pass_pct": 74.8
     }
   },
@@ -5994,7 +5994,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
-        "sdkImported": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -13823,7 +13823,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
-        "sdkImported": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -14413,7 +14413,7 @@
         "directBudget": 0,
         "optionalBudget": 0,
         "modernSdk": false,
-        "sdkImported": false,
+        "sdkImported": true,
         "legacyCall": false,
         "legacySdk": false,
         "jsManifest": true
@@ -25430,7 +25430,7 @@
         "directBudget": 5,
         "optionalBudget": 2,
         "modernSdk": false,
-        "sdkImported": false,
+        "sdkImported": true,
         "legacyCall": true,
         "legacySdk": true,
         "jsManifest": true
@@ -29092,6 +29092,190 @@
       }
     },
     {
+      "name": "Light Protocol",
+      "repo": "Lightprotocol/light-protocol",
+      "url": "https://github.com/Lightprotocol/light-protocol",
+      "category": "Wallets, Infra & Core Baseline",
+      "stars": 341,
+      "language": "Rust",
+      "default_branch": "main",
+      "head_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "short_sha": "bec7b830",
+      "pushed_at": "2026-12-18",
+      "files_scanned": 1658,
+      "runtime_status": "UNTESTED",
+      "source_score": 20,
+      "source_points": 14,
+      "runtime_points": 0,
+      "score": 14,
+      "max_score": 100,
+      "grade": "MINIMAL",
+      "checks": {
+        "off_curve": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
+          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
+          "evidence": [
+            {
+              "file": "cli/src/commands/compress-spl/index.ts",
+              "line": 61,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/cli/src/commands/compress-spl/index.ts#L61",
+              "snippet": "const sourceAta = getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/v3/get-account-interface.ts",
+              "line": 615,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L615",
+              "snippet": "getAssociatedTokenAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/v3/get-account-interface.ts",
+              "line": 646,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L646",
+              "snippet": "const splTokenAta = getAssociatedTokenAddressSync("
+            }
+          ]
+        },
+        "wire_limit": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
+          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
+              "line": 4,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L4",
+              "snippet": "export const MAX_TRANSACTION_SIZE = 1232;"
+            },
+            {
+              "file": "sdk-libs/client/src/interface/tx_size.rs",
+              "line": 48,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L48",
+              "snippet": "let max_size = max_size.unwrap_or(PACKET_DATA_SIZE);"
+            }
+          ]
+        },
+        "crypto_assumptions": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
+          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
+              "line": 78,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L78",
+              "snippet": "const signaturesSize = compactU16Size(numSigners) + 64 * numSigners;"
+            },
+            {
+              "file": "sdk-libs/client/src/interface/tx_size.rs",
+              "line": 134,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L134",
+              "snippet": "size += compact_len(num_signers) + num_signers * 64;"
+            },
+            {
+              "file": "sdk-libs/program-test/src/logging/mod.rs",
+              "line": 352,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/program-test/src/logging/mod.rs#L352",
+              "snippet": "let sig_bytes: [u8; 64] = signature.as_ref().try_into().unwrap_or([0u8; 64]);"
+            }
+          ]
+        },
+        "txv2_config": {
+          "status": "FAIL",
+          "points": 0,
+          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
+          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
+          "evidence": [
+            {
+              "file": "forester/src/rollover/operations.rs",
+              "line": 307,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/rollover/operations.rs#L307",
+              "snippet": "let compute_budget_instruction = ComputeBudgetInstruction::set_compute_unit_limit(500_000);"
+            },
+            {
+              "file": "forester/src/smart_transaction.rs",
+              "line": 196,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L196",
+              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_price(price));"
+            },
+            {
+              "file": "forester/src/smart_transaction.rs",
+              "line": 199,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L199",
+              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(limit));"
+            }
+          ]
+        },
+        "sdk_readiness": {
+          "status": "PARTIAL",
+          "points": 10,
+          "summary": "Partially adopts @solana/kit or web3.js v2+, but still calls legacy .toBuffer() / findProgramAddressSync() APIs.",
+          "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
+          "evidence": [
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 677,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L677",
+              "snippet": "const seeds = [POOL_SEED, mint.toBuffer()];"
+            },
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 678,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L678",
+              "snippet": "const [address, _] = PublicKey.findProgramAddressSync("
+            },
+            {
+              "file": "js/compressed-token/src/program.ts",
+              "line": 742,
+              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L742",
+              "snippet": "seeds = [Buffer.from('pool'), mint.toBuffer(), Buffer.from([])]; // legacy, 1st"
+            }
+          ]
+        }
+      },
+      "scanner_inputs": {
+        "validator": false,
+        "reject": false,
+        "unsafeAta": true,
+        "safeAta": true,
+        "sizeSupport": false,
+        "hardCap": true,
+        "v1Only": false,
+        "partialSelector": false,
+        "newerCap": false,
+        "pqSource": false,
+        "pqDependency": false,
+        "legacyCrypto": true,
+        "fixedSignature": true,
+        "abstractSigner": true,
+        "header": false,
+        "directBudget": 5,
+        "optionalBudget": 5,
+        "modernSdk": true,
+        "sdkImported": true,
+        "legacyCall": true,
+        "legacySdk": true,
+        "jsManifest": true
+      },
+      "source_check": {
+        "files": 1658,
+        "manifests": 91,
+        "sha256": "289c6ac0f131e2b806e9d8f6dfe372583ded9b5eb1f7fc2a1fba02db98e006f4"
+      },
+      "untested_reason": "Its client asks the RPC server for legacy transactions only.",
+      "library_test": {
+        "package": "@solana/web3.js",
+        "version": "1.98.4",
+        "uses": "Its TypeScript clients are built on this version of web3.js.",
+        "fixtures": 4,
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00"
+      }
+    },
+    {
       "name": "Pyth Crosschain",
       "repo": "pyth-network/pyth-crosschain",
       "url": "https://github.com/pyth-network/pyth-crosschain",
@@ -29623,190 +29807,6 @@
         "fixtures": 4,
         "passed": 0,
         "unreadable": 4,
-        "tested_at": "2026-12-24T20:16+00:00"
-      }
-    },
-    {
-      "name": "Light Protocol",
-      "repo": "Lightprotocol/light-protocol",
-      "url": "https://github.com/Lightprotocol/light-protocol",
-      "category": "Wallets, Infra & Core Baseline",
-      "stars": 341,
-      "language": "Rust",
-      "default_branch": "main",
-      "head_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
-      "short_sha": "bec7b830",
-      "pushed_at": "2026-12-18",
-      "files_scanned": 1658,
-      "runtime_status": "UNTESTED",
-      "source_score": 10,
-      "source_points": 7,
-      "runtime_points": 0,
-      "score": 7,
-      "max_score": 100,
-      "grade": "MINIMAL",
-      "checks": {
-        "off_curve": {
-          "status": "PARTIAL",
-          "points": 10,
-          "summary": "Mixed ATA calls: passes allowOwnerOffCurve in some paths but omits it in 5+ call site(s).",
-          "fix": "Review the affected paths for PDA owners. Preserve signer checks and derive the ATA with the appropriate token program.",
-          "evidence": [
-            {
-              "file": "cli/src/commands/compress-spl/index.ts",
-              "line": 61,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/cli/src/commands/compress-spl/index.ts#L61",
-              "snippet": "const sourceAta = getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/v3/get-account-interface.ts",
-              "line": 615,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L615",
-              "snippet": "getAssociatedTokenAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/v3/get-account-interface.ts",
-              "line": 646,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/get-account-interface.ts#L646",
-              "snippet": "const splTokenAta = getAssociatedTokenAddressSync("
-            }
-          ]
-        },
-        "wire_limit": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found a hardcoded 1,232-byte size cap. That path may reject larger TxV2 transactions.",
-          "fix": "Make max transaction size version-aware (1,232 B for legacy/v0, 8,192 B for TxV2) instead of hardcoding 1,232 B.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
-              "line": 4,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L4",
-              "snippet": "export const MAX_TRANSACTION_SIZE = 1232;"
-            },
-            {
-              "file": "sdk-libs/client/src/interface/tx_size.rs",
-              "line": 48,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L48",
-              "snippet": "let max_size = max_size.unwrap_or(PACKET_DATA_SIZE);"
-            }
-          ]
-        },
-        "crypto_assumptions": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Couples directly to Curve25519 code, 64-byte Ed25519 signatures or the Ed25519 program without PQ abstraction.",
-          "fix": "Replace fixed 64-byte Ed25519 checks and direct Ed25519 calls with scheme-aware signers that accept 2,420-byte ML-DSA-44 signatures.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/v3/utils/estimate-tx-size.ts",
-              "line": 78,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/v3/utils/estimate-tx-size.ts#L78",
-              "snippet": "const signaturesSize = compactU16Size(numSigners) + 64 * numSigners;"
-            },
-            {
-              "file": "sdk-libs/client/src/interface/tx_size.rs",
-              "line": 134,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/client/src/interface/tx_size.rs#L134",
-              "snippet": "size += compact_len(num_signers) + num_signers * 64;"
-            },
-            {
-              "file": "sdk-libs/program-test/src/logging/mod.rs",
-              "line": 352,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/sdk-libs/program-test/src/logging/mod.rs#L352",
-              "snippet": "let sig_bytes: [u8; 64] = signature.as_ref().try_into().unwrap_or([0u8; 64]);"
-            }
-          ]
-        },
-        "txv2_config": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Found legacy compute budget instructions. The scanner found no direct transaction header configuration.",
-          "fix": "Migrate priority fee and CU limits to TxV2 header setters (setPriorityFeeLamports, setComputeUnitLimit, estimateAndSetResourceLimits) for post-quantum transactions.",
-          "evidence": [
-            {
-              "file": "forester/src/rollover/operations.rs",
-              "line": 307,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/rollover/operations.rs#L307",
-              "snippet": "let compute_budget_instruction = ComputeBudgetInstruction::set_compute_unit_limit(500_000);"
-            },
-            {
-              "file": "forester/src/smart_transaction.rs",
-              "line": 196,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L196",
-              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_price(price));"
-            },
-            {
-              "file": "forester/src/smart_transaction.rs",
-              "line": 199,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/forester/src/smart_transaction.rs#L199",
-              "snippet": "final_instructions.push(ComputeBudgetInstruction::set_compute_unit_limit(limit));"
-            }
-          ]
-        },
-        "sdk_readiness": {
-          "status": "FAIL",
-          "points": 0,
-          "summary": "Calls @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) that web3.js 3.x no longer has.",
-          "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
-          "evidence": [
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 677,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L677",
-              "snippet": "const seeds = [POOL_SEED, mint.toBuffer()];"
-            },
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 678,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L678",
-              "snippet": "const [address, _] = PublicKey.findProgramAddressSync("
-            },
-            {
-              "file": "js/compressed-token/src/program.ts",
-              "line": 742,
-              "url": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/js/compressed-token/src/program.ts#L742",
-              "snippet": "seeds = [Buffer.from('pool'), mint.toBuffer(), Buffer.from([])]; // legacy, 1st"
-            }
-          ]
-        }
-      },
-      "scanner_inputs": {
-        "validator": false,
-        "reject": false,
-        "unsafeAta": true,
-        "safeAta": true,
-        "sizeSupport": false,
-        "hardCap": true,
-        "v1Only": false,
-        "partialSelector": false,
-        "newerCap": false,
-        "pqSource": false,
-        "pqDependency": false,
-        "legacyCrypto": true,
-        "fixedSignature": true,
-        "abstractSigner": true,
-        "header": false,
-        "directBudget": 5,
-        "optionalBudget": 5,
-        "modernSdk": true,
-        "sdkImported": false,
-        "legacyCall": true,
-        "legacySdk": true,
-        "jsManifest": true
-      },
-      "source_check": {
-        "files": 1658,
-        "manifests": 91,
-        "sha256": "289c6ac0f131e2b806e9d8f6dfe372583ded9b5eb1f7fc2a1fba02db98e006f4"
-      },
-      "untested_reason": "Its client asks the RPC server for legacy transactions only.",
-      "library_test": {
-        "package": "@solana/web3.js",
-        "version": "1.98.4",
-        "uses": "Its TypeScript clients are built on this version of web3.js.",
-        "fixtures": 4,
-        "passed": 0,
         "tested_at": "2026-12-24T20:16+00:00"
       }
     },

@@ -662,8 +662,10 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.rs", "ixs.extend(ComputeBudgetIxs::new(limit, price));", 0),
             ("src/a.rs", "vec![compute_budget(2, STEP_LIMIT), compute_budget(1, STEP_HEAP)]", 0),
             ("src/a.rs", "data.push(SET_COMPUTE_UNIT_LIMIT);", 0),
+            ("src/a.rs", "data.push(SET_COMPUTE_UNIT_PRICE);", 0),
             # Local setters, heap requests and decoders send no fee instruction.
             ("src/a.ts", "setComputeUnitLimit(event.target.value);", 20),
+            ("src/a.ts", "class A { setComputeUnitLimit(context: Ctx) {} }", 20),
             ("src/a.rs", "vec![compute_budget(1, STEP_HEAP)]", 20),
             ("src/a.rs", "match data[0] { SET_COMPUTE_UNIT_LIMIT => parse(data) }", 20),
         ):
@@ -682,6 +684,12 @@ fn log() { println!("old 1232-byte cap"); }
             (kit, "export const x = 1;", 10),
             (kit, "// import { address } from '@solana/kit';", 10),
             (kit, "import { AccountLayout } from '@solana/spl-token';", 10),
+            (kit, "import { useWallet } from '@solana/wallet-adapter-react';", 10),
+            (kit, "import { fromLegacyPublicKey } from '@solana/compat';", 20),
+            (kit, "import { sequentialInstructionPlan } from '@solana/instruction-plans';", 20),
+            (kit, "import type { Slot } from '@solana/rpc-types';", 20),
+            (kit, "import { getTransferInstruction } from '@solana-program/token';", 20),
+            (kit, "export * from '@solana/kit';", 20),
             (v3, "import { PublicKey } from '@solana/web3.js';", 20),
             (both, "import { PublicKey } from '@solana/web3.js';", 10),
             (both, "import { PublicKey } from '@solana/web3.js';\n" + call, 0),
@@ -691,6 +699,14 @@ fn log() { println!("old 1232-byte cap"); }
             with self.subTest(code=code, manifest=manifest):
                 row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
                 self.assertEqual(row["checks"]["sdk_readiness"]["points"], points)
+        v1 = '{"dependencies":{"@solana/web3.js":"^1.98.0"}}'
+        code = "import { PublicKey } from '@solana/web3.js';"
+        for folder, points in (("old", 10), ("new", 20)):
+            files = {"old/package.json": v1, "new/package.json": v3, f"{folder}/src/a.ts": code}
+            self.assertEqual(self.score_fixture(files)["checks"]["sdk_readiness"]["points"], points)
+        for version in ("^1.2.0", "~1.3.4", "1.3.2"):
+            files = {"package.json": v1.replace("^1.98.0", version), "src/a.ts": code}
+            self.assertEqual(self.score_fixture(files)["checks"]["sdk_readiness"]["points"], 10)
         generated = '{"devDependencies":{"@solana/kit":"^8.0.0","@codama/renderers-js":"^2.2.0"}}'
         row = self.score_fixture({"package.json": generated, "src/lib.rs": ""})
         self.assertEqual(row["checks"]["sdk_readiness"]["points"], 20)

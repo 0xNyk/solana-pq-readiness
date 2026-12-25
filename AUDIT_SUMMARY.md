@@ -2,7 +2,7 @@
 
 - **Audit Date:** Dec 25, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 246
-- **Average Score:** 38.2 / 100 over 111 repositories with something to test
+- **Average Score:** 38.3 / 100 over 111 repositories with something to test
 - **Readiness:** BROAD (2), MODERATE (0), LIMITED (101), MINIMAL (8), SOURCE CHECKS ONLY (135)
 
 ## Failure Rates Across the 5 Checks
@@ -13,7 +13,7 @@
 | Transaction size limits (1,232 B and 4,096 B) | 32 | 28 | 186 | 13.0% | 24.4% |
 | Ed25519 vs PQ Crypto Coupling | 48 | 36 | 162 | 19.5% | 34.1% |
 | ComputeBudget vs TxV2 Header Config | 50 | 8 | 188 | 20.3% | 23.6% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 35 | 149 | 62 | 14.2% | 74.8% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 34 | 150 | 62 | 13.8% | 74.8% |
 
 ## V2 parser results
 
@@ -315,8 +315,8 @@ The five source checks contribute up to 70 points. The newest stable build teste
 | Mayan Swap SDK | `mayan-finance/swap-sdk` (`175c518a`) | Multisigs, Oracles & Bridges | 84 | **21/70** | SOURCE | 21 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | Allbridge Core Solana SDK | `allbridge-io/allbridge-core-js-sdk` (`430762bf`) | Multisigs, Oracles & Bridges | 32 | **21/100** | MINIMAL | 21 | 0 | UNTESTED | PARTIAL | FAIL | PASS | FAIL | FAIL |
 | OneKey Wallet Solana | `OneKeyHQ/app-monorepo` (`f5144e6f`) | Wallets, Infra & Core Baseline | 2,495 | **14/100** | MINIMAL | 14 | 0 | UNTESTED | PASS | FAIL | FAIL | FAIL | FAIL |
+| Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **14/100** | MINIMAL | 14 | 0 | UNTESTED | PARTIAL | FAIL | FAIL | FAIL | PARTIAL |
 | Pyth Crosschain | `pyth-network/pyth-crosschain` (`75aa0e3f`) | Multisigs, Oracles & Bridges | 253 | **14/70** | SOURCE | 14 | 0 | UNTESTED | PARTIAL | PARTIAL | FAIL | FAIL | FAIL |
 | Helium Tuktuk | `helium/tuktuk` (`482e9afe`) | Wallets, Infra & Core Baseline | 94 | **14/70** | SOURCE | 14 | 0 | UNTESTED | PASS | FAIL | FAIL | FAIL | FAIL |
 | Drift Protocol v2 | `velocity-exchange/protocol-v2` (`13e8e9b8`) | Perps, Lending & Staking | 409 | **7/100** | MINIMAL | 7 | 0 | FAILED | PARTIAL | FAIL | FAIL | FAIL | FAIL |
-| Light Protocol | `Lightprotocol/light-protocol` (`bec7b830`) | Wallets, Infra & Core Baseline | 341 | **7/100** | MINIMAL | 7 | 0 | UNTESTED | PARTIAL | FAIL | FAIL | FAIL | FAIL |
 | marginfi TS SDK | `mrgnlabs/mrgn-ts` (`adcfdae4`) | Perps, Lending & Staking | 100 | **7/100** | MINIMAL | 7 | 0 | FAILED | PARTIAL | FAIL | FAIL | FAIL | FAIL |
