@@ -49,6 +49,290 @@ PROBES = [
 ]
 
 
+PROBE_FOLDERS = [folder for folder, _ in PROBES]
+PROBE_INDEX = {folder: idx for idx, folder in enumerate(PROBE_FOLDERS)}
+RESULT_SECTIONS = (
+    "tests",
+    "projects",
+    "carriers",
+    "sizes",
+    "dependents",
+    "limits",
+    "wallets",
+    "invalid",
+    "libraries",
+    "merchants",
+    "streams",
+)
+
+SDK_TO_PROBE = {
+    "@solana/web3.js": "js",
+    "@solana/kit": "js",
+    "gill": "js",
+    "jito-ts": "js",
+    "@metaplex-foundation/umi-bundle-defaults": "js",
+    "@solana/wallet-standard-wallet-adapter-base": "wallets",
+    "@solflare-wallet/sdk": "wallets",
+    "agave-transaction-view": "agave",
+    "solana-transaction": "rust",
+    "solana-go": "go",
+    "Trust Wallet Core": "trust",
+    "sava": "jvm",
+    "web3-solana": "jvm",
+    "Solnet": "dotnet",
+    "Firedancer": "c",
+    "Harmonic Firedancer": "c",
+    "FireBAM": "c",
+    "Ledger Solana app": "c",
+    "solders": ".",
+}
+
+PROJECT_TO_PROBE = {
+    "x402-foundation/x402": "apps",
+    "streamflow-finance/js-sdk": "apps",
+    "trezor/trezor-suite": "apps",
+    "solana-foundation/explorer": "apps",
+    "okx/js-wallet-sdk": "apps",
+    "helius-labs/helius-sdk": "helius",
+    "solana-foundation/pay": "callers",
+    "marinade-finance/marinade-ts-sdk": "callers",
+    "helium/helium-program-library": "callers",
+    "hyperlane-xyz/hyperlane-monorepo": "callers",
+    "velocity-exchange/protocol-v2": "callers",
+    "BitGo/BitGoJS": "callers",
+    "mrgnlabs/mrgn-ts": "callers",
+    "solayer-labs/solayer-cli": "libraries",
+    "paulmillr/micro-sol-signer": "libraries",
+    "rpcpool/preconfs-client": "crates/4.3.0",
+    "solana-rpc/shipstern": "crates/4.3.0",
+    "anza-xyz/agave": "views",
+    "jito-foundation/jito-solana": "views",
+    "harmonic/salsa": "views",
+    "firedancer-io/agave": "views",
+    "rakurai-io/rakurai-validator": "views",
+    "anza-xyz/agave-block-production": "views",
+    "paladin-bladesmith/paladin-solana": "views",
+    "apfitzge/agave": "edgenet",
+    "solana-foundation/kora": "kora",
+    "solana-foundation/surfpool": "surfpool",
+    "jito-labs/shredstream-proxy": "shredstream",
+    "sevenlabs-hq/carbon": "carbon",
+    "smartcontractkit/chainlink-solana": "chainlink",
+    "rpcpool/yellowstone-jet": "jet",
+    "KeystoneHQ/keystone3-firmware": "keystone",
+    "tkhq/solana-parser": "parsers",
+    "gemwalletcom/wallet": "parsers",
+}
+
+EXTRA_REPO_PROBES = {
+    "solana-foundation/pay": ("pay",),
+    "rpcpool/yellowstone-grpc": ("yellowstone",),
+}
+
+
+def row_probe(section, row):
+    """Return the probe folder in PROBES that owns a results.json row, or None."""
+    if section in ("tests", "limits", "invalid"):
+        return SDK_TO_PROBE.get(row.get("sdk"))
+    if section == "projects":
+        return PROJECT_TO_PROBE.get(row.get("project"))
+    if section == "carriers":
+        carrier = row.get("carrier")
+        if carrier == "crates":
+            version = row.get("version", "")
+            if row.get("sdk") == "solana-sdk":
+                return f"crates/sdk-{version}"
+            return f"crates/{version}"
+        return carrier
+    if section == "sizes":
+        return PROJECT_TO_PROBE.get(row.get("sized"))
+    if section == "dependents":
+        return "js"
+    if section == "wallets":
+        return "wallets"
+    if section == "libraries":
+        return "providers"
+    if section == "merchants":
+        return "pay"
+    if section == "streams":
+        return "yellowstone"
+    return None
+
+
+def _entity_key(section, row):
+    if section == "projects":
+        return ("project", row.get("project"))
+    if section == "sizes":
+        return ("sized", row.get("sized"))
+    if section == "carriers":
+        return ("carrier", row.get("carrier"), row.get("sdk"), row.get("version"))
+    if section == "libraries":
+        return ("library", row.get("library"))
+    if section == "merchants":
+        return ("merchant", row.get("merchant"))
+    if section == "streams":
+        return ("stream", row.get("stream"))
+    return ("sdk", row.get("sdk"))
+
+
+def categorize_rows(rows):
+    out = {
+        "tests": [
+            r for r in rows if "transaction" in r and "sdk" in r and not {"project", "carrier"} & r.keys()
+        ],
+        "projects": [r for r in rows if "project" in r],
+        "carriers": [r for r in rows if "carrier" in r],
+        "sizes": [r for r in rows if "sized" in r],
+        "dependents": [r for r in rows if "requires" in r],
+        "limits": [r for r in rows if "outcome" in r],
+        "wallets": [r for r in rows if "check" in r],
+        "invalid": [r for r in rows if "vector" in r],
+        "libraries": [r for r in rows if "library" in r],
+        "merchants": [r for r in rows if "merchant" in r],
+        "streams": [r for r in rows if "stream" in r],
+    }
+    boundaries = [r for r in rows if "boundary" in r]
+    return out, boundaries
+
+
+def merge_results(existing, fresh, probe_folders):
+    """Replace rows owned by probe_folders in existing with rows from fresh.
+
+    Preserves unrelated probes, non-section metadata, and canonical row order without
+    leaving stale duplicate rows when a probe upgrades a package version.
+    """
+    selected = set(probe_folders)
+    merged = {k: v for k, v in existing.items() if k not in RESULT_SECTIONS}
+    for key, value in fresh.items():
+        if key not in RESULT_SECTIONS:
+            merged[key] = value
+    for section in RESULT_SECTIONS:
+        old_rows = list(existing.get(section, []))
+        new_rows = list(fresh.get(section, []))
+        fresh_by_owner = {}
+        for row in new_rows:
+            probe = row_probe(section, row)
+            if probe in selected:
+                owner = ("probe", probe)
+            else:
+                owner = ("entity", _entity_key(section, row))
+            fresh_by_owner.setdefault(owner, []).append(row)
+        fresh_entities = {owner[1] for owner in fresh_by_owner if owner[0] == "entity"}
+
+        combined = []
+        emitted = set()
+        for row in old_rows:
+            probe = row_probe(section, row)
+            entity = _entity_key(section, row)
+            if probe in selected:
+                owner = ("probe", probe)
+                if owner not in emitted:
+                    combined.extend(fresh_by_owner.pop(owner, []))
+                    emitted.add(owner)
+                continue
+            if entity in fresh_entities:
+                owner = ("entity", entity)
+                if owner not in emitted:
+                    combined.extend(fresh_by_owner.pop(owner, []))
+                    emitted.add(owner)
+                continue
+            combined.append(row)
+
+        def remaining_sort_key(item):
+            owner, _ = item
+            if owner[0] == "probe":
+                return (0, PROBE_INDEX.get(owner[1], len(PROBE_FOLDERS)), owner[1])
+            return (1, len(PROBE_FOLDERS), str(owner[1]))
+
+        for owner, rows in sorted(fresh_by_owner.items(), key=remaining_sort_key):
+            if owner[0] == "probe" and owner[1] in PROBE_INDEX:
+                target_idx = PROBE_INDEX[owner[1]]
+                insert_at = len(combined)
+                for idx, existing_row in enumerate(combined):
+                    existing_probe = row_probe(section, existing_row)
+                    if existing_probe in PROBE_INDEX and PROBE_INDEX[existing_probe] > target_idx:
+                        insert_at = idx
+                        break
+                combined[insert_at:insert_at] = rows
+            else:
+                combined.extend(rows)
+        merged[section] = combined
+    return merged
+
+
+def resolve_only_probes(values):
+    """Resolve repeatable/comma-separated --only probe names into canonical PROBES order."""
+    chosen = set()
+    for raw in values:
+        for item in raw.split(","):
+            name = item.strip()
+            if not name:
+                raise ValueError("Empty probe name in --only")
+            if name not in PROBE_INDEX:
+                raise ValueError(
+                    f"Unknown probe {name!r}. Run with --list-probes to see valid probe names."
+                )
+            chosen.add(name)
+    return sorted(chosen, key=PROBE_INDEX.__getitem__)
+
+
+def resolve_repo_probes(repos, *, results=None, projects=None, untested=None):
+    """Resolve repeatable/comma-separated --repo names into canonical PROBES order."""
+    if str(HERE.parent) not in sys.path:
+        sys.path.insert(0, str(HERE.parent))
+    from verification.runtime import PACKAGES
+
+    if results is None:
+        results = json.loads((HERE / "results.json").read_text())
+    if projects is None:
+        projects = json.loads((HERE / "projects.json").read_text())
+    if untested is None:
+        untested = json.loads((HERE / "untested.json").read_text())
+
+    packages_by_lower = {r.lower(): pkg for r, pkg in PACKAGES.items()}
+    projects_by_lower = {r.lower(): r for r in projects}
+    untested_by_lower = {r.lower(): entry for r, entry in untested.items()}
+    extra_by_lower = {r.lower(): probes for r, probes in EXTRA_REPO_PROBES.items()}
+    carrier_probes = {}
+    for row in results.get("carriers", []):
+        probe = row_probe("carriers", row)
+        if probe in PROBE_INDEX:
+            carrier_probes.setdefault((row.get("sdk"), row.get("version")), set()).add(probe)
+
+    chosen = set()
+    for raw in repos:
+        for item in raw.split(","):
+            repo = item.strip()
+            if not repo:
+                raise ValueError("Empty repository name in --repo")
+            low = repo.lower()
+            found = set()
+            if low in packages_by_lower:
+                probe = SDK_TO_PROBE.get(packages_by_lower[low])
+                if probe:
+                    found.add(probe)
+            if low in projects_by_lower:
+                canonical = projects_by_lower[low]
+                probe = PROJECT_TO_PROBE.get(canonical)
+                if probe:
+                    found.add(probe)
+            if low in untested_by_lower:
+                library = untested_by_lower[low].get("library")
+                if library:
+                    found.update(
+                        carrier_probes.get((library["package"], library["version"]), ())
+                    )
+            if low in extra_by_lower:
+                found.update(extra_by_lower[low])
+            if not found:
+                raise ValueError(
+                    f"Unknown or unprobed repository {repo!r}. "
+                    "Use --list-probes or check compat/projects.json and compat/untested.json."
+                )
+            chosen.update(found)
+    return sorted(chosen, key=PROBE_INDEX.__getitem__)
+
+
 def run(probe):
     folder, command = probe
     done = subprocess.run(command, cwd=HERE / folder, capture_output=True, text=True)
@@ -126,39 +410,79 @@ def main():
         action="store_true",
         help="Check only the signed JavaScript size probes without changing saved results",
     )
+    parser.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="PROBE[,PROBE...]",
+        help="Run only the named probe folder(s) and merge into compat/results.json",
+    )
+    parser.add_argument(
+        "--repo",
+        action="append",
+        default=[],
+        metavar="OWNER/REPO",
+        help="Run only the probe(s) covering OWNER/REPO and merge into compat/results.json",
+    )
+    parser.add_argument(
+        "--list-probes",
+        action="store_true",
+        help="List available probe folder names and exit",
+    )
     args = parser.parse_args()
+    selective = bool(args.only or args.repo)
+    if args.list_probes:
+        if selective or args.check or args.boundaries:
+            parser.error(
+                "--list-probes cannot be combined with --only, --repo, --check, or --boundaries"
+            )
+        for folder in PROBE_FOLDERS:
+            print(folder)
+        return
+    if selective and (args.check or args.boundaries):
+        parser.error("--only and --repo cannot be combined with --check or --boundaries")
+    selected_folders = None
+    if selective:
+        try:
+            chosen = set()
+            if args.only:
+                chosen.update(resolve_only_probes(args.only))
+            if args.repo:
+                chosen.update(resolve_repo_probes(args.repo))
+            selected_folders = sorted(chosen, key=PROBE_INDEX.__getitem__)
+        except ValueError as error:
+            parser.error(str(error))
+
     if args.boundaries:
         rows = run(("js", ["node", "invalid.mjs", "--boundaries"]))
+    elif selective:
+        probes = [p for p in PROBES if p[0] in set(selected_folders)]
+        with ThreadPoolExecutor() as pool:
+            rows = [row for part in pool.map(run, probes) for row in part]
     else:
         with ThreadPoolExecutor() as pool:
             rows = [row for part in pool.map(run, PROBES) for row in part]
-    out = {
-        "tests": [
-            r for r in rows if "transaction" in r and "sdk" in r and not {"project", "carrier"} & r.keys()
-        ],
-        "projects": [r for r in rows if "project" in r],
-        "carriers": [r for r in rows if "carrier" in r],
-        "sizes": [r for r in rows if "sized" in r],
-        "dependents": [r for r in rows if "requires" in r],
-        "limits": [r for r in rows if "outcome" in r],
-        "wallets": [r for r in rows if "check" in r],
-        "invalid": [r for r in rows if "vector" in r],
-        "libraries": [r for r in rows if "library" in r],
-        "merchants": [r for r in rows if "merchant" in r],
-        "streams": [r for r in rows if "stream" in r],
-    }
-    boundaries = [r for r in rows if "boundary" in r]
-    check_boundaries(boundaries)
+
+    out, boundaries = categorize_rows(rows)
     profile = HERE / "boundaries.json"
     path = HERE / "results.json"
+
+    if args.boundaries or not selective or boundaries or "js" in (selected_folders or ()):
+        check_boundaries(boundaries)
+
     if not args.boundaries:
         # Validate before either saved report can be replaced.
-        sys.path.insert(0, str(HERE.parent))
+        if str(HERE.parent) not in sys.path:
+            sys.path.insert(0, str(HERE.parent))
         from verification.runtime import collect, collect_libraries, collect_projects, manifest
 
         digest = {"manifest": manifest()}
         stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
         wires = json.loads((HERE / "wires.json").read_text())
+        if selective:
+            saved = json.loads(path.read_text())
+            merged = merge_results(saved, out, selected_folders)
+            out = {k: merged[k] for k in RESULT_SECTIONS}
         check_merchants(out["merchants"], wires)
         collect({"tested_at": stamp, **out}, wires)
         collect_projects({"tested_at": stamp, **digest, **out}, wires)
@@ -174,13 +498,20 @@ def main():
             raise SystemExit("results differ from results.json")
         print(f"verified {sum(map(len, out.values()))} results")
         return
-    profile.write_text(
-        json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
-    )
+    if not selective or boundaries:
+        profile.write_text(
+            json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
+        )
     path.write_text(json.dumps({"tested_at": stamp, **digest, **out}, indent=1) + "\n")
-    print(
-        f"saved {sum(map(len, out.values()))} results and {len(boundaries)} signed boundary results"
-    )
+    if selective:
+        print(
+            f"merged {len(selected_folders)} probe(s) ({', '.join(selected_folders)}) into results.json "
+            f"({sum(map(len, out.values()))} total results)"
+        )
+    else:
+        print(
+            f"saved {sum(map(len, out.values()))} results and {len(boundaries)} signed boundary results"
+        )
 
 
 if __name__ == "__main__":

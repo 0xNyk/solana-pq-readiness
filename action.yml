@@ -1,0 +1,184 @@
+name: SolPQ Readiness Check
+description: Run SolPQ post-quantum or Constellation readiness checks against a Solana Git checkout.
+author: SolPQ
+
+inputs:
+  path:
+    description: Path to the root of the Git working tree to scan.
+    required: false
+    default: "."
+  repo:
+    description: Upstream OWNER/REPOSITORY identifier for scope and validator rules.
+    required: false
+    default: ${{ github.repository }}
+  base:
+    description: Optional local base commit or ref (for example HEAD^1) to compare against.
+    required: false
+    default: ""
+  index:
+    description: Readiness index to run (pq or constellation).
+    required: false
+    default: "pq"
+  fail-on-regression:
+    description: Exit with code 1 if any check loses points relative to base (true or false).
+    required: false
+    default: "true"
+  lean:
+    description: Cross-check extraction and verdicts with the pinned Lean toolchain (true or false).
+    required: false
+    default: "false"
+  sarif-file:
+    description: Optional path to write SARIF 2.1.0 results for GitHub Code Scanning.
+    required: false
+    default: ""
+  python-version:
+    description: Optional Python version to install via actions/setup-python (e.g. 3.12).
+    required: false
+    default: ""
+
+outputs:
+  source-score:
+    description: Raw SolPQ source subtotal out of 100.
+    value: ${{ steps.solpq.outputs.source-score }}
+  regressions:
+    description: Comma-separated check keys that lost points against base, or empty if none.
+    value: ${{ steps.solpq.outputs.regressions }}
+  sarif-path:
+    description: Path to the written SARIF file when sarif-file is configured, or empty.
+    value: ${{ steps.solpq.outputs.sarif-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      if: inputs.python-version != ''
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run SolPQ check
+      id: solpq
+      shell: bash
+      env:
+        SOLPQ_ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_INDEX: ${{ inputs.index }}
+        INPUT_FAIL_ON_REGRESSION: ${{ inputs.fail-on-regression }}
+        INPUT_LEAN: ${{ inputs.lean }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        set -euo pipefail
+
+        for pair in "fail-on-regression:$INPUT_FAIL_ON_REGRESSION" "lean:$INPUT_LEAN"; do
+          name="${pair%%:*}"
+          val="${pair#*:}"
+          if [[ "$val" != "true" && "$val" != "false" ]]; then
+            echo "Error: input '$name' must be 'true' or 'false' (got '$val')" >&2
+            exit 2
+          fi
+        done
+
+        if [[ "$INPUT_SARIF_FILE" == *$'\n'* || "$INPUT_SARIF_FILE" == *$'\r'* ]]; then
+          echo "Error: input 'sarif-file' must not contain newline characters" >&2
+          exit 2
+        fi
+
+        cmd=(python3 "$SOLPQ_ACTION_PATH/solpq.py" check --repo "$INPUT_REPO" --index "$INPUT_INDEX")
+        if [[ -n "$INPUT_BASE" ]]; then
+          cmd+=(--base "$INPUT_BASE")
+          if [[ "$INPUT_FAIL_ON_REGRESSION" == "true" ]]; then
+            cmd+=(--fail-on-regression)
+          fi
+        fi
+        if [[ "$INPUT_LEAN" == "true" ]]; then
+          cmd+=(--lean)
+        fi
+
+        tmp_out="$(mktemp)"
+        trap 'rm -f "$tmp_out"' EXIT
+
+        if [[ -n "$INPUT_SARIF_FILE" ]]; then
+          cmd+=(--sarif)
+          mode="sarif"
+        else
+          cmd+=(--json)
+          mode="json"
+        fi
+        cmd+=(-- "$INPUT_PATH")
+
+        set +e
+        "${cmd[@]}" > "$tmp_out"
+        rc=$?
+        set -e
+
+        if [[ "$rc" -ne 0 && "$rc" -ne 1 ]]; then
+          exit "$rc"
+        fi
+
+        if [[ ! -s "$tmp_out" ]]; then
+          echo "Error: SolPQ produced empty output (exit code $rc)" >&2
+          exit "$([[ "$rc" -ne 0 ]] && echo "$rc" || echo 2)"
+        fi
+
+        set +e
+        parsed_meta="$(SOLPQ_OUT_FILE="$tmp_out" SOLPQ_OUT_MODE="$mode" python3 - <<'PY'
+        import json
+        import os
+        import sys
+
+        try:
+            with open(os.environ["SOLPQ_OUT_FILE"], encoding="utf-8") as fh:
+                data = json.load(fh)
+            if os.environ["SOLPQ_OUT_MODE"] == "sarif":
+                props = data["runs"][0]["properties"]
+                score = props["source_score"]
+                regressions = props.get("regressions", [])
+            else:
+                score = data["source_score"]
+                regressions = data.get("regressions", [])
+            if not isinstance(score, int) or isinstance(score, bool):
+                raise ValueError("source_score must be an integer")
+            if not isinstance(regressions, list) or not all(isinstance(r, str) for r in regressions):
+                raise ValueError("regressions must be a list of strings")
+        except Exception as err:
+            print(f"Error: invalid SolPQ output: {err}", file=sys.stderr)
+            sys.exit(1)
+
+        print(json.dumps({"source_score": score, "regressions": regressions}))
+        PY
+        )"
+        parse_rc=$?
+        set -e
+
+        if [[ "$parse_rc" -ne 0 ]]; then
+          exit "$([[ "$rc" -ne 0 ]] && echo "$rc" || echo 2)"
+        fi
+
+        sarif_path=""
+        if [[ "$mode" == "sarif" ]]; then
+          mkdir -p -- "$(dirname -- "$INPUT_SARIF_FILE")"
+          cp -- "$tmp_out" "$INPUT_SARIF_FILE"
+          sarif_path="$INPUT_SARIF_FILE"
+        else
+          cat -- "$tmp_out"
+        fi
+
+        if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+          SOLPQ_PARSED_META="$parsed_meta" SOLPQ_SARIF_PATH="$sarif_path" python3 - <<'PY'
+        import json
+        import os
+
+        meta = json.loads(os.environ["SOLPQ_PARSED_META"])
+        sarif_path = os.environ["SOLPQ_SARIF_PATH"]
+        if "\n" in sarif_path or "\r" in sarif_path:
+            raise ValueError("sarif-path must not contain newlines")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"source-score={meta['source_score']}\n")
+            out.write(f"regressions={','.join(meta['regressions'])}\n")
+            out.write(f"sarif-path={sarif_path}\n")
+        PY
+        fi
+
+        exit "$rc"
