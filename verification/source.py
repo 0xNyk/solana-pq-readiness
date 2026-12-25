@@ -108,16 +108,16 @@ def verify_sources(binary, root, index, row):
             raw = files.pop(rel).read_bytes()
             digests[rel] = hashlib.sha256(raw).hexdigest()
             text = raw.decode().replace("\r\n", "\n").replace("\r", "\n")
+            rust = rel.lower().endswith(".rs")
             masked = output.read(value)
-            if masked != audit.mask_non_code(text).encode():
+            if masked != audit.mask_non_code(text, rust=rust).encode():
                 raise ValueError(f"{row['repo']}: mask differs in {rel}")
-            rust = rel.endswith(".rs")
             code = masked.decode()
             if con and constellation.RPC_METHOD.search(text):
-                code = constellation.TOKEN.sub(constellation.mask_token, text)
+                code = constellation.mask_source(text, rust=rust)
             if rust:
                 code = audit.mask_rust_test_blocks(code)
-            go = rel.endswith(".go")
+            go = rel.lower().endswith(".go")
             if con and go:
                 code = audit.go_calls(code)
             if not con:
@@ -177,7 +177,7 @@ def verify_sources(binary, root, index, row):
             rel, n = ev["file"], ev["line"]
             if rel not in digests or n < 1:
                 raise ValueError(f"Unknown source location {rel}:{n}")
-            line = (root / rel).read_text(encoding="utf-8").split("\n")[n - 1]
+            line = audit.split_lines((root / rel).read_text(encoding="utf-8"))[n - 1]
             if audit.clean_snippet(line) != ev["snippet"]:
                 raise ValueError(f"Source evidence differs at {rel}:{n}")
     payload = json.dumps(digests, sort_keys=True, separators=(",", ":")).encode()

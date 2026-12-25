@@ -825,3 +825,59 @@ test("compares the exact 12 KiB boundary with Edgenet and the encoder", async ({
     probes.getByText("Wrong format", { exact: true }).first(),
   ).toBeVisible();
 });
+
+test("re-clicking simulator copy cancels the previous reset timer", async ({
+  page,
+}) => {
+  const start = new Date("2026-12-25T00:00:00Z");
+  await page.clock.install({ time: start });
+  await page.addInitScript(() => {
+    let copies = 0;
+    Object.defineProperty(window, "__copyCalls", {
+      get: () => copies,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          copies += 1;
+        },
+      },
+    });
+  });
+  await page.goto("/transactions/#simulator");
+  const button = page.locator("#sim-copy-btn");
+  await expect(button).toHaveText("Copy");
+  await page.clock.pauseAt(new Date(start.getTime() + 60_000));
+
+  await button.click();
+  await expect(button).toHaveText("Copied");
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { __copyCalls: number }).__copyCalls,
+      ),
+    )
+    .toBe(1);
+
+  await page.clock.runFor(1_000);
+  await expect(button).toHaveText("Copied");
+
+  await button.click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { __copyCalls: number }).__copyCalls,
+      ),
+    )
+    .toBe(2);
+  await expect(button).toHaveText("Copied");
+
+  // Past the first 1,600 ms deadline (t=1,700 ms), still within the second timer.
+  await page.clock.runFor(700);
+  await expect(button).toHaveText("Copied");
+
+  // Past the second 1,600 ms deadline (t=2,700 ms), the button returns to Copy.
+  await page.clock.runFor(1_000);
+  await expect(button).toHaveText("Copy");
+});

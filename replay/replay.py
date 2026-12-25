@@ -375,7 +375,7 @@ def compute_txv2_metrics(decoded: Dict[str, Any]) -> Dict[str, Any]:
         TXV2_IX_HEADER_BYTES + len(ix["account_indexes"]) + len(ix["data"])
         for ix in ixs
     )
-    config_bytes_nocb = decoded["v1_config_bytes"] if (decoded["version"] == 1 and decoded["v1_config_bytes"] is not None) else 8
+    config_bytes_nocb = config_bytes if (decoded["version"] == 1 and decoded["v1_config_bytes"] is not None) else 8
 
     # Signature byte totals
     sigs_1_mldsa = MLDSA44_TYPED_SIG_BYTES + max(0, num_signers - 1) * ED25519_TYPED_SIG_BYTES

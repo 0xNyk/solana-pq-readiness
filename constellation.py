@@ -50,8 +50,6 @@ RULES = {
 RPC_METHOD = re.compile(
     r"""(?:["']?method["']?\s*:\s*|\b_?request\(\s*)["'](get(?:Inflight)?BundleStatuses|simulateBundle|getSignatureStatuses)["']"""
 )
-# Preserve RPC calls in the same lexical pass that masks strings and comments.
-TOKEN = re.compile(f"(?P<rpc>{RPC_METHOD.pattern})|{audit.NON_CODE.pattern}")
 SIGNALS = {
     "price": r"\b(?:set(?:TransactionMessage)?(?:ComputeUnitPrice|PriorityFeeLamports)|set_compute_unit_price|getSetComputeUnitPriceInstruction)\s*\(",
     "limit": r"\b(?:set(?:TransactionMessage)?ComputeUnitLimit|set_compute_unit_limit|getSetComputeUnitLimitInstruction|simulate_and_update_compute_unit_limit)\s*\(",
@@ -74,17 +72,42 @@ CANDIDATE = re.compile(
 )
 
 
-def mask_token(match):
-    if match["rpc"]:
-        return "\n" * match[0].count("\n") + match[2] + "()"
-    return " " + "\n" * match[0].count("\n")
+def mask_source(text: str, *, rust: bool = False) -> str:
+    """Mask comments and strings in linear time, retaining quoted RPC method calls."""
+    if not RPC_METHOD.search(text):
+        return audit.mask_non_code(text, rust=rust)
+    rpcs = list(RPC_METHOD.finditer(text))
+    result = []
+    end = rpc_idx = 0
+    for at, stop, _ in audit.non_code_spans(text, rust=rust):
+        if at < end:
+            continue
+        while rpc_idx < len(rpcs) and (
+            rpcs[rpc_idx].start() < end or rpcs[rpc_idx].end() <= at
+        ):
+            rpc_idx += 1
+        if rpc_idx < len(rpcs) and rpcs[rpc_idx].start() <= at < rpcs[rpc_idx].end():
+            rpc = rpcs[rpc_idx]
+            r_start, r_end = rpc.start(), rpc.end()
+            result.append(text[end:r_start])
+            result.append("\n" * text.count("\n", r_start, r_end) + rpc[1] + "()")
+            end = r_end
+            rpc_idx += 1
+            continue
+        result.append(text[end:at])
+        result.append(" " + "\n" * text.count("\n", at, stop))
+        end = stop
+    result.append(text[end:])
+    return "".join(result)
 
 
 ZERO_SETTING = re.compile(
-    r"\s*(?:\{\s*(?:units|microLamports)\s*:\s*)?0(?:n|u32|u64)?\b"
+    r"[ \t\n\r]*(?:\{[ \t\n\r]*(?:units|microLamports)[ \t\n\r]*:[ \t\n\r]*0(?:n|u32|u64)?[ \t\n\r]*[,}]|0(?:n|u32|u64)?[ \t\n\r]*[,)])"
 )
 # A one-unit budget is used for message sizing before building the real instructions.
-SIZE_PLACEHOLDER = re.compile(r"\s*(?:\{\s*units\s*:\s*)?1(?:n|u32)?\b")
+SIZE_PLACEHOLDER = re.compile(
+    r"[ \t\n\r]*(?:\{[ \t\n\r]*units[ \t\n\r]*:[ \t\n\r]*1(?:n|u32)?[ \t\n\r]*[,}]|1(?:n|u32)?[ \t\n\r]*[,)])"
+)
 RETRY_OPTION = re.compile(
     r"\b(?:maxRetries|max_retries)\s*:\s*(?:Some\(\s*)?([a-zA-Z_]\w*|\d+n?)"
 )
@@ -95,7 +118,7 @@ def signals(text, rust=False, go=False):
     """Group matches by enclosing braces, including a separate top-level scope."""
     if not CANDIDATE.search(text):
         return []
-    code = TOKEN.sub(mask_token, text)
+    code = mask_source(text, rust=rust)
     if rust:
         code = audit.mask_rust_test_blocks(code)
     if go:
@@ -239,7 +262,7 @@ def analyze(root, repo, sha):
         count += 1
         text = path.read_text(encoding="utf-8", errors="replace")
         source = None
-        for hits in signals(text, rel.endswith(".rs"), rel.endswith(".go")):
+        for hits in signals(text, rel.lower().endswith(".rs"), rel.lower().endswith(".go")):
             # Repeated scopes cannot change the maximum for any check.
             scopes.add(tuple(sorted(hits)))
             for key, points, lines in candidates(hits):

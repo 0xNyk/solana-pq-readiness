@@ -85,8 +85,9 @@ export interface SolanaSignTypedMessageInput {
   readonly message: Uint8Array;
   readonly account: PqWalletAccount;
   /**
-   * Optional explicit FIPS 204 signing context.
-   * Defaults to the 32-byte signer address per SIMD-0759.
+   * Optional explicit FIPS 204 signing context for ML-DSA-44 accounts.
+   * Defaults to the 32-byte signer address per SIMD-0759. Ed25519 accounts
+   * sign without a context and reject a non-empty one.
    */
   readonly context?: Uint8Array;
 }
@@ -98,6 +99,7 @@ export interface SolanaSignTypedMessageOutput {
   readonly schemeId: ActiveSignatureScheme;
   readonly bump: number;
   readonly publicKey: Uint8Array;
+  /** Context the signature was made with; empty for Ed25519. */
   readonly context: Uint8Array;
 }
 

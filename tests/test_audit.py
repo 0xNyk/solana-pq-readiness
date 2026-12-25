@@ -1530,6 +1530,75 @@ const PACKET_DATA_SIZE = 1232;
         definition = "func (c *Client) SendTransaction(ctx Context) {}"
         self.assertEqual(audit.go_calls(definition), definition)
 
+    def test_web3_version_range_upper_bound_does_not_count_as_v2(self):
+        code = "import { PublicKey } from '@solana/web3.js';"
+        for version in (
+            ">=1.90.0 <2.0.0",
+            ">= 1.90.0 < 2.0.0",
+            "^1.90.0 <2.0.0",
+            ">=1.90.0 <2.0.0-0",
+            ">=1.90.0 <2",
+            "1.90.0 - 1.98.0",
+            "<2.0.0",
+            ">=1.78.0",
+            ">1.99.0",
+            "*",
+            "latest",
+        ):
+            with self.subTest(v1=version):
+                manifest = json.dumps({"dependencies": {"@solana/web3.js": version}})
+                row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
+                self.assertFalse(row["scanner_inputs"]["modernSdk"])
+                self.assertTrue(row["scanner_inputs"]["legacySdk"])
+                self.assertEqual(row["checks"]["sdk_readiness"]["points"], 10)
+        for version in (
+            ">=1.90.0 <=2.0.0",
+            ">=1.90.0 <2.1.0",
+            ">=1.90.0 <3.0.0",
+            "1.90.0 - 2.0.0",
+            "1.x || 2.x",
+            ">=1.90.0 <2.0.0 || >=2.0.0 <3.0.0",
+            ">=2.0.0-alpha.1 <2.0.0",
+            ">1",
+            ">1.x",
+            "^2.0.0",
+            "^2.0.0-rc.1",
+            "^3.2.1",
+            "experimental",
+        ):
+            with self.subTest(v2=version):
+                manifest = json.dumps({"dependencies": {"@solana/web3.js": version}})
+                row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
+                self.assertTrue(row["scanner_inputs"]["modernSdk"])
+                self.assertFalse(row["scanner_inputs"]["legacySdk"])
+                self.assertEqual(row["checks"]["sdk_readiness"]["points"], 20)
+        for invalid in ("2.x.garbage", "^" + "2" * 5000 + ".0.0", "\u00a0^2.0.0"):
+            with self.subTest(invalid=invalid):
+                manifest = json.dumps({"dependencies": {"@solana/web3.js": invalid}})
+                row = self.score_fixture({"package.json": manifest, "src/a.ts": code})
+                self.assertFalse(row["scanner_inputs"]["modernSdk"])
+                self.assertFalse(row["scanner_inputs"]["legacySdk"])
+
+    def test_rust_lifetimes_do_not_mask_code_while_char_literals_still_mask(self):
+        line = "fn verify<'a>(signature: &[u8; 64], signer: &TransactionSigner, msg: &'a [u8]) {}"
+        row = self.score_fixture({"src/lib.rs": line + "\n"})
+        self.assertTrue(row["scanner_inputs"]["abstractSigner"])
+        self.assertTrue(row["scanner_inputs"]["fixedSignature"])
+
+        labeled = "fn run<'a>(x: &'a [u8]) -> &'static str { 'outer: loop { let s: TransactionSigner; break 'outer; } }\n"
+        self.assertTrue(self.score_fixture({"src/lib.rs": labeled})["scanner_inputs"]["abstractSigner"])
+
+        # Char literals (including escaped quotes and a double-quote char) must still mask.
+        chars = (
+            "let a = 'x'; let b = '\\n'; let c = '\\''; let d = '\\x7f'; let e = '\\u{41}';\n"
+            "let q = '\"'; let signer: TransactionSigner;\n"
+        )
+        self.assertTrue(self.score_fixture({"src/lib.rs": chars})["scanner_inputs"]["abstractSigner"])
+
+        # JS single-quoted strings must remain masked.
+        js = "const note = 'TransactionSigner';\n"
+        self.assertFalse(self.score_fixture({"src/a.ts": js})["scanner_inputs"]["abstractSigner"])
+
 
 # Inputs that once made, or could make, a scanner rule backtrack for a long time.
 HOSTILE_LIMIT = "export const MAX_TX_SIZE = 4096;\n"

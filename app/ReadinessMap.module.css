@@ -209,9 +209,6 @@
   font: 13px var(--mono-font);
   white-space: nowrap;
 }
-.readout svg {
-  flex-shrink: 0;
-}
 .readout button {
   min-width: 44px;
   height: 44px;
@@ -239,7 +236,6 @@
   .mark {
     max-width: 255px;
     width: 93%;
-    justify-self: center;
     gap: 19px;
   }
   .key {

@@ -33,17 +33,18 @@ def nextIsCall : List String → Bool
   | "(" :: _ => true
   | _ => false
 
-def argument : List String → String
-  | "(" :: "{" :: field :: ":" :: value :: _ =>
-    if field == "units" || field == "microLamports" then value else ""
-  | "(" :: value :: _ => value
+def argument (fields : List String) : List String → String
+  | "(" :: "{" :: field :: ":" :: value :: next :: _ =>
+    if fields.contains field && (next == "," || next == "}") then value else ""
+  | "(" :: value :: next :: _ =>
+    if next == "," || next == ")" then value else ""
   | _ => ""
 
 def zeroArgument (tail : List String) : Bool :=
-  ["0", "0n", "0u32", "0u64"].contains (argument tail)
+  ["0", "0n", "0u32", "0u64"].contains (argument ["units", "microLamports"] tail)
 
 def placeholderArgument (tail : List String) : Bool :=
-  zeroArgument tail || ["1", "1n", "1u32"].contains (argument tail)
+  zeroArgument tail || ["1", "1n", "1u32"].contains (argument ["units"] tail)
 
 def enabledRetry : List String → Bool
   | "Some" :: "(" :: x :: _ | x :: _ =>
