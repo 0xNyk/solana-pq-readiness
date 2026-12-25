@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const LEGACY_CAP = 1_232;
 const V1_CAP = 4_096;
@@ -143,6 +143,13 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
     "idle",
   );
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
 
   const calculation = useMemo(() => {
     // SIMD-0385 message layout with SIMD-0759 typed signatures.
@@ -249,6 +256,10 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
   }
 
   async function copySnippet() {
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
     try {
       await navigator.clipboard.writeText(snippet);
       setCopyStatus("copied");
@@ -270,7 +281,11 @@ export default function Simulator({ total, failCount }: SimulatorProps) {
           previous.focus({ preventScroll: true });
       }
     }
-    window.setTimeout(() => setCopyStatus("idle"), 1_600);
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => {
+      copyTimer.current = null;
+      setCopyStatus("idle");
+    }, 1_600);
   }
 
   const isBeyondLegacy = calculation.wireBytes > LEGACY_CAP;
