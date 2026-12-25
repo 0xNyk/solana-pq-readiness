@@ -1,6 +1,7 @@
 // Read every saved transaction with the library versions that untested projects install. See untested.json.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { TransactionRaw } from "micro-sol-signer";
 
 const require = createRequire(import.meta.url);
 const wires = JSON.parse(readFileSync(new URL("../wires.json", import.meta.url), "utf8"));
@@ -55,7 +56,6 @@ for (const [alias, spec] of Object.entries(dependencies)) {
 }
 
 // micro-sol-signer has its own codec. This is the call its verifyTx makes first.
-const { TransactionRaw } = await import("micro-sol-signer");
 for (const { transaction, wire } of wires) {
   const bytes = new Uint8Array(Buffer.from(wire, "base64"));
   const outcome = roundTrip(bytes, (b) => TransactionRaw.decode(b), (tx) => TransactionRaw.encode(tx));
