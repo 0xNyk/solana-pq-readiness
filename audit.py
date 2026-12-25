@@ -2670,13 +2670,22 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
 
     # Check 3: crypto_assumptions
     if crypto_pq_support or has_mldsa_dep:
-        checks["crypto_assumptions"] = {
-            "status": "PASS",
-            "points": 20,
-            "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
-            "fix": "",
-            "evidence": crypto_pq_support[:1],
-        }
+        if fixed_signature is not None:
+            checks["crypto_assumptions"] = {
+                "status": "PARTIAL",
+                "points": 10,
+                "summary": "Includes ML-DSA / post-quantum primitives, but hardcoded 64-byte signature sizes remain in source.",
+                "fix": "Remove fixed 64-byte signature size assumptions so 2,420-byte ML-DSA-44 signatures fit across all paths.",
+                "evidence": [fixed_signature, *crypto_pq_support[:1]],
+            }
+        else:
+            checks["crypto_assumptions"] = {
+                "status": "PASS",
+                "points": 20,
+                "summary": "Includes ML-DSA / post-quantum cryptographic primitives or scheme support.",
+                "fix": "",
+                "evidence": crypto_pq_support[:1],
+            }
     elif crypto_hard_ed25519:
         if is_validator_runtime and fixed_signature is None:
             checks["crypto_assumptions"] = {
@@ -2710,10 +2719,10 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             }
     else:
         checks["crypto_assumptions"] = {
-            "status": "PASS",
-            "points": 20,
-            "summary": "No hardcoded 64-byte Ed25519 signature checks or direct Ed25519 curve coupling found.",
-            "fix": "",
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "No classical Ed25519 coupling found, but no post-quantum signature support detected in source.",
+            "fix": "Add or verify ML-DSA / post-quantum signature support where transactions or keys are handled.",
             "evidence": [],
         }
 
@@ -2987,7 +2996,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## V2 parser results",
         "",
-        "The five source checks contribute up to 70 points. The newest stable build tested must pass every valid V2 fixture to earn the other 30. A build that reads none scores at most 40 overall, and so does a project whose transaction library reads none. A repository with no transaction reader has nothing to test. It is scored out of 70 and left out of the average.",
+        "The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0 for fail). Passing every valid V2 8 KiB fixture on the newest stable build earns 20 points. Passing 12 KiB wire probes without an 8 KiB cap earns 10 points (requires a V2 pass). Verified end-to-end post-quantum signing and verification tests earn the final 20 points. A build that reads no V2 fixtures scores at most 30 overall, and so does a project whose transaction library reads none. Every repository is scored out of 100. A repository with no transaction reader has nothing to test for runtime, receives grade SOURCE and is left out of the average.",
         "",
         f"{runtime_counts['PASSED']} passed, {runtime_counts['PARTIAL']} partial, {runtime_counts['FAILED']} failed and {runtime_counts['UNTESTED']} without a comparable test.",
         "",
@@ -2995,14 +3004,14 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## Full Scoreboard",
         "",
-        "| Protocol | Repo | Category | Stars | Score | Grade | Source /70 | V2 /30 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
-        "|---|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|",
+        "| Protocol | Repo | Category | Stars | Score | Grade | Source /50 | V2 /20 | 12 KiB /10 | PQ RT /20 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "|---|---|---|---:|---:|---|---:|---:|---:|---:|---|---|---|---|---|---|",
     ]
     for r in results:
         c = r["checks"]
         lines.append(
             f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}/{r['max_score']}** | {r['grade']} | "
-            f"{r['source_points']} | {r['runtime_points']} | {r['runtime_status']} | "
+            f"{r['source_points']} | {r['runtime_points']} | {r['kib12_points']} | {r['pq_runtime_points']} | {r['runtime_status']} | "
             f"{c['off_curve']['status']} | {c['wire_limit']['status']} | {c['crypto_assumptions']['status']} | "
             f"{c['txv2_config']['status']} | {c['sdk_readiness']['status']} |"
         )

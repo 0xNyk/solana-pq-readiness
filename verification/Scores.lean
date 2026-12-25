@@ -60,41 +60,70 @@ theorem credit_requires_full_suite (results : List FixtureResult)
     · simp_all <;> omega
     · split at pass <;> contradiction
 
-def sourcePoints (source : Nat) := source * 7 / 10
+def sourcePoints (source : Nat) : Nat := source / 2
 
 def runtimePoints (status : RuntimeStatus) : Nat :=
-  if status == .passed then 30 else 0
+  if status == .passed then 20 else 0
+
+def kib12Passed (tested passed : Nat) (capped : Bool) : Bool :=
+  !capped && tested > 0 && passed == tested
+
+def kib12Points (status : RuntimeStatus) (kib12 : Bool) : Nat :=
+  if status == .passed && kib12 then 10 else 0
+
+def pqRuntimePassed (tested passed : Nat) : Bool :=
+  tested > 0 && passed == tested
+
+def pqRuntimePoints (status : RuntimeStatus) (pqRuntime : Bool) : Nat :=
+  if status == .passed && pqRuntime then 20 else 0
 
 -- A project can depend on a library that reads no V2 transaction.
 def libraryUnread (fixtures passed : Nat) : Bool := fixtures ≥ 4 && passed == 0
 
-def publishedScore (status : RuntimeStatus) (library : Bool) (source : Nat) : Nat :=
-  if status == .failed || library then min 40 (sourcePoints source)
-  else sourcePoints source + runtimePoints status
+def publishedScore (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat) : Nat :=
+  if status == .failed || library then min 30 (sourcePoints source)
+  else sourcePoints source + runtimePoints status + kib12Points status kib12 + pqRuntimePoints status pqRuntime
 
-theorem failed_read_ceiling (library : Bool) (source : Nat) :
-    publishedScore .failed library source ≤ 40 := by
+theorem failed_read_ceiling (library kib12 pqRuntime : Bool) (source : Nat) :
+    publishedScore .failed library kib12 pqRuntime source ≤ 30 := by
   simp [publishedScore] <;> omega
 
-theorem unread_library_ceiling (status : RuntimeStatus) (source : Nat) :
-    publishedScore status true source ≤ 40 := by
+theorem unread_library_ceiling (status : RuntimeStatus) (kib12 pqRuntime : Bool) (source : Nat) :
+    publishedScore status true kib12 pqRuntime source ≤ 30 := by
   simp [publishedScore] <;> omega
 
-theorem without_runtime_pass (status : RuntimeStatus) (library : Bool) (source : Nat)
-    (bound : source ≤ 100) (h : status ≠ .passed) : publishedScore status library source ≤ 70 := by
-  cases status <;> cases library <;> simp [publishedScore, runtimePoints, sourcePoints] at * <;> omega
+theorem without_runtime_pass (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+    (bound : source ≤ 100) (h : status ≠ .passed) :
+    publishedScore status library kib12 pqRuntime source ≤ 50 := by
+  cases status <;> cases library <;> cases kib12 <;> cases pqRuntime <;>
+    simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] at * <;> omega
 
-theorem perfect_requires_both (status : RuntimeStatus) (library : Bool) (source : Nat)
+theorem without_kib12 (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+    (bound : source ≤ 100) (h : kib12 = false) :
+    publishedScore status library kib12 pqRuntime source ≤ 90 := by
+  subst h
+  cases status <;> cases library <;> cases pqRuntime <;>
+    simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
+
+theorem without_pq_runtime (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+    (bound : source ≤ 100) (h : pqRuntime = false) :
+    publishedScore status library kib12 pqRuntime source ≤ 80 := by
+  subst h
+  cases status <;> cases library <;> cases kib12 <;>
+    simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
+
+theorem perfect_requires_quantum_ready (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
     (bound : source ≤ 100) :
-    publishedScore status library source = 100 ↔
-      status = .passed ∧ library = false ∧ source = 100 := by
-  cases status <;> cases library <;> simp [publishedScore, runtimePoints, sourcePoints] <;> omega
+    publishedScore status library kib12 pqRuntime source = 100 ↔
+      status = .passed ∧ library = false ∧ kib12 = true ∧ pqRuntime = true ∧ source = 100 := by
+  cases status <;> cases library <;> cases kib12 <;> cases pqRuntime <;>
+    simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
 
 inductive Grade where
   | broad | moderate | limited | minimal | unobserved | source
   deriving DecidableEq
 
-def maxScore (noReader : Bool) : Nat := if noReader then 70 else 100
+def maxScore (_noReader : Bool) : Nat := 100
 
 def grade (constellation noReader : Bool) (n : Nat) : Grade :=
   if noReader then .source
@@ -145,9 +174,24 @@ theorem unresolved_cap_no_full_credit (f : PQFacts) (h : f.hardCap = true) :
   split <;> decide
 
 def signatureRule (f : PQFacts) : Signal :=
-  if f.pqSource || f.pqDependency || !f.legacyCrypto then full
+  if f.pqSource || f.pqDependency then
+    if f.fixedSignature then partialMatch else full
+  else if !f.legacyCrypto then partialMatch
   else if f.fixedSignature then absent
-  else if f.validator || f.abstractSigner then partialMatch else absent
+  else if f.validator || f.abstractSigner then partialMatch
+  else absent
+
+theorem full_crypto_requires_pq_without_fixed_sig (f : PQFacts)
+    (h : signatureRule f = full) :
+    (f.pqSource = true ∨ f.pqDependency = true) ∧ f.fixedSignature = false := by
+  unfold signatureRule at h
+  cases hp : f.pqSource <;>
+    cases hd : f.pqDependency <;>
+    cases hf : f.fixedSignature <;>
+    cases hl : f.legacyCrypto <;>
+    cases hv : f.validator <;>
+    cases ha : f.abstractSigner <;>
+    simp_all
 
 def budgetRule (f : PQFacts) : Signal :=
   if f.header || f.directBudget == 0 then full
@@ -202,12 +246,17 @@ theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
   · split at h <;> contradiction
 
 -- Each theorem applied to concrete values. `by decide` proves every condition, so no theorem can
--- hold only because its conditions are impossible. The named rows are from December 23, 2026.
+-- hold only because its conditions are impossible. The named rows are from December 25, 2026.
 -- tests/test_lean_proofs.py requires an example for every theorem.
 
--- solana-foundation/explorer: four checks passed and one was partial, four of four V2 tests.
-example : total .full .full .full .full .partialMatch = 90 ∧
-    runtimeStatus 4 4 0 = .passed ∧ publishedScore .passed false 90 = 93 := by decide
+-- solana-foundation/explorer: three checks passed and two were partial, four of four V2 tests, 12 KiB passed, no PQ runtime yet.
+example : total .full .full .partialMatch .full .partialMatch = 80 ∧
+    runtimeStatus 4 4 0 = .passed ∧ kib12Passed 3 3 false = true ∧
+    publishedScore .passed false true false 80 = 70 := by decide
+-- apfitzge/agave: four checks passed and one was partial, four of four V2 tests, capped at 8 KiB.
+example : total .full .partialMatch .full .full .full = 90 ∧
+    runtimeStatus 4 4 0 = .passed ∧ kib12Passed 3 3 true = false ∧
+    publishedScore .passed false false false 90 = 65 := by decide
 example : points .full = 20 ∧ points .full ≤ 20 := ⟨by decide, points_bound .full⟩
 example : total .full .full .full .full .partialMatch ≤ 100 := score_bound ..
 example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
@@ -215,21 +264,34 @@ example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
       (List.replicate 4 FixtureResult.exact).length ∧ 0 = 0 :=
   credit_requires_full_suite (List.replicate 4 .exact) 4 4 0 (by decide) (by decide)
 
--- anza-xyz/agave: a source score of 70, but it read none of the four transactions.
-example : publishedScore .failed false 70 = 40 ∧ publishedScore .failed false 70 ≤ 40 :=
-  ⟨by decide, failed_read_ceiling false 70⟩
--- LiteSVM/litesvm: every source check passed, but its library read none of the four.
-example : publishedScore .untested true 100 = 40 ∧ publishedScore .untested true 100 ≤ 40 :=
-  ⟨by decide, unread_library_ceiling .untested 100⟩
-example : publishedScore .untested false 100 = 70 ∧ publishedScore .untested false 100 ≤ 70 :=
-  ⟨by decide, without_runtime_pass .untested false 100 (by decide) (by decide)⟩
-example : publishedScore .passed false 100 = 100 :=
-  (perfect_requires_both .passed false 100 (by decide)).mpr (by decide)
+-- anza-xyz/agave: a source score of 70 (35 source points), but it read none of the four transactions.
+example : publishedScore .failed false false false 70 = 30 ∧
+    publishedScore .failed false false false 70 ≤ 30 :=
+  ⟨by decide, failed_read_ceiling false false false 70⟩
+-- LiteSVM/litesvm: source score 90 (45 source points), but its library read none of the four.
+example : publishedScore .untested true false false 90 = 30 ∧
+    publishedScore .untested true false false 90 ≤ 30 :=
+  ⟨by decide, unread_library_ceiling .untested false false 90⟩
+example : publishedScore .untested false true true 100 = 50 ∧
+    publishedScore .untested false true true 100 ≤ 50 :=
+  ⟨by decide, without_runtime_pass .untested false true true 100 (by decide) (by decide)⟩
+example : publishedScore .passed false false true 100 = 90 ∧
+    publishedScore .passed false false true 100 ≤ 90 :=
+  ⟨by decide, without_kib12 .passed false false true 100 (by decide) rfl⟩
+example : publishedScore .passed false true false 100 = 80 ∧
+    publishedScore .passed false true false 100 ≤ 80 :=
+  ⟨by decide, without_pq_runtime .passed false true false 100 (by decide) rfl⟩
+example : publishedScore .passed false true true 100 = 100 :=
+  (perfect_requires_quantum_ready .passed false true true 100 (by decide)).mpr (by decide)
 
 -- The conditions are needed. Without them these conclusions are false.
 example : runtimeStatus 1 1 0 = .passed ∧ matchesEvidence [.exact] 1 1 0 = false := by decide
-example : publishedScore .untested false 143 = 100 := by decide
-example : publishedScore .passed false 90 > 70 := by decide
+example : publishedScore .untested false false false 200 = 100 := by decide
+example : publishedScore .passed false true false 80 > 50 := by decide
+example : kib12Passed 0 0 false = false ∧ kib12Passed 3 2 false = false ∧
+    kib12Passed 3 3 true = false ∧ kib12Passed 3 3 false = true := by decide
+example : pqRuntimePassed 0 0 = false ∧ pqRuntimePassed 2 1 = false ∧
+    pqRuntimePassed 2 2 = true := by decide
 
 -- A repository in which the matcher found nothing, changed one input at a time below.
 def nothingFound : PQFacts :=
@@ -254,14 +316,20 @@ example : wireRule nothingFound = full ∧ wireRule { nothingFound with hardCap 
     wireRule { nothingFound with partialSelector := true } = partialMatch ∧
     wireRule { nothingFound with newerCap := true } = partialMatch ∧
     wireRule { nothingFound with newerCap := true, hardCap := true } = absent := by decide
-example : signatureRule nothingFound = full ∧
+example : (({ nothingFound with pqSource := true }).pqSource = true ∨
+      ({ nothingFound with pqSource := true }).pqDependency = true) ∧
+      ({ nothingFound with pqSource := true }).fixedSignature = false :=
+  full_crypto_requires_pq_without_fixed_sig { nothingFound with pqSource := true } (by decide)
+example : signatureRule nothingFound = partialMatch ∧
     signatureRule { nothingFound with legacyCrypto := true } = absent ∧
     signatureRule { nothingFound with legacyCrypto := true, abstractSigner := true } = partialMatch ∧
     signatureRule { nothingFound with
       legacyCrypto := true, abstractSigner := true, fixedSignature := true } = absent ∧
     signatureRule { nothingFound with legacyCrypto := true, validator := true } = partialMatch ∧
     signatureRule { nothingFound with legacyCrypto := true, pqSource := true } = full ∧
-    signatureRule { nothingFound with legacyCrypto := true, pqDependency := true } = full := by
+    signatureRule { nothingFound with legacyCrypto := true, pqDependency := true } = full ∧
+    signatureRule { nothingFound with pqSource := true, fixedSignature := true } = partialMatch ∧
+    signatureRule { nothingFound with pqDependency := true, fixedSignature := true } = partialMatch := by
   decide
 example : budgetRule nothingFound = full ∧
     budgetRule { nothingFound with directBudget := 2, optionalBudget := 2 } = partialMatch ∧
@@ -308,7 +376,7 @@ example : [80, 79, 50, 49, 25, 24].map (grade false false) =
     [.broad, .moderate, .moderate, .limited, .limited, .minimal] := by decide
 example : [80, 79, 50, 49, 1, 0].map (grade true false) =
     [.broad, .moderate, .moderate, .limited, .limited, .unobserved] := by decide
-example : grade false true 70 = .source ∧ maxScore true = 70 ∧ maxScore false = 100 := by decide
+example : grade false true 50 = .source ∧ maxScore true = 100 ∧ maxScore false = 100 := by decide
 example : runtimeStatus 0 0 0 = .untested ∧ runtimeStatus 4 0 4 = .failed ∧
     runtimeStatus 4 1 3 = .incomplete ∧ runtimeStatus 4 0 0 = .incomplete := by decide
 example : libraryUnread 4 0 = true ∧ libraryUnread 3 0 = false ∧ libraryUnread 4 1 = false := by

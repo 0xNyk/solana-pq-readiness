@@ -144,7 +144,9 @@ test("the Kit report separates the scored release from preview builds", async ({
   const proof = kit.runtime_evidence!;
   await page.goto(reportPath(kit.repo));
   const summary = page.locator(".runtime-summary");
-  await expect(summary).toContainText("Runtime " + kit.runtime_points + "/30");
+  await expect(summary).toContainText(
+    `Source ${kit.source_points}/50 · V2 8 KiB ${kit.runtime_points}/20 · 12 KiB ${kit.kib12_points}/10 · PQ runtime ${kit.pq_runtime_points}/20`,
+  );
   for (const build of proof.experimental ?? []) {
     await expect(summary).toContainText(
       `Experimental ${build.version} passed ${build.passed} of ${proof.fixtures}`,

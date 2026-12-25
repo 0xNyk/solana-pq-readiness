@@ -120,7 +120,7 @@ def propositions(index, row):
             raise ValueError("Client marker disagrees with the scanner inputs")
         claims.append(f"total {' '.join(inputs)} = {score}")
     else:
-        from verification.runtime import runtime_fields
+        from verification.runtime import kib12_capped, runtime_fields
 
         expected = runtime_fields(row["repo"], row["head_sha"])
         actual = {
@@ -153,6 +153,11 @@ def propositions(index, row):
         )
         tested = expected.get("library_test", {})
         library = f"(libraryUnread {natural(tested.get('fixtures', 0))} {natural(tested.get('passed', 0))})"
+        probe12 = evidence.get("size_probes", {}).get("exact_at_limit", {}).get("12288", {})
+        capped12 = str(kib12_capped(row["repo"], row["head_sha"])).lower()
+        kib12 = f"(kib12Passed {natural(probe12.get('tested', 0))} {natural(probe12.get('passed', 0))} {capped12})"
+        pq_rt = evidence.get("pq_runtime", {})
+        pq_runtime = f"(pqRuntimePassed {natural(pq_rt.get('tested', 0))} {natural(pq_rt.get('passed', 0))})"
         no_reader = str("no_reader" in expected).lower()
         claims.extend(
             [
@@ -161,7 +166,9 @@ def propositions(index, row):
                 f"runtimeStatus {counts} = {status}",
                 f"sourcePoints {source} = {natural(row['source_points'])}",
                 f"runtimePoints {status} = {natural(row['runtime_points'])}",
-                f"publishedScore {status} {library} {source} = {score}",
+                f"kib12Points {status} {kib12} = {natural(row['kib12_points'])}",
+                f"pqRuntimePoints {status} {pq_runtime} = {natural(row['pq_runtime_points'])}",
+                f"publishedScore {status} {library} {kib12} {pq_runtime} {source} = {score}",
                 f"maxScore {no_reader} = {natural(row['max_score'])}",
             ]
         )

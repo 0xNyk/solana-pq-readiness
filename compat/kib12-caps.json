@@ -1,0 +1,6 @@
+{
+  "apfitzge/agave": {
+    "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+    "why": "The validator refuses V2 transactions above 8,192 bytes. We read this limit in runtime-transaction/src/transaction_limits.rs."
+  }
+}

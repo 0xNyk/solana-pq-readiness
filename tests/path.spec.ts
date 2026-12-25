@@ -99,9 +99,17 @@ test("a report shows what is left, what it is worth and how to be rescored", asy
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
 
-  const full = repos.find((r) => r.score === r.max_score && r.no_reader)!;
-  await page.goto(reportPath(full.repo));
+  const sourceFull = repos.find((r) => r.source_points === 50 && r.no_reader)!;
+  await page.goto(reportPath(sourceFull.repo));
   await expect(
-    page.getByRole("heading", { name: "70/70 reached" }),
+    page.getByRole("heading", { name: "How to get from 50 to 100" }),
+  ).toBeVisible();
+
+  const explorer = repos.find((r) => r.repo === "solana-foundation/explorer")!;
+  await page.goto(reportPath(explorer.repo));
+  await expect(
+    page.getByRole("heading", {
+      name: `How to get from ${explorer.score} to 100`,
+    }),
   ).toBeVisible();
 });

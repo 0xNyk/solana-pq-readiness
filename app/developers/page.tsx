@@ -21,16 +21,19 @@ export default function Page() {
         <section id="raise-your-score">
           <h2>Raise your score</h2>
           <p>
-            A score of 100 means that your code passes every source check and
-            reads real V2 transactions. It does not certify that a project is
-            safe from quantum attacks. Each{" "}
+            A score of 100 means full quantum readiness: every source check
+            passes (including PQ primitives with no 64-byte assumptions), V2 8
+            KiB fixtures pass, 12 KiB wire probes pass without an 8 KiB cap, and
+            end-to-end post-quantum signing and verification runtime tests pass
+            in a stable release. Each{" "}
             <a href="/#repositories">repository report</a> lists the steps that
             are left and what each one is worth.
           </p>
           <h3>1. Read V2 first</h3>
           <p>
-            Passing the V2 test is worth 30 points. If your reader or its
-            library reads no V2, the score also cannot go above 40, so other
+            Passing the V2 8 KiB test is worth 20 points, and passing 12 KiB
+            wire probes without an 8 KiB cap adds 10 more. If your reader or its
+            library reads no V2, the score also cannot go above 30, so other
             fixes may not show yet. Run the four V2 transactions in{" "}
             <a href={source + "/blob/main/compat/wires.json"}>wires.json</a>{" "}
             through your own code. If your code also writes transactions, each
@@ -38,11 +41,12 @@ export default function Page() {
           </p>
           <h3>2. Fix the source checks</h3>
           <p>
-            There are five, worth 14 points each. Open your report, copy the
-            steps for your coding agent and let it confirm each finding before
-            it changes anything. A partial result already counts for 7. If a
-            size limit is correct but still flagged, send us the lines and a
-            person reviews them.
+            There are five, worth 10 points each (50 max). Open your report,
+            copy the steps for your coding agent and let it confirm each finding
+            before it changes anything. A partial result already counts for 5.
+            Full credit on signatures requires post-quantum primitives without
+            hardcoded 64-byte signature sizes. If a size limit is correct but
+            still flagged, send us the lines and a person reviews them.
           </p>
           <h3>3. Check before you merge</h3>
           <p>
@@ -58,11 +62,13 @@ export default function Page() {
             is out.
           </p>
           <p>
-            Projects that read no raw transactions have nothing to test, so
-            their full score is 70. No stable library release we tested reads V2
-            yet, including @solana/kit and @solana/web3.js. Projects that rely
-            on a library to read transactions cannot reach 100 today. Fix the
-            source checks now and you are ready when one ships.
+            Every repository is scored out of 100. Projects that read no raw
+            transactions can earn up to 50 points from source checks and are
+            left out of the average. No stable library release we tested reads
+            V2 yet, including @solana/kit and @solana/web3.js, and no repository
+            has verified end-to-end PQ signing/verification runtime tests yet
+            (the final 20 points). Fix the source checks now so you are ready
+            when stable V2 and PQ signing releases ship.
           </p>
         </section>
         <section id="local-check">
@@ -126,13 +132,18 @@ cd solana-pq-readiness`}</code>
           </dl>
           <p>
             Local comparisons use the raw source subtotal out of 100. In the
-            published PQ score, source contributes up to 70 points and a
-            complete V2 test pass earns 30. A build or library that reads no
-            fixtures caps the total at 40. A project with no transaction reader
-            is scored out of 70 and left out of the average. A passing source
-            check can also mean the scanner found nothing to flag. The{" "}
-            <a href="/constellation/#scoring">Constellation index</a> uses only
-            source checks. Its five signals each contribute up to 20 points.
+            published PQ score (always out of 100), source contributes up to 50
+            points (10/5/0 per check), a complete V2 8 KiB pass earns 20, 12 KiB
+            wire support without an 8 KiB cap earns 10 (requires V2 pass), and
+            verified end-to-end PQ signing/verification earns the final 20. A
+            build or library that reads no V2 fixtures caps the total at 30. A
+            project with no transaction reader is still scored out of 100 (50
+            source max) and left out of the average. A passing source check can
+            also mean the scanner found nothing to flag, except for signatures
+            where passing requires PQ primitives without fixed 64-byte sizes.
+            The <a href="/constellation/#scoring">Constellation index</a> uses
+            only source checks. Its five signals each contribute up to 20
+            points.
           </p>
           <p>
             Add <code>--lean</code> for the{" "}

@@ -74,29 +74,25 @@ function stripsFor(map: (typeof maps)[number], key: string) {
   };
 }
 
-test("source strong needs 80% of 70 points and no failed check", () => {
-  const tier = (score: number) =>
-    tierOf({ grade: "SOURCE", score, max_score: 70 });
+test("source strong needs 80% of 50 source points (40) and no failed check", () => {
+  const tier = (score: number) => tierOf({ grade: "SOURCE", score });
   expect(
     tierOf({
       grade: "SOURCE",
-      score: 56,
-      max_score: 70,
+      score: 40,
       statuses: ["PASS", "FAIL"],
     }),
   ).toBe("SOURCE_PARTIAL");
   for (const repo of pq.repos as Repository[])
     if (support(repo).pq.answer === "BLOCKED")
       expect(tierOf(repo), repo.repo).not.toBe("SOURCE_STRONG");
-  expect([70, 56, 55, 0].map(tier)).toEqual([
+  expect([50, 40, 35, 0].map(tier)).toEqual([
     "SOURCE_STRONG",
     "SOURCE_STRONG",
     "SOURCE_PARTIAL",
     "SOURCE_PARTIAL",
   ]);
-  expect(tierOf({ grade: "LIMITED", score: 40, max_score: 100 })).toBe(
-    "LIMITED",
-  );
+  expect(tierOf({ grade: "LIMITED", score: 30 })).toBe("LIMITED");
 });
 
 for (const mapConfig of maps) {

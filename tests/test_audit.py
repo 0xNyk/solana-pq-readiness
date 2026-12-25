@@ -640,7 +640,7 @@ fn log() { println!("old 1232-byte cap"); }
 
     def test_passkey_signature_length_is_not_a_solana_signature(self):
         check = "if (signature.length !== 64) return false;\n"
-        for source, points in ((check + "return p256.verify(signature, hash, key);", 20), (check, 0),
+        for source, points in ((check + "return p256.verify(signature, hash, key);", 10), (check, 0),
                                (check + "return p256.verify(s) || ed25519.verify(s);", 0)):
             result = self.score_fixture({"src/a.ts": source})
             self.assertEqual(result["checks"]["crypto_assumptions"]["points"], points, source)
@@ -648,7 +648,21 @@ fn log() { println!("old 1232-byte cap"); }
     def test_ml_dsa_44_names_count_but_fixtures_and_stories_do_not(self):
         source = "const SIGNATURE_BYTES = 64;\n"
         support = "if (isMlDsa44Signature(signature)) return scheme.mlDsa44;"
-        self.assertEqual(self.score_fixture({"src/a.ts": source + support})["checks"]["crypto_assumptions"]["points"], 20)
+        # PQ primitives plus a hardcoded 64-byte signature size earn PARTIAL (10) and cite the 64-byte line first.
+        with_fixed = self.score_fixture({"src/a.ts": source + support})["checks"]["crypto_assumptions"]
+        self.assertEqual((with_fixed["status"], with_fixed["points"]), ("PARTIAL", 10))
+        self.assertIn("64-byte", with_fixed["summary"])
+        self.assertTrue(with_fixed["fix"].endswith("."))
+        self.assertEqual(len(with_fixed["evidence"]), 2)
+        self.assertIn("SIGNATURE_BYTES = 64", with_fixed["evidence"][0]["snippet"])
+        self.assertIn("isMlDsa44Signature", with_fixed["evidence"][1]["snippet"])
+        without_fixed = self.score_fixture({"src/a.ts": support})["checks"]["crypto_assumptions"]
+        self.assertEqual((without_fixed["status"], without_fixed["points"]), ("PASS", 20))
+        # No classical Ed25519 coupling and no PQ primitives earn PARTIAL (10).
+        neither = self.score_fixture({"src/a.ts": "export const ok = true;\n"})["checks"]["crypto_assumptions"]
+        self.assertEqual((neither["status"], neither["points"]), ("PARTIAL", 10))
+        self.assertIn("no post-quantum signature support", neither["summary"].lower())
+        self.assertTrue(neither["fix"].endswith("."))
         for path in ("src/__fixtures__/b.ts", "src/__stories__/b.ts", "src/b.stories.tsx"):
             files = {"src/a.ts": source, path: support}
             self.assertEqual(self.score_fixture(files)["checks"]["crypto_assumptions"]["points"], 0, path)
@@ -1274,7 +1288,7 @@ fn log() { println!("old 1232-byte cap"); }
 
     def test_base58_length_range_is_not_a_signature_size(self):
         source = "if (\n  signature.length < 64 ||\n  signature.length > 88\n) throw new Error('bad');"
-        self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["crypto_assumptions"]["points"], 20)
+        self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["crypto_assumptions"]["points"], 10)
         source = "return signatureBytes.byteLength === 64;"
         self.assertEqual(self.score_fixture({"src/a.ts": source})["checks"]["crypto_assumptions"]["points"], 0)
 
@@ -1344,40 +1358,41 @@ fn log() { println!("old 1232-byte cap"); }
             ("src/a.rs", "let size = signers.len() * 64;", 0),
             ("src/a.rs", "fn verify(signature: &[u8; 64]) -> bool {}", 0),
             ("src/a.rs", "fn user_signature(&self) -> Result<[u8; 64]> {}", 0),
-            ("src/a.ts", "const size = designers.length * 64;", 20),
-            ("src/a.ts", "const size = 64 * assignerCount;", 20),
+            ("src/a.ts", "const size = designers.length * 64;", 10),
+            ("src/a.ts", "const size = 64 * assignerCount;", 10),
             ("src/a.rs", "let size = num_signers.len() * 64;", 0),
             ("src/a.rs", "pub const SIGNATURE_BYTES: usize = 64;", 0),
             ("src/a.rs", "pub signature: [u8; 64], // unlike bls", 0),
             ("src/a.rs", "const PREVMAX: u8 = 1; pub signature: [u8; 64],", 0),
-            ("src/a.rs", "fn hash(signature: &Sig) -> [u8; 64] {}", 20),
-            ("src/a.rs", "pub evm_signature: [u8; 64],", 20),
-            ("src/a.rs", "pub struct EvmSignature([u8; 64]);", 20),
-            ("src/a.rs", "pub bls_signature: [u8; 64],", 20),
-            ("src/a.rs", "pub schnorr_signature: [u8; 64],", 20),
+            ("src/a.rs", "fn hash(signature: &Sig) -> [u8; 64] {}", 10),
+            ("src/a.rs", "pub evm_signature: [u8; 64],", 10),
+            ("src/a.rs", "pub struct EvmSignature([u8; 64]);", 10),
+            ("src/a.rs", "pub bls_signature: [u8; 64],", 10),
+            ("src/a.rs", "pub schnorr_signature: [u8; 64],", 10),
             ("src/a.rs", "let devMode = 1; pub signature: [u8; 64],", 0),
             # A keypair, a list of signers and a hash have the same length.
-            ("src/a.rs", "signing_key: [u8; 64],", 20),
-            ("src/a.rs", "signers: Vec<[u8; 64]>,", 20),
-            ("src/a.rs", "design: [u8; 64],", 20),
-            ("src/a.rs", "keypair: [u8; 64], signature: Signature,", 20),
-            ("src/a.rs", "fn recover(signature: &[u8; 64], recovery_id: u8) {}", 20),
-            ("src/evm/signature.rs", "let signature: [u8; 64] = read();", 20),
-            ("src/a.rs", "//! This code was AUTOGENERATED using the Codama library.\npub signature: [u8; 64],", 20),
+            ("src/a.rs", "signing_key: [u8; 64],", 10),
+            ("src/a.rs", "signers: Vec<[u8; 64]>,", 10),
+            ("src/a.rs", "design: [u8; 64],", 10),
+            ("src/a.rs", "keypair: [u8; 64], signature: Signature,", 10),
+            ("src/a.rs", "fn recover(signature: &[u8; 64], recovery_id: u8) {}", 10),
+            ("src/evm/signature.rs", "let signature: [u8; 64] = read();", 10),
+            ("src/a.rs", "//! This code was AUTOGENERATED using the Codama library.\npub signature: [u8; 64],", 10),
         )
         for path, code, points in cases:
             with self.subTest(code=code):
                 self.assertEqual(self.score_fixture({path: code})["checks"]["crypto_assumptions"]["points"], points)
         repo = "smartcontractkit/chainlink-ccip"
         path, line = next(iter(audit.OTHER_SIGNATURES[repo]))
-        for code, points in ((line, 20), (line.replace("rmn_", "tx_"), 0)):
+        for code, points in ((line, 10), (line.replace("rmn_", "tx_"), 0)):
             self.assertEqual(self.score_fixture({path: code}, full_name=repo)["checks"]["crypto_assumptions"]["points"], points)
 
     def test_validator_keeps_partial_credit_for_legacy_signatures(self):
         files = {"src/a.rs": "let s = Signature::from(<[u8; 64]>::try_from(bytes)?);"}
         self.assertEqual(self.score_fixture(files, full_name="anza-xyz/agave")["checks"]["crypto_assumptions"]["points"], 10)
         files = {"src/secp256k1_recover.rs": "let signature: [u8; 64] = read();"}
-        self.assertEqual(self.score_fixture(files, full_name="anza-xyz/agave")["checks"]["crypto_assumptions"]["points"], 20)
+        self.assertEqual(self.score_fixture(files, full_name="anza-xyz/agave")["checks"]["crypto_assumptions"]["points"], 10)
+        self.assertFalse(self.score_fixture(files, full_name="anza-xyz/agave")["scanner_inputs"]["legacyCrypto"])
 
     def test_base64_limit_in_a_comment_and_evidence_order(self):
         files = {"src/a.rs": "if tx.len() > 1232 {}\nif text.len() > MAX_BASE64_SIZE {}"}
@@ -1486,7 +1501,7 @@ const PACKET_DATA_SIZE = 1232;
                 self.assertEqual(crypto(line), "FAIL")
         for line in ("var digest [64]byte", "var signerKey [64]byte", "signingDigest := [64]byte{}", 'log("ed25519.Verify(")', "// ed25519.Verify(key, msg, sig)", "n := design(x, 32)"):
             with self.subTest(line=line):
-                self.assertEqual(crypto(line), "PASS")
+                self.assertEqual(crypto(line), "PARTIAL")
         # A fixed length outweighs an abstract signer. A plain Ed25519 call beside one earns half.
         abstract = "var s crypto.Signer\n"
         self.assertEqual(crypto(abstract + "if solana.SignatureLength != len(out) { return }"), "FAIL")

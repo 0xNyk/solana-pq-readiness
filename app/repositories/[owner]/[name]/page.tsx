@@ -98,11 +98,12 @@ export default async function Report(props: Props) {
             : repo.grade.toLowerCase() + " readiness"}
         </h2>
         <p>
-          Each source check contributes 14, 7 or 0 points. A pass can mean the
-          scanner found nothing to flag.{" "}
+          Each source check contributes 10, 5 or 0 points (50 max). Full credit
+          on signatures requires post-quantum primitives without hardcoded
+          64-byte sizes.{" "}
           {repo.no_reader
-            ? "This project has no transaction reader to test, so its maximum is 70 and it is not counted in the average."
-            : "The other 30 points require a complete V2 test pass on the newest stable build tested."}
+            ? "This project has no transaction reader to test for the remaining 50 runtime and PQ points, so it is left out of the average."
+            : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />
