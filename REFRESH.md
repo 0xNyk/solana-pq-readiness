@@ -1,6 +1,32 @@
-# Readiness refresh, December 24, 2026
+# Readiness refresh, December 25, 2026
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
+
+## Fee and SDK rules that missed code on December 25
+
+We repeated the check of undeserved passes for the last two rules.
+
+V2 transactions carry their priority fee and compute limit in the header. Older transactions use separate compute budget instructions. The scanner now also recognizes these instructions when they come from the Umi helpers or a Rust helper library, or when the code writes them by hand in one of two common ways. Code that only reads or decodes them still does not count.
+
+The SDK check used to accept Solana Kit or web3.js v2 and later as soon as a package listed it as a dependency. Now a source file has to import it, or one of the packages that belong to it, too. Tests, examples and scripts do not count. A package that generates a Kit client with Codama still passes, because many projects do not commit generated code. The scanner also finds `findProgramAddressSync` calls when the code imports `PublicKey` under a longer name.
+
+We rescanned the published commits, so upstream code changes play no part. We read the cited lines and searched each project for its Kit imports. Thirteen source scores fall, and eleven of them lower the overall score:
+
+| Repository | Score before | Score now | What the code does |
+| --- | --- | --- | --- |
+| [Sanctum S](https://github.com/igneous-labs/S) | 63 | 49 | Its command line tool adds fee instructions through a helper library |
+| [Metaplex Toolbox](https://github.com/metaplex-foundation/mpl-toolbox) | 63 | 49 | Provides the fee instruction helpers for Umi |
+| [QuickNode SDK](https://github.com/quicknode/sdk) | 56 | 42 | Writes the fee instructions byte by byte for payments |
+| [Metaplex CLI](https://github.com/metaplex-foundation/cli) | 49 | 35 | Adds fee instructions with those Umi helpers |
+| [Ed25519 Pokos](https://github.com/solana-program/ed25519-pokos-program) | 49 | 35 | Sets the compute limit with a hand-written instruction |
+| [Meteora DAMM v2](https://github.com/MeteoraAg/damm-v2) | 70 | 63 | Uses Kit only in tests |
+| [Meteora DBC](https://github.com/MeteoraAg/dynamic-bonding-curve) | 70 | 63 | Uses Kit only in tests |
+| [CubeSigner](https://github.com/cubist-labs/CubeSigner-TypeScript-SDK) | 70 | 63 | Uses Kit only in tests and examples |
+| [marginfi v2](https://github.com/0dotxyz/marginfi-v2) | 56 | 49 | Uses Kit only in tests |
+| [Manifest](https://github.com/Bonasa-Tech/manifest) | 63 | 56 | Uses Kit only in scripts, while its client calls web3.js v1 |
+| [MetaDAO](https://github.com/metaDAOproject/programs) | 42 | 35 | Uses Kit only in tests, while its SDK calls web3.js v1 |
+
+Two stay at 40, because the transaction code we tested for each cannot read V2. [Umi](https://github.com/metaplex-foundation/umi) still calls `findProgramAddressSync`. [Solflare’s SDK](https://github.com/solflare-wallet/solflare-sdk) lists Kit but only imports web3.js. The PQ average stays at 38.3.
 
 ## Signature and size rules that missed code on December 24
 

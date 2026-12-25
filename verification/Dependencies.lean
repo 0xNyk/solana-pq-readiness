@@ -17,9 +17,10 @@ private def hasMajor (digits : List Char) (version : String) : Bool :=
   let rec go : List Char → Bool
     | [] => false
     | first :: second :: third :: rest =>
-      let beforeIsDigit := first.isDigit
+      -- The 2 in `1.2.0` is no major version.
+      let insideVersion := first.isDigit || first == '.'
       let modern := digits.contains second
-      if !beforeIsDigit && modern && third == '.' then true
+      if !insideVersion && modern && third == '.' then true
       else go (second :: third :: rest)
     | _ => false
   go (' ' :: chars)

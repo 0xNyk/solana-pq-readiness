@@ -100,6 +100,15 @@ fn example<'a>(value: &'a str) { /* MLDSA44
                     self.verify(row)
                 row["scanner_inputs"][key] = True
 
+    def test_lean_and_python_read_the_same_major_version(self):
+        self.write("src/main.ts", "export const version = 1")
+        for version, modern in (("^1.2.0", False), ("~1.3.4", False), ("^3.2.1", True), ("1.x || 2.x", True)):
+            with self.subTest(version=version):
+                self.write("package.json", json.dumps({"dependencies": {"@solana/web3.js": version}}))
+                row = self.pq()
+                self.assertEqual(row["scanner_inputs"]["modernSdk"], modern)
+                self.verify(row)
+
     def test_malformed_manifest_stops_refresh(self):
         self.write("src/main.ts", "export const version = 1")
         self.write("package.json", "{")
