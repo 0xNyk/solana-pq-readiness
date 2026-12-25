@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# A new commit on a pull request cancels the older run. Every other run gets a group per commit, so
+# pushes to main and manual runs are never cancelled or dropped from the queue.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -41,8 +47,20 @@ jobs:
         run: |
           corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
-          pnpm exec playwright install --with-deps chromium
-      - run: pnpm typecheck
-      - run: pnpm build
+      # next build type-checks too, but through the TypeScript API it drops *.spec.ts diagnostics,
+      # so tsc checks the whole tsconfig.json after it (next build has generated .next/types).
+      - name: Build and type-check the site while installing the browser
+        run: |
+          timeout -k 10 300 pnpm exec playwright install --with-deps --only-shell --no-progress chromium \
+            > "$RUNNER_TEMP/browser.log" 2>&1 < /dev/null &
+          browser_pid=$!
+          trap 'kill "$browser_pid" 2>/dev/null || true' EXIT
+          pnpm build
+          pnpm exec tsc --noEmit
+          status=0
+          wait "$browser_pid" || status=$?
+          trap - EXIT
+          cat "$RUNNER_TEMP/browser.log" || true
+          exit "$status"
       - name: Test the site in a browser
         run: pnpm exec playwright test
