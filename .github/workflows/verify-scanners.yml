@@ -25,7 +25,7 @@ jobs:
       - name: Install Elan and the replay libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y elan python3-numpy python3-requests
+          sudo apt-get install -y elan python3-numpy python3-requests python3-yaml
       - name: Read pinned Lean toolchain
         id: lean
         run: |

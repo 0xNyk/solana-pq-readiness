@@ -5,6 +5,20 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # Keep coordinated @noble/* releases in one PR instead of three separate PRs.
+      noble-crypto:
+        patterns:
+          - "@noble/*"
+      fontsource:
+        patterns:
+          - "@fontsource/*"
+          - "@fontsource-variable/*"
+    ignore:
+      # CI runs node-version: 22 in .github/workflows/verify-scanners.yml.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: github-actions
     directory: /

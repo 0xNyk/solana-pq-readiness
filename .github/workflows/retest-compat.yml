@@ -1,0 +1,194 @@
+name: Retest compatibility probe
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Probe folder name(s) from compat/run.py --list-probes (comma-separated, e.g. callers, parsers, js)"
+        required: false
+        type: string
+        default: ""
+      repo:
+        description: "Repository owner/repo (comma-separated, e.g. BitGo/BitGoJS, gemwalletcom/wallet)"
+        required: false
+        type: string
+        default: ""
+      toolchain:
+        description: "Toolchain required by the selected probe(s)"
+        required: true
+        type: choice
+        default: node
+        options:
+          - node
+          - rust
+          - go
+          - python
+          - dotnet
+          - jvm
+          - c
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  retest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate inputs
+        env:
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_TOOLCHAIN: ${{ inputs.toolchain }}
+        run: |
+          if [[ -z "${INPUT_ONLY//[,[:space:]]/}" && -z "${INPUT_REPO//[,[:space:]]/}" ]]; then
+            echo "Error: provide at least one of 'only' (probe name) or 'repo' (owner/repo)." >&2
+            echo "Run 'python3 compat/run.py --list-probes' to see valid probe names." >&2
+            exit 2
+          fi
+          printf 'Retesting compatibility probes (toolchain=%s, only=%s, repo=%s)\n' \
+            "$INPUT_TOOLCHAIN" "${INPUT_ONLY:-<none>}" "${INPUT_REPO:-<none>}"
+
+      - name: Set up Node.js
+        if: inputs.toolchain == 'node'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install root Node dependencies
+        if: inputs.toolchain == 'node'
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Set up Rust build tools
+        if: inputs.toolchain == 'rust'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential clang libclang-dev cmake perl pkg-config protobuf-compiler
+          rustup update stable --no-self-update
+
+      - name: Set up Go
+        if: inputs.toolchain == 'go'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: compat/go/go.mod
+          cache: false
+
+      - name: Set up uv
+        if: inputs.toolchain == 'python'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Set up .NET
+        if: inputs.toolchain == 'dotnet'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Set up Java
+        if: inputs.toolchain == 'jvm'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        if: inputs.toolchain == 'jvm'
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: "9.9.4"
+
+      - name: Set up C compiler
+        if: inputs.toolchain == 'c'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential clang
+
+      - name: Run selected compatibility probes
+        env:
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_TOOLCHAIN: ${{ inputs.toolchain }}
+        run: |
+          set -f
+          args=()
+          if [ -n "${INPUT_ONLY:-}" ]; then
+            only_items=()
+            IFS=$', \t\n' read -r -d '' -a only_items <<< "$INPUT_ONLY" || true
+            for item in "${only_items[@]}"; do
+              if [ -n "$item" ]; then
+                args+=("--only=$item")
+              fi
+            done
+          fi
+          if [ -n "${INPUT_REPO:-}" ]; then
+            repo_items=()
+            IFS=$', \t\n' read -r -d '' -a repo_items <<< "$INPUT_REPO" || true
+            for item in "${repo_items[@]}"; do
+              if [ -n "$item" ]; then
+                args+=("--repo=$item")
+              fi
+            done
+          fi
+          if [ "${#args[@]}" -eq 0 ]; then
+            echo "Error: provide at least one of 'only' (probe name) or 'repo' (owner/repo)." >&2
+            echo "Run 'python3 compat/run.py --list-probes' to see valid probe names." >&2
+            exit 2
+          fi
+          python3 compat/run.py "${args[@]}"
+
+      - name: Summarize diff
+        env:
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_TOOLCHAIN: ${{ inputs.toolchain }}
+        run: |
+          {
+            echo "### Compatibility probe retest"
+            echo ""
+            printf -- "- Toolchain: \`%s\`\n" "$INPUT_TOOLCHAIN"
+            if [ -n "${INPUT_ONLY:-}" ]; then
+              printf -- "- Probes (\`--only\`): \`%s\`\n" "$INPUT_ONLY"
+            fi
+            if [ -n "${INPUT_REPO:-}" ]; then
+              printf -- "- Repositories (\`--repo\`): \`%s\`\n" "$INPUT_REPO"
+            fi
+            echo ""
+            echo '```text'
+            diff_stat="$(git diff --stat -- compat/results.json compat/boundaries.json)"
+            if [ -n "$diff_stat" ]; then
+              printf '%s\n' "$diff_stat"
+            else
+              echo "No changes to compat/results.json or compat/boundaries.json."
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate updated results and compat runner
+        run: |
+          python3 -m unittest tests.test_compat_runner
+          python3 -c 'from verification import runtime; runtime.measurements(); runtime.libraries()'
+
+      - name: Stage results artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/compat-retest"
+          cp compat/results.json "$RUNNER_TEMP/compat-retest/results.json"
+          if ! git diff --quiet -- compat/boundaries.json; then
+            cp compat/boundaries.json "$RUNNER_TEMP/compat-retest/boundaries.json"
+          fi
+
+      - name: Upload results artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compat-retest
+          path: ${{ runner.temp }}/compat-retest
+          retention-days: 7
