@@ -1,5 +1,6 @@
 import base64
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -162,6 +163,7 @@ class ParserScoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "format control"):
             runtime.collect_libraries({**self.results, "carriers": with_control_read_only}, self.wires)
 
+    @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_libraries_probe_distinguishes_read_only_from_cannot_read(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -248,6 +250,7 @@ export const TransactionRaw = {
                 capture_output=True,
                 text=True,
                 check=True,
+                timeout=30,
             )
             rows = [json.loads(line) for line in done.stdout.splitlines()]
             by_key = {(r["sdk"], r["transaction"]): r for r in rows}

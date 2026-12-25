@@ -10,12 +10,15 @@ const roundTrip = (bytes, read, write) => {
   let decoded;
   try {
     decoded = read(bytes.slice());
+    if (decoded == null) throw new TypeError("empty decode result");
   } catch (e) {
     return { result: "cannot read", error: message(e) };
   }
   try {
+    const encoded = write(decoded);
+    if (!(encoded instanceof Uint8Array)) throw new TypeError("non-byte encode result");
     return {
-      result: Buffer.from(write(decoded)).equals(Buffer.from(bytes)) ? "ok" : "different bytes",
+      result: Buffer.from(encoded).equals(Buffer.from(bytes)) ? "ok" : "different bytes",
       error: "",
     };
   } catch (e) {
