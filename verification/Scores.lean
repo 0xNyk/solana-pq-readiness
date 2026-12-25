@@ -71,8 +71,41 @@ def kib12Passed (tested passed : Nat) (capped : Bool) : Bool :=
 def kib12Points (status : RuntimeStatus) (kib12 : Bool) : Nat :=
   if status == .passed && kib12 then 10 else 0
 
+inductive PqVectorResult where
+  | positivePassed | negativeRejected | failed
+  deriving DecidableEq
+
+def matchesPqEvidence (results : List PqVectorResult) (tested passed : Nat) : Bool :=
+  results.length == tested &&
+  results.count .positivePassed + results.count .negativeRejected == passed &&
+  (tested == 0 ||
+    (tested >= 4 && results.count .positivePassed > 0 && results.count .negativeRejected > 0))
+
 def pqRuntimePassed (tested passed : Nat) : Bool :=
   tested > 0 && passed == tested
+
+theorem pq_credit_requires_full_suite (results : List PqVectorResult)
+    (tested passed : Nat)
+    (valid : matchesPqEvidence results tested passed = true)
+    (pass : pqRuntimePassed tested passed = true) :
+    4 ≤ results.length ∧
+    results.count .positivePassed + results.count .negativeRejected = results.length ∧
+    results.count .positivePassed > 0 ∧
+    results.count .negativeRejected > 0 ∧
+    results.count .failed = 0 := by
+  have hsum : ∀ rs : List PqVectorResult,
+      rs.count .positivePassed + rs.count .negativeRejected +
+      rs.count .failed = rs.length := by
+    intro rs
+    induction rs with
+    | nil => simp
+    | cons x xs ih => cases x <;> simp <;> omega
+  have hlen := hsum results
+  simp only [matchesPqEvidence, pqRuntimePassed, Bool.and_eq_true, Bool.or_eq_true,
+    beq_iff_eq, decide_eq_true_eq] at valid pass
+  rcases valid with ⟨⟨h1, h2⟩, h3 | ⟨⟨h4, h5⟩, h6⟩⟩
+  · omega
+  · exact ⟨by omega, by omega, by omega, by omega, by omega⟩
 
 def pqRuntimePoints (status : RuntimeStatus) (pqRuntime : Bool) : Nat :=
   if status == .passed && pqRuntime then 20 else 0
@@ -292,6 +325,32 @@ example : kib12Passed 0 0 false = false ∧ kib12Passed 3 2 false = false ∧
     kib12Passed 3 3 true = false ∧ kib12Passed 3 3 false = true := by decide
 example : pqRuntimePassed 0 0 = false ∧ pqRuntimePassed 2 1 = false ∧
     pqRuntimePassed 2 2 = true := by decide
+example : 4 ≤ (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).length ∧
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).count .positivePassed +
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).count .negativeRejected =
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).length ∧
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).count .positivePassed > 0 ∧
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).count .negativeRejected > 0 ∧
+    (List.replicate 3 PqVectorResult.positivePassed ++
+      List.replicate 3 PqVectorResult.negativeRejected).count .failed = 0 :=
+  pq_credit_requires_full_suite
+    (List.replicate 3 .positivePassed ++ List.replicate 3 .negativeRejected) 6 6 (by decide) (by decide)
+example : pqRuntimePassed 2 2 = true ∧
+    matchesPqEvidence [.positivePassed, .negativeRejected] 2 2 = false := by decide
+example : matchesPqEvidence [] 0 0 = true ∧
+    matchesPqEvidence (List.replicate 3 .positivePassed ++ List.replicate 3 .negativeRejected) 6 6 = true ∧
+    matchesPqEvidence [.positivePassed, .positivePassed, .negativeRejected, .failed] 4 3 = true ∧
+    matchesPqEvidence [.positivePassed, .positivePassed, .negativeRejected, .failed] 4 4 = false ∧
+    matchesPqEvidence (List.replicate 4 .positivePassed) 4 4 = false ∧
+    matchesPqEvidence (List.replicate 4 .negativeRejected) 4 4 = false ∧
+    matchesPqEvidence (List.replicate 2 .positivePassed ++ List.replicate 2 .negativeRejected) 5 4 = false := by
+  decide
 
 -- A repository in which the matcher found nothing, changed one input at a time below.
 def nothingFound : PQFacts :=

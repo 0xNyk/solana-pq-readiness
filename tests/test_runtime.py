@@ -616,7 +616,20 @@ export const TransactionRaw = {
                     "12288": {"passed": 3, "tested": 3},
                 },
             },
-            "pq_runtime": {"passed": 2, "tested": 2},
+            "pq_runtime": {
+                "tested": 6,
+                "passed": 6,
+                "positive_passed": 3,
+                "negative_rejected": 3,
+                "outcomes": [
+                    {"vector": "mldsa44_single_v2", "expected": "verify", "result": "verified", "bytes": 3902},
+                    {"vector": "mldsa44_two_signer_12kib", "expected": "verify", "result": "verified", "bytes": 8730},
+                    {"vector": "mixed_ed25519_mldsa44_v2", "expected": "verify", "result": "verified", "bytes": 4017},
+                    {"vector": "mldsa44_forged_signature", "expected": "reject", "result": "rejected", "bytes": 3902},
+                    {"vector": "mldsa44_tampered_message", "expected": "reject", "result": "rejected", "bytes": 3902},
+                    {"vector": "mldsa44_wrong_pubkey", "expected": "reject", "result": "rejected", "bytes": 3902},
+                ],
+            },
         }
         with patch.object(
             runtime, "measurements", return_value={"anza-xyz/kit": full_evidence}
@@ -771,3 +784,225 @@ export const TransactionRaw = {
         del r["v2_failure"]
         with self.assertRaisesRegex(ValueError, "V2 evidence"):
             check.propositions("scoreboard", r)
+
+    @staticmethod
+    def _full_pq_runtime():
+        return {
+            "tested": 6,
+            "passed": 6,
+            "positive_passed": 3,
+            "negative_rejected": 3,
+            "outcomes": [
+                {"vector": "mldsa44_single_v2", "expected": "verify", "result": "verified", "bytes": 3902},
+                {"vector": "mldsa44_two_signer_12kib", "expected": "verify", "result": "verified", "bytes": 8730},
+                {"vector": "mixed_ed25519_mldsa44_v2", "expected": "verify", "result": "verified", "bytes": 4017},
+                {"vector": "mldsa44_forged_signature", "expected": "reject", "result": "rejected", "bytes": 3902},
+                {"vector": "mldsa44_tampered_message", "expected": "reject", "result": "rejected", "bytes": 3902},
+                {"vector": "mldsa44_wrong_pubkey", "expected": "reject", "result": "rejected", "bytes": 3902},
+            ],
+        }
+
+    def test_pq_runtime_full_suite_and_negative_controls(self):
+        base_evidence = {
+            "package": "@solana/kit",
+            "versions": ["8.7.0"],
+            "version": "8.7.0",
+            "fixtures": 4,
+            "passed": 4,
+            "unreadable": 0,
+            "tested_at": "2026-12-23T01:43+00:00",
+            "size_probes": {
+                "tested_at": "2026-12-23T01:43+00:00",
+                "exact_at_limit": {
+                    "8192": {"passed": 2, "tested": 2},
+                    "12288": {"passed": 3, "tested": 3},
+                },
+            },
+        }
+        perfect_checks = {name: {"points": 20} for name in range(5)}
+
+        # 1. Baseline 80/100 (no pq_runtime) -> adding full 6/6 pq_runtime reaches 100/100 BROAD.
+        with patch.object(runtime, "measurements", return_value={"anza-xyz/kit": base_evidence}):
+            baseline = runtime.score_fields("anza-xyz/kit", perfect_checks)
+        self.assertEqual((baseline["pq_runtime_points"], baseline["score"], baseline["grade"]), (0, 80, "BROAD"))
+
+        with_full_pq = {**base_evidence, "pq_runtime": self._full_pq_runtime()}
+        with patch.object(runtime, "measurements", return_value={"anza-xyz/kit": with_full_pq}):
+            full = runtime.score_fields("anza-xyz/kit", perfect_checks)
+        self.assertEqual((full["pq_runtime_points"], full["score"], full["grade"]), (20, 100, "BROAD"))
+
+        # 2. Failing a single negative control (forged signature accepted!) earns 0 PQ runtime points.
+        forged_accepted = deepcopy(self._full_pq_runtime())
+        forged_accepted["outcomes"][3]["result"] = "verified"
+        forged_accepted["passed"] = 5
+        forged_accepted["negative_rejected"] = 2
+        with patch.object(
+            runtime,
+            "measurements",
+            return_value={"anza-xyz/kit": {**base_evidence, "pq_runtime": forged_accepted}},
+        ):
+            failed_neg = runtime.score_fields("anza-xyz/kit", perfect_checks)
+        self.assertEqual((failed_neg["pq_runtime_points"], failed_neg["score"]), (0, 80))
+
+        # Lying about passed=6 when a negative control accepted forged sig also earns 0 points.
+        forged_lied = deepcopy(self._full_pq_runtime())
+        forged_lied["outcomes"][3]["result"] = "verified"
+        self.assertFalse(runtime.pq_runtime_passed("anza-xyz/kit", {**base_evidence, "pq_runtime": forged_lied}))
+
+        # 3. Fewer than 4 vectors, missing negative controls, duplicate vectors, or mismatched counts earn 0.
+        short_suite = deepcopy(self._full_pq_runtime())
+        short_suite["outcomes"] = short_suite["outcomes"][:3]
+        short_suite.update(tested=3, passed=3, positive_passed=3, negative_rejected=0)
+
+        only_positives = {
+            "tested": 4,
+            "passed": 4,
+            "positive_passed": 4,
+            "negative_rejected": 0,
+            "outcomes": [
+                {"vector": f"pos_{i}", "expected": "verify", "result": "verified", "bytes": 3902}
+                for i in range(4)
+            ],
+        }
+        only_negatives = {
+            "tested": 4,
+            "passed": 4,
+            "positive_passed": 0,
+            "negative_rejected": 4,
+            "outcomes": [
+                {"vector": f"neg_{i}", "expected": "reject", "result": "rejected", "bytes": 3902}
+                for i in range(4)
+            ],
+        }
+        non_dict_outcome = deepcopy(self._full_pq_runtime())
+        non_dict_outcome["outcomes"][0] = "not-a-dict"
+        bool_bytes_outcome = deepcopy(self._full_pq_runtime())
+        bool_bytes_outcome["outcomes"][0]["bytes"] = True
+        whitespace_vector = deepcopy(self._full_pq_runtime())
+        whitespace_vector["outcomes"][0]["vector"] = "   "
+        error_outcome = deepcopy(self._full_pq_runtime())
+        error_outcome["outcomes"][3]["result"] = "error"
+        mismatched_len = deepcopy(self._full_pq_runtime())
+        mismatched_len["tested"] = 7
+        mismatched_len["passed"] = 7
+
+        duplicate_vec = deepcopy(self._full_pq_runtime())
+        duplicate_vec["outcomes"][1]["vector"] = duplicate_vec["outcomes"][0]["vector"]
+
+        for label, bad_pq in (
+            ("fewer than 4 vectors", short_suite),
+            ("no negative controls", only_positives),
+            ("no positive controls", only_negatives),
+            ("non-dict outcome", non_dict_outcome),
+            ("boolean bytes", bool_bytes_outcome),
+            ("whitespace-only vector", whitespace_vector),
+            ("error outcome result", error_outcome),
+            ("mismatched outcome length", mismatched_len),
+            ("duplicate vector id", duplicate_vec),
+            ("missing outcomes list", {"tested": 6, "passed": 6}),
+        ):
+            with self.subTest(case=label):
+                self.assertFalse(
+                    runtime.pq_runtime_passed("anza-xyz/kit", {**base_evidence, "pq_runtime": bad_pq})
+                )
+
+        # 4. Missing V2 8 KiB pass (PARTIAL or FAILED) blocks +20 PQ runtime points even with 6/6 PQ vectors.
+        for fixtures, passed, unreadable, expected_status, expected_score in (
+            (4, 3, 0, "PARTIAL", 50),
+            (4, 0, 4, "FAILED", 30),
+        ):
+            non_passing_v2 = {
+                **with_full_pq,
+                "fixtures": fixtures,
+                "passed": passed,
+                "unreadable": unreadable,
+            }
+            with patch.object(
+                runtime, "measurements", return_value={"anza-xyz/kit": non_passing_v2}
+            ):
+                blocked = runtime.score_fields("anza-xyz/kit", perfect_checks)
+            self.assertEqual(blocked["runtime_status"], expected_status)
+            self.assertEqual(blocked["pq_runtime_points"], 0)
+            self.assertEqual(blocked["score"], expected_score)
+
+    def test_lean_verifies_and_recounts_pq_runtime_outcomes(self):
+        rows = json.loads((check.ROOT / "data/scoreboard.json").read_text())["repos"]
+        row = next(r for r in rows if r["repo"] == "solana-foundation/explorer")
+        full_pq = self._full_pq_runtime()
+
+        # Full 6/6 PQ outcomes verify cleanly in Lean and add +20 points.
+        with_pq = deepcopy(row["runtime_evidence"])
+        with_pq["pq_runtime"] = full_pq
+        updated = deepcopy(row)
+        with patch.object(runtime, "measurements", return_value={row["repo"]: with_pq}):
+            updated.update(runtime.score_fields(row["repo"], row["checks"], row["head_sha"]))
+            self.assertEqual(updated["pq_runtime_points"], 20)
+            self.assertEqual(updated["score"], row["score"] + 20)
+            check.verify_snapshot(
+                "scoreboard",
+                {"repos": [updated], "total_repos": 1, "avg_score": updated["score"]},
+            )
+
+        # Tampering one negative outcome to "verified" while keeping passed=6 must fail in Lean.
+        lied = deepcopy(with_pq)
+        lied["pq_runtime"]["outcomes"][3]["result"] = "verified"
+        lied["pq_runtime"]["negative_rejected"] = 2
+        updated_lied = deepcopy(updated)
+        updated_lied["runtime_evidence"] = lied
+        with patch.object(runtime, "measurements", return_value={row["repo"]: lied}):
+            with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
+                check.verify_snapshot(
+                    "scoreboard",
+                    {"repos": [updated_lied], "total_repos": 1, "avg_score": updated_lied["score"]},
+                )
+
+        # Fewer than 4 vectors (even if 1 pos + 1 neg both pass) must be rejected by Lean.
+        too_few = deepcopy(with_pq)
+        too_few["pq_runtime"] = {
+            "tested": 2,
+            "passed": 2,
+            "positive_passed": 1,
+            "negative_rejected": 1,
+            "outcomes": [full_pq["outcomes"][0], full_pq["outcomes"][3]],
+        }
+        updated_short = deepcopy(updated)
+        updated_short["runtime_evidence"] = too_few
+        with patch.object(runtime, "measurements", return_value={row["repo"]: too_few}):
+            with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
+                check.verify_snapshot(
+                    "scoreboard",
+                    {"repos": [updated_short], "total_repos": 1, "avg_score": updated_short["score"]},
+                )
+
+        # Positive-only or negative-only suites must be rejected by Lean's matchesPqEvidence.
+        for label, outcomes, pos_p, neg_r in (
+            (
+                "positive-only",
+                [{"vector": f"pos_{i}", "expected": "verify", "result": "verified", "bytes": 3902} for i in range(4)],
+                4,
+                0,
+            ),
+            (
+                "negative-only",
+                [{"vector": f"neg_{i}", "expected": "reject", "result": "rejected", "bytes": 3902} for i in range(4)],
+                0,
+                4,
+            ),
+        ):
+            with self.subTest(case=label):
+                skewed = deepcopy(with_pq)
+                skewed["pq_runtime"] = {
+                    "tested": 4,
+                    "passed": 4,
+                    "positive_passed": pos_p,
+                    "negative_rejected": neg_r,
+                    "outcomes": outcomes,
+                }
+                updated_skewed = deepcopy(updated)
+                updated_skewed["runtime_evidence"] = skewed
+                with patch.object(runtime, "measurements", return_value={row["repo"]: skewed}):
+                    with self.assertRaisesRegex(RuntimeError, "Lean rejected"):
+                        check.verify_snapshot(
+                            "scoreboard",
+                            {"repos": [updated_skewed], "total_repos": 1, "avg_score": updated_skewed["score"]},
+                        )

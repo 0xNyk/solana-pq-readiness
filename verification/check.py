@@ -156,13 +156,73 @@ def propositions(index, row):
         probe12 = evidence.get("size_probes", {}).get("exact_at_limit", {}).get("12288", {})
         capped12 = str(kib12_capped(row["repo"], row["head_sha"])).lower()
         kib12 = f"(kib12Passed {natural(probe12.get('tested', 0))} {natural(probe12.get('passed', 0))} {capped12})"
-        pq_rt = evidence.get("pq_runtime", {})
-        pq_runtime = f"(pqRuntimePassed {natural(pq_rt.get('tested', 0))} {natural(pq_rt.get('passed', 0))})"
+        pq_rt = evidence.get("pq_runtime")
+        if pq_rt is None:
+            pq_outcomes = []
+            pq_tested = 0
+            pq_passed = 0
+        else:
+            if not isinstance(pq_rt, dict):
+                raise ValueError("Invalid pq_runtime evidence")
+            pq_tested = pq_rt.get("tested")
+            pq_passed = pq_rt.get("passed")
+            raw_outcomes = pq_rt.get("outcomes")
+            if not isinstance(raw_outcomes, list):
+                raise ValueError("Missing pq_runtime outcomes")
+            seen_vectors = set()
+            pq_outcomes = []
+            pos_total = pos_passed = neg_total = neg_rejected = 0
+            for item in raw_outcomes:
+                if not isinstance(item, dict):
+                    raise ValueError("Invalid pq_runtime outcome entry")
+                vec = item.get("vector")
+                exp = item.get("expected")
+                res = item.get("result")
+                if (
+                    not isinstance(vec, str)
+                    or not vec.strip()
+                    or vec in seen_vectors
+                    or exp not in ("verify", "reject")
+                    or res not in ("verified", "rejected", "error")
+                ):
+                    raise ValueError(f"Invalid pq_runtime outcome for {vec!r}")
+                if "bytes" in item and (
+                    type(item["bytes"]) is not int or item["bytes"] <= 0
+                ):
+                    raise ValueError(f"Invalid pq_runtime byte length for {vec!r}")
+                seen_vectors.add(vec)
+                if exp == "verify":
+                    pos_total += 1
+                    if res == "verified":
+                        pos_passed += 1
+                        pq_outcomes.append(".positivePassed")
+                    else:
+                        pq_outcomes.append(".failed")
+                else:
+                    neg_total += 1
+                    if res == "rejected":
+                        neg_rejected += 1
+                        pq_outcomes.append(".negativeRejected")
+                    else:
+                        pq_outcomes.append(".failed")
+            if "positive_passed" in pq_rt and (
+                type(pq_rt["positive_passed"]) is not int
+                or pq_rt["positive_passed"] != pos_passed
+            ):
+                raise ValueError("pq_runtime positive_passed disagrees with outcomes")
+            if "negative_rejected" in pq_rt and (
+                type(pq_rt["negative_rejected"]) is not int
+                or pq_rt["negative_rejected"] != neg_rejected
+            ):
+                raise ValueError("pq_runtime negative_rejected disagrees with outcomes")
+        pq_counts = f"{natural(pq_tested)} {natural(pq_passed)}"
+        pq_runtime = f"(pqRuntimePassed {pq_counts})"
         no_reader = str("no_reader" in expected).lower()
         claims.extend(
             [
                 f"total {' '.join(inputs)} = {source}",
                 f"matchesEvidence [{', '.join(outcomes)}] {counts} = true",
+                f"matchesPqEvidence [{', '.join(pq_outcomes)}] {pq_counts} = true",
                 f"runtimeStatus {counts} = {status}",
                 f"sourcePoints {source} = {natural(row['source_points'])}",
                 f"runtimePoints {status} = {natural(row['runtime_points'])}",

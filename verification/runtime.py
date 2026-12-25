@@ -471,13 +471,65 @@ def kib12_passed(repo, evidence, head=None):
     return type(tested) is int and type(passed) is int and tested > 0 and passed == tested
 
 
+PQ_EXPECTED_RESULTS = {
+    "verify": "verified",
+    "reject": "rejected",
+}
+
+
 def pq_runtime_passed(repo, evidence, head=None):
     """Whether a stable build passed verified end-to-end PQ signing/verification tests."""
     pq = evidence.get("pq_runtime") if isinstance(evidence, dict) else None
     if not isinstance(pq, dict):
         return False
     tested, passed = pq.get("tested"), pq.get("passed")
-    return type(tested) is int and type(passed) is int and tested > 0 and passed == tested
+    if type(tested) is not int or type(passed) is not int:
+        return False
+    if tested < 4 or passed != tested:
+        return False
+    outcomes = pq.get("outcomes")
+    if not isinstance(outcomes, list) or len(outcomes) != tested:
+        return False
+    seen = set()
+    pos_total = pos_passed = neg_total = neg_rejected = 0
+    for item in outcomes:
+        if not isinstance(item, dict):
+            return False
+        vector = item.get("vector")
+        expected = item.get("expected")
+        result = item.get("result")
+        if (
+            not isinstance(vector, str)
+            or not vector.strip()
+            or vector in seen
+            or expected not in PQ_EXPECTED_RESULTS
+            or result not in ("verified", "rejected")
+        ):
+            return False
+        if "bytes" in item and (type(item["bytes"]) is not int or item["bytes"] <= 0):
+            return False
+        seen.add(vector)
+        if expected == "verify":
+            pos_total += 1
+            if result == "verified":
+                pos_passed += 1
+        else:
+            neg_total += 1
+            if result == "rejected":
+                neg_rejected += 1
+    if pos_total == 0 or neg_total == 0:
+        return False
+    if pos_passed + neg_rejected != passed:
+        return False
+    if "positive_passed" in pq and (
+        type(pq["positive_passed"]) is not int or pq["positive_passed"] != pos_passed
+    ):
+        return False
+    if "negative_rejected" in pq and (
+        type(pq["negative_rejected"]) is not int or pq["negative_rejected"] != neg_rejected
+    ):
+        return False
+    return True
 
 
 def score_fields(repo, checks, head=None):
