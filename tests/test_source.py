@@ -242,3 +242,93 @@ ComputeBudgetProgram.setComputeUnitLimit({units: 500});
         row["checks"]["crypto_assumptions"]["evidence"][0]["snippet"] = "wrong"
         with self.assertRaisesRegex(ValueError, "evidence differs"):
             self.verify(row)
+
+    def test_lean_and_python_agree_on_csharp_java_kotlin_sources_and_tests(self):
+        self.write("src/Transaction.cs", "// comment\npublic class Transaction { public Signer S; }\n")
+        self.write("src/TxBuilder.java", "/* block */\npublic class TxBuilder { static final int MAX_TX_SIZE = 4096; boolean check(int n) { return n > MAX_TX_SIZE; } }\n")
+        self.write("src/Latest.java", "public class Latest {}\n")
+        self.write("src/Message.kt", 'val note = "Signer"\nclass Message\n')
+        self.write("src/TransactionTests.cs", "class TransactionTests { Signer s; }\n")
+        self.write("src/PublicKeyTest.java", "class PublicKeyTest { Signer s; }\n")
+        self.write("src/MessageTests.kt", "class MessageTests { val s = Signer }\n")
+        self.write("src/tx_test.kt", "class TxTest\n")
+        self.write("src/test.cs", "class T\n")
+        self.write("core/src/commonTest/kotlin/Helper.kt", "class Helper\n")
+        self.write("android/src/androidTest/java/Runner.java", "class Runner\n")
+        row = self.pq()
+        self.assertEqual(row["files_scanned"], 4)
+        self.assertTrue(row["scanner_inputs"]["abstractSigner"])
+        self.assertTrue(row["scanner_inputs"]["newerCap"])
+        self.assertEqual(self.verify(row)["files"], 4)
+        con = self.con()
+        self.assertEqual(self.verify(con, "constellation")["files"], 4)
+
+    def test_lean_and_python_agree_on_java_and_kotlin_method_declarations(self):
+        self.write(
+            "src/Tx.java",
+            (
+                "interface Tx {\n"
+                "  default Tx setPriorityFeeLamports(final long fee) { return this; }\n"
+                "  @Override public Tx setComputeUnitLimit(final int units) { return this; }\n"
+                "  public <T> Tx setComputeUnitPrice(final long price) { return this; }\n"
+                "  default Tx apply(final int units) { setComputeUnitLimit(units); return this; }\n"
+                "}\n"
+            ),
+        )
+        self.write(
+            "src/Client.kt",
+            (
+                "class Client {\n"
+                "  fun setComputeUnitPrice(price: Long) = price\n"
+                "  fun <T> setComputeUnitLimit(units: Int) { }\n"
+                "}\n"
+            ),
+        )
+        self.write(
+            "src/Ternary.ts",
+            (
+                "function check(ok: boolean, sig: string, ids: string[]) {\n"
+                "  getBundleStatuses(ids);\n"
+                "  return ok\n"
+                "    ? confirmTransaction(sig) : false;\n"
+                "}\n"
+            ),
+        )
+        con = self.con()
+        self.assertEqual(con["checks"]["fee_efficiency"]["points"], 10)
+        self.assertEqual(con["checks"]["bundle_ordering"]["points"], 20)
+        self.assertEqual(self.verify(con, "constellation")["files"], 3)
+
+    def test_lean_and_python_agree_on_csharp_pascal_case_calls(self):
+        self.write(
+            "src/ComputeBudgetProgram.cs",
+            (
+                "public class ComputeBudgetProgram {\n"
+                "  public static Tx SetComputeUnitLimit(uint units) { return null; }\n"
+                "  public static Tx SetComputeUnitPrice(ulong price) { return null; }\n"
+                "}\n"
+            ),
+        )
+        self.write(
+            "src/Sender.cs",
+            (
+                "public class Sender {\n"
+                "  public async Task Send(IRpcClient rpc, byte[] tx, Sim sim, Block b) {\n"
+                "    var cu = sim.UnitsConsumed;\n"
+                "    ComputeBudgetProgram.SetComputeUnitLimit(cu);\n"
+                "    ComputeBudgetProgram.SetComputeUnitPrice(100);\n"
+                "    var h = b.LastValidBlockHeight;\n"
+                "    await rpc.SendTransactionAsync(tx, MaxRetries: 3);\n"
+                "  }\n"
+                "}\n"
+            ),
+        )
+        row = self.pq()
+        self.assertEqual(row["scanner_inputs"]["directBudget"], 2)
+        self.assertEqual(self.verify(row)["files"], 2)
+        con = self.con()
+        self.assertNotIn("no_client", con)
+        self.assertEqual(con["checks"]["fee_efficiency"]["points"], 20)
+        self.assertEqual(con["checks"]["dynamic_compute"]["points"], 20)
+        self.assertEqual(con["checks"]["expiry_retry"]["points"], 20)
+        self.assertEqual(self.verify(con, "constellation")["files"], 2)

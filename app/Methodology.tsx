@@ -108,13 +108,13 @@ export default function Methodology({
             library a repository uses. For results from running the code, see{" "}
             <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
-            are not scored. The scanner reads TypeScript, JavaScript, Rust, Go
-            and C. ML-DSA code that signs something else, such as validator
-            votes or API requests, does not count. The SDK tests also run
-            libraries in Go, Python, C#, Java and Kotlin. In repositories that
-            cover many chains, we scan only the Solana folders. A few size
-            limits that belong to the legacy format were checked by hand and do
-            not count.{" "}
+            are not scored. The scanner reads TypeScript, JavaScript, Rust, Go,
+            C, C#, Java and Kotlin. ML-DSA code that signs something else, such
+            as validator votes or API requests, does not count. The SDK tests
+            cover TypeScript, Rust, Go, Python, C, C#, Java and Kotlin. In
+            repositories that cover many chains, we scan only the Solana
+            folders. A few size limits that belong to the legacy format were
+            checked by hand and do not count.{" "}
             <a href="/#scoring" onClick={() => dialog.current?.close()}>
               See the full 50/20/10/20 breakdown
             </a>

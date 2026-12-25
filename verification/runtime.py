@@ -27,6 +27,9 @@ PACKAGES = {
     "ledgerhq/app-solana": "Ledger Solana app",
     "solflare-wallet/solflare-sdk": "@solflare-wallet/sdk",
     "trustwallet/wallet-core": "Trust Wallet Core",
+    "bmresearch/solnet": "Solnet",
+    "sava-software/sava": "sava",
+    "solana-mobile/web3-core": "web3-solana",
 }
 
 
@@ -134,6 +137,8 @@ def collect(results, wires):
                 acceptable = {"read", "exact"} if wallet else {"ok"}
                 if package == "Ledger Solana app" and controls[key] == "v0":
                     acceptable.add("blind signing")
+                if package == "Solnet" and controls[key] == "v0":
+                    acceptable.add("different bytes")
                 if (
                     pair in observed
                     or row["result"] not in acceptable

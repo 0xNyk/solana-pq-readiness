@@ -147,8 +147,8 @@ def callSignal (rust : Bool) (previous name : String) (tail : List String) : Lis
     if previous == "." && !assigned tail then [.estimate] else []
   else if name == "lastValidBlockHeight" || name == "last_valid_block_height" then
     if previous == "." || [",", "}"].contains (tail.headD "") then [.expiry] else []
-  else if !nextIsCall tail || ["function", "static", "fn"].contains previous then []
-  else if !rust && previous != "." && declarationTail 0 tail then []
+  else if !nextIsCall tail || ["function", "static", "fn", "fun"].contains previous then []
+  else if !rust && ![".", "?", ":", "=", "(", ",", "&&", "||", "return", "await", "yield", "throw"].contains previous && declarationTail 0 tail then []
   else
   if priceNames.contains name then
     if zeroArgument tail then [] else [.price]

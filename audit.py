@@ -31,8 +31,8 @@ BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
 # Both indexes score this list.
-# Only repos with TypeScript, JavaScript, Rust, Go or C source belong here, because the scanner reads nothing else.
-# compat/ also runs the Go library, and the Python, .NET and JVM libraries instead.
+# Only repos with TypeScript, JavaScript, Rust, Go, C, C#, Java or Kotlin source belong here, because the scanner reads nothing else.
+# compat/ also runs the Go, Python, .NET and JVM libraries.
 REPOS = [
     # 1. Core SDKs & Frameworks
     ("Core SDKs & Frameworks", "anza-xyz/kit", "Anza Kit (@solana/kit)", None),
@@ -194,6 +194,9 @@ REPOS = [
     ("Core SDKs & Frameworks", "metaplex-foundation/cli", "Metaplex CLI", None),
     ("Core SDKs & Frameworks", "samuelvanderwaal/metaboss", "Metaboss", None),
     ("Core SDKs & Frameworks", "Jac0xb/lighthouse", "Lighthouse", None),
+    ("Core SDKs & Frameworks", "bmresearch/Solnet", "Solnet .NET SDK", None),
+    ("Core SDKs & Frameworks", "sava-software/sava", "Sava Java SDK", None),
+    ("Core SDKs & Frameworks", "solana-mobile/web3-core", "Solana Mobile web3-core", None),
     ("DEXs & Aggregators", "raydium-io/raydium-amm", "Raydium AMM v4", None),
     ("DEXs & Aggregators", "MeteoraAg/damm-v2", "Meteora DAMM v2 Program", None),
     ("DEXs & Aggregators", "MeteoraAg/dynamic-bonding-curve", "Meteora Dynamic Bonding Curve", None),
@@ -416,10 +419,11 @@ SKIP_DIRS = {
     ".next", ".turbo", "vendor", "third_party", "contrib", "fixtures", "__fixtures__", "__stories__", "mocks", "__mocks__",
     "__tests__", "test", "tests", "e2e", "examples", "example", "docs",
     "doc", "bench", "benchmarks", "benches", "fuzz", "scripts", "website", "site",
-    "target_test", ".github", "migrations", "idl", "fakes"
+    "target_test", ".github", "migrations", "idl", "fakes",
+    "commontest", "jvmtest", "jstest", "nativetest", "androidtest",
 }
 
-CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h"}
+CODE_EXTS = {".ts", ".tsx", ".js", ".mjs", ".cjs", ".rs", ".go", ".c", ".h", ".cs", ".java", ".kt"}
 
 # What a person reading the code would add to the score. Shown with the evidence.
 REVIEW_NOTES = {
@@ -528,6 +532,13 @@ REVIEWED_LIMITS = {
     "trustwallet/wallet-core": ("The 1,232-byte limit applies to off-chain messages.", {
         ("rust/chains/tw_solana/src/modules/offchain_message.rs", "pub const MAX_MESSAGE_SIZE: usize = 1232;"),
     }),
+    "solana-mobile/mobile-wallet-adapter": ("The 1,232-byte limit applies to off-chain messages.", {
+        ("android/fakedapp/src/main/java/com/solana/mobilewalletadapter/fakedapp/MainViewModel.kt", "private const val MAX_MESSAGE_SIZE = 1232 // max size of a type 0 or 1 off-chain message + header (https://docs.solana.com/cli/sign-offchain-message)"),
+    }),
+    "sava-software/sava": (
+        "Only legacy and v0 transactions use the 1,232-byte limit, which is correct for those formats. V1 uses its own maximum.", {
+            ("sava-core/src/main/java/software/sava/core/tx/TxBuilderImpl.java", "static final int MAX_SERIALIZED_LENGTH_LEGACY = 1_232;"),
+        }),
     "magicblock-labs/magicblock-validator": (
         "Only v0 transactions use the 1,232-byte limit, which is correct for that format. V1 uses its own maximum.", {
             ("committor/src/shared/transaction.rs", "pub(crate) const MAX_TRANSACTION_WIRE_SIZE: usize = PACKET_DATA_SIZE;"),
@@ -618,9 +629,11 @@ def is_source_file(rel_path: str) -> bool:
     if ext not in CODE_EXTS:
         return False
     fname = parts[-1].lower()
-    if fname in ("tests.rs", "test.rs", "mod_test.rs") or fname.startswith("test_"):
+    if fname in ("tests.rs", "test.rs", "mod_test.rs", "test.cs", "tests.cs", "test.java", "tests.java", "test.kt", "tests.kt") or fname.startswith("test_"):
         return False
-    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go", ".pb.go")):
+    if any(tok in fname for tok in (".test.", ".spec.", ".stories.", "-test.", "jest", ".d.ts", ".min.", ".config.", "mock", "fixture", "_test.rs", "_tests.rs", "_test.go", ".pb.go", "_test.cs", "_tests.cs", "_test.java", "_tests.java", "_test.kt", "_tests.kt")):
+        return False
+    if parts[-1].endswith(("Test.cs", "Tests.cs", "Test.java", "Tests.java", "Test.kt", "Tests.kt")):
         return False
     for p in parts[:-1]:
         pl = p.lower()
@@ -1235,6 +1248,7 @@ OTHER_ML_DSA = {
         "packages/wallets/src/testing/device-signer-sandbox.ts",
         "packages/wallets/src/utils/device-signers/IframeDeviceSignerKeyStorage.ts",
         "packages/wallets/src/utils/device-signers/device-keys.ts",
+        "packages/client/ui/react-native/android/src/main/java/com/crossmint/client/sdk/reactnativeui/DeviceSignerModule.kt",
     ),
 }
 # The Solana SDK crate for validator votes, also when another repository keeps a copy. Read at 939e8246.
@@ -1398,10 +1412,39 @@ def go_calls(code):
     return _GO_RETRY_OPTION.sub(lambda m: "maxRetries: " + ("null" if m[1] else "") + "\n" * m[0].count("\n"), code)
 
 
+_CSHARP_BUDGET_CALL = re.compile(
+    r"\bComputeBudgetProgram\.S(etComputeUnit(?:Limit|Price))\s*\("
+)
+_CSHARP_RPC_CALL = re.compile(
+    r"\.(S(?:end(?:AndConfirm)?(?:Raw|Encoded|Versioned)?Transaction|imulateBundle)|Get(?:Inflight)?BundleStatuses|GetSignatureStatuses"
+    r"|IsBlock[hH]ashValid|ConfirmTransaction|EstimateComputeUnits?)(?:Async)?\s*\("
+)
+_CSHARP_FIELD = re.compile(r"\.(UnitsConsumed|LastValidBlockHeight)\b")
+_CSHARP_RETRY_OPTION = re.compile(r"\bMaxRetries\s*[:=]\s*(null\b)?")
+
+
+def csharp_calls(code):
+    """Write C# PascalCase calls the way the TypeScript SDK spells them, keeping line numbers."""
+    def lower(match):
+        name = match[1][0].lower() + match[1][1:]
+        if name == "isBlockHashValid":
+            name = "isBlockhashValid"
+        return "." + name + "(" + "\n" * match[0].count("\n") if match[0].endswith("(") else "." + name
+
+    code = _CSHARP_BUDGET_CALL.sub(
+        lambda m: f"ComputeBudgetProgram.s{m[1]}(" + "\n" * m[0].count("\n"), code
+    )
+    code = _CSHARP_FIELD.sub(lower, _CSHARP_RPC_CALL.sub(lower, code))
+    return _CSHARP_RETRY_OPTION.sub(lambda m: "maxRetries: " + ("null" if m[1] else "") + "\n" * m[0].count("\n"), code)
+
+
 def prepare_code(repo, rel, code):
     """The last step before matching. The Lean scan reads the same result."""
-    if rel.lower().endswith(".go"):
+    lower = rel.lower()
+    if lower.endswith(".go"):
         code = go_calls(code)
+    elif lower.endswith(".cs"):
+        code = csharp_calls(code)
     return plain_budget_calls(mask_other_ml_dsa(repo, rel, code))
 
 
@@ -1589,7 +1632,7 @@ def js_version_selectors(src_files, full_name, sha):
 _OLD_V1_SIZE = r"4_?096|5_?464|4 ?\* ?1024|0x1000|1 ?<< ?12"
 _V2_SIZE = r"8_?192|10_?924|8 ?\* ?1024|0x2000|1 ?<< ?13"
 _SIZE_CONST = re.compile(
-    r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut)\b)([A-Za-z_]\w*)[ \t]*"
+    r"(?:#[ \t]*define[ \t]+(\w+)[ \t]+|\b(?!(?:const|let|var|static|mut|final|val|int|long|uint|ushort|short|byte|readonly)\b)([A-Za-z_]\w*)[ \t]*"
     r"(?:(?::\s*\w+\s*|[ \t]\w+[ \t]*)?:?=|:)\s*)"
     rf"\(?(?:({_OLD_V1_SIZE})|({_V2_SIZE}))(?:_?[ui](?:size|\d+)|n|[uU]?[lL]*)\b\)?+(?![ \t]*(?:[*/+.<-]|(?!as\b)\w))"
 )
@@ -1619,7 +1662,7 @@ _PLAIN_SIZE_WORDS = set(
     " unsigned encoded message payload quic base 64 self this".split()
 )
 _SOURCE_FAMILIES = (
-    {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}, {".c", ".h"}, {".rs"}, {".go"},
+    {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}, {".c", ".h"}, {".rs"}, {".go"}, {".cs"}, {".java", ".kt"},
 )
 
 
@@ -1636,6 +1679,7 @@ def names_transaction_size(name):
             words & {"tx", "txn", "transaction", "packet", "payload", "wire"}
             or {"base", "64"} <= words
             or {"v", "1", "message"} <= words
+            or {"v", "1", "serialized"} <= words
         )
     )
 

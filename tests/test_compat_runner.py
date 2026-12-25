@@ -69,6 +69,9 @@ class CompatRunnerTests(unittest.TestCase):
             ("BitGo/BitGoWASM", ["crates/3.0.2"]),
             ("firedancer-io/firedancer", ["c"]),
             ("trustwallet/wallet-core", ["trust"]),
+            ("bmresearch/Solnet", ["dotnet"]),
+            ("sava-software/sava", ["jvm"]),
+            ("solana-mobile/web3-core", ["jvm"]),
         )
         for repo, expected in cases:
             with self.subTest(repo=repo):
