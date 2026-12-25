@@ -14,7 +14,74 @@ import {
   type SolanaSignInPQInput,
   type SolanaSignInPQOutput,
 } from "./wallet";
-import { parseSignInMessagePQ, type SignInMessagePQFields } from "./message";
+import {
+  createSignInMessagePQ,
+  parseSignInMessagePQ,
+  type SignInMessagePQFields,
+} from "./message";
+import { bytesEqual } from "./pda";
+
+// Optional fields checked under SIWS constraint semantics: any field specified
+// in input (not undefined) must match the signed message exactly, while omitted
+// fields may be populated by the wallet (e.g. domain, address, version, issuedAt).
+const REQUEST_FIELDS = [
+  ["statement", "Statement"],
+  ["uri", "URI"],
+  ["version", "Version"],
+  ["chainId", "Chain ID"],
+  ["nonce", "Nonce"],
+  ["issuedAt", "Issued At"],
+  ["expirationTime", "Expiration Time"],
+  ["notBefore", "Not Before"],
+  ["requestId", "Request ID"],
+] as const;
+
+/** The message format omits empty values, so treat them as absent. */
+function present(value: string | undefined): string | undefined {
+  return value ? value : undefined;
+}
+
+// RFC 3339 date-time requiring explicit UTC (Z) or numeric timezone offset.
+const RFC3339_RE =
+  /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(?:[Zz]|([+-])(\d{2}):(\d{2}))$/;
+
+function parseRfc3339Ms(value: string): number | null {
+  const m = RFC3339_RE.exec(value);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const hour = Number(m[4]);
+  const minute = Number(m[5]);
+  const second = Number(m[6]);
+  if (
+    month < 1 ||
+    month > 12 ||
+    day < 1 ||
+    day > 31 ||
+    hour > 23 ||
+    minute > 59 ||
+    second > 59
+  ) {
+    return null;
+  }
+  if (m[8] !== undefined) {
+    const tzHour = Number(m[9]);
+    const tzMinute = Number(m[10]);
+    if (tzHour > 23 || tzMinute > 59) return null;
+  }
+  // Reject calendar rollovers such as 2026-02-30.
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
 
 export interface VerifySignInPQOptions {
   /** Override current timestamp (ms) for expirationTime / notBefore checks. */
@@ -76,7 +143,10 @@ export function verifySignInPQ(
     checks,
   });
 
-  // 1. Validate scheme consistency
+  // 1. Validate account presence and scheme consistency
+  if (!output.account || typeof output.account.address !== "string") {
+    return fail("Missing SIWS output account");
+  }
   const isEd25519 =
     output.signatureType === "ed25519" &&
     output.schemeId === SIGNATURE_SCHEME_ED25519;
@@ -87,6 +157,21 @@ export function verifySignInPQ(
     return fail(
       `Inconsistent or unsupported signatureType/schemeId: ${String(output.signatureType)} / ${String(output.schemeId)}`,
     );
+  }
+  if (
+    output.account.schemeId !== output.schemeId ||
+    output.account.signatureType !== output.signatureType ||
+    output.account.bump !== output.bump ||
+    !output.account.publicKey ||
+    !output.publicKey ||
+    !bytesEqual(output.account.publicKey, output.publicKey)
+  ) {
+    return fail(
+      "SIWS output account metadata does not match top-level output fields",
+    );
+  }
+  if (isEd25519 && output.bump !== 0) {
+    return fail(`Invalid Ed25519 bump: expected 0, got ${output.bump}`);
   }
   checks.schemeConsistent = true;
 
@@ -106,55 +191,82 @@ export function verifySignInPQ(
       parsed,
     );
   }
-  if (input.address && parsed.address !== input.address) {
+  if (input.address !== undefined && parsed.address !== input.address) {
     return fail(
       `Address mismatch: expected ${input.address}, got ${parsed.address}`,
       parsed,
     );
   }
-  if (input.domain && parsed.domain !== input.domain) {
+  if (input.domain !== undefined && parsed.domain !== input.domain) {
     return fail(
       `Domain mismatch: expected ${input.domain}, got ${parsed.domain}`,
       parsed,
     );
   }
-  if (input.nonce && parsed.nonce !== input.nonce) {
+  // Every field constrained by input must match exactly, while omitted fields
+  // (undefined) may be populated by the wallet.
+  for (const [key, label] of REQUEST_FIELDS) {
+    if (input[key] === undefined) continue;
+    const expected = present(input[key]);
+    const actual = present(parsed[key]);
+    if (expected !== actual) {
+      return fail(
+        `${label} mismatch: expected ${expected ?? "(none)"}, got ${actual ?? "(none)"}`,
+        parsed,
+      );
+    }
+  }
+  if (input.resources !== undefined) {
+    const actualResources = parsed.resources ?? [];
+    if (
+      input.resources.length !== actualResources.length ||
+      input.resources.some((r, i) => r !== actualResources[i])
+    ) {
+      return fail(
+        "Resources mismatch between SIWS input and signed message",
+        parsed,
+      );
+    }
+  }
+  // The parser skips unknown lines and keeps the last of repeated fields, so
+  // require the signed bytes to be exactly the message these fields produce.
+  let canonicalBytes: Uint8Array;
+  try {
+    canonicalBytes = createSignInMessagePQ(parsed).bytes;
+  } catch (err) {
     return fail(
-      `Nonce mismatch: expected ${input.nonce}, got ${parsed.nonce ?? "(none)"}`,
+      `Signed SIWS message is not in canonical form: ${(err as Error).message}`,
       parsed,
     );
   }
-  if (input.statement && parsed.statement !== input.statement) {
-    return fail(
-      "Statement mismatch between SIWS input and signed message",
-      parsed,
-    );
-  }
-  if (input.uri && parsed.uri !== input.uri) {
-    return fail(
-      `URI mismatch: expected ${input.uri}, got ${parsed.uri ?? "(none)"}`,
-      parsed,
-    );
-  }
-  if (input.chainId && parsed.chainId !== input.chainId) {
-    return fail(
-      `Chain ID mismatch: expected ${input.chainId}, got ${parsed.chainId ?? "(none)"}`,
-      parsed,
-    );
+  if (!bytesEqual(canonicalBytes, output.signedMessage)) {
+    return fail("Signed SIWS message is not in canonical form", parsed);
   }
   checks.messageMatchesInput = true;
 
   // 3. Validate time window if timestamps are present
   const now = options?.nowMs ?? Date.now();
+  if (!Number.isFinite(now)) {
+    return fail("Invalid verification timestamp (nowMs)", parsed);
+  }
   if (parsed.expirationTime) {
-    const exp = Date.parse(parsed.expirationTime);
-    if (Number.isNaN(exp) || now > exp) {
+    const exp = parseRfc3339Ms(parsed.expirationTime);
+    if (exp === null) {
+      return fail(
+        `Invalid expirationTime timestamp: ${parsed.expirationTime}`,
+        parsed,
+      );
+    }
+    if (now > exp) {
       return fail(`SIWS message expired at ${parsed.expirationTime}`, parsed);
     }
   }
   if (parsed.notBefore) {
-    const nbf = Date.parse(parsed.notBefore);
-    if (Number.isNaN(nbf) || now < nbf) {
+    const nbf = parseRfc3339Ms(parsed.notBefore);
+    if (nbf === null) {
+      return fail(`Invalid notBefore timestamp: ${parsed.notBefore}`, parsed);
+    }
+    if (now < nbf) {
       return fail(`SIWS message not valid before ${parsed.notBefore}`, parsed);
     }
   }
@@ -193,6 +305,13 @@ export function verifySignInPQ(
     }
     checks.addressMatchesPda = true;
     checks.offCurveInvariant = true; // N/A for Ed25519 (on-curve by construction)
+
+    if (options?.contextOverride && options.contextOverride.length > 0) {
+      return fail(
+        "Ed25519 verification does not accept a non-empty contextOverride",
+        parsed,
+      );
+    }
 
     let sigOk = false;
     try {
