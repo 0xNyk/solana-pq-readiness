@@ -11,7 +11,8 @@ import {
   V2_MESSAGE_PREFIX,
   type ActiveSignatureScheme,
 } from "./constants";
-import { bytesEqual, deriveTypedSignerAddress, toAddressBytes } from "./pda";
+import { bytesEqual, deriveTypedSignerAddress } from "./pda";
+import { createSignInMessagePQ } from "./message";
 import {
   computeTransactionV2Id,
   deserializeMessageV2,
@@ -107,38 +108,6 @@ export function generateEd25519Keypair(
     bump: 0,
     label: label ?? "Ed25519 Account",
   };
-}
-
-function formatDefaultSignInText(
-  input: SolanaSignInPQInput,
-  address: string,
-): string {
-  const domain = input.domain ?? "solpq.xyz";
-  const lines: string[] = [
-    `${domain} wants you to sign in with your Solana account:`,
-    address,
-  ];
-  if (input.statement) {
-    lines.push("", input.statement);
-  }
-  const fields: string[] = [];
-  if (input.uri) fields.push(`URI: ${input.uri}`);
-  if (input.version) fields.push(`Version: ${input.version}`);
-  if (input.chainId) fields.push(`Chain ID: ${input.chainId}`);
-  if (input.nonce) fields.push(`Nonce: ${input.nonce}`);
-  if (input.issuedAt) fields.push(`Issued At: ${input.issuedAt}`);
-  if (input.expirationTime)
-    fields.push(`Expiration Time: ${input.expirationTime}`);
-  if (input.notBefore) fields.push(`Not Before: ${input.notBefore}`);
-  if (input.requestId) fields.push(`Request ID: ${input.requestId}`);
-  if (input.resources && input.resources.length > 0) {
-    fields.push("Resources:");
-    for (const r of input.resources) fields.push(`- ${r}`);
-  }
-  if (fields.length > 0) {
-    lines.push("", ...fields);
-  }
-  return lines.join("\n");
 }
 
 /**
@@ -421,10 +390,12 @@ export class ReferencePqWallet implements PqWalletStandardWallet {
       const kp = input.address
         ? this.requireKeypair(input.address)
         : allKeypairs[0]!;
-      const text = formatDefaultSignInText(input, kp.address);
-      const signedMessage = new TextEncoder().encode(text);
-      const ctx = toAddressBytes(kp.address);
-      const envelope = this.signRaw(kp, signedMessage, ctx);
+      const { bytes: signedMessage } = createSignInMessagePQ({
+        ...input,
+        domain: input.domain ?? "solpq.xyz",
+        address: kp.address,
+      });
+      const envelope = this.signRaw(kp, signedMessage, kp.addressBytes);
       return {
         account: this.toWalletAccount(kp),
         signedMessage,
