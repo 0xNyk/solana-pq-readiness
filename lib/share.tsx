@@ -40,29 +40,20 @@ const rays = Array.from({ length: 20 }, (_, i) => {
   };
 });
 
-export function shareCard(
-  title: string,
-  label: string,
-  metrics: [string, string][],
-) {
-  return new ImageResponse(
+// Drawn once per worker: this SVG took most of each card's render time.
+let art: Promise<string> | undefined;
+
+async function renderArt() {
+  const image = new ImageResponse(
     <div
       style={{
         display: "flex",
         background: "#09090b",
-        color: "#fafafa",
         width: "100%",
         height: "100%",
-        padding: 20,
-        fontFamily: "Inter",
       }}
     >
-      <svg
-        width="1200"
-        height="630"
-        viewBox="0 0 1200 630"
-        style={{ position: "absolute", top: 0, left: 0 }}
-      >
+      <svg width="600" height="510" viewBox="600 0 600 510">
         {nodes.map(({ x, y }) => (
           <circle
             key={x + "," + y}
@@ -89,6 +80,37 @@ export function shareCard(
         ))}
         <circle cx={focal.x} cy={focal.y} r="5" fill="#fafafa" />
       </svg>
+    </div>,
+    { width: 600, height: 510 },
+  );
+  const png = Buffer.from(await image.arrayBuffer());
+  return "data:image/png;base64," + png.toString("base64");
+}
+
+export async function shareCard(
+  title: string,
+  label: string,
+  metrics: [string, string][],
+) {
+  art ??= renderArt();
+  return new ImageResponse(
+    <div
+      style={{
+        display: "flex",
+        background: "#09090b",
+        color: "#fafafa",
+        width: "100%",
+        height: "100%",
+        padding: 20,
+        fontFamily: "Inter",
+      }}
+    >
+      <img
+        src={await art}
+        width={600}
+        height={510}
+        style={{ position: "absolute", top: 0, left: 600 }}
+      />
       <div
         style={{
           display: "flex",
