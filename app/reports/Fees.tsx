@@ -9,6 +9,7 @@ import { source } from "../../lib/site";
 import styles from "../Fees.module.css";
 import TableScroll from "../TableScroll";
 import { Choice, kinds } from "./feeParts";
+import Kpi from "./Kpi";
 import OverfullBlocks from "./OverfullBlocks";
 
 type Scheme = keyof typeof model.schemes;
@@ -85,53 +86,36 @@ export default function Fees() {
         </a>
       </div>
       <div className="replay-kpis">
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">
-            Typical payment for same rank
-          </span>
-          <strong className="replay-kpi-val">
-            {ml["50"].all.times[0].toFixed(2)}x
-          </strong>
-          <small>
-            Modeled with ML-DSA-44, about {fmt(ml["50"].all.extra[0])} lamports
-            more. The user’s whole fee rises {ml["50"].all.user_fee_times[0]}x
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Small program calls</span>
-          <strong className="replay-kpi-val">
-            {ml["50"].small.times[0].toFixed(1)}x
-          </strong>
-          <small>
-            Modeled. They ask for {fmt(model.small_limit)} compute units or
-            fewer. At the same fee, about as many still get into an overfull
-            block when 10% of accounts switch, because they already pay well
-            above the median
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Could avoid paying more</span>
-          <strong className="replay-kpi-val">
-            {Math.round(ml.no_worse_with_tight_compute_pct)}%
-          </strong>
-          <small>
-            Modeled, if they pay the same total but ask for only 10% more
-            compute than they use. Today the typical one uses{" "}
-            {Math.round(model.compute_used_pct)}% of its limit
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">
-            Chance to get in at the same fee
-          </span>
-          <strong className="replay-kpi-val">
-            {getIn}% to {getInAfter}%
-          </strong>
-          <small>
-            Modeled when twice as much is waiting as fits in the block and 10%
-            of accounts switch
-          </small>
-        </div>
+        <Kpi
+          label="Typical payment for same rank"
+          value={`${ml["50"].all.times[0].toFixed(2)}x`}
+        >
+          Modeled with ML-DSA-44, about {fmt(ml["50"].all.extra[0])} lamports
+          more. The user’s whole fee rises {ml["50"].all.user_fee_times[0]}x
+        </Kpi>
+        <Kpi
+          label="Small program calls"
+          value={`${ml["50"].small.times[0].toFixed(1)}x`}
+        >
+          Modeled. They ask for {fmt(model.small_limit)} compute units or fewer.
+          At the same fee, about as many still get into an overfull block when
+          10% of accounts switch, because they already pay well above the median
+        </Kpi>
+        <Kpi
+          label="Could avoid paying more"
+          value={`${Math.round(ml.no_worse_with_tight_compute_pct)}%`}
+        >
+          Modeled, if they pay the same total but ask for only 10% more compute
+          than they use. Today the typical one uses{" "}
+          {Math.round(model.compute_used_pct)}% of its limit
+        </Kpi>
+        <Kpi
+          label="Chance to get in at the same fee"
+          value={`${getIn}% to ${getInAfter}%`}
+        >
+          Modeled when twice as much is waiting as fits in the block and 10% of
+          accounts switch
+        </Kpi>
       </div>
       <p className={styles.lead}>
         Payment to the block producer needed for the same rank, compared with

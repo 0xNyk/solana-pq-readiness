@@ -1,4 +1,5 @@
 import { ed25519 } from "@noble/curves/ed25519";
+import { decodeBase58 } from "./sdk/base58";
 
 // Sizes a legacy, v0 or V1 transaction as V2. This follows compute_txv2_metrics in replay/replay.py,
 // and tests/inspector.spec.ts compares both on real transactions.
@@ -13,8 +14,9 @@ export const MAX_ACCOUNTS = 64;
 export const MAX_INSTRUCTIONS = 64;
 export const MAX_SIGNATURES = 12;
 
-const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-const COMPUTE_BUDGET = base58("ComputeBudget111111111111111111111111111111");
+const COMPUTE_BUDGET = decodeBase58(
+  "ComputeBudget111111111111111111111111111111",
+);
 const HEADER = 42;
 
 // Block space prices in Agave 5.0, from core/src/transaction_priority.rs at v5.0.0-beta.0 with 200 ms slots.
@@ -40,9 +42,9 @@ const BUILTINS = [
   "LoaderV411111111111111111111111111111111111",
   "Ed25519SigVerify111111111111111111111111111",
   "KeccakSecp256k11111111111111111111111111111",
-].map(base58);
+].map(decodeBase58);
 const verifiers = Object.entries(VERIFIERS).map(
-  ([id, units]) => [base58(id), units] as const,
+  ([id, units]) => [decodeBase58(id), units] as const,
 );
 const same = (a: Uint8Array, b: Uint8Array) => a.every((v, i) => v === b[i]);
 
@@ -52,7 +54,6 @@ export type Rebuilt = {
   signers: number;
   accounts: number;
   fromTables: number;
-  tableBytes: number;
   instructions: number;
   messageBytes: number;
   /** Cost units for the compute and account data it asks for. */
@@ -60,25 +61,6 @@ export type Rebuilt = {
   /** Account bytes its top-level system instructions create. */
   newData: number;
 };
-
-export function base58(text: string) {
-  const bytes: number[] = [];
-  for (const char of text) {
-    let carry = alphabet.indexOf(char);
-    if (carry < 0) throw new Error("This is not valid base58.");
-    for (let i = 0; i < bytes.length; i++) {
-      carry += bytes[i] * 58;
-      bytes[i] = carry & 255;
-      carry >>= 8;
-    }
-    for (; carry; carry >>= 8) bytes.push(carry & 255);
-  }
-  for (const char of text) {
-    if (char !== "1") break;
-    bytes.push(0);
-  }
-  return Uint8Array.from(bytes.reverse());
-}
 
 /** A Solana secret key is 64 bytes too: the seed, then the public key it derives. */
 function isSecretKey(bytes: Uint8Array) {
@@ -95,7 +77,7 @@ export function readInput(text: string) {
   const value = text.replace(/\s+/g, "");
   if (!value) throw new Error("Paste a signature or a base64 transaction.");
   if (/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(value)) {
-    const bytes = base58(value);
+    const bytes = decodeBase58(value);
     if (isSecretKey(bytes))
       throw new Error(
         "This is a secret key, not a signature. It was not sent anywhere. Clear it from this page and your clipboard.",
@@ -141,7 +123,6 @@ export function rebuild(raw: Uint8Array): Rebuilt {
   let signers: number;
   let keys: Uint8Array[];
   let fromTables = 0;
-  let tableBytes = 0;
   let config: number | undefined;
   let readonly = 0;
   let writableFromTables = 0;
@@ -199,7 +180,6 @@ export function rebuild(raw: Uint8Array): Rebuilt {
         data: take(compact()),
       });
     if (format === "v0") {
-      const start = at;
       for (let left = compact(); left > 0; left--) {
         take(32);
         for (const access of ["writable", "readonly"]) {
@@ -209,7 +189,6 @@ export function rebuild(raw: Uint8Array): Rebuilt {
           if (access === "writable") writableFromTables += count;
         }
       }
-      tableBytes = at - start;
     }
   }
   if (at !== raw.length)
@@ -272,7 +251,6 @@ export function rebuild(raw: Uint8Array): Rebuilt {
     signers,
     accounts,
     fromTables,
-    tableBytes,
     instructions: kept.length,
     requestedCost,
     newData: createdBytes(

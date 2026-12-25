@@ -1,4 +1,5 @@
 import TableScroll from "../TableScroll";
+import Kpi from "./Kpi";
 import { source } from "../../lib/site";
 import finalized from "../../replay/edgenet-finalized.json";
 import edgenet from "../../replay/edgenet-shapes.json";
@@ -12,13 +13,11 @@ type Scenario = {
   over: Record<string, Share>;
   fixed_by_12288: Share;
   over_8192_by_day: (number | null)[];
-  fee_payers_over_8192: number;
   largest_payer_share_over_8192: number;
 };
 type Group = {
   transactions: number;
   succeeded: number;
-  blocks_present: number;
   fee_payers: number;
   multi_signer: Share;
   structural_limit: Share;
@@ -173,38 +172,34 @@ export default function Replay() {
         }}
       >
         {kpis.map(({ label, share, note }) => (
-          <div className="replay-kpi" style={{ padding: 12 }} key={label}>
-            <span className="replay-kpi-label">{label}</span>
-            <strong
-              className={
-                "replay-kpi-val " + (share.count ? "is-red" : "is-mint")
-              }
-            >
-              {pct(share.pct)}
-            </strong>
-            <small>
-              {share.count > 0 && fmt(share.count) + " transactions · "}
-              {range(share)}
-              {note && " · " + note}
-            </small>
-          </div>
+          <Kpi
+            key={label}
+            style={{ padding: 12 }}
+            label={label}
+            value={pct(share.pct)}
+            tone={share.count ? "is-red" : "is-mint"}
+          >
+            {share.count > 0 && fmt(share.count) + " transactions · "}
+            {range(share)}
+            {note && " · " + note}
+          </Kpi>
         ))}
-        <div className="replay-kpi" style={{ padding: 12 }}>
-          <span className="replay-kpi-label">Fit the 12,288 B model</span>
-          <strong className="replay-kpi-val">
-            {over.count
+        <Kpi
+          style={{ padding: 12 }}
+          label="Fit the 12,288 B model"
+          value={
+            over.count
               ? ((100 * fixed.count) / over.count).toFixed(0) + "%"
-              : "None"}
-          </strong>
-          <small>
-            {fmt(fixed.count)} of the {fmt(over.count)} every-wallet
-            transactions over 8,192 B. Without the largest batch,{" "}
-            {(100 * (1 - others["12288"].count / others["8192"].count)).toFixed(
-              0,
-            )}
-            %.
-          </small>
-        </div>
+              : "None"
+          }
+        >
+          {fmt(fixed.count)} of the {fmt(over.count)} every-wallet transactions
+          over 8,192 B. Without the largest batch,{" "}
+          {(100 * (1 - others["12288"].count / others["8192"].count)).toFixed(
+            0,
+          )}
+          %.
+        </Kpi>
       </div>
       <div className="replay-block">
         <div className="replay-block-head">

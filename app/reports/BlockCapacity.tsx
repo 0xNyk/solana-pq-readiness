@@ -4,6 +4,8 @@ import model from "../../replay/capacity.json";
 import { source } from "../../lib/site";
 import styles from "../BlockCapacity.module.css";
 import TableScroll from "../TableScroll";
+import { Choice } from "./feeParts";
+import Kpi from "./Kpi";
 
 type Scheme = keyof typeof model.schemes;
 type Leader = keyof (typeof model.schemes)[Scheme]["kept"];
@@ -182,64 +184,42 @@ export default function BlockCapacity() {
         </a>
       </div>
       <div className="replay-kpis">
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Throughput kept at 100M</span>
-          <strong className="replay-kpi-val">{pct(ml.kept.agave[last])}</strong>
-          <small>
-            Modeled for full blocks with ML-DSA-44 and Agave’s limit. Resampling
-            by day gives {ml.kept_at_100m_range.map(Math.round).join(" to ")}%.
-            Scaling every block gives {pct(ml.kept_all_blocks.agave[last])}
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">With half switched</span>
-          <strong className="replay-kpi-val">
-            {pct(ml.kept_at_100m_half_adopted)}
-          </strong>
-          <small>
-            Modeled. Same limits, with half of fee payers’ transactions switched
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Data needed at 100M</span>
-          <strong className="replay-kpi-val">
-            {need("ML-DSA-44", 100).p50} MiB
-          </strong>
-          <small>
-            Modeled for a typical full block on ML-DSA-44. The largest needs{" "}
-            {need("ML-DSA-44", 100).max} MiB
-          </small>
-        </div>
-        <div className="replay-kpi">
-          <span className="replay-kpi-label">Blocks at least 90% full</span>
-          <strong className="replay-kpi-val">{model.full_blocks}</strong>
-          <small>
-            Measured, out of {fmt(model.blocks)}. The typical block is{" "}
-            {pct(model.fullness_p50)} full
-          </small>
-        </div>
+        <Kpi label="Throughput kept at 100M" value={pct(ml.kept.agave[last])}>
+          Modeled for full blocks with ML-DSA-44 and Agave’s limit. Resampling
+          by day gives {ml.kept_at_100m_range.map(Math.round).join(" to ")}%.
+          Scaling every block gives {pct(ml.kept_all_blocks.agave[last])}
+        </Kpi>
+        <Kpi
+          label="With half switched"
+          value={pct(ml.kept_at_100m_half_adopted)}
+        >
+          Modeled. Same limits, with half of fee payers’ transactions switched
+        </Kpi>
+        <Kpi
+          label="Data needed at 100M"
+          value={`${need("ML-DSA-44", 100).p50} MiB`}
+        >
+          Modeled for a typical full block on ML-DSA-44. The largest needs{" "}
+          {need("ML-DSA-44", 100).max} MiB
+        </Kpi>
+        <Kpi label="Blocks at least 90% full" value={model.full_blocks}>
+          Measured, out of {fmt(model.blocks)}. The typical block is{" "}
+          {pct(model.fullness_p50)} full
+        </Kpi>
       </div>
       <p className={styles.lead}>
         Throughput full blocks keep as the compute limit rises
       </p>
-      <div
-        className="sim-presets"
+      <Choice
+        label="Block data limit"
         style={{ margin: "10px 0 14px" }}
-        role="group"
-        aria-label="Block data limit"
-      >
-        {leaders.map((l) => (
-          <button
-            key={l.id}
-            type="button"
-            className={`sim-preset${l.id === leader ? " is-active" : ""}`}
-            aria-pressed={l.id === leader}
-            onClick={() => setLeader(l.id as Leader)}
-          >
-            {l.label}: {mib(l.bytes)}
-          </button>
-        ))}
-      </div>
+        options={leaders.map((l) => ({
+          id: l.id as Leader,
+          name: `${l.label}: ${mib(l.bytes)}`,
+        }))}
+        value={leader}
+        pick={setLeader}
+      />
       <ul className={styles.legend}>
         {schemes.map(({ name, color, dash }) => (
           <li key={name}>

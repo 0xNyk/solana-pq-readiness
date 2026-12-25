@@ -1,8 +1,36 @@
+import type { ReactNode } from "react";
 import TableScroll from "../TableScroll";
+import Kpi from "./Kpi";
+
+function BarRow({
+  label,
+  bars,
+  children,
+}: {
+  label: string;
+  bars: { tone: string; width: string }[];
+  children: ReactNode;
+}) {
+  return (
+    <div className="qd-bar-row">
+      <span className="qd-bar-label">{label}</span>
+      <div className="qd-bar-track">
+        {bars.map((bar, i) => (
+          <span
+            key={i}
+            className={`qd-bar ${bar.tone}`}
+            style={{ width: bar.width }}
+          />
+        ))}
+      </div>
+      <span className="qd-bar-val">{children}</span>
+    </div>
+  );
+}
+
 export default function Research() {
   return (
     <>
-      {" "}
       <section
         id="qday-velocity"
         className="replay-section qd-section"
@@ -36,23 +64,15 @@ export default function Research() {
           </a>
         </div>
         <div className="replay-kpis">
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Time per key</span>
-            <strong className="replay-kpi-val is-red">~21 s</strong>
-            <small>
-              Estimate for a fleet, 1,457 logical qubits per machine
-            </small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Solana target slot time</span>
-            <strong className="replay-kpi-val is-mint">200 ms</strong>
-            <small>About 105 slots pass in 21 s</small>
-          </div>
-          <div className="replay-kpi">
-            <span className="replay-kpi-label">Keys per day</span>
-            <strong className="replay-kpi-val is-red">~4,114</strong>
-            <small>Our calculation, if one fleet ran nonstop</small>
-          </div>
+          <Kpi label="Time per key" value="~21 s" tone="is-red">
+            Estimate for a fleet, 1,457 logical qubits per machine
+          </Kpi>
+          <Kpi label="Solana target slot time" value="200 ms" tone="is-mint">
+            About 105 slots pass in 21 s
+          </Kpi>
+          <Kpi label="Keys per day" value="~4,114" tone="is-red">
+            Our calculation, if one fleet ran nonstop
+          </Kpi>
         </div>
         <div className="qd-grid">
           <div className="qd-card">
@@ -65,77 +85,51 @@ export default function Research() {
                 <i className="is-new"></i>fleet
               </span>
             </p>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">BTC / BCH</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-new"
-                  style={{ width: "96.6%" }}
-                ></span>
-                <span
-                  className="qd-bar is-old"
-                  style={{ width: "61.4%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                61.4% -&gt; <strong>96.6%</strong>
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">LTC</span>
-              <div className="qd-bar-track">
-                <span className="qd-bar is-new" style={{ width: "87%" }}></span>
-                <span
-                  className="qd-bar is-old"
-                  style={{ width: "14.2%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                14.2% -&gt; <strong>87.0%</strong>
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">ZEC</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-new"
-                  style={{ width: "75.7%" }}
-                ></span>
-                <span className="qd-bar is-old" style={{ width: "2%" }}></span>
-              </div>
-              <span className="qd-bar-val">
-                2.0% -&gt; <strong>75.7%</strong>
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">DOGE</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-new"
-                  style={{ width: "70.6%" }}
-                ></span>
-                <span
-                  className="qd-bar is-old"
-                  style={{ width: "0.8%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                0.8% -&gt; <strong>70.6%</strong>
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">ETH</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-new"
-                  style={{ width: "9.8%" }}
-                ></span>
-                <span className="qd-bar is-old" style={{ width: "0%" }}></span>
-              </div>
-              <span className="qd-bar-val">
-                0.0% -&gt; <strong>9.8%</strong>
-              </span>
-            </div>
+            <BarRow
+              label="BTC / BCH"
+              bars={[
+                { tone: "is-new", width: "96.6%" },
+                { tone: "is-old", width: "61.4%" },
+              ]}
+            >
+              61.4% -&gt; <strong>96.6%</strong>
+            </BarRow>
+            <BarRow
+              label="LTC"
+              bars={[
+                { tone: "is-new", width: "87%" },
+                { tone: "is-old", width: "14.2%" },
+              ]}
+            >
+              14.2% -&gt; <strong>87.0%</strong>
+            </BarRow>
+            <BarRow
+              label="ZEC"
+              bars={[
+                { tone: "is-new", width: "75.7%" },
+                { tone: "is-old", width: "2%" },
+              ]}
+            >
+              2.0% -&gt; <strong>75.7%</strong>
+            </BarRow>
+            <BarRow
+              label="DOGE"
+              bars={[
+                { tone: "is-new", width: "70.6%" },
+                { tone: "is-old", width: "0.8%" },
+              ]}
+            >
+              0.8% -&gt; <strong>70.6%</strong>
+            </BarRow>
+            <BarRow
+              label="ETH"
+              bars={[
+                { tone: "is-new", width: "9.8%" },
+                { tone: "is-old", width: "0%" },
+              ]}
+            >
+              0.0% -&gt; <strong>9.8%</strong>
+            </BarRow>
             <p className="qd-note">
               The Ethereum figure is the share of transactions that waited 21
               seconds or longer over the past year. The paper does not cover
@@ -262,48 +256,27 @@ export default function Research() {
         <div className="qd-grid">
           <div className="qd-card">
             <h3>Median time to verify (µs)</h3>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">Falcon-512</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-mint"
-                  style={{ width: "10%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                <strong>30.06</strong>
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">ECDSA</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-muted"
-                  style={{ width: "10.9%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">32.77</span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">ML-DSA-44</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-gold"
-                  style={{ width: "15.4%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">46.18</span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">SLH-DSA-128s</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-red"
-                  style={{ width: "100%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">300.08</span>
-            </div>
+            <BarRow
+              label="Falcon-512"
+              bars={[{ tone: "is-mint", width: "10%" }]}
+            >
+              <strong>30.06</strong>
+            </BarRow>
+            <BarRow label="ECDSA" bars={[{ tone: "is-muted", width: "10.9%" }]}>
+              32.77
+            </BarRow>
+            <BarRow
+              label="ML-DSA-44"
+              bars={[{ tone: "is-gold", width: "15.4%" }]}
+            >
+              46.18
+            </BarRow>
+            <BarRow
+              label="SLH-DSA-128s"
+              bars={[{ tone: "is-red", width: "100%" }]}
+            >
+              300.08
+            </BarRow>
             <p className="qd-note">
               Laptop benchmark in Python on Windows with one signature per
               transaction. Falcon used code optimized for AVX2, ML-DSA did not.
@@ -355,60 +328,36 @@ export default function Research() {
           </div>
           <div className="qd-card qd-wide">
             <h3>V2 signer slots and message budgets</h3>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">Legacy / v0 limit</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-muted"
-                  style={{ width: "10%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">1,232 B</span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">FN-DSA-512 model</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-gold"
-                  style={{ width: "12.7%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">1,565 B (modeled typed slot)</span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">ML-DSA-44</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-red"
-                  style={{ width: "30.4%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                3,734 B including scheme and bump
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">4 KiB model</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-orange"
-                  style={{ width: "33.3%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">
-                4,096 B: <strong>362 B</strong> left after one ML-DSA-44 signer
-              </span>
-            </div>
-            <div className="qd-bar-row">
-              <span className="qd-bar-label">12 KiB model</span>
-              <div className="qd-bar-track">
-                <span
-                  className="qd-bar is-mint"
-                  style={{ width: "100%" }}
-                ></span>
-              </div>
-              <span className="qd-bar-val">12 KiB (12,288 B)</span>
-            </div>
+            <BarRow
+              label="Legacy / v0 limit"
+              bars={[{ tone: "is-muted", width: "10%" }]}
+            >
+              1,232 B
+            </BarRow>
+            <BarRow
+              label="FN-DSA-512 model"
+              bars={[{ tone: "is-gold", width: "12.7%" }]}
+            >
+              1,565 B (modeled typed slot)
+            </BarRow>
+            <BarRow
+              label="ML-DSA-44"
+              bars={[{ tone: "is-red", width: "30.4%" }]}
+            >
+              3,734 B including scheme and bump
+            </BarRow>
+            <BarRow
+              label="4 KiB model"
+              bars={[{ tone: "is-orange", width: "33.3%" }]}
+            >
+              4,096 B: <strong>362 B</strong> left after one ML-DSA-44 signer
+            </BarRow>
+            <BarRow
+              label="12 KiB model"
+              bars={[{ tone: "is-mint", width: "100%" }]}
+            >
+              12 KiB (12,288 B)
+            </BarRow>
             <p className="qd-note">
               Each ML-DSA-44 slot includes a 1,312 B key, a 2,420 B signature
               and two framing bytes. The message still needs a header and

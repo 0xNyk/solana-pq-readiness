@@ -10,7 +10,6 @@ export const metadata = pageMetadata("/demo/", title, description);
 export default function Demo() {
   return (
     <>
-      {" "}
       <SiteHeader page="demo" />
       <main className="wrap" id="content" tabIndex={-1}>
         <JsonLd

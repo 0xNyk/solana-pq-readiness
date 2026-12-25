@@ -1,5 +1,6 @@
 "use client";
 import TableScroll from "./TableScroll";
+import Address from "./Address";
 
 import { useState } from "react";
 import { programs } from "../public/mainnet-exposure.json";
@@ -43,22 +44,6 @@ function Bytecode({
         </>
       )}
     </>
-  );
-}
-function Address({ value }: { value: string | null }) {
-  return value ? (
-    <a
-      href={"https://explorer.solana.com/address/" + value}
-      target="_blank"
-      rel="noreferrer"
-      title={value}
-    >
-      <code>
-        {value.slice(0, 6)}…{value.slice(-6)}
-      </code>
-    </a>
-  ) : (
-    "None"
   );
 }
 export default function Programs({ children }: { children: React.ReactNode }) {

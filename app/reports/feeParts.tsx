@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type model from "../../replay/fees.json";
 
 export type Kind = keyof typeof model.kinds;
@@ -10,19 +11,21 @@ export const kinds: { id: Kind; name: string }[] = [
   { id: "other", name: "Everything else" },
 ];
 
-export function Choice<T extends string>({
+export function Choice<T extends string | number>({
   label,
   options,
   value,
   pick,
+  style,
 }: {
   label: string;
   options: { id: T; name: string }[];
   value: T;
   pick: (id: T) => void;
+  style?: CSSProperties;
 }) {
   return (
-    <div className="sim-presets" role="group" aria-label={label}>
+    <div className="sim-presets" style={style} role="group" aria-label={label}>
       {options.map(({ id, name }) => (
         <button
           key={id}

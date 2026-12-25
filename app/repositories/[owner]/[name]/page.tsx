@@ -43,7 +43,6 @@ export default async function Report(props: Props) {
   const { repo, client, path, title, description } = await report(props);
   return (
     <>
-      {" "}
       <SiteHeader page="report" hasConstellation={!!client} />
       <main id="content" tabIndex={-1} className="audit-report">
         <PageViews path={path} />

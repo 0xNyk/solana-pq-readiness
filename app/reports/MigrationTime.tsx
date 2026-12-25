@@ -3,6 +3,7 @@ import { useState } from "react";
 import model from "../../data/migration.json";
 import { source } from "../../lib/site";
 import TableScroll from "../TableScroll";
+import { Choice } from "./feeParts";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 export function duration(seconds: number) {
@@ -53,24 +54,16 @@ export default function MigrationTime() {
           Calculation
         </a>
       </div>
-      <div
-        className="sim-presets"
+      <Choice
+        label="Share of each block"
         style={{ margin: "18px 0 14px" }}
-        role="group"
-        aria-label="Share of each block"
-      >
-        {model.shares.map((s) => (
-          <button
-            key={s}
-            type="button"
-            className={`sim-preset${s === share ? " is-active" : ""}`}
-            aria-pressed={s === share}
-            onClick={() => setShare(s)}
-          >
-            {s === 100 ? "Whole block" : `${s}% of each block`}
-          </button>
-        ))}
-      </div>
+        options={model.shares.map((s) => ({
+          id: s,
+          name: s === 100 ? "Whole block" : `${s}% of each block`,
+        }))}
+        value={share}
+        pick={setShare}
+      />
       <TableScroll>
         <table
           className="replay-table bench-table"

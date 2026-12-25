@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Kpi from "./reports/Kpi";
 
 const RATUM_SITE_URL = "https://ratum.xyz";
 const RATUM_FEED_URL = "https://ratum.xyz/index.json";
@@ -48,6 +49,23 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+const summaryKeys = [
+  "totalPrograms",
+  "immutableCount",
+  "immutablePct",
+  "mutableCount",
+  "mutablePct",
+  "otterSecVerified",
+  "otterSecPct",
+  "sbpfV3Count",
+  "sbpfV3Pct",
+  "cleanRiskCount",
+  "totalElfMiB",
+  "totalRentSol",
+] as const;
+
+const pqcKeys = ["p0", "p1", "p2", "p3", "p5"] as const;
+
 function parseRatumPayload(raw: unknown): RatumFeedData | null {
   if (!raw || typeof raw !== "object") return null;
   const obj = raw as Record<string, unknown>;
@@ -60,31 +78,12 @@ function parseRatumPayload(raw: unknown): RatumFeedData | null {
     !isNonEmptyString(obj.pqcRubric) ||
     !isNonEmptyString(obj.autoSyncInterval) ||
     !summary ||
-    !pqc
+    !pqc ||
+    !summaryKeys.every((k) => isFiniteNumber(summary[k])) ||
+    !pqcKeys.every((k) => isFiniteNumber(pqc[k]))
   ) {
     return null;
   }
-
-  const nums = [
-    summary.totalPrograms,
-    summary.immutableCount,
-    summary.immutablePct,
-    summary.mutableCount,
-    summary.mutablePct,
-    summary.otterSecVerified,
-    summary.otterSecPct,
-    summary.sbpfV3Count,
-    summary.sbpfV3Pct,
-    summary.cleanRiskCount,
-    summary.totalElfMiB,
-    summary.totalRentSol,
-    pqc.p0,
-    pqc.p1,
-    pqc.p2,
-    pqc.p3,
-    pqc.p5,
-  ];
-  if (!nums.every(isFiniteNumber)) return null;
 
   return {
     schema: obj.schema,
@@ -93,25 +92,13 @@ function parseRatumPayload(raw: unknown): RatumFeedData | null {
     pqcRubric: obj.pqcRubric,
     autoSyncInterval: obj.autoSyncInterval,
     summary: {
-      totalPrograms: summary.totalPrograms as number,
-      immutableCount: summary.immutableCount as number,
-      immutablePct: summary.immutablePct as number,
-      mutableCount: summary.mutableCount as number,
-      mutablePct: summary.mutablePct as number,
-      otterSecVerified: summary.otterSecVerified as number,
-      otterSecPct: summary.otterSecPct as number,
-      sbpfV3Count: summary.sbpfV3Count as number,
-      sbpfV3Pct: summary.sbpfV3Pct as number,
-      cleanRiskCount: summary.cleanRiskCount as number,
-      pqcCounts: {
-        p0: pqc.p0 as number,
-        p1: pqc.p1 as number,
-        p2: pqc.p2 as number,
-        p3: pqc.p3 as number,
-        p5: pqc.p5 as number,
-      },
-      totalElfMiB: summary.totalElfMiB as number,
-      totalRentSol: summary.totalRentSol as number,
+      ...(Object.fromEntries(summaryKeys.map((k) => [k, summary[k]])) as Omit<
+        RatumSummary,
+        "pqcCounts"
+      >),
+      pqcCounts: Object.fromEntries(
+        pqcKeys.map((k) => [k, pqc[k]]),
+      ) as RatumSummary["pqcCounts"],
     },
   };
 }
@@ -119,12 +106,7 @@ function parseRatumPayload(raw: unknown): RatumFeedData | null {
 function formatUtcTimestamp(iso: string): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
-  const yyyy = parsed.getUTCFullYear();
-  const mm = String(parsed.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(parsed.getUTCDate()).padStart(2, "0");
-  const hh = String(parsed.getUTCHours()).padStart(2, "0");
-  const min = String(parsed.getUTCMinutes()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd} ${hh}:${min} UTC`;
+  return parsed.toISOString().slice(0, 16).replace("T", " ") + " UTC";
 }
 
 /** The feed states its own schedule. Four missed updates means it is not live. */
@@ -341,11 +323,15 @@ export default function RatumFeed() {
             "sBPF v3 / OtterSec",
             "5/5 PQC-Native",
           ].map((label) => (
-            <div className="replay-kpi ratum-skeleton" key={label}>
-              <span className="replay-kpi-label">{label}</span>
-              <b className="replay-kpi-val">...</b>
-              <small>Loading live ratum.xyz/index.json</small>
-            </div>
+            <Kpi
+              key={label}
+              as="b"
+              className="ratum-skeleton"
+              label={label}
+              value="..."
+            >
+              Loading live ratum.xyz/index.json
+            </Kpi>
           ))}
         </div>
       )}
@@ -376,52 +362,39 @@ export default function RatumFeed() {
       {state.status === "ready" && data && s && (
         <>
           <div className="replay-kpis">
-            <div className="replay-kpi">
-              <span className="replay-kpi-label">Mainnet Programs</span>
-              <b className="replay-kpi-val">
-                {s.totalPrograms.toLocaleString("en-US")}
-              </b>
-              <small>
-                {s.totalElfMiB.toFixed(2)} MiB ELF · {s.totalRentSol.toFixed(2)}{" "}
-                SOL rent
-              </small>
-            </div>
-
-            <div className="replay-kpi">
-              <span className="replay-kpi-label">Mutable Upgrade Keys</span>
-              <b className="replay-kpi-val is-red">
-                {s.mutableCount} / {s.totalPrograms}
-              </b>
-              <small>
-                {s.mutablePct}% mutable · {s.immutableCount} immutable (
-                {s.immutablePct}%)
-              </small>
-            </div>
-
-            <div className="replay-kpi">
-              <span className="replay-kpi-label">sBPF v3 / OtterSec</span>
-              <b className="replay-kpi-val is-mint">
-                {s.sbpfV3Count} / {s.otterSecVerified}
-              </b>
-              <small>
-                {s.sbpfV3Pct}% sBPF v3 · {s.otterSecPct}% OtterSec verified
-              </small>
-            </div>
-
-            <div className="replay-kpi">
-              <span className="replay-kpi-label">5/5 PQC-Native</span>
-              <b
-                className={
-                  "replay-kpi-val " +
-                  (s.pqcCounts.p5 === 0 ? "is-red" : "is-mint")
-                }
-              >
-                {s.pqcCounts.p5}
-              </b>
-              <small>
-                0-5 Mainnet rubric · {s.pqcCounts.p3} at 3/5 Zero-Migration
-              </small>
-            </div>
+            <Kpi
+              as="b"
+              label="Mainnet Programs"
+              value={s.totalPrograms.toLocaleString("en-US")}
+            >
+              {s.totalElfMiB.toFixed(2)} MiB ELF · {s.totalRentSol.toFixed(2)}{" "}
+              SOL rent
+            </Kpi>
+            <Kpi
+              as="b"
+              label="Mutable Upgrade Keys"
+              value={`${s.mutableCount} / ${s.totalPrograms}`}
+              tone="is-red"
+            >
+              {s.mutablePct}% mutable · {s.immutableCount} immutable (
+              {s.immutablePct}%)
+            </Kpi>
+            <Kpi
+              as="b"
+              label="sBPF v3 / OtterSec"
+              value={`${s.sbpfV3Count} / ${s.otterSecVerified}`}
+              tone="is-mint"
+            >
+              {s.sbpfV3Pct}% sBPF v3 · {s.otterSecPct}% OtterSec verified
+            </Kpi>
+            <Kpi
+              as="b"
+              label="5/5 PQC-Native"
+              value={s.pqcCounts.p5}
+              tone={s.pqcCounts.p5 === 0 ? "is-red" : "is-mint"}
+            >
+              0-5 Mainnet rubric · {s.pqcCounts.p3} at 3/5 Zero-Migration
+            </Kpi>
           </div>
 
           <div className="ratum-pqc-panel">
