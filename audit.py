@@ -241,6 +241,7 @@ REPOS = [
     ("Wallets, Infra & Core Baseline", "OneKeyHQ/app-monorepo", "OneKey Wallet Solana", None),
     ("Wallets, Infra & Core Baseline", "OneKeyHQ/hardware-js-sdk", "OneKey Hardware Solana SDK", None),
     ("Wallets, Infra & Core Baseline", "gemwalletcom/wallet", "Gem Wallet Solana", None),
+    ("Wallets, Infra & Core Baseline", "trustwallet/wallet-core", "Trust Wallet Core", None),
     ("Wallets, Infra & Core Baseline", "MetaMask/internal-snaps", "MetaMask Solana Snap", None),
     ("Wallets, Infra & Core Baseline", "MetaMask/connect-monorepo", "MetaMask Connect Solana", None),
     ("Wallets, Infra & Core Baseline", "MetaMask/solana-wallet-standard", "MetaMask Solana Wallet Standard", None),
@@ -342,6 +343,13 @@ SOLANA_PATHS = {
         "core/crates/gem_solana",
         "core/crates/swapper/src/solana_dex",
         "core/crates/payment/src/solana_pay",
+    ],
+    "trustwallet/wallet-core": [
+        "rust/chains/tw_solana",
+        "rust/wallet_core_rs/src/ffi/solana",
+        "src/Solana",
+        "include/TrustWalletCore/TWSolanaAddress.h",
+        "include/TrustWalletCore/TWSolanaMessageSigner.h",
     ],
     "MetaMask/internal-snaps": ["packages/solana-wallet-snap"],
     "MetaMask/connect-monorepo": ["packages/connect-solana"],
@@ -516,6 +524,9 @@ REVIEWED_LIMITS = {
     "OneKeyHQ/app-monorepo": ("Two of the 1,232-byte limits apply to off-chain messages.", {
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "maxLength = 1232;"),
         ("packages/core/src/chains/sol/sdkSol/OffchainMessage.ts", "const maxLength = format === 2 ? 65_535 : 1232;"),
+    }),
+    "trustwallet/wallet-core": ("The 1,232-byte limit applies to off-chain messages.", {
+        ("rust/chains/tw_solana/src/modules/offchain_message.rs", "pub const MAX_MESSAGE_SIZE: usize = 1232;"),
     }),
     "magicblock-labs/magicblock-validator": (
         "Only v0 transactions use the 1,232-byte limit, which is correct for that format. V1 uses its own maximum.", {

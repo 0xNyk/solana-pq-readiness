@@ -1,29 +1,30 @@
 # Solana Post-Quantum Readiness Audit Summary
 
 - **Audit Date:** Dec 25, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
-- **Repositories Audited:** 246
-- **Average Score:** 28.3 / 100 over 111 repositories with something to test
-- **Readiness:** BROAD (0), MODERATE (2), LIMITED (93), MINIMAL (16), SOURCE CHECKS ONLY (135)
+- **Repositories Audited:** 247
+- **Average Score:** 28.3 / 100 over 112 repositories with something to test
+- **Readiness:** BROAD (0), MODERATE (2), LIMITED (94), MINIMAL (16), SOURCE CHECKS ONLY (135)
 
 ## Failure Rates Across the 5 Checks
 
 | Check | FAIL | PARTIAL | PASS | Fail % | Non-Pass % |
 |---|---:|---:|---:|---:|---:|
-| Off-Curve ML-DSA-44 ATA/PDA | 4 | 21 | 221 | 1.6% | 10.2% |
-| Transaction size limits (1,232 B and 4,096 B) | 32 | 28 | 186 | 13.0% | 24.4% |
-| Ed25519 vs PQ Crypto Coupling | 48 | 195 | 3 | 19.5% | 98.8% |
-| ComputeBudget vs TxV2 Header Config | 50 | 8 | 188 | 20.3% | 23.6% |
-| Web3.js v2+ / Kit / ML-DSA Readiness | 34 | 150 | 62 | 13.8% | 74.8% |
+| Off-Curve ML-DSA-44 ATA/PDA | 4 | 21 | 222 | 1.6% | 10.1% |
+| Transaction size limits (1,232 B and 4,096 B) | 32 | 28 | 187 | 13.0% | 24.3% |
+| Ed25519 vs PQ Crypto Coupling | 48 | 196 | 3 | 19.4% | 98.8% |
+| ComputeBudget vs TxV2 Header Config | 50 | 8 | 189 | 20.2% | 23.5% |
+| Web3.js v2+ / Kit / ML-DSA Readiness | 34 | 151 | 62 | 13.8% | 74.9% |
 
 ## V2 parser results
 
 The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0 for fail). Passing every valid V2 8 KiB fixture on the newest stable build earns 20 points. Passing 12 KiB wire probes without an 8 KiB cap earns 10 points (requires a V2 pass). Verified end-to-end post-quantum signing and verification tests earn the final 20 points. A build that reads no V2 fixtures scores at most 30 overall, and so does a project whose transaction library reads none. Every repository is scored out of 100. A repository with no transaction reader has nothing to test for runtime, receives grade SOURCE and is left out of the average.
 
-2 passed, 0 partial, 46 failed and 198 without a comparable test.
+2 passed, 0 partial, 47 failed and 198 without a comparable test.
 
 - Solana Explorer (Solana Explorer parsers 0af6482b) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
 - x402 Solana Payments (@x402/svm 2.35.0) passed 0/4 fixtures.
+- Trust Wallet Core (Trust Wallet Core 4.11.2) passed 0/4 fixtures.
 - Solana Web3.js (@solana/web3.js 3.2.1) passed 0/4 fixtures.
 - Agave Validator (Mainnet) (agave-transaction-view 10.1.0) passed 0/4 fixtures.
 - Solana Pay (@solana/pay 1.2.0) passed 0/4 fixtures.
@@ -34,7 +35,7 @@ The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0
 - Carbon Indexer (solana-transaction (wincode) 5.1.0) passed 0/4 fixtures.
 - Surfpool (surfpool-core 1.12.0) passed 0/4 fixtures.
 - Solders Python SDK (solders 0.29.0) passed 0/4 fixtures.
-- Gem Wallet Solana (gem_solana 75c07372) passed 0/4 fixtures.
+- Gem Wallet Solana (gem_solana 9226882a) passed 0/4 fixtures.
 - Gill SDK (gill 0.14.0) passed 0/4 fixtures.
 - Helius SDK (helius-sdk 5.0.0) passed 0/4 fixtures.
 - Anza Solana SDK (solana-transaction 6.0.0) passed 0/4 fixtures.
@@ -61,7 +62,7 @@ The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0
 - Streamflow SDK (@streamflow/common 13.5.0) passed 0/4 fixtures.
 - micro-sol-signer (micro-sol-signer 0.8.2) passed 0/4 fixtures.
 - Paladin Validator (agave-transaction-view 3.1.4) passed 0/4 fixtures.
-- BitGo Solana SDK (@bitgo/sdk-coin-sol 8.23.1) passed 0/4 fixtures.
+- BitGo Solana SDK (@bitgo/sdk-coin-sol 8.24.0) passed 0/4 fixtures.
 - Helium Program Library (@helium/spl-utils 0.16.1) passed 0/4 fixtures.
 - Hyperlane Solana (@hyperlane-xyz/sealevel-sdk 46.0.0) passed 0/4 fixtures.
 - Solayer CLI & SDK (@solana/web3.js 1.95.3) passed 0/4 fixtures.
@@ -180,6 +181,7 @@ The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0
 | bloXroute QUIC Client | `bloXroute-Labs/solana-trader-quic-client-rust` (`d693c29e`) | Wallets, Infra & Core Baseline | 0 | **35/100** | SOURCE | 35 | 0 | 0 | 0 | UNTESTED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | x402 Solana Payments | `x402-foundation/x402` (`dcd6d4f6`) | Wallets, Infra & Core Baseline | 6,887 | **30/100** | LIMITED | 35 | 0 | 0 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PASS |
 | Anchor Framework | `solana-foundation/anchor` (`bcc23b3d`) | Core SDKs & Frameworks | 5,178 | **30/100** | LIMITED | 35 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | FAIL |
+| Trust Wallet Core | `trustwallet/wallet-core` (`71059267`) | Wallets, Infra & Core Baseline | 3,607 | **30/100** | LIMITED | 40 | 0 | 0 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Solana Web3.js | `solana-foundation/solana-web3.js` (`da86db1a`) | Core SDKs & Frameworks | 2,781 | **30/100** | LIMITED | 40 | 0 | 0 | 0 | FAILED | PASS | PASS | FAIL | PASS | PASS |
 | Agave Validator (Mainnet) | `anza-xyz/agave` (`ef32498a`) | Validators & Runtime | 2,025 | **30/100** | LIMITED | 35 | 0 | 0 | 0 | FAILED | PASS | PARTIAL | PARTIAL | PASS | PARTIAL |
 | Wormhole Core Solana | `wormhole-foundation/wormhole` (`6c77a63b`) | Multisigs, Oracles & Bridges | 1,907 | **30/100** | LIMITED | 30 | 0 | 0 | 0 | UNTESTED | PASS | PASS | FAIL | PASS | FAIL |
@@ -197,7 +199,7 @@ The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0
 | OKX Go Solana SDK | `okx/go-wallet-sdk` (`89c5153f`) | Wallets, Infra & Core Baseline | 570 | **30/100** | LIMITED | 30 | 0 | 0 | 0 | UNTESTED | PASS | PASS | FAIL | PARTIAL | PARTIAL |
 | Web3Auth Solana | `Web3Auth/web3auth-web` (`96c23154`) | Wallets, Infra & Core Baseline | 493 | **30/100** | LIMITED | 45 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PASS |
 | Solders Python SDK | `kevinheavey/solders` (`d16a99f1`) | Core SDKs & Frameworks | 454 | **30/100** | LIMITED | 40 | 0 | 0 | 0 | FAILED | PASS | PASS | PARTIAL | PASS | PARTIAL |
-| Gem Wallet Solana | `gemwalletcom/wallet` (`75c07372`) | Wallets, Infra & Core Baseline | 438 | **30/100** | LIMITED | 30 | 0 | 0 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PARTIAL |
+| Gem Wallet Solana | `gemwalletcom/wallet` (`0d81e0e1`) | Wallets, Infra & Core Baseline | 438 | **30/100** | LIMITED | 30 | 0 | 0 | 0 | FAILED | PASS | PARTIAL | FAIL | PASS | PARTIAL |
 | Raydium CLMM | `raydium-io/raydium-clmm` (`6d7a0f82`) | DEXs & Aggregators | 420 | **30/100** | SOURCE | 30 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | FAIL | PARTIAL |
 | Gill SDK | `gillsdk/gill` (`b17bcf58`) | Core SDKs & Frameworks | 414 | **30/100** | LIMITED | 35 | 0 | 0 | 0 | FAILED | PASS | PASS | PARTIAL | FAIL | PASS |
 | Raydium SDK V2 | `raydium-io/raydium-sdk-V2` (`50aba7c4`) | DEXs & Aggregators | 356 | **30/100** | LIMITED | 35 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | FAIL |

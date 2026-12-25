@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T11:55:03Z",
-  "audit_date": "Dec 24, 2026",
+  "generated_at": "2026-12-25T22:58:53Z",
+  "audit_date": "Dec 25, 2026",
   "proposal": "New Constellation v1.0",
   "paper": "https://acrux.computer/paper/new-constellation-v1.0.pdf",
   "rubric_version": 1,
-  "scanner_sha256": "25f1e490895946b7db2df0c7914888e06ed6d887ba34c1af0f4cf834e91caad6",
-  "total_repos": 246,
-  "avg_score": 18.6,
+  "scanner_sha256": "f294bd46c4802dcb3a0b413fab169d1d7b50b87fa675b7f4f11da2afe677ff82",
+  "total_repos": 247,
+  "avg_score": 18.5,
   "repos": [
     {
       "name": "Paladin Validator",
@@ -5536,14 +5536,14 @@
       "repo": "gemwalletcom/wallet",
       "category": "Wallets, Infra & Core Baseline",
       "url": "https://github.com/gemwalletcom/wallet",
-      "stars": 437,
+      "stars": 438,
       "language": "Rust",
       "default_branch": "main",
-      "head_sha": "c47d75232ec5cabac0ee109c757e212c3e3b2d06",
-      "short_sha": "c47d7523",
+      "head_sha": "0d81e0e122cdea86e84835cf994cab72f899e43e",
+      "short_sha": "0d81e0e1",
       "score": 20,
       "grade": "LIMITED",
-      "files_scanned": 124,
+      "files_scanned": 125,
       "checks": {
         "fee_efficiency": {
           "points": 10,
@@ -5554,7 +5554,7 @@
             {
               "file": "core/crates/gem_solana/src/instructions/compute_budget.rs",
               "line": 65,
-              "url": "https://github.com/gemwalletcom/wallet/blob/c47d75232ec5cabac0ee109c757e212c3e3b2d06/core/crates/gem_solana/src/instructions/compute_budget.rs#L65",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/gem_solana/src/instructions/compute_budget.rs#L65",
               "snippet": "[nonce, &[set_compute_unit_price(micro_lamports)], rest].concat()"
             }
           ]
@@ -5568,7 +5568,7 @@
             {
               "file": "core/crates/swapper/src/solana_dex/testkit.rs",
               "line": 67,
-              "url": "https://github.com/gemwalletcom/wallet/blob/c47d75232ec5cabac0ee109c757e212c3e3b2d06/core/crates/swapper/src/solana_dex/testkit.rs#L67",
+              "url": "https://github.com/gemwalletcom/wallet/blob/0d81e0e122cdea86e84835cf994cab72f899e43e/core/crates/swapper/src/solana_dex/testkit.rs#L67",
               "snippet": "let units = simulation.units_consumed.unwrap();"
             }
           ]
@@ -5607,9 +5607,9 @@
         ]
       ],
       "source_check": {
-        "files": 124,
+        "files": 125,
         "manifests": 0,
-        "sha256": "7cdd430989118295f26e2be47ec8a795c33bd7a34f4a02ec7cbe25c45b5192a8"
+        "sha256": "7f887aea5acd0864eba47b8923f8aee033cd50d2178bd1d7d9f01c6cd1c0191a"
       },
       "scanned_paths": [
         "core/crates/gem_solana",
@@ -9905,6 +9905,84 @@
         "manifests": 0,
         "sha256": "b37669650c5d202f66f4686b88249df331ee547f59d44915097807d9cfe3fe15"
       }
+    },
+    {
+      "name": "Trust Wallet Core",
+      "repo": "trustwallet/wallet-core",
+      "category": "Wallets, Infra & Core Baseline",
+      "url": "https://github.com/trustwallet/wallet-core",
+      "stars": 3607,
+      "language": "C++",
+      "default_branch": "master",
+      "head_sha": "71059267f03eaf5f4024da36aa9717857ebdadc7",
+      "short_sha": "71059267",
+      "score": 10,
+      "grade": "LIMITED",
+      "files_scanned": 45,
+      "checks": {
+        "fee_efficiency": {
+          "points": 10,
+          "status": "PARTIAL",
+          "summary": "Found a fee or compute limit setting without its counterpart.",
+          "fix": "Check the requested limit and the price per compute unit together.",
+          "evidence": [
+            {
+              "file": "rust/chains/tw_solana/src/modules/instruction_builder/mod.rs",
+              "line": 50,
+              "url": "https://github.com/trustwallet/wallet-core/blob/71059267f03eaf5f4024da36aa9717857ebdadc7/rust/chains/tw_solana/src/modules/instruction_builder/mod.rs#L50",
+              "snippet": "let ix = ComputeBudgetInstructionBuilder::set_compute_unit_price(micro_lamports);"
+            }
+          ]
+        },
+        "dynamic_compute": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Compare simulated usage with the requested limit and allow a safety margin.",
+          "evidence": []
+        },
+        "expiry_retry": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Bound retries by the transaction lifetime and check for prior execution.",
+          "evidence": []
+        },
+        "routing": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Review duplicate handling and the cost of sending to multiple proposers.",
+          "evidence": []
+        },
+        "bundle_ordering": {
+          "points": 0,
+          "status": "UNOBSERVED",
+          "summary": "No matching client signal found in the scanned source.",
+          "fix": "Check individual outcomes before relying on execution order across transactions.",
+          "evidence": []
+        }
+      },
+      "scanner_inputs": [
+        [
+          "limit"
+        ],
+        [
+          "price"
+        ]
+      ],
+      "source_check": {
+        "files": 45,
+        "manifests": 0,
+        "sha256": "cb5818a43293a384bdd3834f9385bd6641836b65986bc36107a5f4eb95bd7fdb"
+      },
+      "scanned_paths": [
+        "rust/chains/tw_solana",
+        "rust/wallet_core_rs/src/ffi/solana",
+        "src/Solana",
+        "include/TrustWalletCore/TWSolanaAddress.h",
+        "include/TrustWalletCore/TWSolanaMessageSigner.h"
+      ]
     },
     {
       "name": "Wormhole Core Solana",

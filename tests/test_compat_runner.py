@@ -68,6 +68,7 @@ class CompatRunnerTests(unittest.TestCase):
             ("allbridge-io/allbridge-core-js-sdk", ["libraries"]),
             ("BitGo/BitGoWASM", ["crates/3.0.2"]),
             ("firedancer-io/firedancer", ["c"]),
+            ("trustwallet/wallet-core", ["trust"]),
         )
         for repo, expected in cases:
             with self.subTest(repo=repo):

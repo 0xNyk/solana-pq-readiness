@@ -1,10 +1,1 @@
-[
-  {
-    "repo": "BitGo/BitGoJS",
-    "reason": "@bitgo/sdk-coin-sol 8.24.0 is out. We tested 8.23.1."
-  },
-  {
-    "repo": "gemwalletcom/wallet",
-    "reason": "core/crates/gem_solana/src/transaction.rs, core/crates/gem_solana/src/types changed since the V2 test."
-  }
-]
+[]

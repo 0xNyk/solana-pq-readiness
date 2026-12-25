@@ -230,7 +230,7 @@
  },
  "BitGo/BitGoJS": {
   "package": "@bitgo/sdk-coin-sol",
-  "version": "8.23.1",
+  "version": "8.24.0",
   "entry": "Transaction.fromRawTransaction",
   "controls": [
    "legacy"
@@ -344,11 +344,11 @@
   "package": "gem_solana",
   "entry": "transaction::decode_transaction",
   "source_built": true,
-  "version": "75c07372",
-  "commit": "75c073723c1740033b55359424a7733477d22960",
+  "version": "9226882a",
+  "commit": "9226882a2f3601b2173fa384bc2468fdc4303672",
   "objects": {
-   "core/crates/gem_solana/src/transaction.rs": "469c2cb7071bc289294268deda90f19dba4be2f3",
-   "core/crates/gem_solana/src/types": "925bc27bdd05907bc53334933a533d2de5478062"
+   "core/crates/gem_solana/src/transaction.rs": "7415f28d72dc7b61fc572294af52e0a973c8c98e",
+   "core/crates/gem_solana/src/types": "948afec5b96b9e4d0976929b453e12c0f09d8db9"
   }
  }
 }
