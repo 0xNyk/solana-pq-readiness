@@ -74,11 +74,17 @@ def collect(s):
     DATA.write_bytes(gzip.compress(buffer.getvalue().encode(), 9, mtime=0))
 
 
-def load():
-    """The rows of the nearly full blocks, with the writable accounts of each."""
+def load_sample():
+    """Load the block sample and per-transaction indexes from capacity.csv.gz."""
     s = capacity.load()
     with gzip.open(capacity.DATA, "rt") as f:
         f.readline(); s.index = np.loadtxt(f, delimiter=",", dtype=np.int64)[:, 1]
+    return s
+
+
+def load():
+    """The rows of the nearly full blocks, with the writable accounts of each."""
+    s = load_sample()
     if not DATA.exists(): return s, None
     with gzip.open(DATA, "rt") as f:
         if f.readline().strip().split(",") != FIELDS: raise ValueError("unexpected columns")
@@ -125,7 +131,7 @@ def main():
     p.add_argument("--check", action="store_true", help="recompute the saved summary from the saved rows")
     a = p.parse_args()
     old = json.loads(RESULT.read_text()) if RESULT.exists() else {}
-    if a.collect: collect(load()[0])
+    if a.collect: collect(load_sample())
     result = {"collected_at": old.get("collected_at"), **summarize(*load())}
     if a.collect or not result["collected_at"]: result["collected_at"] = datetime.now(timezone.utc).date().isoformat()
     if a.check:

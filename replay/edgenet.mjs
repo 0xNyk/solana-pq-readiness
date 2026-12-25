@@ -54,17 +54,94 @@ export const decode58 = (s) => {
   for (const c of s) n = n * 58n + BigInt(ALPHABET.indexOf(c));
   return Buffer.from(n.toString(16).padStart(64, "0"), "hex");
 };
-export async function rpc(method, params) {
-  const response = await fetch(RPC, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    signal: AbortSignal.timeout(20_000),
-  });
-  const text = await response.text();
-  try {
-    return JSON.parse(text);
-  } catch {
-    return { error: { code: response.status, message: text.slice(0, 120) } };
+function retryDelay(response, attempt, backoffMs) {
+  const raw = response.headers?.get?.("retry-after");
+  if (raw !== null && raw !== undefined && raw.trim() !== "") {
+    const seconds = Number(raw);
+    if (Number.isFinite(seconds)) {
+      return Math.max(0, Math.min(seconds * 1000, 10_000));
+    }
+    const dateMs = Date.parse(raw);
+    if (Number.isFinite(dateMs)) {
+      return Math.max(0, Math.min(dateMs - Date.now(), 10_000));
+    }
+  }
+  return backoffMs * 2 ** attempt;
+}
+
+export async function rpc(
+  method,
+  params,
+  {
+    fetchImpl = fetch,
+    retries = 3,
+    backoffMs = 500,
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  } = {},
+) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    let text;
+    try {
+      response = await fetchImpl(RPC, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      text = await response.text();
+    } catch (error) {
+      if (attempt < retries) {
+        await sleep(backoffMs * 2 ** attempt);
+        continue;
+      }
+      throw new Error(
+        `Edgenet RPC ${method} transport error: ${error?.message ?? error}`,
+        { cause: error },
+      );
+    }
+    if (!response.ok) {
+      if (
+        (response.status === 429 || response.status >= 500) &&
+        attempt < retries
+      ) {
+        await sleep(retryDelay(response, attempt, backoffMs));
+        continue;
+      }
+      throw new Error(
+        `Edgenet RPC ${method} HTTP ${response.status}: ${text.slice(0, 120)}`,
+      );
+    }
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch (error) {
+      throw new Error(
+        `Edgenet RPC ${method} returned non-JSON (HTTP ${response.status}): ${text.slice(0, 120)}`,
+        { cause: error },
+      );
+    }
+    if (
+      !body ||
+      typeof body !== "object" ||
+      body.jsonrpc !== "2.0" ||
+      (!("result" in body) && !("error" in body))
+    ) {
+      throw new Error(
+        `Edgenet RPC ${method} returned invalid JSON-RPC payload: ${text.slice(0, 120)}`,
+      );
+    }
+    if (
+      "error" in body &&
+      (!body.error ||
+        typeof body.error !== "object" ||
+        typeof body.error.code !== "number" ||
+        typeof body.error.message !== "string")
+    ) {
+      throw new Error(
+        `Edgenet RPC ${method} returned malformed JSON-RPC error: ${text.slice(0, 120)}`,
+      );
+    }
+    return body;
   }
 }

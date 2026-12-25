@@ -1,8 +1,13 @@
+import csv
+import gzip
 import importlib.util
+import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if all(map(importlib.util.find_spec, ("numpy", "requests"))):
@@ -47,6 +52,43 @@ class ProposerModelTests(unittest.TestCase):
     def test_saved_summary_matches_the_saved_rows(self):
         summary = json.loads(json.dumps(proposers.summarize(*proposers.load())))
         self.assertEqual(summary, {k: SAVED[k] for k in summary})
+
+    def test_collect_ignores_stale_proposers_file_while_load_still_rejects_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stale = Path(tmp) / "proposers.csv.gz"
+            result = Path(tmp) / "proposers.json"
+            stale.write_bytes(gzip.compress(b"slot,index,writable\n1,0,2\n1,1,3\n"))
+
+            with patch.object(proposers, "DATA", stale), patch.object(proposers, "RESULT", result):
+                # Normal load must still reject mismatched proposers.csv.gz.
+                with self.assertRaisesRegex(ValueError, "different transactions"):
+                    proposers.load()
+
+                collected = []
+
+                def fake_collect(sample):
+                    collected.append(sample)
+                    rows = proposers.np.flatnonzero(proposers.np.isin(sample.block, sample.full))
+                    buf = io.StringIO()
+                    w = csv.writer(buf, lineterminator="\n")
+                    w.writerow(proposers.FIELDS)
+                    for r in rows:
+                        w.writerow([int(sample.slots[sample.block[r]]), int(sample.index[r]), 2])
+                    stale.write_bytes(gzip.compress(buf.getvalue().encode(), 9, mtime=0))
+
+                with (
+                    patch.object(proposers, "collect", side_effect=fake_collect),
+                    patch.object(sys, "argv", ["proposers.py", "--collect"]),
+                ):
+                    proposers.main()
+
+                self.assertEqual(len(collected), 1)
+                self.assertTrue(hasattr(collected[0], "index"))
+                self.assertTrue(result.exists())
+                # After --collect refreshes the file, load() validates cleanly.
+                _, (rows, writable) = proposers.load()
+                self.assertGreater(len(rows), 0)
+                self.assertTrue((writable == 2).all())
 
 
 if __name__ == "__main__": unittest.main()
