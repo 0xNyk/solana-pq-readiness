@@ -9,7 +9,7 @@ Each transaction is rebuilt as V2 message bytes: lookup table addresses move
 into the message and compute budget instructions move into the config header.
 Signatures are not recomputed, so slots are sized from the specification.
 """
-import argparse, base64, collections, csv, gzip, hashlib, io, json, random, struct, sys, time
+import argparse, base64, collections, csv, gzip, hashlib, io, json, math, random, struct, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -148,7 +148,14 @@ def measure(block_index, tx_index, tx):
     return [block_index, d["version"], len(raw), n, one_off, accounts, count, size, int(meta["err"] is None), payer, "|".join(names), tx_index, signature, unfunded, "|".join(map(b58encode, invoked))]
 
 
+def day_count(days):
+    if not math.isfinite(days) or days <= 0:
+        raise ValueError("days must be positive")
+    return math.ceil(days)
+
+
 def collect(blocks, days, previous=None):
+    day_count(days)
     tip = rpc("getSlot", [{"commitment": "finalized"}])["result"]
     rate = [s["numSlots"] / s["samplePeriodSecs"] for s in rpc("getRecentPerformanceSamples", [60])["result"]]
     window = int(days * 86400 * sum(rate) / len(rate))
@@ -188,6 +195,7 @@ def collect(blocks, days, previous=None):
 
 
 def summarize(rows, blocks, days=7):
+    days = day_count(days)
     n = len(rows)
     # Batches of similar transactions span neighbouring blocks, so whole days are resampled.
     # Seven days are few, which makes the interval indicative.
@@ -229,6 +237,7 @@ def summarize(rows, blocks, days=7):
 
 def largest_batch(rows, days, blocks):
     """Measure how far one repeated transaction shape drives the every-wallet results."""
+    days = day_count(days)
     slot, over = SLOTS["ml_dsa_44"], []
     for r in rows:
         signers, one_off = int(r[3]), int(r[4])
@@ -273,10 +282,11 @@ def examples(rows):
 
 def report(sample, rows):
     blocks = len(sample["blocks"])
+    days = day_count(sample["days"])
     if sum(b["transactions"] for b in sample["blocks"]) != len(rows): raise ValueError("block counts do not match the rows")
     groups = {"All non-vote transactions": rows, "Successful transactions": [r for r in rows if r[8] == "1"], "Multi-signer transactions": [r for r in rows if int(r[3]) > 1]}
     for name in PROGRAMS: groups[name] = [r for r in rows if name in r[10].split("|")]
-    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "signer_limits": signer_limits(rows), "largest_batch": largest_batch(rows, int(sample["days"]), blocks), "groups": {k: {**summarize(v, blocks, int(sample["days"])), "examples": examples(v)} for k, v in groups.items() if v}}
+    return {**sample, "programs": PROGRAMS, "scenarios": SCENARIOS, "slot_bytes": SLOTS, "signer_limits": signer_limits(rows), "largest_batch": largest_batch(rows, days, blocks), "groups": {k: {**summarize(v, blocks, days), "examples": examples(v)} for k, v in groups.items() if v}}
 
 
 def save_examples():
@@ -307,6 +317,7 @@ def main():
     p.add_argument("--examples", action="store_true", help="save the raw bytes of the example transactions")
     p.add_argument("--out", type=Path, default=HERE)
     a = p.parse_args()
+    if not math.isfinite(a.days) or a.days <= 0: p.error("--days must be positive")
     if a.examples: save_examples(); return
     data, result = a.out / "blocks.csv.gz", a.out / "blocks.json"
     if a.check:

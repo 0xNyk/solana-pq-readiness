@@ -74,6 +74,50 @@ class BlocksTests(unittest.TestCase):
         self.assertEqual(self.blocks.b58encode(bytes(32)), "1" * 32)
         self.assertEqual(self.blocks.b58decode(self.blocks.b58encode(self.blocks.VOTE)), self.blocks.VOTE)
 
+    def test_report_handles_fractional_days_and_rejects_non_positive_days(self):
+        over = ["0", "0", "900", "3", "0", "13", "8", "1100", "1", "p1", "", "0", "sig1", "0", "prog"]
+        fits = ["1", "0", "300", "1", "0", "4", "1", "300", "1", "p2", "", "0", "", "0", ""]
+        sample = {
+            "collected_at": "2026-12-25T00:00:00+00:00",
+            "rpc": "https://example.invalid",
+            "seed": 1,
+            "days": 0.5,
+            "window": [100, 200],
+            "blocks": [{"slot": 100, "transactions": 1}, {"slot": 150, "transactions": 1}],
+        }
+        out = self.blocks.report(sample, [over, fits])
+        group = out["groups"]["All non-vote transactions"]
+        self.assertEqual(out["days"], 0.5)
+        self.assertEqual(out["largest_batch"]["days"], 1)
+        self.assertEqual(len(group["schemes"]["ml_dsa_44"]["wallets"]["over_8192_by_day"]), 1)
+
+        # Fractional values above 1 round up to whole day buckets; integer days stay exact.
+        self.assertEqual(
+            len(self.blocks.summarize([over, fits], 2, 1.5)["schemes"]["ml_dsa_44"]["wallets"]["over_8192_by_day"]),
+            2,
+        )
+        self.assertEqual(
+            len(self.blocks.summarize([over, fits], 2, 7)["schemes"]["ml_dsa_44"]["wallets"]["over_8192_by_day"]),
+            7,
+        )
+
+        for bad in (0, 0.0, -1, -0.5, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                self.blocks.report({**sample, "days": bad}, [over, fits])
+            with self.assertRaises(ValueError):
+                self.blocks.summarize([over, fits], 2, bad)
+
+        import subprocess
+
+        for flag in ("0", "-0.5", "nan"):
+            done = subprocess.run(
+                [sys.executable, str(ROOT / "blocks.py"), "--days", flag],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(done.returncode, 2, done.stderr)
+            self.assertIn("--days", done.stderr)
+
 
 class SavedStudyTests(unittest.TestCase):
     def test_rows_match_the_sampled_blocks(self):
