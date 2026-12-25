@@ -49,6 +49,21 @@ test("the agent block and the CI workflow pin the same scanner", async () => {
   expect(agentBlock("a/b", false).split("\n").length).toBeLessThan(35);
 });
 
+test("the developers guide pins the composite GitHub Action and SARIF CLI", async ({
+  page,
+}) => {
+  await page.goto("/developers/");
+  const ciSection = page.locator("#ci-check");
+  await expect(ciSection).toContainText(
+    `uses: 0xNyk/solana-pq-readiness@${scannerCommit}`,
+  );
+  await expect(ciSection).toContainText("sarif-file: solpq.sarif");
+  await expect(page.locator("#local-check")).toContainText(
+    "--sarif > solpq.sarif",
+  );
+  await expect(page.locator("#runtime-tests")).toContainText("pq-vectors.json");
+});
+
 test("the pinned scanner knows every repository on the site", () => {
   const pinned = JSON.parse(
     execFileSync("git", ["show", scannerCommit + ":data/scoreboard.json"], {

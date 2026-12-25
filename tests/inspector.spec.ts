@@ -236,10 +236,16 @@ test("the CI workflow on the page is the file people download", async ({
 }) => {
   const file = await readFile("public/solpq.yml", "utf8");
   await page.goto("/developers/#ci-check");
-  await expect(page.locator("#ci-check code").nth(1)).toHaveText(
-    file.trimEnd(),
-    { useInnerText: true },
-  );
+  await expect(
+    page.locator("#ci-check").getByRole("group", { name: "Workflow file" }),
+  ).toHaveText(file.trimEnd(), { useInnerText: true });
+  const actionText = await page
+    .locator("#ci-check")
+    .getByRole("group", { name: "Composite GitHub Action snippet" })
+    .innerText();
+  const actionRefs = [...actionText.matchAll(/uses: \S+@(\S+)/g)];
+  expect(actionRefs.length).toBeGreaterThanOrEqual(2);
+  for (const [, ref] of actionRefs) expect(ref).toMatch(/^[0-9a-f]{40}$/);
   expect(await (await request.get("/solpq.yml")).text()).toBe(file);
   for (const [, ref] of file.matchAll(/(?:uses: \S+@|ref: )(\S+)/g))
     expect(ref).toMatch(/^[0-9a-f]{40}$/);

@@ -10,15 +10,15 @@ jobs:
     timeout-minutes: 15
     steps:
       # GitHub checks out the PR merged into its base, so HEAD^1 is the base.
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: target
           fetch-depth: 2
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: 0xNyk/solana-pq-readiness
-          ref: 4d02e39ea90e6ae449d856f9a43380446895c985
+          ref: 0e3160bb442d82822d57b957fe2ac85429ee2c7e
           path: solpq
           persist-credentials: false
       - name: Fail if a readiness check loses points
