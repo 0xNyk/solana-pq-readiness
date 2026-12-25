@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "python3 -m unittest discover -s tests && pnpm build && playwright test",
+    "test": "python3 scripts/run_tests.py && pnpm build && playwright test",
     "format": "prettier --write app lib tests/*.ts next.config.ts playwright.config.ts"
   },
   "dependencies": {

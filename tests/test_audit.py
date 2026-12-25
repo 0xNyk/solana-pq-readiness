@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import subprocess
 import tempfile
 import time
@@ -1235,54 +1236,6 @@ fn log() { println!("old 1232-byte cap"); }
                 with self.subTest(files=files):
                     self.assertEqual(self.score_fixture(files)["checks"]["wire_limit"]["points"], points)
 
-    def test_hostile_source_does_not_stall_the_scan(self):
-        limit = "export const MAX_TX_SIZE = 4096;\n"
-        rust = "pub const MAX_TX_SIZE: usize = 4096;\n"
-        hostile = {
-            "src/imports.ts": "// import MAX_TX_SIZE\n" * 15000,
-            "src/table.ts": limit + "V1_" * 150000,
-            "src/dots.ts": limit + "a." * 200000,
-            "src/hits.ts": limit + "if(tx.length>4096)f();\n" * 20000,
-            "src/path.rs": rust + "a::" * 150000 + "MAX_TX_SIZE",
-            "src/uses.rs": rust + "use x::y MAX_TX \n" * 25000,
-            "a.go": "package a\nconst MaxTxSize = 4096\n" + "\n".join(f"var x{i} = a{i}.MaxTxSize" for i in range(12000)),
-            "src/quotes.ts": limit + "`" + "\\`" * 200000,
-            "b.go": "package a\nconst MaxTxSize = 4096\nvar x = c.MaxTxSize\nimport" + " " * 400000 + "x",
-            "src/types.rs": rust + "\n".join(f"const X{i}: usize = T{i}::MAX_TX_SIZE;" for i in range(12000)),
-            "src/attributes.rs": rust + "#[test]#[a]" * 40000,
-            "src/heads.rs": rust + "#[test] fn a " * 35000,
-            "src/blocks.rs": rust + "#[test]\nfn a() {\n" * 20000,
-            "src/trees.rs": rust + "use a::{" * 60000 + "MAX_TX_SIZE",
-            "src/from.ts": limit + "import { MAX_TX_SIZE } from 'x'\n" * 15000,
-            "src/setting.ts": limit + "const maxTxSize = " + "a ?? " * 90000 + "4096;",
-            "src/arguments.rs": rust + "#[arg(default_value_t = 4096)]\nx: u8,\n" * 13000,
-            "src/slashes.rs": rust + "#[arg(default_value_t = 4096)]\n" + "/" * 200 + "\n",
-            "src/comments.rs": rust + ("#[arg(default_value_t = 4096)]\n" + "// a\n" * 20) * 3000,
-            "src/lines.ts": limit + "const maxTxSize = " + ".\n" * 150000 + "|| 1",
-            "src/radixes.ts": limit + "const maxTxSize = " + ", 10)" * 60000 + "|| 1",
-            "src/notes.ts": limit + "const maxTxSize = a ? // b\n" * 15000,
-            "src/marks.ts": limit + "const maxTxSize = " + "a ? b : " * 50000 + "1",
-            "src/blocks.ts": limit + "/**/" * 100000 + "a ?? 1",
-            "src/fields.ts": limit + "abcd: " * 80000 + "a ?? 1",
-            "src/sizes.ts": limit + "txSize: " * 60000 + "a ?? 1",
-            "src/versions.ts": limit + "V1&&tx.length>4096;" * 25000,
-            "src/switch.ts": limit + "switch (version) { case 2: " * 18000 + "8192",
-            "src/cases.ts": limit + "switch (version) {" + "case 2: " * 60000 + "x = 8192 }",
-            "src/arms.rs": rust + "match version {" + "2 | " * 100000 + "=> 8192 * 2",
-            "src/checks.ts": limit + "version == 2 ? " * 30000 + "8192 * 2",
-            "src/spaces.ts": limit + "const isNew = tx.version === 2\n" + "    // kept for reference\n" * 9000 + "export const CHUNK = 8192",
-            "src/gap.ts": limit + ("version == 2" + " " * 300) * 1000 + "x = 8192",
-            "src/tables.ts": limit + "version = { 2: " * 30000 + "8192 * 2",
-            "src/open.rs": rust + "#[arg(default_value = " * 20000,
-            "src/settings.ts": "const maxTxSize = env ?? 4096;\n" * 15000,
-            "src/names.ts": limit + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
-        }
-        for path, source in hostile.items():
-            with self.subTest(path=path):
-                started = time.monotonic()
-                self.score_fixture({path: source})
-                self.assertLess(time.monotonic() - started, 6)
-
     def test_c_comments_are_not_evidence(self):
         comment = "/* The only format with a transaction\n   size above 1232 bytes. */\nint x;"
         self.assertEqual(self.score_fixture({"src/txn.h": comment})["checks"]["wire_limit"]["points"], 20)
@@ -1645,3 +1598,66 @@ const PACKET_DATA_SIZE = 1232;
         # JS single-quoted strings must remain masked.
         js = "const note = 'TransactionSigner';\n"
         self.assertFalse(self.score_fixture({"src/a.ts": js})["scanner_inputs"]["abstractSigner"])
+
+
+# Inputs that once made, or could make, a scanner rule backtrack for a long time.
+HOSTILE_LIMIT = "export const MAX_TX_SIZE = 4096;\n"
+HOSTILE_RUST = "pub const MAX_TX_SIZE: usize = 4096;\n"
+HOSTILE = {
+    "src/imports.ts": lambda: "// import MAX_TX_SIZE\n" * 15000,
+    "src/table.ts": lambda: HOSTILE_LIMIT + "V1_" * 150000,
+    "src/dots.ts": lambda: HOSTILE_LIMIT + "a." * 200000,
+    "src/hits.ts": lambda: HOSTILE_LIMIT + "if(tx.length>4096)f();\n" * 20000,
+    "src/path.rs": lambda: HOSTILE_RUST + "a::" * 150000 + "MAX_TX_SIZE",
+    "src/uses.rs": lambda: HOSTILE_RUST + "use x::y MAX_TX \n" * 25000,
+    "a.go": lambda: "package a\nconst MaxTxSize = 4096\n" + "\n".join(f"var x{i} = a{i}.MaxTxSize" for i in range(12000)),
+    "src/quotes.ts": lambda: HOSTILE_LIMIT + "`" + "\\`" * 200000,
+    "b.go": lambda: "package a\nconst MaxTxSize = 4096\nvar x = c.MaxTxSize\nimport" + " " * 400000 + "x",
+    "src/types.rs": lambda: HOSTILE_RUST + "\n".join(f"const X{i}: usize = T{i}::MAX_TX_SIZE;" for i in range(12000)),
+    "src/attributes.rs": lambda: HOSTILE_RUST + "#[test]#[a]" * 40000,
+    "src/heads.rs": lambda: HOSTILE_RUST + "#[test] fn a " * 35000,
+    "src/blocks.rs": lambda: HOSTILE_RUST + "#[test]\nfn a() {\n" * 20000,
+    "src/trees.rs": lambda: HOSTILE_RUST + "use a::{" * 60000 + "MAX_TX_SIZE",
+    "src/from.ts": lambda: HOSTILE_LIMIT + "import { MAX_TX_SIZE } from 'x'\n" * 15000,
+    "src/setting.ts": lambda: HOSTILE_LIMIT + "const maxTxSize = " + "a ?? " * 90000 + "4096;",
+    "src/arguments.rs": lambda: HOSTILE_RUST + "#[arg(default_value_t = 4096)]\nx: u8,\n" * 13000,
+    "src/slashes.rs": lambda: HOSTILE_RUST + "#[arg(default_value_t = 4096)]\n" + "/" * 200 + "\n",
+    "src/comments.rs": lambda: HOSTILE_RUST + ("#[arg(default_value_t = 4096)]\n" + "// a\n" * 20) * 3000,
+    "src/lines.ts": lambda: HOSTILE_LIMIT + "const maxTxSize = " + ".\n" * 150000 + "|| 1",
+    "src/radixes.ts": lambda: HOSTILE_LIMIT + "const maxTxSize = " + ", 10)" * 60000 + "|| 1",
+    "src/notes.ts": lambda: HOSTILE_LIMIT + "const maxTxSize = a ? // b\n" * 15000,
+    "src/marks.ts": lambda: HOSTILE_LIMIT + "const maxTxSize = " + "a ? b : " * 50000 + "1",
+    "src/blocks.ts": lambda: HOSTILE_LIMIT + "/**/" * 100000 + "a ?? 1",
+    "src/fields.ts": lambda: HOSTILE_LIMIT + "abcd: " * 80000 + "a ?? 1",
+    "src/sizes.ts": lambda: HOSTILE_LIMIT + "txSize: " * 60000 + "a ?? 1",
+    "src/versions.ts": lambda: HOSTILE_LIMIT + "V1&&tx.length>4096;" * 25000,
+    "src/switch.ts": lambda: HOSTILE_LIMIT + "switch (version) { case 2: " * 18000 + "8192",
+    "src/cases.ts": lambda: HOSTILE_LIMIT + "switch (version) {" + "case 2: " * 60000 + "x = 8192 }",
+    "src/arms.rs": lambda: HOSTILE_RUST + "match version {" + "2 | " * 100000 + "=> 8192 * 2",
+    "src/checks.ts": lambda: HOSTILE_LIMIT + "version == 2 ? " * 30000 + "8192 * 2",
+    "src/spaces.ts": lambda: HOSTILE_LIMIT + "const isNew = tx.version === 2\n" + "    // kept for reference\n" * 9000 + "export const CHUNK = 8192",
+    "src/gap.ts": lambda: HOSTILE_LIMIT + ("version == 2" + " " * 300) * 1000 + "x = 8192",
+    "src/tables.ts": lambda: HOSTILE_LIMIT + "version = { 2: " * 30000 + "8192 * 2",
+    "src/open.rs": lambda: HOSTILE_RUST + "#[arg(default_value = " * 20000,
+    "src/settings.ts": lambda: "const maxTxSize = env ?? 4096;\n" * 15000,
+    "src/names.ts": lambda: HOSTILE_LIMIT + "\n".join(f"const a{i}TxSize = 4096;" for i in range(15000)),
+}
+
+
+def hostile_test(path, name):
+    def test(self):
+        # CPU time, so a busy machine doesn't count. The scan runs in this process.
+        source = HOSTILE[path]()
+        started = time.process_time()
+        self.score_fixture({path: source})
+        self.assertLess(time.process_time() - started, 6)
+
+    test.__name__ = name
+    return test
+
+
+# One test per input, so that they can run in different processes.
+for path in HOSTILE:
+    name = "test_hostile_source_does_not_stall_the_scan_" + re.sub(r"\W", "_", path)
+    assert not hasattr(ScannerRegressionTest, name), f"duplicate hostile test name: {name}"
+    setattr(ScannerRegressionTest, name, hostile_test(path, name))

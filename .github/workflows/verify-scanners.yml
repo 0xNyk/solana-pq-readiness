@@ -29,7 +29,7 @@ jobs:
       - name: Replay both indexes with Lean
         run: python3 verification/check.py
       - name: Test scanner rules and refresh failures
-        run: python3 -m unittest discover -s tests
+        run: python3 scripts/run_tests.py
 
   site:
     runs-on: ubuntu-24.04
