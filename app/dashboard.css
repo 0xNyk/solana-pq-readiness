@@ -86,6 +86,9 @@ label:focus-within {
 .audit-date a {
   text-underline-offset: 4px;
 }
+.hero-actions {
+  gap: 10px 14px;
+}
 .hero-actions a,
 #methodology-btn {
   display: inline-flex;
@@ -2832,6 +2835,113 @@ select,
   margin: 0;
   color: var(--muted);
 }
+.pq-scoring strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pq-scoring dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pq-scoring code {
+  font: 12.5px var(--mono-font);
+  color: var(--soft);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.pq-layer-pts {
+  display: block;
+  margin-top: 4px;
+  font: 12px var(--mono-font);
+  font-weight: 400;
+  color: var(--soft);
+}
+.pq-score-breakdown {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.pq-score-bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--raised);
+}
+.pq-seg {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+.pq-seg-source {
+  background: var(--blue);
+}
+.pq-seg-v2 {
+  background: var(--mint);
+}
+.pq-seg-kib12 {
+  background: var(--gold);
+}
+.pq-seg-pq {
+  background: var(--indigo);
+}
+.pq-score-legend {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.pq-score-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.pq-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.pq-seg-pts {
+  font: 600 13px var(--mono-font);
+  color: var(--ink);
+  flex: none;
+}
+.pq-seg-name {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.pq-check-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+}
+.pq-check-list li {
+  line-height: 1.5;
+}
+.pq-scoring-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.pq-scoring-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
 #constellation {
   scroll-margin-top: 24px;
 }
@@ -2861,6 +2971,12 @@ select,
   .con-scoring dl > div {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+  .pq-score-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pq-score-breakdown {
+    padding: 12px;
   }
   .con-bar {
     grid-template-columns: 88px 1fr 68px;

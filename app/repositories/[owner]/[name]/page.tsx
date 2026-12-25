@@ -22,11 +22,20 @@ export function generateStaticParams() {
   return reportParams();
 }
 
+const constellationByRepo = new Map<
+  string,
+  (typeof constellation.repos)[number]
+>();
+for (const r of constellation.repos) {
+  const key = r.repo.toLowerCase();
+  if (!constellationByRepo.has(key)) constellationByRepo.set(key, r);
+}
+
 type Props = PageProps<"/repositories/[owner]/[name]">;
 async function report({ params }: Props) {
   const repo = findReport(await params);
   const path = reportPath(repo.repo);
-  const client = constellation.repos.find((r) => r.repo === repo.repo);
+  const client = constellationByRepo.get(repo.repo.toLowerCase());
   const title =
     repo.name +
     (client
@@ -103,7 +112,8 @@ export default async function Report(props: Props) {
           64-byte sizes.{" "}
           {repo.no_reader
             ? "This project has no transaction reader to test for the remaining 50 runtime and PQ points, so it is left out of the average."
-            : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
+            : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}{" "}
+          <a href="/#scoring">See how the 100-point score is formed</a>.
         </p>
         <div id="pq-evidence">
           <Evidence repo={repo} />

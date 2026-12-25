@@ -4,7 +4,7 @@ import { movedSections, reportPages } from "../lib/sections";
 const indexes = [
   {
     path: "/",
-    sections: ["#repositories", "/transactions/#simulator"],
+    sections: ["#repositories", "#scoring", "/transactions/#simulator"],
   },
   {
     path: "/constellation/",

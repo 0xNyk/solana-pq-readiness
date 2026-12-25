@@ -878,3 +878,73 @@ test("re-clicking simulator copy cancels the previous reset timer", async ({
   await page.clock.runFor(1_000);
   await expect(button).toHaveText("Copy");
 });
+
+test("explains the 50/20/10/20 PQ scoring rubric and links to #scoring across surfaces", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const scoring = page.locator("#scoring");
+  await expect(
+    scoring.getByRole("heading", { name: "How PQ scoring works" }),
+  ).toBeVisible();
+  await expect(scoring).toContainText("100/100");
+  await expect(scoring.locator(".pq-score-legend li")).toHaveText([
+    "50 Source",
+    "20 V2 8 KiB",
+    "10 12 KiB",
+    "20 PQ Signing",
+  ]);
+  await expect(scoring).toContainText("45/50");
+  await expect(scoring).toContainText("30/100");
+  await expect(
+    scoring.getByRole("link", { name: "Lean formal proofs" }),
+  ).toHaveAttribute("href", /\/blob\/main\/verification\/Scores\.lean$/);
+
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole("link", { name: "How scoring works" }).click();
+  await expect(page).toHaveURL(/\/#scoring$/);
+  await expect(scoring).toBeInViewport();
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Sections" }).click();
+  await page
+    .locator("#sections")
+    .getByRole("link", { name: "Scoring rules" })
+    .click();
+  await expect(page).toHaveURL(/\/#scoring$/);
+  await expect(scoring).toBeInViewport();
+
+  await page.goto("/");
+  await page.locator("#methodology-btn").click();
+  await page
+    .locator("#info")
+    .getByRole("link", { name: "See the full 50/20/10/20 breakdown" })
+    .click();
+  await expect(page.locator("#info")).not.toBeVisible();
+  await expect(page).toHaveURL(/\/#scoring$/);
+  await expect(scoring).toBeInViewport();
+
+  const firstRepo = `/repositories/${snapshot.repos[0].repo.toLowerCase()}/`;
+  await page.goto(firstRepo);
+  await page
+    .getByRole("link", { name: "See how the 100-point score is formed" })
+    .click();
+  await expect(page).toHaveURL(/\/#scoring$/);
+  await expect(page.locator("#scoring")).toBeInViewport();
+
+  await page.goto(firstRepo);
+  await page.getByRole("button", { name: "Sections" }).click();
+  await page
+    .locator("#sections")
+    .getByRole("link", { name: "PQ scoring rules" })
+    .click();
+  await expect(page).toHaveURL(/\/#scoring$/);
+  await expect(page.locator("#scoring")).toBeInViewport();
+});
