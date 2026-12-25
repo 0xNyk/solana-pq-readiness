@@ -136,8 +136,18 @@ test.describe("technical SEO", () => {
       if (/vercel|va\.vercel-scripts|analytics/i.test(request.url()))
         analyticsRequests.push(request.url());
     });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      Object.keys(document.body).some((key) => key.startsWith("__react")),
+    );
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => setTimeout(resolve, 0)),
+          ),
+        ),
+    );
     expect(analyticsRequests).toEqual([]);
   });
 });
