@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncLocation } from "./useSyncLocation";
+import { useCallback, useState } from "react";
 import Flow from "./Flow";
 import type { Registry } from "../../lib/infrastructure";
 import { reportPath, guideLink } from "../../lib/site";
@@ -23,22 +24,20 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
   );
   const selected = filtered.find((n) => n.repo === project) ?? filtered[0];
   const repo = selected?.repo;
-  useEffect(() => {
-    const read = () => {
-      const p =
-        new URLSearchParams(location.search).get("project") ??
-        "solana-foundation/anchor";
-      if (p && nodes.some((n) => n.repo === p)) {
+  const ready = useSyncLocation(
+    useCallback(
+      (params: URLSearchParams) => {
+        const p = params.get("project");
         setLayer("");
         setQuery("");
-        setProject(p);
+        setProject(
+          p && nodes.some((n) => n.repo === p) ? p : "solana-foundation/anchor",
+        );
         setDirection("both");
-      }
-    };
-    read();
-    window.addEventListener("popstate", read);
-    return () => window.removeEventListener("popstate", read);
-  }, [nodes]);
+      },
+      [nodes],
+    ),
+  );
   function choose(next: string) {
     setProject(next);
     setDirection("both");
@@ -101,6 +100,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
         <label>
           Infrastructure layer
           <select
+            disabled={!ready}
             value={layer}
             onChange={(e) => {
               setLayer(e.target.value);
@@ -119,6 +119,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
         <label>
           Find a project
           <input
+            disabled={!ready}
             type="search"
             value={query}
             onChange={(e) => {
@@ -131,6 +132,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
       </div>
       {selected && (
         <Flow
+          disabled={!ready}
           key={repo}
           links={connections}
           selected={selected}
@@ -142,6 +144,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
           <VisibleList value={repo} key={layer + query}>
             {filtered.map((n) => (
               <button
+                disabled={!ready}
                 key={n.repo}
                 aria-pressed={n.repo === repo}
                 onClick={() => {
@@ -157,7 +160,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
               </button>
             ))}
           </VisibleList>
-          <div className={ui.panel}>
+          <div inert={!ready} className={ui.panel}>
             <small>
               {selected.layer} · {selected.language}
             </small>
@@ -198,6 +201,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
                 ["in", "Used by"],
               ].map(([value, label]) => (
                 <button
+                  disabled={!ready}
                   key={value}
                   aria-pressed={direction === value}
                   onClick={() => setDirection(value)}
@@ -209,7 +213,9 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
             <div key={repo + direction} className={ui.links}>
               {neighbors.map((other) => (
                 <div key={other} className={ui.row}>
-                  <button onClick={() => choose(other)}>{other} ↗</button>
+                  <button disabled={!ready} onClick={() => choose(other)}>
+                    {other} ↗
+                  </button>
                   {links
                     .filter((l) => l.repo === other || l.upstream === other)
                     .map((l) => (
@@ -242,6 +248,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
         </div>
       ) : (
         <button
+          disabled={!ready}
           onClick={() => {
             setLayer("");
             setQuery("");
