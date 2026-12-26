@@ -492,6 +492,46 @@
       "detail": "Release published. Check the release notes for the intended cluster.",
       "downstream": [],
       "commit": "f482933e8463255666cda1080a7d637ab1b55767"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-fb2a6b7cf62672921556",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare signer scenarios in the transaction inspector",
+      "at": "2026-12-26T04:56:42Z",
+      "category": "project",
+      "detail": "Open a benchmark row to see which ML-DSA-44 signer combinations fit within 8 KiB or 12 KiB.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-71a3880c6aff38b3c5a5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Offline TxV2 replay without a Helius key",
+      "at": "2026-12-26T04:47:22Z",
+      "category": "project",
+      "detail": "Run 20 saved transactions through five signer scenarios and compare the results with the Python reference.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-f7feddcaf2c4e27fdec2",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Helius LaserStream benchmark for TxV2",
+      "at": "2026-12-26T04:33:45Z",
+      "category": "project",
+      "detail": "Use saved examples or sample mainnet blocks to estimate how ML-DSA-44 signers affect transaction size at 8 KiB and 12 KiB.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-45b90d97fed1ded1fb09",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Vardek sample report for Squads v4",
+      "at": "2026-12-26T04:29:23Z",
+      "category": "project",
+      "detail": "See how a readiness review documents transaction sizes, signer assumptions and proposed fixes.",
+      "downstream": [],
+      "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
     }
   ]
 }

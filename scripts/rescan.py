@@ -194,16 +194,33 @@ def release(row):
 
 def client_release(rule):
     """A stable validator release newer than the one whose ranking code we read, if any."""
+    if "revision" in rule and (type(rule["revision"]) is not int or rule["revision"] < 0):
+        raise ValueError("Validator revision must be a non-negative integer")
     run = subprocess.run(
         ["gh", "api", f"repos/{rule['repo']}/releases?per_page=100", "--jq", ".[] | select(.draft or .prerelease | not) | .tag_name"],
         check=True, capture_output=True, text=True, timeout=60,
     )
-    found = re.findall(rf"^(?:release/)?v?(\d+)\.(\d+)\.(\d+){re.escape(rule['tag_suffix'])}(?:\.\d+)?$", run.stdout, re.M)
-    if not found:
+    # A vendor may ship multiple scheduler builds against one base release.
+    # An unnumbered tag precedes revision zero. Compare numbers, not tag text.
+    pattern = re.compile(rf"(?:release/)?v?(\d+)\.(\d+)\.(\d+){re.escape(rule['tag_suffix'])}(?:\.(\d+))?")
+    releases = []
+    for tag in run.stdout.splitlines():
+        if match := pattern.fullmatch(tag):
+            major, minor, patch, revision = match.groups()
+            releases.append(((int(major), int(minor), int(patch), int(revision or -1)), tag))
+    if not releases:
         raise RuntimeError("No stable releases found")
-    latest = ".".join(map(str, max(tuple(map(int, f)) for f in found)))
-    if newer(latest, rule["release"]):
-        return f"{rule['name']} {latest} is out. We read the ranking code of {rule['release']}. Update data/size-rules.json."
+    latest, tag = max(releases)
+    reviewed = (*map(int, rule["release"].split(".")), rule.get("revision", -1))
+    if latest > reviewed:
+        version = ".".join(map(str, latest[:3]))
+        previous = rule["release"] + rule["tag_suffix"]
+        if "revision" in rule:
+            previous += f".{rule['revision']}"
+        return (
+            f"{rule['name']} {version} is out ({tag}). We read the ranking code of {previous}. "
+            "Update data/size-rules.json."
+        )
     return None
 
 
