@@ -38,6 +38,14 @@ for (const path of routes) {
         await expect(summary).toBeVisible();
         await expect(title).toBeVisible();
 
+        const actions = page.locator(".task-links a");
+        await expect(actions).toHaveCount(3);
+        for (const target of await actions.evaluateAll((links) =>
+          links.map((a) => a.getAttribute("href")),
+        )) {
+          if (target?.startsWith("#"))
+            await expect(page.locator(target)).toHaveCount(1);
+        }
         const href = await summary.getAttribute("href");
         expect(href).toMatch(/^#[a-z0-9-]+$/);
         await expect(page.locator(href!)).toBeAttached();

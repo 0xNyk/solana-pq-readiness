@@ -1,0 +1,128 @@
+.start {
+  margin: 22px 0 0;
+  max-width: 590px;
+  scroll-margin-top: 100px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  min-height: 52px;
+  background: var(--chart-panel);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.field:focus-within {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 12%, transparent);
+}
+.field input,
+.field button {
+  font: 15px var(--ui-font);
+  color: var(--ink);
+  border: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  height: 46px;
+}
+.field input {
+  min-width: 0;
+  flex: 1;
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+.field button {
+  cursor: pointer;
+  width: 44px;
+  font-size: 21px;
+  margin-right: -10px;
+}
+.field button:focus-visible {
+  outline: 2px solid var(--mint);
+}
+.status {
+  font: 12px/1.5 var(--mono-font);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.status:not(:empty) {
+  margin-top: 8px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.actions a {
+  flex: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 530 14px var(--ui-font);
+  text-decoration: none;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.actions a:first-child {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: transparent;
+  flex-grow: 2;
+  flex-direction: row-reverse;
+}
+.actions a:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.actions a:first-child:hover {
+  background: var(--mint);
+  color: var(--canvas);
+}
+.actions a[aria-disabled] {
+  opacity: 0.52;
+  pointer-events: none;
+}
+@media (max-width: 530px), (min-width: 971px) and (max-width: 1120px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions a:first-child {
+    grid-column: 1/-1;
+  }
+  .actions a {
+    font-size: 13px;
+  }
+  .field input {
+    font-size: 16px;
+  }
+  .field input::placeholder {
+    font-size: 13px;
+  }
+}
+@media (max-width: 374px) {
+  .field svg {
+    display: none;
+  }
+  .actions a {
+    gap: 4px;
+    padding-inline: 3px;
+  }
+}
+.local {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 13px var(--ui-font);
+  color: var(--mint);
+  overflow-wrap: anywhere;
+}

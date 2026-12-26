@@ -7,6 +7,56 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import "./dashboard.css";
 
+const tasks: Record<ReportPath, [string, string, string, string]> = {
+  "/roadmap/": [
+    "Plan an upgrade",
+    "#what-to-do",
+    "Track activation",
+    "/interop/#validators",
+  ],
+  "/transactions/": [
+    "Inspect a transaction",
+    "#inspector",
+    "Compare releases",
+    "/interop/#release-matrix",
+  ],
+  "/ecosystem/": [
+    "Find blockers",
+    "#upstream-blockers",
+    "Trace dependencies",
+    "/interop/#resolved-dependencies",
+  ],
+  "/research/": [
+    "Explore benchmarks",
+    "#benchmark-index",
+    "View saved tests",
+    "/interop/#downstream",
+  ],
+  "/pulse/": [
+    "Review retests",
+    "#pulse-retests",
+    "Subscribe",
+    "#pulse-sources",
+  ],
+  "/sync/": [
+    "Explore the graph",
+    "#infrastructure",
+    "Trace a release",
+    "/interop/#resolved-dependencies",
+  ],
+  "/interop/": [
+    "Replay a payment",
+    "#payment-readers",
+    "Check downstream",
+    "#downstream",
+  ],
+  "/developers/": [
+    "Check locally",
+    "#local-check",
+    "Set up agent",
+    "#agent-setup",
+  ],
+};
 export default function ReportPage({
   path,
   summary,
@@ -21,6 +71,7 @@ export default function ReportPage({
   children: React.ReactNode;
 }) {
   const { title, description, sections } = reportPages[path];
+  const [action, destination, secondary, href] = tasks[path];
   const total = summary.groups.reduce((sum, [, count]) => sum + count, 0);
   return (
     <>
@@ -32,6 +83,27 @@ export default function ReportPage({
           <div>
             <h1>{title}</h1>
             <p>{description}</p>
+            <div className="task-links">
+              <a href={destination}>
+                {action}
+                <Icon path="M12 4v16m-6-6 6 6 6-6" />
+              </a>
+              <a href={href}>
+                {secondary}
+                <Icon
+                  path={
+                    href.startsWith("#")
+                      ? "M12 4v16m-6-6 6 6 6-6"
+                      : "M4 12h16m-6-6 6 6-6 6"
+                  }
+                />
+              </a>
+              {path === "/developers/" ? (
+                <a href="#ci-check">Generate CI</a>
+              ) : (
+                <a href="/#start">Check my repo</a>
+              )}
+            </div>
           </div>
           <a className="report-summary" href={"#" + summary.section}>
             <span className="summary-title">

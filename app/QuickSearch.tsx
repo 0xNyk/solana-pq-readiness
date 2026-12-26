@@ -25,6 +25,16 @@ const pages: Result[] = [
     "Trace SDK releases to downstream projects",
     "/sync/?view=3d#dependency-graph",
   ],
+  [
+    "Agent setup",
+    "AGENTS.md and first prompt for your repository",
+    "/#add-to-your-repo",
+  ],
+  [
+    "Generate CI",
+    "GitHub Actions for indexed and unlisted repositories",
+    "/developers/#ci-check",
+  ],
   ["SolPQ Pulse", "Updates, news, network status and subscriptions", "/pulse/"],
   [
     "SolPQ Interop",

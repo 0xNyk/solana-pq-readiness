@@ -1,3 +1,4 @@
+import { ProjectProvider } from "./Start";
 import Summary from "./pulse/Summary";
 import PageViews from "./Analytics";
 import JsonLd from "./JsonLd";
@@ -61,12 +62,14 @@ export default function Home() {
     <>
       <MovedSections />
       <SiteHeader page="pq" />
-      <Dashboard rows={rows} intro={<Intro />}>
-        <ScoringExplainer />
-        <AgentSetup rows={rows} />
-        <RatumFeed />
-        <SprintInvite />
-      </Dashboard>
+      <ProjectProvider repos={rows.map((r) => r.repo)}>
+        <Dashboard rows={rows} intro={<Intro />}>
+          <ScoringExplainer />
+          <AgentSetup rows={rows} />
+          <RatumFeed />
+          <SprintInvite />
+        </Dashboard>
+      </ProjectProvider>
       <SiteFooter kind="pq" page="/" />
     </>
   );

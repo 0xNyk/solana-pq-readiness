@@ -4448,3 +4448,42 @@ section#kpi-strip {
     font-size: 11px;
   }
 }
+
+/* Task shortcuts share the same reading order as the report navigation. */
+.task-links {
+  display:flex;
+  align-items:center;
+  gap:4px 18px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.task-links a {
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ min-height:44px;
+ font-size:14px;
+ font-weight:520;
+ text-decoration:none;
+ color:var(--soft);
+}
+.task-links a:first-child {
+ background:var(--ink);
+ color:var(--canvas);
+ border-radius:var(--action-radius);
+ padding:0 15px;
+}
+.task-links a:hover {color:var(--mint)}
+.task-links a:first-child:hover {background:var(--mint);color:var(--canvas)}
+.report-intro .summary-title {
+ background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--mint) 5%,transparent)),repeating-linear-gradient(115deg,transparent 0 8px,#ffffff05 8px 9px);
+ border-radius:var(--panel-radius) var(--panel-radius) 0 0;
+}
+.report-intro .summary-title span {font-size:18px;letter-spacing:-.04em}
+.report-intro .summary-row b {font-variant-numeric:tabular-nums}
+.report-jumps a[href*="#agent-setup"] {color:var(--mint)}
+@media(max-width:550px){
+.task-links {margin-top:14px;gap:2px 16px}
+.task-links a {font-size:13px}
+.task-links a:first-child{width:100%;justify-content:space-between}
+}
