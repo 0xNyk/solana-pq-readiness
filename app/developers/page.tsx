@@ -144,6 +144,13 @@ export default function Page() {
             <ProjectTools>
               <Workflow template={workflow} />
             </ProjectTools>
+            <h3>Read the result on GitHub</h3>
+            <p>
+              Open the workflow run’s <strong>Summary</strong> tab. Each index
+              lists the checks that lost points first, even if the total rose.
+              Match the check key to the JSON log or SARIF file for file and
+              line evidence. The score covers source checks only.
+            </p>
             <p>
               For SDK upgrades,{" "}
               <a href="/interop/#release-matrix">

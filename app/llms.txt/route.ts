@@ -38,7 +38,7 @@ Use the upstream owner/repository name, even in a fork. The command scans local 
 uvx --from git+${source}@${scannerCommit} solpq check . --repo owner/repo --base HEAD --json
 \`\`\`
 
-For pull requests, use the actual base commit and add \`--fail-on-regression\`. Read the cited file and line before changing code. A missing match or a higher score does not prove runtime support. The developer guide contains CI, runtime and interoperability workflows: ${officialOrigin}/developers/
+For pull requests, use the actual base commit and add \`--fail-on-regression\`. In GitHub Actions, add \`--github-summary\` to append per-check score changes to the job summary. Read the cited file and line before changing code. A missing match or a higher score does not prove runtime support. The developer guide contains CI, runtime and interoperability workflows: ${officialOrigin}/developers/
 
 ## Evidence boundaries
 

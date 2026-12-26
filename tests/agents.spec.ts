@@ -46,6 +46,16 @@ test("the agent block and the CI workflow pin the same scanner", async () => {
   expect(await readFile("public/solpq.yml", "utf8")).toContain(
     "ref: " + scannerCommit,
   );
+  expect(await readFile("public/solpq.yml", "utf8")).toContain(
+    "--json --github-summary",
+  );
+  for (const file of ["solpq.py", "action.yml"]) {
+    expect(
+      execFileSync("git", ["show", scannerCommit + ":" + file], {
+        encoding: "utf8",
+      }),
+    ).toContain("--github-summary");
+  }
   expect(agentBlock("a/b", false).split("\n").length).toBeLessThan(35);
 });
 
