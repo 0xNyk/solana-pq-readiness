@@ -4,10 +4,12 @@ import {
   type CSSProperties,
   type PointerEvent,
   useState,
+  useEffect,
   useMemo,
 } from "react";
 import { checksFor, tierOf, tiers, type Summary } from "../lib/audit";
 import { reportPath } from "../lib/site";
+import { useOptionalProject } from "./Start";
 import Icon from "./Icon";
 import styles from "./ReadinessMap.module.css";
 
@@ -46,6 +48,11 @@ function tilePosition(index: number) {
 export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
   const [repo, setRepo] = useState(all[0]?.repo ?? "");
+  const project = useOptionalProject();
+  const known = project?.known;
+  useEffect(() => {
+    if (known) setRepo(known);
+  }, [known]);
   const [highlight, setHighlight] = useState<string>();
   const kind = all[0]?.kind ?? "pq";
   const isCon = kind === "constellation";
@@ -115,7 +122,7 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
       <div className={styles.heading}>
         <div>
           <strong>Repository map</strong>
-          <span>One dot per repository</span>
+          <span>{rows.length} projects · Select a tile</span>
         </div>
         <label className={styles.mode}>
           <span>Color by</span>
@@ -164,6 +171,13 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
               selectAt(event);
           }}
           onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              location.assign(
+                reportPath(selected.repo) + (isCon ? "#constellation" : ""),
+              );
+              return;
+            }
             switch (event.key) {
               case "Home":
                 setRepo(rows[0].repo);
@@ -191,16 +205,14 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
               style={tilePosition(i)}
               data-repo={row.repo}
               data-state={states[i]}
+              data-side={i % 25 < 8 ? "left" : i % 25 > 16 ? "right" : "center"}
               data-selected={i === index || undefined}
               data-dim={(highlight && highlight !== states[i]) || undefined}
-              title={
+              data-tip={
                 row.name +
                 " · " +
                 labels[states[i]] +
-                " · " +
-                row.score +
-                "/" +
-                (row.max_score ?? 100)
+                (overall ? ` · ${row.score}/${row.max_score ?? 100}` : "")
               }
             />
           ))}
@@ -210,6 +222,11 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
             <div
               key={state}
               data-state={state}
+              style={
+                {
+                  "--share": (items.length / rows.length) * 100 + "%",
+                } as CSSProperties
+              }
               data-active={states[index] === state || undefined}
             >
               <dt>
@@ -249,10 +266,30 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
             data-state={states[index]}
             title={"View report for " + selected.name}
           >
-            <b>{selected.name}</b> <span>{value}</span>
-            <Icon path="M6 18 18 6M6 6h12v12" size={15} />
+            <b>{selected.name}</b>{" "}
+            <span>
+              {value} <Icon path="M6 18 18 6M6 6h12v12" size={15} />
+            </span>
           </a>
         </div>
+        {project && (
+          <button
+            className={styles.choose}
+            type="button"
+            aria-label={"Use " + selected.repo + " for checks"}
+            title="Use this project for checks and CI"
+            onClick={() => {
+              project.setValue(selected.repo);
+              const input =
+                document.querySelector<HTMLInputElement>("#start input");
+              input?.focus({ preventScroll: true });
+              input?.scrollIntoView({ block: "center" });
+            }}
+          >
+            <Icon path="M5 5h14v14H5zM8 12h8m-4-4v8" size={17} />
+            <span>Use project</span>
+          </button>
+        )}
         <button
           type="button"
           aria-label="Previous repository"

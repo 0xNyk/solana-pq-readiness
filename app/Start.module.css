@@ -44,6 +44,109 @@
 .field button:focus-visible {
   outline: 2px solid var(--mint);
 }
+.lookup {
+  position: relative;
+}
+.suggestions {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: min(350px, 44dvh);
+  overscroll-behavior: contain;
+  z-index: 6;
+  margin-top: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--control);
+  border-radius: var(--panel-radius);
+  background: var(--panel);
+  box-shadow: 0 var(--space-6) var(--space-16) #0008;
+}
+.suggestionHint {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: var(--text-caption) var(--mono-font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.suggestion {
+  display: grid;
+  height: auto;
+  grid-template-columns: var(--space-8) minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: var(--target);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.suggestion:last-child {
+  border-bottom: 0;
+}
+.suggestion:hover,
+.suggestion[aria-selected="true"] {
+  background: var(--raised);
+}
+.suggestion:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+.grade {
+  display: grid;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--muted);
+  font: 600 var(--text-caption) var(--mono-font);
+}
+.grade[data-grade="MODERATE"] {
+  color: var(--gold);
+}
+.grade[data-grade="SOURCE_STRONG"] {
+  color: var(--blue);
+}
+.grade[data-grade="SOURCE_PARTIAL"] {
+  color: var(--indigo);
+}
+.grade[data-grade="BROAD"],
+.grade[data-grade="SOURCE_PQ"] {
+  color: var(--mint);
+}
+.grade[data-grade="LIMITED"] {
+  color: var(--orange);
+}
+.grade[data-grade="MINIMAL"] {
+  color: var(--red);
+}
+.suggestionText {
+  min-width: 0;
+}
+.suggestionText strong,
+.suggestionText small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.suggestionText strong {
+  font: 560 var(--text-label) var(--ui-font);
+}
+.suggestionText small {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font: var(--text-caption) var(--mono-font);
+}
+.score {
+  color: var(--soft);
+  font: var(--text-data) var(--mono-font);
+  font-variant-numeric: tabular-nums;
+}
 .status {
   font: var(--text-caption)/1.5 var(--mono-font);
   color: var(--soft);
@@ -145,5 +248,14 @@
 @container launcher (width < 17rem) {
   .actions {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container launcher (width < 24rem) {
+  .suggestion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: var(--space-3);
+  }
+  .grade {
+    display: none;
   }
 }

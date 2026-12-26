@@ -116,7 +116,7 @@ export default function ReportPage({
             {summary.groups.map(([label, count]) => (
               <span key={label} className="summary-row">
                 {label}
-                <span aria-hidden="true">
+                <span className="summary-bar" aria-hidden="true">
                   <i
                     style={{
                       width: total ? (100 * count) / total + "%" : "0%",
@@ -124,6 +124,14 @@ export default function ReportPage({
                   />
                 </span>
                 <b>{count.toLocaleString("en-US")}</b>
+                <span className="summary-share">
+                  {total
+                    ? (count / total).toLocaleString("en-US", {
+                        style: "percent",
+                        maximumFractionDigits: 1,
+                      })
+                    : "—"}
+                </span>
               </span>
             ))}
           </a>

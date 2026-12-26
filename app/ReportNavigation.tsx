@@ -27,7 +27,16 @@ export default function ReportNavigation({
     let last: string | undefined;
     const update = () => {
       frame = 0;
-      const top = bar.getBoundingClientRect().bottom + 24;
+      const rect = bar.getBoundingClientRect();
+      const first = items[0]?.getBoundingClientRect().top ?? rect.bottom;
+      const start = rect.bottom - first;
+      const distance =
+        start + bar.parentElement!.getBoundingClientRect().bottom - innerHeight;
+      bar.style.setProperty(
+        "--read-progress",
+        String(Math.max(0, Math.min(1, start / Math.max(1, distance)))),
+      );
+      const top = rect.bottom + 24;
       const bottom =
         window.scrollY + innerHeight >=
         document.documentElement.scrollHeight - 2;
