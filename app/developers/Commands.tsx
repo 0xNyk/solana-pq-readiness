@@ -23,6 +23,7 @@ type Projects = {
 const Selection = createContext<
   | (Projects & {
       repo: string;
+      ready: boolean;
       listed: boolean;
       baseRef: string;
       defaultRef: string;
@@ -47,6 +48,7 @@ export function ProjectSelection({
   repos,
   clients,
 }: Projects & { children: ReactNode }) {
+  const [ready, setReady] = useState(false);
   const [con, setCon] = useState(false);
   const [input, setInput] = useState("anza-xyz/agave");
   const [custom, setCustom] = useState(false);
@@ -100,6 +102,7 @@ export function ProjectSelection({
       }
     }
     restoreSelection();
+    setReady(true);
     window.addEventListener("popstate", restoreSelection);
     return () => window.removeEventListener("popstate", restoreSelection);
   }, [repos, clients]);
@@ -138,6 +141,7 @@ export function ProjectSelection({
         clients,
         repo,
         input,
+        ready,
         listed: !!known,
         defaultRef,
         baseRef: override?.project === repo ? override.ref : defaultRef,
@@ -149,6 +153,17 @@ export function ProjectSelection({
     >
       {children}
     </Selection.Provider>
+  );
+}
+
+// Keep the static guide readable without JavaScript. With scripting enabled,
+// reserve its layout until the URL selection replaces the example project.
+export function ProjectTools({ children }: { children: ReactNode }) {
+  const { ready } = useSelection();
+  return (
+    <div className={styles.tools} data-pending={!ready || undefined}>
+      {children}
+    </div>
   );
 }
 

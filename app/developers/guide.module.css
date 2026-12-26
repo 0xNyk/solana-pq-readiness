@@ -429,3 +429,11 @@
     margin-left: auto;
   }
 }
+.tools {
+  display: contents;
+}
+@media (scripting: enabled) {
+  .tools[data-pending] > * {
+    visibility: hidden;
+  }
+}
