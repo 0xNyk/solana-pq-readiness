@@ -306,7 +306,7 @@ export default function Dashboard({
       ? visible.findIndex((r) => Boolean(r.source_only))
       : -1;
   const showTrackDivider = firstTrack2Index > 0;
-  useRestoreResult(urlReady, list, setFull);
+  useRestoreResult(urlReady, list, full, setFull);
   const short = !full && visible.length > shortList;
   const hasFilters = Boolean(
     search.trim() ||

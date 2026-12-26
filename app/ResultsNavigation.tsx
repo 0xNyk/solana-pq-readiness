@@ -68,6 +68,7 @@ function resultFrom(url: URL) {
 export function useRestoreResult(
   ready: boolean,
   list: RefObject<HTMLDivElement | null>,
+  full: boolean,
   setFull: (value: boolean) => void,
 ) {
   useEffect(() => {
@@ -82,9 +83,14 @@ export function useRestoreResult(
       ).find((a) => a.pathname === reportPath(repo));
       const expanded =
         new URLSearchParams(url.hash.slice(1)).get("full") === "1";
+      // React may defer rendering the expanded list past the next frame.
+      // Keep the marker until this effect runs again after that commit.
+      if (!full && link && (expanded || link.closest("[data-extra]"))) {
+        setFull(true);
+        return;
+      }
       url.hash = "repositories";
       history.replaceState(history.state, "", url);
-      if (link && (expanded || link.closest("[data-extra]"))) setFull(true);
       const target = link ?? document.getElementById("repositories");
       frame = requestAnimationFrame(() => {
         target?.focus({ preventScroll: true });
@@ -100,7 +106,7 @@ export function useRestoreResult(
       cancelAnimationFrame(frame);
       window.removeEventListener("pageshow", restore);
     };
-  }, [ready, list, setFull]);
+  }, [ready, list, full, setFull]);
 }
 
 function previousResults(repo: string) {
