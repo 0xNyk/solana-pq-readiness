@@ -4,6 +4,7 @@ import { pageMetadata, source } from "../../lib/site";
 import { reportPages } from "../../lib/sections";
 import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
+import Icon from "../Icon";
 import TopUnblockers from "./TopUnblockers";
 
 import { rescoreUrl } from "../../lib/path";
@@ -23,51 +24,81 @@ export default function Page() {
   return (
     <ReportPage path={path}>
       <div className={styles.guide}>
-        <section id="raise-your-score">
-          <h2>Raise your score</h2>
-          <p>
-            Start with your <a href="/#repositories">repository report</a>.
-            Track 1 covers transaction handling. Track 2 programs and tools earn
-            all their points from source checks and can skip the V2 reader
-            tests.
-          </p>
-          <p>
-            <a href="#top-unblockers">Find a high-impact fix</a> ·{" "}
-            <a href="#ci-check">Generate a GitHub Actions workflow</a>
-          </p>
-          <h3>1. Test V2 if your project reads transactions</h3>
-          <p>
-            Passing the V2 8 KiB test is worth 20 points, and passing 12 KiB
-            wire probes without an 8 KiB cap adds 10 more. If your reader or its
-            library reads no V2, the score also cannot go above 30, so other
-            fixes may not show yet. Run the four V2 transactions in{" "}
-            <a href={source + "/blob/main/compat/wires.json"}>wires.json</a>{" "}
-            through your own code. If your code also writes transactions, each
-            one must come back byte for byte.
-          </p>
-          <h3>2. Fix the source checks</h3>
-          <p>
-            Each of the five checks is worth 10 points on Track 1 or 20 on Track
-            2. Open your report, copy the steps for your coding agent and let it
-            confirm each finding before it changes anything. A partial result
-            earns half credit. Full credit on signatures requires post-quantum
-            primitives without hardcoded 64-byte signature sizes. If a size
-            limit is correct but still flagged, send us the lines and a person
-            reviews them.
-          </p>
-          <h3>3. Check before you merge</h3>
-          <p>
-            <a href="#local-check">Run the scanner on your branch</a>, then{" "}
-            <a href="#ci-check">add the CI check</a> so a later change cannot
-            undo your work.
-          </p>
-          <h3>4. Get the new score</h3>
-          <p>
-            We rescan the published branch every day, and a person reviews each
-            changed result before it goes live. A V2 test needs a stable
-            release. <a href={rescoreUrl()}>Ask for a new score</a> when yours
-            is out.
-          </p>
+        <section id="raise-your-score" className={styles.start}>
+          <div className={styles.steps}>
+            <h2>Raise your score</h2>
+            <p>
+              Start with your <a href="/#repositories">repository report</a>.
+              Track 1 covers transaction handling. Track 2 programs and tools
+              earn all their points from source checks and can skip the V2
+              reader tests.
+            </p>
+            <h3>1. Test V2 if your project reads transactions</h3>
+            <p>
+              Passing the V2 8 KiB test is worth 20 points, and passing 12 KiB
+              wire probes without an 8 KiB cap adds 10 more. If your reader or
+              its library reads no V2, the score also cannot go above 30, so
+              other fixes may not show yet. Run the four V2 transactions in{" "}
+              <a href={source + "/blob/main/compat/wires.json"}>wires.json</a>{" "}
+              through your own code. If your code also writes transactions, each
+              one must come back byte for byte.
+            </p>
+            <h3>2. Fix the source checks</h3>
+            <p>
+              Each of the five checks is worth 10 points on Track 1 or 20 on
+              Track 2. Open your report, copy the steps for your coding agent
+              and let it confirm each finding before it changes anything. A
+              partial result earns half credit. Full credit on signatures
+              requires post-quantum primitives without hardcoded 64-byte
+              signature sizes. If a size limit is correct but still flagged,
+              send us the lines and a person reviews them.
+            </p>
+            <h3>3. Check before you merge</h3>
+            <p>
+              <a href="#local-check">Run the scanner on your branch</a>, then{" "}
+              <a href="#ci-check">add the CI check</a> so a later change cannot
+              undo your work.
+            </p>
+            <h3>4. Get the new score</h3>
+            <p>
+              We rescan the published branch every day, and a person reviews
+              each changed result before it goes live. A V2 test needs a stable
+              release. <a href={rescoreUrl()}>Ask for a new score</a> when yours
+              is out.
+            </p>
+          </div>
+          <aside className={styles.launch} aria-label="Developer shortcuts">
+            <h3>Developer tools</h3>
+            {[
+              [
+                "#ci-check",
+                "Generate a GitHub Actions workflow",
+                "M5 5h14v14H5z M9 9l4 3-4 3",
+              ],
+              ["#local-check", "Check a local branch", "M5 6l6 6-6 6 M13 18h6"],
+              [
+                "#agent-setup",
+                "Set up your coding agent",
+                "M4 5h16v14H4z M8 10h1 M15 10h1 M9 15h6",
+              ],
+              [
+                "#top-unblockers",
+                "Find a high-impact fix",
+                "M5 19L19 5M6 5h13v13",
+              ],
+              [
+                "/sync/?view=3d#dependency-graph",
+                "Explore the 3D blocker graph",
+                "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+              ],
+            ].map(([href, text, icon]) => (
+              <a key={href} href={href}>
+                <Icon path={icon} size={19} />
+                {text}
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </aside>
         </section>
         <TopUnblockers />
         <ProjectSelection

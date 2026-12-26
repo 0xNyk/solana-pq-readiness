@@ -4,6 +4,7 @@ import validators from "../../data/validator-releases.json";
 import gates from "../../data/gates.json";
 import map from "../../data/protocol-map.json";
 import s from "./sync.module.css";
+import VisibleList from "./VisibleList";
 import ui from "./infra.module.css";
 import { projectHref } from "./Registry";
 import { guideLink } from "../../lib/site";
@@ -63,7 +64,7 @@ export function Validators({ indexed }: { indexed: string[] }) {
         </p>
       )}
       <div className={ui.grid}>
-        <div className={ui.list}>
+        <VisibleList value={repo}>
           {clients.map((c) => (
             <button
               key={c.repo}
@@ -80,7 +81,7 @@ export function Validators({ indexed }: { indexed: string[] }) {
               </small>
             </button>
           ))}
-        </div>
+        </VisibleList>
         <div className={ui.panel}>
           <small>{names(selected)}</small>
           <h3>
@@ -200,7 +201,7 @@ export function Protocol() {
       </div>
       {id ? (
         <div className={ui.grid}>
-          <div className={ui.list} key={query + scope}>
+          <VisibleList value={id} key={query + scope}>
             {results.map((n) => (
               <button
                 key={n}
@@ -214,7 +215,7 @@ export function Protocol() {
                 <small>{title(n)}</small>
               </button>
             ))}
-          </div>
+          </VisibleList>
           <div className={ui.panel}>
             <small>
               SIMD-{id} · {metadata[id]?.status ?? "Document status unknown"}

@@ -101,3 +101,39 @@
     padding: 6px 9px;
   }
 }
+.grid .list button[aria-pressed="true"],
+.grid .tabs button[aria-pressed="true"] {
+  background: #122d33;
+  border-color: #295457;
+  color: var(--accent);
+}
+.grid .list button[aria-pressed="true"] small {
+  color: #b4d7de;
+}
+.grid .panel .actions a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid #2e5058;
+}
+.grid .panel .actions a:hover {
+  border-color: currentColor;
+}
+.grid .panel .row > small:first-child {
+  font-family: var(--mono-font);
+  font-size: 12px;
+  color: var(--violet);
+}
+.grid .list button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.shortcuts a:first-child {
+  color: var(--accent);
+}

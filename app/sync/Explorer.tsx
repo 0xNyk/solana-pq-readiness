@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import BlockerMap from "./BlockerMap";
+import { useEffect, useMemo, useState } from "react";
 import type { releaseActivity } from "../../lib/infrastructure";
 import type { Edge } from "../../lib/graph";
 import type { syncFeed } from "../../lib/sync";
@@ -36,11 +37,16 @@ export default function Explorer({
       (!kind || c.kind === kind) &&
       c.repo.toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const selected = edges.filter((e) => e.family === family);
+  const [spatial, setSpatial] = useState(false);
+  const selected = useMemo(
+    () => edges.filter((e) => e.family === family),
+    [edges, family],
+  );
   const releases = ranked(selected, releaseOf);
   const targets = selected.filter((e) => !release || releaseOf(e) === release);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
+    setSpatial(params.get("view") === "3d");
     const family = params.get("family");
     const release = params.get("release");
     if (family && edges.some((e) => e.family === family)) {
@@ -198,7 +204,23 @@ export default function Explorer({
         )}
       </section>
       <section id="dependency-graph">
-        <h2>Dependency graph</h2>
+        <div className={s.line}>
+          <h2>V2 blocker graph</h2>
+          <button
+            className={s.spatial}
+            aria-expanded={spatial}
+            onClick={() => {
+              const url = new URL(location.href);
+              if (spatial) url.searchParams.delete("view");
+              else url.searchParams.set("view", "3d");
+              url.hash = "dependency-graph";
+              history.replaceState(history.state, "", url);
+              setSpatial(!spatial);
+            }}
+          >
+            {spatial ? "Close 3D graph" : "3D blocker graph"}
+          </button>
+        </div>
         <p>
           Each release below read none of the V2 fixtures. Follow a library to
           the projects that use it. Their own builds still need testing.{" "}
@@ -232,6 +254,14 @@ export default function Explorer({
                 </select>
               </label>
             </div>
+            {spatial && (
+              <BlockerMap
+                key={family}
+                edges={selected}
+                release={release}
+                choose={(r) => choose(family, r)}
+              />
+            )}
             <div className={s.graph}>
               <div>
                 <h3>01 · SDK family</h3>

@@ -19,10 +19,7 @@ export default function Overview({
     rows.filter((r) => r.support?.pq === answer).length;
   const large = rows.filter((r) => r.support?.kib12 === "YES").length;
   const sourceOnlyRows = rows.filter((r) => r.source_only);
-  const pqNativeSource = sourceOnlyRows.filter((r) => r.score === 100).length;
-  const txNoReader = rows.filter(
-    (r) => r.runtime_status === "NO_READER" && !r.source_only,
-  ).length;
+
   return (
     <div className="hero">
       <div className={styles.intro}>
@@ -38,6 +35,11 @@ export default function Overview({
           <h1>
             {paper ? "Constellation Readiness" : "Solana PQ Readiness Index"}
           </h1>
+          {!paper && (
+            <div className={styles.dek}>
+              Post-quantum compatibility across Solana
+            </div>
+          )}
           <p>
             {paper ? (
               <>
@@ -46,23 +48,16 @@ export default function Overview({
               </>
             ) : (
               <>
-                Do Solana projects read V2, the transaction format that carries
-                post-quantum signatures? Of {rows.length} repositories,{" "}
-                {count("YES")} do up to 8 KiB
-                {count("PARTIAL") > 0 &&
-                  `, ${count("PARTIAL")} do in part`} and {count("NO")} do not.
-                {count("UNKNOWN") > 0 &&
-                  ` ${count("UNKNOWN")} are unknown.`}{" "}
-                The other {txNoReader} transaction-lifecycle repos have no
-                standalone decoder yet, and {sourceOnlyRows.length} on-chain
-                programs and tools are scored separately on source checks (
-                {pqNativeSource} PQ-native at 100/100; {count("BLOCKED")} of the
-                untested repos have a possible source blocker).{" "}
+                Of {rows.length - sourceOnlyRows.length} transaction projects,{" "}
+                <strong>{count("YES")} read V2 up to 8 KiB</strong> in the
+                published tests.{" "}
                 {large === 0
-                  ? "Nothing we tested reads 12 KiB."
+                  ? "None read 12 KiB."
                   : large === 1
-                    ? "One reads 12 KiB, a size that Edgenet still refuses."
-                    : `${large} read 12 KiB, a size that Edgenet still refuses.`}
+                    ? "One reads 12 KiB."
+                    : large + " read 12 KiB."}{" "}
+                We score {sourceOnlyRows.length} programs and tools separately
+                on source evidence.
               </>
             )}
           </p>
@@ -72,6 +67,9 @@ export default function Overview({
             </a>
             {!paper && (
               <>
+                <a href="/sync/">
+                  Explore infrastructure <span aria-hidden="true">→</span>
+                </a>
                 <a href="#add-to-your-repo">
                   Add to your repo <span aria-hidden="true">↓</span>
                 </a>
