@@ -150,6 +150,10 @@ export async function streamBlocks(opts: {
       );
     });
   } finally {
-    ls.shutdownAllStreams();
+    try {
+      ls.shutdownAllStreams();
+    } catch {
+      console.warn("LaserStream cleanup failed");
+    }
   }
 }

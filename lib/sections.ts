@@ -68,7 +68,7 @@ export const reportPages = {
     name: "Pulse",
     title: "SolPQ Pulse",
     description:
-      "Follow changes to Solana post-quantum readiness, validator releases and protocol proposals. Trace each update to its evidence and next test.",
+      "Follow changes to Solana post-quantum readiness, validator releases, protocol proposals and SolPQ tools. Trace each update to its source.",
     sections: {
       "pulse-updates": "Updates",
       "pulse-retests": "Retest queue",

@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 154,
+    "mergedAt": "2026-12-26T04:33:45Z",
+    "title": "Helius LaserStream benchmark for TxV2",
+    "detail": "Use saved examples or sample mainnet blocks to estimate how ML-DSA-44 signers affect transaction size at 8 KiB and 12 KiB.",
+    "href": "/transactions/#laserstream",
+    "action": "See benchmark setup"
+  },
+  {
+    "pr": 153,
+    "mergedAt": "2026-12-26T04:29:23Z",
+    "title": "Vardek sample report for Squads v4",
+    "detail": "See how a readiness review documents transaction sizes, signer assumptions and proposed fixes.",
+    "href": "/#private-repo-sprint",
+    "action": "Find the sample report"
+  }
+]

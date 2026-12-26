@@ -23,6 +23,7 @@ export function useArchive(enabled: boolean) {
             readiness: "scoreboard",
             protocol: "protocol-map",
             validators: "validator-releases",
+            project: "project-updates",
           }[e.category];
           return {
             ...e,

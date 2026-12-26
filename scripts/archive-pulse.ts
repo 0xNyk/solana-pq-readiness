@@ -11,6 +11,7 @@ const inputs = [
   "sync-base",
   "validator-releases",
   "protocol-map",
+  "project-updates",
   "infra-manifests",
 ];
 git(

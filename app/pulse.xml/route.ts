@@ -28,6 +28,7 @@ ${pulse.events
 <updated>${e.at}</updated>
 <category term="${e.category}"/>
 <link href="${xml(origin + e.href)}"/>
+${e.related ? `<link rel="related" href="${xml(new URL(e.related.href, origin).href)}"/>` : ""}
 <summary>${xml(e.detail)}</summary>
 </entry>`,
   )

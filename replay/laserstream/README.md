@@ -17,11 +17,10 @@ From the repository root, with Node.js 20 or newer:
 
 ```sh
 cd replay/laserstream
-npm ci
-export HELIUS_API_KEY=...   # read from the environment only; never commit or print it
+npm ci --ignore-scripts
 ```
 
-TypeScript runs through `tsx`. `HELIUS_API_KEY` is the only credential. The process reads it from the environment and redacts it from errors and reports.
+TypeScript runs through `tsx`. Run the offline checks first.
 
 ## Checks
 
@@ -33,6 +32,8 @@ npm test
 `npm test` runs offline unit tests. They cover the slot sizes, signer scenarios, base58, compact-u16, the 20 saved replay examples (legacy, v0 and v1), gRPC re-serialization, API key redaction and region endpoints. The tests do not need a network or an API key.
 
 ## Run today: RPC sample
+
+For either live mode, set `HELIUS_API_KEY` in the process environment through your secret manager. Keep it out of command arguments, files and reports.
 
 ```sh
 npm run bench:rpc -- --blocks 3 --rows

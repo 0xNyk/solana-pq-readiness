@@ -6,12 +6,19 @@ import { useArchive } from "./useArchive";
 import { follows } from "./watch";
 import { revision } from "../../lib/pulseHistory";
 import s from "./pulse.module.css";
-const categories = ["all", "readiness", "validators", "protocol"] as const;
+const categories = [
+  "all",
+  "readiness",
+  "validators",
+  "protocol",
+  "project",
+] as const;
 const labels = {
   all: "All",
   readiness: "Readiness",
   validators: "Validators",
   protocol: "Protocol",
+  project: "SolPQ",
 };
 const dateLabel = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -100,7 +107,7 @@ export default function Timeline({
     (e) =>
       (!watching || follows(e, watch.prefs.subjects)) &&
       (category === "all" || category === e.category) &&
-      [e.title, e.detail, e.action, e.category]
+      [e.title, e.detail, e.action, e.category, e.subject, e.related?.label]
         .join(" ")
         .toLowerCase()
         .includes(term),

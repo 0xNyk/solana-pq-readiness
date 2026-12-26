@@ -167,6 +167,9 @@
 .item[data-kind="validators"] {
   --tint: var(--blue);
 }
+.item[data-kind="project"] {
+  --tint: var(--gold);
+}
 .item[data-kind="protocol"] {
   --tint: var(--violet);
 }
@@ -353,7 +356,13 @@
   .filters {
     display: grid;
     width: 100%;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .filters button {
+    grid-column: span 2;
+  }
+  .filters button:nth-child(n + 4) {
+    grid-column: span 3;
   }
   .filters button {
     padding: 0 4px;
@@ -375,11 +384,7 @@
     width: 24px;
   }
 }
-@media (max-width: 360px) {
-  .filters {
-    grid-template-columns: 1fr 1fr;
-  }
-}
+
 .item {
   border-right: none;
 }

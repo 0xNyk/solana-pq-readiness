@@ -458,6 +458,28 @@ export default function Replay() {
       </div>
       <div className="replay-block">
         <div className="replay-block-head">
+          <h3 id="laserstream" style={{ scrollMarginTop: "8rem" }}>
+            Run a Helius LaserStream benchmark
+          </h3>
+          <span className="replay-meta-note">
+            Modeled sizes · 8 KiB and 12 KiB
+          </span>
+        </div>
+        <p className="sim-sub">
+          Start with the saved transactions offline, sample finalized blocks
+          over Helius RPC or stream mainnet blocks with LaserStream access.
+          Compare how often each signer scenario exceeds the two limits. These
+          estimates do not establish validator acceptance.
+        </p>
+        <p className="replay-footnote replay-files">
+          <a href={source + "/tree/main/replay/laserstream"}>
+            Benchmark setup and commands ↗
+          </a>
+          <a href="/pulse/?category=project">SolPQ updates →</a>
+        </p>
+      </div>
+      <div className="replay-block">
+        <div className="replay-block-head">
           <h3>What we confirmed on Edgenet</h3>
           <span className="replay-meta-note">
             Live test · December 23, 2026 UTC
