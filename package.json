@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "scripts": {
+    "pulse:archive": "tsc -p scripts/pulse-tsconfig.json && node node_modules/.cache/pulse/scripts/archive-pulse.js",
     "edgenet": "tsc -p scripts/edgenet-tsconfig.json && node node_modules/.cache/edgenet/scripts/edgenet-cli.js",
     "dev": "next dev",
     "build": "next build",
