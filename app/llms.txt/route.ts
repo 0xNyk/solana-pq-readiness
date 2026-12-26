@@ -18,6 +18,10 @@ SolPQ publishes evidence about post-quantum transaction compatibility across the
 - Recorded payment receipt: ${officialOrigin}/payment.json
 - Source repository: ${source}
 
+## Prioritize an SDK retest
+
+Read retestQueue in /interop.json. Each entry groups an exact Kit or web3.js lockfile version by project count. Open projects[].href for the application plan. Confirm the active import for multi-version locks. The command installs and runs SDKs, including npm latest and pinned references. Use an isolated checkout without credentials. A project can appear under multiple versions.
+
 ## Follow a blocker
 
 In /interop.json, dependencies[].retest includes the next check, an application review prompt and links to the exact graph selection, local commands and CI. A library result leaves the application untested. downstream[].readers[] includes the operation, release, fixture outcomes, result link and probe command. Run the command from a reviewed SolPQ checkout without credentials. Exit 0 means the saved outcomes matched, including known failures. Exit 1 means a change and exit 2 means incomplete evidence or invalid arguments.

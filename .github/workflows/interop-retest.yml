@@ -50,19 +50,34 @@ jobs:
         run: |
           python3 - "$RUNNER_TEMP/interop-retest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json, sys
+          from urllib.parse import quote
           report=json.load(open(sys.argv[1]))
           print("### Advisory interop retest\n")
           print("The probe uses only saved public V2 fixtures. It opens no wallet, sends no transaction and does not change published scores.\n")
-          print("| Package | Version | Legacy/V0/V1 | V2 | Affected leads |")
+          print("| Package | Version | Legacy/V0/V1 | V2 | Exact lockfile leads |")
           print("| --- | --- | ---: | ---: | ---: |")
+          lead_sections = []
           for target in report["runs"]:
-              if not target["runs"]:
+              if not target.get("runs"):
                   print(f'| {target["package"]} | npm latest | Incomplete | Incomplete | — |')
-              for run in target["runs"]:
-                  if run["version"] in target["incomplete"]:
-                      print(f'| {target["package"]} | {run["version"]} | Incomplete | Incomplete | — |')
-                      continue
-                  print(f'| {target["package"]} | {run["version"]} | {run.get("controls_passed", 0)}/3 | {run.get("v2_passed", 0)}/4 | {len(target["affected_repositories"])} |')
+              for run in target.get("runs", []):
+                  leads = run.get("exact_retest_leads", [])
+                  if run["version"] in target.get("incomplete", []):
+                      print(f'| {target["package"]} | {run["version"]} | Incomplete | Incomplete | {len(leads)} |')
+                  else:
+                      print(f'| {target["package"]} | {run["version"]} | {run.get("controls_passed", 0)}/3 | {run.get("v2_passed", 0)}/4 | {len(leads)} |')
+                  if leads:
+                      lines = [f'#### Exact lockfile leads · `{target["package"]}` `{run["version"]}`']
+                      for lead in leads:
+                          url = "https://solpq.xyz/interop/?repo=" + quote(lead["repo"], safe="") + "#retest-plan"
+                          versions = ", ".join(lead["versions"])
+                          lines.append(f'- [{lead["repo"]}]({url}) at `{lead["commit"]}` in `{lead["lockfile"]}`. Locked versions: `{versions}`. Evidence: {lead["status"]}.')
+                      lead_sections.append("\n".join(lines))
+          if lead_sections:
+              print("\n" + "\n\n".join(lead_sections))
+          for target in report["runs"]:
+              if target.get("error"):
+                  print(f'- `{target["package"]}` npm metadata was unavailable. No probe was run.')
           print()
           for target in report["runs"]:
               for regression in target.get("regressions", []):

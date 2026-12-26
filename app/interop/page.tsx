@@ -1,3 +1,5 @@
+import RetestQueue from "./RetestQueue";
+import { retestQueue } from "../../lib/retest-queue";
 import Downstream from "./Downstream";
 import ReportPage from "../ReportPage";
 import { pageMetadata, source } from "../../lib/site";
@@ -100,60 +102,74 @@ export default function Page() {
           Select a package to trace its consumers.
         </p>
         <div className={s.panel}>
-          {matrix.map((row) => (
-            <article className={s.build} key={row.sdk + row.version}>
-              <div>
-                <a
-                  href={
-                    "?family=" +
-                    encodeURIComponent(row.sdk) +
-                    "#resolved-dependencies"
-                  }
-                >
-                  {row.sdk} ↓
-                </a>{" "}
-                <small>{row.channel}</small>
-                <code>{row.version}</code>
-              </div>
-              {(
-                [
-                  ["Controls", row.controls],
-                  ["V2", row.v2],
-                ] as const
-              ).map(([label, v]) => (
-                <div key={label}>
-                  <span>{label}</span>
-                  <b data-pass={v.complete && v.passed === v.total}>
-                    {v.complete ? v.passed + "/" + v.total : "Incomplete"}
-                  </b>
+          {matrix.map((row) => {
+            const match = retestQueue.find(
+              (r) => r.sdk === row.sdk && r.version === row.version,
+            );
+            return (
+              <article className={s.build} key={row.sdk + row.version}>
+                <div>
+                  <a
+                    href={
+                      "?family=" +
+                      encodeURIComponent(row.sdk) +
+                      "#resolved-dependencies"
+                    }
+                  >
+                    {row.sdk} ↓
+                  </a>{" "}
+                  <small>{row.channel}</small>
+                  <code>{row.version}</code>
+                  {match ? (
+                    <a href={match.href}>
+                      {match.projects.length} locked{" "}
+                      {match.projects.length === 1 ? "project" : "projects"} ↓
+                    </a>
+                  ) : (
+                    <small>No exact lock match</small>
+                  )}
                 </div>
-              ))}
-              {[8192, 12288].map((bytes) => {
-                const result = row.boundaries.find(
-                  (t) => t.bytes === bytes,
-                )?.outcome;
-                return (
-                  <div key={bytes}>
-                    <span>{bytes / 1024} KiB</span>
-                    <b data-pass={result === "exact"}>
-                      {result ? (outcomes[result] ?? result) : "Untested"}
+                {(
+                  [
+                    ["Controls", row.controls],
+                    ["V2", row.v2],
+                  ] as const
+                ).map(([label, v]) => (
+                  <div key={label}>
+                    <span>{label}</span>
+                    <b data-pass={v.complete && v.passed === v.total}>
+                      {v.complete ? v.passed + "/" + v.total : "Incomplete"}
                     </b>
                   </div>
-                );
-              })}
-              <div>
-                <span>Fixtures / size tests</span>
-                <code>
-                  {row.testedAt.slice(0, 10)} /{" "}
-                  {row.boundaries.length
-                    ? row.boundaryTestedAt.slice(0, 10)
-                    : "—"}
-                </code>
-              </div>
-            </article>
-          ))}
+                ))}
+                {[8192, 12288].map((bytes) => {
+                  const result = row.boundaries.find(
+                    (t) => t.bytes === bytes,
+                  )?.outcome;
+                  return (
+                    <div key={bytes}>
+                      <span>{bytes / 1024} KiB</span>
+                      <b data-pass={result === "exact"}>
+                        {result ? (outcomes[result] ?? result) : "Untested"}
+                      </b>
+                    </div>
+                  );
+                })}
+                <div>
+                  <span>Fixtures / size tests</span>
+                  <code>
+                    {row.testedAt.slice(0, 10)} /{" "}
+                    {row.boundaries.length
+                      ? row.boundaryTestedAt.slice(0, 10)
+                      : "—"}
+                  </code>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
+      <RetestQueue />
       <Downstream />
       <Dependencies rows={resolved} />
       <Validators />
