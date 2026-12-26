@@ -44,7 +44,7 @@ export function pageMetadata(
 ): Metadata {
   const url = origin + path;
   const image = {
-    url: url + "og.png",
+    url: url + "og.png?v=" + process.env.SOLPQ_CARD_VERSION,
     width: 1200,
     height: 630,
     alt: title,

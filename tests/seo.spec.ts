@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { cardVersion } from "../next.config";
 import { expect, test, type Page } from "@playwright/test";
 import { reportPages } from "../lib/sections";
 import { origin as siteUrl, reportPath } from "../lib/site";
@@ -189,4 +191,69 @@ test("serves tab and home-screen icons on every page type", async ({
     (_, i) => ico[6 + i * 16],
   );
   expect(sizes).toEqual([16, 32, 48, 64]);
+});
+
+test("social crawlers get the same versioned image and a clean canonical URL", async ({
+  browser,
+  request,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    for (const path of [
+      "/",
+      "/constellation/",
+      "/interop/",
+      "/pulse/",
+      reportPath(snapshot.repos[0].repo),
+    ]) {
+      await page.goto(path);
+      const canonical = siteUrl + path;
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        canonical,
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        "content",
+        canonical,
+      );
+      const image = new URL(
+        (await page
+          .locator('meta[property="og:image"]')
+          .getAttribute("content"))!,
+      );
+      expect(image.origin + image.pathname).toBe(canonical + "og.png");
+      expect(image.search).toMatch(/^\?v=[0-9a-f]{16}$/);
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+        "content",
+        image.href,
+      );
+      const response = await request.get(image.pathname + image.search);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("image/png");
+      const png = await response.body();
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
+test("social card versions track snapshots, templates and computed labels", () => {
+  const baseline = cardVersion();
+  expect(cardVersion()).toBe(baseline);
+  for (const changed of [
+    "data/scoreboard.json",
+    "lib/share.tsx",
+    "lib/audit.ts",
+    "app/og.png/route.ts",
+  ]) {
+    expect(
+      cardVersion((path) =>
+        path.replaceAll("\\", "/") === changed
+          ? Buffer.from("changed")
+          : readFileSync(path),
+      ),
+      changed,
+    ).not.toBe(baseline);
+  }
 });

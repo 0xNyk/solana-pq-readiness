@@ -6,8 +6,8 @@ export function GET() {
     [String(audit.repos.length), "Repositories"],
     [
       audit.avg_score + "/100",
-      `Tx-handling avg (${audit.repos.length - audit.grade_counts.SOURCE})`,
+      `Avg. over ${audit.repos.length - audit.grade_counts.SOURCE} readers`,
     ],
-    [String(audit.runtime_counts.PASSED), "V2 tests passed"],
+    [String(audit.runtime_counts.PASSED), "Repos passing V2"],
   ]);
 }

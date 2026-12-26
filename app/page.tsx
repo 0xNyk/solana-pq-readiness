@@ -22,7 +22,7 @@ import "./dashboard.css";
 const { repos, edgenet_version: version, audit_date: date } = snapshot;
 const passed = snapshot.runtime_counts.PASSED;
 const title = "Solana Post-Quantum Readiness Index | ML-DSA-44 & TxV2";
-const description = `Compare ${repos.length} Solana repositories for Edgenet ${version} (ML-DSA-44 & TxV2): ${snapshot.avg_score}/100 average score, ${passed} passing V2 runtime ${passed === 1 ? "test" : "tests"}, with evidence and fixes.`;
+const description = `Compare ${repos.length} Solana repositories for Edgenet ${version} (ML-DSA-44 & TxV2): ${snapshot.avg_score}/100 average across ${repos.length - snapshot.grade_counts.SOURCE} tested readers, ${passed} passing V2 runtime ${passed === 1 ? "test" : "tests"}, with evidence and fixes.`;
 export const metadata = pageMetadata("/", title, description);
 const rows = repos.map((repo) => summarize(repo));
 function Intro() {
