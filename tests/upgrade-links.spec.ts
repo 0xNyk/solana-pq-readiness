@@ -156,3 +156,69 @@ test("repairs a proposal excluded by a saved search without moving sections", as
   );
   expect(new URL(page.url()).hash).toBe("#validator-upgrades");
 });
+
+test("waits for Sync controls to restore URL state before enabling edits", async ({
+  page,
+}) => {
+  let resume!: () => void;
+  const scripts = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scripts;
+    await route.continue();
+  });
+  await page.goto(
+    "/sync/?simd=0742&project=anza-xyz%2Fagave#dependency-graph",
+    { waitUntil: "commit" },
+  );
+  const filters = page.locator("#dependency-graph select");
+  const search = page.locator("#protocol-map input");
+  try {
+    await expect(filters.first()).toBeDisabled();
+    for (const id of [
+      "infrastructure",
+      "validator-upgrades",
+      "protocol-map",
+      "dependency-graph",
+    ]) {
+      await expect(
+        page.locator("#" + id + " [inert] a").first(),
+      ).toBeAttached();
+    }
+
+    await expect(filters.last()).toBeDisabled();
+    await expect(search).toBeDisabled();
+    await expect(page.locator("#infrastructure input")).toBeDisabled();
+    await expect(page.locator("#infrastructure select")).toBeDisabled();
+    await expect(page.locator("#infrastructure button:enabled")).toHaveCount(0);
+    await expect(
+      page.locator("#validator-upgrades button").first(),
+    ).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await expect(filters.last()).toBeEnabled();
+  await expect(page.locator("#infrastructure h3")).toHaveText("anza-xyz/agave");
+  await expect(
+    page.locator(
+      "#infrastructure [inert], #validator-upgrades [inert], #protocol-map [inert], #dependency-graph [inert]",
+    ),
+  ).toHaveCount(0);
+
+  await expect(search).toBeEnabled();
+  await expect(page.locator("#infrastructure input")).toBeEnabled();
+  await expect(page.locator("#infrastructure button").first()).toBeEnabled();
+  await expect(
+    page.locator("#validator-upgrades button").first(),
+  ).toBeEnabled();
+  await expect(page.locator("#protocol-map [aria-pressed=true]")).toContainText(
+    "SIMD-0742",
+  );
+  await filters.last().selectOption({ index: 1 });
+  const release = await filters.last().inputValue();
+  expect(release).not.toBe("");
+  expect(query(page).get("release")).toBe(release);
+  await page.reload();
+  await expect(filters.last()).toHaveValue(release);
+});

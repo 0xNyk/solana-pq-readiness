@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useSyncLocation } from "./useSyncLocation";
+import { useCallback, useState } from "react";
 import validators from "../../data/validator-releases.json";
 import gates from "../../data/gates.json";
 import map from "../../data/protocol-map.json";
@@ -41,15 +42,6 @@ function update(hash: string, values: Record<string, string>, replace = false) {
   else history.pushState(history.state, "", url);
 }
 
-function useSyncLocation(read: (params: URLSearchParams) => void) {
-  useEffect(() => {
-    const restore = () => read(new URLSearchParams(location.search));
-    restore();
-    window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
-  }, [read]);
-}
-
 function clientHref(
   client: string,
   simd?: string,
@@ -66,7 +58,7 @@ function clientHref(
 }
 export function Validators({ indexed }: { indexed: string[] }) {
   const [repo, setRepo] = useState("anza-xyz/agave");
-  useSyncLocation(
+  const ready = useSyncLocation(
     useCallback((params: URLSearchParams) => {
       const client = params.get("client");
       setRepo(
@@ -102,6 +94,7 @@ export function Validators({ indexed }: { indexed: string[] }) {
         <VisibleList value={repo}>
           {clients.map((c) => (
             <button
+              disabled={!ready}
               key={c.repo}
               aria-pressed={selected.repo === c.repo}
               onClick={() => {
@@ -117,7 +110,7 @@ export function Validators({ indexed }: { indexed: string[] }) {
             </button>
           ))}
         </VisibleList>
-        <div className={ui.panel}>
+        <div inert={!ready} className={ui.panel}>
           <small>{names(selected)}</small>
           <h3>
             <a href={selected.source}>{selected.repo}</a>
@@ -232,7 +225,7 @@ export function Protocol() {
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState("");
   const [context, setContext] = useState("");
-  useSyncLocation(
+  const ready = useSyncLocation(
     useCallback((params: URLSearchParams) => {
       const v = params
         .get("simd")
@@ -284,6 +277,7 @@ export function Protocol() {
         <label>
           Find a SIMD or gate
           <input
+            disabled={!ready}
             type="search"
             value={query}
             placeholder="0759, Alpenglow or public key"
@@ -292,7 +286,11 @@ export function Protocol() {
         </label>
         <label>
           Mainnet gate
-          <select value={scope} onChange={(e) => filter(query, e.target.value)}>
+          <select
+            disabled={!ready}
+            value={scope}
+            onChange={(e) => filter(query, e.target.value)}
+          >
             {[...scopes].map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -306,7 +304,9 @@ export function Protocol() {
           {results.length} of {ids.length} references
         </span>
         {id && (scope || query) && (
-          <button onClick={() => filter("", "")}>Clear filters</button>
+          <button disabled={!ready} onClick={() => filter("", "")}>
+            Clear filters
+          </button>
         )}
       </div>
       {id ? (
@@ -314,6 +314,7 @@ export function Protocol() {
           <VisibleList value={id} key={query + scope}>
             {results.map(({ id: n, label }) => (
               <button
+                disabled={!ready}
                 key={n}
                 aria-pressed={id === n}
                 onClick={() => {
@@ -326,7 +327,7 @@ export function Protocol() {
               </button>
             ))}
           </VisibleList>
-          <div className={ui.panel}>
+          <div inert={!ready} className={ui.panel}>
             <small>
               SIMD-{id} · {metadata[id]?.status ?? "Document status unknown"}
             </small>
@@ -420,7 +421,7 @@ export function Protocol() {
           </div>
         </div>
       ) : (
-        <button onClick={() => filter("", "")}>
+        <button disabled={!ready} onClick={() => filter("", "")}>
           No matching proposals · Clear filters
         </button>
       )}

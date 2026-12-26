@@ -39,7 +39,9 @@ function Branch({
   links,
   side,
   choose,
+  disabled,
 }: {
+  disabled: boolean;
   links: Link[];
   side: "left" | "right";
   choose: (repo: string) => void;
@@ -57,6 +59,7 @@ function Branch({
         {incoming ? "Dependencies" : "Downstream"} <b>{repos.length}</b>
         {repos.length > 3 && (
           <button
+            disabled={disabled}
             aria-label={
               "Show next " + (incoming ? "dependencies" : "downstream projects")
             }
@@ -72,6 +75,7 @@ function Branch({
           const [owner, repo] = name.split("/");
           return (
             <button
+              disabled={disabled}
               key={name}
               title={name}
               aria-label={"Explore " + name}
@@ -150,7 +154,9 @@ export default function Flow({
   selected,
   links,
   choose,
+  disabled,
 }: {
+  disabled: boolean;
   selected: Node;
   links: Link[];
   choose: (repo: string) => void;
@@ -159,11 +165,12 @@ export default function Flow({
   return (
     <div className={s.flow} role="group" aria-label="Project dependency flow">
       <Branch
+        disabled={disabled}
         side="left"
         links={links.filter((l) => l.repo === repo)}
         choose={choose}
       />
-      <div className={s.hub}>
+      <div inert={disabled} className={s.hub}>
         <Glyph name={repo} />
         <div>
           <small>{repo.split("/")[0]}</small>
@@ -176,6 +183,7 @@ export default function Flow({
         )}
       </div>
       <Branch
+        disabled={disabled}
         side="right"
         links={links.filter((l) => l.upstream === repo)}
         choose={choose}
