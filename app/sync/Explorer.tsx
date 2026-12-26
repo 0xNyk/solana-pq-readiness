@@ -1,4 +1,5 @@
 "use client";
+import { blockerHref, releaseOf } from "../../lib/blockerLinks";
 import BlockerMap from "./BlockerMap";
 import { useEffect, useMemo, useState } from "react";
 import type { releaseActivity } from "../../lib/infrastructure";
@@ -7,9 +8,6 @@ import type { syncFeed } from "../../lib/sync";
 import { guideLink, reportPath, source } from "../../lib/site";
 import s from "./sync.module.css";
 
-function releaseOf(e: Edge) {
-  return e.package + "@" + e.version;
-}
 function ranked(edges: Edge[], key: (e: Edge) => string) {
   const counts = new Map<string, number>();
   for (const e of edges) counts.set(key(e), (counts.get(key(e)) ?? 0) + 1);
@@ -26,7 +24,8 @@ export default function Explorer({
   releases: typeof releaseActivity;
   edges: Edge[];
 }) {
-  const families = ranked(edges, (e) => e.family);
+  const families = useMemo(() => ranked(edges, (e) => e.family), [edges]);
+  const [downstream, setDownstream] = useState("");
   const [family, setFamily] = useState(families[0]?.[0] ?? "");
   const [release, setRelease] = useState("");
   const [kind, setKind] = useState("");
@@ -45,28 +44,43 @@ export default function Explorer({
   const releases = ranked(selected, releaseOf);
   const targets = selected.filter((e) => !release || releaseOf(e) === release);
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setSpatial(params.get("view") === "3d");
-    const family = params.get("family");
-    const release = params.get("release");
-    if (family && edges.some((e) => e.family === family)) {
-      setFamily(family);
-      if (
-        release &&
-        edges.some((e) => e.family === family && releaseOf(e) === release)
-      )
-        setRelease(release);
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      const f = families.find(([name]) => name === params.get("family"))?.[0];
+      const r = params.get("release");
+      const matches = edges.filter((e) => e.family === f && releaseOf(e) === r);
+      const open = params.get("view") === "3d";
+      setFamily(f ?? families[0]?.[0] ?? "");
+      setRelease(matches.length && r ? r : "");
+      setSpatial(open);
+      setDownstream(
+        open
+          ? (matches.find((e) => e.repo === params.get("downstream"))?.repo ??
+              "")
+          : "",
+      );
     }
-  }, [edges]);
-  function choose(f: string, r = "") {
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [edges, families]);
+
+  function choose(f: string, r = "", repo = "", open = spatial) {
     setFamily(f);
     setRelease(r);
+    setSpatial(open);
+    setDownstream(repo);
     const url = new URL(location.href);
     url.searchParams.set("family", f);
     if (r) url.searchParams.set("release", r);
     else url.searchParams.delete("release");
+    if (repo) url.searchParams.set("downstream", repo);
+    else url.searchParams.delete("downstream");
+    if (open) url.searchParams.set("view", "3d");
+    else if (url.searchParams.get("view") === "3d")
+      url.searchParams.delete("view");
     url.hash = "dependency-graph";
-    history.replaceState(history.state, "", url);
+    if (url.href !== location.href) history.pushState(history.state, "", url);
   }
   return (
     <>
@@ -209,14 +223,7 @@ export default function Explorer({
           <button
             className={s.spatial}
             aria-expanded={spatial}
-            onClick={() => {
-              const url = new URL(location.href);
-              if (spatial) url.searchParams.delete("view");
-              else url.searchParams.set("view", "3d");
-              url.hash = "dependency-graph";
-              history.replaceState(history.state, "", url);
-              setSpatial(!spatial);
-            }}
+            onClick={() => choose(family, release, "", !spatial)}
           >
             {spatial ? "Close 3D graph" : "3D blocker graph"}
           </button>
@@ -259,7 +266,8 @@ export default function Explorer({
                 key={family}
                 edges={selected}
                 release={release}
-                choose={(r) => choose(family, r)}
+                downstream={downstream}
+                choose={(r, repo) => choose(family, r, repo)}
               />
             )}
             <div className={s.graph}>
@@ -293,13 +301,44 @@ export default function Explorer({
               <div>
                 <h3 aria-live="polite">Retest queue ({targets.length})</h3>
                 {targets.map((e) => (
-                  <div key={e.repo} className={s.target}>
+                  <div
+                    key={e.repo}
+                    className={s.target}
+                    data-selected={e.repo === downstream}
+                  >
                     <a href={reportPath(e.repo)}>{e.repo}</a>
                     <small>
                       {releaseOf(e)} · {e.passed}/{e.fixtures} ·{" "}
                       {e.tested_at.slice(0, 10)}
                     </small>
-                    <a href={guideLink(e.repo, "ci-check")}>Generate CI</a> ·{" "}
+                    <a
+                      href={blockerHref(e)}
+                      aria-current={e.repo === downstream ? "true" : undefined}
+                      onClick={(event) => {
+                        if (
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        )
+                          return;
+                        event.preventDefault();
+                        choose(e.family, releaseOf(e), e.repo, true);
+                        requestAnimationFrame(() => {
+                          const node =
+                            document.querySelector<HTMLButtonElement>(
+                              '#dependency-graph button[data-level="2"][aria-current="true"]',
+                            );
+                          node?.focus({ preventScroll: true });
+                          node?.parentElement?.scrollIntoView({
+                            block: "center",
+                          });
+                        });
+                      }}
+                    >
+                      Show in graph
+                    </a>{" "}
+                    · <a href={guideLink(e.repo, "ci-check")}>Generate CI</a> ·{" "}
                     <a
                       href={
                         "https://github.com/" + e.repo + "/tree/" + e.commit

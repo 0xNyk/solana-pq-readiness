@@ -102,13 +102,13 @@ export function mount(
     geometries.push(geom);
     group.add(new Line(geom, paths[level]));
   });
+  const projected = new Vector3();
+  let frame = 0;
   function draw() {
+    frame = 0;
     renderer.render(scene, camera);
     positions.forEach((v, i) => {
-      const projected = v
-        .clone()
-        .applyMatrix4(group.matrixWorld)
-        .project(camera);
+      projected.copy(v).applyMatrix4(group.matrixWorld).project(camera);
       const target = buttons[i];
       target.style.left = (projected.x + 1) * 50 + "%";
       target.style.top = (1 - projected.y) * 50 + "%";
@@ -124,26 +124,28 @@ export function mount(
     camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    if (frame) cancelAnimationFrame(frame);
     draw();
   }
   function rotate(x: number, y: number) {
     group.rotation.z += x;
     group.rotation.x = Math.max(-0.84, Math.min(0.84, group.rotation.x + y));
-    draw();
+    if (!frame) frame = requestAnimationFrame(draw);
   }
   function reset() {
     group.rotation.set(0.32, 0, 0);
-    draw();
+    if (!frame) frame = requestAnimationFrame(draw);
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  reset();
+  group.rotation.set(0.32, 0, 0);
   resize();
   return {
     rotate,
     reset,
     dispose() {
       observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
       for (const obj of [...geometries, ...materials, ...paths, ring])
         obj.dispose();
       renderer.dispose();
