@@ -393,19 +393,19 @@ def _sarif_uri(raw_path):
     return quote(path, safe="/-._~")
 
 
+def check_guide(key):
+    # Only public rule identifiers belong in links, never checkout details.
+    return f"https://solpq.xyz/developers/#check-{key}"
+
+
 def to_sarif(result):
     index = result["index"]
-    help_uri = (
-        "https://solpq.xyz/constellation/#scoring"
-        if index == "constellation"
-        else "https://solpq.xyz/#scoring"
-    )
     rules = [
         {
             "id": f"solpq/{index}/{key}",
             "name": name,
             "shortDescription": {"text": description},
-            "helpUri": help_uri,
+            "helpUri": check_guide(key),
         }
         for key, name, description in SARIF_RULES[index]
     ]
@@ -526,7 +526,7 @@ def github_summary(result):
     for key, name, _ in sorted(SARIF_RULES[index], key=lambda rule: rule[0] not in losses):
         check = result["checks"][key]
         delta = f"{changes[key]:+d}" if compared else "—"
-        label = f"{name} (`{key}`)"
+        label = f"[{name}]({check_guide(key)}) (`{key}`)"
         if key in losses:
             label = f"**{label}**"
             delta = f"**{delta}**"
