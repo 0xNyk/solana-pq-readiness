@@ -54,3 +54,29 @@ test("mobile Pulse leads to exact reader and SDK evidence", async ({
     ).toBe(320);
   }
 });
+
+test("the offline replay guide uses the reviewed source and exposes a copyable JSON command", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto("/interop/#allbridge-reader");
+  const reader = page.locator("#allbridge-reader");
+  await reader.getByText("Replay offline and export JSON").click();
+  await expect(
+    reader.getByRole("link", { name: "pinned TypeScript file" }),
+  ).toHaveAttribute(
+    "href",
+    `https://raw.githubusercontent.com/${readerProbe.repo}/${readerProbe.commit}/${readerProbe.path}`,
+  );
+  await expect(
+    reader.getByRole("group", { name: "Offline replay · JSON" }),
+  ).toHaveText(
+    "node compat/apps/allbridge.mjs --source ./jupiter-service.ts --json",
+  );
+  await expect(
+    reader.getByRole("button", { name: "Copy: Offline replay · JSON" }),
+  ).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});

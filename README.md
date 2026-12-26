@@ -269,6 +269,8 @@ Review the changes to `data/reviewed-retests.json` and `data/pulse-history.json`
 
 [Allbridge reader replay](https://solpq.xyz/interop/#allbridge-reader) fetches a single pinned TypeScript file, verifies its SHA-256 and calls its Jupiter swap response method with local quote and swap replies. It checks version and byte equality against the saved transactions. No wallet, swap service or validator is involved. Run `npm ci --ignore-scripts --prefix compat/apps` then `node compat/apps/allbridge.mjs`. Use `--record` only for an intentional evidence refresh after archiving Pulse.
 
+For an offline replay, install the dependencies first and save the [pinned reader](https://raw.githubusercontent.com/allbridge-io/allbridge-core-js-sdk/430762bfa18d748a9b61e2b0cf0bf04301b10c02/src/services/bridge/sol/jupiter-service.ts) locally. Run `node compat/apps/allbridge.mjs --source /path/to/jupiter-service.ts --json`. A missing file or SHA-256 mismatch stops the run. The default download retries temporary failures up to twice. With `--json`, stdout contains the reader revision, SDK version and per-transaction outcomes. Diagnostics go to stderr. Exit code 0 on replay means the outcomes match the snapshot, including any decode failures.
+
 ### Replay downstream readers
 
 The [downstream matrix](https://solpq.xyz/interop/#downstream) separates byte forwarding, parsing, verification and serialization. Expand a row to see the outcome and date for each wire. The [daily workflow](.github/workflows/downstream.yml) also checks saved boundary and invalid cases where the probe supports them. Release dispatch runs the same pinned probes. To test a different dependency, update its pin in a reviewed change.
