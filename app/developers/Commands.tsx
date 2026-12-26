@@ -24,6 +24,9 @@ const Selection = createContext<
   | (Projects & {
       repo: string;
       listed: boolean;
+      baseRef: string;
+      defaultRef: string;
+      setBaseRef: (value: string) => void;
       custom: boolean;
       input: string;
       con: boolean;
@@ -51,6 +54,12 @@ export function ProjectSelection({
   const slug = repositorySlug(input);
   const known = repos.find((r) => r.toLowerCase() === slug.toLowerCase());
   const repo = known ?? slug;
+  const defaultRef = "origin/" + (branches[repo] ?? "HEAD");
+  // A local branch name belongs to one checkout and never goes into a URL.
+  const [override, setOverride] = useState<{ project: string; ref: string }>();
+  useEffect(() => {
+    setOverride(undefined);
+  }, [repo]);
 
   useEffect(() => {
     function restoreSelection() {
@@ -130,6 +139,9 @@ export function ProjectSelection({
         repo,
         input,
         listed: !!known,
+        defaultRef,
+        baseRef: override?.project === repo ? override.ref : defaultRef,
+        setBaseRef: (ref) => setOverride({ project: repo, ref }),
         custom,
         con,
         selectProject,
@@ -224,12 +236,70 @@ function Picker({ children }: { children: ReactNode }) {
   );
 }
 
-export default function Commands() {
-  const { repo, con, branches, listed } = useSelection();
+function useChecks() {
+  const { repo, con, baseRef } = useSelection();
   const flag = con ? " --index constellation" : "";
   const uvx = `uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag}`;
-  const baseRef = "origin/" + (branches[repo] ?? "HEAD");
-  const quotedRef = "'" + baseRef.replaceAll("'", "'\\''") + "'";
+  // Accept ordinary branch names and commit IDs, never options or revision expressions.
+  const valid =
+    /^[a-zA-Z0-9_][a-zA-Z0-9_./-]*$/.test(baseRef) &&
+    !baseRef.includes("..") &&
+    baseRef
+      .split("/")
+      .every(
+        (part) => part && !part.startsWith(".") && !part.endsWith(".lock"),
+      ) &&
+    !baseRef.endsWith(".");
+  const branch = valid
+    ? `BASE_SHA=$(git merge-base '${baseRef}' HEAD) && ${uvx} --base "$BASE_SHA"`
+    : "";
+  return { flag, uvx, branch };
+}
+
+function BaseRef() {
+  const { baseRef, defaultRef, setBaseRef } = useSelection();
+  const { branch } = useChecks();
+  const hint = useId();
+  return (
+    <div className={styles.base}>
+      <label>
+        Base ref
+        <input
+          value={baseRef}
+          spellCheck={false}
+          autoComplete="off"
+          autoCapitalize="none"
+          aria-invalid={!branch}
+          aria-describedby={hint}
+          onChange={(event) => setBaseRef(event.target.value)}
+        />
+      </label>
+      {baseRef !== defaultRef && (
+        <button
+          className={styles.mode}
+          type="button"
+          onClick={() => setBaseRef(defaultRef)}
+        >
+          Reset to {defaultRef}
+        </button>
+      )}
+      <p id={hint}>
+        {branch ? (
+          <>
+            Use a current local ref for the target branch. The default is{" "}
+            <code>{defaultRef}</code>.
+          </>
+        ) : (
+          "Enter a ref like upstream/main or a commit SHA. Use letters, numbers, dots, slashes, underscores and hyphens."
+        )}
+      </p>
+    </div>
+  );
+}
+
+export default function Commands() {
+  const { repo, con, listed } = useSelection();
+  const { flag, uvx, branch } = useChecks();
   const folder = repo.split("/")[1];
   const command =
     "python3 solpq.py check ../" + folder + " --repo " + repo + flag;
@@ -254,16 +324,20 @@ export default function Commands() {
           <Command text={uvx + " --base HEAD"} />
           <h3>Include commits on your branch</h3>
           <p>
-            Use a current local copy of <code>{baseRef}</code>, or substitute
-            your actual PR base ref. Run <code>git fetch origin</code> to
-            refresh your remote branches. A shallow checkout may need more
-            history to find the merge base. The check exits with 1 if any check
+            Compare your checkout, including uncommitted changes, with the point
+            where your branch split from its target. Run{" "}
+            <code>git fetch origin</code> to refresh origin first. A shallow
+            checkout may need more history. The check exits with 1 if any check
             loses points.
           </p>
-          <Command
-            label="Branch regression check"
-            text={`BASE_SHA=$(git merge-base ${quotedRef} HEAD) && ${uvx} --base "$BASE_SHA" --fail-on-regression`}
-          />
+          <BaseRef />
+          {branch && (
+            <Command
+              key={branch}
+              label="Branch regression check"
+              text={branch + " --fail-on-regression"}
+            />
+          )}
           <h3>Or use Python from a scanner checkout</h3>
           <p>Start in the directory containing your project.</p>
           <Command
@@ -302,6 +376,44 @@ export default function Commands() {
   );
 }
 
+function ReviewPrompt() {
+  const [commits, setCommits] = useState(false);
+  const { branch, uvx } = useChecks();
+  const command = commits ? branch : uvx + " --base HEAD";
+  return (
+    <div className={styles.oneOff}>
+      <h3>Run a one-time review</h3>
+      <div role="radiogroup" aria-label="Review scope" className={styles.scope}>
+        {[false, true].map((value) => (
+          <label key={String(value)}>
+            <input
+              type="radio"
+              name="review-scope"
+              checked={commits === value}
+              onChange={() => setCommits(value)}
+            />
+            {value ? "Branch changes" : "Uncommitted changes"}
+          </label>
+        ))}
+      </div>
+      <p>
+        {commits
+          ? "Review branch commits and uncommitted changes since the merge base."
+          : "Review uncommitted changes against HEAD."}{" "}
+        Copy the prompt into your coding agent for a read-only review.
+      </p>
+      {commits && <BaseRef />}
+      {command && (
+        <Command
+          key={command}
+          label="Review prompt"
+          text={`From the repository root, run \`${command} --json\`.${commits ? " If the base ref is missing or the merge base cannot be resolved, stop and report the error. Include the resolved base SHA." : ""} Review the cited code, distinguish source findings from runtime evidence and summarize any regressions. Do not edit files or publish anything.`}
+        />
+      )}
+    </div>
+  );
+}
+
 export function AgentInstructions() {
   const { repo, con, listed } = useSelection();
   if (!repo)
@@ -318,17 +430,7 @@ export function AgentInstructions() {
         {con ? "Constellation" : "post-quantum"} index.{" "}
         <a href="#local-check">Change repository or index</a>.
       </p>
-      <div className={styles.oneOff}>
-        <h3>Run a one-time review</h3>
-        <p>
-          Copy this prompt into your coding agent to check the current checkout
-          without editing project files.
-        </p>
-        <Command
-          label="Review prompt"
-          text={`From the repository root, run \`uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${con ? " --index constellation" : ""} --base HEAD --json\`. Review the cited code, distinguish source findings from runtime evidence and summarize any regressions. HEAD covers uncommitted changes. For a pull request, use its actual base commit instead. Do not edit files or publish anything.`}
-        />
-      </div>
+      <ReviewPrompt />
       <h3>Keep the instructions in AGENTS.md</h3>
       <Command
         text={agentBlock(repo, listed, con).trimEnd()}

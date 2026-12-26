@@ -245,6 +245,7 @@
 .mode + .picker {
   margin-top: var(--space-2);
 }
+.base input,
 .picker input {
   min-width: 0;
   width: min(300px, 100%);
@@ -376,4 +377,55 @@
 }
 .oneOff button {
   color: var(--mint);
+}
+.scope, .base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-4);
+}
+.scope label {
+  height: auto;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  cursor: pointer;
+}
+.scope input {
+  accent-color: var(--mint);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+.scope label:has(:checked) {
+  color: var(--mint);
+}
+.base label {
+  height: auto;
+  border: none;
+  padding: 0;
+  background: none;
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+.base p {
+  flex-basis: 100%;
+  margin: 0 0 var(--space-3);
+}
+.base button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .oneOff .command code {
+    flex-basis: 100%;
+  }
+  .oneOff .command button {
+    order: -1;
+    margin-left: auto;
+  }
 }
