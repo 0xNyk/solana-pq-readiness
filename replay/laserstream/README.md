@@ -29,11 +29,15 @@ npm run bench:offline -- --rows
 
 Open the Markdown report in `out/` to compare five signer scenarios. The JSON report and rows file contain the same run’s measurements. No network or Helius key is needed after installation. In offline reports, each entry in `blocks` groups selected examples from one slot. These examples cannot establish mainnet overflow rates.
 
+[Browse the saved transactions](https://solpq.xyz/transactions/#saved-replay) or [download the rows](https://solpq.xyz/replay-rows.json). The browser groups examples by modeled size for the selected signer scenario. Filter links preserve the scenario and size range.
+
 Each row includes its source slot and an `inspectorUrl`. Open the link to compare the five signer scenarios in SolPQ. The Markdown report links the largest overflows to the same inspector. Saved signatures load from the published examples. Other signatures may need a node with transaction history.
 
-Omit `--rows` for a summary. The reporter retains size frequencies, block summaries and up to ten overflow examples. Byte expansion compares modeled and original bytes for the same encodable transactions.
+With `--rows`, the CLI writes each transaction to a temporary file as it processes the sample. It publishes the JSON array when the run completes. Omit `--rows` for a summary. The reporter retains size frequencies, block summaries and up to ten overflow examples. Byte expansion compares modeled and original bytes for the same encodable transactions.
 
 To verify every row against the Python model, install `numpy` and `requests` and run `python3 fixtures/crosscheck.py --offline`. The checker reads the newest offline rows file, checks the inspector links, transaction bytes and signer balances, then compares all five modeled sizes. Use `--out DIR` with both commands to select another output directory.
+
+When updating the saved examples, run the offline command with `--rows` and copy that run’s `rows-*.json` to `../../public/replay-rows.json`. The offline checker also compares the published rows with the CLI output.
 
 ## Checks
 

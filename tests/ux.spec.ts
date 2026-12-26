@@ -364,6 +364,8 @@ test.describe("two-track UX, URL deep-linking, filter recovery and report breadc
     );
     await expect(page.locator(".active-filters")).toHaveCount(0);
 
+    await expect(page).toHaveURL(/\/#repositories$/);
+
     // 5. Empty-state Reset all filters button (44px+ touch target)
     await page.locator("#search-input").fill("definitely-no-repo-match-999");
     await expect(page.locator("#repo-count")).toHaveText("0");
@@ -517,4 +519,35 @@ test.describe("two-track UX, URL deep-linking, filter recovery and report breadc
       ).toBeLessThanOrEqual(width);
     }
   });
+});
+
+test("dashboard accepts input only after URL filters are restored", async ({
+  page,
+}) => {
+  let resume!: () => void;
+  const scripts = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  const input = page.locator("#search-input");
+  await page.goto(
+    "/?search=agave&upstream=constructor&runtime=toString#repositories",
+    { waitUntil: "commit" },
+  );
+  try {
+    await expect(input).toBeVisible();
+    await expect(input).toBeDisabled();
+    await expect(page.locator("#sort")).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await expect(input).toBeEnabled();
+  await expect(page.locator("#sort")).toBeEnabled();
+  await expect(input).toHaveValue("agave");
+  await expect(page).toHaveURL(/\/\?search=agave#repositories$/);
+  await input.fill("no-repo-with-this-name-999");
+  await expect(page.locator("#repo-count")).toHaveText("0");
 });

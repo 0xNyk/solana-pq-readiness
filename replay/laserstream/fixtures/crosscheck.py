@@ -30,6 +30,9 @@ else:
 ts_rows = json.loads(rows_file.read_text())
 slots = bench["totals"]["slots"]
 if args.offline:
+    published = json.loads((REPLAY.parent / "public" / "replay-rows.json").read_text())
+    if published != ts_rows:
+        raise SystemExit("offline rows differ from public/replay-rows.json")
     groups = {}
     fixtures = json.loads((HERE / "replay-examples-full.json").read_text())
     browser = json.loads((REPLAY.parent / "public" / "replay-examples.json").read_text())
