@@ -505,7 +505,10 @@ test.describe("readiness dashboard", () => {
     await expect(page.locator("#rows .row").first()).toHaveAccessibleName(
       /Off-curve.*TxV2.*kit usage.*\/100/,
     );
-    await page.locator("#sort").focus();
+    const sort = page.locator("#sort");
+    await expect(sort).toBeEnabled();
+    await sort.focus();
+    await expect(sort).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(
       page.getByRole("combobox", { name: "PQ source check" }),

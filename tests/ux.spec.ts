@@ -540,10 +540,12 @@ test("dashboard accepts input only after URL filters are restored", async ({
   try {
     await expect(input).toBeVisible();
     await expect(input).toBeDisabled();
+    await expect(page.locator("#sort")).toBeDisabled();
   } finally {
     resume();
   }
   await expect(input).toBeEnabled();
+  await expect(page.locator("#sort")).toBeEnabled();
   await expect(input).toHaveValue("agave");
   await expect(page).toHaveURL(/\/\?search=agave#repositories$/);
   await input.fill("no-repo-with-this-name-999");
