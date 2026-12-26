@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
+import { parseArgs } from "node:util";
+import { readPinnedSource } from "./pinned-source.mjs";
 import ts from "typescript";
 import { VersionedTransaction } from "@solana/web3.js";
 
@@ -12,17 +14,18 @@ const commit = "430762bfa18d748a9b61e2b0cf0bf04301b10c02";
 const path = "src/services/bridge/sol/jupiter-service.ts";
 const sha256 =
   "353b5a2bb7a10d86256a24d9e3c4abc37ee699c5f3d0f92feb1d47302379a75a";
-const source = await fetch(
-  `https://raw.githubusercontent.com/${repo}/${commit}/${path}`,
-  { signal: AbortSignal.timeout(30000) },
-);
-assert.ok(source.ok, "Pinned source unavailable");
-const code = Buffer.from(await source.arrayBuffer());
-assert.equal(
-  createHash("sha256").update(code).digest("hex"),
+const { values } = parseArgs({
+  options: {
+    source: { type: "string" },
+    json: { type: "boolean" },
+    record: { type: "boolean" },
+  },
+});
+const code = await readPinnedSource({
+  url: `https://raw.githubusercontent.com/${repo}/${commit}/${path}`,
   sha256,
-  "Unexpected source file",
-);
+  sourceFile: values.source,
+});
 const sdk = "@solana/web3.js";
 const version = createRequire(import.meta.url)(sdk + "/package.json").version;
 assert.equal(version, "1.98.4");
@@ -136,7 +139,7 @@ const record = {
   outcomes,
 };
 const file = new URL("../../data/allbridge-reader.json", import.meta.url);
-if (process.argv[2] === "--record") {
+if (values.record) {
   writeFileSync(
     file,
     JSON.stringify({ ...record, testedAt: new Date().toISOString() }, null, 2) +
@@ -150,6 +153,8 @@ if (process.argv[2] === "--record") {
     "Reader outcomes changed. Review before publishing.",
   );
 }
-console.table(
-  outcomes.map(({ format, bytes, result }) => ({ format, bytes, result })),
-);
+if (values.json) console.log(JSON.stringify(record));
+else
+  console.table(
+    outcomes.map(({ format, bytes, result }) => ({ format, bytes, result })),
+  );

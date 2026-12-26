@@ -84,6 +84,29 @@ export default function Reviewed() {
             "npm ci --ignore-scripts --prefix compat/apps &&\nnode compat/apps/allbridge.mjs"
           }
         />
+        <details>
+          <summary>Replay offline and export JSON</summary>
+          <p>
+            Install the dependencies above while online. Save the{" "}
+            <a
+              href={`https://raw.githubusercontent.com/${reader.repo}/${reader.commit}/${reader.path}`}
+            >
+              pinned TypeScript file
+            </a>{" "}
+            as <code>jupiter-service.ts</code> in the SolPQ root. The replay
+            checks its SHA-256 before running and stops if the file differs.
+          </p>
+          <Command
+            block
+            label="Offline replay · JSON"
+            text="node compat/apps/allbridge.mjs --source ./jupiter-service.ts --json"
+          />
+          <p>
+            A successful run matches the saved results, including decode
+            failures. Check each transaction’s <code>result</code> for
+            compatibility.
+          </p>
+        </details>
         <div className={s.links}>
           <a href={reader.source}>Pinned source ↗</a>
           <a href={resolutionHref(reader.repo)}>Application retest plan →</a>

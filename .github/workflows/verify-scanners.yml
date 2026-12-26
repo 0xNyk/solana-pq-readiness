@@ -74,6 +74,8 @@ jobs:
           npm ci --ignore-scripts --prefix compat/apps --no-audit --no-fund
           npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund
           node compat/apps/payment.mjs
+      - name: Check pinned source retries and offline verification
+        run: node --test compat/apps/pinned-source.test.mjs
       - name: Replay the pinned Allbridge swap reader
         run: node compat/apps/allbridge.mjs
 
