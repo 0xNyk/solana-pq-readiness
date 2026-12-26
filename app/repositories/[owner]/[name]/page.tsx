@@ -286,7 +286,11 @@ export default async function Report(props: Props) {
               <a href={guideLink(client.repo, "local-check", true)}>
                 Check a Constellation branch
               </a>{" "}
-              or{" "}
+              ·{" "}
+              <a href={guideLink(client.repo, "agent-setup", true)}>
+                Set up Constellation agent
+              </a>{" "}
+              ·{" "}
               <a href={guideLink(client.repo, "ci-check", true)}>
                 Generate Constellation workflow
               </a>
