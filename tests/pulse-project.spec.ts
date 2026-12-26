@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import updates from "../data/project-updates.json";
+
 const project = "0xNyk/solana-pq-readiness";
 const pr153 = "https://github.com/0xNyk/solana-pq-readiness/pull/153";
 const pr154 = "https://github.com/0xNyk/solana-pq-readiness/pull/154";
@@ -10,14 +12,13 @@ test.describe("SolPQ project updates", () => {
   }) => {
     const xml = await (await request.get("/pulse.xml")).text();
     const feed = await (await request.get("/pulse.json")).json();
-    for (const url of [
-      pr153,
-      pr154,
-      "https://github.com/" + project + "/pull/159",
-    ]) {
+    for (const { pr, mergedAt, href } of updates) {
+      const url = "https://github.com/" + project + "/pull/" + pr;
       expect(xml).toContain(`<link rel="related" href="${url}"/>`);
       expect(feed.events).toContainEqual(
         expect.objectContaining({
+          at: mergedAt,
+          href,
           subject: project,
           category: "project",
           related: expect.objectContaining({ href: url }),

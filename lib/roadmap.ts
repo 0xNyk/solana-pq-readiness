@@ -1,3 +1,7 @@
+import protocol from "../data/protocol-map.json";
+import { offlineSigners } from "./offlineSigners";
+import { reportPath } from "./site";
+
 // Checked by hand against the linked sources. Update `checked` with every change.
 export const checked = "December 26, 2026";
 
@@ -255,7 +259,18 @@ export const planned: Milestone[] = [
   },
 ];
 
+const nonces = protocol.proposals.find((p) => p.id === "SIMD-0723");
+const impl = nonces?.implementations.find((i) => i.client === "Agave");
+const implementationLinks: [string, string][] = [];
+if (impl?.evidence && "number" in impl.evidence) {
+  implementationLinks.push([
+    `Agave #${impl.evidence.number} · ${impl.status}`,
+    impl.evidence.url,
+  ]);
+}
+
 export const roles: {
+  id?: string;
   name: string;
   text: string;
   links: [string, string][];
@@ -302,9 +317,16 @@ export const roles: {
     ],
   },
   {
+    id: "offline-signing",
     name: "Custody and offline signing",
-    text: "Durable nonces will be removed under SIMD-0723. Plan a move to an offline signer program, such as Programmatic Signer or Vector. Removal is expected about six months after a replacement is ready. No date is set. The Agave implementation, pull request 17685, is open and not activated.",
+    text: "SIMD-0723 proposes removing durable nonces. Identify workflows that rely on delayed signing and compare the deployment and audit status of potential replacements. An implementation PR alone does not establish activation.",
     links: [
+      ["Check activation", "/sync/?simd=0723#protocol-map"],
+      ...implementationLinks,
+      ...offlineSigners.map(({ name, repo }): [string, string] => [
+        name + " report",
+        reportPath(repo) + "#pq-evidence",
+      ]),
       [
         "Read the guidance",
         "https://solana.com/upgrades/durable-nonce-deprecation",

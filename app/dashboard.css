@@ -844,6 +844,17 @@ option {
   font-size: var(--text-label);
 }
 
+.signer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.signer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  overflow-wrap: anywhere;
+}
 .check-guide {
   margin-left: var(--space-9);
   display: inline-flex;

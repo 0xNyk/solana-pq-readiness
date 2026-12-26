@@ -1,4 +1,5 @@
 import CopyCommand from "./CopyCommand";
+import { offlineSigners } from "../lib/offlineSigners";
 import { guideLink } from "../lib/site";
 import {
   answers,
@@ -94,6 +95,10 @@ export function Evidence({
 }) {
   // A source note means that GitHub no longer serves this repository, so links into it are dead.
   const gone = !!repo.source_note;
+  const signer =
+    kind === "pq"
+      ? offlineSigners.find((s) => s.repo === repo.repo)
+      : undefined;
   const commit = `${repo.default_branch}@${repo.short_sha}`;
   return (
     <div className="details">
@@ -326,6 +331,12 @@ export function Evidence({
         </details>
       )}
       {repo.review_note && <p className="check-summary">{repo.review_note}</p>}
+      {signer && (
+        <div className="check-summary signer-links">
+          <a href={signer.evidence}>{signer.label} ↗</a>
+          <a href="/roadmap/#offline-signing">Compare offline signers →</a>
+        </div>
+      )}
       {repo.scanned_paths && (
         <p className="check-summary">
           This repository covers many chains. We scanned only its Solana code:{" "}

@@ -38,7 +38,14 @@ test("mobile Pulse leads to exact reader and SDK evidence", async ({
   await page.setViewportSize({ width: 320, height: 820 });
   for (const row of [readerProbe, reviewedRetests[0]]) {
     await page.goto("/pulse/?category=interop");
-    await page.locator('#pulse-updates a[href="' + row.href + '"]').click();
+    await expect(
+      page.getByRole("button", { name: "Interop", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    const stream = page.locator("#pulse-updates");
+    await expect(stream.locator('article[data-kind="project"]')).toHaveCount(0);
+    await stream
+      .locator('article[data-kind="interop"] a[href="' + row.href + '"]')
+      .click();
     const target = page.locator('[id="' + row.href.split("#")[1] + '"]');
     await expect(target).toBeInViewport();
     await expect(target.getByText("v2 · 8,192 B")).toBeVisible();
