@@ -1,5 +1,5 @@
 import { Start } from "./Start";
-import type { Answer, Summary } from "../lib/audit";
+import type { Summary } from "../lib/audit";
 import Methodology from "./Methodology";
 import Icon from "./Icon";
 import ReadinessMap from "./ReadinessMap";
@@ -17,8 +17,7 @@ export default function Overview({
   paper?: string;
 }) {
   const kind = paper ? "constellation" : "pq";
-  const count = (answer: Answer) =>
-    rows.filter((r) => r.support?.pq === answer).length;
+  const passed = rows.filter((r) => r.runtime_status === "PASSED").length;
   const large = rows.filter((r) => r.support?.kib12 === "YES").length;
   const sourceOnlyRows = rows.filter((r) => r.source_only);
 
@@ -46,7 +45,8 @@ export default function Overview({
           </h1>
           {!paper && (
             <div className={styles.dek}>
-              Post-quantum compatibility across Solana
+              Check post-quantum support across {rows.length} Solana
+              repositories.
             </div>
           )}
           <p>
@@ -57,16 +57,22 @@ export default function Overview({
               </>
             ) : (
               <>
-                Of {rows.length - sourceOnlyRows.length} transaction projects,{" "}
-                <strong>{count("YES")} read V2 up to 8 KiB</strong> in the
-                published tests.{" "}
-                {large === 0
-                  ? "None read 12 KiB."
-                  : large === 1
-                    ? "One reads 12 KiB."
-                    : large + " read 12 KiB."}{" "}
-                We score {sourceOnlyRows.length} programs and tools on source
-                code alone.
+                <a
+                  className={styles.evidence}
+                  href="/?track=runtime&runtime=PASSED#repositories"
+                >
+                  {passed} of {rows.length - sourceOnlyRows.length} transaction
+                  projects
+                </a>{" "}
+                passed the V2 tests through 8 KiB.{" "}
+                {large === 1 ? "One reads 12 KiB." : large + " read 12 KiB."}{" "}
+                <a
+                  className={styles.evidence}
+                  href="/?track=source#repositories"
+                >
+                  {sourceOnlyRows.length} programs and tools
+                </a>{" "}
+                have separate source checks.
               </>
             )}
           </p>
@@ -77,7 +83,7 @@ export default function Overview({
               </a>
             </div>
           ) : (
-            <Start />
+            <Start rows={rows} />
           )}
           <div className={styles.resources}>
             {!paper && (

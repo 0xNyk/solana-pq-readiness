@@ -3,18 +3,17 @@
   line-height: 1.55;
   padding-bottom: var(--space-13);
 }
-.page a,
-.strip {
+.page a {
   color: var(--accent);
   text-decoration: none;
 }
 .page a:hover,
-.strip:hover strong {
+.strip a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .page :is(a, button, input):focus-visible,
-.strip:focus-visible {
+.strip a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -198,7 +197,7 @@
     0 0 20px var(--tint);
 }
 .item h4 {
-  font-size: clamp(1.0rem, 1.6vw, 1.1875rem);
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
   margin: 0;
   letter-spacing: -0.02em;
 }
@@ -293,24 +292,13 @@
 }
 .strip {
   margin: var(--space-4) 0 var(--space-6);
-  padding: var(--space-3) var(--space-5);
-  background: linear-gradient(105deg, var(--raised), var(--panel));
+  padding: var(--space-1) var(--space-5);
+  background: var(--panel);
   border: 1px solid var(--control);
   border-radius: var(--panel-radius);
   color: var(--soft);
-  gap: var(--space-2) var(--space-4);
+  gap: 0 var(--space-5);
   font-size: var(--text-label);
-}
-.strip strong,
-.strip svg,
-.strip b {
-  color: var(--accent);
-}
-.strip b {
-  margin-left: auto;
-}
-.strip small {
-  color: var(--muted);
 }
 @media (max-width: 1050px) {
   .tools input {
@@ -350,9 +338,6 @@
   .jump {
     display: none;
   }
-  .strip small {
-    display: none;
-  }
 }
 @media (max-width: 580px) {
   .item {
@@ -387,12 +372,7 @@
     float: none;
   }
   .strip {
-    padding: var(--space-3);
-    gap: var(--space-2) var(--space-2);
-  }
-  .strip span {
-    order: 3;
-    flex-basis: 100%;
+    padding-inline: var(--space-3);
   }
   .strip svg {
     width: 24px;
@@ -516,5 +496,47 @@
   .chips button,
   .actions button {
     min-height: var(--target);
+  }
+}
+.strip a {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: var(--target);
+  font-weight: 550;
+  gap: var(--space-3);
+}
+.strip svg {
+  color: var(--mint);
+}
+.strip .headline {
+  font-weight: 450;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.headline time {
+  font: var(--text-caption) var(--mono-font);
+  color: var(--muted);
+  white-space: nowrap;
+  border-left: 1px solid var(--control);
+  padding-left: var(--space-5);
+}
+.strip .all {
+  margin-left: auto;
+}
+@media (max-width: 720px) {
+  .strip .headline {
+    order: 3;
+    flex: 1 0 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-bottom: var(--space-3);
+  }
+  .headline time {
+    border: none;
+    padding: 0;
   }
 }
