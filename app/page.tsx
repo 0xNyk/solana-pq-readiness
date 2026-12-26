@@ -15,6 +15,7 @@ import Findings from "./Findings";
 import MovedSections from "./MovedSections";
 import Metrics from "./Metrics";
 import RatumFeed from "./RatumFeed";
+import SprintInvite from "./SprintInvite";
 import "./dashboard.css";
 const { repos, edgenet_version: version, audit_date: date } = snapshot;
 const passed = snapshot.runtime_counts.PASSED;
@@ -63,8 +64,9 @@ export default function Home() {
         <ScoringExplainer />
         <AgentSetup rows={rows} />
         <RatumFeed />
+        <SprintInvite />
       </Dashboard>
-      <SiteFooter kind="pq" />
+      <SiteFooter kind="pq" page="/" />
     </>
   );
 }

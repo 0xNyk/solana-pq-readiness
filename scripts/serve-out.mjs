@@ -75,6 +75,22 @@ async function lookup(pathname) {
     cache.set(pathname, entry);
     return entry;
   } catch {
+    const extension = extname(candidate).toLowerCase();
+    if (!extension || extension === ".html") {
+      try {
+        const body = await readFile(resolve(root, "404.html"));
+        return {
+          status: 404,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": String(body.length),
+          },
+          body,
+        };
+      } catch {
+        // Fall through to the plain 404 when the export has no 404 page.
+      }
+    }
     return {
       status: 404,
       headers: { "content-type": "text/plain; charset=utf-8" },

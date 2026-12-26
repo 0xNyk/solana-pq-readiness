@@ -1,7 +1,7 @@
 import "./navigation.css";
 import type { IndexKind } from "../lib/audit";
 import { reportPages, type ReportPath } from "../lib/sections";
-import { source, siteName } from "../lib/site";
+import { siteName } from "../lib/site";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
 import Mark from "./Mark";
@@ -11,7 +11,7 @@ import styles from "./SiteHeader.module.css";
 type Page = "missing" | IndexKind | "report" | "demo" | ReportPath;
 const reports = Object.entries(reportPages);
 const pages = {
-  "More pages": {
+  Pages: {
     ...Object.fromEntries(reports.map(([path, { name }]) => [name, path])),
     "Wallet demo": "/demo/",
   },
@@ -23,9 +23,6 @@ const everySection = (page: Page) => ({
     "Scoring rules": (page === "pq" ? "" : "/") + "#scoring",
     "Mainnet programs": (page === "pq" ? "" : "/") + "#mainnet-elf-layer",
     "Wallet demo": "/demo/",
-    "Developer guide": "/developers/",
-    "Audit JSON": "/data.json",
-    "Contribute on GitHub": source,
   },
   ...Object.fromEntries(
     reports.map(([path, { name, sections }]) => [
@@ -46,8 +43,6 @@ const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
         Overview: "#content",
         Repositories: "#repositories",
         "Scoring rules": "#scoring",
-        "Constellation JSON": "/constellation.json",
-        "Contribute on GitHub": source,
       },
       ...pages,
     },
@@ -80,6 +75,7 @@ export default function SiteHeader({
   page: Page;
   hasConstellation?: boolean;
 }) {
+  const menu = sections[page] ?? everySection(page);
   return (
     <header className={styles.header}>
       <a href="#content" className={styles.skip}>
@@ -118,22 +114,30 @@ export default function SiteHeader({
           ))}
         </nav>
         <SectionMenu>
-          {Object.entries(sections[page] ?? everySection(page)).map(
-            ([title, links]) => (
-              <div key={title}>
-                <b>{title}</b>
-                {Object.entries(links)
-                  .filter(
-                    ([, href]) => href !== "#constellation" || hasConstellation,
-                  )
-                  .map(([label, href]) => (
-                    <a key={href} href={href}>
-                      {label}
-                    </a>
-                  ))}
-              </div>
-            ),
+          {!sections[page] && (
+            <div className={styles.menuPages}>
+              <b>Pages</b>
+              {reports.map(([path, { name }]) => (
+                <a key={path} href={path}>
+                  {name}
+                </a>
+              ))}
+            </div>
           )}
+          {Object.entries(menu).map(([title, links]) => (
+            <div key={title}>
+              <b>{title}</b>
+              {Object.entries(links)
+                .filter(
+                  ([, href]) => href !== "#constellation" || hasConstellation,
+                )
+                .map(([label, href]) => (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ))}
+            </div>
+          ))}
         </SectionMenu>
       </div>
     </header>

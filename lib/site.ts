@@ -17,6 +17,10 @@ if (
 }
 export const origin = configured.origin;
 export const source = "https://github.com/0xNyk/solana-pq-readiness";
+export const vardek = "https://vardek.xyz";
+export const vardekX = "https://x.com/vardek_xyz";
+export const nykX = "https://x.com/nykdotdev";
+export const nykTelegram = "https://t.me/nykdotdev";
 export function reportPath(repo: string) {
   return "/repositories/" + repo.toLowerCase() + "/";
 }

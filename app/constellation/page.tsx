@@ -129,7 +129,7 @@ export default function Constellation() {
           </p>
         </section>
       </Dashboard>
-      <SiteFooter kind="constellation" />
+      <SiteFooter kind="constellation" page="/constellation/" />
     </>
   );
 }

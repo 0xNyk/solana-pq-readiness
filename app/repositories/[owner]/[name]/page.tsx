@@ -1,3 +1,4 @@
+import SiteFooter from "../../../SiteFooter";
 import SiteHeader from "../../../SiteHeader";
 import {
   audit as snapshot,
@@ -191,8 +192,7 @@ export default async function Report(props: Props) {
             <Evidence repo={client} kind="constellation" />
           </section>
         )}
-        <footer className="flex">
-          <a href="#content">Back to top ↑</a>
+        <div className="report-actions">
           <a href={source + "/blob/main/audit.py"}>Audit methodology</a>
           <a href={"/evidence/" + repo.head_sha + ".json"}>PQ JSON</a>
           {client && (
@@ -200,8 +200,9 @@ export default async function Report(props: Props) {
               Constellation JSON
             </a>
           )}
-        </footer>
+        </div>
       </main>
+      <SiteFooter kind="pq" />
     </>
   );
 }

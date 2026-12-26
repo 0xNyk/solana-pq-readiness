@@ -27,7 +27,7 @@ export default function ReportPage({
         <ReportNavigation sections={sections} />
         {children}
       </main>
-      <SiteFooter kind="pq" />
+      <SiteFooter kind="pq" page={path} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import "./dashboard.css";
 export const metadata = { title: "Page not found | Solana PQ Readiness Index" };
@@ -5,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader page="missing" />
-      <main id="content" className="audit-report" tabIndex={-1}>
+      <main id="content" className="audit-report missing-page" tabIndex={-1}>
         <p className="meta">404</p>
         <h1>Page not found</h1>
         <p>
@@ -17,6 +18,7 @@ export default function NotFound() {
           <a href="/developers/">Developer guide</a>
         </div>
       </main>
+      <SiteFooter kind="pq" />
     </>
   );
 }
