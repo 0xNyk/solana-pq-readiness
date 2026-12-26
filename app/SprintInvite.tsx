@@ -1,4 +1,9 @@
-import { nykTelegram, vardek, vardekX } from "../lib/site";
+import {
+  nykTelegram,
+  vardekReadiness,
+  vardekSampleReport,
+  vardekX,
+} from "../lib/site";
 import styles from "./SprintInvite.module.css";
 
 export default function SprintInvite() {
@@ -18,10 +23,14 @@ export default function SprintInvite() {
           KiB with ML-DSA-44. Pinpoint wire, ALT and signer breakages, ship
           patches and CI regression tests, and get verified on solpq.xyz.
         </p>
+        <p className={styles.sample}>
+          Public sample from this index:{" "}
+          <a href={vardekSampleReport}>Squads v4 diagnostic</a>
+        </p>
       </div>
       <div className={styles.actions}>
-        <a className={styles.primary} href={vardek}>
-          Vardek
+        <a className={styles.primary} href={vardekReadiness}>
+          Readiness sprint
         </a>
         <a href={nykTelegram}>Telegram</a>
         <a href={vardekX}>@vardek_xyz</a>

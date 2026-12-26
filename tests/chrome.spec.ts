@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { source, vardek, vardekX, nykX, nykTelegram } from "../lib/site";
+import {
+  source,
+  vardek,
+  vardekReadiness,
+  vardekSampleReport,
+  vardekX,
+  nykX,
+  nykTelegram,
+} from "../lib/site";
 
 const dash = /[\u2013\u2014]/;
 
@@ -14,7 +22,12 @@ test("home page keeps a quiet private-repo sprint note above the footer", async 
   );
   await expect(invite).toContainText("8 KiB and 12 KiB");
   await expect(invite).toContainText("ML-DSA-44");
-  await expect(invite.locator(`a[href="${vardek}"]`)).toHaveText("Vardek");
+  await expect(invite.locator(`a[href="${vardekReadiness}"]`)).toHaveText(
+    "Readiness sprint",
+  );
+  await expect(invite.locator(`a[href="${vardekSampleReport}"]`)).toHaveText(
+    "Squads v4 diagnostic",
+  );
   await expect(invite.locator(`a[href="${nykTelegram}"]`)).toHaveText(
     "Telegram",
   );

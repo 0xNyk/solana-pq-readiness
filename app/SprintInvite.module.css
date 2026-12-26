@@ -25,6 +25,17 @@
   color: var(--soft);
   line-height: 1.55;
 }
+.invite p.sample {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.invite p.sample a {
+  color: var(--soft);
+}
+.invite p.sample a:hover {
+  color: var(--ink);
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
