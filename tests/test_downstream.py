@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -83,6 +87,31 @@ class DownstreamTests(unittest.TestCase):
         self.assertEqual(result["status"], "incomplete", result)
         self.assertEqual(result["changes"], [], result)
         self.assertEqual(result["reason"], "fixture or version mismatch")
+
+    def test_check_can_select_one_named_probe(self):
+        output = io.StringIO()
+        with (
+            patch.object(
+                sys, "argv", ["downstream.py", "--check", "--probe", "wallets"]
+            ),
+            contextlib.redirect_stdout(output),
+        ):
+            self.assertEqual(downstream.main(), 0)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["mode"], "baseline")
+        self.assertEqual([row["probe"] for row in report["runs"]], ["wallets"])
+
+    def test_group_and_probe_cannot_be_combined(self):
+        with (
+            patch.object(
+                sys,
+                "argv",
+                ["downstream.py", "--check", "--group", "node", "--probe", "wallets"],
+            ),
+            self.assertRaises(SystemExit) as failure,
+        ):
+            downstream.main()
+        self.assertEqual(failure.exception.code, 2)
 
 
 if __name__ == "__main__":

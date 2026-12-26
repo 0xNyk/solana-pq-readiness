@@ -1,4 +1,5 @@
 "use client";
+import { resolutionHref } from "../../lib/retest";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { releaseOf } from "../../lib/blockerLinks";
 import type { Edge } from "../../lib/graph";
@@ -243,6 +244,7 @@ export default function BlockerMap({
                 {current.edge.fixtures} V2 fixtures
               </small>
               <a href={reportPath(current.label)}>View report →</a> ·{" "}
+              <a href={resolutionHref(current.label)}>Retest plan</a> ·{" "}
               <a href={guideLink(current.label, "ci-check")}>Generate CI</a>
             </>
           ) : (

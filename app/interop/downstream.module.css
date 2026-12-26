@@ -148,3 +148,30 @@
     grid-column: 1/-1;
   }
 }
+.results[id] {
+  scroll-margin-top: 155px;
+}
+.results:target {
+  outline: 1px solid var(--mint);
+}
+.run {
+  border-top: 1px solid var(--control);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.run p {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.run code {
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 6px;
+}
+.links a {
+  min-height: 44px;
+}

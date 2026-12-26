@@ -64,6 +64,14 @@ export default function ReportNavigation({
     // finish laying out. Leave back/forward restoration and manual scroll alone.
     const fragment = location.hash;
     const target = document.getElementById(fragment.slice(1));
+    // Reload can restore scroll without reopening nested result disclosures.
+    if (target) {
+      let disclosure = target.closest("details");
+      while (disclosure) {
+        disclosure.open = true;
+        disclosure = disclosure.parentElement?.closest("details") ?? null;
+      }
+    }
     const navigation = performance.getEntriesByType("navigation")[0] as
       PerformanceNavigationTiming | undefined;
     const cancel = new AbortController();
@@ -92,8 +100,9 @@ export default function ReportNavigation({
               bar.getBoundingClientRect().bottom;
             if (
               location.hash === fragment &&
-              distance < 0 &&
-              distance > -innerHeight / 2
+              ((distance < 0 && distance > -innerHeight / 2) ||
+                (target.closest("details") &&
+                  (distance < 0 || distance > innerHeight / 2)))
             )
               target.scrollIntoView();
           }),

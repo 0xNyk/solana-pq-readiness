@@ -18,6 +18,10 @@ SolPQ publishes evidence about post-quantum transaction compatibility across the
 - Recorded payment receipt: ${officialOrigin}/payment.json
 - Source repository: ${source}
 
+## Follow a blocker
+
+In /interop.json, dependencies[].retest includes the next check, an application review prompt and links to the exact graph selection, local commands and CI. A library result leaves the application untested. downstream[].readers[] includes the operation, release, fixture outcomes, result link and probe command. Run the command from a reviewed SolPQ checkout without credentials. Exit 0 means the saved outcomes matched, including known failures. Exit 1 means a change and exit 2 means incomplete evidence or invalid arguments.
+
 ## Local review
 
 Use the upstream owner/repository name, even in a fork. The command scans local files and uploads nothing.

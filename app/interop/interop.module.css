@@ -278,3 +278,28 @@
 .list button {
   height: auto;
 }
+.next {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 6px;
+}
+.next p {
+  margin-bottom: 6px;
+}
+.next summary {
+  font-size: 14px;
+  color: var(--mint);
+  min-height: 44px;
+}
+.detail .links {
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+.detail .links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.detail {
+  scroll-margin-top: 8rem;
+}

@@ -257,7 +257,7 @@ python3 scripts/downstream.py --check
 python3 scripts/downstream.py --group node --output /tmp/downstream.json
 ```
 
-The first command validates the saved cases offline. The second runs the wallet, payment, Helius and provider probes with Node 22 and npm. Other groups are `native` (C and Go), `rust` (Agave and ShredStream) and `stream` (Yellowstone with protobuf). Omit `--group` to run all ten probes. Use a clean checkout with no credentials. These commands build third-party readers and leave the published results untouched.
+The first command validates the saved cases offline. The second runs the wallet, payment, Helius and provider probes with Node 22 and npm. Other groups are `native` (C and Go), `rust` (Agave and ShredStream) and `stream` (Yellowstone with protobuf). For a single reader suite, run `python3 scripts/downstream.py --probe helius` or copy the command from an expanded [Interop row](https://solpq.xyz/interop/#downstream). Choose either `--probe` or `--group`. Omit both to run all ten probes. Use a clean checkout with no credentials. These commands build third-party readers and leave the published results untouched.
 
 The runner returns 0 when outcomes match the snapshot, including known failures. It returns 1 for changed outcomes in either direction and 2 for incomplete evidence. Download the corresponding group artifact and review the exact fixture differences before updating the index.
 

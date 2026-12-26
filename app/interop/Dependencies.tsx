@@ -2,7 +2,8 @@
 import { useState, useCallback } from "react";
 import type { Resolved } from "../../lib/resolved";
 import { evidenceLabels } from "../../lib/evidence-labels";
-import { guideLink, reportPath } from "../../lib/site";
+import { retestPlan } from "../../lib/retest";
+import Command from "../CopyCommand";
 import { useSyncLocation } from "../sync/useSyncLocation";
 import s from "./interop.module.css";
 const empty = { repo: "", family: "", evidence: "", q: "" };
@@ -40,6 +41,7 @@ export default function Dependencies({ rows }: { rows: Resolved[] }) {
   const row = state.repo
     ? matches.find((r) => r.repo === state.repo)
     : matches[0];
+  const plan = row ? retestPlan(row) : null;
   return (
     <section className={s.block} id="resolved-dependencies">
       <div className={s.head}>
@@ -125,8 +127,8 @@ export default function Dependencies({ rows }: { rows: Resolved[] }) {
             ))}
           </div>
         </div>
-        {row ? (
-          <div className={s.detail}>
+        {row && plan ? (
+          <div id="retest-plan" className={s.detail} key={row.repo}>
             <div className={s.flow}>
               <div>
                 <small>Library test</small>
@@ -168,9 +170,24 @@ export default function Dependencies({ rows }: { rows: Resolved[] }) {
                 ))}
               </details>
             )}
+            <div className={s.next}>
+              <h3>Retest the application</h3>
+              <p>
+                {plan.next} Run the{" "}
+                <a href={plan.links.fixtures}>saved wires ↗</a> through the
+                application before changing its verdict.
+              </p>
+              <details>
+                <summary>Review and copy the agent prompt</summary>
+                <Command block label="Retest prompt" text={plan.prompt} />
+              </details>
+            </div>
             <div className={s.links}>
-              <a href={reportPath(row.repo)}>Project report →</a>
-              <a href={guideLink(row.repo, "ci-check")}>Generate CI →</a>
+              <a href={plan.links.local}>Check locally →</a>
+              <a href={plan.links.agent}>Set up agent →</a>
+              <a href={plan.links.ci}>Generate CI →</a>
+              <a href={plan.links.report}>Project report →</a>
+              <a href={plan.links.graph}>View in blocker graph →</a>
               <a
                 href={
                   "/sync/?project=" +
