@@ -1,3 +1,4 @@
+import { upstreamBlockers } from "../../lib/blockers";
 import { reportPages } from "../../lib/sections";
 import { pageMetadata } from "../../lib/site";
 import ReportPage from "../ReportPage";
@@ -15,7 +16,17 @@ export const viewport = { themeColor: "#09090b" };
 
 export default function Page() {
   return (
-    <ReportPage path={path}>
+    <ReportPage
+      path={path}
+      summary={{
+        title: "Blocked repositories",
+        section: "upstream-blockers",
+        groups: [
+          ["Direct test failures", upstreamBlockers.totalDirectFailed],
+          ["Downstream", upstreamBlockers.totalDownstreamBlocked],
+        ],
+      }}
+    >
       <UpstreamBlockers />
       <ValidatorClients />
       <WalletCustody />

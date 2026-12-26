@@ -15,6 +15,9 @@ import Commands, {
 } from "./Commands";
 import styles from "./guide.module.css";
 
+const sourceOnly = snapshot.repos.filter(
+  (row) => "source_only" in row && row.source_only,
+).length;
 const path = "/developers/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
@@ -22,7 +25,17 @@ export const viewport = { themeColor: "#09090b" };
 const workflow = readFileSync("public/solpq.yml", "utf8");
 export default function Page() {
   return (
-    <ReportPage path={path}>
+    <ReportPage
+      path={path}
+      summary={{
+        title: "Indexed repositories",
+        section: "raise-your-score",
+        groups: [
+          ["Transaction projects", snapshot.repos.length - sourceOnly],
+          ["Programs and tools", sourceOnly],
+        ],
+      }}
+    >
       <div className={styles.guide}>
         <section id="raise-your-score" className={styles.start}>
           <div className={styles.steps}>

@@ -12,6 +12,12 @@ html {
   --mono-font: var(--jetbrains), ui-monospace, monospace;
   --canvas: #090e17;
   --panel: #101824;
+  --chart-panel: #0e1622;
+  --tile-mask: repeating-linear-gradient(
+    90deg,
+    black 0 9px,
+    transparent 9px 11px
+  );
   --raised: #1a2636;
   --line: #1a2636;
   --control: #2d3b50;

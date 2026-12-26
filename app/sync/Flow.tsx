@@ -164,6 +164,7 @@ export default function Flow({
   const repo = selected.repo;
   return (
     <div className={s.flow} role="group" aria-label="Project dependency flow">
+      <span className={s.flowLabel}>Dependency route</span>
       <Branch
         disabled={disabled}
         side="left"

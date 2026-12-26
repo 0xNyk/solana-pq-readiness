@@ -2,14 +2,24 @@
   display: grid;
   grid-template-columns: 1fr 24% 1fr;
   align-items: center;
-  padding: 0 3% 30px;
+  padding: 42px 3% 30px;
   margin: 15px 0 20px;
   border: 1px solid var(--control);
   border-radius: 18px;
   isolation: isolate;
   position: relative;
   background:
-    radial-gradient(ellipse at center, #18284488, transparent 68%), #0b121e;
+    radial-gradient(ellipse at center, #18284488, transparent 68%),
+    var(--chart-panel);
+}
+.flowLabel {
+  position: absolute;
+  top: 14px;
+  left: clamp(14px, 3%, 32px);
+  color: var(--muted);
+  font: 11px/1 var(--mono-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .flow::before {
   content: "";
@@ -43,11 +53,13 @@
   align-items: center;
   gap: 8px;
   grid-column: 1/-1;
-  color: var(--soft);
-  font-size: 14px;
+  color: var(--muted);
+  font: 11px var(--mono-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .caption b {
-  font: 500 12px var(--mono-font);
+  font: 600 12px var(--mono-font);
   color: var(--tone);
 }
 .flow .caption button {
@@ -56,7 +68,9 @@
   margin-left: 4px;
   padding: 0;
   color: var(--tone);
-  font-size: 13px;
+  font: 600 12px var(--ui-font);
+  letter-spacing: 0;
+  text-transform: none;
 }
 .stations {
   display: grid;
@@ -71,8 +85,8 @@
   width: 100%;
   min-width: 0;
   height: 64px;
-  background: #111c2a;
-  border-color: #314056;
+  background: #111d2b;
+  border-color: var(--control);
   border-radius: 12px;
   text-align: left;
   color: var(--tone);
@@ -121,7 +135,7 @@
   padding: 22px 6px;
   border-radius: 16px;
   background:
-    linear-gradient(#142437, #101927) padding-box,
+    linear-gradient(#142437, #111d2b) padding-box,
     linear-gradient(110deg, var(--accent), var(--violet)) border-box;
   border: 1px solid transparent;
   text-align: center;
@@ -147,6 +161,10 @@
   font-size: 13px;
   text-decoration: none;
 }
+.flow .hub a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .signal {
     animation: move 1.65s ease-in-out 2 forwards;
@@ -163,7 +181,7 @@
 @media (max-width: 850px) {
   .flow {
     grid-template-columns: 1fr;
-    padding: 6px 14px 14px;
+    padding: 36px 14px 14px;
     gap: 15px;
   }
   .flow .branch {
@@ -214,11 +232,11 @@
     position: absolute;
     bottom: 100%;
     color: var(--accent);
-    height: 28px;
+    height: 22px;
     left: 50%;
   }
   .hub::after {
-    top: 100%;
+    top: calc(100% + 4px);
     color: var(--violet);
   }
   .hub a {

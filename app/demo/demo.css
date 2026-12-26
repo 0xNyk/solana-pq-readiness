@@ -1,11 +1,10 @@
 :root {
   --mono: var(--mono-font);
   --bg: var(--canvas);
-  --surface: var(--panel);
+  --surface: var(--chart-panel);
   --surface-2: var(--panel);
   --border: var(--line);
   --text: var(--ink);
-  --accent: var(--ink);
   --accent-2: var(--soft);
   --warn: var(--gold);
   --danger: var(--red);
@@ -118,10 +117,11 @@ a:hover {
 
 h1 {
   margin: 0 0 6px;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(32px, 4vw, 52px);
   line-height: 1.15;
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.045em;
+  font-weight: 620;
 }
 
 .subtitle {
@@ -159,8 +159,8 @@ h1 {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--control);
+  border-radius: 18px;
   padding: 20px;
   min-width: 0;
   overflow-wrap: anywhere;

@@ -22,7 +22,22 @@ export const viewport = { themeColor: "#09090b" };
 const stamp = (time: string) => time.slice(0, 16).replace("T", " ") + " UTC";
 export default function Page() {
   return (
-    <ReportPage path={path}>
+    <ReportPage
+      path={path}
+      summary={{
+        title: "Latest updates",
+        section: "pulse-updates",
+        groups: [
+          ["Readiness", "readiness"],
+          ["Validators", "validators"],
+          ["Protocol", "protocol"],
+          ["SolPQ", "project"],
+        ].map(([label, category]) => [
+          label,
+          pulse.events.filter((event) => event.category === category).length,
+        ]),
+      }}
+    >
       <div className={s.page}>
         <section id="pulse-updates" className={s.grid}>
           <Timeline events={pulse.events} subjects={watchSubjects} />

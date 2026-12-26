@@ -49,7 +49,7 @@
 .map {
   --pad: clamp(16px, 1.5vw, 24px);
   min-width: 0;
-  background: #0e1622;
+  background: var(--chart-panel);
   border: 1px solid var(--control);
   border-radius: 18px;
   color: var(--ink);
