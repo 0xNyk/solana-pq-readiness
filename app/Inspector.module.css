@@ -110,3 +110,76 @@
     font-size: 16px;
   }
 }
+.scenarios {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--control);
+  font-size: 14px;
+}
+.scenarios h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.scenarios p {
+  max-width: 76ch;
+  color: var(--soft);
+  line-height: 1.55;
+  margin: 8px 0 14px;
+}
+.scenarios table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.scenarios th,
+.scenarios td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--control);
+}
+.scenarios thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.scenarios td:nth-child(2),
+.scenarios td:nth-child(3),
+.scenarios th:nth-child(2),
+.scenarios th:nth-child(3) {
+  text-align: right;
+  white-space: nowrap;
+}
+.scenarios :is(td, th):last-child {
+  padding-left: 20px;
+}
+.scenarios summary,
+.scenarios a {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.scenarios a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+@media (max-width: 540px) {
+  .scenarios table {
+    font-size: 12px;
+  }
+  .scenarios th,
+  .scenarios td {
+    padding: 9px 3px;
+  }
+  .scenarios :is(td, th):last-child {
+    padding-left: 5px;
+  }
+  .scenarios td span {
+    padding-inline: 5px;
+    white-space: normal;
+    text-wrap: balance;
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}

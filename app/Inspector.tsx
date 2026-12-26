@@ -4,7 +4,6 @@ import {
   EDGENET_LIMIT,
   fromBase64,
   MODEL_LIMIT,
-  newAccountSigners,
   rankPrice,
   readInput,
   rebuild,
@@ -13,6 +12,13 @@ import {
   wireSize,
   type Rebuilt,
 } from "../lib/inspect";
+import {
+  SCENARIOS,
+  signerBalances,
+  pqSigners,
+  modeledSize,
+  type Scenario,
+} from "../replay/laserstream/src/scenarios";
 import styles from "./Inspector.module.css";
 import TableScroll from "./TableScroll";
 
@@ -28,7 +34,7 @@ type Fetched = {
 };
 type Result = {
   tx: Rebuilt;
-  created: number;
+  balances?: ReturnType<typeof signerBalances>;
   source: string;
   signature?: string;
 };
@@ -92,6 +98,75 @@ function verdict(tx: Rebuilt, bytes: number) {
   if (bytes <= EDGENET_LIMIT) return { text: "Fits 8 KiB", tone: "tag-mint" };
   if (bytes <= MODEL_LIMIT) return { text: "Needs 12 KiB", tone: "tag-gold" };
   return { text: "Over 12 KiB", tone: "tag-red" };
+}
+
+const labels: Record<Scenario, string> = {
+  payer: "Fee payer only",
+  sponsored: "Sponsored",
+  funded: "Funded signers",
+  wallets: "Wallets",
+  all: "Every signer",
+};
+
+function SignerScenarios({ tx, balances }: Result) {
+  const scenarios = balances ? SCENARIOS : (["payer", "all"] as const);
+  return (
+    <section className={styles.scenarios} aria-labelledby="signer-heading">
+      <h3 id="signer-heading">ML-DSA-44 signer scenarios</h3>
+      <p>
+        {balances
+          ? "Compare which signers use ML-DSA-44. The remaining signers use Ed25519."
+          : "This input lacks signer balances. Use a transaction signature to compare the three balance-based scenarios."}
+      </p>
+      <table aria-labelledby="signer-heading">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>PQ keys</th>
+            <th>Size</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {scenarios.map((key) => {
+            const count = pqSigners(
+              key,
+              tx.signers,
+              balances?.oneOff ?? 0,
+              balances?.unfunded ?? 0,
+            );
+            const size = modeledSize(tx.messageBytes, count, tx.signers);
+            const { text, tone } = verdict(tx, size);
+            return (
+              <tr key={key}>
+                <th scope="row">{labels[key]}</th>
+                <td>
+                  {count} / {tx.signers}
+                </td>
+                <td>{fmt(size)} B</td>
+                <td>
+                  <span className={tone}>{text}</span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {balances && (
+        <details>
+          <summary>How the replay counts wallets</summary>
+          <p>
+            The model treats a signer that starts at zero SOL and gains funds as
+            a newly created account. Wallets exclude those keys. Funded signers
+            also exclude keys with zero SOL before and after the transaction.
+            Sponsored keeps the payer on Ed25519 when another wallet can sign
+            with ML-DSA-44. Otherwise the payer uses ML-DSA-44.
+          </p>
+        </details>
+      )}
+      <a href="#laserstream">Replay the saved transactions locally →</a>
+    </section>
+  );
 }
 
 function Reasons({ tx, created }: { tx: Rebuilt; created: number }) {
@@ -160,16 +235,21 @@ export default function Inspector({ sample }: { sample: string }) {
     try {
       const { signature, raw } = readInput(text);
       let next: Result;
-      if (raw) next = { tx: rebuild(raw), created: 0, source: "Pasted bytes" };
+      if (raw) next = { tx: rebuild(raw), source: "Pasted bytes" };
       else {
         const saved = await savedExample(signature);
+        if (run !== latest.current) return;
         if (!saved && node && !/^https?:\/\/\S+$/.test(node))
           throw new Error("Enter the RPC address as a full https:// URL.");
         const found = saved ?? (await fromRpc(signature, node || RPC));
         const tx = rebuild(fromBase64(found.transaction));
         next = {
           tx,
-          created: newAccountSigners(tx, found.preBalances, found.postBalances),
+          balances: signerBalances(
+            tx.signers,
+            found.preBalances,
+            found.postBalances,
+          ),
           source: saved
             ? "Saved with the mainnet sample"
             : "Fetched from " + new URL(node || RPC).host,
@@ -243,7 +323,18 @@ export default function Inspector({ sample }: { sample: string }) {
             spellCheck={false}
             autoComplete="off"
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => {
+              setInput(event.target.value);
+              latest.current++;
+              setBusy(false);
+              setResult(undefined);
+              setError("");
+              const url = new URL(location.href);
+              if (url.searchParams.has("sig")) {
+                url.searchParams.delete("sig");
+                history.replaceState(history.state, "", url);
+              }
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
@@ -280,8 +371,8 @@ export default function Inspector({ sample }: { sample: string }) {
           </details>
         </div>
         <p className={styles.privacy}>
-          Signatures are looked up through PublicNode unless you choose another
-          node. Pasted transactions and your RPC address stay in this page.
+          Saved examples load from SolPQ. Other signatures go to PublicNode or
+          your chosen RPC node. Pasted transaction bytes stay in your browser.
         </p>
       </form>
       <div aria-live="polite">
@@ -342,7 +433,8 @@ export default function Inspector({ sample }: { sample: string }) {
                 </tbody>
               </table>
             </TableScroll>
-            <Reasons tx={result.tx} created={result.created} />
+            <SignerScenarios {...result} />
+            <Reasons tx={result.tx} created={result.balances?.oneOff ?? 0} />
           </div>
         )}
       </div>

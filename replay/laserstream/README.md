@@ -29,7 +29,11 @@ npm run bench:offline -- --rows
 
 Open the Markdown report in `out/` to compare five signer scenarios. The JSON report and rows file contain the same run’s measurements. No network or Helius key is needed after installation. In offline reports, each entry in `blocks` groups selected examples from one slot. These examples cannot establish mainnet overflow rates.
 
-To verify every row against the Python model, install `numpy` and `requests` and run `python3 fixtures/crosscheck.py --offline`. The checker reads the newest offline rows file, verifies transaction identities and compares all five modeled sizes. Use `--out DIR` with both commands to select another output directory.
+Each row includes its source slot and an `inspectorUrl`. Open the link to compare the five signer scenarios in SolPQ. The Markdown report links the largest overflows to the same inspector. Saved signatures load from the published examples. Other signatures may need a node with transaction history.
+
+Omit `--rows` for a summary. The reporter retains size frequencies, block summaries and up to ten overflow examples. Byte expansion compares modeled and original bytes for the same encodable transactions.
+
+To verify every row against the Python model, install `numpy` and `requests` and run `python3 fixtures/crosscheck.py --offline`. The checker reads the newest offline rows file, checks the inspector links, transaction bytes and signer balances, then compares all five modeled sizes. Use `--out DIR` with both commands to select another output directory.
 
 ## Checks
 

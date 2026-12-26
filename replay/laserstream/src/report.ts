@@ -8,7 +8,8 @@ import {
   type TxRow,
 } from "./model.ts";
 import {
-  programStats,
+  ScenarioAccumulator,
+  ProgramAccumulator,
   summarizeRows,
   type BlockReport,
   type ProgramStats,
@@ -25,6 +26,12 @@ export interface OverflowExample {
   sizes: Record<Scenario, number | null>;
   programs: string[];
 }
+
+export type OutputRow = TxRow & {
+  seq: number;
+  slot: number;
+  inspectorUrl: string;
+};
 
 export interface Benchmark {
   schema: "helius-laserstream-pq/benchmark@1";
@@ -56,13 +63,21 @@ function ratio(a: number, b: number): number {
   return b === 0 ? 0 : Math.round((1000 * a) / b) / 1000;
 }
 
-export function createBenchmark(mode: Benchmark["mode"]) {
+export function createBenchmark(
+  mode: Benchmark["mode"],
+  options: { rows?: boolean } = {},
+) {
   const blockReports: BlockReport[] = [];
-  const allRows: TxRow[] = [];
+  const outputRows: OutputRow[] = [];
   const examples: OverflowExample[] = [];
+  const scenarios = Object.fromEntries(
+    SCENARIOS.map((s) => [s, new ScenarioAccumulator()]),
+  ) as Record<Scenario, ScenarioAccumulator>;
+  const programs = new ProgramAccumulator();
   let txTotal = 0,
     votes = 0,
-    decodeErrors = 0;
+    decodeErrors = 0,
+    originalWireBytes = 0;
 
   function addBlock(b: SampledBlock) {
     const rows: TxRow[] = [];
@@ -80,7 +95,12 @@ export function createBenchmark(mode: Benchmark["mode"]) {
     votes += v;
     decodeErrors += errs;
     const scen = summarizeRows(rows);
-    const original = rows.reduce((a, r) => a + r.originalBytes, 0);
+    // A row with no encodable V2 message has no size in any scenario.
+    const modeledOriginal = rows.reduce(
+      (sum, r) => sum + (r.messageBytes === null ? 0 : r.originalBytes),
+      0,
+    );
+    const original = rows.reduce((total, row) => total + row.originalBytes, 0);
     const versions: Record<string, number> = {};
     for (const r of rows)
       versions[String(r.version)] = (versions[String(r.version)] ?? 0) + 1;
@@ -105,13 +125,23 @@ export function createBenchmark(mode: Benchmark["mode"]) {
       originalWireBytes: original,
       scenarios: scen,
       expansionRatio: Object.fromEntries(
-        SCENARIOS.map((s) => [s, ratio(scen[s].modeledBytes, original)]),
+        SCENARIOS.map((s) => [s, ratio(scen[s].modeledBytes, modeledOriginal)]),
       ) as Record<Scenario, number>,
     });
     for (const r of rows) {
-      allRows.push(r);
-      if ((r.sizes.all ?? 0) > 8192 || (r.sizes.wallets ?? 0) > 8192) {
-        examples.push({
+      originalWireBytes += r.originalBytes;
+      for (const s of SCENARIOS) scenarios[s].add(r.sizes[s], r.originalBytes);
+      programs.add(r);
+      if (options.rows)
+        outputRows.push({
+          ...r,
+          seq: outputRows.length,
+          slot: b.slot,
+          inspectorUrl:
+            "https://solpq.xyz/transactions/?sig=" + r.signature + "#inspector",
+        });
+      if ((r.sizes.all ?? 0) > (examples[9]?.sizes.all ?? 8192)) {
+        const example = {
           slot: b.slot,
           signature: r.signature,
           version: String(r.version),
@@ -119,14 +149,17 @@ export function createBenchmark(mode: Benchmark["mode"]) {
           messageBytes: r.messageBytes,
           sizes: r.sizes,
           programs: r.programs,
-        });
+        };
+        examples.push(example);
+        examples.sort((a, b) => (b.sizes.all ?? 0) - (a.sizes.all ?? 0));
+        examples.splice(10);
       }
     }
   }
   function finish(endpointLabel: string, skipped?: number[]) {
-    const scen = summarizeRows(allRows);
-    const original = allRows.reduce((a, r) => a + r.originalBytes, 0);
-    examples.sort((a, b) => (b.sizes.all ?? 0) - (a.sizes.all ?? 0));
+    const scen = Object.fromEntries(
+      SCENARIOS.map((s) => [s, scenarios[s].stats()]),
+    ) as Record<Scenario, ScenarioStats>;
     const bench: Benchmark = {
       schema: "helius-laserstream-pq/benchmark@1",
       generatedAt: new Date().toISOString(),
@@ -165,21 +198,24 @@ export function createBenchmark(mode: Benchmark["mode"]) {
         slots: blockReports.map((b) => b.slot),
         transactionsTotal: txTotal,
         voteTransactions: votes,
-        nonVoteTransactions: allRows.length,
+        nonVoteTransactions: txTotal - votes - decodeErrors,
         decodeErrors,
-        unencodableAsV2: allRows.filter((r) => r.messageBytes === null).length,
-        originalWireBytes: original,
+        unencodableAsV2: txTotal - votes - decodeErrors - scen.payer.measured,
+        originalWireBytes,
         scenarios: scen,
         expansionRatio: Object.fromEntries(
-          SCENARIOS.map((s) => [s, ratio(scen[s].modeledBytes, original)]),
+          SCENARIOS.map((s) => [
+            s,
+            ratio(scen[s].modeledBytes, scenarios[s].originalWireBytes()),
+          ]),
         ) as Record<Scenario, number>,
       },
       blocks: blockReports,
-      programs: programStats(allRows),
-      largestOverflows: examples.slice(0, 10),
+      programs: programs.stats(),
+      largestOverflows: examples,
       ...(skipped && skipped.length ? { skippedSlots: skipped } : {}),
     };
-    return { bench, rows: allRows };
+    return { bench, rows: outputRows };
   }
   return { addBlock, finish };
 }
@@ -257,7 +293,7 @@ export function toMarkdown(b: Benchmark): string {
     );
     for (const e of b.largestOverflows) {
       L.push(
-        `| ${e.slot} | [${e.signature.slice(0, 12)}…](https://solscan.io/tx/${e.signature}) | ${e.version} | ${e.signers} | ${e.messageBytes} | ${e.sizes.payer} | ${e.sizes.wallets} | ${e.sizes.all} | ${e.programs.join(", ")} |`,
+        `| ${e.slot} | [${e.signature.slice(0, 12)}…](https://solscan.io/tx/${e.signature}) · [inspect](https://solpq.xyz/transactions/?sig=${e.signature}#inspector) | ${e.version} | ${e.signers} | ${e.messageBytes} | ${e.sizes.payer} | ${e.sizes.wallets} | ${e.sizes.all} | ${e.programs.join(", ")} |`,
       );
     }
     L.push("");
