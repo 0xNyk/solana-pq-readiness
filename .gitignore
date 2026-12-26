@@ -59,6 +59,9 @@ Thumbs.db
 *.swo
 *~
 
+# Helius LaserStream harness outputs
+/replay/laserstream/out/
+
 # Local previews and launch drafts
 /site_preview.png
 /site_preview_v2.png

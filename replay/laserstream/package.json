@@ -1,0 +1,28 @@
+{
+  "name": "helius-laserstream-pq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mainnet TxV2 + ML-DSA-44 congestion benchmark over Helius RPC and LaserStream gRPC",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "bench": "tsx src/cli.ts",
+    "bench:rpc": "tsx src/cli.ts --mode rpc-sample",
+    "bench:laserstream": "tsx src/cli.ts --mode laserstream",
+    "crosscheck": "python3 fixtures/crosscheck.py"
+  },
+  "dependencies": {
+    "helius-laserstream": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
