@@ -58,7 +58,7 @@ jobs:
           pnpm install --frozen-lockfile --ignore-scripts
       - name: Type-check and test the LaserStream harness
         run: |
-          npm ci --prefix replay/laserstream --no-audit --no-fund
+          npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
           npm run typecheck --prefix replay/laserstream
           npm test --prefix replay/laserstream
       # next build type-checks too, but through the TypeScript API it drops *.spec.ts diagnostics,

@@ -65,7 +65,7 @@ export function scenarioStats(rows: TxRow[], s: Scenario): ScenarioStats {
     rescuedBy12k: o8 - o12,
     pctRescuedBy12k: pct(o8 - o12, o8),
     modeledBytes: sizes.reduce((a, b) => a + b, 0),
-    maxBytes: sizes.length ? Math.max(...sizes) : 0,
+    maxBytes: sizes.reduce((max, size) => Math.max(max, size), 0),
     medianBytes: median(sizes),
   };
 }

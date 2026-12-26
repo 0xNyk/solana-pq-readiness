@@ -28,6 +28,7 @@ export async function rpcCall<T>(method: string, params: unknown[], tries = 5): 
     try {
       const res = await fetch(rpcUrl(), {
         method: "POST",
+        signal: AbortSignal.timeout(60000),
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
       });
@@ -83,10 +84,11 @@ export async function getBlock(slot: number): Promise<SampledBlock | null> {
     if (code === -32007 || code === -32009 || code === -32004) return null; // skipped slot
     throw e;
   }
-  if (!b) return null;
+  if (b === null) return null;
+  if (!Array.isArray(b?.transactions)) throw new Error("Missing block transactions");
   const txs: TxInput[] = [];
   for (const t of b.transactions) {
-    if (!t.meta) continue;
+    if (!t.meta) throw new Error("Missing transaction metadata at slot " + slot);
     const la = t.meta.loadedAddresses ?? {};
     txs.push({
       raw: Uint8Array.from(Buffer.from(t.transaction[0], "base64")),
@@ -109,11 +111,12 @@ export async function sampleLatestBlocks(n: number, startSlot?: number): Promise
   const blocks: SampledBlock[] = [];
   const skipped: number[] = [];
   let guard = 0;
-  while (blocks.length < n && guard++ < n * 10 + 50) {
+  while (slot >= 0 && blocks.length < n && guard++ < n * 10 + 50) {
     const b = await getBlock(slot);
     if (b) blocks.push(b);
     else skipped.push(slot);
     slot--;
   }
+  if (blocks.length !== n) throw new Error(`Incomplete RPC sample: got ${blocks.length} of ${n} blocks`);
   return { blocks: blocks.reverse(), skipped };
 }

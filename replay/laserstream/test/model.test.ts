@@ -156,6 +156,41 @@ test("API key redaction", () => {
 
 test("region endpoints", () => {
   assert.equal(resolveEndpoint("fra"), "https://laserstream-mainnet-fra.helius-rpc.com");
-  assert.equal(resolveEndpoint("https://laserstream-devnet-ewr.helius-rpc.com"), "https://laserstream-devnet-ewr.helius-rpc.com");
+  assert.throws(() => resolveEndpoint("https://laserstream-devnet-ewr.helius-rpc.com"));
+  assert.equal(resolveEndpoint(resolveEndpoint("fra")), resolveEndpoint("fra"));
   assert.throws(() => resolveEndpoint("mars"));
+});
+
+import { scenarioStats } from "../src/aggregate.ts";
+import { createBenchmark } from "../src/report.ts";
+import { sampleLatestBlocks } from "../src/rpc.ts";
+
+test("large samples do not spread transaction sizes into function arguments", () => {
+  const row = measureTx(0, input(Object.values(fixtures)[0]))!;
+  const stats = scenarioStats(Array(300000).fill(row), "all");
+  assert.equal(stats.measured, 300000);
+  assert.equal(stats.maxBytes, row.sizes.all);
+});
+
+test("incomplete RPC samples fail instead of publishing fewer slots", async (t) => {
+  const previous = process.env.HELIUS_API_KEY;
+  process.env.HELIUS_API_KEY = "offline";
+  t.mock.method(globalThis, "fetch", async () => Response.json({result: null}));
+  try {
+    await assert.rejects(sampleLatestBlocks(2, 1), /Incomplete RPC sample/);
+  } finally {
+    if (previous === undefined) delete process.env.HELIUS_API_KEY;
+    else process.env.HELIUS_API_KEY = previous;
+  }
+});
+
+test("incremental block reports retain slot order and count decode errors separately", () => {
+  const sample = createBenchmark("laserstream");
+  const tx = input(Object.values(fixtures)[0]);
+  for (const slot of [42,43]) sample.addBlock({slot, source:"laserstream",blockTime:null,txs:[tx,{...tx, raw:new Uint8Array()}]});
+  const {bench} = sample.finish("offline");
+  assert.deepEqual(bench.totals.slots,[42,43]);
+  assert.equal(bench.totals.decodeErrors,2);
+  assert.equal(bench.totals.nonVoteTransactions,2);
+  assert.equal(bench.totals.voteTransactions,0);
 });

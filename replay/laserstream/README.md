@@ -30,7 +30,7 @@ npm run typecheck
 npm test
 ```
 
-`npm test` runs 8 unit tests. They cover the slot sizes, signer scenarios, base58, compact-u16, the 20 saved replay examples (legacy, v0 and v1), gRPC re-serialization, API key redaction and region endpoints. The tests do not need a network or an API key.
+`npm test` runs offline unit tests. They cover the slot sizes, signer scenarios, base58, compact-u16, the 20 saved replay examples (legacy, v0 and v1), gRPC re-serialization, API key redaction and region endpoints. The tests do not need a network or an API key.
 
 ## Run today: RPC sample
 
@@ -49,7 +49,7 @@ npm run bench:laserstream -- --blocks 1000 --region fra
 # same as: npx tsx src/cli.ts --mode laserstream --blocks 1000 --region fra
 ```
 
-Options: `--region` `ewr|pitt|slc|lax|lon|ams|fra|tyo|sgp` (default `fra`, Frankfurt) or a full endpoint URL; `--endpoint URL` overrides; `--commitment confirmed|finalized` (default `confirmed`); `--timeout-s S`; `--out DIR`.
+Options: `--region` `ewr|pitt|slc|lax|lon|ams|fra|tyo|sgp` (default `fra`, Frankfurt) or the matching HTTPS mainnet URL; `--endpoint URL` overrides; `--commitment confirmed|finalized` (default `confirmed`); `--timeout-s S`; `--out DIR`.
 
 Output: `out/benchmark-<timestamp>.json` (machine readable) and `out/benchmark-<timestamp>.md` (summary). Timestamps in file names are UTC. `out/` is gitignored.
 
@@ -73,8 +73,8 @@ node fixtures/fetch-examples.mjs
 
 - SDK: `helius-laserstream` v2 (installed 2.1.0), Rust core with NAPI bindings. `@triton-one/yellowstone-grpc` also works because LaserStream is wire-compatible with Yellowstone gRPC.
 - Auth: the Helius API key, sent as the gRPC `x-token` metadata header (`apiKey` in the SDK config, `xToken` in the Yellowstone client).
-- Mainnet endpoints: `https://laserstream-mainnet-<region>.helius-rpc.com` for regions ewr, pitt, slc, lax, lon, ams, fra, tyo, sgp. Devnet: `https://laserstream-devnet-ewr.helius-rpc.com`.
-- Plans: mainnet LaserStream needs Business or Professional; devnet is on all plans.
+- Mainnet endpoints: `https://laserstream-mainnet-<region>.helius-rpc.com` for regions ewr, pitt, slc, lax, lon, ams, fra, tyo, sgp. The harness accepts only these mainnet endpoints so reports identify the correct cluster.
+- Plans: mainnet LaserStream needs Business or Professional.
 - gRPC block updates carry structured protobuf transactions, not raw bytes. `src/grpc-convert.ts` re-serializes them to the exact wire bytes, and the unit tests confirm byte-for-byte equality with the RPC base64 payloads for legacy, v0 and v1 transactions.
 
 ## Byte model (same as this repository's replay)

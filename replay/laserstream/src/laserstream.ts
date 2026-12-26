@@ -19,9 +19,11 @@ export const REGIONS: Record<string, string> = {
 };
 
 export function resolveEndpoint(regionOrEndpoint: string): string {
-  if (/^https?:\/\//.test(regionOrEndpoint)) return regionOrEndpoint;
+  if (Object.values(REGIONS).includes(regionOrEndpoint))
+    return regionOrEndpoint;
   const e = REGIONS[regionOrEndpoint];
-  if (!e) throw new Error(`unknown region "${regionOrEndpoint}". Use one of: ${Object.keys(REGIONS).join(", ")} or a full https endpoint`);
+  if (!Object.hasOwn(REGIONS, regionOrEndpoint))
+    throw new Error("Expected a Helius mainnet region or its HTTPS endpoint");
   return e;
 }
 
@@ -32,9 +34,16 @@ interface GrpcBlock extends Record<string, unknown> {
 }
 
 export function grpcBlockToSampled(b: GrpcBlock): SampledBlock {
-  const txs = (b.transactions ?? []).map(grpcTxToInput);
+  if (!Array.isArray(b.transactions) || !Number.isSafeInteger(Number(b.slot)))
+    throw new Error("Incomplete block");
+  const txs = b.transactions.map(grpcTxToInput);
   const ts = b.blockTime?.timestamp;
-  return { slot: Number(b.slot), blockTime: ts == null ? null : Number(ts), source: "laserstream", txs };
+  return {
+    slot: Number(b.slot),
+    blockTime: ts == null ? null : Number(ts),
+    source: "laserstream",
+    txs,
+  };
 }
 
 export async function streamBlocks(opts: {
@@ -42,54 +51,105 @@ export async function streamBlocks(opts: {
   endpoint: string;
   commitment: "confirmed" | "finalized";
   timeoutMs: number;
-  onBlock?: (b: SampledBlock, i: number) => void;
-}): Promise<SampledBlock[]> {
+  onBlock: (b: SampledBlock, i: number) => void;
+}): Promise<void> {
   const apiKey = process.env.HELIUS_API_KEY;
   if (!apiKey) throw new Error("HELIUS_API_KEY is not set");
   const ls = await import("helius-laserstream");
-  const commitment = opts.commitment === "finalized" ? ls.CommitmentLevel.FINALIZED : ls.CommitmentLevel.CONFIRMED;
+  const commitment =
+    opts.commitment === "finalized"
+      ? ls.CommitmentLevel.FINALIZED
+      : ls.CommitmentLevel.CONFIRMED;
   const request = {
-    blocks: { pq: { includeTransactions: true, includeAccounts: false, includeEntries: false } },
+    blocks: {
+      pq: {
+        includeTransactions: true,
+        includeAccounts: false,
+        includeEntries: false,
+      },
+    },
     commitment,
-    accounts: {}, slots: {}, transactions: {}, transactionsStatus: {}, blocksMeta: {}, entry: {}, accountsDataSlice: [],
+    accounts: {},
+    slots: {},
+    transactions: {},
+    transactionsStatus: {},
+    blocksMeta: {},
+    entry: {},
+    accountsDataSlice: [],
   } as unknown as Parameters<typeof ls.subscribe>[1];
 
-  const out: SampledBlock[] = [];
   const seen = new Set<number>();
   let handle: { cancel(): void } | undefined;
   let done = false;
 
-  await new Promise<void>((resolve, reject) => {
-    const finish = (err?: Error) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      try { handle?.cancel(); } catch { /* ignore */ }
-      err ? reject(err) : resolve();
-    };
-    const timer = setTimeout(() => finish(new Error(`laserstream timeout after ${opts.timeoutMs} ms with ${out.length}/${opts.blocks} blocks`)), opts.timeoutMs);
-    ls.subscribe(
-      { apiKey, endpoint: opts.endpoint, maxReconnectAttempts: 5 },
-      request,
-      (update) => {
-        const b = (update as unknown as { block?: GrpcBlock }).block;
-        if (!b || done) return;
-        const slot = Number(b.slot);
-        if (seen.has(slot)) return;
-        seen.add(slot);
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const finish = (err?: Error) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
         try {
-          const s = grpcBlockToSampled(b);
-          out.push(s);
-          opts.onBlock?.(s, out.length);
-        } catch (e) {
-          finish(new Error("failed to convert gRPC block " + slot + ": " + redact((e as Error).message)));
-          return;
+          handle?.cancel();
+        } catch {
+          /* ignore */
         }
-        if (out.length >= opts.blocks) finish();
-      },
-      (error) => finish(new Error("laserstream error: " + redact(String(error?.message ?? error)))),
-    ).then((h) => { handle = h; if (done) h.cancel(); }, (e) => finish(new Error("laserstream subscribe failed: " + redact(String((e as Error)?.message ?? e)))));
-  });
-  try { ls.shutdownAllStreams(); } catch { /* ignore */ }
-  return out;
+        err ? reject(err) : resolve();
+      };
+      const timer = setTimeout(
+        () =>
+          finish(
+            new Error(
+              `laserstream timeout after ${opts.timeoutMs} ms with ${seen.size}/${opts.blocks} blocks`,
+            ),
+          ),
+        opts.timeoutMs,
+      );
+      ls.subscribe(
+        { apiKey, endpoint: opts.endpoint, maxReconnectAttempts: 5 },
+        request,
+        (update) => {
+          const b = (update as unknown as { block?: GrpcBlock }).block;
+          if (!b || done) return;
+          const slot = Number(b.slot);
+          if (seen.has(slot)) return;
+          seen.add(slot);
+          try {
+            const s = grpcBlockToSampled(b);
+            opts.onBlock(s, seen.size);
+          } catch (e) {
+            finish(
+              new Error(
+                "failed to convert gRPC block " +
+                  slot +
+                  ": " +
+                  redact((e as Error).message),
+              ),
+            );
+            return;
+          }
+          if (seen.size >= opts.blocks) finish();
+        },
+        (error) =>
+          finish(
+            new Error(
+              "laserstream error: " + redact(String(error?.message ?? error)),
+            ),
+          ),
+      ).then(
+        (h) => {
+          handle = h;
+          if (done) h.cancel();
+        },
+        (e) =>
+          finish(
+            new Error(
+              "laserstream subscribe failed: " +
+                redact(String((e as Error)?.message ?? e)),
+            ),
+          ),
+      );
+    });
+  } finally {
+    ls.shutdownAllStreams();
+  }
 }
