@@ -1,5 +1,6 @@
 import type { Repository } from "../lib/audit";
 import { agentPrompt, pathToMax, rescoreUrl, worth } from "../lib/path";
+import { guideLink } from "../lib/site";
 import CopyCommand from "./CopyCommand";
 import styles from "./PathToMax.module.css";
 
@@ -19,8 +20,8 @@ export default function PathToMax({
         </h3>
         <p>
           Nothing is left to fix in today’s checks.{" "}
-          <a href="/developers/#ci-check">Add the CI check</a> to keep it that
-          way.
+          <a href={guideLink(repo.repo, "ci-check")}>Add the CI check</a> to
+          keep it that way.
         </p>
       </div>
     );

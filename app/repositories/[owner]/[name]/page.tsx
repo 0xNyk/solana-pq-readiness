@@ -1,3 +1,5 @@
+import CopyEvidence from "./CopyEvidence";
+import { pathToMax } from "../../../../lib/path";
 import { dependencies } from "../../../../lib/graph";
 import { blockerHref } from "../../../../lib/blockerLinks";
 import SiteFooter from "../../../SiteFooter";
@@ -64,6 +66,25 @@ export default async function Report(props: Props) {
   const { repo, client, path, title, description } = await report(props);
   const blocker = dependencies.find((e) => e.repo === repo.repo);
   const maximum = repo.max_score ?? 100;
+  const track = repo.source_only ? "Programs & tools" : "Transaction handling";
+  const verdict = repo.source_only
+    ? "Source checks only"
+    : runtimeLabels[runtimeState(repo)];
+  const next = pathToMax(repo).steps[0];
+  const tested = repo.runtime_evidence ?? repo.library_test;
+  const evidence = [
+    `SolPQ · ${repo.repo} · ${repo.score}/${maximum} · ${track}`,
+    `Scanned ${snapshot.audit_date} · ${repo.head_sha}`,
+    verdict,
+    ...(tested
+      ? [
+          `${repo.runtime_evidence ? "Runtime test" : "Library only"} · ${tested.package}@${tested.version} · ${tested.passed}/${tested.fixtures} V2 fixtures passed on ${tested.tested_at.slice(0, 10)}`,
+        ]
+      : []),
+    next ? "Next check · " + next.title : "Keep the checks running in CI.",
+    origin + path + "#pq-evidence",
+    origin + "/evidence/" + repo.head_sha + ".json",
+  ].join("\n");
   const percent = Math.round((repo.score / maximum) * 100);
   const tier = tiers[tierOf(repo)];
   const readiness = repo.no_reader
@@ -99,7 +120,10 @@ export default async function Report(props: Props) {
         />
         <nav className={styles.bar} aria-label="Repository navigation">
           <div className="report-breadcrumb">
-            <a href="/#repositories">← All repositories</a>
+            <a href="/#repositories">
+              <span aria-hidden="true">←&nbsp;</span>
+              <span className={styles.all}>All&nbsp;</span>repositories
+            </a>
             <span className="report-sep" aria-hidden="true">
               /
             </span>
@@ -121,13 +145,14 @@ export default async function Report(props: Props) {
             <a href="#pq-evidence">PQ evidence ↓</a>
             <a href="#next-steps">Next steps ↓</a>
             {client && (
-              <a href="#constellation">Constellation · {client.score}/100 ↓</a>
+              <a href="#constellation">
+                Constellation
+                <span className={styles.extra}>
+                  &nbsp;· {client.score}/100
+                </span>{" "}
+                ↓
+              </a>
             )}
-            <a href={guideLink(repo.repo, "local-check")}>
-              Check a local branch
-            </a>
-            <a href={guideLink(repo.repo, "agent-setup")}>Set up agent</a>
-            <a href={guideLink(repo.repo, "ci-check")}>Generate PQ workflow</a>
           </div>
         </nav>
         <section className={styles.hero} aria-labelledby="report-title">
@@ -143,23 +168,12 @@ export default async function Report(props: Props) {
               <span>Edgenet {snapshot.edgenet_version}</span>
             </p>
             <div className={styles.heroActions}>
-              <a
-                href={`/sync/?project=${encodeURIComponent(repo.repo)}#infrastructure`}
-              >
-                Trace in Sync <span aria-hidden="true">↗</span>
+              <a href={guideLink(repo.repo, "local-check")}>
+                Check a local branch
               </a>
-              <a
-                href={
-                  "/pulse/?subject=" +
-                  encodeURIComponent(repo.repo) +
-                  "#pulse-updates"
-                }
-              >
-                Watch updates
-              </a>
-              {blocker && <a href={blockerHref(blocker)}>View V2 blocker</a>}
+              <a href={guideLink(repo.repo, "agent-setup")}>Set up agent</a>
               <a href={guideLink(repo.repo, "ci-check")}>
-                Generate CI workflow
+                Generate PQ workflow
               </a>
             </div>
           </div>
@@ -185,42 +199,64 @@ export default async function Report(props: Props) {
             </div>
             <div className={styles.scoreCopy}>
               <span className={styles.status}>{readiness}</span>
-              <p>
-                {repo.source_only
-                  ? "Source-only track"
-                  : "Transaction-handling track"}
-              </p>
-              <a href="#next-steps">See the fastest next step ↓</a>
+              <p>{verdict}</p>
+              <a href="#next-steps">
+                {next ? "See next steps" : "Keep checks passing"} ↓
+              </a>
             </div>
           </div>
         </section>
-        <section className={styles.context} aria-label="How this score works">
-          <h2>What this score means</h2>
-          <p>
-            {repo.source_only ? (
-              <>
-                Scored on the{" "}
-                <strong>programs &amp; tools (source-only)</strong> track: five
-                applicable static checks worth 20, 10 or 0 points each (100
-                max). Full credit on signatures requires post-quantum primitives
-                without hardcoded 64-byte sizes, so zero-breakage non-crypto
-                repositories reach 90/100 and PQ-native repositories reach
-                100/100. Any breakage failure caps the score at 60/100. This
-                track is left out of the transaction-handling average.
-              </>
-            ) : (
-              <>
-                Each source check contributes 10, 5 or 0 points (50 max). Full
-                credit on signatures requires post-quantum primitives without
-                hardcoded 64-byte sizes.{" "}
-                {repo.no_reader
-                  ? "This transaction-lifecycle repository has no standalone raw transaction decoder to test for the remaining 50 runtime and PQ points, so it caps at 50/100 and is left out of the tested reader average."
-                  : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
-              </>
-            )}{" "}
-            <a href="/#scoring">See how the 100-point score is formed</a>.
-          </p>
-        </section>
+        <div className={styles.tools}>
+          <a
+            href={`/sync/?project=${encodeURIComponent(repo.repo)}#infrastructure`}
+          >
+            Trace in Sync <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={
+              "/pulse/?subject=" +
+              encodeURIComponent(repo.repo) +
+              "#pulse-updates"
+            }
+          >
+            Watch updates
+          </a>
+          {blocker && <a href={blockerHref(blocker)}>View V2 blocker</a>}
+
+          <CopyEvidence text={evidence} />
+        </div>
+        <div className={styles.method}>
+          <details className={styles.context}>
+            <summary>
+              <h2>What this score means</h2>
+            </summary>
+            <p>
+              {repo.source_only ? (
+                <>
+                  Scored on the{" "}
+                  <strong>programs &amp; tools (source-only)</strong> track:
+                  five applicable static checks worth 20, 10 or 0 points each
+                  (100 max). Full credit on signatures requires post-quantum
+                  primitives without hardcoded 64-byte sizes, so zero-breakage
+                  non-crypto repositories reach 90/100 and PQ-native
+                  repositories reach 100/100. Any breakage failure caps the
+                  score at 60/100. This track is left out of the
+                  transaction-handling average.
+                </>
+              ) : (
+                <>
+                  Each source check contributes 10, 5 or 0 points (50 max). Full
+                  credit on signatures requires post-quantum primitives without
+                  hardcoded 64-byte sizes.{" "}
+                  {repo.no_reader
+                    ? "This transaction-lifecycle repository has no standalone raw transaction decoder to test for the remaining 50 runtime and PQ points, so it caps at 50/100 and is left out of the tested reader average."
+                    : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
+                </>
+              )}
+            </p>
+          </details>
+          <a href="/#scoring">See how the 100-point score is formed</a>
+        </div>
         <div id="pq-evidence">
           <Evidence repo={repo} nextStepsId="next-steps" />
         </div>
