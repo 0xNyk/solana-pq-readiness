@@ -4,9 +4,12 @@ import {
   useContext,
   useEffect,
   useState,
+  useId,
+  useRef,
   type ReactNode,
 } from "react";
 import { agentBlock, firstPrompt, scannerCommit } from "../../lib/agents";
+import { repositorySlug } from "../../lib/repository";
 import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
@@ -20,8 +23,11 @@ type Projects = {
 const Selection = createContext<
   | (Projects & {
       repo: string;
+      listed: boolean;
+      custom: boolean;
+      input: string;
       con: boolean;
-      selectProject: (repo: string, con: boolean) => void;
+      selectProject: (repo: string, con: boolean, custom: boolean) => void;
     })
   | null
 >(null);
@@ -39,36 +45,93 @@ export function ProjectSelection({
   clients,
 }: Projects & { children: ReactNode }) {
   const [con, setCon] = useState(false);
-  const [repo, setRepo] = useState("anza-xyz/agave");
+  const [input, setInput] = useState("anza-xyz/agave");
+  const [custom, setCustom] = useState(false);
+  const lastCustom = useRef("");
+  const slug = repositorySlug(input);
+  const known = repos.find((r) => r.toLowerCase() === slug.toLowerCase());
+  const repo = known ?? slug;
+
   useEffect(() => {
     function restoreSelection() {
-      const params = new URLSearchParams(location.search);
-      const requested = params.get("repo")?.toLowerCase();
-      const selected =
-        repos.find((r) => r.toLowerCase() === requested) ?? "anza-xyz/agave";
-      setRepo(selected);
-      setCon(
-        params.get("index") === "constellation" && clients.includes(selected),
+      const url = new URL(location.href);
+      const params = url.searchParams;
+      const handoff = url.hash.startsWith("#ci-check?repo=");
+      const requested = handoff
+        ? new URLSearchParams(url.hash.split("?")[1]).get("repo")
+        : params.get("repo");
+      const match = repos.find(
+        (r) => r.toLowerCase() === requested?.toLowerCase(),
       );
+      const manual = params.has("custom") || (requested !== null && !match);
+      const next = manual
+        ? repositorySlug(
+            requested ?? history.state?.customRepo ?? lastCustom.current,
+          )
+        : (match ?? "anza-xyz/agave");
+      setInput(next);
+      setCustom(manual);
+      setCon(
+        params.get("index") === "constellation" &&
+          (manual || clients.includes(next)),
+      );
+      if (manual) {
+        // The name may be private. Keep it in this history entry, off the request URL.
+        lastCustom.current = next;
+        params.delete("repo");
+        params.set("custom", "1");
+        if (handoff) url.hash = "ci-check";
+        history.replaceState({ ...history.state, customRepo: next }, "", url);
+        if (handoff)
+          requestAnimationFrame(() =>
+            document.getElementById("ci-check")?.scrollIntoView(),
+          );
+      }
     }
     restoreSelection();
     window.addEventListener("popstate", restoreSelection);
     return () => window.removeEventListener("popstate", restoreSelection);
   }, [repos, clients]);
-  function selectProject(nextRepo: string, constellation: boolean) {
-    const nextCon = constellation && clients.includes(nextRepo);
-    setRepo(nextRepo);
+
+  function selectProject(
+    value: string,
+    constellation: boolean,
+    manual: boolean,
+  ) {
+    const nextCon = constellation && (manual || clients.includes(value));
+    setInput(value);
+    setCustom(manual);
     setCon(nextCon);
     const url = new URL(location.href);
-    url.searchParams.set("repo", nextRepo);
+    const state = { ...history.state };
+    if (manual) {
+      lastCustom.current = repositorySlug(value);
+      state.customRepo = lastCustom.current;
+      url.searchParams.delete("repo");
+      url.searchParams.set("custom", "1");
+    } else {
+      delete state.customRepo;
+      url.searchParams.delete("custom");
+      url.searchParams.set("repo", value);
+    }
     if (nextCon) url.searchParams.set("index", "constellation");
     else url.searchParams.delete("index");
-    history.replaceState(history.state, "", url);
+    history.replaceState(state, "", url);
   }
 
   return (
     <Selection.Provider
-      value={{ branches, repos, clients, repo, con, selectProject }}
+      value={{
+        branches,
+        repos,
+        clients,
+        repo,
+        input,
+        listed: !!known,
+        custom,
+        con,
+        selectProject,
+      }}
     >
       {children}
     </Selection.Provider>
@@ -76,44 +139,94 @@ export function ProjectSelection({
 }
 
 function Picker({ children }: { children: ReactNode }) {
-  const { repos, clients, repo, con, selectProject } = useSelection();
+  const { repos, clients, repo, input, custom, listed, con, selectProject } =
+    useSelection();
+  const hint = useId();
+  const field = useRef<HTMLInputElement>(null);
+  const picker = useRef<HTMLDivElement>(null);
+  function toggleMode() {
+    selectProject(
+      custom ? (listed ? repo : "anza-xyz/agave") : "",
+      con,
+      !custom,
+    );
+    // The local commands above CI change height when switching modes.
+    requestAnimationFrame(() => {
+      const control = field.current ?? picker.current?.querySelector("select");
+      control?.focus({ preventScroll: true });
+      control?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
   return (
-    <div className={styles.picker}>
-      <label>
-        Repository
-        <select
-          value={repo}
-          onChange={(event) => selectProject(event.target.value, con)}
-        >
-          {repos.map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </select>
-      </label>
-      {clients.includes(repo) && (
-        <label>
-          Index
-          <select
-            value={con ? "constellation" : "pq"}
-            onChange={(e) =>
-              selectProject(repo, e.target.value === "constellation")
-            }
-          >
-            <option value="pq">Post-quantum</option>
-            <option value="constellation">Constellation</option>
-          </select>
-        </label>
+    <>
+      <button className={styles.mode} type="button" onClick={toggleMode}>
+        {custom ? "Choose an indexed repository" : "Use an unlisted repository"}
+      </button>
+      <div ref={picker} className={styles.picker}>
+        {custom ? (
+          <label>
+            Owner/repository
+            <input
+              ref={field}
+              value={input}
+              placeholder="owner/repo"
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="none"
+              aria-invalid={!!input && !repo}
+              aria-describedby={hint}
+              onChange={(event) => selectProject(event.target.value, con, true)}
+            />
+          </label>
+        ) : (
+          <label>
+            Repository
+            <select
+              value={repo}
+              onChange={(event) =>
+                selectProject(event.target.value, con, false)
+              }
+            >
+              {repos.map((r) => (
+                <option key={r}>{r}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {(custom || clients.includes(repo)) && (
+          <label>
+            Index
+            <select
+              value={con ? "constellation" : "pq"}
+              onChange={(e) =>
+                selectProject(input, e.target.value === "constellation", custom)
+              }
+            >
+              <option value="pq">Post-quantum</option>
+              <option value="constellation">Constellation</option>
+            </select>
+          </label>
+        )}
+        {repo && children}
+      </div>
+      {custom && (
+        <p id={hint} role="status">
+          {!repo
+            ? "Enter owner/repository or paste a GitHub URL such as https://github.com/owner/repo."
+            : listed
+              ? "This repository is already indexed."
+              : "Unlisted repositories use generic scanner rules. Running a check does not submit your project to the index."}
+        </p>
       )}
-      {children}
-    </div>
+    </>
   );
 }
 
 export default function Commands() {
-  const { repo, con, branches } = useSelection();
+  const { repo, con, branches, listed } = useSelection();
   const flag = con ? " --index constellation" : "";
   const uvx = `uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag}`;
-  const baseRef = "origin/" + branches[repo];
+  const baseRef = "origin/" + (branches[repo] ?? "HEAD");
   const quotedRef = "'" + baseRef.replaceAll("'", "'\\''") + "'";
   const folder = repo.split("/")[1];
   const command =
@@ -121,65 +234,81 @@ export default function Commands() {
   return (
     <>
       <Picker>
-        <a href={reportPath(repo) + (con ? "#constellation" : "")}>
-          Open report ↗
-        </a>
+        {listed && (
+          <a href={reportPath(repo) + (con ? "#constellation" : "")}>
+            Open report ↗
+          </a>
+        )}
         <a href="#agent-setup">Agent setup ↓</a>
         <a href="#ci-check">Generate workflow ↓</a>
       </Picker>
-      <div key={repo + flag}>
-        <h3>Run from your project root with uvx</h3>
-        <p>
-          uvx downloads the pinned scanner on first use. Compare uncommitted
-          changes with HEAD.
-        </p>
-        <Command text={uvx + " --base HEAD"} />
-        <h3>Include commits on your branch</h3>
-        <p>
-          Use a current local copy of <code>{baseRef}</code>, or substitute your
-          actual PR base ref. Run <code>git fetch origin</code> to refresh your
-          remote branches. A shallow checkout may need more history to find the
-          merge base. The check exits with 1 if any check loses points.
-        </p>
-        <Command
-          label="Branch regression check"
-          text={`BASE_SHA=$(git merge-base ${quotedRef} HEAD) && ${uvx} --base "$BASE_SHA" --fail-on-regression`}
-        />
-        <h3>Or use Python from a scanner checkout</h3>
-        <p>Start in the directory containing your project.</p>
-        <Command
-          label="Set up the pinned scanner"
-          text={`git clone ${source}.git && cd solana-pq-readiness && git checkout --detach ${scannerCommit}`}
-        />
-        <h3>Read the bundled snapshot</h3>
-        <Command text={"python3 solpq.py report " + repo + flag} />
-        <h3>Compare your working tree with HEAD</h3>
-        <Command text={command + " --base HEAD"} />
-        <p>
-          Replace <code>../{folder}</code> with the root of your checkout. Keep
-          the upstream name when working on a fork.{" "}
-          {con
-            ? "The Constellation scanner looks for client behavior in eligible source files."
-            : "The PQ scanner uses it to select paths and validator rules."}
-        </p>
-        <h3>Check a pull request in CI</h3>
-        <Command
-          text={command + ' --base "$BASE_SHA" --fail-on-regression --json'}
-        />
-        <h3>Emit SARIF 2.1.0 for GitHub Code Scanning</h3>
-        <Command
-          text={
-            command +
-            ' --base "$BASE_SHA" --fail-on-regression --sarif > solpq.sarif'
-          }
-        />
-      </div>
+      {repo && (
+        <div key={repo + flag}>
+          <h3>Run from your project root with uvx</h3>
+          <p>
+            uvx downloads the pinned scanner on first use. Compare uncommitted
+            changes with HEAD.
+          </p>
+          <Command text={uvx + " --base HEAD"} />
+          <h3>Include commits on your branch</h3>
+          <p>
+            Use a current local copy of <code>{baseRef}</code>, or substitute
+            your actual PR base ref. Run <code>git fetch origin</code> to
+            refresh your remote branches. A shallow checkout may need more
+            history to find the merge base. The check exits with 1 if any check
+            loses points.
+          </p>
+          <Command
+            label="Branch regression check"
+            text={`BASE_SHA=$(git merge-base ${quotedRef} HEAD) && ${uvx} --base "$BASE_SHA" --fail-on-regression`}
+          />
+          <h3>Or use Python from a scanner checkout</h3>
+          <p>Start in the directory containing your project.</p>
+          <Command
+            label="Set up the pinned scanner"
+            text={`git clone ${source}.git && cd solana-pq-readiness && git checkout --detach ${scannerCommit}`}
+          />
+          {listed && (
+            <>
+              <h3>Read the bundled snapshot</h3>
+              <Command text={"python3 solpq.py report " + repo + flag} />
+            </>
+          )}
+          <h3>Compare your working tree with HEAD</h3>
+          <Command text={command + " --base HEAD"} />
+          <p>
+            Replace <code>../{folder}</code> with the root of your checkout.
+            Keep the upstream name when working on a fork.{" "}
+            {con
+              ? "The Constellation scanner looks for client behavior in eligible source files."
+              : "The PQ scanner uses it to select paths and validator rules."}
+          </p>
+          <h3>Check a pull request in CI</h3>
+          <Command
+            text={command + ' --base "$BASE_SHA" --fail-on-regression --json'}
+          />
+          <h3>Emit SARIF 2.1.0 for GitHub Code Scanning</h3>
+          <Command
+            text={
+              command +
+              ' --base "$BASE_SHA" --fail-on-regression --sarif > solpq.sarif'
+            }
+          />
+        </div>
+      )}
     </>
   );
 }
 
 export function AgentInstructions() {
-  const { repo, con } = useSelection();
+  const { repo, con, listed } = useSelection();
+  if (!repo)
+    return (
+      <p>
+        <a href="#local-check">Enter a valid repository</a> to generate your
+        agent instructions.
+      </p>
+    );
   return (
     <div key={repo + con}>
       <p>
@@ -189,16 +318,12 @@ export function AgentInstructions() {
         <a href="#local-check">Change repository or index</a>.
       </p>
       <Command
-        text={agentBlock(repo, true, con).trimEnd()}
+        text={agentBlock(repo, listed, con).trimEnd()}
         block
         label="AGENTS.md block"
       />
       <h3>Then ask your agent</h3>
       <Command text={firstPrompt} />
-      <p>
-        Working on an unlisted project?{" "}
-        <a href="/#add-to-your-repo">Enter a custom repository</a>.
-      </p>
     </div>
   );
 }
@@ -237,24 +362,32 @@ export function Workflow({ template }: { template: string }) {
           Download solpq.yml ↓
         </a>
       </Picker>
-      <div key={repo + index}>
+      {repo && (
+        <div key={repo + index}>
+          <p>
+            For <strong>{repo}</strong>, commit the file as{" "}
+            <code>.github/workflows/solpq.yml</code>.
+          </p>
+          <Command text={yaml} block label="Workflow file" />
+          <h3>Already have a pull request workflow?</h3>
+          <p>
+            Use these steps instead in a job with read access to repository
+            contents. The action writes <code>solpq.sarif</code> locally. Upload
+            it separately for GitHub Code Scanning annotations.
+          </p>
+          <Command
+            text={snippet}
+            block
+            label="Composite GitHub Action snippet"
+          />
+        </div>
+      )}
+      {repo && (
         <p>
-          For <strong>{repo}</strong>, commit the file as{" "}
-          <code>.github/workflows/solpq.yml</code>.
+          <a href="/solpq.yml">Generic PQ workflow</a> uses the current GitHub
+          repository name.
         </p>
-        <Command text={yaml} block label="Workflow file" />
-        <h3>Already have a pull request workflow?</h3>
-        <p>
-          Use these steps instead in a job with read access to repository
-          contents. The action writes <code>solpq.sarif</code> locally. Upload
-          it separately for GitHub Code Scanning annotations.
-        </p>
-        <Command text={snippet} block label="Composite GitHub Action snippet" />
-      </div>
-      <p>
-        <a href="/solpq.yml">Generic PQ workflow</a> uses the current GitHub
-        repository name.
-      </p>
+      )}
     </>
   );
 }

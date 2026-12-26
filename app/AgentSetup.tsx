@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { agentBlock, firstPrompt } from "../lib/agents";
+import { repositorySlug } from "../lib/repository";
 import { guideLink } from "../lib/site";
 import type { Summary } from "../lib/audit";
 import Command from "./CopyCommand";
@@ -10,9 +11,10 @@ export default function AgentSetup({ rows }: { rows: Summary[] }) {
   const repos = useMemo(() => rows.map((r) => r.repo).sort(), [rows]);
   const [value, setValue] = useState("");
   const typed = value.trim();
-  const valid = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(typed);
-  const known = repos.find((r) => r.toLowerCase() === typed.toLowerCase());
-  const repo = known ?? (valid ? typed : "<owner/repo>");
+  const slug = repositorySlug(typed);
+  const valid = !!slug;
+  const known = repos.find((r) => r.toLowerCase() === slug.toLowerCase());
+  const repo = known ?? (slug || "<owner/repo>");
   return (
     <section
       id="add-to-your-repo"
@@ -70,9 +72,13 @@ export default function AgentSetup({ rows }: { rows: Summary[] }) {
         <li>
           {typed && valid && !known ? (
             <>
-              Save the <a href="/solpq.yml">generic GitHub Actions workflow</a>{" "}
-              as <code>.github/workflows/solpq.yml</code>. In a fork, set{" "}
-              <code>REPO</code> to <code>{repo}</code>.
+              <a
+                href={`/developers/?custom=1#ci-check?repo=${encodeURIComponent(repo)}`}
+              >
+                Generate GitHub Actions workflow
+              </a>{" "}
+              for {repo} or use the{" "}
+              <a href="/solpq.yml">generic GitHub Actions workflow</a>.
             </>
           ) : (
             <>
