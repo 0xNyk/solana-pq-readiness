@@ -67,10 +67,14 @@ export const reportPages = {
   "/sync/": {
     name: "Sync",
     title: "SolPQ Sync",
-    description: "See what changed across Solana, trace V2 reader failures to the projects that rely on them and replay a finalized Edgenet payment.",
+    description:
+      "Trace Solana infrastructure dependencies, compare validator releases and check which protocol changes have activated on mainnet.",
     sections: {
+      infrastructure: "Infrastructure",
+      "validator-upgrades": "Validator upgrades",
+      "protocol-map": "Protocol map",
       "sync-changes": "What changed",
-      "dependency-graph": "Dependency graph",
+      "dependency-graph": "V2 retests",
       "payment-replay": "Payment replay",
     },
   },

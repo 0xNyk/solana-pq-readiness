@@ -1,0 +1,3736 @@
+{
+  "0dotxyz/marginfi-v2": {
+    "commit": "a0b0805315605651c8480d43442f68a1e56f20dd",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=3.1.12",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=3.1.12",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "anchor-lang",
+        "requirement": "1.0.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.0.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "0dotxyz/p0-ts-sdk": {
+    "commit": "4e33b951d1a24b33856a6e1687d7dc0e199da071",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.3.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.3.0",
+        "scope": "peerDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Astralane/iris-rs": {
+    "commit": "9068240c2175606f005a7ca853b908cce09a2074",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=4.4.2",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "BitGo/BitGoJS": {
+    "commit": "b18240cfbc2c0292ac02d8d311c7279356cd6ac0",
+    "links": [],
+    "path": "package.json"
+  },
+  "BitGo/BitGoWASM": {
+    "commit": "b5fcfd626ae203646da588fcd312ff39e2a79d21",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "Blockdaemon/solana-accountsdb-plugin-kafka": {
+    "commit": "893c0d35f1e4a8ecfffa9353647141c107413ea2",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "4.1.0-beta.3",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Bonasa-Tech/manifest": {
+    "commit": "10054177ef241ceaac49831a7de86a5c2cea5ce4",
+    "links": [
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "=4.1.4",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.10.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=4.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=4.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Bulk-trade/bulk-client": {
+    "commit": "7f0089886d309ad9af5b7880321777fb14656592",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "Crossmint/crossmint-sdk": {
+    "commit": "849a215ab0f50ab4d59d35eba9c4e91a67046212",
+    "links": [],
+    "path": "package.json"
+  },
+  "Ellipsis-Labs/phoenix-sdk": {
+    "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "Ellipsis-Labs/phoenix-v1": {
+    "commit": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c",
+    "links": [
+      {
+        "package": "spl-token",
+        "requirement": "=3.5.0",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "=1.1.1",
+        "scope": "dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=1.14.9",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=1.14.9",
+        "scope": "dev-dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Ellipsis-Labs/plasma": {
+    "commit": "86fb3503e3a02c1dea2e8b6c2ed156d61a0b4a1b",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "^1.16",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "^2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "3.5",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Ellipsis-Labs/rise-public": {
+    "commit": "e181622f568c444ada2d2db217fa0ef49baddb6c",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "Jac0xb/lighthouse": {
+    "commit": "9590da87a77f0f32091b6e5bf10d257d2f1d236f",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "Kamino-Finance/farms-sdk": {
+    "commit": "cbfc66771d39f2d3ec698eb19e0f25c7a8ee8dce",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Kamino-Finance/kfarms": {
+    "commit": "f4191331df7d3085e10183a280c00389d6e628c2",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Kamino-Finance/klend": {
+    "commit": "412225a7feb01dde9eca7bb282279b21228ae595",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Kamino-Finance/klend-sdk": {
+    "commit": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.28.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^2.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Kamino-Finance/kliquidity-sdk": {
+    "commit": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.29.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Kamino-Finance/kvault": {
+    "commit": "59d29856a6e0182a116f1733518ce9f47e84b787",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.29.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.29.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~1.17.18",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "~1.17.18",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=1.17.18",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "3.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "1.1.3",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "Kamino-Finance/limo-sdk": {
+    "commit": "a88fb0f05262bdf51baecea105c13ec9bcb963dc",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.28.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Kamino-Finance/scope": {
+    "commit": "eff5d61b35f21246c02c263087c57f80238f52e7",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "LedgerHQ/device-sdk-ts": {
+    "commit": "075877e4cad6851417503d533c7643359ecd03cb",
+    "links": [],
+    "path": "package.json"
+  },
+  "Lightprotocol/light-protocol": {
+    "commit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "2.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "2.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "2.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "2.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "7.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "7.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.9",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "0.7",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "anchor-lang",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "LiteSVM/litesvm": {
+    "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "~4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.5",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "MetaMask/connect-monorepo": {
+    "commit": "b606a24752e1f5f8eb4c686cc630d08ae80da51d",
+    "links": [],
+    "path": "package.json"
+  },
+  "MetaMask/internal-snaps": {
+    "commit": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+    "links": [],
+    "path": "package.json"
+  },
+  "MetaMask/solana-wallet-standard": {
+    "commit": "5307d405b2588a69b1a1064c5ab17aa87af09f51",
+    "links": [],
+    "path": "package.json"
+  },
+  "MeteoraAg/damm-v1-sdk": {
+    "commit": "5386170f55d32deed0b4a128a36fd6a34d339610",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "MeteoraAg/damm-v2": {
+    "commit": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce",
+    "links": [
+      {
+        "package": "@anchor-lang/core",
+        "requirement": "1.2.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.15",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.2",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "1.6.0",
+        "scope": "dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.4.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "MeteoraAg/damm-v2-sdk": {
+    "commit": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.6.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "1.6.1",
+        "scope": "devDependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.6.0",
+        "scope": "peerDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "MeteoraAg/dlmm-sdk": {
+    "commit": "60a7606d20dce8235679512a974482cef71836df",
+    "links": [],
+    "path": "package.json"
+  },
+  "MeteoraAg/dynamic-bonding-curve": {
+    "commit": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127",
+    "links": [
+      {
+        "package": "@anchor-lang/core",
+        "requirement": "1.2.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.4.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.15",
+        "scope": "devDependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.2",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "1.6.0",
+        "scope": "devDependencies",
+        "upstream": "LiteSVM/litesvm"
+      }
+    ],
+    "path": "package.json"
+  },
+  "MeteoraAg/dynamic-bonding-curve-sdk": {
+    "commit": "3d6bdafa6a943058987dc2a218010cc4a45eb764",
+    "links": [],
+    "path": "package.json"
+  },
+  "Mythic-Project/governance-sdk": {
+    "commit": "7a36450c45ef52fd52b857df18a456cea9fa23fc",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.29.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.89.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Mythic-Project/governance-ui": {
+    "commit": "8c2aa483af7a876dee901625e5a9ed1098e59e88",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "0.29.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.1.8",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/wallet-adapter-base",
+        "requirement": "0.9.22",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/wallet-adapter"
+      },
+      {
+        "package": "@solana/wallet-adapter-react",
+        "requirement": "0.15.32",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/wallet-adapter"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.78.8",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "Mythic-Project/solana-program-library": {
+    "commit": "5afaf6f5c85700277a54584d85ef737fda0a8903",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "OneKeyHQ/app-monorepo": {
+    "commit": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+    "links": [],
+    "path": "package.json"
+  },
+  "OneKeyHQ/hardware-js-sdk": {
+    "commit": "00259aa6d4048950f08afb82deccdeb5d97a2ce4",
+    "links": [],
+    "path": "package.json"
+  },
+  "OpenZeppelin/openzeppelin-relayer": {
+    "commit": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227",
+    "links": [
+      {
+        "package": "solana-sdk",
+        "requirement": "3",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "3",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "2",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "SolanaNameService/sns-sdk": {
+    "commit": "536f0cbf3c882bc3e4b22396fe8d2213eb00bf25",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "Squads-Protocol/public-v4-client": {
+    "commit": "02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.4.15",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/wallet-adapter-base",
+        "requirement": "0.9.28",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/wallet-adapter"
+      },
+      {
+        "package": "@solana/wallet-adapter-react",
+        "requirement": "0.15.40",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/wallet-adapter"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.99.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "WalletConnect/walletconnect-solana-adapter": {
+    "commit": "ac921585d572c74a7822be522ba2a4225d25eb39",
+    "links": [],
+    "path": "package.json"
+  },
+  "Web3Auth/web3auth-web": {
+    "commit": "96c23154f88800eea2b459f7194408e84f78753d",
+    "links": [],
+    "path": "package.json"
+  },
+  "allbridge-io/allbridge-core-js-sdk": {
+    "commit": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "0.32.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.14",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.4",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "anagrambuild/swig-ts": {
+    "commit": "5ca5557244c858245f247b49ffe4a0a9b3a0943d",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.13",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "anagrambuild/swig-wallet": {
+    "commit": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+    "links": [
+      {
+        "package": "litesvm",
+        "requirement": "=0.16.0",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/agave": {
+    "commit": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/agave-block-production": {
+    "commit": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=5.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "5.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "5.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/agave-sdk": {
+    "commit": "fa6de876ed81c1ec9023f7df47d2d49dd9e7e6b0",
+    "links": [
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/kit": {
+    "commit": "eebc60887f8531c53d9e4016eeb99661e5939e61",
+    "links": [],
+    "path": "package.json"
+  },
+  "anza-xyz/kit-plugins": {
+    "commit": "2a165a9a043b27c9cc3c9b72676332959c9f1d91",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^8.6.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "anza-xyz/mollusk": {
+    "commit": "01995b1103c3d53b8a7e675afe44457ad6570baf",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "4.4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/pinocchio": {
+    "commit": "545b17efcbc2552e4e64127c38ef65b73de7f249",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/solana-sdk": {
+    "commit": "05d5c16dd241989e4b4b273e4658a971da23b680",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/svm": {
+    "commit": "11d56df5e356e0a68ac9cef4a001346b4c9475d8",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/tpu-tools": {
+    "commit": "c390772a042edf986353df8d711bf5075350b5f7",
+    "links": [
+      {
+        "package": "solana-rpc-client",
+        "requirement": "=5.0.0-alpha.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "=6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "=17.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "anza-xyz/wallet-adapter": {
+    "commit": "3663416165b9a1af734c451e588b40cacd7091c1",
+    "links": [],
+    "path": "package.json"
+  },
+  "anza-xyz/wallet-standard": {
+    "commit": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+    "links": [],
+    "path": "package.json"
+  },
+  "apfitzge/agave": {
+    "commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "asymmetric-research/crucible": {
+    "commit": "1edb139154e3dbeabd26eb8ff1835ef35cd85451",
+    "links": [
+      {
+        "package": "litesvm",
+        "requirement": "=0.15.2",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "anchor-lang",
+        "requirement": "1.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "agave-feature-set",
+        "requirement": "~4.1.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.5",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.1.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "axelarnetwork/axelar-amplifier-solana": {
+    "commit": "007229e5c441c2a3ce571cdcf85011251180df0e",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "1.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "~4.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "10.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.15.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "bloXroute-Labs/solana-trader-quic-client-rust": {
+    "commit": "d693c29e42a9df943ea981d258c57ce993bad990",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "blockworks-foundation/mango-v4": {
+    "commit": "ee671d24bb4f9386adc2d146f5180d4760838222",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.28.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.28.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "~1.16.7",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~1.16.7",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "~1.16.7",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "~1.16.7",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "blueshift-gg/quasar": {
+    "commit": "b0de7db4cd271654a2dcf78807dd865e98e0b339",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "blueshift-gg/solana-falcon512": {
+    "commit": "0ee114f669c08bbaa37a607eb596db0214bd762f",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "blueshift-gg/vector": {
+    "commit": "07d7ca379268e9fad099725ae10c0f5ec957e1af",
+    "links": [
+      {
+        "package": "pinocchio",
+        "requirement": "0.12.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "circlefin/solana-cctp-contracts": {
+    "commit": "ec16e95d28ee47f7832df4203ae07b5981d146fc",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "circlefin/solana-gateway-contracts": {
+    "commit": "7509ee04ac16dae3887e2f32b01fb03c77768479",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.31.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.14",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "package.json"
+  },
+  "codama-idl/codama": {
+    "commit": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+    "links": [],
+    "path": "package.json"
+  },
+  "cubist-labs/CubeSigner-TypeScript-SDK": {
+    "commit": "29db4857f25bb971f183efce012283eb97c45885",
+    "links": [],
+    "path": "package.json"
+  },
+  "debridge-finance/debridge-solana-sdk": {
+    "commit": "e442dd77f2cab1082a7140be3602314567e4b4b6",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": ">= 1.14",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "debridge-finance/solana-tx-parser-public": {
+    "commit": "d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.31.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.15",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.99.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "exponent-finance/exponent-core": {
+    "commit": "8a429680adfae32d74b4e4a3757730d0727b3a1a",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "fireblocks/solana-web3-adapter": {
+    "commit": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.6",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.95.8",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "firedancer-io/agave": {
+    "commit": "b9b952e8cff664772328ca22ba00a6b5d4c71316",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "gemwalletcom/wallet": {
+    "commit": "0d81e0e122cdea86e84835cf994cab72f899e43e",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "gillsdk/gill": {
+    "commit": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+    "links": [],
+    "path": "package.json"
+  },
+  "gmsol-labs/gmx-solana": {
+    "commit": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "2.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": ">=2.1.0,<2.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "7.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "harmonic/salsa": {
+    "commit": "cf34bdc4f0c4d4e4bed614f59290c47413c23c31",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "5.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "helium/helium-program-library": {
+    "commit": "abf491d032c769bc94779b41d17cd9923527c479",
+    "links": [
+      {
+        "package": "@anchor-lang/core",
+        "requirement": "^0.31.2",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      }
+    ],
+    "path": "package.json"
+  },
+  "helium/tuktuk": {
+    "commit": "482e9afe08188312e8bca3dc463f4a75ce2db011",
+    "links": [
+      {
+        "package": "solana-sdk",
+        "requirement": "2.2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "2.2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "2.2.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "anchor-lang",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "helius-labs/atlas-priority-fee-estimator": {
+    "commit": "d15db477f400cc7e295837e13e50d785ea3c7965",
+    "links": [
+      {
+        "package": "solana-sdk",
+        "requirement": "4.0.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.2.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "agave-feature-set",
+        "requirement": "4.2.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "helius-labs/helius-rust-sdk": {
+    "commit": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=4.5.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "5.0.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "helius-labs/helius-sdk": {
+    "commit": "4163583530e913ed39f9063823bf50978cce12a2",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^6.9.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^6.9.0",
+        "scope": "peerDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "helius-labs/laserstream-sdk": {
+    "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "helius-labs/photon": {
+    "commit": "fe892b040f1e81e325490eecbd82d538cf02eaa1",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "4.2.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.6",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "10.1.1",
+        "scope": "dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "hyperlane-xyz/hyperlane-monorepo": {
+    "commit": "bba62cc692983e6c408a48bbdaa967e72da655f3",
+    "links": [],
+    "path": "package.json"
+  },
+  "igneous-labs/S": {
+    "commit": "66de438b9e049aacc193b5795d26ac055d86d770",
+    "links": [
+      {
+        "package": "spl-token",
+        "requirement": ">=0.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": ">=0.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": ">=0.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "solana-client",
+        "requirement": ">=1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": ">=1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": ">=1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": ">=1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "igneous-labs/inf-1.5": {
+    "commit": "d057423a6999adf65f67710748ad5d1a3f083a80",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "^0.7",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "igneous-labs/sanctum-router-sdk": {
+    "commit": "86b987abc1d179210a9a6bb26158341470add27a",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/geyser-grpc-plugin": {
+    "commit": "c9a99618303ccbbea32989088fa3b1523b43979b",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=4.1.0-beta.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/jito-programs": {
+    "commit": "71221ce5cf7c798fdccbd9cf0d62792253291d3f",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/jito-solana": {
+    "commit": "d78ce92186f27c607db3b1d8675fa458f7786560",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/jito-tip-router": {
+    "commit": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=4.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/restaking": {
+    "commit": "3ca67182bc6294edf996dc13508555a80bc1fbe1",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.1.2",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "3.1.11",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jito-foundation/stakenet": {
+    "commit": "cad5228658cd5530a6039c5b3534175613ecb7a8",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.31.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "=2.3.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=2.3.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=2.3.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "=2.3.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=2.3.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "7.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jito-labs/jito-ts": {
+    "commit": "77e94053c4293de71e100b8b42b592ad7d2e567d",
+    "links": [
+      {
+        "package": "@solana/web3.js",
+        "requirement": "~1.77.3",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "jito-labs/shredstream-proxy": {
+    "commit": "b96e369f3165600c02182e3d8e1d01b6aada9fdb",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=2.2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=2.2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "jup-ag/cli": {
+    "commit": "67783e135833aee3a38af6a9e60a8d561bf15a37",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^6.7.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "jup-ag/jupiter-lend": {
+    "commit": "7960a14a5a760abc41db3ed1395dc5cb56a1f8db",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "jup-ag/jupiter-quote-api-node": {
+    "commit": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+    "links": [
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.87.6",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "jup-ag/jupusd-program": {
+    "commit": "d3c5d07937f785cc9b746888dd619f2ee78455c6",
+    "links": [],
+    "path": "package.json"
+  },
+  "jup-ag/plugin": {
+    "commit": "fa6f76813817f031af61c60319f43695a9d7abcc",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.1.8",
+        "scope": "peerDependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.87.6",
+        "scope": "peerDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "jup-ag/rfq-webhook-toolkit": {
+    "commit": "845dee6372b12177a102f23553d45b1254560b23",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.31",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.31",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "~2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "~2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "~2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "~2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "kevinheavey/solders": {
+    "commit": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "~4.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "0.18.1",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "lamports-dev/richat": {
+    "commit": "45e8df4c674d14c7e81c17a30740e31271ee31a7",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "~4.0.0-rc.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "3.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "lazor-kit/lazor-kit": {
+    "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+    "links": [],
+    "path": "package.json"
+  },
+  "lazor-kit/lazorkit-protocol": {
+    "commit": "78c85f397beaccdb0b2f0d3441972ca499b4722d",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "lifinance/sdk": {
+    "commit": "5c3823be2ad349f27dc52d501e05dab63f835a2f",
+    "links": [],
+    "path": "package.json"
+  },
+  "magicblock-labs/delegation-program": {
+    "commit": "2f5322b969da5c4393e506f78bc3fc72c22b134c",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "magicblock-labs/ephemeral-rollups-sdk": {
+    "commit": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "magicblock-labs/magicblock-validator": {
+    "commit": "cde1a80e99d300dd06f869332312f35864ecd5bb",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "=4.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "=4.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "magiclabs/magic-js": {
+    "commit": "cd41433d93aad58ce6af8829c9676daeec840e84",
+    "links": [],
+    "path": "package.json"
+  },
+  "marinade-finance/liquid-staking-program": {
+    "commit": "ee498aa559e9def323ea87d8f84c2e7a3b5ccca2",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "marinade-finance/marinade-ts-sdk": {
+    "commit": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.28.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.4.14",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.4",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "marinade-finance/validator-bonds": {
+    "commit": "27b039720c59f333b401af767043339314db746f",
+    "links": [],
+    "path": "package.json"
+  },
+  "mayan-finance/swap-sdk": {
+    "commit": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+    "links": [
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.87.6",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "metaDAOproject/programs": {
+    "commit": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a",
+    "links": [
+      {
+        "package": "@anchor-lang/core",
+        "requirement": "0.32.2",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@metaplex-foundation/umi",
+        "requirement": "0.9.2",
+        "scope": "dependencies",
+        "upstream": "metaplex-foundation/umi"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.3.11",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.99.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "1.4.1",
+        "scope": "dependencies",
+        "upstream": "LiteSVM/litesvm"
+      }
+    ],
+    "path": "package.json"
+  },
+  "metaplex-foundation/cli": {
+    "commit": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
+    "links": [
+      {
+        "package": "@metaplex-foundation/umi",
+        "requirement": "^1.6.0",
+        "scope": "dependencies",
+        "upstream": "metaplex-foundation/umi"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.99.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "metaplex-foundation/digital-asset-rpc-infrastructure": {
+    "commit": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "1.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "=4.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=4.2.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=4.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "metaplex-foundation/mpl-bubblegum": {
+    "commit": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "metaplex-foundation/mpl-candy-machine": {
+    "commit": "0244d066c0e85526c4a138655160821380866a95",
+    "links": [],
+    "path": "package.json"
+  },
+  "metaplex-foundation/mpl-core": {
+    "commit": "c85a8f2749db92dba69111b79916df1cf523fded",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "metaplex-foundation/mpl-core-candy-machine": {
+    "commit": "f3df373339a16ee647a4cbb6cf79ef6815e81283",
+    "links": [],
+    "path": "package.json"
+  },
+  "metaplex-foundation/mpl-hybrid": {
+    "commit": "8ed3cce6c50fb55fe32fc495171896d6902e2041",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "metaplex-foundation/mpl-token-metadata": {
+    "commit": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "metaplex-foundation/mpl-toolbox": {
+    "commit": "8853c6ce5b35919442bc70c06853f4ab8f1cc053",
+    "links": [],
+    "path": "package.json"
+  },
+  "metaplex-foundation/umi": {
+    "commit": "f442dabbe69d5e43cdb0e61e9703268b6ec227fe",
+    "links": [],
+    "path": "package.json"
+  },
+  "mrgnlabs/mrgn-ts": {
+    "commit": "adcfdae468b784ed264976d4fe44722fb0b60903",
+    "links": [],
+    "path": "package.json"
+  },
+  "nosana-ci/nosana-programs": {
+    "commit": "79b69715642e650538995ac78d5920885f1929fe",
+    "links": [
+      {
+        "package": "@anchor-lang/core",
+        "requirement": "1.0.2",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.3.9",
+        "scope": "devDependencies",
+        "upstream": "solana-program/token"
+      }
+    ],
+    "path": "package.json"
+  },
+  "okx/js-wallet-sdk": {
+    "commit": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+    "links": [],
+    "path": "package.json"
+  },
+  "openbook-dex/openbook-v2": {
+    "commit": "f3e17421e675b083b584867594bf3cf4f675d156",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.29.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "anchor-spl",
+        "requirement": "0.29.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "~1.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~1.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "~1.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "~1.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "1.0.3",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "orao-network/solana-vrf": {
+    "commit": "d274a8e55e356e5148467c95009534dbb2c5bdd6",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "orca-so/tx-sender": {
+    "commit": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "orca-so/whirlpools": {
+    "commit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+    "links": [],
+    "path": "package.json"
+  },
+  "paladin-bladesmith/paladin-solana": {
+    "commit": "fae920dda9c8086a5e1d5ae54759ac0d275e41ac",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "3.0.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "paulmillr/micro-sol-signer": {
+    "commit": "e721ac0b67f6881ee237219632b384d6651b3b86",
+    "links": [],
+    "path": "package.json"
+  },
+  "privy-io/node-sdk": {
+    "commit": "b7392fac448b5caa1f20abff1d2b98db0d62c459",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "^5.1.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.98.4",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "^5.1.0",
+        "scope": "peerDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "pyth-network/pyth-crosschain": {
+    "commit": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+    "links": [],
+    "path": "package.json"
+  },
+  "quicknode/sdk": {
+    "commit": "8344bd0899652cba121d61ae949f7964fd121a7e",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "rakurai-io/rakurai-validator": {
+    "commit": "89cdb02193c70c342968d8f61da398d9819d8052",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "=6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "5.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "anchor-lang",
+        "requirement": "1.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "raydium-io/raydium-amm": {
+    "commit": "4287e6fc88afa10554db0e1bfe61704a131b0f10",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "raydium-io/raydium-clmm": {
+    "commit": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "raydium-io/raydium-cp-swap": {
+    "commit": "3d69122790e97cd6aff24e8ba95940793773f58c",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "raydium-io/raydium-sdk-V2": {
+    "commit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.8",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/transactions",
+        "requirement": "^8.5.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.95.3",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "regolith-labs/ore": {
+    "commit": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "^2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "^2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "^2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "^4",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "^7",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "^6",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "regolith-labs/steel": {
+    "commit": "03159e546e88207b7a3f17ca368e4282f8053d74",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "^2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "^2.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "^4",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "^7",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "6.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "relayprotocol/relay-kit": {
+    "commit": "11c03bf72c96d09017198a8eef143e774bee8174",
+    "links": [],
+    "path": "package.json"
+  },
+  "reown-com/appkit": {
+    "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+    "links": [],
+    "path": "package.json"
+  },
+  "rpcpool/preconfs-client": {
+    "commit": "f5d656640354b8fa2216f1fa625396d069f01c23",
+    "links": [
+      {
+        "package": "solana-transaction",
+        "requirement": "4.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "rpcpool/yellowstone-fumarole": {
+    "commit": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+    "links": [
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "17.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "rpcpool/yellowstone-grpc": {
+    "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+    "links": [
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "agave-feature-set",
+        "requirement": "4.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "rpcpool/yellowstone-jet": {
+    "commit": "4773928cda91885ffd4179b8276f96c25ffdd1f8",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "15.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "rpcpool/yellowstone-shield": {
+    "commit": "816425e2e3e2a47fe524e6ded661cc55a26550a7",
+    "links": [
+      {
+        "package": "anchor-lang",
+        "requirement": "0.32.1",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.8.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "13.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "rpcpool/yellowstone-whirligig-client": {
+    "commit": "3c0f6df984406ec20cb35142307385852a86eedd",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=1.17.20",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=1.17.20",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "samuelvanderwaal/metaboss": {
+    "commit": "923db032dd2f041495efdcf16a05457286093c5e",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=2.3.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "=2.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=2.3.1",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "~7.0",
+        "scope": "dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "~8.0",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "~8.0",
+        "scope": "dependencies",
+        "upstream": "solana-program/token-2022"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "sevenlabs-hq/carbon": {
+    "commit": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "=4.4.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-runtime",
+        "requirement": "=4.4.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "5.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "15.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "smartcontractkit/chainlink-data-streams-solana": {
+    "commit": "893d2340254935fb947c95b6aa8e9e245c65ddc4",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/anchor": {
+    "commit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "4.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "3.0.14",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "3.0.14",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "3.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.3.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.3.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/connectorkit": {
+    "commit": "3928c1fd3bc0458c63ecc76b7a298dd1549d38d5",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-foundation/explorer": {
+    "commit": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "0.30.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@metaplex-foundation/umi",
+        "requirement": "0.9.2",
+        "scope": "dependencies",
+        "upstream": "metaplex-foundation/umi"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "8.6.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.99.0",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "solana-foundation/kora": {
+    "commit": "0ef220b47ef460b88899a62b295a11473383f057",
+    "links": [
+      {
+        "package": "solana-sdk",
+        "requirement": "4.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": ">=4.3.0,<4.4",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "~5.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/mosaic": {
+    "commit": "6ee34f79b6593663723be30a3361f7699755256e",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-foundation/pay": {
+    "commit": "3b00fc4cbf580d6adbd616881fcc9c048e1d3488",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/pay-kit": {
+    "commit": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/payment-channels": {
+    "commit": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/solana-attestation-service": {
+    "commit": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489",
+    "links": [
+      {
+        "package": "litesvm",
+        "requirement": "0.18.3",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.12.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "~4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.1.5",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/solana-developer-platform": {
+    "commit": "74c89163b702f8fb5b39dada40713a7c04d9ed23",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-foundation/solana-keychain": {
+    "commit": "554715b9010eb3bf815b42acba2d11ef3e01da21",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/solana-private-channels": {
+    "commit": "ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e",
+    "links": [
+      {
+        "package": "litesvm",
+        "requirement": "0.16",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "^0.10.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "4",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "=4.0.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-associated-token-account",
+        "requirement": "8.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/associated-token-account"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "13.5",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/solana-web3.js": {
+    "commit": "da86db1a8b152700a8b917b8fb0021504575fef7",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-foundation/subscriptions": {
+    "commit": "282c0151ce2d1c9c8af85105543842268bcb63e1",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-foundation/surfpool": {
+    "commit": "da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "agave-geyser-plugin-interface",
+        "requirement": "4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "0.18.5",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-runtime",
+        "requirement": "4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/token-acl": {
+    "commit": "36e16b12d0b78c0ba9e7ec590642dd5068d713be",
+    "links": [
+      {
+        "package": "solana-program",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "3.1.11",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "3.1.8",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "10.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "3.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "litesvm",
+        "requirement": "0.18.3",
+        "scope": "workspace.dependencies",
+        "upstream": "LiteSVM/litesvm"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-foundation/txtx": {
+    "commit": "1c5f76b35703759843fcb1e147596a293842b6f2",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-mobile/mobile-wallet-adapter": {
+    "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "solana-mobile/seeker-connect": {
+    "commit": "86cce47afb87ce816d9bbdf776dc2942391923c9",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "solana-playground/solana-playground": {
+    "commit": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "solana-program/account-compression": {
+    "commit": "d9c46a98cb54b20c08082ff1ab47697847576005",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "solana-program/address-lookup-table": {
+    "commit": "5ce921dc33031948b8faa6df19440c9022e8b662",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.18.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.4.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/associated-token-account": {
+    "commit": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.18.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.12",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/compute-budget": {
+    "commit": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-program/ed25519": {
+    "commit": "8caacdc07085c8fb4a929a255f42bedbd0678317",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.11.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/ed25519-pokos-program": {
+    "commit": "7dfab6fd35a6d69329cfbbc234346fb974274001",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/feature-gate": {
+    "commit": "b3af994251045828648fd32efe2ac4978e16cb9c",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/libraries": {
+    "commit": "3eee6b1e46c2a53fb8081d6971554eceb9b2b51a",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/loader-v3": {
+    "commit": "dab80b6b2a179bdc6981f4b90e163805b413f396",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/loader-v4": {
+    "commit": "b49f57575b9bb6c46a57e843c06768ab5a524da6",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/memo": {
+    "commit": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-program/pq-key-registry": {
+    "commit": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+    "links": [
+      {
+        "package": "pinocchio",
+        "requirement": "0.11.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "=5.0.0-alpha.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.18",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/program-metadata": {
+    "commit": "e08d477014f897e3a3cbdabfb01ea26e86260262",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-program/programmatic-signer": {
+    "commit": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.12.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.4.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "5.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/record": {
+    "commit": "c1b4c3f64a71f06cf718695649ff8de671d0fa72",
+    "links": [],
+    "path": "package.json"
+  },
+  "solana-program/secp256r1": {
+    "commit": "55f37c42d6caab17e6d281626793fe1808b7772f",
+    "links": [
+      {
+        "package": "pinocchio",
+        "requirement": "0.11.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      },
+      {
+        "package": "solana-program-test",
+        "requirement": "=4.5.0-beta.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/single-pool": {
+    "commit": "39576cdc008f9f24216b306447a3c954a18c6ef8",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/stake": {
+    "commit": "7e6eeb5645a104a6dcb87aded81851d1c983297c",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/stake-pool": {
+    "commit": "98889d02bcc3c59e5184fe6ec2586261f6ac109a",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/system": {
+    "commit": "664c4f9ee93d12ad278c1e602e4ba4bcb369deca",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/token": {
+    "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.17.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.9.3",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/token-2022": {
+    "commit": "23050008d15d60009e59f751df398b20ee801fa8",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/token-group": {
+    "commit": "389c0dcf44a5b0720788eb29d07fc73092726c3c",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/token-metadata": {
+    "commit": "a8f510a4bdf2936da89fe561730466c7302b6af9",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/token-wrap": {
+    "commit": "6f5da9e873664ff76cc158a9f65f1cd1d13404cd",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.18.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "solana-client",
+        "requirement": "4.4.1",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "5.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "12.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-program/transfer-hook": {
+    "commit": "31aedef13c78aa4343de8aeea15e76f2e9783943",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-program/zk-elgamal-proof": {
+    "commit": "eac70cf565329e608b3d4b94458417434c0bfef7",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solana-rpc/cloudbreak": {
+    "commit": "e4d8bc08f74ac576af782337a0d07f6ef573e674",
+    "links": [
+      {
+        "package": "agave-feature-set",
+        "requirement": "=4.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "5.1.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-runtime",
+        "requirement": "=4.5.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "6.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "12.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-rpc/shipstern": {
+    "commit": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+    "links": [
+      {
+        "package": "solana-client",
+        "requirement": "~4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-transaction",
+        "requirement": "4.2.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-runtime",
+        "requirement": "~4.3.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "spl-token",
+        "requirement": "^9.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "spl-token-2022",
+        "requirement": "^11.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "solana-program/token-2022"
+      },
+      {
+        "package": "yellowstone-grpc-client",
+        "requirement": "17.0.0",
+        "scope": "workspace.dependencies",
+        "upstream": "rpcpool/yellowstone-grpc"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "solana-rpc/superbank": {
+    "commit": "a7bfbdde98a1a16103b6586986fb2ce389d40981",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solayer-labs/solayer-cli": {
+    "commit": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "^0.30.1",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "^0.4.3",
+        "scope": "dependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.95.2",
+        "scope": "dependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "solendprotocol/solana-program-library": {
+    "commit": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "solflare-wallet/solflare-sdk": {
+    "commit": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+    "links": [
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.99.0",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "*",
+        "scope": "peerDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "staratlasmeta/star_frame": {
+    "commit": "d13c1f13a76e7fb106ab62876989899b300e4727",
+    "links": [
+      {
+        "package": "mollusk-svm",
+        "requirement": "0.7.0",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/mollusk"
+      },
+      {
+        "package": "pinocchio",
+        "requirement": "0.9.2",
+        "scope": "workspace.dependencies",
+        "upstream": "anza-xyz/pinocchio"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "streamflow-finance/js-sdk": {
+    "commit": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+    "links": [],
+    "path": "package.json"
+  },
+  "streamingfast/substreams-solana": {
+    "commit": "f000294c8a5ae398f375554bb39290b1b3bf1cd1",
+    "links": [],
+    "path": "Cargo.toml"
+  },
+  "subsquid/squid-sdk": {
+    "commit": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "switchboard-xyz/solana-sdk": {
+    "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+    "links": [],
+    "missing": true,
+    "path": "Cargo.toml"
+  },
+  "temporalxyz/nozomi-quic-client": {
+    "commit": "a3a8c37ec461705446f88394654089f498b75045",
+    "links": [
+      {
+        "package": "solana-rpc-client",
+        "requirement": "4.0.0-beta",
+        "scope": "dev-dependencies",
+        "upstream": "anza-xyz/agave"
+      },
+      {
+        "package": "solana-sdk",
+        "requirement": "4",
+        "scope": "dev-dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "temporalxyz/nozomi-sdk": {
+    "commit": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "tensor-foundation/marketplace": {
+    "commit": "8be7f2c3d60c18871e0913b5f837408eeb69047d",
+    "links": [],
+    "path": "package.json"
+  },
+  "tetherto/wdk-wallet-solana": {
+    "commit": "90b4651534c6d81f64413507da7724e9d1e797c6",
+    "links": [
+      {
+        "package": "@solana/transactions",
+        "requirement": "8.3.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/kit"
+      },
+      {
+        "package": "@solana/kit",
+        "requirement": "8.3.0",
+        "scope": "devDependencies",
+        "upstream": "anza-xyz/kit"
+      }
+    ],
+    "path": "package.json"
+  },
+  "tkhq/sdk": {
+    "commit": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+    "links": [],
+    "path": "package.json"
+  },
+  "tkhq/solana-parser": {
+    "commit": "89e43c852e05d610fe0bea253e57b25de0d9a629",
+    "links": [
+      {
+        "package": "solana-sdk",
+        "requirement": "2.1.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      },
+      {
+        "package": "solana-program",
+        "requirement": "2.1.0",
+        "scope": "dependencies",
+        "upstream": "anza-xyz/solana-sdk"
+      }
+    ],
+    "path": "Cargo.toml"
+  },
+  "trezor/trezor-suite": {
+    "commit": "c7e0df7a109d8c7e4c17c27cfc46505c25f6b18f",
+    "links": [],
+    "path": "package.json"
+  },
+  "velocity-exchange/protocol-v2": {
+    "commit": "13e8e9b8d614f3b62e3a65a8c372c819e6529aeb",
+    "links": [
+      {
+        "package": "@coral-xyz/anchor",
+        "requirement": "0.29.0",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/anchor"
+      },
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.4.13",
+        "scope": "devDependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "1.73.2",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "wormhole-foundation/native-token-transfers": {
+    "commit": "cea0383e8ab83952f4eec7cb0d750153a806cec2",
+    "links": [
+      {
+        "package": "@solana/spl-token",
+        "requirement": "0.3.9",
+        "scope": "devDependencies",
+        "upstream": "solana-program/token"
+      },
+      {
+        "package": "@solana/web3.js",
+        "requirement": "^1.95.8",
+        "scope": "devDependencies",
+        "upstream": "solana-foundation/solana-web3.js"
+      }
+    ],
+    "path": "package.json"
+  },
+  "wormhole-foundation/wormhole": {
+    "commit": "6c77a63b2cbc16b645f5a4398df3299392755b1f",
+    "links": [],
+    "missing": true,
+    "path": "package.json"
+  },
+  "wormhole-foundation/wormhole-sdk-ts": {
+    "commit": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+    "links": [],
+    "path": "package.json"
+  },
+  "x402-foundation/x402": {
+    "commit": "dcd6d4f6ad32c9bcb4d917426acb773334ed003f",
+    "links": [],
+    "path": "package.json"
+  }
+}

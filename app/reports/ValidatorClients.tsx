@@ -31,7 +31,9 @@ export default function ValidatorClients() {
             Which validator clients does the index cover?
           </h2>
           <p className="sim-sub">
-            The Solana Foundation keeps a{" "}
+            <a href="/sync/#validator-upgrades">Compare validator releases</a>{" "}
+            and <a href="/sync/#protocol-map">check mainnet gates</a>. The
+            Solana Foundation keeps a{" "}
             <a href={coverage.registry} target="_blank" rel="noreferrer">
               registry of client IDs
             </a>
