@@ -371,3 +371,31 @@
     padding: 8px 14px 14px;
   }
 }
+.probe {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--chart-panel);
+  scroll-margin-top: 145px;
+}
+.probe p code {
+  display: inline;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 1px;
+  background: var(--line);
+  margin: 18px 0;
+}
+.outcomes > div {
+  background: var(--panel);
+  padding: 12px;
+}
+.outcomes b {
+  display: block;
+  font: 14px/1.6 var(--mono-font);
+}
+.outcomes b[data-pass="true"] {
+  color: var(--mint);
+}

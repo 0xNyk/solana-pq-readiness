@@ -1,4 +1,5 @@
 "use client";
+import reader from "../../data/allbridge-reader.json";
 import { useState, useCallback } from "react";
 import type { Resolved } from "../../lib/resolved";
 import { evidenceLabels } from "../../lib/evidence-labels";
@@ -155,6 +156,11 @@ export default function Dependencies({ rows }: { rows: Resolved[] }) {
               </div>
             </div>
             <p>{row.uses}</p>
+            {row.repo === reader.repo && row.commit === reader.commit && (
+              <a href="#allbridge-reader">
+                Inspect the isolated Jupiter reader replay ↑
+              </a>
+            )}
             {row.versions.length > 0 && !row.versions.includes(row.version) && (
               <p>The version tested differs from the versions listed here.</p>
             )}

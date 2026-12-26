@@ -21,10 +21,12 @@ export function useArchive(enabled: boolean) {
         const rows = data.events.map((e) => {
           const file = {
             readiness: "scoreboard",
+            interop: e.evidenceFile,
             protocol: "protocol-map",
             validators: "validator-releases",
             project: "project-updates",
           }[e.category];
+          if (!file) throw Error("Missing archive evidence file");
           return {
             ...e,
             href: source + "/blob/" + e.commit + "/data/" + file + ".json",

@@ -1,3 +1,4 @@
+import reader from "../data/allbridge-reader.json";
 import type { Resolved } from "./resolved";
 import { officialOrigin, source, guideLink, reportPath } from "./site";
 import { blockerHref, releaseOf } from "./blockerLinks";
@@ -38,6 +39,13 @@ export function retestPlan(row: Resolved) {
       evidenceLabels[row.status] +
       ". " +
       next,
+    ...(row.repo === reader.repo && row.commit === reader.commit
+      ? [
+          "The isolated Jupiter response reader has a separate replay at " +
+            officialOrigin +
+            "/interop/#allbridge-reader. Reproduce it and check the full caller path separately.",
+        ]
+      : []),
     "Use the saved public fixtures from " +
       wireSource +
       " in a local test of the actual application reader. Keep legacy, V0 and V1 controls separate from V2. For writers, also compare serialized bytes. Do not send transactions or use wallet keys.",

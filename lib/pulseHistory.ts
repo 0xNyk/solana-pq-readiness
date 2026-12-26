@@ -2,7 +2,14 @@ import type { PulseEvent } from "./pulse";
 
 export type RecordEntry = Pick<
   PulseEvent,
-  "id" | "subject" | "title" | "at" | "category" | "detail" | "downstream"
+  | "id"
+  | "subject"
+  | "title"
+  | "at"
+  | "category"
+  | "detail"
+  | "downstream"
+  | "evidenceFile"
 > & { commit: string };
 export type Archive = { schemaVersion: 1; events: RecordEntry[] };
 
@@ -42,6 +49,7 @@ export function retain(
     category,
     detail,
     downstream,
+    evidenceFile,
   } of events) {
     const key = revision({ id, at });
     if (!retained.has(key))
@@ -53,6 +61,7 @@ export function retain(
         category,
         detail,
         downstream,
+        ...(evidenceFile && { evidenceFile }),
         commit,
       });
   }

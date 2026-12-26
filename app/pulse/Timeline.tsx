@@ -9,6 +9,7 @@ import s from "./pulse.module.css";
 const categories = [
   "all",
   "readiness",
+  "interop",
   "validators",
   "protocol",
   "project",
@@ -16,6 +17,7 @@ const categories = [
 const labels = {
   all: "All",
   readiness: "Readiness",
+  interop: "Interop",
   validators: "Validators",
   protocol: "Protocol",
   project: "SolPQ",
@@ -294,20 +296,35 @@ export default function Timeline({
                 )}
               {e.downstream
                 .filter((repo) => watch.prefs.subjects.includes(repo))
-                .map((repo) => (
-                  <p key={repo} className={s.impact}>
-                    <a
-                      href={
-                        "/sync/?project=" +
-                        encodeURIComponent(repo) +
-                        "#infrastructure"
-                      }
-                    >
-                      Upstream of {repo}
-                    </a>{" "}
-                    · Declared dependency, version unconfirmed
-                  </p>
-                ))}
+                .map((repo) =>
+                  e.category === "interop" ? (
+                    <p className={s.impact} key={repo}>
+                      <a
+                        href={
+                          "/interop/?repo=" +
+                          encodeURIComponent(repo) +
+                          "#retest-plan"
+                        }
+                      >
+                        {repo}
+                      </a>{" "}
+                      · Lockfile match, active import unconfirmed
+                    </p>
+                  ) : (
+                    <p key={repo} className={s.impact}>
+                      <a
+                        href={
+                          "/sync/?project=" +
+                          encodeURIComponent(repo) +
+                          "#infrastructure"
+                        }
+                      >
+                        Upstream of {repo}
+                      </a>{" "}
+                      · Declared dependency, version unconfirmed
+                    </p>
+                  ),
+                )}
               <p>{e.detail}</p>
               <div className={s.actions}>
                 <a href={e.href}>{e.action} →</a>

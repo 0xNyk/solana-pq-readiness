@@ -1,3 +1,4 @@
+import { reviewedRetests, readerProbe } from "../../lib/reviewed";
 import { retestQueue } from "../../lib/retest-queue";
 import { retestPlan } from "../../lib/retest";
 import { downstream } from "../../lib/downstream";
@@ -12,6 +13,8 @@ export function GET() {
     scenario: replay,
     receipt: "/payment.json",
     matrix,
+    reviewedRetests,
+    readerProbe,
     retestQueue,
     downstream,
     dependencies: resolved.map((row) => ({ ...row, retest: retestPlan(row) })),

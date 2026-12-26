@@ -54,14 +54,14 @@
   "inputs": {
     "data/payment.json": "5c691b022375f6b4b79db6d91278936a2fbffca613543f1426c231f9145d66d7",
     "compat/apps/payment.mjs": "567f41ba774ed3ae49bc94c157cb1cf034dad1ecd1503a9314bc17651cd0dbe7",
-    "compat/apps/package-lock.json": "5a6c60bb8c5ac700a34865458f202a5cda50eafc437dd6b7028cf863fcdf4acb",
+    "compat/apps/package-lock.json": "1af36e596ce2b9145237b9157a47e3aa4c6be33d815cbb91885bb9f5cf4a3d14",
     "compat/js/payment.mjs": "30c91402d78e3fc9eebcfbf301fdab736b28208b2a7b45f0e0a58c883a2fffe9",
     "compat/js/package-lock.json": "5e2e8036654a4419553d7a6ff486ef4b31606e26d148f28de15f315e72d1716b",
     "compat/edgenet/Cargo.lock": "0237bbcc4c9a3e9a72f4699fdf55e12cd682e605965f343e3d5174fa1f962440",
     "compat/edgenet/Cargo.toml": "dc26bae96b333e2fb911805002986cb2f82347695ca61d0e8ac4f1595b277540",
     "compat/edgenet/src/main.rs": "0091994fff816139b1887a3070ef600964ab5cbdf6a7bc5bb67810e15a194311"
   },
-  "testedAt": "2026-12-26T11:44:16.161Z",
+  "testedAt": "2026-12-26T13:06:00.624Z",
   "toolchain": {
     "node": "v22.23.4",
     "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)"

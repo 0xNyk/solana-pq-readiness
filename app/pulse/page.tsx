@@ -28,6 +28,7 @@ export default function Page() {
         section: "pulse-updates",
         groups: [
           ["Readiness", "readiness"],
+          ["Interop", "interop"],
           ["Validators", "validators"],
           ["Protocol", "protocol"],
           ["SolPQ", "project"],
@@ -107,9 +108,10 @@ export default function Page() {
           <p>
             The timeline combines the latest reviewed comparison, up to two
             releases per validator repository, selected protocol changes and
-            SolPQ updates. SolPQ entries use the merge time of the linked PR.
-            Other entries use publication or PR update times. A merge alone
-            cannot confirm network activation.
+            reviewed Interop runs and SolPQ updates. Interop uses the recorded
+            test time. SolPQ entries use the merge time of the linked PR. Other
+            entries use publication or PR update times. A merge alone cannot
+            confirm network activation.
           </p>
           <p>
             Watchlists stay in this browser. Upstream matches use direct
@@ -124,11 +126,13 @@ export default function Page() {
                 <dt>
                   <a
                     href={
-                      name === "readiness"
-                        ? "/sync.json"
-                        : name === "project"
-                          ? source + "/blob/main/data/project-updates.json"
-                          : "/infrastructure.json"
+                      name === "interop"
+                        ? "/interop.json"
+                        : name === "readiness"
+                          ? "/sync.json"
+                          : name === "project"
+                            ? source + "/blob/main/data/project-updates.json"
+                            : "/infrastructure.json"
                     }
                   >
                     {name === "project" ? "SolPQ" : name}

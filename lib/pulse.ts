@@ -1,3 +1,4 @@
+import { reviewedRetests, readerProbe } from "./reviewed";
 import { createHash } from "node:crypto";
 import { syncFeed } from "./sync";
 import { registry, releaseActivity } from "./infrastructure";
@@ -12,32 +13,39 @@ export type PulseEvent = {
   id: string;
   subject: string;
   downstream: string[];
-  category: "readiness" | "validators" | "protocol" | "project";
+  category: "readiness" | "validators" | "protocol" | "project" | "interop";
   at: string;
   title: string;
   detail: string;
   href: string;
   action: string;
+  evidenceFile?: "reviewed-retests" | "allbridge-reader";
   related?: { label: string; href: string };
 };
 
 const events = new Map<string, PulseEvent>();
-function add(key: string, event: Omit<PulseEvent, "id" | "downstream">) {
+function add(
+  key: string,
+  event: Omit<PulseEvent, "id" | "downstream">,
+  matches?: string[],
+) {
   const id =
     officialOrigin +
     "/pulse/#" +
     "update-" +
     createHash("sha256").update(key).digest("hex").slice(0, 20);
-  const downstream = [
-    ...new Set(
-      registry.declarations
-        .filter(
-          (link) =>
-            link.upstream === event.subject && link.repo !== event.subject,
-        )
-        .map((link) => link.repo),
-    ),
-  ].sort();
+  const downstream =
+    matches ??
+    [
+      ...new Set(
+        registry.declarations
+          .filter(
+            (link) =>
+              link.upstream === event.subject && link.repo !== event.subject,
+          )
+          .map((link) => link.repo),
+      ),
+    ].sort();
   events.set(id, { ...event, id, downstream });
 }
 const unchanged = syncFeed.changes.filter(
@@ -126,11 +134,55 @@ for (const { pr, mergedAt, title, detail, href, action } of projectUpdates) {
     related: { label: "PR #" + pr + " ↗", href: url },
   });
 }
+for (const r of reviewedRetests) {
+  add(
+    "retest/" + r.sdk + "/" + r.version,
+    {
+      category: "interop",
+      subject: r.sdk,
+      evidenceFile: "reviewed-retests",
+      at: r.testedAt,
+      title: r.sdk + " " + r.version + " · SDK retest",
+      detail:
+        r.controls +
+        " control passes and " +
+        r.v2 +
+        " V2 passes on saved transactions. Check the application separately.",
+      href: r.href,
+      action: "Inspect outcomes",
+      related: { label: "Workflow run ↗", href: r.run },
+    },
+    r.projects,
+  );
+}
+add(
+  "reader/" + readerProbe.repo + "/" + readerProbe.method,
+  {
+    category: "interop",
+    subject: readerProbe.repo,
+    evidenceFile: "allbridge-reader",
+    at: readerProbe.testedAt,
+    title: "Allbridge · Jupiter response reader",
+    detail:
+      readerProbe.outcomes.filter((r) => r.result === "roundtrip").length +
+      " of " +
+      readerProbe.outcomes.length +
+      " saved transactions returned identical bytes in a local replay. Full application untested.",
+    href: readerProbe.href,
+    action: "Inspect reader replay",
+    related: { label: "Pinned source ↗", href: readerProbe.source },
+  },
+  [],
+);
 export const pulse = {
   schemaVersion: 1,
   baseCommit: syncFeed.baseCommit,
   snapshots: {
     readiness: syncFeed.generatedAt,
+    interop: [
+      readerProbe.testedAt,
+      ...reviewedRetests.map((r) => r.testedAt),
+    ].sort((a, b) => Date.parse(b) - Date.parse(a))[0],
     validators: validators.generated_at,
     protocol: protocol.generatedAt,
     project: projectUpdates
