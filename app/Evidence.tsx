@@ -85,9 +85,11 @@ function ReceiptNote({ repo }: { repo: Repository }) {
 export function Evidence({
   repo,
   kind = "pq",
+  nextStepsId,
 }: {
   repo: Repository;
   kind?: IndexKind;
+  nextStepsId?: string;
 }) {
   // A source note means that GitHub no longer serves this repository, so links into it are dead.
   const gone = !!repo.source_note;
@@ -158,7 +160,7 @@ export function Evidence({
           })}
         </dl>
       )}
-      {kind === "pq" && <PathToMax repo={repo} />}
+      {kind === "pq" && <PathToMax repo={repo} id={nextStepsId} />}
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>

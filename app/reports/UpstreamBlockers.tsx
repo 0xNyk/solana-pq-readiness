@@ -91,9 +91,17 @@ export default function UpstreamBlockers() {
             hidden under the 30/100 V2 read ceiling.
           </p>
         </div>
-        <a className="replay-repo-btn" href="/transactions/#sdk-tests">
-          SDK runtime tests
-        </a>
+        <div className={styles.headActions}>
+          <a
+            className="replay-repo-btn"
+            href="/?track=runtime&upstream=all#repositories"
+          >
+            Filter in index →
+          </a>
+          <a className="replay-repo-btn" href="/transactions/#sdk-tests">
+            SDK runtime tests
+          </a>
+        </div>
       </div>
 
       <div className="replay-kpis">
@@ -170,6 +178,12 @@ export default function UpstreamBlockers() {
                         incl. {extraPackages.join(", ")}
                       </small>
                     )}
+                    <a
+                      className={styles.filterLink}
+                      href={`/?track=runtime&upstream=${encodeURIComponent(family.key)}#repositories`}
+                    >
+                      Filter in index →
+                    </a>
                   </td>
                   <td className="num">
                     <strong>{family.totalBlocked}</strong>
@@ -263,6 +277,12 @@ export default function UpstreamBlockers() {
                   <small className={styles.subpackages}>
                     {standaloneFamilies.length} distinct tested packages
                   </small>
+                  <a
+                    className={styles.filterLink}
+                    href="/?track=runtime&upstream=standalone#repositories"
+                  >
+                    Filter in index →
+                  </a>
                 </td>
                 <td className="num">
                   <strong>{standaloneFamilies.length}</strong>
@@ -412,6 +432,12 @@ export default function UpstreamBlockers() {
               </ul>
             </details>
           )}
+          <a
+            className={styles.calloutLink}
+            href="/?track=runtime&runtime=LIBRARY#repositories"
+          >
+            Filter library-blocked →
+          </a>
         </div>
       </div>
 

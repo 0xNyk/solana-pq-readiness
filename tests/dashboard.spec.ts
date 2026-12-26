@@ -755,7 +755,7 @@ test("answers post-quantum, 8 KiB and 12 KiB for every repository", async ({
 });
 test("opens a row of every V2 state", async ({ page }) => {
   await page.goto("/");
-  const rows = page.locator("#rows > div");
+  const rows = page.locator('#rows [role="listitem"]');
   const states = new Set(
     await page
       .locator("#rows .runtime-state")

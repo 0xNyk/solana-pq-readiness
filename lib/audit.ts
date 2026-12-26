@@ -387,6 +387,7 @@ export type Summary = Pick<
   statuses: string[];
   kind?: IndexKind;
   untested_label?: string;
+  library_package?: string;
   support?: Record<keyof Support, Answer>;
   runtime_evidence?: RuntimeSummary;
 };
@@ -438,6 +439,9 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
       const label = (untested as Record<string, { label: string }>)[row.repo]
         ?.label;
       if (label !== undefined) summary.untested_label = label;
+    }
+    if (row.library_test?.package) {
+      summary.library_package = row.library_test.package;
     }
     const found = support(row);
     summary.support = {

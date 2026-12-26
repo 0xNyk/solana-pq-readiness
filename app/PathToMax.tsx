@@ -3,11 +3,17 @@ import { agentPrompt, pathToMax, rescoreUrl, worth } from "../lib/path";
 import CopyCommand from "./CopyCommand";
 import styles from "./PathToMax.module.css";
 
-export default function PathToMax({ repo }: { repo: Repository }) {
+export default function PathToMax({
+  repo,
+  id,
+}: {
+  repo: Repository;
+  id?: string;
+}) {
   const { max, steps, capped, breakageCapped } = pathToMax(repo);
   if (!steps.length)
     return (
-      <div className={styles.path}>
+      <div id={id} className={styles.path}>
         <h3>
           {repo.score}/{max} reached
         </h3>
@@ -19,7 +25,7 @@ export default function PathToMax({ repo }: { repo: Repository }) {
       </div>
     );
   return (
-    <div className={styles.path}>
+    <div id={id} className={styles.path}>
       <h3>
         How to get from {repo.score} to {max}
       </h3>

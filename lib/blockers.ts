@@ -4,6 +4,9 @@ import scoreboard from "../data/scoreboard.json";
 import type { Repository } from "./audit";
 import { previewCliffs, type BoundaryCliff } from "./path";
 import { reportPath } from "./site";
+import { canonicalFamilyOf, type CanonicalDef } from "./upstream";
+
+export { canonicalFamilyOf };
 
 export type BlockedRepoExample = {
   repo: string;
@@ -68,74 +71,6 @@ type UntestedEntry = {
     uses?: string;
   };
 };
-
-type CanonicalDef = {
-  key: string;
-  label: string;
-  upstreamRepo?: string;
-};
-
-const CANONICAL_PACKAGE_MAP: Record<string, CanonicalDef> = {
-  "@solana/web3.js": {
-    key: "@solana/web3.js",
-    label: "@solana/web3.js",
-    upstreamRepo: "solana-foundation/solana-web3.js",
-  },
-  "solana-transaction": {
-    key: "solana-transaction",
-    label: "solana-transaction / solana-sdk",
-    upstreamRepo: "anza-xyz/solana-sdk",
-  },
-  "solana-transaction (wincode)": {
-    key: "solana-transaction",
-    label: "solana-transaction / solana-sdk",
-    upstreamRepo: "anza-xyz/solana-sdk",
-  },
-  "solana-sdk": {
-    key: "solana-transaction",
-    label: "solana-transaction / solana-sdk",
-    upstreamRepo: "anza-xyz/solana-sdk",
-  },
-  "@solana/kit": {
-    key: "@solana/kit",
-    label: "@solana/kit",
-    upstreamRepo: "anza-xyz/kit",
-  },
-  "@solana/transactions": {
-    key: "@solana/kit",
-    label: "@solana/kit",
-    upstreamRepo: "anza-xyz/kit",
-  },
-  "agave-transaction-view": {
-    key: "agave-transaction-view",
-    label: "agave-transaction-view",
-    upstreamRepo: "anza-xyz/agave",
-  },
-  "solana-go": {
-    key: "solana-go",
-    label: "solana-go",
-    upstreamRepo: "solana-foundation/solana-go",
-  },
-  Firedancer: {
-    key: "Firedancer",
-    label: "Firedancer",
-    upstreamRepo: "firedancer-io/firedancer",
-  },
-  "Harmonic Firedancer": {
-    key: "Firedancer",
-    label: "Firedancer",
-    upstreamRepo: "firedancer-io/firedancer",
-  },
-  FireBAM: {
-    key: "Firedancer",
-    label: "Firedancer",
-    upstreamRepo: "firedancer-io/firedancer",
-  },
-};
-
-export function canonicalFamilyOf(pkg: string): CanonicalDef {
-  return CANONICAL_PACKAGE_MAP[pkg] ?? { key: pkg, label: pkg };
-}
 
 /**
  * Matches blocked repositories whose own RPC requests, packet checks, fee checks,
