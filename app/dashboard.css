@@ -234,6 +234,28 @@ small {
   height: 9px;
 }
 
+.track-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.track-tabs button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--soft);
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 999px;
+}
+.track-tabs button[aria-pressed="true"] {
+  color: var(--panel);
+  background: var(--ink);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
 .toolbar {
   display: grid;
   grid-template-columns:
@@ -2929,6 +2951,23 @@ select,
 }
 .pq-check-list li {
   line-height: 1.5;
+}
+.pq-track-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 18px 0 8px;
+  letter-spacing: -0.01em;
+}
+.pq-track2-box {
+  margin: 20px 0 18px;
+  padding: 16px 18px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.pq-track2-box .pq-track-heading {
+  margin-top: 0;
 }
 .pq-scoring-links {
   display: flex;

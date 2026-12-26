@@ -5,16 +5,23 @@ const {
   grade_counts: g,
   check_stats: s,
   avg_score: average,
+  star_weighted_avg_score: starAverage,
+  source_only_summary: sourceOnly,
   total_repos: total,
 } = snapshot;
 const library = snapshot.repos.filter(
   (r) => "library_test" in r && r.library_test?.passed === 0,
 ).length;
+const sourcePq = snapshot.repos.filter((r) => tierOf(r) === "SOURCE_PQ").length;
 const strong = snapshot.repos.filter(
   (r) => tierOf(r) === "SOURCE_STRONG",
 ).length;
+const sourcePartial = g.SOURCE - sourcePq - strong;
 const noReader = snapshot.repos.filter((r) => "no_reader" in r).length;
 const untested = snapshot.runtime_counts.UNTESTED - noReader - library;
+const txPerfect = snapshot.repos.filter(
+  (r) => !("source_only" in r) && r.score === 100,
+).length;
 function counts(stat: typeof s.off_curve) {
   return stat.fail_count + " failed · " + stat.partial_count + " partial";
 }
@@ -23,28 +30,29 @@ const metrics = [
     title: "Repositories audited",
     value: total,
     sub:
-      g.BROAD +
-      " broad · " +
-      g.MODERATE +
-      " moderate · " +
-      (g.LIMITED + g.MINIMAL) +
-      " limited or minimal · " +
-      strong +
-      " source strong · " +
-      (g.SOURCE - strong) +
-      " source partial",
+      total -
+      sourceOnly.total +
+      " transaction-handling · " +
+      sourceOnly.total +
+      " programs & tools (" +
+      sourceOnly.clean_count +
+      "/" +
+      sourceOnly.total +
+      " source clean · " +
+      sourceOnly.pq_native_count +
+      " PQ-native at 100/100)",
     bars: {
-      mint: (g.BROAD / total) * 100,
+      mint: ((g.BROAD + sourcePq) / total) * 100,
       gold: (g.MODERATE / total) * 100,
       blue: (strong / total) * 100,
-      indigo: ((g.SOURCE - strong) / total) * 100,
+      indigo: (sourcePartial / total) * 100,
       orange: (g.LIMITED / total) * 100,
       red: (g.MINIMAL / total) * 100,
     },
     path: "M5 3h14v18H5a3 3 0 0 1 0-6h14M5 3v12M9 7h6",
   },
   {
-    title: "Average score",
+    title: "Transaction-handling avg",
     value: (
       <>
         {average}
@@ -52,9 +60,11 @@ const metrics = [
       </>
     ),
     sub:
-      "Over the " +
+      "Star-weighted " +
+      starAverage +
+      "/100 across " +
       (total - g.SOURCE) +
-      " with something to test: " +
+      " tested readers · " +
       snapshot.runtime_counts.PASSED +
       " V2 passed · " +
       snapshot.runtime_counts.FAILED +
@@ -64,7 +74,10 @@ const metrics = [
       (untested ? " · " + untested + " not tested" : "") +
       (snapshot.runtime_counts.PARTIAL
         ? " · " + snapshot.runtime_counts.PARTIAL + " partial"
-        : ""),
+        : "") +
+      " · " +
+      txPerfect +
+      " at 100/100",
     bars: {
       [average >= 80
         ? "mint"

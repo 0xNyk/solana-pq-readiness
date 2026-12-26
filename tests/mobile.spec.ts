@@ -29,6 +29,7 @@ test("a wide screen shows every row at once", async ({ page }) => {
 
 test("answers that do not apply stay readable on a phone", async ({ page }) => {
   await page.goto("/");
+  await page.locator('.track-tabs button[data-track="source"]').click();
   await expect(
     page.locator("#rows .row").filter({ hasText: "codama-idl/codama" }),
   ).toHaveAccessibleName(/Post-quantum: Doesn’t apply/);

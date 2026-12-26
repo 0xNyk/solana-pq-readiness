@@ -7,6 +7,7 @@ import {
   runtimeLabels,
   runtimeState,
   supportColumns,
+  tierLabel,
   tierOf,
   tiers,
   type Repository,
@@ -77,6 +78,9 @@ function matchesRow(data: Repository, row: Summary) {
         data.runtime_points === (row.runtime_points ?? 0)) &&
     (data.kib12_points ?? 0) === (row.kib12_points ?? 0) &&
     (data.pq_runtime_points ?? 0) === (row.pq_runtime_points ?? 0) &&
+    Boolean(data.source_only) === Boolean(row.source_only) &&
+    !(data.source_only && data.tx_lifecycle) &&
+    (!data.tx_lifecycle || typeof data.tx_lifecycle.reason === "string") &&
     (kind === "constellation" || runtimeState(data) === row.runtime_status) &&
     matchesRuntimeEvidence(data.runtime_evidence, row.runtime_evidence) &&
     data.grade === row.grade &&
@@ -164,7 +168,8 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { label: grade, color } = tiers[tierOf(row)];
+  const color = tiers[tierOf(row)].color;
+  const grade = tierLabel(row);
   const logo = logos[row.repo];
   return (
     <div role="listitem">
@@ -208,7 +213,9 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
                   className="runtime-state"
                   data-runtime={row.runtime_status}
                 >
-                  {runtimeLabels[row.runtime_status]}
+                  {row.source_only
+                    ? "Source-only track"
+                    : runtimeLabels[row.runtime_status]}
                   {row.untested_label && ` · ${row.untested_label}`}
                 </small>
               )}

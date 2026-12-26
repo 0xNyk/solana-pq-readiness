@@ -1,0 +1,252 @@
+{
+ "0dotxyz/p0-ts-sdk": {
+  "commit": "4e33b951d1a24b33856a6e1687d7dc0e199da071",
+  "role": "tx_sdk",
+  "reason": "TypeScript protocol SDK that constructs and submits Solana transactions."
+ },
+ "anagrambuild/swig-wallet": {
+  "commit": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+  "role": "wallet",
+  "reason": "Smart-wallet SDK and release tooling that builds and submits signed transactions."
+ },
+ "anza-xyz/kit-plugins": {
+  "commit": "2a165a9a043b27c9cc3c9b72676332959c9f1d91",
+  "role": "tx_sdk",
+  "reason": "Plugin extensions for @solana/kit transaction building and RPC submission."
+ },
+ "anza-xyz/svm": {
+  "commit": "11d56df5e356e0a68ac9cef4a001346b4c9475d8",
+  "role": "runtime",
+  "reason": "Agave SVM execution engine crate that processes Solana transactions."
+ },
+ "anza-xyz/wallet-adapter": {
+  "commit": "3663416165b9a1af734c451e588b40cacd7091c1",
+  "role": "wallet",
+  "reason": "Wallet adapter packages that connect dApps to signers and submit transactions."
+ },
+ "Blockdaemon/solana-accountsdb-plugin-kafka": {
+  "commit": "893c0d35f1e4a8ecfffa9353647141c107413ea2",
+  "role": "indexer",
+  "reason": "Geyser AccountsDb plugin that streams validator transaction and account updates to Kafka."
+ },
+ "bloXroute-Labs/solana-gateway": {
+  "commit": "6768347d682efde465055b5d67391b29e54d9ed2",
+  "role": "tx_sdk",
+  "reason": "Transaction submission gateway and relayer for Solana."
+ },
+ "bloXroute-Labs/solana-trader-quic-client-rust": {
+  "commit": "d693c29e42a9df943ea981d258c57ce993bad990",
+  "role": "tx_sdk",
+  "reason": "Rust QUIC client that submits Solana transactions to leader/relay endpoints."
+ },
+ "Bulk-trade/bulk-client": {
+  "commit": "7f0089886d309ad9af5b7880321777fb14656592",
+  "role": "tx_sdk",
+  "reason": "Rust client SDK that constructs and submits Solana trading transactions."
+ },
+ "cubist-labs/CubeSigner-TypeScript-SDK": {
+  "commit": "29db4857f25bb971f183efce012283eb97c45885",
+  "role": "wallet",
+  "reason": "Remote hardware-backed signing SDK for Solana wallets and transactions."
+ },
+ "debridge-finance/debridge-solana-sdk": {
+  "commit": "e442dd77f2cab1082a7140be3602314567e4b4b6",
+  "role": "tx_sdk",
+  "reason": "Rust cross-chain SDK that builds Solana bridge transactions."
+ },
+ "fireblocks/solana-web3-adapter": {
+  "commit": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f",
+  "role": "wallet",
+  "reason": "Custodial signing adapter that wraps and submits Solana transactions."
+ },
+ "helium/tuktuk": {
+  "commit": "482e9afe08188312e8bca3dc463f4a75ce2db011",
+  "role": "tx_sdk",
+  "reason": "Transaction automation cranker and relayer that builds and sends Solana transactions."
+ },
+ "helius-labs/laserstream-sdk": {
+  "commit": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+  "role": "indexer",
+  "reason": "Geyser/LaserStream gRPC client SDK that consumes streamed Solana transactions."
+ },
+ "igneous-labs/sanctum-router-sdk": {
+  "commit": "86b987abc1d179210a9a6bb26158341470add27a",
+  "role": "tx_sdk",
+  "reason": "Rust router SDK that builds Sanctum swap transactions."
+ },
+ "jup-ag/jupiter-quote-api-node": {
+  "commit": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+  "role": "tx_sdk",
+  "reason": "Node/TypeScript client SDK for Jupiter swap quote and transaction assembly."
+ },
+ "Kamino-Finance/farms-sdk": {
+  "commit": "cbfc66771d39f2d3ec698eb19e0f25c7a8ee8dce",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds and sends Kamino Farms transactions."
+ },
+ "Kamino-Finance/klend-sdk": {
+  "commit": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds and sends Kamino Lend transactions."
+ },
+ "Kamino-Finance/kliquidity-sdk": {
+  "commit": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds and sends Kamino Liquidity transactions."
+ },
+ "Kamino-Finance/limo-sdk": {
+  "commit": "a88fb0f05262bdf51baecea105c13ec9bcb963dc",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds and sends Kamino Limit Order transactions."
+ },
+ "magicblock-labs/ephemeral-rollups-sdk": {
+  "commit": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+  "role": "tx_sdk",
+  "reason": "SDK that constructs delegation and transaction flows for Ephemeral Rollups."
+ },
+ "magiclabs/magic-js": {
+  "commit": "cd41433d93aad58ce6af8829c9676daeec840e84",
+  "role": "wallet",
+  "reason": "Embedded wallet extension that signs and sends Solana transactions."
+ },
+ "mayan-finance/swap-sdk": {
+  "commit": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+  "role": "tx_sdk",
+  "reason": "Cross-chain swap SDK that builds and validates Solana swap transactions."
+ },
+ "MetaMask/connect-monorepo": {
+  "commit": "b606a24752e1f5f8eb4c686cc630d08ae80da51d",
+  "role": "wallet",
+  "reason": "Wallet connector package for signing and sending Solana transactions."
+ },
+ "MetaMask/solana-wallet-standard": {
+  "commit": "5307d405b2588a69b1a1064c5ab17aa87af09f51",
+  "role": "wallet",
+  "reason": "Wallet Standard adapter for Solana transaction signing."
+ },
+ "metaplex-foundation/cli": {
+  "commit": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
+  "role": "tx_sdk",
+  "reason": "CLI tool that builds, signs, and submits Metaplex transactions."
+ },
+ "MeteoraAg/damm-v1-sdk": {
+  "commit": "5386170f55d32deed0b4a128a36fd6a34d339610",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds Meteora DAMM v1 pool transactions."
+ },
+ "MeteoraAg/damm-v2-sdk": {
+  "commit": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds Meteora DAMM v2 pool transactions."
+ },
+ "MeteoraAg/dlmm-sdk": {
+  "commit": "60a7606d20dce8235679512a974482cef71836df",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds Meteora DLMM liquidity and swap transactions."
+ },
+ "MeteoraAg/dynamic-bonding-curve-sdk": {
+  "commit": "3d6bdafa6a943058987dc2a218010cc4a45eb764",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds Meteora bonding-curve transactions."
+ },
+ "Mythic-Project/governance-sdk": {
+  "commit": "7a36450c45ef52fd52b857df18a456cea9fa23fc",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds SPL Governance proposal and voting transactions."
+ },
+ "Mythic-Project/governance-ui": {
+  "commit": "8c2aa483af7a876dee901625e5a9ed1098e59e88",
+  "role": "tx_sdk",
+  "reason": "Web application that builds and submits Realms governance transactions."
+ },
+ "OneKeyHQ/hardware-js-sdk": {
+  "commit": "00259aa6d4048950f08afb82deccdeb5d97a2ce4",
+  "role": "wallet",
+  "reason": "Hardware wallet SDK that prepares and signs Solana transactions."
+ },
+ "orca-so/tx-sender": {
+  "commit": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7",
+  "role": "tx_sdk",
+  "reason": "Rust transaction sender library with priority-fee and submission logic."
+ },
+ "orca-so/whirlpools": {
+  "commit": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+  "role": "tx_sdk",
+  "reason": "Protocol monorepo shipping TypeScript and Rust transaction-building SDKs."
+ },
+ "quicknode/sdk": {
+  "commit": "8344bd0899652cba121d61ae949f7964fd121a7e",
+  "role": "tx_sdk",
+  "reason": "Client SDK for Solana RPC and transaction submission workflows."
+ },
+ "relayprotocol/relay-kit": {
+  "commit": "11c03bf72c96d09017198a8eef143e774bee8174",
+  "role": "tx_sdk",
+  "reason": "Solana wallet/execution adapter that builds and submits Relay bridge transactions."
+ },
+ "rpcpool/yellowstone-fumarole": {
+  "commit": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+  "role": "indexer",
+  "reason": "Geyser streaming pipeline that ingests and forwards Solana transactions."
+ },
+ "rpcpool/yellowstone-shield": {
+  "commit": "816425e2e3e2a47fe524e6ded661cc55a26550a7",
+  "role": "indexer",
+  "reason": "Validator access-policy and transaction stream filtering service."
+ },
+ "rpcpool/yellowstone-whirligig-client": {
+  "commit": "3c0f6df984406ec20cb35142307385852a86eedd",
+  "role": "indexer",
+  "reason": "Geyser Whirligig streaming client consuming Solana transaction feeds."
+ },
+ "samuelvanderwaal/metaboss": {
+  "commit": "923db032dd2f041495efdcf16a05457286093c5e",
+  "role": "tx_sdk",
+  "reason": "CLI tool that constructs, signs, and sends Solana NFT transactions."
+ },
+ "solana-foundation/solana-keychain": {
+  "commit": "554715b9010eb3bf815b42acba2d11ef3e01da21",
+  "role": "wallet",
+  "reason": "Multi-backend signer library for Ed25519, Ledger, and experimental PQ signing."
+ },
+ "solana-mobile/seeker-connect": {
+  "commit": "86cce47afb87ce816d9bbdf776dc2942391923c9",
+  "role": "wallet",
+  "reason": "Mobile wallet connector for signing and submitting Solana transactions."
+ },
+ "SolanaNameService/sns-sdk": {
+  "commit": "536f0cbf3c882bc3e4b22396fe8d2213eb00bf25",
+  "role": "tx_sdk",
+  "reason": "TypeScript SDK that builds Solana Name Service transactions."
+ },
+ "Squads-Protocol/v4": {
+  "commit": "8c41b259aea113d2160f2581498262e32c440dba",
+  "role": "tx_sdk",
+  "reason": "Multisig SDK and program suite that builds and validates vault transactions."
+ },
+ "streamingfast/substreams-solana": {
+  "commit": "f000294c8a5ae398f375554bb39290b1b3bf1cd1",
+  "role": "indexer",
+  "reason": "Substreams indexing modules that consume and decode Solana block transactions."
+ },
+ "subsquid/squid-sdk": {
+  "commit": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf",
+  "role": "indexer",
+  "reason": "Indexer SDK that ingests and processes Solana transaction streams."
+ },
+ "temporalxyz/nozomi-quic-client": {
+  "commit": "a3a8c37ec461705446f88394654089f498b75045",
+  "role": "tx_sdk",
+  "reason": "Rust QUIC transaction submission client for Nozomi."
+ },
+ "temporalxyz/nozomi-sdk": {
+  "commit": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2",
+  "role": "tx_sdk",
+  "reason": "TypeScript and Go transaction submission SDK for Nozomi."
+ },
+ "wormhole-foundation/wormhole-sdk-ts": {
+  "commit": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+  "role": "tx_sdk",
+  "reason": "TypeScript cross-chain SDK that builds and sends Solana Wormhole transactions."
+ }
+}

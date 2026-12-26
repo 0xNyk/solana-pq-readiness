@@ -217,10 +217,11 @@ export function support(repo: Repository): Support {
     kib12: size,
   };
 }
-/** How the site shows each grade, best first. The feed has one SOURCE grade. Strong needs 40/50 source points (80%) and no failed check. */
+/** How the site shows each grade, best first. The feed has one SOURCE grade. */
 export const tiers = {
   BROAD: { label: "Broad", color: "mint" },
   MODERATE: { label: "Moderate", color: "gold" },
+  SOURCE_PQ: { label: "PQ-native source", color: "mint" },
   SOURCE_STRONG: { label: "Source strong", color: "blue" },
   SOURCE_PARTIAL: { label: "Source partial", color: "indigo" },
   LIMITED: { label: "Limited", color: "orange" },
@@ -231,15 +232,31 @@ export type Tier = keyof typeof tiers;
 export function tierOf(row: {
   grade: string;
   score: number;
+  source_only?: boolean;
   statuses?: string[];
   checks?: Record<string, { status: string }>;
 }): Tier {
   if (row.grade !== "SOURCE") return row.grade as Tier;
   const statuses =
     row.statuses ?? Object.values(row.checks ?? {}).map((c) => c.status);
-  return row.score >= 40 && !statuses.includes("FAIL")
-    ? "SOURCE_STRONG"
-    : "SOURCE_PARTIAL";
+  const hasFail = statuses.includes("FAIL");
+  if (row.source_only) {
+    if (row.score === 100 && !hasFail) return "SOURCE_PQ";
+    return row.score >= 80 && !hasFail ? "SOURCE_STRONG" : "SOURCE_PARTIAL";
+  }
+  return row.score >= 40 && !hasFail ? "SOURCE_STRONG" : "SOURCE_PARTIAL";
+}
+export function tierLabel(row: {
+  grade: string;
+  score: number;
+  source_only?: boolean;
+  statuses?: string[];
+  checks?: Record<string, { status: string }>;
+}): string {
+  const tier = tierOf(row);
+  if (row.source_only && tier === "SOURCE_STRONG") return "Source clean";
+  if (row.source_only && tier === "SOURCE_PARTIAL") return "Source issues";
+  return tiers[tier].label;
 }
 export type IndexKind = "pq" | "constellation";
 export function checksFor(kind: IndexKind) {
@@ -296,6 +313,8 @@ export type Repository = {
     tested_at: string;
   };
   no_reader?: { commit: string };
+  source_only?: boolean;
+  tx_lifecycle?: { commit: string; role: string; reason: string };
   untested_reason?: string;
   library_test?: {
     package: string;
@@ -359,6 +378,7 @@ export type Summary = Pick<
   | "kib12_points"
   | "pq_runtime_points"
   | "runtime_status"
+  | "source_only"
   | "grade"
   | "score"
   | "max_score"
@@ -384,6 +404,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
     kib12_points,
     pq_runtime_points,
     runtime_evidence,
+    source_only,
     grade,
     score,
     max_score = 100,
@@ -408,6 +429,7 @@ export function summarize(row: Repository, kind: IndexKind = "pq"): Summary {
   if (runtime_points) summary.runtime_points = runtime_points;
   if (kib12_points) summary.kib12_points = kib12_points;
   if (pq_runtime_points) summary.pq_runtime_points = pq_runtime_points;
+  if (source_only) summary.source_only = true;
   if (no_client !== undefined) summary.no_client = no_client;
   if (kind === "pq") {
     const state = runtimeState(row);
@@ -451,8 +473,9 @@ export function csv(rows: Summary[], kind: IndexKind) {
     "Grade",
     ...(kind === "pq"
       ? [
+          "Track",
           "Source subtotal /100",
-          "Source points /50",
+          "Source points",
           "V2 8 KiB points /20",
           "12 KiB points /10",
           "PQ runtime points /20",
@@ -481,6 +504,9 @@ export function csv(rows: Summary[], kind: IndexKind) {
       r.grade,
       ...(kind === "pq"
         ? [
+            r.source_only
+              ? "Programs & tools (source-only)"
+              : "Transaction-handling",
             r.source_score,
             r.source_points,
             r.runtime_points ?? 0,

@@ -4,7 +4,7 @@ import CopyCommand from "./CopyCommand";
 import styles from "./PathToMax.module.css";
 
 export default function PathToMax({ repo }: { repo: Repository }) {
-  const { max, steps, capped } = pathToMax(repo);
+  const { max, steps, capped, breakageCapped } = pathToMax(repo);
   if (!steps.length)
     return (
       <div className={styles.path}>
@@ -27,6 +27,12 @@ export default function PathToMax({ repo }: { repo: Repository }) {
         <p>
           Start with V2. The score cannot go above 30 until your project reads
           V2 transactions, so other fixes may not show yet.
+        </p>
+      )}
+      {breakageCapped && (
+        <p>
+          A breakage failure in off-curve handling, wire limits, or Ed25519
+          assumptions caps this source-only score at 60/100 until resolved.
         </p>
       )}
       <ol>

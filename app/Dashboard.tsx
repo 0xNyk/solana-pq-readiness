@@ -53,6 +53,7 @@ export default function Dashboard({
   const input = useRef<HTMLInputElement>(null);
   const initialSort = "high";
   const [search, setSearch] = useState("");
+  const [track, setTrack] = useState<"" | "tx" | "source">("");
   const [category, setCategory] = useState("");
   const [runtime, setRuntime] = useState("");
   const [signal, setSignal] = useState("");
@@ -63,6 +64,13 @@ export default function Dashboard({
   const columns = isCon ? constellationChecks : pqChecks;
   const signalIndex = columns.findIndex((c) => c.key === signal);
   const query = search.trim().toLowerCase();
+  const trackCounts = useMemo(() => {
+    let source = 0;
+    for (const r of rows) {
+      if (r.source_only) source += 1;
+    }
+    return { tx: rows.length - source, source };
+  }, [rows]);
   const indexed = useMemo(
     () =>
       rows.map((row) => ({
@@ -93,6 +101,8 @@ export default function Dashboard({
       indexed
         .filter(
           ({ row: r, fields }) =>
+            (!track ||
+              (track === "source" ? Boolean(r.source_only) : !r.source_only)) &&
             (!signal ||
               (coverage
                 ? r.statuses[signalIndex] === coverage
@@ -105,11 +115,23 @@ export default function Dashboard({
         .sort((a, b) => {
           const byName = nameCollator.compare(a.name, b.name);
           if (sort === "name") return byName;
+          const byTrack = Number(!!a.source_only) - Number(!!b.source_only);
+          if (byTrack) return byTrack;
           return (
             (sort === "high" ? b.score - a.score : a.score - b.score) || byName
           );
         }),
-    [indexed, signal, coverage, signalIndex, runtime, category, query, sort],
+    [
+      indexed,
+      track,
+      signal,
+      coverage,
+      signalIndex,
+      runtime,
+      category,
+      query,
+      sort,
+    ],
   );
   const short = !full && visible.length > shortList;
   function showAll() {
@@ -122,6 +144,27 @@ export default function Dashboard({
     <main id="content" tabIndex={-1}>
       {intro}
       <section id="repositories" aria-labelledby="repo-title" tabIndex={-1}>
+        {!isCon && (
+          <div className="track-tabs" role="group" aria-label="Scoring track">
+            {(
+              [
+                ["", `All (${rows.length})`],
+                ["tx", `Transaction-handling (${trackCounts.tx})`],
+                ["source", `Programs & tools (${trackCounts.source})`],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value || "all"}
+                type="button"
+                data-track={value || "all"}
+                aria-pressed={track === value}
+                onClick={() => setTrack(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="toolbar">
           <h2 id="repo-title">
             Repositories{" "}
@@ -131,6 +174,7 @@ export default function Dashboard({
           </h2>
           <div className="repo-actions flex">
             {(search ||
+              track ||
               category ||
               runtime ||
               signal ||
@@ -140,6 +184,7 @@ export default function Dashboard({
                 type="button"
                 onClick={() => {
                   setSearch("");
+                  setTrack("");
                   setCategory("");
                   setRuntime("");
                   setSignal("");
@@ -203,6 +248,11 @@ export default function Dashboard({
             {visible.length} of {rows.length} audited repositories
             <span className="assistive">
               {[
+                track === "tx"
+                  ? "Transaction-handling"
+                  : track === "source"
+                    ? "Programs & tools"
+                    : "",
                 category,
                 runtimeLabels[runtime],
                 columns[signalIndex]?.column,

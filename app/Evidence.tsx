@@ -162,18 +162,31 @@ export function Evidence({
       {kind === "pq" && repo.runtime_status && (
         <div className="runtime-summary check-summary">
           <strong>
-            {runtimeLabels[runtimeState(repo)]} · {repo.score}/
-            {repo.max_score ?? 100}{" "}
+            {repo.source_only
+              ? "Programs & tools (source-only)"
+              : runtimeLabels[runtimeState(repo)]}{" "}
+            · {repo.score}/{repo.max_score ?? 100}{" "}
             {repo.no_reader ? "from source checks only" : "overall"}
           </strong>
           <p>
-            Source {repo.source_points}/50 ·{" "}
-            {repo.no_reader
-              ? "Not counted in the average"
-              : `V2 8 KiB ${repo.runtime_points}/20 · 12 KiB ${repo.kib12_points ?? 0}/10 · PQ runtime ${repo.pq_runtime_points ?? 0}/20`}
-            {(repo.runtime_status === "FAILED" ||
-              repo.library_test?.passed === 0) &&
-              " · Overall score capped at 30"}
+            {repo.source_only ? (
+              <>
+                Source {repo.source_points}/100 · Not counted in the
+                transaction-handling average
+                {repo.score < (repo.source_points ?? 0) &&
+                  " · Breakage FAIL caps score at 60"}
+              </>
+            ) : (
+              <>
+                Source {repo.source_points}/50 ·{" "}
+                {repo.no_reader
+                  ? "Transaction-handling track · Not counted in the tested reader average"
+                  : `V2 8 KiB ${repo.runtime_points}/20 · 12 KiB ${repo.kib12_points ?? 0}/10 · PQ runtime ${repo.pq_runtime_points ?? 0}/20`}
+                {(repo.runtime_status === "FAILED" ||
+                  repo.library_test?.passed === 0) &&
+                  " · Overall score capped at 30"}
+              </>
+            )}
           </p>
           {repo.runtime_evidence ? (
             <>
@@ -246,21 +259,43 @@ export function Evidence({
             </>
           ) : (
             <p>
-              {repo.no_reader ? (
+              {repo.source_only && repo.no_reader ? (
                 <>
-                  We found no shipped code here that decodes a raw transaction,
-                  so there is nothing to test. We read commit{" "}
-                  <code>{repo.no_reader.commit.slice(0, 8)}</code>.
+                  We found no shipped code here that decodes a raw transaction
+                  at commit <code>{repo.no_reader.commit.slice(0, 8)}</code>. As
+                  an on-chain program, IDL, or framework, its five applicable
+                  source checks are scored out of 100 (capped at 60 on any
+                  breakage failure) and excluded from the transaction-handling
+                  average.
+                </>
+              ) : repo.no_reader ? (
+                <>
+                  We found no shipped code here that decodes a raw transaction
+                  at commit <code>{repo.no_reader.commit.slice(0, 8)}</code>.{" "}
+                  {repo.tx_lifecycle ? (
+                    <>
+                      {repo.tx_lifecycle.reason} Because it participates in the
+                      transaction lifecycle, source checks alone earn up to 50
+                      points until V2 runtime handling is tested.{" "}
+                    </>
+                  ) : (
+                    <>Source checks alone can earn up to 50 points. </>
+                  )}
+                  <a href="/developers/#runtime-tests">
+                    How to test your build
+                  </a>
                 </>
               ) : (
                 <>
                   We have no scored V2 test for this project.{" "}
                   {repo.untested_reason}{" "}
-                  {repo.library_test && <>We tested its library instead.</>}
+                  {repo.library_test && <>We tested its library instead.</>}{" "}
+                  Source checks alone can earn up to 50 points.{" "}
+                  <a href="/developers/#runtime-tests">
+                    How to test your build
+                  </a>
                 </>
-              )}{" "}
-              Source checks alone can earn up to 50 points.{" "}
-              <a href="/developers/#runtime-tests">How to test your build</a>
+              )}
             </p>
           )}
         </div>
@@ -309,8 +344,8 @@ export function Evidence({
               <Badge status={c.status} />
               <span>{label}</span>
               <span className="check-pts">
-                {kind === "pq" ? c.points / 2 : c.points}/
-                {kind === "pq" ? 10 : 20}
+                {kind === "pq" && !repo.source_only ? c.points / 2 : c.points}/
+                {kind === "pq" && !repo.source_only ? 10 : 20}
               </span>
             </div>
             <div className="check-summary">{c.summary}</div>

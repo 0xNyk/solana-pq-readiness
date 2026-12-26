@@ -71,13 +71,21 @@ export default function Page() {
             is out.
           </p>
           <p>
-            Every repository is scored out of 100. Projects that read no raw
-            transactions can earn up to 50 points from source checks and are
-            left out of the average. No stable library release we tested reads
-            V2 yet, including @solana/kit and @solana/web3.js, and no repository
-            has verified end-to-end PQ signing/verification runtime tests yet
-            (the final 20 points). Fix the source checks now so you are ready
-            when stable V2 and PQ signing releases ship.
+            SolPQ uses a Lean-verified two-track 100-point model. On Track 1
+            (transaction-handling validators, wallets, SDKs, explorers,
+            indexers, and tx-lifecycle repos), source checks contribute up to 50
+            points and runtime/PQ checks contribute up to 50; tx-lifecycle
+            projects with no standalone wire reader stay capped at 50/100 and
+            are left out of the tested reader average. On Track 2 (on-chain
+            programs, IDLs, and frameworks with no wire reader), the five
+            applicable source checks score out of 100 (20/10/0 each, capped at
+            60/100 on any breakage failure in off-curve handling, wire limits,
+            or Ed25519 assumptions) and are kept out of the tested reader
+            average. No stable library release we tested reads V2 yet, including
+            @solana/kit and @solana/web3.js, and no Track 1 repository has
+            verified end-to-end PQ signing/verification runtime tests yet (the
+            final 20 points). Fix the source checks now so you are ready when
+            stable V2 and PQ signing releases ship.
           </p>
         </section>
         <section id="local-check">
@@ -154,18 +162,22 @@ cd solana-pq-readiness`}</code>
           </dl>
           <p>
             Local comparisons use the raw source subtotal out of 100. In the
-            published PQ score (always out of 100), source contributes up to 50
-            points (10/5/0 per check), a complete V2 8 KiB pass earns 20, 12 KiB
-            wire support without an 8 KiB cap earns 10 (requires V2 pass), and
-            verified end-to-end PQ signing/verification earns the final 20. A
-            build or library that reads no V2 fixtures caps the total at 30. A
-            project with no transaction reader is still scored out of 100 (50
-            source max) and left out of the average. A passing source check can
-            also mean the scanner found nothing to flag, except for signatures
-            where passing requires PQ primitives without fixed 64-byte sizes.
-            The <a href="/constellation/#scoring">Constellation index</a> uses
-            only source checks. Its five signals each contribute up to 20
-            points.
+            published PQ index (always out of 100), Track 1 transaction-handling
+            repositories earn up to 50 points from source checks (10/5/0 per
+            check), 20 for a complete V2 8 KiB pass, 10 for 12 KiB wire support
+            without an 8 KiB cap (requires V2 pass), and 20 for verified
+            end-to-end PQ signing/verification. A build or library that reads no
+            V2 fixtures caps the total at 30, and tx-lifecycle repositories with
+            no standalone wire reader cap at 50 and stay out of the tested
+            reader average. Track 2 repositories (on-chain programs, IDLs, and
+            frameworks with no wire reader) are scored out of 100 across their
+            five applicable source checks (20/10/0 each), capped at 60/100 on
+            any breakage failure, and excluded from the tested reader average. A
+            passing source check can also mean the scanner found nothing to
+            flag, except for signatures (where passing requires PQ primitives
+            without fixed 64-byte sizes) and JavaScript SDKs. The{" "}
+            <a href="/constellation/#scoring">Constellation index</a> uses only
+            source checks. Its five signals each contribute up to 20 points.
           </p>
           <p>
             Add <code>--lean</code> for the{" "}

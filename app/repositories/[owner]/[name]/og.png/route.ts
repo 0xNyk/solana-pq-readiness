@@ -14,9 +14,18 @@ export async function GET(
   return shareCard(repo.name, auditLabel, [
     [
       `${repo.score}/${repo.max_score ?? 100}`,
-      repo.no_reader ? "Source checks only" : "Readiness score",
+      repo.source_only
+        ? "Source-only track"
+        : repo.no_reader
+          ? "Source checks only"
+          : "Readiness score",
     ],
-    [runtimeLabels[runtimeState(repo)], "Runtime evidence"],
+    [
+      repo.source_only
+        ? "Programs & tools (source-only)"
+        : runtimeLabels[runtimeState(repo)],
+      "Runtime evidence",
+    ],
     [repo.short_sha, "Commit"],
   ]);
 }

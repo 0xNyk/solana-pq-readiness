@@ -60,16 +60,23 @@ theorem credit_requires_full_suite (results : List FixtureResult)
     · simp_all <;> omega
     · split at pass <;> contradiction
 
-def sourcePoints (source : Nat) : Nat := source / 2
+def sourcePoints (sourceOnly : Bool) (source : Nat) : Nat :=
+  if sourceOnly then source else source / 2
 
-def runtimePoints (status : RuntimeStatus) : Nat :=
-  if status == .passed then 20 else 0
+def sourceOnlyScore (hasBreakageFail : Bool) (source : Nat) : Nat :=
+  if hasBreakageFail then min 60 source else source
+
+def hasBreakageFail (a b c : Signal) : Bool :=
+  a == .absent || b == .absent || c == .absent
+
+def runtimePoints (sourceOnly : Bool) (status : RuntimeStatus) : Nat :=
+  if !sourceOnly && status == .passed then 20 else 0
 
 def kib12Passed (tested passed : Nat) (capped : Bool) : Bool :=
   !capped && tested > 0 && passed == tested
 
-def kib12Points (status : RuntimeStatus) (kib12 : Bool) : Nat :=
-  if status == .passed && kib12 then 10 else 0
+def kib12Points (sourceOnly : Bool) (status : RuntimeStatus) (kib12 : Bool) : Nat :=
+  if !sourceOnly && status == .passed && kib12 then 10 else 0
 
 inductive PqVectorResult where
   | positivePassed | negativeRejected | failed
@@ -107,50 +114,63 @@ theorem pq_credit_requires_full_suite (results : List PqVectorResult)
   · omega
   · exact ⟨by omega, by omega, by omega, by omega, by omega⟩
 
-def pqRuntimePoints (status : RuntimeStatus) (pqRuntime : Bool) : Nat :=
-  if status == .passed && pqRuntime then 20 else 0
+def pqRuntimePoints (sourceOnly : Bool) (status : RuntimeStatus) (pqRuntime : Bool) : Nat :=
+  if !sourceOnly && status == .passed && pqRuntime then 20 else 0
 
 -- A project can depend on a library that reads no V2 transaction.
 def libraryUnread (fixtures passed : Nat) : Bool := fixtures ≥ 4 && passed == 0
 
-def publishedScore (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat) : Nat :=
-  if status == .failed || library then min 30 (sourcePoints source)
-  else sourcePoints source + runtimePoints status + kib12Points status kib12 + pqRuntimePoints status pqRuntime
+def publishedScore (status : RuntimeStatus)
+    (library kib12 pqRuntime sourceOnly breakageFail : Bool) (source : Nat) : Nat :=
+  if sourceOnly then sourceOnlyScore breakageFail source
+  else if status == .failed || library then min 30 (sourcePoints false source)
+  else sourcePoints false source + runtimePoints false status +
+    kib12Points false status kib12 + pqRuntimePoints false status pqRuntime
 
-theorem failed_read_ceiling (library kib12 pqRuntime : Bool) (source : Nat) :
-    publishedScore .failed library kib12 pqRuntime source ≤ 30 := by
+theorem failed_read_ceiling (library kib12 pqRuntime breakageFail : Bool) (source : Nat) :
+    publishedScore .failed library kib12 pqRuntime false breakageFail source ≤ 30 := by
   simp [publishedScore] <;> omega
 
-theorem unread_library_ceiling (status : RuntimeStatus) (kib12 pqRuntime : Bool) (source : Nat) :
-    publishedScore status true kib12 pqRuntime source ≤ 30 := by
+theorem unread_library_ceiling (status : RuntimeStatus) (kib12 pqRuntime breakageFail : Bool) (source : Nat) :
+    publishedScore status true kib12 pqRuntime false breakageFail source ≤ 30 := by
   simp [publishedScore] <;> omega
 
-theorem without_runtime_pass (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+theorem without_runtime_pass (status : RuntimeStatus) (library kib12 pqRuntime breakageFail : Bool) (source : Nat)
     (bound : source ≤ 100) (h : status ≠ .passed) :
-    publishedScore status library kib12 pqRuntime source ≤ 50 := by
+    publishedScore status library kib12 pqRuntime false breakageFail source ≤ 50 := by
   cases status <;> cases library <;> cases kib12 <;> cases pqRuntime <;>
     simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] at * <;> omega
 
-theorem without_kib12 (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+theorem without_kib12 (status : RuntimeStatus) (library kib12 pqRuntime breakageFail : Bool) (source : Nat)
     (bound : source ≤ 100) (h : kib12 = false) :
-    publishedScore status library kib12 pqRuntime source ≤ 90 := by
+    publishedScore status library kib12 pqRuntime false breakageFail source ≤ 90 := by
   subst h
   cases status <;> cases library <;> cases pqRuntime <;>
     simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
 
-theorem without_pq_runtime (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+theorem without_pq_runtime (status : RuntimeStatus) (library kib12 pqRuntime breakageFail : Bool) (source : Nat)
     (bound : source ≤ 100) (h : pqRuntime = false) :
-    publishedScore status library kib12 pqRuntime source ≤ 80 := by
+    publishedScore status library kib12 pqRuntime false breakageFail source ≤ 80 := by
   subst h
   cases status <;> cases library <;> cases kib12 <;>
     simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
 
-theorem perfect_requires_quantum_ready (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat)
+theorem perfect_requires_quantum_ready (status : RuntimeStatus) (library kib12 pqRuntime breakageFail : Bool) (source : Nat)
     (bound : source ≤ 100) :
-    publishedScore status library kib12 pqRuntime source = 100 ↔
+    publishedScore status library kib12 pqRuntime false breakageFail source = 100 ↔
       status = .passed ∧ library = false ∧ kib12 = true ∧ pqRuntime = true ∧ source = 100 := by
   cases status <;> cases library <;> cases kib12 <;> cases pqRuntime <;>
     simp [publishedScore, runtimePoints, kib12Points, pqRuntimePoints, sourcePoints] <;> omega
+
+theorem source_only_breakage_fail_ceiling (status : RuntimeStatus) (library kib12 pqRuntime : Bool) (source : Nat) :
+    publishedScore status library kib12 pqRuntime true true source ≤ 60 := by
+  simp [publishedScore, sourceOnlyScore] <;> omega
+
+theorem source_only_perfect_requires_all_checks (status : RuntimeStatus) (library kib12 pqRuntime breakageFail : Bool) (source : Nat)
+    (bound : source ≤ 100) :
+    publishedScore status library kib12 pqRuntime true breakageFail source = 100 ↔
+      breakageFail = false ∧ source = 100 := by
+  cases breakageFail <;> simp [publishedScore, sourceOnlyScore] <;> omega
 
 inductive Grade where
   | broad | moderate | limited | minimal | unobserved | source
@@ -234,7 +254,7 @@ def budgetRule (f : PQFacts) : Signal :=
 def sdkRule (f : PQFacts) : Signal :=
   if f.legacyCall then
     if !(f.modernSdk && f.sdkImported) && (f.legacySdk || f.jsManifest) then absent else partialMatch
-  else if (f.modernSdk && f.sdkImported) || f.pqDependency || f.pqSource then full else partialMatch
+  else if (f.modernSdk && f.sdkImported) || f.pqDependency || f.pqSource || (!f.jsManifest && !f.legacySdk) then full else partialMatch
 
 def pqRules (f : PQFacts) : List Signal :=
   [ownerRule f, wireRule f, signatureRule f, budgetRule f, sdkRule f]
@@ -246,6 +266,11 @@ theorem legacy_calls_prevent_full (f : PQFacts) (h : f.legacyCall = true) :
     sdkRule f ≠ full := by
   simp only [sdkRule, h, ite_true]
   split <;> decide
+
+theorem pure_non_js_passes_sdk (f : PQFacts)
+    (hcall : f.legacyCall = false) (hjs : f.jsManifest = false) (hleg : f.legacySdk = false) :
+    sdkRule f = full := by
+  simp [sdkRule, hcall, hjs, hleg]
 
 inductive Hit where
   | price | limit | estimate | adjusted_limit | expiry | retry | send
@@ -285,11 +310,11 @@ theorem full_requires_one_scope (ss : List Scope) (strong weak : Scope → Bool)
 -- solana-foundation/explorer: three checks passed and two were partial, four of four V2 tests, 12 KiB passed, no PQ runtime yet.
 example : total .full .full .partialMatch .full .partialMatch = 80 ∧
     runtimeStatus 4 4 0 = .passed ∧ kib12Passed 3 3 false = true ∧
-    publishedScore .passed false true false 80 = 70 := by decide
+    publishedScore .passed false true false false false 80 = 70 := by decide
 -- apfitzge/agave: four checks passed and one was partial, four of four V2 tests, capped at 8 KiB.
 example : total .full .partialMatch .full .full .full = 90 ∧
     runtimeStatus 4 4 0 = .passed ∧ kib12Passed 3 3 true = false ∧
-    publishedScore .passed false false false 90 = 65 := by decide
+    publishedScore .passed false false false false false 90 = 65 := by decide
 example : points .full = 20 ∧ points .full ≤ 20 := ⟨by decide, points_bound .full⟩
 example : total .full .full .full .full .partialMatch ≤ 100 := score_bound ..
 example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
@@ -297,30 +322,47 @@ example : 4 ≤ (List.replicate 4 FixtureResult.exact).length ∧
       (List.replicate 4 FixtureResult.exact).length ∧ 0 = 0 :=
   credit_requires_full_suite (List.replicate 4 .exact) 4 4 0 (by decide) (by decide)
 
--- anza-xyz/agave: a source score of 70 (35 source points), but it read none of the four transactions.
-example : publishedScore .failed false false false 70 = 30 ∧
-    publishedScore .failed false false false 70 ≤ 30 :=
-  ⟨by decide, failed_read_ceiling false false false 70⟩
+-- anza-xyz/agave: a source score of 80 (40 source points), but it read none of the four transactions.
+example : publishedScore .failed false false false false false 80 = 30 ∧
+    publishedScore .failed false false false false false 80 ≤ 30 :=
+  ⟨by decide, failed_read_ceiling false false false false 80⟩
 -- LiteSVM/litesvm: source score 90 (45 source points), but its library read none of the four.
-example : publishedScore .untested true false false 90 = 30 ∧
-    publishedScore .untested true false false 90 ≤ 30 :=
-  ⟨by decide, unread_library_ceiling .untested false false 90⟩
-example : publishedScore .untested false true true 100 = 50 ∧
-    publishedScore .untested false true true 100 ≤ 50 :=
-  ⟨by decide, without_runtime_pass .untested false true true 100 (by decide) (by decide)⟩
-example : publishedScore .passed false false true 100 = 90 ∧
-    publishedScore .passed false false true 100 ≤ 90 :=
-  ⟨by decide, without_kib12 .passed false false true 100 (by decide) rfl⟩
-example : publishedScore .passed false true false 100 = 80 ∧
-    publishedScore .passed false true false 100 ≤ 80 :=
-  ⟨by decide, without_pq_runtime .passed false true false 100 (by decide) rfl⟩
-example : publishedScore .passed false true true 100 = 100 :=
-  (perfect_requires_quantum_ready .passed false true true 100 (by decide)).mpr (by decide)
+example : publishedScore .untested true false false false false 90 = 30 ∧
+    publishedScore .untested true false false false false 90 ≤ 30 :=
+  ⟨by decide, unread_library_ceiling .untested false false false 90⟩
+example : publishedScore .untested false true true false false 100 = 50 ∧
+    publishedScore .untested false true true false false 100 ≤ 50 :=
+  ⟨by decide, without_runtime_pass .untested false true true false 100 (by decide) (by decide)⟩
+example : publishedScore .passed false false true false false 100 = 90 ∧
+    publishedScore .passed false false true false false 100 ≤ 90 :=
+  ⟨by decide, without_kib12 .passed false false true false 100 (by decide) rfl⟩
+example : publishedScore .passed false true false false false 100 = 80 ∧
+    publishedScore .passed false true false false false 100 ≤ 80 :=
+  ⟨by decide, without_pq_runtime .passed false true false false 100 (by decide) rfl⟩
+example : publishedScore .passed false true true false false 100 = 100 :=
+  (perfect_requires_quantum_ready .passed false true true false 100 (by decide)).mpr (by decide)
+
+-- Track 2 (source-only programs, IDLs & frameworks):
+-- solana-program/ed25519: 80 raw source points, but crypto_assumptions FAIL caps score at 60.
+example : publishedScore .untested false false false true true 80 = 60 ∧
+    publishedScore .untested false false false true true 80 ≤ 60 :=
+  ⟨by decide, source_only_breakage_fail_ceiling .untested false false false 80⟩
+-- solana-program/pq-key-registry & blueshift-gg/solana-falcon512: 5/5 PASS -> 100/100 PQ-native source.
+example : publishedScore .untested false false false true false 100 = 100 :=
+  (source_only_perfect_requires_all_checks .untested false false false false 100 (by decide)).mpr (by decide)
+-- Source-only helper checks: full source points, zero runtime/kib12/pqRuntime points, breakage checks.
+example : sourcePoints true 90 = 90 ∧ sourcePoints false 90 = 45 ∧
+    runtimePoints true .passed = 0 ∧ kib12Points true .passed true = 0 ∧
+    pqRuntimePoints true .passed true = 0 ∧
+    hasBreakageFail .absent .full .full = true ∧
+    hasBreakageFail .full .absent .full = true ∧
+    hasBreakageFail .full .full .absent = true ∧
+    hasBreakageFail .partialMatch .partialMatch .partialMatch = false := by decide
 
 -- The conditions are needed. Without them these conclusions are false.
 example : runtimeStatus 1 1 0 = .passed ∧ matchesEvidence [.exact] 1 1 0 = false := by decide
-example : publishedScore .untested false false false 200 = 100 := by decide
-example : publishedScore .passed false true false 80 > 50 := by decide
+example : publishedScore .untested false false false false false 200 = 100 := by decide
+example : publishedScore .passed false true false false false 80 > 50 := by decide
 example : kib12Passed 0 0 false = false ∧ kib12Passed 3 2 false = false ∧
     kib12Passed 3 3 true = false ∧ kib12Passed 3 3 false = true := by decide
 example : pqRuntimePassed 0 0 = false ∧ pqRuntimePassed 2 1 = false ∧
@@ -398,15 +440,19 @@ example : budgetRule nothingFound = full ∧
     budgetRule { nothingFound with directBudget := 3, header := true } = full := by decide
 example : sdkRule { nothingFound with legacyCall := true, modernSdk := true, sdkImported := true } ≠ full :=
   legacy_calls_prevent_full _ (by decide)
-example : sdkRule { nothingFound with modernSdk := true, sdkImported := true } = full ∧
-    sdkRule { nothingFound with modernSdk := true } = partialMatch ∧
-    sdkRule { nothingFound with sdkImported := true } = partialMatch ∧
+example : sdkRule nothingFound = full :=
+  pure_non_js_passes_sdk nothingFound rfl rfl rfl
+example : sdkRule { nothingFound with modernSdk := true, sdkImported := true, jsManifest := true } = full ∧
+    sdkRule { nothingFound with modernSdk := true, jsManifest := true } = partialMatch ∧
+    sdkRule { nothingFound with sdkImported := true, jsManifest := true } = partialMatch ∧
+    sdkRule { nothingFound with jsManifest := true } = partialMatch ∧
+    sdkRule { nothingFound with legacySdk := true } = partialMatch ∧
     sdkRule { nothingFound with
       legacyCall := true, legacySdk := true, modernSdk := true, sdkImported := true } = partialMatch ∧
     sdkRule { nothingFound with legacyCall := true, legacySdk := true, modernSdk := true } = absent ∧
-    sdkRule nothingFound = partialMatch ∧
-    sdkRule { nothingFound with pqSource := true } = full ∧
-    sdkRule { nothingFound with pqDependency := true } = full ∧
+    sdkRule nothingFound = full ∧
+    sdkRule { nothingFound with pqSource := true, jsManifest := true } = full ∧
+    sdkRule { nothingFound with pqDependency := true, jsManifest := true } = full ∧
     sdkRule { nothingFound with legacyCall := true } = partialMatch ∧
     sdkRule { nothingFound with legacyCall := true, jsManifest := true } = absent ∧
     sdkRule { nothingFound with legacyCall := true, legacySdk := true } = absent := by decide

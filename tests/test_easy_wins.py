@@ -437,6 +437,59 @@ class EasyWinsSyntheticTests(unittest.TestCase):
                         easy_wins.main(argv)
                     self.assertEqual(cm.exception.code, 2)
 
+    def test_source_only_track2_scoring_and_breakage_cap_lift(self) -> None:
+        sb = {
+            "audit_date": "2026-12-25",
+            "repos": [
+                # Track 2 breakage-capped at 60/100 (source_score=80, crypto_assumptions=FAIL).
+                # Non-PQ fix (FAIL -> PARTIAL, +10) also lifts 60-pt cap -> projected 90 (+30 immediate).
+                {
+                    **_make_repo("org/t2-breakage", statuses={"crypto_assumptions": "FAIL"}, stars=100),
+                    "source_only": True,
+                    "source_score": 80,
+                    "source_points": 80,
+                    "score": 60,
+                    "grade": "SOURCE",
+                },
+                # Track 2 clean non-PQ (90/100, crypto_assumptions=PARTIAL) -> 0 non-PQ gain, +10 PQ-gated.
+                {
+                    **_make_repo("org/t2-clean", statuses={"crypto_assumptions": "PARTIAL"}, stars=200),
+                    "source_only": True,
+                    "source_score": 90,
+                    "source_points": 90,
+                    "score": 90,
+                    "grade": "SOURCE",
+                },
+                # Track 2 PQ-native (100/100) -> never shown.
+                {
+                    **_make_repo("org/t2-pq", statuses={}, stars=300),
+                    "source_only": True,
+                    "source_score": 100,
+                    "source_points": 100,
+                    "score": 100,
+                    "grade": "SOURCE",
+                },
+            ],
+            "open_prs": [],
+        }
+        default = easy_wins.select_easy_wins(sb, min_gain=10)
+        self.assertEqual([i["repo"] for i in default["items"]], ["org/t2-breakage"])
+        item = default["items"][0]
+        self.assertTrue(item["source_only"])
+        self.assertEqual(item["max_source_points"], 100)
+        self.assertEqual(item["potential_source_gain"], 10)
+        self.assertEqual(item["pq_gated_gain"], 10)
+        self.assertEqual(item["immediately_visible_gain"], 30)
+        self.assertEqual(item["projected_score"], 90)
+
+        with_pq = easy_wins.select_easy_wins(sb, min_gain=10, include_pq_crypto=True)
+        by_repo = {i["repo"]: i for i in with_pq["items"]}
+        self.assertEqual(set(by_repo), {"org/t2-breakage", "org/t2-clean"})
+        self.assertEqual(by_repo["org/t2-breakage"]["projected_score"], 100)
+        self.assertEqual(by_repo["org/t2-breakage"]["immediately_visible_gain"], 40)
+        self.assertEqual(by_repo["org/t2-clean"]["potential_source_gain"], 10)
+        self.assertEqual(by_repo["org/t2-clean"]["projected_score"], 100)
+
     def test_separate_open_prs_file_supported(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sb_copy = dict(self.sb, open_prs=[])
@@ -486,16 +539,21 @@ class EasyWinsLiveSnapshotTests(unittest.TestCase):
             self.assertEqual(sum(item["check_gains"].values()), item["potential_source_gain"])
             self.assertEqual(
                 item["potential_source_gain"] + item["pq_gated_gain"],
-                easy_wins.MAX_SOURCE_POINTS - item["source_points"],
+                item["max_source_points"] - item["source_points"],
             )
             self.assertGreaterEqual(item["potential_source_gain"], 10)
-            self.assertLessEqual(item["immediately_visible_gain"], item["potential_source_gain"])
-            if item["capped"]:
-                self.assertLessEqual(item["projected_score"], easy_wins.CAP_SCORE)
-                self.assertIsNotNone(item["blocker"])
-            else:
-                self.assertEqual(item["immediately_visible_gain"], item["potential_source_gain"])
+            if item["source_only"]:
+                self.assertGreaterEqual(item["immediately_visible_gain"], item["potential_source_gain"])
+                self.assertFalse(item["capped"])
                 self.assertIsNone(item["blocker"])
+            else:
+                self.assertLessEqual(item["immediately_visible_gain"], item["potential_source_gain"])
+                if item["capped"]:
+                    self.assertLessEqual(item["projected_score"], easy_wins.CAP_SCORE)
+                    self.assertIsNotNone(item["blocker"])
+                else:
+                    self.assertEqual(item["immediately_visible_gain"], item["potential_source_gain"])
+                    self.assertIsNone(item["blocker"])
 
     def test_live_unblocked_and_check_filters(self) -> None:
         unblocked = easy_wins.select_easy_wins(

@@ -258,15 +258,25 @@ def render(result):
             f"Published {result['score']}/{result.get('max_score', 100)} · {result['generated_at']} · {result['report_url']}"
         )
     if result["kind"] == "snapshot" and result["index"] == "pq":
-        print(
-            f"Source {result['source_points']}/50 · "
-            f"V2 8 KiB {result['runtime_points']}/20 · "
-            f"12 KiB {result.get('kib12_points', 0)}/10 · "
-            f"PQ runtime {result.get('pq_runtime_points', 0)}/20 · "
-            f"V2 {result['runtime_status']}"
-        )
+        if result.get("source_only"):
+            print(
+                f"Track 2 (source-only) · Source {result['source_points']}/100 · "
+                f"V2 {result['runtime_status']}"
+            )
+            if result["score"] < result["source_points"]:
+                print("Breakage FAIL caps source-only score at 60.")
+        else:
+            print(
+                f"Source {result['source_points']}/50 · "
+                f"V2 8 KiB {result['runtime_points']}/20 · "
+                f"12 KiB {result.get('kib12_points', 0)}/10 · "
+                f"PQ runtime {result.get('pq_runtime_points', 0)}/20 · "
+                f"V2 {result['runtime_status']}"
+            )
         if n := result.get("no_reader"):
             print(f"No shipped code decodes a raw transaction. Read at {n['commit'][:8]}.")
+        if lc := result.get("tx_lifecycle"):
+            print(f"Track 1 ({lc['role']}): {lc['reason']}")
         if why := result.get("untested_reason"):
             print(f"Why V2 is unscored: {why}")
         if test := result.get("library_test"):

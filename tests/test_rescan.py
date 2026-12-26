@@ -190,7 +190,7 @@ class RescanTest(unittest.TestCase):
         self.assertEqual(followups, [{"repo": repo, "reason": "reader.ts changed since the V2 test."}])
 
     def test_a_row_whose_limit_covers_one_commit_waits_for_a_person(self):
-        for claim in ("library_test", "no_reader"):
+        for claim in ("library_test", "no_reader", "tx_lifecycle"):
             repo = next(name for name, r in ROWS.items() if claim in r)
             heads, new = self.changed_row(repo)
             # A person moved the claim to the new commit, so the row can move too.
