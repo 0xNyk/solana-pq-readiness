@@ -14,6 +14,7 @@ import {
   type Summary,
 } from "../lib/audit";
 import { Badge, Evidence } from "./Evidence";
+import { markResult } from "./ResultsNavigation";
 import { reportPath } from "../lib/site";
 import { logos } from "../lib/logos";
 
@@ -277,6 +278,7 @@ export default memo(function RepositoryRow({
         </button>
         <a
           className="report-link"
+          onClick={(event) => markResult(event, row.repo)}
           href={
             reportPath(row.repo) +
             (kind === "constellation" ? "#constellation" : "")

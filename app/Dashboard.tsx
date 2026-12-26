@@ -18,6 +18,7 @@ import {
 import { Badge } from "./Evidence";
 import RepositoryRow from "./RepositoryRow";
 import Icon from "./Icon";
+import { CopyResults, useRestoreResult } from "./ResultsNavigation";
 
 const pqChecks = checks.map((check, index) => ({
   key: check.key,
@@ -208,10 +209,8 @@ export default function Dashboard({
     return () => window.removeEventListener("popstate", onPopState);
   }, [isCon, validCategories, validSignals, validCoverages]);
 
-  useEffect(() => {
-    if (!urlReady) return;
-    const params = new URLSearchParams(window.location.search);
-    for (const key of managedParams) params.delete(key);
+  const resultsQuery = useMemo(() => {
+    const params = new URLSearchParams();
     if (!isCon && track) {
       params.set("track", track === "tx" ? "runtime" : "source");
     }
@@ -227,16 +226,8 @@ export default function Dashboard({
       if (coverage) params.set("coverage", coverage);
     }
     if (sort !== initialSort) params.set("sort", sort);
-    const qs = params.toString();
-    const nextUrl =
-      window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
-    const currentUrl =
-      window.location.pathname + window.location.search + window.location.hash;
-    if (nextUrl !== currentUrl) {
-      window.history.replaceState(window.history.state, "", nextUrl);
-    }
+    return params.toString();
   }, [
-    urlReady,
     isCon,
     track,
     upstream,
@@ -247,6 +238,23 @@ export default function Dashboard({
     coverage,
     sort,
   ]);
+
+  useEffect(() => {
+    if (!urlReady) return;
+    const params = new URLSearchParams(window.location.search);
+    for (const key of managedParams) params.delete(key);
+    new URLSearchParams(resultsQuery).forEach((value, key) =>
+      params.set(key, value),
+    );
+    const qs = params.toString();
+    const nextUrl =
+      window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+    const currentUrl =
+      window.location.pathname + window.location.search + window.location.hash;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(window.history.state, "", nextUrl);
+    }
+  }, [urlReady, resultsQuery]);
 
   const visible = useMemo(
     () =>
@@ -298,6 +306,7 @@ export default function Dashboard({
       ? visible.findIndex((r) => Boolean(r.source_only))
       : -1;
   const showTrackDivider = firstTrack2Index > 0;
+  useRestoreResult(urlReady, list, setFull);
   const short = !full && visible.length > shortList;
   const hasFilters = Boolean(
     search.trim() ||
@@ -422,6 +431,11 @@ export default function Dashboard({
                 Reset
               </button>
             )}
+            <CopyResults
+              ready={urlReady}
+              key={resultsQuery}
+              query={resultsQuery}
+            />
             <button
               type="button"
               id="export"
@@ -666,7 +680,12 @@ export default function Dashboard({
             <span className="head-score">Score</span>
             <span aria-hidden="true" />
           </div>
-          <div id="rows" ref={list} data-short={short || undefined}>
+          <div
+            id="rows"
+            data-query={resultsQuery}
+            ref={list}
+            data-short={short || undefined}
+          >
             {visible.length ? (
               showTrackDivider ? (
                 <>
