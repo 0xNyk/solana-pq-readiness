@@ -1,0 +1,1474 @@
+{
+  "counts": {
+    "go_requirement": 3,
+    "multiple": 9,
+    "single": 34,
+    "stale": 0,
+    "unresolved": 17
+  },
+  "records": [
+    {
+      "application_result": "untested",
+      "commit": "9068240c2175606f005a7ca853b908cce09a2074",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "agave-transaction-view",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "Astralane/iris-rs",
+      "role_note": "library tested",
+      "sha256": "ddcc5c0e39fbbc95d9e791e35c57da4015ef8a5637846e5dbcf1ccf5e494f4cc",
+      "source": "https://github.com/Astralane/iris-rs/blob/9068240c2175606f005a7ca853b908cce09a2074/Cargo.lock",
+      "status": "single",
+      "tested_version": "7.0.0",
+      "uses": "It reads the signature of each incoming transaction with this crate.",
+      "versions": [
+        "7.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "b5fcfd626ae203646da588fcd312ff39e2a79d21",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "BitGo/BitGoWASM",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "3.0.2",
+      "uses": "It decodes transactions that JavaScript callers pass in into this type.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "849a215ab0f50ab4d59d35eba9c4e91a67046212",
+      "importers": [
+        {
+          "requirement": "1.98.1",
+          "workspace": "apps/wallets/quickstart-devkit"
+        },
+        {
+          "requirement": "1.98.1",
+          "workspace": "apps/wallets/react"
+        },
+        {
+          "requirement": "1.98.1",
+          "workspace": "packages/client/ui/react-native"
+        },
+        {
+          "requirement": "1.98.1",
+          "workspace": "packages/client/ui/react-ui"
+        },
+        {
+          "requirement": "1.98.1",
+          "workspace": "packages/wallets"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "Crossmint/crossmint-sdk",
+      "role_note": "library tested",
+      "sha256": "b87902ca468e504562f0ccc636fdd5124014a0f666bc4d9daf4478b32251d813",
+      "source": "https://github.com/Crossmint/crossmint-sdk/blob/849a215ab0f50ab4d59d35eba9c4e91a67046212/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.1",
+      "uses": "It decodes the transactions it is asked to sign with this version of web3.js.",
+      "versions": [
+        "1.98.1"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "Its Rust SDK leaves decoding to an outside crate, which we did not test.",
+      "repo": "Ellipsis-Labs/phoenix-sdk",
+      "role_note": "Rust SDK not tested",
+      "status": "unresolved",
+      "tested_version": "1.73.3",
+      "uses": "Its TypeScript SDK asks RPC servers for transactions up to v1 only, through this version of web3.js.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "e181622f568c444ada2d2db217fa0ef49baddb6c",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "reason": "It accepts only v0 and v1 swaps from its API.",
+      "repo": "Ellipsis-Labs/rise-public",
+      "role_note": "accepts v0 and v1 only",
+      "status": "unresolved",
+      "tested_version": "8.4.0",
+      "uses": "It decodes those swaps with this version of Kit.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "9590da87a77f0f32091b6e5bf10d257d2f1d236f",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "Jac0xb/lighthouse",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "6.0.0",
+      "uses": "Its Rust client decodes transactions into this type.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "075877e4cad6851417503d533c7643359ecd03cb",
+      "importers": [
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/signer/signer-solana"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/tools/solana-tools"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "It refuses any version above v1. It reads v1 through Kit.",
+      "repo": "LedgerHQ/device-sdk-ts",
+      "role_note": "accepts up to v1 only",
+      "sha256": "aea19f66ba11802a6eaac996313cbfed0b83ee44098ba063b3b081d77ee2d08e",
+      "source": "https://github.com/LedgerHQ/device-sdk-ts/blob/075877e4cad6851417503d533c7643359ecd03cb/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.2",
+      "uses": "It decodes legacy and v0 transactions with this version of web3.js.",
+      "versions": [
+        "1.98.2"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "importers": [
+        {
+          "requirement": "1.98.4",
+          "workspace": "cli"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "js/compressed-token"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "js/stateless.js"
+        },
+        {
+          "requirement": ">=1.73.5",
+          "workspace": "js/token-interface"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "Its client asks the RPC server for legacy transactions only.",
+      "repo": "Lightprotocol/light-protocol",
+      "role_note": "requests legacy only",
+      "sha256": "09696537d52000c6be7b32fbdc09d8039124080b40d9fba82f50def65fb8dc48",
+      "source": "https://github.com/Lightprotocol/light-protocol/blob/bec7b830250126e1f6a2993872599f45af6e0aa0/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.4",
+      "uses": "Its TypeScript clients are built on this version of web3.js.",
+      "versions": [
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "Its public Node method takes a decoded transaction.",
+      "repo": "LiteSVM/litesvm",
+      "role_note": "takes decoded transactions",
+      "sha256": "6f2b392ace38def66475a0d35fba549415b22313370899328a9694026360abba",
+      "source": "https://github.com/LiteSVM/litesvm/blob/b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6/Cargo.lock",
+      "status": "single",
+      "tested_version": "4.3.0",
+      "uses": "It runs transactions in this type, and its Node package refuses versions above v1.",
+      "versions": [
+        "4.3.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "yarn.lock",
+      "reason": "Its fee check refuses v1, and its library knows no newer format.",
+      "repo": "MetaMask/internal-snaps",
+      "role_note": "refuses v1 on purpose",
+      "sha256": "796b4985834c227856898d7b2ad4a8836f35d8a7f13d88a05c35f519795534bc",
+      "source": "https://github.com/MetaMask/internal-snaps/blob/3758802056f526a5eed1ab40ac40a485fc5ff1e2/yarn.lock",
+      "status": "single",
+      "tested_version": "8.3.0",
+      "uses": "It decodes the transactions that apps send with this version of Kit.",
+      "versions": [
+        "8.3.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "yarn.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "OneKeyHQ/app-monorepo",
+      "role_note": "library tested",
+      "sha256": "7a021641336a338407fccd882ad0a8658833a45c6ebd784b773f620bc3a0a836",
+      "source": "https://github.com/OneKeyHQ/app-monorepo/blob/f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe/yarn.lock",
+      "status": "single",
+      "tested_version": "1.98.2",
+      "uses": "It decodes the transactions that apps send with this version of web3.js.",
+      "versions": [
+        "1.98.2"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "OpenZeppelin/openzeppelin-relayer",
+      "role_note": "library tested",
+      "sha256": "c1d6c03f3bb6f797b9f2148d9e7857d87ca5b5c74ce044bfd100108bfc1d35f4",
+      "source": "https://github.com/OpenZeppelin/openzeppelin-relayer/blob/b0d2ab3fd8baee046c83fd8cd22408bc137d1227/Cargo.lock",
+      "status": "single",
+      "tested_version": "3.1.0",
+      "uses": "It decodes the transactions that API clients send into this crate's types.",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
+      "importers": [
+        {
+          "requirement": "v1.23.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-go",
+      "path": "go.mod",
+      "reason": "Its own packet check lets through legacy, v0 and v1 transactions only.",
+      "repo": "Overclock-Validator/mithril",
+      "role_note": "accepts up to v1 only",
+      "sha256": "00ce2111e6c905f4f79795105722247cd7a29e43af5cb74948044a0b06bce1de",
+      "source": "https://github.com/Overclock-Validator/mithril/blob/3bf1df81e1d7b3391f485972bfa13bb41e2d70ca/go.mod",
+      "status": "go_requirement",
+      "tested_version": "1.23.0",
+      "uses": "It decodes the transactions that pass its packet check with this library.",
+      "versions": [
+        "1.23.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "yarn.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "Squads-Protocol/public-v4-client",
+      "role_note": "library tested",
+      "sha256": "19c03ca7e527065471b1a27ed856c61859eb9f4504e3304d3d6f40260c327fbe",
+      "source": "https://github.com/Squads-Protocol/public-v4-client/blob/02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591/yarn.lock",
+      "status": "single",
+      "tested_version": "1.99.0",
+      "uses": "It decodes the messages that users import with this version of web3.js.",
+      "versions": [
+        "1.99.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "yarn.lock",
+      "reason": "Its SDK asks the RPC server for transactions up to v1 only.",
+      "repo": "Squads-Protocol/smart-account-program",
+      "role_note": "requests up to v1 only",
+      "sha256": "adbbe137c58ded946548314853a74952b93c5b93aea9f88c81db908f79ae1192",
+      "source": "https://github.com/Squads-Protocol/smart-account-program/blob/339f2e281b068afd6d93cb68930f746f8b0aa192/yarn.lock",
+      "status": "single",
+      "tested_version": "1.70.3",
+      "uses": "Its main SDK is locked to this version of web3.js. Its core SDK uses @solana/kit 8.6.0, which reads none either.",
+      "versions": [
+        "1.70.3"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "ac921585d572c74a7822be522ba2a4225d25eb39",
+      "importers": [
+        {
+          "requirement": "1.98.0",
+          "workspace": "packages/walletconnect-solana"
+        },
+        {
+          "requirement": "^1.78.0",
+          "workspace": "playground"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "WalletConnect/walletconnect-solana-adapter",
+      "role_note": "wallet replies only",
+      "sha256": "7fd488d8c673466c8a3ffa25654f543864dff197557c4179feb1f2c9697cf473",
+      "source": "https://github.com/WalletConnect/walletconnect-solana-adapter/blob/ac921585d572c74a7822be522ba2a4225d25eb39/pnpm-lock.yaml",
+      "status": "multiple",
+      "tested_version": "1.98.0",
+      "uses": "It decodes signed transactions with this version of web3.js.",
+      "versions": [
+        "1.98.0",
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "96c23154f88800eea2b459f7194408e84f78753d",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "package-lock.json",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "Web3Auth/web3auth-web",
+      "role_note": "library tested",
+      "sha256": "54a21bd1c4afed3aebbb3cfb8c36ac603d6099ef1f5ae55a722536fb6e9996f8",
+      "source": "https://github.com/Web3Auth/web3auth-web/blob/96c23154f88800eea2b459f7194408e84f78753d/package-lock.json",
+      "status": "multiple",
+      "tested_version": "8.6.0",
+      "uses": "It decodes the transactions it signs with this version of Kit.",
+      "versions": [
+        "5.5.1",
+        "8.6.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+      "importers": [
+        {
+          "requirement": "^1.98.4",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "allbridge-io/allbridge-core-js-sdk",
+      "role_note": "library tested",
+      "sha256": "3512d0c8a0116edd7d6a1ccc2d71d80aa95af329340515c507899113e08e2a19",
+      "source": "https://github.com/allbridge-io/allbridge-core-js-sdk/blob/430762bfa18d748a9b61e2b0cf0bf04301b10c02/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.4",
+      "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
+      "versions": [
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "5ca5557244c858245f247b49ffe4a0a9b3a0943d",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "anagrambuild/swig-ts",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "2.3.0",
+      "uses": "Its paymaster package decodes transactions with this version of Kit. Its developer package uses web3.js 1.98.4, which reads no V2 either.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "c390772a042edf986353df8d711bf5075350b5f7",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "Its benchmark only decodes transactions that it built itself.",
+      "repo": "anza-xyz/tpu-tools",
+      "role_note": "decodes only its own",
+      "sha256": "a51a0af09305179be8167f5a5f529ca55ab7a5e8a23c531fa0a72b49fca70650",
+      "source": "https://github.com/anza-xyz/tpu-tools/blob/c390772a042edf986353df8d711bf5075350b5f7/Cargo.lock",
+      "status": "single",
+      "tested_version": "6.0.0",
+      "uses": "It decodes those transactions into this type.",
+      "versions": [
+        "6.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "yarn.lock",
+      "reason": "Its decoder reads replies from a Jupiter v4 address that no longer resolves.",
+      "repo": "blockworks-foundation/mango-v4",
+      "role_note": "quote server gone",
+      "sha256": "71cecb22fe691f9c341eeadfce510b79382ebf04ab61d2e5b3f0404fc146a05d",
+      "source": "https://github.com/blockworks-foundation/mango-v4/blob/ee671d24bb4f9386adc2d146f5180d4760838222/yarn.lock",
+      "status": "single",
+      "tested_version": "1.95.2",
+      "uses": "Its router reads swap transactions with this version of web3.js.",
+      "versions": [
+        "1.95.2"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "91e48a6f775d14d0f45292583829e39b59596c21",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "reason": "It reads a signature out of the bytes without decoding the transaction.",
+      "repo": "coinbase/cdp-sdk",
+      "role_note": "only reads the signature",
+      "status": "unresolved",
+      "tested_version": "8.6.0",
+      "uses": "Its x402 signer checks the transaction version with this release of Kit before it looks for the signature.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d",
+      "importers": [
+        {
+          "requirement": "^1.99.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "package-lock.json",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "debridge-finance/solana-tx-parser-public",
+      "role_note": "library tested",
+      "sha256": "474005e551b4de10b496dde7f20a1f29a138c8b5ce22e2ec14c310e50192e12c",
+      "source": "https://github.com/debridge-finance/solana-tx-parser-public/blob/d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d/package-lock.json",
+      "status": "single",
+      "tested_version": "1.99.0",
+      "uses": "It decodes the transactions it parses with this version of web3.js.",
+      "versions": [
+        "1.99.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-sdk",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "gmsol-labs/gmx-solana",
+      "role_note": "library tested",
+      "sha256": "56769a8d5b6dd55452c9271ee0a117b6189624b1b6460f01a0e8024ddd5237d7",
+      "source": "https://github.com/gmsol-labs/gmx-solana/blob/32b2a3fbdf6c2911da66891eebaaa79576bd85d4/Cargo.lock",
+      "status": "single",
+      "tested_version": "2.1.21",
+      "uses": "It reads legacy and v0 transactions into this type. Its own v1 decoder accepts only the v1 prefix.",
+      "versions": [
+        "2.1.21"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "d15db477f400cc7e295837e13e50d785ea3c7965",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "helius-labs/atlas-priority-fee-estimator",
+      "role_note": "library tested",
+      "sha256": "af68bdc1ab2d83b5cc6145cdbb221038ebe86e003fdaac4726d12676747a963e",
+      "source": "https://github.com/helius-labs/atlas-priority-fee-estimator/blob/d15db477f400cc7e295837e13e50d785ea3c7965/Cargo.lock",
+      "status": "single",
+      "tested_version": "4.1.6",
+      "uses": "It decodes the transactions that callers send into this type.",
+      "versions": [
+        "4.1.6"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "helius-labs/helius-rust-sdk",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "6.0.0",
+      "uses": "It decodes the transactions in Helius pre-confirmations into this type.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "fe892b040f1e81e325490eecbd82d538cf02eaa1",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "Its indexer asks the RPC server for transactions up to v1 only.",
+      "repo": "helius-labs/photon",
+      "role_note": "requests up to v1 only",
+      "sha256": "bfb126b9a06a5bca5ef8f92849861f888745cedf6ca706a5116cd43825f3bbf0",
+      "source": "https://github.com/helius-labs/photon/blob/fe892b040f1e81e325490eecbd82d538cf02eaa1/Cargo.lock",
+      "status": "multiple",
+      "tested_version": "4.1.6",
+      "uses": "It decodes the transactions in those replies into this type.",
+      "versions": [
+        "3.1.0",
+        "4.1.6"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "c9a99618303ccbbea32989088fa3b1523b43979b",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "It passes on transactions that the validator decoded.",
+      "repo": "jito-foundation/geyser-grpc-plugin",
+      "role_note": "validator decodes",
+      "sha256": "93e8b07012892cfde1dddfa03b8adb4aa0f1d673f8043a12beeb0b21cd95527f",
+      "source": "https://github.com/jito-foundation/geyser-grpc-plugin/blob/c9a99618303ccbbea32989088fa3b1523b43979b/Cargo.lock",
+      "status": "single",
+      "tested_version": "4.1.2",
+      "uses": "It converts transactions that the validator hands over in this type.",
+      "versions": [
+        "4.1.2"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "67783e135833aee3a38af6a9e60a8d561bf15a37",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "jup-ag/cli",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "6.7.0",
+      "uses": "It decodes the swaps that Jupiter's API returns with this version of Kit.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "d3c5d07937f785cc9b746888dd619f2ee78455c6",
+      "importers": [
+        {
+          "requirement": "^1.98.4",
+          "workspace": "packages/cli"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "Its command line tool only decodes transactions that it built itself.",
+      "repo": "jup-ag/jupusd-program",
+      "role_note": "decodes only its own",
+      "sha256": "045a67a71d3852831e88c92a9bf787f2a0aa79231c93e6249834a6777b8c9d1a",
+      "source": "https://github.com/jup-ag/jupusd-program/blob/d3c5d07937f785cc9b746888dd619f2ee78455c6/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.4",
+      "uses": "It decodes those transactions with this version of web3.js.",
+      "versions": [
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "fa6f76813817f031af61c60319f43695a9d7abcc",
+      "importers": [
+        {
+          "requirement": "1.87.6",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "jup-ag/plugin",
+      "role_note": "library tested",
+      "sha256": "e9de6a447b03505dfdbdbdf64cc02bce9a6fedbf296e64105e39b00da904cc1a",
+      "source": "https://github.com/jup-ag/plugin/blob/fa6f76813817f031af61c60319f43695a9d7abcc/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.87.6",
+      "uses": "It decodes the swaps that Jupiter's API returns with this version of web3.js.",
+      "versions": [
+        "1.87.6"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "845dee6372b12177a102f23553d45b1254560b23",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "jup-ag/rfq-webhook-toolkit",
+      "role_note": "library tested",
+      "sha256": "e3b7819693c34643afa6999956e9bbf458101075b7862b722ec734d8abd15c7f",
+      "source": "https://github.com/jup-ag/rfq-webhook-toolkit/blob/845dee6372b12177a102f23553d45b1254560b23/Cargo.lock",
+      "status": "single",
+      "tested_version": "2.2.2",
+      "uses": "It decodes the transactions that Jupiter's order engine sends into this type.",
+      "versions": [
+        "2.2.2"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "45e8df4c674d14c7e81c17a30740e31271ee31a7",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "It passes on transactions that the validator decoded.",
+      "repo": "lamports-dev/richat",
+      "role_note": "validator decodes",
+      "sha256": "5f8d7caec3ce0f9d528835838488425b4f002a291209330a96f162194be5283a",
+      "source": "https://github.com/lamports-dev/richat/blob/45e8df4c674d14c7e81c17a30740e31271ee31a7/Cargo.lock",
+      "status": "multiple",
+      "tested_version": "4.1.1",
+      "uses": "It converts transactions that the validator hands over in this type.",
+      "versions": [
+        "3.1.0",
+        "4.1.1"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+      "importers": [
+        {
+          "requirement": "^1.99.0",
+          "workspace": "app/migrate"
+        },
+        {
+          "requirement": "^1.98.2",
+          "workspace": "packages/program-sdk/legacy"
+        },
+        {
+          "requirement": "^1.99.0",
+          "workspace": "packages/react"
+        },
+        {
+          "requirement": "^1.99.0",
+          "workspace": "packages/react-native"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "Its wallet tells apps that it supports only legacy and v0 transactions.",
+      "repo": "lazor-kit/lazor-kit",
+      "role_note": "accepts legacy and v0 only",
+      "sha256": "93f324fde7dc37c0bff43652ea8efd1ee8d47bc25d201b998eb8fb819058beab",
+      "source": "https://github.com/lazor-kit/lazor-kit/blob/20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd/pnpm-lock.yaml",
+      "status": "multiple",
+      "tested_version": "1.99.0",
+      "uses": "Its wallet reads transactions with this version of web3.js.",
+      "versions": [
+        "1.98.4",
+        "1.99.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "78c85f397beaccdb0b2f0d3441972ca499b4722d",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "lazor-kit/lazorkit-protocol",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "1.99.0",
+      "uses": "Its relayer decodes the transactions it is asked to pay for with this version of web3.js.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "5c3823be2ad349f27dc52d501e05dab63f835a2f",
+      "importers": [
+        {
+          "requirement": "^8.6.0",
+          "workspace": "packages/sdk-provider-solana"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "lifinance/sdk",
+      "role_note": "library tested",
+      "sha256": "9bc95e3dc0208060d3568c7419f77d345b2e37e7533f42656e7cbc0384de56bb",
+      "source": "https://github.com/lifinance/sdk/blob/5c3823be2ad349f27dc52d501e05dab63f835a2f/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "8.6.0",
+      "uses": "Its wallet adapter decodes the transactions that apps send with this version of Kit.",
+      "versions": [
+        "8.6.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "cde1a80e99d300dd06f869332312f35864ecd5bb",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "agave-transaction-view",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "magicblock-labs/magicblock-validator",
+      "role_note": "library tested",
+      "sha256": "22bd97119106c7c756a2d98dfc85a0d510f43f84aa8cd1f3fee898312f7b546e",
+      "source": "https://github.com/magicblock-labs/magicblock-validator/blob/cde1a80e99d300dd06f869332312f35864ecd5bb/Cargo.lock",
+      "status": "single",
+      "tested_version": "10.1.0",
+      "uses": "Its RPC server reads incoming transactions with this crate.",
+      "versions": [
+        "10.1.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "Its indexer asks the RPC server for transactions up to v1 only.",
+      "repo": "metaplex-foundation/digital-asset-rpc-infrastructure",
+      "role_note": "requests up to v1 only",
+      "sha256": "d39a233bbd1e3e4fa3c23af297c8055562a12f3258d589d7dc95d1855600888f",
+      "source": "https://github.com/metaplex-foundation/digital-asset-rpc-infrastructure/blob/2474d84bec0c0297ebadca4da6bf6c596950208d/Cargo.lock",
+      "status": "multiple",
+      "tested_version": "4.1.6",
+      "uses": "It asks RPC servers for transactions up to v1 only and holds them in this type.",
+      "versions": [
+        "3.1.0",
+        "4.1.6"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "89c5153f4669b0d81658b37bae902b62d495d574",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "blocto/solana-go-sdk",
+      "path": "go.mod",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "okx/go-wallet-sdk",
+      "role_note": "library tested",
+      "sha256": "57133753fd422ba25095a2db5a0cb73c7034cf0029cd16027fa422f99636759d",
+      "source": "https://github.com/okx/go-wallet-sdk/blob/89c5153f4669b0d81658b37bae902b62d495d574/go.mod",
+      "status": "unresolved",
+      "tested_version": "1.27.0",
+      "uses": "It decodes raw transactions with this library. It also has a decoder of its own, which we did not test.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "b7392fac448b5caa1f20abff1d2b98db0d62c459",
+      "importers": [
+        {
+          "requirement": "^5.1.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "pnpm-lock.yaml",
+      "reason": "It only decodes what Privy's service returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "privy-io/node-sdk",
+      "role_note": "wallet replies only",
+      "sha256": "1c283a6d4d99eee301480e2cea7dfbbab24400dd1131bf80281f92084d402d7d",
+      "source": "https://github.com/privy-io/node-sdk/blob/b7392fac448b5caa1f20abff1d2b98db0d62c459/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "5.4.0",
+      "uses": "It decodes signed transactions with this version of Kit.",
+      "versions": [
+        "5.4.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/transactions",
+      "path": "yarn.lock",
+      "reason": "Its decoder is a helper for v1 transactions.",
+      "repo": "raydium-io/raydium-sdk-V2",
+      "role_note": "v1-only decoder",
+      "sha256": "5df23753404ad397cd2fee9057c2711cb90c935e9d5cd3f2ba2efadf68950296",
+      "source": "https://github.com/raydium-io/raydium-sdk-V2/blob/50aba7c43ae9136e1dda3e71281c15f1a6d62555/yarn.lock",
+      "status": "single",
+      "tested_version": "8.5.0",
+      "uses": "It builds and reads its newest format, v1, with this library.",
+      "versions": [
+        "8.5.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+      "importers": [
+        {
+          "requirement": "1.98.4",
+          "workspace": "apps/browser-extension"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "apps/demo"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "apps/laboratory"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "packages/adapters/solana"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "packages/appkit-utils"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "reown-com/appkit",
+      "role_note": "wallet replies only",
+      "sha256": "e1ff0967dd6c36d22c5cd636d38d20a767245e4580c5fa5649101b73e1e04ae9",
+      "source": "https://github.com/reown-com/appkit/blob/6ee9c0afd62aec79bc8122718f3ab8909a038c43/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "1.98.4",
+      "uses": "It reads signed transactions with this version of web3.js.",
+      "versions": [
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "c2c484c9ea7b651906565fcbfa3ecd899da2193d",
+      "importers": [
+        {
+          "requirement": "v1.23.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-go",
+      "path": "go.mod",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "rpcpool/yellowstone-faithful",
+      "role_note": "library tested",
+      "sha256": "e95fa8f23fc3414f775b139eed71fdbc701ca78136df3be2818df8afac69e3e8",
+      "source": "https://github.com/rpcpool/yellowstone-faithful/blob/c2c484c9ea7b651906565fcbfa3ecd899da2193d/go.mod",
+      "status": "go_requirement",
+      "tested_version": "1.23.0",
+      "uses": "It decodes the transactions in archived blocks with this library.",
+      "versions": [
+        "1.23.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "It passes on transactions that the validator decoded.",
+      "repo": "rpcpool/yellowstone-grpc",
+      "role_note": "validator decodes",
+      "sha256": "5c6670277944cb00ff9a3d657e1eea564b572884d00ce128dce43c3b2b922816",
+      "source": "https://github.com/rpcpool/yellowstone-grpc/blob/1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900/Cargo.lock",
+      "status": "single",
+      "tested_version": "6.0.0",
+      "uses": "It converts transactions that the validator hands over in this type.",
+      "versions": [
+        "6.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "5b75fb3f62887408ce1be3be35e2b6592e526405",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-go",
+      "path": "go.mod",
+      "reason": "It only decodes output from the solana-verify tool during deployment.",
+      "repo": "smartcontractkit/chainlink-ccip",
+      "role_note": "deploy tool only",
+      "sha256": "c0fba5d96f0f67b0890da2c0f58c7acdf5006ad1cbb91cc4c063cb311d7def24",
+      "source": "https://github.com/smartcontractkit/chainlink-ccip/blob/5b75fb3f62887408ce1be3be35e2b6592e526405/go.mod",
+      "status": "unresolved",
+      "tested_version": "1.13.0",
+      "uses": "Its Go tools ask RPC servers for transactions up to v0 only, through this library.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "Its decoder is a helper for v1 transactions.",
+      "repo": "solana-foundation/anchor",
+      "role_note": "v1-only decoder",
+      "status": "unresolved",
+      "tested_version": "1.99.0",
+      "uses": "Its TypeScript client is built on this version of web3.js.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "3928c1fd3bc0458c63ecc76b7a298dd1549d38d5",
+      "importers": [
+        {
+          "requirement": "^8.2.0",
+          "workspace": "packages/connector"
+        },
+        {
+          "requirement": "^8.2.0",
+          "workspace": "packages/devtools"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/transactions",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-foundation/connectorkit",
+      "role_note": "library tested",
+      "sha256": "4345a9d5463f0429dedac17ff228a41b0ddb32acc9f584cd4559fefdda909818",
+      "source": "https://github.com/solana-foundation/connectorkit/blob/3928c1fd3bc0458c63ecc76b7a298dd1549d38d5/pnpm-lock.yaml",
+      "status": "multiple",
+      "tested_version": "8.2.0",
+      "uses": "It decodes the transactions that apps send over WalletConnect with this library.",
+      "versions": [
+        "6.10.0",
+        "8.2.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "6ee34f79b6593663723be30a3361f7699755256e",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/transactions",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-foundation/mosaic",
+      "role_note": "library tested",
+      "sha256": "2cc4b025f0326d00b9118ce67a1a64598528caad72f438e6977d6c55cbdd95ce",
+      "source": "https://github.com/solana-foundation/mosaic/blob/6ee34f79b6593663723be30a3361f7699755256e/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "8.5.0",
+      "uses": "Its SDK decodes transactions for inspection with this library.",
+      "versions": [
+        "8.5.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "reason": "Its servers refuse any version above v1.",
+      "repo": "solana-foundation/pay-kit",
+      "role_note": "accepts up to v1 only",
+      "status": "unresolved",
+      "tested_version": "6.10.0",
+      "uses": "Its TypeScript server decodes payments with this version of Kit.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "74c89163b702f8fb5b39dada40713a7c04d9ed23",
+      "importers": [
+        {
+          "requirement": "catalog:",
+          "workspace": "apps/sdp-api"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "apps/sdp-web"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-api-integration"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-custody"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-dvp"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-fee-payment"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-hastra"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-issuance"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-kamino"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-ondo"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-payments"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-plume"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-rpc"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-solana"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-veda"
+        },
+        {
+          "requirement": "catalog:",
+          "workspace": "packages/sdp-wisdomtree"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "pnpm-lock.yaml",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-foundation/solana-developer-platform",
+      "role_note": "library tested",
+      "sha256": "b02f38e0990593aa45745f888c0c67e34e847951eaddea97375ae098ceb063a8",
+      "source": "https://github.com/solana-foundation/solana-developer-platform/blob/74c89163b702f8fb5b39dada40713a7c04d9ed23/pnpm-lock.yaml",
+      "status": "multiple",
+      "tested_version": "7.1.1",
+      "uses": "Its API decodes the transactions it is asked to sign with this version of Kit.",
+      "versions": [
+        "2.3.0",
+        "6.10.0",
+        "7.0.0",
+        "7.1.1"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-foundation/solana-private-channels",
+      "role_note": "library tested",
+      "sha256": "bb20b563e488251499dcbf208e5e9a5da60af8ba1e1afcd36d1c67db03b506ef",
+      "source": "https://github.com/solana-foundation/solana-private-channels/blob/ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e/Cargo.lock",
+      "status": "single",
+      "tested_version": "4.1.6",
+      "uses": "Its RPC server decodes incoming transactions into this type.",
+      "versions": [
+        "4.1.6"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "1c5f76b35703759843fcb1e147596a293842b6f2",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-foundation/txtx",
+      "role_note": "library tested",
+      "sha256": "2e3bd7c322bad27ddb6f36e731abcabe1570294e38e964b8e2bd691594bf4c2f",
+      "source": "https://github.com/solana-foundation/txtx/blob/1c5f76b35703759843fcb1e147596a293842b6f2/Cargo.lock",
+      "status": "single",
+      "tested_version": "6.0.0",
+      "uses": "It reads transactions given to its runbooks into this type.",
+      "versions": [
+        "6.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "solana-mobile/mobile-wallet-adapter",
+      "role_note": "wallet replies only",
+      "status": "unresolved",
+      "tested_version": "1.99.0",
+      "uses": "Its web3.js package reads signed transactions with this version.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-playground/solana-playground",
+      "role_note": "library tested",
+      "status": "unresolved",
+      "tested_version": "1.98.4",
+      "uses": "Its client decodes transactions with this version of web3.js. Its in-browser test network reads legacy transactions only.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "It decodes messages for its own v1 payloads.",
+      "repo": "solana-program/programmatic-signer",
+      "role_note": "v1-only decoder",
+      "sha256": "61f5c5b1a1404d68e0275504d5c85da231407fa261adfe406877ceb962f01e12",
+      "source": "https://github.com/solana-program/programmatic-signer/blob/be4bc84240791b3be2c43a02d93ad57f33d4bd02/Cargo.lock",
+      "status": "single",
+      "tested_version": "5.1.0",
+      "uses": "Its command line tool builds and signs transactions in this type.",
+      "versions": [
+        "5.1.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "e4d8bc08f74ac576af782337a0d07f6ef573e674",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "solana-rpc/cloudbreak",
+      "role_note": "library tested",
+      "sha256": "bc3e8e526ae4d993adf8447333a30a3885958440a56b67fda833bf5144ff2b5b",
+      "source": "https://github.com/solana-rpc/cloudbreak/blob/e4d8bc08f74ac576af782337a0d07f6ef573e674/Cargo.lock",
+      "status": "single",
+      "tested_version": "6.0.0",
+      "uses": "Its simulation method decodes incoming transactions into this type.",
+      "versions": [
+        "6.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "a7bfbdde98a1a16103b6586986fb2ce389d40981",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-transaction",
+      "path": "Cargo.lock",
+      "reason": "Its indexer asks the RPC server for transactions up to v1 only.",
+      "repo": "solana-rpc/superbank",
+      "role_note": "requests up to v1 only",
+      "sha256": "13f181f04027e827335f5fd9caf7e80adc239685ff2d20c103380b7f0bb11832",
+      "source": "https://github.com/solana-rpc/superbank/blob/a7bfbdde98a1a16103b6586986fb2ce389d40981/Cargo.lock",
+      "status": "single",
+      "tested_version": "6.0.0",
+      "uses": "It decodes the transactions in those replies into this type.",
+      "versions": [
+        "6.0.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "importers": [
+        {
+          "requirement": "8.3.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/kit",
+      "path": "pnpm-lock.yaml",
+      "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "solflare-wallet/solflare-sdk",
+      "role_note": "wallet replies only",
+      "sha256": "49de0bf6202943444fe16adac4257b6149a766964653ad1001554042d407f00c",
+      "source": "https://github.com/solflare-wallet/solflare-sdk/blob/2a334874a44c2327e95945ad78281cb37ddf9a5a/pnpm-lock.yaml",
+      "status": "single",
+      "tested_version": "8.3.0",
+      "uses": "Its published package handles transactions with this version of Kit.",
+      "versions": [
+        "8.3.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "642371265bc3a2222f15591cff797ec626f567b8",
+      "importers": [
+        {
+          "requirement": "v1.23.1-0.20260904133908-937b5507386a",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-go",
+      "path": "go.mod",
+      "reason": "It asks the RPC server for transactions up to v1 only.",
+      "repo": "streamingfast/firehose-solana",
+      "role_note": "requests up to v1 only",
+      "sha256": "30598502971dbc8c614221c0a5b8681e1500475b21f5b18d73035c81cb4e2243",
+      "source": "https://github.com/streamingfast/firehose-solana/blob/642371265bc3a2222f15591cff797ec626f567b8/go.mod",
+      "status": "go_requirement",
+      "tested_version": "1.23.1-0.20260904133908-937b5507386a",
+      "uses": "It decodes the transactions in those replies with this library.",
+      "versions": [
+        "1.23.1-0.20260904133908-937b5507386a"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "reason": "The repository no longer opens on GitHub.",
+      "repo": "switchboard-xyz/solana-sdk",
+      "role_note": "repository removed",
+      "status": "unresolved",
+      "tested_version": "1.99.0",
+      "uses": "Its npm package, @switchboard-xyz/on-demand 3.10.6, installs this version of web3.js.",
+      "versions": []
+    },
+    {
+      "application_result": "untested",
+      "commit": "90b4651534c6d81f64413507da7724e9d1e797c6",
+      "importers": [
+        {
+          "requirement": "8.3.0",
+          "workspace": "."
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/transactions",
+      "path": "package-lock.json",
+      "reason": "We tested the library that reads its transactions, not its own code.",
+      "repo": "tetherto/wdk-wallet-solana",
+      "role_note": "library tested",
+      "sha256": "7405440e9e4b8b93aefe823f34015f302dfad67fb0b5cc3442486ff7af27ea20",
+      "source": "https://github.com/tetherto/wdk-wallet-solana/blob/90b4651534c6d81f64413507da7724e9d1e797c6/package-lock.json",
+      "status": "single",
+      "tested_version": "8.3.0",
+      "uses": "It decodes the transactions it is asked to sign with this library.",
+      "versions": [
+        "8.3.0"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+      "importers": [
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/oauth"
+        },
+        {
+          "requirement": "1.95.8",
+          "workspace": "examples/authentication/otp-auth/with-backend"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/otp-auth/without-backend"
+        },
+        {
+          "requirement": "1.95.8",
+          "workspace": "examples/authentication/wallet-auth/with-backend"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/wallet-auth/without-backend"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/with-passkeys/with-backend"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/with-solana-passkeys"
+        },
+        {
+          "requirement": "1.95.8",
+          "workspace": "examples/authentication/with-telegram"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/authentication/with-wallet-stamper"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/chain-integrations/with-solana"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/solana-usdc-swap"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-breeze"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-deposit-address"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-earn"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-earn-delegated"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-jupiter"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/defi/with-lifi"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/demos/react-wallet-kit-playground"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/demos/with-mfa-and-scoped-sessions"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/demos/with-react-wallet-kit"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/key-management/with-export-and-sign-escrow"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/transaction-management/solana-cctp-bridge"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/transaction-management/solana-sweeper"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/transaction-management/with-solana-paymaster"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "examples/transaction-management/with-transaction-webhooks"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "packages/solana"
+        },
+        {
+          "requirement": "1.98.4",
+          "workspace": "packages/wallet-stamper"
+        }
+      ],
+      "library_result": "0/4 V2 fixtures",
+      "package": "@solana/web3.js",
+      "path": "pnpm-lock.yaml",
+      "reason": "It only decodes what a wallet returns for a transaction the caller already built, and callers cannot build V2 with it.",
+      "repo": "tkhq/sdk",
+      "role_note": "wallet replies only",
+      "sha256": "05776ad8f58802d209c4bf50c9a49b0bd45a914f154b8ddde739b59a0b1114fe",
+      "source": "https://github.com/tkhq/sdk/blob/2b124645504b506d349432277d2c6f2a9dcb49d4/pnpm-lock.yaml",
+      "status": "multiple",
+      "tested_version": "1.98.4",
+      "uses": "Its Solana signer handles transactions with this version of web3.js.",
+      "versions": [
+        "1.95.8",
+        "1.98.4"
+      ]
+    },
+    {
+      "application_result": "untested",
+      "commit": "6c77a63b2cbc16b645f5a4398df3299392755b1f",
+      "importers": [],
+      "library_result": "0/4 V2 fixtures",
+      "package": "solana-go",
+      "reason": "Its guardian node asks the RPC server for transactions up to v1 only.",
+      "repo": "wormhole-foundation/wormhole",
+      "role_note": "requests up to v1 only",
+      "status": "unresolved",
+      "tested_version": "1.23.0",
+      "uses": "It decodes the transactions in those replies with this library.",
+      "versions": []
+    }
+  ],
+  "schemaVersion": 1,
+  "source": "compat/untested.json"
+}

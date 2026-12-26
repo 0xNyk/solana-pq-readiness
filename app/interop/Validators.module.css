@@ -1,0 +1,155 @@
+.root {
+  margin-top: 40px;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--chart-panel);
+  border: 1px solid var(--control);
+  border-radius: var(--panel-radius);
+}
+.heading {
+  display: flex;
+  gap: 18px;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.heading p {
+  color: var(--muted);
+  font: 11px var(--mono-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 47px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.heading a,
+.grid a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.intro {
+  max-width: 76ch;
+  color: var(--soft);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--control);
+  background: var(--control);
+}
+.grid article {
+  display: grid;
+  gap: 7px;
+  padding: 16px;
+  background: var(--canvas);
+}
+.grid small,
+.builds small,
+.activations small {
+  color: var(--muted);
+  font: 11px/1.5 var(--mono-font);
+}
+.grid strong {
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.grid code {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.builds,
+.activations {
+  margin-top: 28px;
+}
+.builds h3,
+.activations h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.builds article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.builds article div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.builds article a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.builds article small {
+  grid-column: 1/-1;
+}
+.activations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--control);
+  border: 1px solid var(--control);
+}
+.activations h3 {
+  grid-column: 1/-1;
+  background: var(--chart-panel);
+  padding: 14px;
+  margin: 0;
+}
+.activations article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 14px;
+  padding: 14px;
+  background: var(--canvas);
+}
+.activations article > a {
+  font: 12px var(--mono-font);
+  color: var(--ink);
+}
+.activations strong,
+.activations span {
+  display: block;
+}
+.activations span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.activations small {
+  grid-column: 1/-1;
+}
+.note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .grid,
+  .activations {
+    grid-template-columns: 1fr;
+  }
+  .builds article {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .builds article small {
+    grid-column: 1/-1;
+  }
+  .root {
+    padding: 18px;
+  }
+  .heading a {
+    font-size: 13px;
+  }
+}

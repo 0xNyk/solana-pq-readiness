@@ -2,11 +2,11 @@
 
 [![Verify scanner decisions](https://github.com/0xNyk/solana-pq-readiness/actions/workflows/verify-scanners.yml/badge.svg?branch=main)](https://github.com/0xNyk/solana-pq-readiness/actions/workflows/verify-scanners.yml)
 
-[Dashboard](https://solpq.xyz/) · [Roadmap](https://solpq.xyz/roadmap/) · [Developer guide](https://solpq.xyz/developers/) · [JSON feed](https://solpq.xyz/data.json) · [Audit summary](AUDIT_SUMMARY.md) · [Contributing](#contributing)
+[Dashboard](https://solpq.xyz/) · [Interop](https://solpq.xyz/interop/) · [Roadmap](https://solpq.xyz/roadmap/) · [Developer guide](https://solpq.xyz/developers/) · [JSON feed](https://solpq.xyz/data.json) · [Audit summary](AUDIT_SUMMARY.md) · [Contributing](#contributing)
 
 SolPQ helps Solana maintainers find code that may need to change for post-quantum transactions. It covers validators, RPC and data services, wallets, SDKs and programs. Each report links source findings to a Git commit and lists any V2 parser tests by package version. The scanner uses Solana Edgenet `5.0.0-alpha.2` as its baseline.
 
-**Source checks alone can earn at most 50/100.** A score of 100/100 means full quantum readiness: all five source checks pass (including PQ primitives without 64-byte signature sizes), V2 8 KiB fixtures pass, 12 KiB wire probes pass without an 8 KiB cap, and verified end-to-end post-quantum signing/verification runtime tests pass in a stable release.
+**Track 1 source checks can earn at most 50/100.** A Track 1 score of 100 requires evidence across all measured checks. That means all five source checks pass (including PQ primitives without 64-byte signature sizes), V2 8 KiB fixtures pass, 12 KiB wire probes pass without an 8 KiB cap, and verified end-to-end post-quantum signing/verification runtime tests pass in a stable release.
 
 ## What the site covers
 
@@ -217,6 +217,36 @@ pnpm exec playwright test
 ```
 
 Playwright uses Python 3.11+ to serve the static export on port 4189. For the combined Python, build and browser suite, [install Lean](#verify-the-published-scores) and run `pnpm test`. The block replay tests skip when NumPy or Requests is missing. To include them in an isolated environment, run `uv run --no-project --with numpy --with requests pnpm test`. To preview that build, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
+
+## SolPQ Interop
+
+[Compare the readers and releases](https://solpq.xyz/interop/) or consume [the versioned JSON report](https://solpq.xyz/interop.json). Version 1 contains a payment scenario, the receipt URL, a release matrix, dependency records, an Edgenet deployment snapshot and a link to retest runs. Check `schemaVersion` before importing. A missing test or a stale revision is unknown.
+
+### Reproduce the payment
+
+Use Node 22, Git and stable Rust with Cargo. The first run downloads pinned dependencies and the Explorer parser. The check reads a saved public transfer and needs no wallet or RPC access.
+
+```sh
+npm ci --ignore-scripts --prefix compat/apps
+npm ci --ignore-scripts --prefix compat/js
+node compat/apps/payment.mjs
+```
+
+Explorer uses Kit. A Rust transaction reader checks the message and transfer independently. The browser rebuilds the transaction, verifies its signature and reconciles the recorded balances. Finality comes from the saved Edgenet response. The replay makes no claim about current cluster acceptance. After reviewing a fixture or reader change, use `node compat/apps/payment.mjs --record` and review the revisions, message digest, input hashes and toolchain in [the recorded result](data/interop-payment.json).
+
+### Trace a release
+
+Use Python 3.11 or newer. The first two commands refresh public snapshots. The last runs newly published package code in temporary directories, so use a disposable runner without credentials.
+
+```sh
+python3 scripts/resolve_dependencies.py --refresh
+python3 scripts/validator_deployments.py
+python3 scripts/interop_retest.py --package @solana/kit --version 8.7.0 --fail-on-regression --output /tmp/interop-retest.json
+```
+
+Both collectors accept `--check` for offline validation. The graph covers projects with an indirect library failure and no direct reader test. It checks root pnpm, npm, Yarn and Cargo locks and Go requirements at the indexed commit. A matching version identifies a retest candidate. Multiple versions can belong to different workspaces. Go can select a higher version. Test the application before changing its verdict.
+
+[Retests](.github/workflows/interop-retest.yml) run daily, manually or on a `solpq-sdk-release` repository dispatch with `package` and `version` in the client payload. The daily run checks npm latest for Kit and web3.js alongside [pinned references](data/interop-retest-targets.json). It compares individual fixture passes, flags lost passes and retains a JSON artifact for 30 days. An incomplete probe fails separately. Review the artifact before refreshing published results or scores.
 
 ## Test the 12 KiB target
 

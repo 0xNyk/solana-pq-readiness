@@ -3,7 +3,7 @@ import constellation from "../data/constellation.json";
 import manifests from "../data/infra-manifests.json";
 import validators from "../data/validator-releases.json";
 import gates from "../data/gates.json";
-import { dependencies } from "./graph";
+import { resolved as dependencies } from "./resolved";
 import type { Repository } from "./audit";
 
 // Navigation groups are editorial. Only the records below create dependency edges.

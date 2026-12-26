@@ -145,7 +145,7 @@
 .header .skip:focus {
   transform: none;
 }
-@media (max-width: 1130px) {
+@media (max-width: 1190px) {
   .inner {
     gap: 16px;
   }
@@ -258,7 +258,7 @@
   box-shadow: 0 24px 68px #000b;
   border-radius: var(--panel-radius);
 }
-@media (min-width: 1131px) and (max-width: 1280px) {
+@media (min-width: 1191px) and (max-width: 1280px) {
   .inner {
     font-size: 13px;
     gap: 12px;
@@ -312,7 +312,7 @@
     display: none;
   }
 }
-@media (min-width: 1131px) and (max-width: 1320px) {
+@media (min-width: 1191px) and (max-width: 1320px) {
   .inner {
     width: 95%;
     gap: 12px;
