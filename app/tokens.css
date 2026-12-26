@@ -55,3 +55,8 @@
     border-color: ButtonText;
   }
 }
+
+/* Allow technical identifiers to break when a column is narrower than one word. */
+main {
+  overflow-wrap: anywhere;
+}
