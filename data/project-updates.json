@@ -1,5 +1,133 @@
 [
   {
+    "pr": 188,
+    "mergedAt": "2026-12-26T16:29:17Z",
+    "title": "Durable nonce removal has an Agave implementation PR",
+    "detail": "Follow SIMD-0723 from the custody roadmap to the Agave change, gate evidence and offline signer reports. An open PR does not establish activation.",
+    "href": "/roadmap/#offline-signing",
+    "action": "Review custody changes"
+  },
+  {
+    "pr": 189,
+    "mergedAt": "2026-12-26T16:25:53Z",
+    "title": "Recheck a published source finding",
+    "detail": "Compare a local checkout with the exact commit used for a PQ or Constellation report. The two indexes can use different commits.",
+    "href": "/developers/?repo=anza-xyz%2Fkit#check-wire_limit",
+    "action": "See a Kit recheck"
+  },
+  {
+    "pr": 187,
+    "mergedAt": "2026-12-26T16:07:06Z",
+    "title": "Review guidance for all ten source checks",
+    "detail": "Open a finding from a repository report, GitHub summary or SARIF rule for a test plan and read-only review prompt.",
+    "href": "/developers/#check-guidance",
+    "action": "Review the checks"
+  },
+  {
+    "pr": 186,
+    "mergedAt": "2026-12-26T15:58:19Z",
+    "title": "GitHub summaries put regressions first",
+    "detail": "See which checks lost points, even when the overall source score improved. Regenerate older workflows to enable job summaries.",
+    "href": "/developers/#ci-check",
+    "action": "Update a workflow"
+  },
+  {
+    "pr": 185,
+    "mergedAt": "2026-12-26T15:38:24Z",
+    "title": "Run both indexes on each pull request",
+    "detail": "Generate one workflow with independent PQ and Constellation checks. A failure in one leaves the other running.",
+    "href": "/developers/?ci=both#ci-check",
+    "action": "Generate both checks"
+  },
+  {
+    "pr": 184,
+    "mergedAt": "2026-12-26T15:30:27Z",
+    "title": "Developer tools wait for the selected project",
+    "detail": "Opening a project link now loads the requested repository before enabling copy and download controls.",
+    "href": "/developers/?repo=anza-xyz%2Fkit#local-check",
+    "action": "Check Kit locally"
+  },
+  {
+    "pr": 183,
+    "mergedAt": "2026-12-26T15:23:33Z",
+    "title": "Review branch commits with a coding agent",
+    "detail": "Choose branch changes to compare your checkout with the merge base. Local checks and agent prompts share the target ref.",
+    "href": "/developers/#agent-setup",
+    "action": "Choose review scope"
+  },
+  {
+    "pr": 182,
+    "mergedAt": "2026-12-26T14:59:48Z",
+    "title": "Return to results with private navigation history",
+    "detail": "Report navigation can restore your filtered list even when the browser hides the previous URL.",
+    "href": "/constellation/#repositories",
+    "action": "Explore Constellation"
+  },
+  {
+    "pr": 181,
+    "mergedAt": "2026-12-26T14:53:18Z",
+    "title": "Share a filtered repository list",
+    "detail": "Copy the search, filters and sort order without unrelated URL parameters. Returning from a report restores the selected row.",
+    "href": "/#repositories",
+    "action": "Browse repositories"
+  },
+  {
+    "pr": 180,
+    "mergedAt": "2026-12-26T14:18:14Z",
+    "title": "More room for evidence on small screens",
+    "detail": "Repository rows and tables adapt to narrow screens and enlarged text.",
+    "href": "/#repositories",
+    "action": "Browse repositories"
+  },
+  {
+    "pr": 179,
+    "mergedAt": "2026-12-26T14:04:42Z",
+    "title": "Find sections across SolPQ",
+    "detail": "Search for a section from the header or use the footer to jump to developer tools and public data.",
+    "href": "/developers/",
+    "action": "Explore developer tools"
+  },
+  {
+    "pr": 178,
+    "mergedAt": "2026-12-26T13:54:43Z",
+    "title": "Share repository test evidence",
+    "detail": "Repository reports show test outcomes and let you copy the evidence for review.",
+    "href": "/repositories/anza-xyz/kit/",
+    "action": "View a report"
+  },
+  {
+    "pr": 177,
+    "mergedAt": "2026-12-26T13:41:53Z",
+    "title": "Start from a project name",
+    "detail": "Choose a repository from the readiness map or search and open its report or developer tools.",
+    "href": "/#start",
+    "action": "Find a project"
+  },
+  {
+    "pr": 176,
+    "mergedAt": "2026-12-26T13:31:14Z",
+    "title": "Responsive type and spacing across reports",
+    "detail": "Shared text sizes and spacing keep labels and evidence consistent across the site.",
+    "href": "/roadmap/",
+    "action": "View the roadmap"
+  },
+  {
+    "pr": 175,
+    "mergedAt": "2026-12-26T13:10:28Z",
+    "title": "Replay the Allbridge response reader",
+    "detail": "Inspect the saved wire results for the Jupiter response reader. The replay covers the reader only.",
+    "href": "/interop/#allbridge-reader",
+    "action": "Inspect the replay"
+  },
+  {
+    "pr": 174,
+    "mergedAt": "2026-12-26T12:48:15Z",
+    "title": "Prioritize application retests by SDK version",
+    "detail": "Compare resolved package versions and the projects that depend on each release.",
+    "href": "/interop/#retest-queue",
+    "action": "Open the retest queue"
+  },
+  {
     "pr": 173,
     "mergedAt": "2026-12-26T12:41:03Z",
     "title": "Fresh previews for shared reports",
