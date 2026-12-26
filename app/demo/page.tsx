@@ -1,3 +1,4 @@
+import SiteFooter from "../SiteFooter";
 import SiteHeader from "../SiteHeader";
 import { origin, pageMetadata } from "../../lib/site";
 import JsonLd from "../JsonLd";
@@ -41,13 +42,13 @@ export default function Demo() {
           and are never broadcast.
         </p>
         <Workbench />
-        <footer className="workbench-links">
-          <a href="#content">Back to top ↑</a>
+        <p className="workbench-links">
           <a href="https://github.com/0xNyk/solana-pq-sdk-stack">
             Wallet SDK on GitHub
           </a>
-        </footer>
+        </p>
       </main>
+      <SiteFooter kind="pq" page="/demo/" />
     </>
   );
 }

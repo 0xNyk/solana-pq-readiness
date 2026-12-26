@@ -34,6 +34,9 @@ html {
 html:has(.long-report) {
   scroll-padding-top: calc(var(--header-height) + 70px);
 }
+html:has(#sections:popover-open) {
+  overflow: hidden;
+}
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
