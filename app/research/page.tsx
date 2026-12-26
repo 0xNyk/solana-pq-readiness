@@ -16,7 +16,6 @@ const figures = manifest.benchmarks.flatMap((item) => item.figures);
 const path = "/research/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#09090b" };
 
 export default function Page() {
   return (

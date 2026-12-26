@@ -5,11 +5,11 @@
   padding: 42px 3% 30px;
   margin: 15px 0 20px;
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   isolation: isolate;
   position: relative;
   background:
-    radial-gradient(ellipse at center, #18284488, transparent 68%),
+    radial-gradient(ellipse at center, #2228, transparent 68%),
     var(--chart-panel);
 }
 .flowLabel {
@@ -26,8 +26,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(#5566866b 0.8px, transparent 1px) center / 16px
-    16px;
+  background: radial-gradient(#7776 0.8px, transparent 1px) center / 16px 16px;
   mask-image: linear-gradient(
     90deg,
     transparent,
@@ -37,7 +36,7 @@
   );
 }
 .branch {
-  --tone: var(--accent);
+  --tone: var(--graph-source);
   display: grid;
   grid-template-columns: 62% 38%;
   align-items: center;
@@ -85,7 +84,7 @@
   width: 100%;
   min-width: 0;
   height: 64px;
-  background: #111d2b;
+  background: var(--panel);
   border-color: var(--control);
   border-radius: 12px;
   text-align: left;
@@ -96,7 +95,7 @@
 }
 .flow .stations button:is(:hover, :focus-visible) {
   border-color: var(--tone);
-  background: #19283b;
+  background: var(--raised);
 }
 .stations span {
   min-width: 0;
@@ -133,10 +132,10 @@
   justify-items: center;
   gap: 9px;
   padding: 22px 6px;
-  border-radius: 16px;
+  border-radius: var(--panel-radius);
   background:
-    linear-gradient(#142437, #111d2b) padding-box,
-    linear-gradient(110deg, var(--accent), var(--violet)) border-box;
+    linear-gradient(var(--raised), var(--panel)) padding-box,
+    linear-gradient(110deg, var(--graph-source), var(--violet)) border-box;
   border: 1px solid transparent;
   text-align: center;
   box-shadow:
@@ -144,7 +143,7 @@
     inset 0 0 24px #70dcff09;
 }
 .hub svg {
-  color: var(--accent);
+  color: var(--graph-source);
   width: 34px;
   height: 34px;
 }
@@ -157,7 +156,7 @@
   letter-spacing: -0.03em;
 }
 .flow .hub a {
-  color: var(--accent);
+  color: var(--graph-source);
   font-size: 13px;
   text-decoration: none;
 }
@@ -231,7 +230,7 @@
     content: "↓";
     position: absolute;
     bottom: 100%;
-    color: var(--accent);
+    color: var(--graph-source);
     height: 22px;
     left: 50%;
   }

@@ -103,17 +103,17 @@
 }
 .grid .list button[aria-pressed="true"],
 .grid .tabs button[aria-pressed="true"] {
-  background: #122d33;
-  border-color: #295457;
+  background: var(--raised);
+  border-color: var(--lattice);
   color: var(--accent);
 }
 .grid .list button[aria-pressed="true"] small {
-  color: #b4d7de;
+  color: var(--soft);
 }
 .grid .panel .actions a {
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid #2e5058;
+  border-bottom: 1px solid var(--lattice);
 }
 .grid .panel .actions a:hover {
   border-color: currentColor;

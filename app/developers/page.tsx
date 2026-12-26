@@ -21,7 +21,6 @@ const sourceOnly = snapshot.repos.filter(
 const path = "/developers/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#09090b" };
 const workflow = readFileSync("public/solpq.yml", "utf8");
 export default function Page() {
   return (

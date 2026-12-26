@@ -102,8 +102,8 @@ label:focus-within {
   background: var(--ink);
   color: var(--panel);
   padding: 0 16px;
-  font-weight: 650;
-  border-radius: 8px;
+  font-weight: 560;
+  border-radius: var(--action-radius);
 }
 .hero-actions a + a {
   background: none;
@@ -159,7 +159,7 @@ section#kpi-strip {
   grid-template-columns: 1.25fr 1.15fr repeat(3, 1fr);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   padding: 24px 0;
 }
 
@@ -1213,7 +1213,7 @@ dialog small a:hover {
   background: var(--chart-panel);
   border: 1px solid var(--control);
   padding: clamp(16px, 2.2vw, 28px);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
 }
 main > section:not(#kpi-strip) {
   margin-top: 32px;
@@ -2993,7 +2993,7 @@ select,
   border: 1px solid var(--line);
   padding: 25px 0;
   background: var(--panel);
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   font-size: 14px;
 }
 .con-overview > div {
@@ -3484,7 +3484,7 @@ select,
   column-gap: 16px;
   background: var(--chart-panel);
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   color: var(--ink);
   text-decoration: none;
   padding-bottom: 14px;
@@ -3547,8 +3547,12 @@ select,
 .summary-row:nth-child(4) i {
   background: var(--indigo);
 }
-.summary-row:nth-child(5) i {
+.summary-row:nth-child(5) i,
+.report-summary[href="#pulse-updates"] .summary-row:nth-child(4) i {
   background: var(--violet);
+}
+.report-summary[href="#pulse-updates"] .summary-row:nth-child(5) i {
+  background: var(--gold);
 }
 @media (max-width: 850px) {
   .report-intro {
@@ -3592,7 +3596,7 @@ select,
   gap: 8px;
   padding: 20px 24px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   background: var(--panel);
   color: var(--muted);
   font-size: 14px;
@@ -4339,8 +4343,8 @@ dialog li a {
 
 .report-intro h1,
 .hero h1 {
-  font-weight: 620;
-  letter-spacing: -0.05em;
+  font-weight: 540;
+  letter-spacing: -0.062em;
 }
 .report-intro p {
   color: var(--soft);
@@ -4361,12 +4365,17 @@ dialog li a {
 .audit-date > :first-child {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  padding: 5px 10px;
-  background: #10292e;
-  border: 1px solid #225151;
-  border-radius: 30px;
+  gap: 12px;
+  color: var(--soft);
+  text-transform: uppercase;
+  font: 11px/1.6 var(--mono-font);
+  letter-spacing: 0.075em;
+}
+.audit-date > :first-child::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
 }
 .hero strong {
   color: var(--ink);
@@ -4374,15 +4383,15 @@ dialog li a {
 }
 .hero-actions a:first-child {
   background: var(--accent);
-  color: #08241f;
+  color: var(--canvas);
 }
 .hero-actions a {
-  border-radius: 11px;
+  border-radius: var(--action-radius);
 }
 section#kpi-strip {
   border-color: var(--control);
-  background: linear-gradient(112deg, #132032, var(--panel) 45%);
-  border-radius: 16px;
+  background: var(--chart-panel);
+  border-radius: var(--panel-radius);
 }
 #kpi-strip article b {
   font-variant-numeric: tabular-nums;
@@ -4391,18 +4400,18 @@ section#kpi-strip {
 #kpi-strip .kpi-links a,
 .report-actions a {
   color: var(--accent);
-  text-decoration-color: #346563;
+  text-decoration-color: var(--lattice);
 }
 #kpi-strip article svg {
-  color: var(--violet);
+  color: var(--soft);
 }
 .track-tabs button[aria-pressed="true"] {
   color: var(--accent);
-  background: #123134;
-  border-color: #24605c;
+  background: var(--raised);
+  border-color: var(--lattice);
 }
 #rows .row:hover {
-  background: #142233;
+  background: var(--raised);
 }
 @media (max-width: 720px) {
   .hero-actions a {

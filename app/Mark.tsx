@@ -5,22 +5,22 @@ export default function Mark({ size }: { size: number }) {
       <path
         d="M14.5 7l9 9-9 9M23.5 16l5.8-5.8M23.5 16l5.8 5.8"
         fill="none"
-        stroke="#557fa2"
+        stroke="#737373"
         strokeWidth="1"
       />
       <path
         d="M.5 16H30M23.5 1.5v29"
         fill="none"
-        stroke="#769ab8"
+        stroke="#a3a3a3"
         strokeWidth="1.2"
       />
       <path
         d="M5.5 7h.01M14.5 7h.01M23.5 7h.01M5.5 16h.01M14.5 16h.01M5.5 25h.01M14.5 25h.01M23.5 25h.01"
-        stroke="#b5bbff"
+        stroke="#c7c7c7"
         strokeWidth="3.4"
         strokeLinecap="round"
       />
-      <circle cx="23.5" cy="16" r="3.2" fill="#61e6d2" />
+      <circle cx="23.5" cy="16" r="3.2" fill="#f7f7f7" />
     </svg>
   );
 }

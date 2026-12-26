@@ -9,19 +9,19 @@ const font = (path: string) =>
   readFileSync(join(process.cwd(), "node_modules/@fontsource", path));
 const fonts = [
   {
-    name: "Inter",
+    name: "Geist",
     weight: 400 as const,
-    data: font("inter/files/inter-latin-400-normal.woff"),
+    data: font("geist/files/geist-latin-400-normal.woff"),
   },
   {
-    name: "Inter",
+    name: "Geist",
     weight: 600 as const,
-    data: font("inter/files/inter-latin-600-normal.woff"),
+    data: font("geist/files/geist-latin-600-normal.woff"),
   },
   {
-    name: "JetBrains Mono",
+    name: "Geist Mono",
     weight: 400 as const,
-    data: font("jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff"),
+    data: font("geist-mono/files/geist-mono-latin-400-normal.woff"),
   },
 ];
 
@@ -40,7 +40,7 @@ const rays = Array.from({ length: 20 }, (_, i) => {
   };
 });
 
-const background = "#09090b";
+const background = "#000000";
 const artBox = { x: 600, y: 0, width: 600, height: 510 };
 
 // Drawn once per worker: this SVG took most of each card's render time.
@@ -67,7 +67,7 @@ async function renderArt() {
             cx={x}
             cy={y}
             r="1.2"
-            fill="#71717a"
+            fill="#737373"
             opacity={Math.max(
               0.12,
               0.9 - Math.hypot(x - focal.x, y - focal.y) / 400,
@@ -81,11 +81,11 @@ async function renderArt() {
             y1={focal.y}
             x2={x}
             y2={y}
-            stroke={axis ? "#71717a" : "#35353d"}
+            stroke={axis ? "#737373" : "#383838"}
             strokeWidth="1"
           />
         ))}
-        <circle cx={focal.x} cy={focal.y} r="5" fill="#fafafa" />
+        <circle cx={focal.x} cy={focal.y} r="5" fill="#f7f7f7" />
       </svg>
     </div>,
     { width: artBox.width, height: artBox.height, fonts: [fonts[0]] },
@@ -108,11 +108,11 @@ export async function shareCard(
       style={{
         display: "flex",
         background,
-        color: "#fafafa",
+        color: "#f7f7f7",
         width: "100%",
         height: "100%",
         padding: 20,
-        fontFamily: "Inter",
+        fontFamily: "Geist",
       }}
     >
       <img
@@ -129,7 +129,7 @@ export async function shareCard(
           flexDirection: "column",
           justifyContent: "space-between",
           flex: 1,
-          border: "1px solid #1c1c21",
+          border: "1px solid #242424",
           borderRadius: 8,
           padding: "34px 47px",
         }}
@@ -149,8 +149,8 @@ export async function shareCard(
         <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
           <span
             style={{
-              fontFamily: "JetBrains Mono",
-              color: "#a1a1aa",
+              fontFamily: "Geist Mono",
+              color: "#a3a3a3",
               fontSize: 20,
               marginBottom: 18,
             }}
@@ -171,7 +171,7 @@ export async function shareCard(
         <div
           style={{
             display: "flex",
-            borderTop: "1px solid #35353d",
+            borderTop: "1px solid #383838",
             paddingTop: 24,
           }}
         >
@@ -184,10 +184,10 @@ export async function shareCard(
                 width: "33.33%",
               }}
             >
-              <span style={{ fontFamily: "JetBrains Mono", fontSize: 36 }}>
+              <span style={{ fontFamily: "Geist Mono", fontSize: 36 }}>
                 {value}
               </span>
-              <span style={{ fontSize: 22, marginTop: 4, color: "#a1a1aa" }}>
+              <span style={{ fontSize: 22, marginTop: 4, color: "#a3a3a3" }}>
                 {caption}
               </span>
             </div>

@@ -15,7 +15,6 @@ const versions = study.groups["All non-vote transactions"].versions;
 const path = "/transactions/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#09090b" };
 const failCount = snapshot.repos.filter(
   (r) => r.checks.wire_limit.status === "FAIL",
 ).length;
