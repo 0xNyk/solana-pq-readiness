@@ -78,6 +78,51 @@ class RescanTest(unittest.TestCase):
         with mock.patch.object(rescan.subprocess, "run", return_value=done(0, "v4.5.3-jito.1\n")):
             self.assertIn("Jito 4.5.3 is out", rescan.client_release(rule))
 
+    def test_client_release_compares_validator_revision_suffixes_numerically(self):
+        rule = {
+            "name": "Rakurai",
+            "repo": "a/b",
+            "release": "4.5.2",
+            "revision": 0,
+            "tag_suffix": "-rakurai",
+        }
+        tags = "\n".join(
+            (
+                "release/v4.5.2-rakurai.0",
+                "release/v4.5.2-rakurai.1",
+                "release/v4.5.2-rakurai.10",
+                "release/v4.5.2-rakurai.11-rc.1",
+                "release/v4.5.2-jito.99",
+                "release/v4.5.1-rakurai.99",
+            )
+        )
+        with mock.patch.object(
+            rescan.subprocess,
+            "run",
+            return_value=done(0, "release/v4.5.2-rakurai.0\nrelease/v4.5.2-rakurai.11-rc.1\n"),
+        ):
+            self.assertIsNone(rescan.client_release(rule))
+        with mock.patch.object(rescan.subprocess, "run", return_value=done(0, tags)):
+            updated = {**rule, "revision": 1}
+            notice = rescan.client_release(updated)
+        self.assertIn("4.5.2-rakurai.10", notice)
+        self.assertIn("Rakurai", notice)
+
+    def test_invalid_validator_revision_fails_before_network_lookup(self):
+        for revision in (-1, True, "0", None, 1.5):
+            with self.subTest(revision=revision), self.assertRaisesRegex(ValueError, "revision"):
+                rescan.client_release({"revision": revision})
+
+    def test_client_release_treats_first_revision_as_new_after_unsuffixed_release(self):
+        rule = {"name": "Jito", "repo": "a/b", "release": "4.5.2", "tag_suffix": "-jito"}
+        with mock.patch.object(
+            rescan.subprocess,
+            "run",
+            return_value=done(0, "v4.5.2-jito\nv4.5.2-jito.0\n"),
+        ):
+            notice = rescan.client_release(rule)
+        self.assertIn("4.5.2-jito.0", notice)
+
     def test_every_tagged_project_reports_a_plain_version(self):
         for repo in rescan.TAGS:
             self.assertRegex(ROWS[repo]["runtime_evidence"]["version"], r"^\d+\.\d+\.\d+$")

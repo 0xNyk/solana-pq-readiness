@@ -170,6 +170,8 @@ export default function Fees() {
                 <td>
                   <a href={file(rule.repo, rule.commit, rule.path)}>
                     {rule.release}
+                    {rule.revision != null &&
+                      `${rule.tag_suffix}.${rule.revision}`}
                   </a>
                 </td>
                 <td className={styles.note}>{rule.note}</td>

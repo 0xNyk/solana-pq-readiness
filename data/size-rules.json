@@ -84,11 +84,12 @@
       8
     ],
     "repo": "rakurai-io/rakurai-validator",
-    "release": "4.5.1",
+    "release": "4.5.2",
     "tag_suffix": "-rakurai",
-    "commit": "89cdb02193c70c342968d8f61da398d9819d8052",
+    "revision": 0,
+    "commit": "acbe5d424b337afc5dbb5fe232ee30f01a27ee40",
     "path": "core/src/transaction_priority.rs#L61",
     "counts_size": "Unknown",
-    "note": "We read only the public Agave part. Its own scheduler is not public"
+    "note": "The public Agave ranking code is unchanged from 4.5.1. Rakurai distributes its scheduler as a binary."
   }
 ]
