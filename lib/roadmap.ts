@@ -1,5 +1,5 @@
 // Checked by hand against the linked sources. Update `checked` with every change.
-export const checked = "December 24, 2026";
+export const checked = "December 26, 2026";
 
 const simd =
   "https://github.com/solana-foundation/solana-improvement-documents";
@@ -303,7 +303,7 @@ export const roles: {
   },
   {
     name: "Custody and offline signing",
-    text: "Durable nonces will be removed under SIMD-0723. Plan a move to an offline signer program, such as Programmatic Signer or Vector. Removal is expected about six months after a replacement is ready. No date is set.",
+    text: "Durable nonces will be removed under SIMD-0723. Plan a move to an offline signer program, such as Programmatic Signer or Vector. Removal is expected about six months after a replacement is ready. No date is set. The Agave implementation, pull request 17685, is open and not activated.",
     links: [
       [
         "Read the guidance",
