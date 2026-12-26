@@ -1,6 +1,6 @@
 import { pulse, retestGroups, watchSubjects } from "../../lib/pulse";
 import { reportPages } from "../../lib/sections";
-import { pageMetadata, origin } from "../../lib/site";
+import { pageMetadata, origin, source } from "../../lib/site";
 import ReportPage from "../ReportPage";
 import Timeline from "./Timeline";
 import Status from "./Status";
@@ -92,10 +92,10 @@ export default function Page() {
           <h2>Sources and feeds</h2>
           <p>
             The timeline combines the latest reviewed comparison, up to two
-            releases per validator repository and selected proposal and client
-            pull requests. Times reflect snapshot publication, release
-            publication or PR updates. A merge alone cannot confirm network
-            activation.
+            releases per validator repository, selected protocol changes and
+            SolPQ updates. SolPQ entries use the merge time of the linked PR.
+            Other entries use publication or PR update times. A merge alone
+            cannot confirm network activation.
           </p>
           <p>
             Watchlists stay in this browser. Upstream matches use direct
@@ -112,10 +112,12 @@ export default function Page() {
                     href={
                       name === "readiness"
                         ? "/sync.json"
-                        : "/infrastructure.json"
+                        : name === "project"
+                          ? source + "/blob/main/data/project-updates.json"
+                          : "/infrastructure.json"
                     }
                   >
-                    {name}
+                    {name === "project" ? "SolPQ" : name}
                   </a>
                 </dt>
                 <dd>{stamp(time)}</dd>

@@ -5,13 +5,14 @@ import validators from "../data/validator-releases.json";
 import protocol from "../data/protocol-map.json";
 import { dependencies } from "./graph";
 import { blockerHref } from "./blockerLinks";
-import { reportPath, guideLink, officialOrigin } from "./site";
+import projectUpdates from "../data/project-updates.json";
+import { source, reportPath, guideLink, officialOrigin } from "./site";
 
 export type PulseEvent = {
   id: string;
   subject: string;
   downstream: string[];
-  category: "readiness" | "validators" | "protocol";
+  category: "readiness" | "validators" | "protocol" | "project";
   at: string;
   title: string;
   detail: string;
@@ -112,6 +113,19 @@ for (const p of protocol.proposals) {
     });
   }
 }
+for (const { pr, mergedAt, title, detail, href, action } of projectUpdates) {
+  const url = source + "/pull/" + pr;
+  add(url, {
+    category: "project",
+    subject: "0xNyk/solana-pq-readiness",
+    at: mergedAt,
+    title,
+    detail,
+    href,
+    action,
+    related: { label: "PR #" + pr + " ↗", href: url },
+  });
+}
 export const pulse = {
   schemaVersion: 1,
   baseCommit: syncFeed.baseCommit,
@@ -119,6 +133,10 @@ export const pulse = {
     readiness: syncFeed.generatedAt,
     validators: validators.generated_at,
     protocol: protocol.generatedAt,
+    project: projectUpdates
+      .map((entry) => entry.mergedAt)
+      .sort()
+      .at(-1)!,
   },
   baseAt: syncFeed.baseAt,
   unchanged: unchanged.length,
