@@ -4,6 +4,9 @@ import { reportPages } from "../../lib/sections";
 import { syncFeed } from "../../lib/sync";
 import { dependencies } from "../../lib/graph";
 import Explorer from "./Explorer";
+import { registry, releaseActivity } from "../../lib/infrastructure";
+import RegistryGraph from "./Registry";
+import { Validators, Protocol } from "./Upgrades";
 import Payment from "./Payment";
 import styles from "./sync.module.css";
 
@@ -15,7 +18,14 @@ export default function Page() {
   return (
     <ReportPage path={path}>
       <div className={styles.sync}>
-        <Explorer feed={syncFeed} edges={dependencies} />
+        <RegistryGraph graph={registry} />
+        <Validators indexed={registry.nodes.map((n) => n.repo)} />
+        <Protocol />
+        <Explorer
+          releases={releaseActivity}
+          feed={syncFeed}
+          edges={dependencies}
+        />
         <Payment />
       </div>
     </ReportPage>

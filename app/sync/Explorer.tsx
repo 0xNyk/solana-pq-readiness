@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { releaseActivity } from "../../lib/infrastructure";
 import type { Edge } from "../../lib/graph";
 import type { syncFeed } from "../../lib/sync";
 import { guideLink, reportPath, source } from "../../lib/site";
@@ -17,9 +18,11 @@ const stamp = (time: string) => time.slice(0, 16).replace("T", " ");
 
 export default function Explorer({
   feed,
+  releases: publications,
   edges,
 }: {
   feed: typeof syncFeed;
+  releases: typeof releaseActivity;
   edges: Edge[];
 }) {
   const families = ranked(edges, (e) => e.family);
@@ -66,6 +69,18 @@ export default function Explorer({
           <h2>What changed</h2>
           <a href="/sync.json">Download Sync JSON ↓</a>
         </div>
+        <h3>Recent validator releases</h3>
+        {publications.slice(0, 4).map((r) => (
+          <div className={s.event} key={r.evidence}>
+            <a href={r.href}>{r.repo}</a>
+            <a href={r.evidence}>
+              {r.tag}
+              {r.prerelease ? " · Prerelease" : ""}
+            </a>
+            <small>{stamp(r.publishedAt)} UTC</small>
+          </div>
+        ))}
+        <h3>Repository updates</h3>
         <p>
           <a
             href={source + "/blob/" + feed.baseCommit + "/data/scoreboard.json"}

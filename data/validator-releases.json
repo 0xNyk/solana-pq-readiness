@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T03:05:48Z",
+  "client_registry": {
+    "url": "https://github.com/solana-foundation/solana-validator-client-ids",
+    "checked_at": "2026-12-23T04:44:58Z",
+    "mainnet_slot": 484870108,
+    "indexed_stake_pct": 99.5
+  },
+  "repositories": [
+    {
+      "repo": "Overclock-Validator/mithril",
+      "source": "https://github.com/Overclock-Validator/mithril",
+      "client_ids": [
+        {
+          "id": 15,
+          "name": "Mithril",
+          "gossip": "Mithril"
+        },
+        {
+          "id": 16,
+          "name": "MithrilHarmonic",
+          "gossip": "MithrilHarmonic"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/Overclock-Validator/mithril/releases",
+        "latest": {
+          "tag": "v0.3.0",
+          "name": "Release v0.3.0",
+          "published_at": "2026-06-19T10:41:25Z",
+          "prerelease": false,
+          "url": "https://github.com/Overclock-Validator/mithril/releases/tag/v0.3.0",
+          "notes_url": "https://github.com/Overclock-Validator/mithril/releases/tag/v0.3.0"
+        },
+        "previous": {
+          "tag": "0.2.1",
+          "name": "Release v0.2.1",
+          "published_at": "2026-05-21T06:56:20Z",
+          "prerelease": false,
+          "url": "https://github.com/Overclock-Validator/mithril/releases/tag/0.2.1",
+          "notes_url": "https://github.com/Overclock-Validator/mithril/releases/tag/0.2.1"
+        }
+      }
+    },
+    {
+      "repo": "Syndica/sig",
+      "source": "https://github.com/Syndica/sig",
+      "client_ids": [
+        {
+          "id": 7,
+          "name": "Sig",
+          "gossip": "Sig"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/Syndica/sig/releases",
+        "latest": {
+          "tag": "v0.1.0",
+          "name": "v0.1.0 - Initial Release",
+          "published_at": "2023-05-20T19:58:37Z",
+          "prerelease": false,
+          "url": "https://github.com/Syndica/sig/releases/tag/v0.1.0",
+          "notes_url": "https://github.com/Syndica/sig/releases/tag/v0.1.0"
+        }
+      }
+    },
+    {
+      "repo": "anza-xyz/agave",
+      "source": "https://github.com/anza-xyz/agave",
+      "client_ids": [
+        {
+          "id": 3,
+          "name": "Agave",
+          "gossip": "Agave"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/anza-xyz/agave/releases",
+        "latest": {
+          "tag": "v5.0.0-beta.0",
+          "name": "Release v5.0.0-beta.0",
+          "published_at": "2026-12-23T03:12:18Z",
+          "prerelease": true,
+          "url": "https://github.com/anza-xyz/agave/releases/tag/v5.0.0-beta.0",
+          "notes_url": "https://github.com/anza-xyz/agave/releases/tag/v5.0.0-beta.0"
+        },
+        "previous": {
+          "tag": "v4.5.2",
+          "name": "Release v4.5.2",
+          "published_at": "2026-12-22T06:35:41Z",
+          "prerelease": false,
+          "url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.2",
+          "notes_url": "https://github.com/anza-xyz/agave/releases/tag/v4.5.2"
+        }
+      }
+    },
+    {
+      "repo": "firedancer-io/firedancer",
+      "source": "https://github.com/firedancer-io/firedancer",
+      "client_ids": [
+        {
+          "id": 2,
+          "name": "Frankendancer",
+          "gossip": "Frankendancer"
+        },
+        {
+          "id": 5,
+          "name": "Firedancer",
+          "gossip": "Firedancer"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/firedancer-io/firedancer/releases",
+        "latest": {
+          "tag": "v26.11.5",
+          "name": "Firedancer Mainnet Release v26.11.5",
+          "published_at": "2026-12-22T19:04:21Z",
+          "prerelease": false,
+          "url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.11.5",
+          "notes_url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.11.5"
+        },
+        "previous": {
+          "tag": "v26.12.1",
+          "name": "Firedancer Testnet Release v26.12.1",
+          "published_at": "2026-12-22T19:04:03Z",
+          "prerelease": true,
+          "url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.12.1",
+          "notes_url": "https://github.com/firedancer-io/firedancer/releases/tag/v26.12.1"
+        }
+      }
+    },
+    {
+      "repo": "harmonic/salsa",
+      "source": "https://github.com/harmonic/salsa",
+      "client_ids": [
+        {
+          "id": 10,
+          "name": "HarmonicAgave",
+          "gossip": "HarmonicAgave"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/harmonic/salsa/releases",
+        "latest": {
+          "tag": "v4.5.2-harmonic",
+          "name": "Mainnet v4.5.2-harmonic",
+          "published_at": "2026-12-23T09:41:32Z",
+          "prerelease": false,
+          "url": "https://github.com/harmonic/salsa/releases/tag/v4.5.2-harmonic",
+          "notes_url": "https://github.com/harmonic/salsa/releases/tag/v4.5.2-harmonic"
+        },
+        "previous": {
+          "tag": "v4.5.1-harmonic",
+          "name": "Mainnet v4.5.1-harmonic",
+          "published_at": "2026-12-16T17:03:46Z",
+          "prerelease": false,
+          "url": "https://github.com/harmonic/salsa/releases/tag/v4.5.1-harmonic",
+          "notes_url": "https://github.com/harmonic/salsa/releases/tag/v4.5.1-harmonic"
+        }
+      }
+    },
+    {
+      "repo": "harmonic/samba",
+      "source": "https://github.com/harmonic/samba",
+      "client_ids": [
+        {
+          "id": 9,
+          "name": "HarmonicFiredancer",
+          "gossip": "HarmonicFiredancer"
+        },
+        {
+          "id": 11,
+          "name": "HarmonicFrankendancer",
+          "gossip": "HarmonicFrankendancer"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/harmonic/samba/releases",
+        "latest": {
+          "tag": "v26.11.5-harmonic",
+          "name": "Firedancer Mainnet v26.11.5-harmonic",
+          "published_at": "2026-12-23T09:34:50Z",
+          "prerelease": false,
+          "url": "https://github.com/harmonic/samba/releases/tag/v26.11.5-harmonic",
+          "notes_url": "https://github.com/harmonic/samba/releases/tag/v26.11.5-harmonic"
+        },
+        "previous": {
+          "tag": "v26.11.4-harmonic",
+          "name": "Firedancer Mainnet v26.11.4-harmonic",
+          "published_at": "2026-12-15T13:49:12Z",
+          "prerelease": false,
+          "url": "https://github.com/harmonic/samba/releases/tag/v26.11.4-harmonic",
+          "notes_url": "https://github.com/harmonic/samba/releases/tag/v26.11.4-harmonic"
+        }
+      }
+    },
+    {
+      "repo": "jito-foundation/firebam",
+      "source": "https://github.com/jito-foundation/firebam",
+      "client_ids": [
+        {
+          "id": 12,
+          "name": "FireBAM",
+          "gossip": "FireBAM"
+        },
+        {
+          "id": 14,
+          "name": "FrankenBAM",
+          "gossip": "FrankenBAM"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/jito-foundation/firebam/releases",
+        "latest": {
+          "tag": "v26.11.5",
+          "name": "Firedancer Mainnet v26.11.5",
+          "published_at": "2026-12-22T19:06:58Z",
+          "prerelease": false,
+          "url": "https://github.com/jito-foundation/firebam/releases/tag/v26.11.5",
+          "notes_url": "https://github.com/jito-foundation/firebam/releases/tag/v26.11.5"
+        },
+        "previous": {
+          "tag": "v26.12.1",
+          "name": "Firedancer Testnet v26.12.1",
+          "published_at": "2026-12-22T19:06:57Z",
+          "prerelease": true,
+          "url": "https://github.com/jito-foundation/firebam/releases/tag/v26.12.1",
+          "notes_url": "https://github.com/jito-foundation/firebam/releases/tag/v26.12.1"
+        }
+      }
+    },
+    {
+      "repo": "jito-foundation/jito-solana",
+      "source": "https://github.com/jito-foundation/jito-solana",
+      "client_ids": [
+        {
+          "id": 1,
+          "name": "Jito Labs",
+          "gossip": "JitoLabs"
+        },
+        {
+          "id": 6,
+          "name": "Agave Bam",
+          "gossip": "AgaveBam"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/jito-foundation/jito-solana/releases",
+        "latest": {
+          "tag": "v4.5.2-jito",
+          "name": "Mainnet - v4.5.2-jito",
+          "published_at": "2026-12-23T17:16:17Z",
+          "prerelease": false,
+          "url": "https://github.com/jito-foundation/jito-solana/releases/tag/v4.5.2-jito",
+          "notes_url": "https://github.com/jito-foundation/jito-solana/releases/tag/v4.5.2-jito"
+        },
+        "previous": {
+          "tag": "v4.5.1-jito",
+          "name": "Mainnet - v4.5.1-jito",
+          "published_at": "2026-12-16T18:35:16Z",
+          "prerelease": false,
+          "url": "https://github.com/jito-foundation/jito-solana/releases/tag/v4.5.1-jito",
+          "notes_url": "https://github.com/jito-foundation/jito-solana/releases/tag/v4.5.1-jito"
+        }
+      }
+    },
+    {
+      "repo": "paladin-bladesmith/paladin-solana",
+      "source": "https://github.com/paladin-bladesmith/paladin-solana",
+      "client_ids": [
+        {
+          "id": 4,
+          "name": "Agave Paladin",
+          "gossip": "AgavePaladin"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/paladin-bladesmith/paladin-solana/releases",
+        "latest": {
+          "tag": "v3.0.12-paladin",
+          "name": "Mainnet - v3.0.12-paladin",
+          "published_at": "2025-12-03T12:46:18Z",
+          "prerelease": false,
+          "url": "https://github.com/paladin-bladesmith/paladin-solana/releases/tag/v3.0.12-paladin",
+          "notes_url": "https://github.com/paladin-bladesmith/paladin-solana/releases/tag/v3.0.12-paladin"
+        },
+        "previous": {
+          "tag": "v3.0.11-paladin",
+          "name": "Mainnet - v3.0.11-paladin",
+          "published_at": "2025-11-26T20:19:40Z",
+          "prerelease": false,
+          "url": "https://github.com/paladin-bladesmith/paladin-solana/releases/tag/v3.0.11-paladin",
+          "notes_url": "https://github.com/paladin-bladesmith/paladin-solana/releases/tag/v3.0.11-paladin"
+        }
+      }
+    },
+    {
+      "repo": "rakurai-io/rakurai-validator",
+      "source": "https://github.com/rakurai-io/rakurai-validator",
+      "client_ids": [
+        {
+          "id": 8,
+          "name": "Rakurai",
+          "gossip": "Rakurai"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/rakurai-io/rakurai-validator/releases",
+        "latest": {
+          "tag": "release/v4.5.2-rakurai.0",
+          "name": "Rakurai Validator for Agave v4.5.2",
+          "published_at": "2026-12-25T18:08:09Z",
+          "prerelease": false,
+          "url": "https://github.com/rakurai-io/rakurai-validator/releases/tag/release/v4.5.2-rakurai.0",
+          "notes_url": "https://github.com/rakurai-io/rakurai-validator/releases/tag/release/v4.5.2-rakurai.0"
+        },
+        "previous": {
+          "tag": "release/v4.5.1-rakurai.0",
+          "name": "Rakurai Validator for Agave v4.5.1",
+          "published_at": "2026-12-16T23:18:25Z",
+          "prerelease": false,
+          "url": "https://github.com/rakurai-io/rakurai-validator/releases/tag/release/v4.5.1-rakurai.0",
+          "notes_url": "https://github.com/rakurai-io/rakurai-validator/releases/tag/release/v4.5.1-rakurai.0"
+        }
+      }
+    },
+    {
+      "repo": "solana-labs/solana",
+      "source": "https://github.com/solana-labs/solana",
+      "client_ids": [
+        {
+          "id": 0,
+          "name": "Solana Labs",
+          "gossip": "SolanaLabs"
+        }
+      ],
+      "release": {
+        "state": "published",
+        "releases_url": "https://github.com/solana-labs/solana/releases",
+        "latest": {
+          "tag": "v1.18.26",
+          "name": "Release v1.18.26",
+          "published_at": "2024-10-12T16:56:55Z",
+          "prerelease": false,
+          "url": "https://github.com/solana-labs/solana/releases/tag/v1.18.26",
+          "notes_url": "https://github.com/solana-labs/solana/releases/tag/v1.18.26"
+        },
+        "previous": {
+          "tag": "v1.18.25",
+          "name": "Release v1.18.25",
+          "published_at": "2024-10-04T04:09:57Z",
+          "prerelease": false,
+          "url": "https://github.com/solana-labs/solana/releases/tag/v1.18.25",
+          "notes_url": "https://github.com/solana-labs/solana/releases/tag/v1.18.25"
+        }
+      }
+    }
+  ],
+  "missing_release_sources": [
+    {
+      "id": 13,
+      "name": "Raiku",
+      "gossip": "Raiku",
+      "reason": "We found no public source."
+    }
+  ],
+  "refresh_warnings": [],
+  "limits": [
+    "A GitHub Release is publication evidence, not proof of validator deployment or cluster adoption.",
+    "Operators must review the linked release notes before an upgrade."
+  ]
+}

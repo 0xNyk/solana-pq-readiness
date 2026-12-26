@@ -234,6 +234,24 @@ An exact result requires V2 recognition, any available size check and a byte-for
 
 ### SolPQ Sync and Graph
 
+[Infrastructure](https://solpq.xyz/sync/#infrastructure) includes every indexed repository. Select a project to see both scores, inspect upstream packages or find downstream projects. The graph combines V2 test evidence with a curated package list in root Cargo and npm manifests. It records development, optional, peer and workspace scopes separately. Declarations do not establish which code a production build uses. Projects with no recorded links stay visible.
+
+[Validator upgrades](https://solpq.xyz/sync/#validator-upgrades) groups client IDs by public repository. Compare the two most recent GitHub publications by date, including prereleases and older release lines. Check the linked operator notes before any rollout. The tracker cannot tell which release a validator runs.
+
+[Protocol map](https://solpq.xyz/sync/#protocol-map) joins the SIMD directory to explicit Agave feature labels and Firedancer records with matching public keys. Each finalized mainnet observation includes its RPC slot. System accounts, absent accounts and unsupported encodings cannot establish activation. For selected proposals, client pull requests and dated Edgenet observations appear separately. A merged document can still describe a draft.
+
+[Infrastructure JSON](https://solpq.xyz/infrastructure.json) exposes nodes, declarations, reader tests, releases, gates and implementation links. Each source has its own revision or observation date. The daily rescan proposes updates for review. Run these commands from the repository root to refresh manually with Python 3.11 or newer. The GitHub API calls accept an optional `GITHUB_TOKEN` for rate limits.
+
+```sh
+python3 scripts/infra_manifests.py
+python3 scripts/validator_releases.py
+python3 scripts/infra_gates.py
+python3 scripts/protocol_map.py
+python3 -m unittest tests.test_infra
+```
+
+Manifest refresh reuses unchanged commits. If the package catalog changes, regenerate the manifest snapshot from scratch. The protocol refresher checks the PRs listed in `data/protocol-map.json`. Review new links before adding them. Run `pnpm build` to regenerate the static feeds.
+
 [Sync JSON](https://solpq.xyz/sync.json) compares the current scoreboard with a pinned snapshot. Use `baseCommit` and `generatedAt` to identify a comparison. The feed tracks new repositories, changed commits, runtime status and test evidence. A new test date alone can produce an update. Score changes are excluded. The daily rescan advances the baseline when it updates the scoreboard. For a manual refresh, run `python3 scripts/sync_baseline.py <previous-index-commit>` and review the generated file with the next snapshot.
 
 The [graph](https://solpq.xyz/sync/#dependency-graph) includes untested projects whose recorded dependency passed zero of at least four V2 fixtures. Each entry in `dependencies` names the project commit, package, tested version and evidence date. Share the filtered URL to coordinate downstream tests. Generated workflows check source regressions. Use the actual project build for runtime confirmation.
