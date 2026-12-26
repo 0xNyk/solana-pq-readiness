@@ -144,6 +144,16 @@ export function Validators({ indexed }: { indexed: string[] }) {
             )}
             <a href={releases_url}>Release history</a>
             <a href={clientHref(selected.repo)}>Permalink</a>
+            {latest && (
+              <a
+                href={
+                  "/pulse/?category=validators&q=" +
+                  encodeURIComponent(selected.repo)
+                }
+              >
+                Release timeline
+              </a>
+            )}
             {indexed.includes(selected.repo) && (
               <a href={projectHref(selected.repo)}>Trace dependencies</a>
             )}
@@ -349,6 +359,9 @@ export function Protocol() {
             {detail && (
               <>
                 <h4>Client work · {date(map.generatedAt)}</h4>
+                <a href={"/pulse/?category=protocol&q=SIMD-" + id}>
+                  Proposal timeline →
+                </a>
                 {detail.implementations.map((i) => (
                   <div key={i.client}>
                     <a

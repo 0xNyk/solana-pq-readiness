@@ -1,3 +1,4 @@
+import Summary from "./pulse/Summary";
 import PageViews from "./Analytics";
 import JsonLd from "./JsonLd";
 import { pageMetadata, origin, source, siteName } from "../lib/site";
@@ -50,6 +51,7 @@ function Intro() {
       />
       <ConstellationDataset />
       <Overview rows={rows} version={version} date={date} />
+      <Summary />
       <Metrics />
       <Findings />
     </>

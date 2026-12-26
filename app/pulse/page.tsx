@@ -1,0 +1,129 @@
+import { pulse, retestGroups } from "../../lib/pulse";
+import { reportPages } from "../../lib/sections";
+import { pageMetadata, origin } from "../../lib/site";
+import ReportPage from "../ReportPage";
+import Timeline from "./Timeline";
+import Status from "./Status";
+import s from "./pulse.module.css";
+const path = "/pulse/";
+const { title, description } = reportPages[path];
+const meta = pageMetadata(path, title, description);
+export const metadata = {
+  ...meta,
+  alternates: {
+    ...meta.alternates,
+    types: {
+      "application/atom+xml": origin + "/pulse.xml",
+      "application/json": origin + "/pulse.json",
+    },
+  },
+};
+export const viewport = { themeColor: "#09090b" };
+const stamp = (time: string) => time.slice(0, 16).replace("T", " ") + " UTC";
+export default function Page() {
+  return (
+    <ReportPage path={path}>
+      <div className={s.page}>
+        <section id="pulse-updates" className={s.grid}>
+          <Timeline events={pulse.events} />
+          <aside>
+            <Status />
+            <div className={s.digest}>
+              <h2>Readiness snapshot</h2>
+              <small>{stamp(pulse.snapshots.readiness)}</small>
+              <p>
+                <b>
+                  {
+                    pulse.events.filter((e) => e.category === "readiness")
+                      .length
+                  }
+                </b>{" "}
+                changes since {stamp(pulse.baseAt)}
+              </p>
+              <p>
+                <b>{pulse.unchanged}</b> retests with unchanged results
+              </p>
+              <a href="/sync/#sync-changes">Inspect all results →</a>
+            </div>
+            <div className={s.digest}>
+              <h2>Follow updates</h2>
+              <p>
+                Subscribe in a feed reader or use the data in your own tools.
+              </p>
+              <div className={s.actions}>
+                <a href="/pulse.xml">Atom feed ↗</a>
+                <a href="/pulse.json">JSON feed ↗</a>
+              </div>
+            </div>
+            <a className={s.jump} href="#pulse-retests">
+              Find downstream retests ↓
+            </a>
+          </aside>
+        </section>
+        <section id="pulse-retests" className={s.section}>
+          <h2>Retest queue</h2>
+          <p>
+            These projects use releases that read none of the tested V2
+            fixtures. Select an SDK to trace its dependencies and test each
+            project’s own build.
+          </p>
+          <div className={s.groups}>
+            {retestGroups.map((g) => (
+              <a key={g.family} href={g.href}>
+                <strong>{g.family}</strong>
+                <span>
+                  {g.count} {g.count === 1 ? "project" : "projects"} →
+                </span>
+                <i
+                  style={{
+                    width: (100 * g.count) / retestGroups[0].count + "%",
+                  }}
+                />
+              </a>
+            ))}
+          </div>
+          {!retestGroups.length && <p>No downstream retests pending.</p>}
+          <div className={s.actions}>
+            <a href="/developers/#runtime-tests">Run V2 fixtures →</a>
+            <a href="/developers/#top-unblockers">Top unblockers →</a>
+          </div>
+        </section>
+        <section id="pulse-sources" className={s.section}>
+          <h2>Sources and feeds</h2>
+          <p>
+            The timeline combines the latest reviewed comparison, up to two
+            releases per validator repository and selected proposal and client
+            pull requests. Times reflect snapshot publication, release
+            publication or PR updates. A merge alone cannot confirm network
+            activation.
+          </p>
+          <dl>
+            {Object.entries(pulse.snapshots).map(([name, time]) => (
+              <div key={name}>
+                <dt>
+                  <a
+                    href={
+                      name === "readiness"
+                        ? "/sync.json"
+                        : "/infrastructure.json"
+                    }
+                  >
+                    {name}
+                  </a>
+                </dt>
+                <dd>{stamp(time)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            Only the network panel checks{" "}
+            <a href="https://status.solana.com/">Solana Status</a> directly,
+            every two minutes while visible. The <a href="/pulse.xml">Atom</a>{" "}
+            and <a href="/pulse.json">JSON</a> feeds update with published
+            snapshots.
+          </p>
+        </section>
+      </div>
+    </ReportPage>
+  );
+}

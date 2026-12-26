@@ -25,6 +25,7 @@ const pages: Result[] = [
     "Trace SDK releases to downstream projects",
     "/sync/?view=3d#dependency-graph",
   ],
+  ["SolPQ Pulse", "Updates, news, network status and subscriptions", "/pulse/"],
   ["SolPQ Sync", "Infrastructure, releases and protocol gates", "/sync/"],
   [
     "Developer guide",

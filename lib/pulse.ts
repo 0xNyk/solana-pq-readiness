@@ -1,0 +1,122 @@
+import { createHash } from "node:crypto";
+import { syncFeed } from "./sync";
+import { releaseActivity } from "./infrastructure";
+import validators from "../data/validator-releases.json";
+import protocol from "../data/protocol-map.json";
+import { dependencies } from "./graph";
+import { blockerHref } from "./blockerLinks";
+import { reportPath, guideLink, officialOrigin } from "./site";
+
+export type PulseEvent = {
+  id: string;
+  category: "readiness" | "validators" | "protocol";
+  at: string;
+  title: string;
+  detail: string;
+  href: string;
+  action: string;
+  related?: { label: string; href: string };
+};
+
+const events = new Map<string, PulseEvent>();
+function add(key: string, event: Omit<PulseEvent, "id">) {
+  const id =
+    officialOrigin +
+    "/pulse/#" +
+    "update-" +
+    createHash("sha256").update(key).digest("hex").slice(0, 20);
+  events.set(id, { ...event, id });
+}
+const unchanged = syncFeed.changes.filter(
+  (c) => c.kind === "retested without change",
+);
+for (const c of syncFeed.changes) {
+  if (c.kind === "retested without change") continue;
+  const edge = dependencies.find((e) => e.repo === c.repo);
+  add([syncFeed.generatedAt, c.repo, c.kind].join("/"), {
+    category: "readiness",
+    at: syncFeed.generatedAt,
+    title: c.repo + " · " + c.kind,
+    detail:
+      c.kind === "repository added"
+        ? "First recorded runtime status · " + c.after
+        : c.before + " → " + c.after,
+    href: reportPath(c.repo),
+    action: "View report",
+    related: edge
+      ? { label: "Trace blocker", href: blockerHref(edge) }
+      : { label: "Generate CI", href: guideLink(c.repo, "ci-check") },
+  });
+}
+for (const r of releaseActivity) {
+  add(r.evidence, {
+    category: "validators",
+    at: r.publishedAt,
+    title: r.repo + " · " + r.tag,
+    detail: r.prerelease
+      ? "Prerelease published. Check the target cluster before testing."
+      : "Release published. Check the release notes for the intended cluster.",
+    href: r.href,
+    action: "Validator history",
+    related: { label: "Release notes ↗", href: r.evidence },
+  });
+}
+for (const p of protocol.proposals) {
+  const href = "/sync/?simd=" + p.id.slice(5) + "#protocol-map";
+  const pr = p.proposal;
+  add(pr.url, {
+    category: "protocol",
+    at: pr.updatedAt,
+    title: p.id + " · " + p.title,
+    detail:
+      (pr.mergedAt
+        ? "Proposal merged"
+        : pr.draft
+          ? "Draft proposal updated"
+          : "Proposal PR updated (" + pr.state + ")") +
+      ". " +
+      p.scope +
+      ".",
+    href,
+    action: "Protocol map",
+    related: { label: "Proposal PR ↗", href: pr.url },
+  });
+  for (const client of p.implementations) {
+    const evidence = client.evidence;
+    if (!evidence || !("updatedAt" in evidence) || !evidence.updatedAt)
+      continue;
+    add(p.id + "/" + evidence.url, {
+      category: "protocol",
+      at: evidence.updatedAt,
+      title: p.id + " · " + client.client + " implementation",
+      detail: p.title + " · Pull request " + client.status,
+      href,
+      action: "Check gates",
+      related: { label: "Client PR ↗", href: evidence.url },
+    });
+  }
+}
+export const pulse = {
+  schemaVersion: 1,
+  baseCommit: syncFeed.baseCommit,
+  snapshots: {
+    readiness: syncFeed.generatedAt,
+    validators: validators.generated_at,
+    protocol: protocol.generatedAt,
+  },
+  baseAt: syncFeed.baseAt,
+  unchanged: unchanged.length,
+  events: [...events.values()].sort(
+    (a, b) => Date.parse(b.at) - Date.parse(a.at),
+  ),
+};
+export const retestGroups = [...new Set(dependencies.map((e) => e.family))]
+  .map((family) => ({
+    family,
+    count: dependencies.filter((e) => e.family === family).length,
+    href:
+      "/sync/?view=3d&family=" +
+      encodeURIComponent(family) +
+      "#dependency-graph",
+  }))
+  .sort((a, b) => b.count - a.count);
