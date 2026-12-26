@@ -284,3 +284,61 @@
 .sync button {
   height: auto;
 }
+.sync .spatial {
+  background: #152e33;
+  color: var(--accent);
+  border-color: #29565b;
+  font-weight: 600;
+  display: inline-flex;
+}
+.spatial::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 1.6px solid currentColor;
+  transform: rotate(30deg);
+  box-shadow: 3px 3px #8f80e0;
+}
+.sync .spatial:hover {
+  background: #1b3f44;
+}
+.sync section > p:first-of-type {
+  line-height: 1.6;
+}
+.sync .filters label {
+  margin-bottom: 3px;
+}
+.sync select:focus-visible,
+.sync input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.sync .line > a,
+.sync .actions a,
+.sync .target a:not(:first-child) {
+  color: var(--accent);
+  text-decoration: none;
+}
+.sync .line > a:hover {
+  text-decoration: underline;
+}
+.sync .graph button[aria-pressed="true"] {
+  border-color: #397e79;
+  background: #152e33;
+  color: var(--accent);
+}
+.sync .graph button i {
+  background: var(--violet);
+}
+.sync .receipt li:before {
+  color: var(--violet);
+}
+.sync .run button {
+  background: var(--accent);
+}
+.receipt:has([data-pass="true"]) li:before {
+  content: "✓";
+  color: var(--mint);
+}
+.receipt:has([data-pass="true"]) {
+  border-color: #367768;
+}

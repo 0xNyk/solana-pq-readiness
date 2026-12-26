@@ -4238,3 +4238,139 @@ dialog li a {
     justify-content: flex-start;
   }
 }
+
+/* The same paths frame the index, reports and network graph. */
+.hero,
+.report-intro {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before,
+.report-intro::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 calc((100% - 99vw) / 2);
+  z-index: -1;
+  background: url(/filaments.svg) center/100% 100% no-repeat;
+  opacity: 0.24;
+  mask-image: linear-gradient(to right, transparent 11%, black 68%, black);
+}
+.report-intro::before {
+  opacity: 0.17;
+}
+.report-intro h1,
+.hero h1 {
+  font-weight: 620;
+  letter-spacing: -0.05em;
+}
+.report-intro p {
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.report-rail nav a {
+  color: var(--muted);
+}
+.report-rail nav a[aria-current],
+.report-rail nav a:hover {
+  color: var(--accent);
+}
+.hero .audit-date {
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  gap: 8px 16px;
+}
+.audit-date > :first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  padding: 5px 10px;
+  background: #10292e;
+  border: 1px solid #225151;
+  border-radius: 30px;
+}
+.hero strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+.hero-actions a:first-child {
+  background: var(--accent);
+  color: #08241f;
+}
+.hero-actions a {
+  border-radius: 11px;
+}
+.hero-actions a:nth-child(n + 3) {
+  border: 0;
+  padding: 0;
+  color: var(--soft);
+}
+section#kpi-strip {
+  border-color: var(--control);
+  background: linear-gradient(112deg, #132032, var(--panel) 45%);
+  border-radius: 16px;
+}
+#kpi-strip article b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 580;
+}
+#kpi-strip .kpi-links a,
+.report-actions a {
+  color: var(--accent);
+  text-decoration-color: #346563;
+}
+#kpi-strip article svg {
+  color: var(--violet);
+}
+.track-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #123134;
+  border-color: #24605c;
+}
+#rows .row:hover {
+  background: #142233;
+}
+@media (max-width: 720px) {
+  .hero::before,
+  .report-intro::before {
+    inset-inline: 0;
+    opacity: 0.13;
+  }
+  .hero-actions a {
+    font-size: 13px;
+  }
+  .hero-actions {
+    gap: 3px 13px;
+  }
+  .hero-actions a:nth-child(n + 3),
+  #methodology-btn {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .hero-actions a {
+    justify-content: center;
+    text-align: center;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .hero-actions a:nth-child(n + 3) {
+    justify-content: start;
+  }
+  .hero-actions a span {
+    display: none;
+  }
+  .hero-actions #methodology-btn {
+    justify-content: start;
+  }
+  .hero .audit-date {
+    gap: 7px;
+    font-size: 11px;
+  }
+}

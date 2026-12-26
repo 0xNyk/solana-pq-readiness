@@ -10,24 +10,26 @@ html {
 :root {
   --ui-font: var(--inter), system-ui, sans-serif;
   --mono-font: var(--jetbrains), ui-monospace, monospace;
-  --canvas: #09090b;
-  --panel: #111114;
-  --raised: #1c1c21;
-  --line: #1c1c21;
-  --control: #35353d;
-  --lattice: #52525b;
-  --ink: #fafafa;
-  --soft: #d4d4d8;
-  --muted: #a1a1aa;
+  --canvas: #090e17;
+  --panel: #101824;
+  --raised: #1a2636;
+  --line: #1a2636;
+  --control: #2d3b50;
+  --lattice: #52657d;
+  --ink: #f4f8ff;
+  --soft: #d1dce9;
+  --muted: #a0afc3;
   --link: var(--ink);
+  --accent: #61e6d2;
+  --violet: #baabff;
   /* Status only. Never use these for decoration. */
   --mint: #34d399;
   --gold: #f2cc4d;
   --orange: #f08a3c;
-  --red: #ea4c6b;
+  --red: #ff728c;
   /* PQ grades from source checks only. Green there needs a passed V2 test. */
-  --blue: #6cb6ff;
-  --indigo: #5a78e8;
+  --blue: #6abafd;
+  --indigo: #8e8afa;
   /* No data. */
   --idle: #6b6b76;
 }

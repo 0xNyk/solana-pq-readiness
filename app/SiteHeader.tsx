@@ -4,6 +4,7 @@ import { reportPages, type ReportPath } from "../lib/sections";
 import { siteName } from "../lib/site";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
+import QuickSearch from "./QuickSearch";
 import Mark from "./Mark";
 import SectionMenu from "./SectionMenu";
 import styles from "./SiteHeader.module.css";
@@ -113,6 +114,7 @@ export default function SiteHeader({
             </a>
           ))}
         </nav>
+        <QuickSearch />
         <SectionMenu>
           {!sections[page] && (
             <div className={styles.menuPages}>

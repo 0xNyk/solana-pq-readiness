@@ -1,5 +1,5 @@
 .guide {
-  max-width: 860px;
+  max-width: 1200px;
   padding-bottom: 36px;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -268,5 +268,67 @@
   .picker:has(input) label {
     display: grid;
     gap: 6px;
+  }
+}
+.guide section:not(.start) {
+  max-width: 950px;
+}
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 6%;
+}
+.launch {
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 16px;
+  padding: 8px 18px;
+  position: sticky;
+  top: calc(var(--header-height) + 72px);
+}
+.launch h3 {
+  margin: 12px 0;
+}
+.guide .launch a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-top: 1px solid var(--control);
+  text-decoration: none;
+  font-size: 15px;
+}
+.launch span {
+  margin-left: auto;
+  color: var(--muted);
+}
+.launch svg,
+.guide .launch a:hover,
+.guide .actions a,
+.steps a {
+  color: var(--accent);
+}
+.steps h3 {
+  color: var(--soft);
+  letter-spacing: -0.02em;
+}
+.guide .command {
+  background: #0b131e;
+  border-color: var(--control);
+  border-radius: 12px;
+}
+@media (max-width: 850px) {
+  .start {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .launch {
+    position: static;
+    grid-row: 1;
+  }
+  .guide .launch a {
+    min-height: 48px;
   }
 }

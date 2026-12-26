@@ -227,3 +227,86 @@
     gap: 9px;
   }
 }
+.header {
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  backdrop-filter: blur(20px);
+  border-color: var(--line);
+}
+.inner {
+  gap: 16px;
+}
+.indexes a[aria-current],
+.pages a[aria-current] {
+  color: var(--accent);
+  border-color: transparent;
+  border-bottom-color: var(--accent);
+}
+.pages a:hover,
+.indexes a:hover,
+.menu a:hover {
+  color: var(--accent);
+}
+.indexes b {
+  font-size: 12px;
+  background: var(--raised);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.menu {
+  box-shadow: 0 24px 68px #020711b0;
+  border-radius: 16px;
+}
+@media (min-width: 1131px) and (max-width: 1280px) {
+  .inner {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .pages {
+    gap: 12px;
+  }
+  .indexes {
+    padding-left: 12px;
+    gap: 10px;
+  }
+  .header .trigger {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 720px) {
+  .inner {
+    gap: 6px;
+  }
+  .indexes {
+    gap: 12px;
+  }
+  .indexes b {
+    padding: 2px 3px;
+  }
+  .header .brand {
+    min-width: 32px;
+  }
+}
+@media (max-width: 490px) {
+  .indexes a:first-child span:first-child {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+@media (max-width: 380px) {
+  .indexes {
+    gap: 8px;
+  }
+  .inner {
+    gap: 4px;
+  }
+  .indexes a {
+    gap: 3px;
+  }
+}
+@media (max-width: 355px) {
+  .indexes b {
+    display: none;
+  }
+}

@@ -1,0 +1,224 @@
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--control) 76%, transparent);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 360px);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 54px) 0 clamp(30px, 4vw, 46px);
+  border-bottom: 1px solid color-mix(in srgb, var(--control) 76%, transparent);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin-bottom: 13px;
+  color: var(--muted);
+  font: 12px/1.35 var(--mono-font);
+  letter-spacing: 0.01em;
+}
+
+.eyebrow span + span::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 12px 2px 0;
+  border-radius: 50%;
+  background: var(--accent, #5eead4);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(41px, 5.2vw, 67px);
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin: 17px 0 22px;
+  font-size: 13px;
+}
+
+.identity code {
+  color: var(--soft);
+  font: 13px var(--mono-font);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.heroActions a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid var(--control);
+  border-radius: 7px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 76%, transparent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.heroActions a:first-child {
+  border-color: color-mix(in srgb, var(--accent, #5eead4) 45%, var(--control));
+  background: color-mix(in srgb, var(--accent, #5eead4) 12%, var(--panel));
+}
+
+.heroActions a:hover {
+  border-color: var(--ink);
+  background: var(--raised);
+}
+
+.scorePanel {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--control) 80%, transparent);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--grade) 10%, transparent),
+      transparent 56%
+    ),
+    var(--panel);
+}
+
+.gauge {
+  position: relative;
+  display: grid;
+  width: 144px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--grade) var(--score),
+    color-mix(in srgb, var(--control) 70%, transparent) 0
+  );
+}
+
+.gauge::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: inherit;
+  background: #101824;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--control) 72%, transparent);
+}
+
+.gauge > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.gauge strong {
+  font: 650 43px/0.9 var(--mono-font);
+  letter-spacing: -0.1em;
+}
+
+.gauge span {
+  margin-top: 7px;
+  color: var(--muted);
+  font: 12px var(--mono-font);
+}
+
+.scoreCopy p {
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+.scoreCopy a {
+  color: var(--ink);
+  font-size: 13px;
+  text-underline-offset: 4px;
+}
+
+.status {
+  color: var(--grade, var(--soft));
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.context {
+  max-width: 78ch;
+  padding: 26px 0 10px;
+}
+
+.context h2 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.4vw, 27px);
+  letter-spacing: -0.035em;
+}
+
+.context p {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 720px) {
+  .bar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 28px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(39px, 12vw, 55px);
+  }
+
+  .scorePanel {
+    grid-template-columns: 120px minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .gauge {
+    width: 120px;
+  }
+
+  .gauge strong {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 390px) {
+  .scorePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .gauge {
+    width: 112px;
+  }
+}

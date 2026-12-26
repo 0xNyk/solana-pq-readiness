@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
+import Flow from "./Flow";
 import type { Registry } from "../../lib/infrastructure";
 import { reportPath, guideLink } from "../../lib/site";
 import s from "./sync.module.css";
+import VisibleList from "./VisibleList";
 import ui from "./infra.module.css";
 
 export const projectHref = (repo: string) =>
   "/sync/?project=" + encodeURIComponent(repo) + "#infrastructure";
 export default function RegistryGraph({ graph }: { graph: Registry }) {
   const { nodes, declarations, tests } = graph;
-  const [project, setProject] = useState("anza-xyz/agave");
+  const [project, setProject] = useState("solana-foundation/anchor");
   const [layer, setLayer] = useState("");
   const [query, setQuery] = useState("");
   const [direction, setDirection] = useState("both");
@@ -23,7 +25,9 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
   const repo = selected?.repo;
   useEffect(() => {
     const read = () => {
-      const p = new URLSearchParams(location.search).get("project");
+      const p =
+        new URLSearchParams(location.search).get("project") ??
+        "solana-foundation/anchor";
       if (p && nodes.some((n) => n.repo === p)) {
         setLayer("");
         setQuery("");
@@ -46,7 +50,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
     history.pushState(history.state, "", url);
     document.getElementById("infrastructure")?.scrollIntoView();
   }
-  const links = [
+  const connections = [
     ...tests
       .filter((t) => t.upstream)
       .map((t) => ({
@@ -71,7 +75,8 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
       url: d.evidence,
       source: "Manifest",
     })),
-  ].filter(
+  ];
+  const links = connections.filter(
     (d) =>
       (direction !== "in" && d.repo === repo) ||
       (direction !== "out" && d.upstream === repo),
@@ -83,11 +88,14 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
     <section id="infrastructure">
       <div className={s.line}>
         <h2>Infrastructure graph</h2>
-        <a href="/infrastructure.json">Infrastructure JSON ↓</a>
+        <div className={ui.shortcuts}>
+          <a href="/sync/?view=3d#dependency-graph">3D blocker graph ↗</a>
+          <a href="/infrastructure.json">Infrastructure JSON ↓</a>
+        </div>
       </div>
       <p>
-        Explore {nodes.length} projects across {layers.length} layers. Follow a
-        package to its maintainers or find the projects that declare it.
+        Explore {nodes.length} projects across {layers.length} layers. Select
+        any connected project to follow its dependencies.
       </p>
       <div className={s.filters}>
         <label>
@@ -121,9 +129,17 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
           />
         </label>
       </div>
+      {selected && (
+        <Flow
+          key={repo}
+          links={connections}
+          selected={selected}
+          choose={choose}
+        />
+      )}
       {selected ? (
         <div className={ui.grid}>
-          <div className={ui.list} key={layer + query}>
+          <VisibleList value={repo} key={layer + query}>
             {filtered.map((n) => (
               <button
                 key={n.repo}
@@ -140,7 +156,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
                 {n.repo}
               </button>
             ))}
-          </div>
+          </VisibleList>
           <div className={ui.panel}>
             <small>
               {selected.layer} · {selected.language}

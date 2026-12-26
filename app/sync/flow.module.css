@@ -1,0 +1,231 @@
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 24% 1fr;
+  align-items: center;
+  padding: 0 3% 30px;
+  margin: 15px 0 20px;
+  border: 1px solid var(--control);
+  border-radius: 18px;
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, #18284488, transparent 68%), #0b121e;
+}
+.flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#5566866b 0.8px, transparent 1px) center / 16px
+    16px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 35%,
+    #000 65%,
+    transparent
+  );
+}
+.branch {
+  --tone: var(--accent);
+  display: grid;
+  grid-template-columns: 62% 38%;
+  align-items: center;
+  min-width: 0;
+}
+.branch[data-side="right"] {
+  --tone: var(--violet);
+  grid-template-columns: 38% 62%;
+}
+.caption {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1/-1;
+  color: var(--soft);
+  font-size: 14px;
+}
+.caption b {
+  font: 500 12px var(--mono-font);
+  color: var(--tone);
+}
+.flow .caption button {
+  background: transparent;
+  border: 0;
+  margin-left: 4px;
+  padding: 0;
+  color: var(--tone);
+  font-size: 13px;
+}
+.stations {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+.flow .stations button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  height: 64px;
+  background: #111c2a;
+  border-color: #314056;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--tone);
+  transition:
+    border-color 0.16s,
+    background 0.16s;
+}
+.flow .stations button:is(:hover, :focus-visible) {
+  border-color: var(--tone);
+  background: #19283b;
+}
+.stations span {
+  min-width: 0;
+}
+.stations b,
+.flow .stations small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+.stations b {
+  font-weight: 560;
+  color: var(--ink);
+  font-size: 15px;
+}
+.wires {
+  width: 100%;
+  height: 240px;
+  color: var(--tone);
+  overflow: visible;
+}
+.branch[data-side="right"] .wires {
+  grid-area: 2/1;
+}
+.branch[data-side="right"] .caption {
+  justify-content: flex-end;
+}
+.hub {
+  margin-top: 52px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 22px 6px;
+  border-radius: 16px;
+  background:
+    linear-gradient(#142437, #101927) padding-box,
+    linear-gradient(110deg, var(--accent), var(--violet)) border-box;
+  border: 1px solid transparent;
+  text-align: center;
+  box-shadow:
+    0 0 40px #77c1ff12,
+    inset 0 0 24px #70dcff09;
+}
+.hub svg {
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+}
+.flow .hub small {
+  font: 12px var(--mono-font);
+  margin: 0;
+}
+.hub b {
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -0.03em;
+}
+.flow .hub a {
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal {
+    animation: move 1.65s ease-in-out 2 forwards;
+  }
+  @keyframes move {
+    from {
+      stroke-dashoffset: 4;
+    }
+    to {
+      stroke-dashoffset: -96;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .flow {
+    grid-template-columns: 1fr;
+    padding: 6px 14px 14px;
+    gap: 15px;
+  }
+  .flow .branch {
+    display: block;
+  }
+  .flow .caption {
+    justify-content: flex-start !important;
+    height: 40px;
+  }
+  .stations {
+    display: flex;
+    gap: 6px;
+  }
+  .flow .stations button {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 8px 4px;
+    flex: 1;
+    height: auto;
+    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stations svg {
+    width: 18px;
+    height: 18px;
+  }
+  .stations span {
+    max-width: 100%;
+  }
+  .stations b {
+    font-size: 12px;
+  }
+  .flow .stations small {
+    font-size: 11px;
+  }
+  .hub {
+    margin: 12px 0 0;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    text-align: left;
+    padding: 12px;
+    gap: 10px;
+  }
+  .hub::before,
+  .hub::after {
+    content: "↓";
+    position: absolute;
+    bottom: 100%;
+    color: var(--accent);
+    height: 28px;
+    left: 50%;
+  }
+  .hub::after {
+    top: 100%;
+    color: var(--violet);
+  }
+  .hub a {
+    max-width: 90px;
+    text-align: right;
+  }
+  .wires {
+    display: none;
+  }
+}

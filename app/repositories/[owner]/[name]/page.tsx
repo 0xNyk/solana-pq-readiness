@@ -1,5 +1,6 @@
 import SiteFooter from "../../../SiteFooter";
 import SiteHeader from "../../../SiteHeader";
+import type { CSSProperties } from "react";
 import {
   audit as snapshot,
   findReport,
@@ -24,6 +25,7 @@ import {
 } from "../../../../lib/audit";
 import { Evidence } from "../../../Evidence";
 import "../../../dashboard.css";
+import styles from "./report.module.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -58,6 +60,12 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Report(props: Props) {
   const { repo, client, path, title, description } = await report(props);
+  const maximum = repo.max_score ?? 100;
+  const percent = Math.round((repo.score / maximum) * 100);
+  const tier = tiers[tierOf(repo)];
+  const readiness = repo.no_reader
+    ? tierLabel(repo).toLowerCase()
+    : repo.grade.toLowerCase() + " readiness";
   return (
     <>
       <SiteHeader page="report" hasConstellation={!!client} />
@@ -86,7 +94,7 @@ export default async function Report(props: Props) {
             },
           }}
         />
-        <nav className="report-bar" aria-label="Repository navigation">
+        <nav className={styles.bar} aria-label="Repository navigation">
           <div className="report-breadcrumb">
             <a href="/#repositories">← All repositories</a>
             <span className="report-sep" aria-hidden="true">
@@ -118,42 +126,83 @@ export default async function Report(props: Props) {
             <a href={guideLink(repo.repo, "ci-check")}>Generate PQ workflow</a>
           </div>
         </nav>
-        <div className="meta">
-          Solana post-quantum readiness · {snapshot.audit_date}
-        </div>
-        <h1>{repo.name}</h1>
-        <p>
-          {repo.repo} · Edgenet {snapshot.edgenet_version}
-        </p>
-        <h2 style={{ color: `var(--${tiers[tierOf(repo)].color})` }}>
-          {repo.score}/{repo.max_score ?? 100} ·{" "}
-          {repo.no_reader
-            ? tierLabel(repo).toLowerCase()
-            : repo.grade.toLowerCase() + " readiness"}
-        </h2>
-        <p>
-          {repo.source_only ? (
-            <>
-              Scored on the <strong>programs &amp; tools (source-only)</strong>{" "}
-              track: five applicable static checks worth 20, 10 or 0 points each
-              (100 max). Full credit on signatures requires post-quantum
-              primitives without hardcoded 64-byte sizes, so zero-breakage
-              non-crypto repositories reach 90/100 and PQ-native repositories
-              reach 100/100. Any breakage failure caps the score at 60/100. This
-              track is left out of the transaction-handling average.
-            </>
-          ) : (
-            <>
-              Each source check contributes 10, 5 or 0 points (50 max). Full
-              credit on signatures requires post-quantum primitives without
-              hardcoded 64-byte sizes.{" "}
-              {repo.no_reader
-                ? "This transaction-lifecycle repository has no standalone raw transaction decoder to test for the remaining 50 runtime and PQ points, so it caps at 50/100 and is left out of the tested reader average."
-                : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
-            </>
-          )}{" "}
-          <a href="/#scoring">See how the 100-point score is formed</a>.
-        </p>
+        <section className={styles.hero} aria-labelledby="report-title">
+          <div className={styles.heading}>
+            <div className={styles.eyebrow}>
+              <span>Post-quantum readiness</span>
+              <span>Scanned {snapshot.audit_date}</span>
+            </div>
+            <h1 id="report-title">{repo.name}</h1>
+            <p className={styles.identity}>
+              <code>{repo.repo}</code>
+              <span aria-hidden="true">·</span>
+              <span>Edgenet {snapshot.edgenet_version}</span>
+            </p>
+            <div className={styles.heroActions}>
+              <a
+                href={`/sync/?project=${encodeURIComponent(repo.repo)}#infrastructure`}
+              >
+                Trace in Sync <span aria-hidden="true">↗</span>
+              </a>
+              <a href={guideLink(repo.repo, "ci-check")}>
+                Generate CI workflow
+              </a>
+            </div>
+          </div>
+          <div className={styles.scorePanel}>
+            <div
+              className={styles.gauge}
+              style={
+                {
+                  "--score": `${percent}%`,
+                  "--grade": `var(--${tier.color})`,
+                } as CSSProperties
+              }
+              aria-label={`${repo.score} of ${maximum} points, ${readiness}`}
+            >
+              <div>
+                <strong>{repo.score}</strong>
+                <span>of {maximum}</span>
+              </div>
+            </div>
+            <div className={styles.scoreCopy}>
+              <span className={styles.status}>{readiness}</span>
+              <p>
+                {repo.source_only
+                  ? "Source-only track"
+                  : "Transaction-handling track"}
+              </p>
+              <a href="#next-steps">See the fastest next step ↓</a>
+            </div>
+          </div>
+        </section>
+        <section className={styles.context} aria-label="How this score works">
+          <h2>What this score means</h2>
+          <p>
+            {repo.source_only ? (
+              <>
+                Scored on the{" "}
+                <strong>programs &amp; tools (source-only)</strong> track: five
+                applicable static checks worth 20, 10 or 0 points each (100
+                max). Full credit on signatures requires post-quantum primitives
+                without hardcoded 64-byte sizes, so zero-breakage non-crypto
+                repositories reach 90/100 and PQ-native repositories reach
+                100/100. Any breakage failure caps the score at 60/100. This
+                track is left out of the transaction-handling average.
+              </>
+            ) : (
+              <>
+                Each source check contributes 10, 5 or 0 points (50 max). Full
+                credit on signatures requires post-quantum primitives without
+                hardcoded 64-byte sizes.{" "}
+                {repo.no_reader
+                  ? "This transaction-lifecycle repository has no standalone raw transaction decoder to test for the remaining 50 runtime and PQ points, so it caps at 50/100 and is left out of the tested reader average."
+                  : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
+              </>
+            )}{" "}
+            <a href="/#scoring">See how the 100-point score is formed</a>.
+          </p>
+        </section>
         <div id="pq-evidence">
           <Evidence repo={repo} nextStepsId="next-steps" />
         </div>
