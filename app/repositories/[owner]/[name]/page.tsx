@@ -147,6 +147,15 @@ export default async function Report(props: Props) {
               >
                 Trace in Sync <span aria-hidden="true">↗</span>
               </a>
+              <a
+                href={
+                  "/pulse/?subject=" +
+                  encodeURIComponent(repo.repo) +
+                  "#pulse-updates"
+                }
+              >
+                Watch updates
+              </a>
               {blocker && <a href={blockerHref(blocker)}>View V2 blocker</a>}
               <a href={guideLink(repo.repo, "ci-check")}>
                 Generate CI workflow

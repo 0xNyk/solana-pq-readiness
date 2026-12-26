@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { syncFeed } from "./sync";
-import { releaseActivity } from "./infrastructure";
+import { registry, releaseActivity } from "./infrastructure";
 import validators from "../data/validator-releases.json";
 import protocol from "../data/protocol-map.json";
 import { dependencies } from "./graph";
@@ -9,6 +9,8 @@ import { reportPath, guideLink, officialOrigin } from "./site";
 
 export type PulseEvent = {
   id: string;
+  subject: string;
+  downstream: string[];
   category: "readiness" | "validators" | "protocol";
   at: string;
   title: string;
@@ -19,13 +21,23 @@ export type PulseEvent = {
 };
 
 const events = new Map<string, PulseEvent>();
-function add(key: string, event: Omit<PulseEvent, "id">) {
+function add(key: string, event: Omit<PulseEvent, "id" | "downstream">) {
   const id =
     officialOrigin +
     "/pulse/#" +
     "update-" +
     createHash("sha256").update(key).digest("hex").slice(0, 20);
-  events.set(id, { ...event, id });
+  const downstream = [
+    ...new Set(
+      registry.declarations
+        .filter(
+          (link) =>
+            link.upstream === event.subject && link.repo !== event.subject,
+        )
+        .map((link) => link.repo),
+    ),
+  ].sort();
+  events.set(id, { ...event, id, downstream });
 }
 const unchanged = syncFeed.changes.filter(
   (c) => c.kind === "retested without change",
@@ -35,6 +47,7 @@ for (const c of syncFeed.changes) {
   const edge = dependencies.find((e) => e.repo === c.repo);
   add([syncFeed.generatedAt, c.repo, c.kind].join("/"), {
     category: "readiness",
+    subject: c.repo,
     at: syncFeed.generatedAt,
     title: c.repo + " · " + c.kind,
     detail:
@@ -51,6 +64,7 @@ for (const c of syncFeed.changes) {
 for (const r of releaseActivity) {
   add(r.evidence, {
     category: "validators",
+    subject: r.repo,
     at: r.publishedAt,
     title: r.repo + " · " + r.tag,
     detail: r.prerelease
@@ -66,6 +80,7 @@ for (const p of protocol.proposals) {
   const pr = p.proposal;
   add(pr.url, {
     category: "protocol",
+    subject: p.id,
     at: pr.updatedAt,
     title: p.id + " · " + p.title,
     detail:
@@ -87,6 +102,7 @@ for (const p of protocol.proposals) {
       continue;
     add(p.id + "/" + evidence.url, {
       category: "protocol",
+      subject: p.id,
       at: evidence.updatedAt,
       title: p.id + " · " + client.client + " implementation",
       detail: p.title + " · Pull request " + client.status,
@@ -120,3 +136,10 @@ export const retestGroups = [...new Set(dependencies.map((e) => e.family))]
       "#dependency-graph",
   }))
   .sort((a, b) => b.count - a.count);
+
+export const watchSubjects = [
+  ...new Set([
+    ...registry.nodes.map((n) => n.repo),
+    ...pulse.events.map((e) => e.subject),
+  ]),
+].sort();

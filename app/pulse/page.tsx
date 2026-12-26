@@ -1,4 +1,4 @@
-import { pulse, retestGroups } from "../../lib/pulse";
+import { pulse, retestGroups, watchSubjects } from "../../lib/pulse";
 import { reportPages } from "../../lib/sections";
 import { pageMetadata, origin } from "../../lib/site";
 import ReportPage from "../ReportPage";
@@ -25,7 +25,7 @@ export default function Page() {
     <ReportPage path={path}>
       <div className={s.page}>
         <section id="pulse-updates" className={s.grid}>
-          <Timeline events={pulse.events} />
+          <Timeline events={pulse.events} subjects={watchSubjects} />
           <aside>
             <Status />
             <div className={s.digest}>
@@ -96,6 +96,13 @@ export default function Page() {
             pull requests. Times reflect snapshot publication, release
             publication or PR updates. A merge alone cannot confirm network
             activation.
+          </p>
+          <p>
+            Watchlists stay in this browser. Upstream matches use direct
+            manifest declarations. A match does not establish that the project
+            uses the published version. The{" "}
+            <a href="/pulse-history.json">archive</a> keeps observed revisions
+            and their source commits from the first Pulse snapshot onward.
           </p>
           <dl>
             {Object.entries(pulse.snapshots).map(([name, time]) => (

@@ -383,7 +383,8 @@
 .item {
   border-right: none;
 }
-.item:target {
+.item:target,
+.item[data-target="true"] {
   background: var(--panel);
   box-shadow: inset 2px 0 var(--tint);
 }
@@ -397,5 +398,100 @@
   .grid aside {
     position: sticky;
     top: calc(var(--header-height) + 82px);
+  }
+}
+.watchbar,
+.follow,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.watchbar {
+  border-top: 1px solid var(--control);
+  padding-top: 12px;
+}
+.watchbar button,
+.chips button,
+.actions button {
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.watchbar button[aria-pressed="true"],
+.chips button {
+  color: var(--accent);
+  border-color: #37716e;
+  background: #10282b;
+}
+.watchbar b,
+.unread {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--canvas);
+  font: 600 11px var(--mono-font);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.unread {
+  margin-top: 5px;
+}
+.chips button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.follow input {
+  min-width: 0;
+  flex: 1 1 190px;
+  background: var(--canvas);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  height: 44px;
+  padding: 0 12px;
+}
+.follow input::placeholder,
+.archive {
+  color: var(--muted);
+}
+.notice:not(:empty) {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.actions button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding-inline: 0;
+}
+.actions button:hover {
+  color: var(--accent);
+}
+.item .impact {
+  font-size: 13px;
+}
+.badge {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  margin: -8px 0 18px;
+}
+@media (max-width: 480px) {
+  .follow input {
+    flex-basis: 0;
+    font-size: 13px;
+    padding: 0 6px;
+  }
+  .follow button {
+    padding: 0 8px;
+  }
+  .watchbar button,
+  .chips button,
+  .actions button {
+    min-height: 44px;
   }
 }
