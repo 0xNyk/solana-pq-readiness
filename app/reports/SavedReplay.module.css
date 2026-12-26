@@ -32,13 +32,16 @@
 .filters button {
   height: auto;
   min-height: 44px;
-  background: var(--canvas);
+  background-color: var(--canvas);
   color: var(--ink);
   border: 1px solid var(--control);
   border-radius: 8px;
   padding: 8px 12px;
   font: inherit;
   cursor: pointer;
+}
+.head select {
+  padding-right: 34px;
 }
 .filters {
   display: grid;
@@ -109,6 +112,7 @@
   font-size: 13px;
 }
 .meta button,
+.links button,
 .links a {
   background: none;
   border: 0;
@@ -119,6 +123,14 @@
   font: inherit;
   color: var(--accent);
   cursor: pointer;
+}
+.links button {
+  gap: 4px;
+  font-weight: 600;
+}
+.links button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
 }
 .list {
   max-height: 335px;

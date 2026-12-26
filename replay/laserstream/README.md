@@ -29,7 +29,9 @@ npm run bench:offline -- --rows
 
 Open the Markdown report in `out/` to compare five signer scenarios. The JSON report and rows file contain the same run’s measurements. No network or Helius key is needed after installation. In offline reports, each entry in `blocks` groups selected examples from one slot. These examples cannot establish mainnet overflow rates.
 
-[Browse the saved transactions](https://solpq.xyz/transactions/#saved-replay) or [download the rows](https://solpq.xyz/replay-rows.json). The browser groups examples by modeled size for the selected signer scenario. Filter links preserve the scenario and size range.
+[Browse the saved transactions](https://solpq.xyz/transactions/#saved-replay) or [download the rows](https://solpq.xyz/replay-rows.json). The browser groups examples by modeled size for the selected signer scenario. Filter by program to see transactions with a matching account key. A match does not prove that the transaction called the program. For example, [open Squads v4 transactions over 12 KiB with the Wallets scenario](https://solpq.xyz/transactions/?scenario=wallets&program=Squads+v4&fit=over#saved-replay). The inspector preserves these filters when you copy a link or return to the list.
+
+Choose **Export view (JSON)** to save only the visible rows in their displayed order. The file includes the selected filters and a `replayUrl` that reopens the view. Each row adds `modeledBytes` and `sizeBand` for the chosen signer scenario. **Download all rows (JSON)** always returns the original dataset.
 
 Each row includes its source slot and an `inspectorUrl`. Open the link to compare the five signer scenarios in SolPQ. The Markdown report links the largest overflows to the same inspector. Saved signatures load from the published examples. Other signatures may need a node with transaction history.
 

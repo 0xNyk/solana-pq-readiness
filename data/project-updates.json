@@ -1,5 +1,13 @@
 [
   {
+    "pr": 161,
+    "mergedAt": "2026-12-26T05:09:12Z",
+    "title": "Browse saved TxV2 transactions by size",
+    "detail": "Choose a signer scenario and compare 20 saved transactions against the 8 KiB and 12 KiB limits.",
+    "href": "/transactions/#saved-replay",
+    "action": "Explore saved transactions"
+  },
+  {
     "pr": 160,
     "mergedAt": "2026-12-26T04:56:42Z",
     "title": "Compare signer scenarios in the transaction inspector",

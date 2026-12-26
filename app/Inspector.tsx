@@ -19,6 +19,12 @@ import {
   modeledSize,
   SCENARIO_LABELS,
 } from "../replay/laserstream/src/scenarios";
+import {
+  bucket,
+  savedRow,
+  replayHref,
+  type ReplayFilters,
+} from "../lib/replayLinks";
 import styles from "./Inspector.module.css";
 import TableScroll from "./TableScroll";
 
@@ -42,10 +48,11 @@ type Result = {
 async function savedExample(signature: string) {
   try {
     const response = await fetch("/replay-examples.json");
+    if (!response.ok) return undefined;
     const saved: Record<string, Fetched> = await response.json();
     return saved[signature];
   } catch {
-    return undefined; // The RPC node may still have it.
+    return undefined;
   }
 }
 
@@ -100,7 +107,11 @@ function verdict(tx: Rebuilt, bytes: number) {
   return { text: "Over 12 KiB", tone: "tag-red" };
 }
 
-function SignerScenarios({ tx, balances }: Result) {
+function SignerScenarios({
+  tx,
+  balances,
+  selected,
+}: Result & { selected?: ReplayFilters["scenario"] }) {
   const scenarios = balances ? SCENARIOS : (["payer", "all"] as const);
   return (
     <section className={styles.scenarios} aria-labelledby="signer-heading">
@@ -130,7 +141,10 @@ function SignerScenarios({ tx, balances }: Result) {
             const size = modeledSize(tx.messageBytes, count, tx.signers);
             const { text, tone } = verdict(tx, size);
             return (
-              <tr key={key}>
+              <tr
+                key={key}
+                aria-current={key === selected ? "true" : undefined}
+              >
                 <th scope="row">{SCENARIO_LABELS[key]}</th>
                 <td>
                   {count} / {tx.signers}
@@ -209,28 +223,76 @@ function Reasons({ tx, created }: { tx: Rebuilt; created: number }) {
   );
 }
 
-export default function Inspector({ sample }: { sample: string }) {
+function ShareLink({ path }: { path: string }) {
+  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (state === "manual") {
+      field.current?.focus();
+      field.current?.select();
+    }
+    if (state !== "copied") return;
+    const timer = setTimeout(() => setState("idle"), 2500);
+    return () => clearTimeout(timer);
+  }, [state]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(location.origin + path);
+      setState("copied");
+    } catch {
+      setState("manual");
+    }
+  }
+  return state === "manual" ? (
+    <div className={styles.manual}>
+      <span role="status">Copy this transaction link manually.</span>
+      <input
+        ref={field}
+        aria-label="Transaction link"
+        readOnly
+        value={location.origin + path}
+        onClick={(event) => event.currentTarget.select()}
+      />
+    </div>
+  ) : (
+    <button type="button" aria-live="polite" onClick={copy}>
+      {state === "copied" ? "Copied" : "Copy link"}
+    </button>
+  );
+}
+
+export default function Inspector({
+  sample,
+  filters,
+}: {
+  sample: string;
+  filters: ReplayFilters;
+}) {
   const [input, setInput] = useState("");
   const [rpc, setRpc] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result>();
-  const [copied, setCopied] = useState("Copy link");
   const latest = useRef(0);
 
   const inspect = useCallback(async (text: string, node: string) => {
     const run = ++latest.current;
+    const initialSearch = location.search;
     setBusy(true);
     setError("");
     setResult(undefined);
-    setCopied("Copy link");
     try {
       const { signature, raw } = readInput(text);
       let next: Result;
       if (raw) next = { tx: rebuild(raw), source: "Pasted bytes" };
       else {
-        const saved = await savedExample(signature);
+        const indexed = savedRow(signature);
+        const saved = indexed ? await savedExample(signature) : undefined;
         if (run !== latest.current) return;
+        if (!saved && indexed && !node)
+          throw new Error(
+            "Couldn’t load the saved transaction. Select Check size to retry.",
+          );
         if (!saved && node && !/^https?:\/\/\S+$/.test(node))
           throw new Error("Enter the RPC address as a full https:// URL.");
         const found = saved ?? (await fromRpc(signature, node || RPC));
@@ -250,6 +312,8 @@ export default function Inspector({ sample }: { sample: string }) {
       }
       if (run !== latest.current) return;
       setResult(next);
+      // A newer replay filter or history entry owns the query string.
+      if (location.search !== initialSearch) return;
       const url = new URL(location.href);
       // A pasted transaction may be unsent, so only signatures go in the address.
       if (next.signature) url.searchParams.set("sig", next.signature);
@@ -274,15 +338,17 @@ export default function Inspector({ sample }: { sample: string }) {
     inspect(shared, "");
   }, [inspect]);
 
-  async function copyLink() {
-    const url = `${location.origin}/transactions/?sig=${result!.signature}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied("Copied");
-    } catch {
-      setCopied("Copy the page address");
-    }
-  }
+  const row = result?.signature && savedRow(result.signature);
+  const matches =
+    row &&
+    (!filters.program ||
+      row.programs.some((name) => name === filters.program)) &&
+    (!filters.fit || bucket(row.sizes[filters.scenario]) === filters.fit);
+  const sharePath =
+    result?.signature &&
+    (matches
+      ? replayHref(filters, result.signature)
+      : "/transactions/?sig=" + result.signature + "#inspector");
 
   return (
     <section
@@ -383,11 +449,12 @@ export default function Inspector({ sample }: { sample: string }) {
               <span>{plural(result.tx.accounts, "account")}</span>
               <span>{plural(result.tx.instructions, "instruction")}</span>
               <span>{result.source}</span>
-              {result.signature && (
-                <button type="button" onClick={copyLink}>
-                  {copied}
-                </button>
+              {matches && (
+                <a className={styles.back} href={replayHref(filters)}>
+                  Back to saved replay
+                </a>
               )}
+              {sharePath && <ShareLink key={sharePath} path={sharePath} />}
             </div>
             <TableScroll>
               <table
@@ -425,7 +492,10 @@ export default function Inspector({ sample }: { sample: string }) {
                 </tbody>
               </table>
             </TableScroll>
-            <SignerScenarios {...result} />
+            <SignerScenarios
+              {...result}
+              selected={matches ? filters.scenario : undefined}
+            />
             <Reasons tx={result.tx} created={result.balances?.oneOff ?? 0} />
           </div>
         )}

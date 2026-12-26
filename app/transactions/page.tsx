@@ -1,4 +1,4 @@
-import SavedReplay from "../reports/SavedReplay";
+import ReplayTools from "../reports/SavedReplay";
 import { reportPages } from "../../lib/sections";
 import { pageMetadata } from "../../lib/site";
 import ReportPage from "../ReportPage";
@@ -9,7 +9,6 @@ import CodeMatrix from "../reports/CodeMatrix";
 import SdkTests from "../reports/SdkTests";
 import InvalidTests from "../reports/InvalidTests";
 import ProviderTests from "../reports/ProviderTests";
-import Inspector from "../Inspector";
 import Simulator from "../Simulator";
 
 const path = "/transactions/";
@@ -23,10 +22,9 @@ const failCount = snapshot.repos.filter(
 export default function Page() {
   return (
     <ReportPage path={path}>
-      <Inspector
+      <ReplayTools
         sample={study.groups["Jupiter v6"].examples.rescued.signature}
       />
-      <SavedReplay />
       <Replay />
       <SdkTests />
       <ProviderTests />
