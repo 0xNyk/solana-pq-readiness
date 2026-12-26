@@ -17,6 +17,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = ROOT
+DEFAULT_MAX_AGE_DAYS = 14
+FRESHNESS_DATASETS = (
+    ("V2 runtime results", "compat/results.json", "tested_at"),
+    ("12 KiB boundary probes", "compat/boundaries.json", "tested_at"),
+    ("Mainnet exposure", "public/mainnet-exposure.json", "programs_verified_at_utc"),
+    ("Mainnet replay blocks", "replay/blocks.json", "collected_at"),
+    ("Scoreboard snapshot", "data/scoreboard.json", "generated_at"),
+)
 sys.path.insert(0, str(ROOT))
 
 import audit  # noqa: E402
@@ -210,7 +219,114 @@ def attempt(pool, work, rows, problems, what):
             problems.append(f"{row['repo']}: {what} failed. {(detail or ['No details'])[-1][:200]}")
 
 
-def report(changed, held, followups, problems, moved, total):
+def _parse_timestamp(value):
+    """Parse an ISO-8601 timestamp string into a UTC-aware datetime, or None."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip())
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def check_freshness(base_dir=None, now=None, max_age_days=DEFAULT_MAX_AGE_DAYS):
+    """Audit dataset timestamps locally and flag entries older than max_age_days."""
+    if max_age_days < 0:
+        raise ValueError("max_age_days must be >= 0")
+    root = Path(BASE_DIR if base_dir is None else base_dir)
+    ref_now = now if now is not None else datetime.now(timezone.utc)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=timezone.utc)
+    else:
+        ref_now = ref_now.astimezone(timezone.utc)
+
+    results_list = []
+    for name, rel_path, field in FRESHNESS_DATASETS:
+        path = root / rel_path
+        if not path.exists():
+            results_list.append({
+                "name": name,
+                "path": rel_path,
+                "timestamp": None,
+                "age_days": None,
+                "stale": True,
+                "error": "file missing",
+            })
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            results_list.append({
+                "name": name,
+                "path": rel_path,
+                "timestamp": None,
+                "age_days": None,
+                "stale": True,
+                "error": f"unreadable JSON: {exc}",
+            })
+            continue
+        if not isinstance(payload, dict):
+            results_list.append({
+                "name": name,
+                "path": rel_path,
+                "timestamp": None,
+                "age_days": None,
+                "stale": True,
+                "error": "JSON root is not an object",
+            })
+            continue
+        raw_ts = payload.get(field)
+        parsed = _parse_timestamp(raw_ts)
+        if parsed is None:
+            results_list.append({
+                "name": name,
+                "path": rel_path,
+                "timestamp": raw_ts if isinstance(raw_ts, str) else None,
+                "age_days": None,
+                "stale": True,
+                "error": f"missing or invalid {field!r}",
+            })
+            continue
+        raw_age_days = (ref_now - parsed).total_seconds() / 86400.0
+        rounded_age = round(raw_age_days, 1)
+        if rounded_age == 0.0:
+            rounded_age = 0.0
+        results_list.append({
+            "name": name,
+            "path": rel_path,
+            "timestamp": raw_ts,
+            "age_days": rounded_age,
+            "stale": raw_age_days > max_age_days,
+        })
+    return results_list
+
+
+def format_freshness_text(datasets, max_age_days=DEFAULT_MAX_AGE_DAYS):
+    """Render check_freshness() output as a concise plain-text summary."""
+    stale_count = sum(1 for d in datasets if d["stale"])
+    lines = [
+        f"SolPQ Data Freshness (max_age_days={max_age_days}): "
+        f"{stale_count} of {len(datasets)} datasets stale"
+    ]
+    for item in datasets:
+        status = "STALE" if item["stale"] else "FRESH"
+        if item["age_days"] is None:
+            detail = item.get("error") or "missing timestamp"
+            if item["timestamp"]:
+                detail = f"{detail} ({item['timestamp']})"
+            lines.append(f"- [{status}] {item['name']} ({item['path']}): {detail}")
+        else:
+            lines.append(
+                f"- [{status}] {item['name']} ({item['path']}): "
+                f"{item['timestamp']} ({item['age_days']:.1f}d old)"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def report(changed, held, followups, problems, moved, total, freshness=None, max_age_days=DEFAULT_MAX_AGE_DAYS):
     lines = [f"{moved} of {total} repositories have commits newer than their row.", ""]
     if changed:
         lines += ["### Changed results", ""]
@@ -229,19 +345,67 @@ def report(changed, held, followups, problems, moved, total):
         lines += ["### Needs a person", "", *[f"- {f['repo']}: {f['reason']}" for f in followups], ""]
     if problems:
         lines += ["### Not checked", "", *[f"- {p}" for p in sorted(problems)], ""]
+    stale_datasets = [d for d in (freshness or []) if d.get("stale")]
+    if stale_datasets:
+        lines += ["### Data freshness", ""]
+        for item in stale_datasets:
+            if item["age_days"] is None:
+                detail = item.get("error") or "missing or invalid timestamp"
+                lines.append(f"- {item['name']} (`{item['path']}`): {detail}.")
+            else:
+                lines.append(
+                    f"- {item['name']} (`{item['path']}`): last updated `{item['timestamp']}` "
+                    f"({item['age_days']:.1f} days old; threshold {max_age_days} days)."
+                )
+        lines.append("")
     lines.append("Check each change against the source before merging.")
     if run := os.environ.get("GITHUB_RUN_ID"):
         lines += ["", f"The repository checks do not run on this pull request. The scan ran the scanner checks [here](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}). The site checks run after the merge."]
     return "\n".join(lines) + "\n"
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, required=True, help="Write the summary as Markdown")
+    parser.add_argument("--report", type=Path, help="Write the summary as Markdown")
     parser.add_argument("--repo", action="append", help="Limit to these indexed repositories")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--check-freshness",
+        action="store_true",
+        help="Audit dataset freshness locally without calling GitHub API",
+    )
+    parser.add_argument(
+        "--max-age-days",
+        type=int,
+        default=DEFAULT_MAX_AGE_DAYS,
+        help=f"Maximum dataset age in days before flagging as stale (default: {DEFAULT_MAX_AGE_DAYS})",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit JSON output (used with --check-freshness)",
+    )
+    args = parser.parse_args(argv)
+
+    if args.max_age_days < 0:
+        parser.error("--max-age-days must be >= 0")
 
     now = datetime.now(timezone.utc)
+    if args.check_freshness:
+        datasets = check_freshness(base_dir=BASE_DIR, now=now, max_age_days=args.max_age_days)
+        if args.json:
+            payload = {
+                "checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "max_age_days": args.max_age_days,
+                "stale_count": sum(1 for d in datasets if d["stale"]),
+                "datasets": datasets,
+            }
+            sys.stdout.write(json.dumps(payload, indent=2) + "\n")
+        else:
+            sys.stdout.write(format_freshness_text(datasets, max_age_days=args.max_age_days))
+        return 0
+
+    if args.report is None:
+        parser.error("the following arguments are required: --report")
     pq = json.loads((audit.DATA_DIR / "scoreboard.json").read_text())["repos"]
     con = json.loads((audit.DATA_DIR / "constellation.json").read_text())["repos"]
     items = {item[1].lower(): item for item in audit.REPOS}
@@ -311,7 +475,20 @@ def main():
         followups += [f for f in json.loads(FOLLOWUPS.read_text()) if f["repo"] in failed and (f["repo"], f["reason"]) not in seen]
     followups.sort(key=lambda f: (f["repo"].lower(), f["reason"]))
     problems.sort()
-    args.report.write_text(report(changed, held, followups, problems, len(moved), len(selected)), encoding="utf-8")
+    freshness = check_freshness(base_dir=BASE_DIR, now=now, max_age_days=args.max_age_days)
+    args.report.write_text(
+        report(
+            changed,
+            held,
+            followups,
+            problems,
+            len(moved),
+            len(selected),
+            freshness=freshness,
+            max_age_days=args.max_age_days,
+        ),
+        encoding="utf-8",
+    )
     print(args.report.read_text())
     if len(problems) > max(5, len(selected) // 10):
         raise SystemExit(f"{len(problems)} lookups or scans failed. Nothing was saved.")

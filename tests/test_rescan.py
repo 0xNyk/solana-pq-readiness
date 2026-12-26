@@ -1,7 +1,10 @@
+import io
 import json
 import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -220,6 +223,159 @@ class RescanTest(unittest.TestCase):
         saved, error, followups = self.run_main(offline, None)
         self.assertIn("Nothing was saved", str(error))
         self.assertEqual((saved, followups), ([], None))
+
+    def _write_freshness_fixture(self, root: Path, timestamps: dict[str, object]) -> None:
+        for _name, rel_path, field in rescan.FRESHNESS_DATASETS:
+            if rel_path not in timestamps:
+                continue
+            target = root / rel_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            val = timestamps[rel_path]
+            if isinstance(val, str) and val.startswith("RAW:"):
+                target.write_text(val[4:], encoding="utf-8")
+            elif val is None:
+                target.write_text(json.dumps({}), encoding="utf-8")
+            else:
+                target.write_text(json.dumps({field: val}), encoding="utf-8")
+
+    def test_check_freshness_fresh_and_stale_datasets(self):
+        now = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._write_freshness_fixture(
+                base,
+                {
+                    "compat/results.json": "2026-12-25T12:00+00:00",
+                    "compat/boundaries.json": "2026-12-12T12:00+00:00",  # exactly 14.0 days -> fresh
+                    "public/mainnet-exposure.json": "2026-12-12T11:59:00Z",  # > 14 days -> stale
+                    "replay/blocks.json": "2026-11-30T12:00:00+00:00",  # 26.0 days -> stale
+                    "data/scoreboard.json": "2026-12-26T00:00:00Z",  # 0.5 days -> fresh
+                },
+            )
+            datasets = rescan.check_freshness(base_dir=base, now=now, max_age_days=14)
+            by_path = {d["path"]: d for d in datasets}
+            self.assertEqual(len(datasets), 5)
+            self.assertFalse(by_path["compat/results.json"]["stale"])
+            self.assertEqual(by_path["compat/results.json"]["age_days"], 1.0)
+            self.assertFalse(by_path["compat/boundaries.json"]["stale"])
+            self.assertEqual(by_path["compat/boundaries.json"]["age_days"], 14.0)
+            self.assertTrue(by_path["public/mainnet-exposure.json"]["stale"])
+            self.assertTrue(by_path["replay/blocks.json"]["stale"])
+            self.assertEqual(by_path["replay/blocks.json"]["age_days"], 26.0)
+            self.assertFalse(by_path["data/scoreboard.json"]["stale"])
+            self.assertEqual(by_path["data/scoreboard.json"]["age_days"], 0.5)
+
+            md = rescan.report([], [], [], [], 0, 10, freshness=datasets, max_age_days=14)
+            self.assertIn("### Data freshness", md)
+            self.assertIn("public/mainnet-exposure.json", md)
+            self.assertIn("replay/blocks.json", md)
+            self.assertNotIn("compat/results.json", md)
+
+            fresh_md = rescan.report(
+                [], [], [], [], 0, 10, freshness=rescan.check_freshness(base_dir=base, now=now, max_age_days=30), max_age_days=30
+            )
+            self.assertNotIn("### Data freshness", fresh_md)
+
+    def test_check_freshness_handles_missing_and_malformed_timestamps(self):
+        now = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self._write_freshness_fixture(
+                base,
+                {
+                    # compat/results.json omitted -> missing file
+                    "compat/boundaries.json": "RAW:{not-json",
+                    "public/mainnet-exposure.json": None,  # missing field
+                    "replay/blocks.json": "not-a-timestamp",  # malformed
+                    "data/scoreboard.json": "2026-12-26T12:00:00Z",  # fresh
+                },
+            )
+            datasets = rescan.check_freshness(base_dir=base, now=now, max_age_days=14)
+            by_path = {d["path"]: d for d in datasets}
+            self.assertTrue(by_path["compat/results.json"]["stale"])
+            self.assertIsNone(by_path["compat/results.json"]["age_days"])
+            self.assertIn("missing", by_path["compat/results.json"]["error"])
+
+            self.assertTrue(by_path["compat/boundaries.json"]["stale"])
+            self.assertIsNone(by_path["compat/boundaries.json"]["age_days"])
+            self.assertIn("unreadable JSON", by_path["compat/boundaries.json"]["error"])
+
+            self.assertTrue(by_path["public/mainnet-exposure.json"]["stale"])
+            self.assertIsNone(by_path["public/mainnet-exposure.json"]["age_days"])
+            self.assertIn("programs_verified_at_utc", by_path["public/mainnet-exposure.json"]["error"])
+
+            self.assertTrue(by_path["replay/blocks.json"]["stale"])
+            self.assertIsNone(by_path["replay/blocks.json"]["age_days"])
+            self.assertEqual(by_path["replay/blocks.json"]["timestamp"], "not-a-timestamp")
+
+            self.assertFalse(by_path["data/scoreboard.json"]["stale"])
+            self.assertEqual(by_path["data/scoreboard.json"]["age_days"], 0.0)
+
+            md = rescan.report([], [], [], [], 0, 10, freshness=datasets, max_age_days=14)
+            self.assertIn("### Data freshness", md)
+            self.assertIn("file missing", md)
+
+            with self.assertRaises(ValueError):
+                rescan.check_freshness(base_dir=base, now=now, max_age_days=-1)
+
+    def test_cli_check_freshness_json_runs_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            now = datetime.now(timezone.utc)
+            fresh_1d = (now - timedelta(days=1)).isoformat()
+            fresh_2d = (now - timedelta(days=2)).isoformat()
+            stale_25d = (now - timedelta(days=25)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            self._write_freshness_fixture(
+                base,
+                {
+                    "compat/results.json": fresh_1d,
+                    "compat/boundaries.json": fresh_2d,
+                    "public/mainnet-exposure.json": stale_25d,
+                    "replay/blocks.json": fresh_2d,
+                    "data/scoreboard.json": fresh_1d,
+                },
+            )
+            buf = io.StringIO()
+            with (
+                mock.patch.object(rescan, "BASE_DIR", base),
+                mock.patch.object(rescan, "head", side_effect=AssertionError("network must not be called")),
+                mock.patch.object(rescan, "extractor", side_effect=AssertionError("extractor must not be called")),
+                redirect_stdout(buf),
+            ):
+                rc = rescan.main(["--check-freshness", "--max-age-days", "14", "--json"])
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload["max_age_days"], 14)
+            self.assertEqual(len(payload["datasets"]), 5)
+            self.assertEqual(payload["stale_count"], 1)
+            by_path = {d["path"]: d for d in payload["datasets"]}
+            self.assertTrue(by_path["public/mainnet-exposure.json"]["stale"])
+            for rel in (
+                "compat/results.json",
+                "compat/boundaries.json",
+                "replay/blocks.json",
+                "data/scoreboard.json",
+            ):
+                self.assertFalse(by_path[rel]["stale"])
+            for field in ("name", "path", "timestamp", "age_days", "stale"):
+                self.assertIn(field, by_path["compat/results.json"])
+
+            # Non-UTF-8 corrupt JSON is caught cleanly as stale rather than raising UnicodeDecodeError.
+            (base / "compat/results.json").write_bytes(b"\xff\xfe\x00invalid")
+            corrupt = {d["path"]: d for d in rescan.check_freshness(base_dir=base, now=now)}
+            self.assertTrue(corrupt["compat/results.json"]["stale"])
+            self.assertIn("unreadable JSON", corrupt["compat/results.json"]["error"])
+
+            txt_buf = io.StringIO()
+            with mock.patch.object(rescan, "BASE_DIR", base), redirect_stdout(txt_buf):
+                rc_txt = rescan.main(["--check-freshness", "--max-age-days", "14"])
+            self.assertEqual(rc_txt, 0)
+            self.assertIn("SolPQ Data Freshness", txt_buf.getvalue())
+            self.assertIn("public/mainnet-exposure.json", txt_buf.getvalue())
+
+            with self.assertRaises(SystemExit) as ctx:
+                rescan.main(["--check-freshness", "--max-age-days", "-1"])
+            self.assertEqual(ctx.exception.code, 2)
 
 
 if __name__ == "__main__":

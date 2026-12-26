@@ -28,6 +28,7 @@ CHECK_KEYS = (
     "crypto_assumptions",
     "sdk_readiness",
 )
+TRACK_CHOICES = ("all", "runtime", "source")
 MAX_SOURCE_POINTS = 50
 MAX_SOURCE_ONLY_POINTS = 100
 CAP_SCORE = 30
@@ -227,6 +228,7 @@ def analyze_repo(
         "source_points": source_points,
         "max_source_points": max_source_points,
         "source_only": source_only,
+        "track": "source" if source_only else "runtime",
         "runtime_status": repo.get("runtime_status", "UNTESTED"),
         "potential_source_gain": potential_source_gain,
         "pq_gated_gain": pq_gated_gain,
@@ -253,6 +255,7 @@ def select_easy_wins(
     min_gain: int = 10,
     check: str | None = None,
     category: str | None = None,
+    track: str = "all",
     unblocked_only: bool = False,
     include_open_prs: bool = False,
     include_pq_crypto: bool = False,
@@ -262,6 +265,8 @@ def select_easy_wins(
     """Filter, rank, and slice easy-win candidates from a scoreboard snapshot."""
     if check is not None and check not in CHECK_KEYS:
         raise ValueError(f"Unknown check {check!r}; expected one of {', '.join(CHECK_KEYS)}")
+    if track not in TRACK_CHOICES:
+        raise ValueError(f"Unknown track {track!r}; expected one of {', '.join(TRACK_CHOICES)}")
     if sort_by not in ("gain", "stars"):
         raise ValueError(f"Unknown sort {sort_by!r}; expected 'gain' or 'stars'")
     if min_gain < 0:
@@ -283,6 +288,10 @@ def select_easy_wins(
 
     for item in analyzed:
         if item["potential_source_gain"] <= 0:
+            continue
+        if track == "runtime" and item["source_only"]:
+            continue
+        if track == "source" and not item["source_only"]:
             continue
         if check is not None and check not in item["check_gains"]:
             continue
@@ -330,6 +339,7 @@ def select_easy_wins(
             "min_gain": min_gain,
             "check": check,
             "category": category,
+            "track": track,
             "unblocked_only": unblocked_only,
             "include_open_prs": include_open_prs,
             "include_pq_crypto": include_pq_crypto,
@@ -387,7 +397,10 @@ def _sanitize_md_url(url: str) -> str:
 def render_markdown(report: dict[str, Any]) -> str:
     """Format easy-win results as a copy-pasteable GitHub Markdown table."""
     f = report["filters"]
+    track = f.get("track", "all")
+    show_track_col = track == "all"
     bits = [
+        f"track: {track}",
         f"min gain >= +{f['min_gain']}",
         f"sort: {f['sort']}",
     ]
@@ -411,20 +424,29 @@ def render_markdown(report: dict[str, Any]) -> str:
     if not report["items"]:
         return header + "\n\nNo repositories matched the selected filters.\n"
 
-    lines = [
-        header,
-        "",
-        "| # | Repository | Stars | Score | Immediate | Potential | Checks to fix | Visibility |",
-        "| --- | --- | ---: | ---: | ---: | ---: | --- | --- |",
-    ]
+    if show_track_col:
+        lines = [
+            header,
+            "",
+            "| # | Repository | Track | Stars | Score | Immediate | Potential | Checks to fix | Visibility |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |",
+        ]
+    else:
+        lines = [
+            header,
+            "",
+            "| # | Repository | Stars | Score | Immediate | Potential | Checks to fix | Visibility |",
+            "| --- | --- | ---: | ---: | ---: | ---: | --- | --- |",
+        ]
     for idx, item in enumerate(report["items"], start=1):
         repo_link = f"[{_escape_md(item['repo'])}]({_sanitize_md_url(item['url'])})"
         if item["has_open_pr"]:
             repo_link += " *(open PR)*"
         checks_str = _escape_md(_format_checks(item, markdown=True))
         vis_str = _escape_md(_format_visibility(item))
+        track_cell = f" {item['track']} |" if show_track_col else ""
         lines.append(
-            f"| {idx} | {repo_link} | {item['stars']:,} | {item['score']} "
+            f"| {idx} | {repo_link} |{track_cell} {item['stars']:,} | {item['score']} "
             f"| +{item['immediately_visible_gain']} | +{item['potential_source_gain']} "
             f"| {checks_str} | {vis_str} |"
         )
@@ -434,7 +456,10 @@ def render_markdown(report: dict[str, Any]) -> str:
 def render_text(report: dict[str, Any]) -> str:
     """Format easy-win results as an aligned plain-text terminal table."""
     f = report["filters"]
-    scope = f"check={f['check']} " if f["check"] else ""
+    track = f.get("track", "all")
+    show_track_col = track == "all"
+    scope = f"track={track} "
+    scope += f"check={f['check']} " if f["check"] else ""
     scope += f"category={f['category']!r} " if f["category"] else ""
     scope += "unblocked-only " if f["unblocked_only"] else ""
     scope += "include-pq-crypto " if f.get("include_pq_crypto") else ""
@@ -453,11 +478,12 @@ def render_text(report: dict[str, Any]) -> str:
         return "\n".join(lines) + "\n"
 
     repo_w = max(len("Repository"), *(len(i["repo"]) for i in report["items"]))
+    track_hdr = f"  {'Track':<7}" if show_track_col else ""
     lines.append(
-        f"{'#':>3}  {'Repository':<{repo_w}}  {'Stars':>6}  {'Score':>5}  "
+        f"{'#':>3}  {'Repository':<{repo_w}}{track_hdr}  {'Stars':>6}  {'Score':>5}  "
         f"{'Imm':>4}  {'Pot':>4}  {'Visibility':<14}  Checks to fix"
     )
-    lines.append("-" * (repo_w + 70))
+    lines.append("-" * (repo_w + (79 if show_track_col else 70)))
     for idx, item in enumerate(report["items"], start=1):
         vis_tag = {
             "immediate": f"ok ({item['score']}->{item['projected_score']})",
@@ -467,8 +493,9 @@ def render_text(report: dict[str, Any]) -> str:
         pr_suffix = " [open PR]" if item["has_open_pr"] else ""
         checks_str = _format_checks(item, markdown=False)
         blocker_suffix = f"  [{item['blocker']}]" if item["blocker"] else ""
+        track_col = f"  {item['track']:<7}" if show_track_col else ""
         lines.append(
-            f"{idx:>3}  {item['repo']:<{repo_w}}  {item['stars']:>6}  {item['score']:>5}  "
+            f"{idx:>3}  {item['repo']:<{repo_w}}{track_col}  {item['stars']:>6}  {item['score']:>5}  "
             f"{'+' + str(item['immediately_visible_gain']):>4}  "
             f"{'+' + str(item['potential_source_gain']):>4}  "
             f"{vis_tag:<14}  {checks_str}{pr_suffix}{blocker_suffix}"
@@ -517,6 +544,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--category",
         default=None,
         help="Filter by category (case-insensitive substring match)",
+    )
+    parser.add_argument(
+        "--track",
+        choices=TRACK_CHOICES,
+        default="all",
+        help=(
+            "Filter by scoring track: runtime (Track 1 transaction-handling), "
+            "source (Track 2 source-only), or all (default: all)"
+        ),
     )
     parser.add_argument(
         "--unblocked-only",
@@ -587,6 +623,7 @@ def main(argv: list[str] | None = None) -> int:
         min_gain=args.min_gain,
         check=args.check,
         category=args.category,
+        track=args.track,
         unblocked_only=args.unblocked_only,
         include_open_prs=args.include_open_prs,
         include_pq_crypto=args.include_pq_crypto,

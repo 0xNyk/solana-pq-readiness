@@ -106,7 +106,7 @@ const preview = (name: string) =>
     ? ` The preview ${previews[name]} reads all of them, but only a stable release counts.`
     : "";
 
-/** These functions decode but cannot write the bytes back, so no result can earn the V2 points. */
+/** These tested harness entrypoints only decode (cannot write bytes back), so no result can earn the V2 points yet. */
 export const readOnly = [
   "@solana/pay",
   "@helium/spl-utils",
@@ -115,6 +115,25 @@ export const readOnly = [
   "solana_parser",
   "gem_solana",
 ];
+
+/** Pure read-only transaction parsers/explorers (not wallets or transaction-building SDKs). */
+export const readOnlyParsers = [
+  "solana_parser",
+  "Solana Explorer parsers",
+] as const;
+
+const readOnlyParserRepos = new Set([
+  "solana-foundation/explorer",
+  "tkhq/solana-parser",
+  "debridge-finance/solana-tx-parser-public",
+]);
+
+export function isReadOnlyParser(repo: Repository): boolean {
+  const pkg = repo.runtime_evidence?.package;
+  if (pkg && (readOnlyParsers as readonly string[]).includes(pkg)) return true;
+  if (readOnlyParserRepos.has(repo.repo.toLowerCase())) return true;
+  return repo.tx_lifecycle?.role === "indexer";
+}
 
 function v2Steps(repo: Repository): Step[] {
   const source = repo.source_points ?? 0;
@@ -135,6 +154,7 @@ function v2Steps(repo: Repository): Step[] {
           detail: read,
         },
       ];
+    const parserOnly = isReadOnlyParser(repo);
     return [
       {
         key: "v2-read",
@@ -144,9 +164,12 @@ function v2Steps(repo: Repository): Step[] {
       },
       {
         ...pass,
-        title: "Pass the full V2 test",
-        detail:
-          "The function we tested only reads. A pass needs a public function that also writes the same bytes back.",
+        title: parserOnly
+          ? "Pass the full V2 round-trip test"
+          : "Pass the full V2 read/write round-trip test",
+        detail: parserOnly
+          ? `${test.package} is a read-only transaction parser. Decoding V2 lifts the 30-point cap; earning the full 20 V2 points requires a public serialize function that writes the exact same bytes back.`
+          : `The function we tested in ${test.package} only reads. As a wallet or write-capable SDK, passing the full V2 test requires a public function that writes the exact same bytes back byte-for-byte.`,
       },
     ];
   }
@@ -206,13 +229,22 @@ function kib12Step(repo: Repository): Step {
   };
 }
 
-function pqRuntimeStep(): Step {
+function pqRuntimeStep(repo: Repository): Step {
+  if (isReadOnlyParser(repo)) {
+    return {
+      key: "pq-runtime",
+      gain: 20,
+      title: "Pass verified post-quantum signature verification tests",
+      detail:
+        "As a read-only parser, explorer, or indexer, the final 20 points to reach 100/100 require verifying ML-DSA-44 signatures against compat/pq-vectors.json in a stable release (no wallet signing required).",
+    };
+  }
   return {
     key: "pq-runtime",
     gain: 20,
     title: "Pass verified post-quantum signing and verification tests",
     detail:
-      "The final 20 points to reach 100/100 full quantum readiness require verified end-to-end ML-DSA-44 signing and verification runtime tests in a stable release.",
+      "The final 20 points to reach 100/100 full quantum readiness require verified end-to-end ML-DSA-44 signing and verification runtime tests with byte-for-byte transaction round-trip in a stable release.",
   };
 }
 
@@ -288,12 +320,12 @@ export function pathToMax(repo: Repository) {
         "No shipped transaction reader was found in this repository. Earning the 20 V2 runtime points requires decoding or executing real Edgenet V2 fixtures in a stable release.",
     });
     steps.push(kib12Step(repo));
-    steps.push(pqRuntimeStep());
+    steps.push(pqRuntimeStep(repo));
   } else {
     if (repo.runtime_status !== "PASSED") steps.push(...v2Steps(repo));
     steps.push(...open);
     if ((repo.kib12_points ?? 0) < 10) steps.push(kib12Step(repo));
-    if ((repo.pq_runtime_points ?? 0) < 20) steps.push(pqRuntimeStep());
+    if ((repo.pq_runtime_points ?? 0) < 20) steps.push(pqRuntimeStep(repo));
   }
   return {
     max,
