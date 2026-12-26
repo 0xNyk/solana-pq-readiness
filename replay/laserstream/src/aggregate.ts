@@ -1,4 +1,10 @@
-import { CAP_12K, CAP_8K, SCENARIOS, type Scenario, type TxRow } from "./model.ts";
+import {
+  CAP_12K,
+  CAP_8K,
+  SCENARIOS,
+  type Scenario,
+  type TxRow,
+} from "./model.ts";
 
 export interface BlockInput {
   slot: number;
@@ -45,53 +51,120 @@ function pct(a: number, b: number): number {
   return b === 0 ? 0 : Math.round((10000 * a) / b) / 100;
 }
 
-function median(xs: number[]): number {
-  if (!xs.length) return 0;
-  const s = [...xs].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+/** Exact scenario totals without retaining one entry per transaction. */
+export class ScenarioAccumulator {
+  private readonly sizes = new Map<number, number>();
+  private count = 0;
+  private over8 = 0;
+  private over12 = 0;
+  private bytes = 0;
+  private original = 0;
+  private max = 0;
+
+  add(size: number | null, originalBytes: number) {
+    if (size === null) return;
+    this.count++;
+    this.bytes += size;
+    this.original += originalBytes;
+    this.max = Math.max(this.max, size);
+    this.sizes.set(size, (this.sizes.get(size) ?? 0) + 1);
+
+    if (size > CAP_8K) this.over8++;
+    if (size > CAP_12K) this.over12++;
+  }
+
+  stats(): ScenarioStats {
+    const sizes = [...this.sizes].sort(([a], [b]) => a - b);
+    const middle = Math.floor(this.count / 2);
+    let seen = 0,
+      lower = 0,
+      medianBytes = 0;
+    for (const [size, frequency] of sizes) {
+      seen += frequency;
+      if (seen > middle) {
+        medianBytes =
+          this.count % 2 === 0 && seen - frequency === middle
+            ? (lower + size) / 2
+            : size;
+        break;
+      }
+      lower = size;
+    }
+    return {
+      measured: this.count,
+      over8192: this.over8,
+      over12288: this.over12,
+      pctOver8192: pct(this.over8, this.count),
+      pctOver12288: pct(this.over12, this.count),
+      rescuedBy12k: this.over8 - this.over12,
+      pctRescuedBy12k: pct(this.over8 - this.over12, this.over8),
+      modeledBytes: this.bytes,
+      maxBytes: this.max,
+      medianBytes,
+    };
+  }
+
+  originalWireBytes() {
+    return this.original;
+  }
 }
 
 export function scenarioStats(rows: TxRow[], s: Scenario): ScenarioStats {
-  const sizes = rows.map((r) => r.sizes[s]).filter((x): x is number => x !== null);
-  const o8 = sizes.filter((x) => x > CAP_8K).length;
-  const o12 = sizes.filter((x) => x > CAP_12K).length;
-  return {
-    measured: sizes.length,
-    over8192: o8,
-    over12288: o12,
-    pctOver8192: pct(o8, sizes.length),
-    pctOver12288: pct(o12, sizes.length),
-    rescuedBy12k: o8 - o12,
-    pctRescuedBy12k: pct(o8 - o12, o8),
-    modeledBytes: sizes.reduce((a, b) => a + b, 0),
-    maxBytes: sizes.reduce((max, size) => Math.max(max, size), 0),
-    medianBytes: median(sizes),
-  };
+  const out = new ScenarioAccumulator();
+  for (const row of rows) out.add(row.sizes[s], row.originalBytes);
+  return out.stats();
 }
 
 export interface ProgramStats {
   transactions: number;
-  scenarios: Record<"payer" | "wallets" | "all", { over8192: number; over12288: number }>;
+  scenarios: Record<
+    "payer" | "wallets" | "all",
+    { over8192: number; over12288: number }
+  >;
+}
+
+export class ProgramAccumulator {
+  private readonly programs = new Map<string, ProgramStats>();
+
+  add(row: TxRow) {
+    for (const program of row.programs) {
+      const entry = this.programs.get(program) ?? {
+        transactions: 0,
+        scenarios: {
+          payer: { over8192: 0, over12288: 0 },
+          wallets: { over8192: 0, over12288: 0 },
+          all: { over8192: 0, over12288: 0 },
+        },
+      };
+      entry.transactions++;
+      for (const scenario of ["payer", "wallets", "all"] as const) {
+        const size = row.sizes[scenario];
+        if (size !== null && size > CAP_8K)
+          entry.scenarios[scenario].over8192++;
+        if (size !== null && size > CAP_12K)
+          entry.scenarios[scenario].over12288++;
+      }
+      this.programs.set(program, entry);
+    }
+  }
+
+  stats(): Record<string, ProgramStats> {
+    return Object.fromEntries(
+      [...this.programs].sort(
+        ([, a], [, b]) => b.transactions - a.transactions,
+      ),
+    );
+  }
 }
 
 export function programStats(rows: TxRow[]): Record<string, ProgramStats> {
-  const out: Record<string, ProgramStats> = {};
-  for (const r of rows) {
-    for (const p of r.programs) {
-      const e = (out[p] ??= { transactions: 0, scenarios: { payer: { over8192: 0, over12288: 0 }, wallets: { over8192: 0, over12288: 0 }, all: { over8192: 0, over12288: 0 } } });
-      e.transactions++;
-      for (const s of ["payer", "wallets", "all"] as const) {
-        const v = r.sizes[s];
-        if (v === null) continue;
-        if (v > CAP_8K) e.scenarios[s].over8192++;
-        if (v > CAP_12K) e.scenarios[s].over12288++;
-      }
-    }
-  }
-  return Object.fromEntries(Object.entries(out).sort((a, b) => b[1].transactions - a[1].transactions));
+  const out = new ProgramAccumulator();
+  for (const row of rows) out.add(row);
+  return out.stats();
 }
 
 export function summarizeRows(rows: TxRow[]): Record<Scenario, ScenarioStats> {
-  return Object.fromEntries(SCENARIOS.map((s) => [s, scenarioStats(rows, s)])) as Record<Scenario, ScenarioStats>;
+  return Object.fromEntries(
+    SCENARIOS.map((s) => [s, scenarioStats(rows, s)]),
+  ) as Record<Scenario, ScenarioStats>;
 }

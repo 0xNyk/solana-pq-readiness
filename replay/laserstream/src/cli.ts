@@ -83,7 +83,7 @@ async function main() {
     throw new Error("HELIUS_API_KEY is not set");
   const outDir = path.resolve((a.out as string) ?? "out");
 
-  const sample = createBenchmark(mode);
+  const sample = createBenchmark(mode, { rows: Boolean(a.rows) });
   let skipped: number[] | undefined;
   let label: string;
   if (mode === "offline") {
@@ -157,11 +157,7 @@ async function main() {
   if (a.rows)
     fs.writeFileSync(
       path.join(outDir, `rows-${stamp}.json`),
-      JSON.stringify(
-        rows.map((r, i) => ({ ...r, seq: i })),
-        null,
-        1,
-      ) + "\n",
+      JSON.stringify(rows, null, 1) + "\n",
     );
 
   const t = bench.totals;

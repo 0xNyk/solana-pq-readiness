@@ -8,37 +8,8 @@
 import { b58decode, b58encode, hex } from "./base58.ts";
 import { VOTE_PROGRAM, decodeWireTransaction, eq, rebuildV2Message, type DecodedTx, type Version } from "./wire.ts";
 
-export const ML_DSA_44_PUBKEY = 1312;
-export const ML_DSA_44_SIG = 2420;
-export const ML_DSA_44_SLOT = 1 + 1 + ML_DSA_44_PUBKEY + ML_DSA_44_SIG; // 3734
-export const ED25519_SLOT = 65;
-export const CAP_8K = 8192;
-export const CAP_12K = 12288;
-export const LEGACY_PACKET = 1232;
-
-export const SCENARIOS = ["payer", "sponsored", "funded", "wallets", "all"] as const;
-export type Scenario = (typeof SCENARIOS)[number];
-export const SCENARIO_TEXT: Record<Scenario, string> = {
-  payer: "Only the fee payer is post-quantum",
-  sponsored: "The fee payer keeps Ed25519 when other wallets sign, and those wallets are post-quantum",
-  funded: "Every signer that holds SOL",
-  wallets: "Every signer except keys for accounts created in the transaction",
-  all: "Every signer",
-};
-
-export function pqSigners(s: Scenario, n: number, oneOff: number, unfunded: number): number {
-  switch (s) {
-    case "payer": return 1;
-    case "sponsored": return Math.max(n - oneOff - 1, 1);
-    case "funded": return n - oneOff - unfunded;
-    case "wallets": return n - oneOff;
-    case "all": return n;
-  }
-}
-
-export function modeledSize(messageBytes: number, pq: number, signers: number): number {
-  return messageBytes + pq * ML_DSA_44_SLOT + (signers - pq) * ED25519_SLOT;
-}
+import { modeledSize, pqSigners, signerBalances, SCENARIOS, type Scenario } from "./scenarios.ts";
+export * from "./scenarios.ts";
 
 /** Same program groups as replay/blocks.py in solana-pq-readiness. */
 export const PROGRAMS: Record<string, string[]> = {
@@ -104,12 +75,9 @@ export function measureTx(index: number, tx: TxInput): TxRow | null {
   const n = d.numRequiredSignatures;
   const pre = tx.meta.preBalances.map(Number);
   const post = tx.meta.postBalances.map(Number);
-  let oneOff = 0;
-  let unfunded = 0;
-  for (let i = 1; i < n; i++) {
-    if (pre[i] === 0 && post[i] > 0) oneOff++;
-    if (pre[i] === 0 && post[i] === 0) unfunded++;
-  }
+  const counts = signerBalances(n, pre, post);
+  if (!counts) throw new Error("Missing signer balances");
+  const { oneOff, unfunded } = counts;
   const every = [...d.staticKeys, ...loaded[0], ...loaded[1]];
   const programs = [...new Set(every.map((k) => IDS.get(hex(k))).filter((x): x is string => !!x))].sort();
   const sizes = {} as Record<Scenario, number | null>;

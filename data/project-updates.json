@@ -1,5 +1,13 @@
 [
   {
+    "pr": 159,
+    "mergedAt": "2026-12-26T04:47:22Z",
+    "title": "Offline TxV2 replay without a Helius key",
+    "detail": "Run 20 saved transactions through five signer scenarios and compare the results with the Python reference.",
+    "href": "/transactions/#laserstream",
+    "action": "Copy the replay command"
+  },
+  {
     "pr": 154,
     "mergedAt": "2026-12-26T04:33:45Z",
     "title": "Helius LaserStream benchmark for TxV2",

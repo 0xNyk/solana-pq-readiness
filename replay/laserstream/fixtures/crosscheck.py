@@ -32,13 +32,24 @@ slots = bench["totals"]["slots"]
 if args.offline:
     groups = {}
     fixtures = json.loads((HERE / "replay-examples-full.json").read_text())
+    browser = json.loads((REPLAY.parent / "public" / "replay-examples.json").read_text())
     for signature, tx in fixtures.items():
+        saved = browser[signature]
+        n = tx["expected"]["signers"]
+        if (saved["slot"] != tx["slot"] or saved["transaction"] != tx["transaction"]
+                or any(saved[field][:n] != tx["meta"][field][:n] for field in ("preBalances", "postBalances"))):
+            raise SystemExit(f"inspector input differs for {signature}")
         tx["transaction"] = [tx["transaction"], "base64"]
         groups.setdefault(tx["slot"], []).append((signature, tx))
     if sorted(groups) != slots or not slots:
         raise SystemExit("fixture slots differ from report")
     if [sig for slot in slots for sig, _ in groups[slot]] != [r["signature"] for r in ts_rows]:
         raise SystemExit("fixture identities differ from report")
+    for row in ts_rows:
+        sig = row["signature"]
+        url = f"https://solpq.xyz/transactions/?sig={sig}#inspector"
+        if row.get("inspectorUrl") != url or row.get("slot") != browser[sig]["slot"]:
+            raise SystemExit(f"incorrect inspector link or slot for {sig}")
 else:
     key = os.environ.get("HELIUS_API_KEY", "").strip()
     if not key:

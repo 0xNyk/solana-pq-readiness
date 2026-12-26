@@ -1,15 +1,22 @@
+import {
+  signerBalances,
+  ML_DSA_44_SLOT,
+  ED25519_SLOT,
+  CAP_8K,
+  CAP_12K,
+} from "../replay/laserstream/src/scenarios";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { decodeBase58 } from "./sdk/base58";
 
 // Sizes a legacy, v0 or V1 transaction as V2. This follows compute_txv2_metrics in replay/replay.py,
 // and tests/inspector.spec.ts compares both on real transactions.
 export const SCHEMES = [
-  { key: "ed25519", name: "Ed25519", slot: 65 },
+  { key: "ed25519", name: "Ed25519", slot: ED25519_SLOT },
   { key: "fn_dsa_512", name: "FN-DSA-512", slot: 1_565 },
-  { key: "ml_dsa_44", name: "ML-DSA-44", slot: 3_734 },
+  { key: "ml_dsa_44", name: "ML-DSA-44", slot: ML_DSA_44_SLOT },
 ] as const;
-export const EDGENET_LIMIT = 8_192;
-export const MODEL_LIMIT = 12_288;
+export const EDGENET_LIMIT = CAP_8K;
+export const MODEL_LIMIT = CAP_12K;
 export const MAX_ACCOUNTS = 64;
 export const MAX_INSTRUCTIONS = 64;
 export const MAX_SIGNATURES = 12;
@@ -303,7 +310,9 @@ export function rankPrice(tx: Rebuilt, slot: number) {
 
 /** Wire size with `signers` keys on one scheme and the rest on Ed25519. */
 export function wireSize(tx: Rebuilt, slot: number, signers = tx.signers) {
-  return tx.messageBytes + signers * slot + (tx.signers - signers) * 65;
+  return (
+    tx.messageBytes + signers * slot + (tx.signers - signers) * ED25519_SLOT
+  );
 }
 
 /** V2 limits that a larger packet does not lift. */
@@ -317,7 +326,5 @@ export function structuralLimits(tx: Rebuilt) {
 
 /** Keys that sign only because the transaction creates their account. */
 export function newAccountSigners(tx: Rebuilt, pre: number[], post: number[]) {
-  let count = 0;
-  for (let i = 1; i < tx.signers; i++) if (pre[i] === 0 && post[i] > 0) count++;
-  return count;
+  return signerBalances(tx.signers, pre, post)?.oneOff ?? 0;
 }
