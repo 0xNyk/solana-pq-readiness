@@ -1,3 +1,4 @@
+import { downstream } from "../../lib/downstream";
 import { matrix, replay } from "../../lib/interop-report";
 import { resolved } from "../../lib/resolved";
 import { deployment } from "../../data/validator-deployments.json";
@@ -9,6 +10,7 @@ export function GET() {
     scenario: replay,
     receipt: "/payment.json",
     matrix,
+    downstream,
     dependencies: resolved,
     deployment,
     retests: source + "/actions/workflows/interop-retest.yml",

@@ -248,6 +248,19 @@ Both collectors accept `--check` for offline validation. The graph covers projec
 
 [Retests](.github/workflows/interop-retest.yml) run daily, manually or on a `solpq-sdk-release` repository dispatch with `package` and `version` in the client payload. The daily run checks npm latest for Kit and web3.js alongside [pinned references](data/interop-retest-targets.json). It compares individual fixture passes, flags lost passes and retains a JSON artifact for 30 days. An incomplete probe fails separately. Review the artifact before refreshing published results or scores.
 
+### Replay downstream readers
+
+The [downstream matrix](https://solpq.xyz/interop/#downstream) separates byte forwarding, parsing, verification and serialization. Expand a row to see the outcome and date for each wire. The [daily workflow](.github/workflows/downstream.yml) also checks saved boundary and invalid cases where the probe supports them. Release dispatch runs the same pinned probes. To test a different dependency, update its pin in a reviewed change.
+
+```sh
+python3 scripts/downstream.py --check
+python3 scripts/downstream.py --group node --output /tmp/downstream.json
+```
+
+The first command validates the saved cases offline. The second runs the wallet, payment, Helius and provider probes with Node 22 and npm. Other groups are `native` (C and Go), `rust` (Agave and ShredStream) and `stream` (Yellowstone with protobuf). Omit `--group` to run all ten probes. Use a clean checkout with no credentials. These commands build third-party readers and leave the published results untouched.
+
+The runner returns 0 when outcomes match the snapshot, including known failures. It returns 1 for changed outcomes in either direction and 2 for incomplete evidence. Download the corresponding group artifact and review the exact fixture differences before updating the index.
+
 ## Test the 12 KiB target
 
 [SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/pull/742) sets an 8,192-byte limit. We model the [roadmap’s 12 KB target](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) as 12,288 bytes. [SIMD-0791](https://github.com/solana-foundation/solana-improvement-documents/pull/791), still open, proposes the same limit for V1 and V2. The [simulator](https://solpq.xyz/transactions/#simulator) shows the space left at both sizes. The default SDK serializer still enforces 8,192 bytes.

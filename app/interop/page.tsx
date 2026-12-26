@@ -1,3 +1,4 @@
+import Downstream from "./Downstream";
 import ReportPage from "../ReportPage";
 import { pageMetadata, source } from "../../lib/site";
 import { reportPages } from "../../lib/sections";
@@ -153,6 +154,7 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <Downstream />
       <Dependencies rows={resolved} />
       <Validators />
       <section className={s.block} id="release-retests">

@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -19,6 +20,34 @@ class Response(io.BytesIO):
 
 
 class RetestTests(unittest.TestCase):
+    def complete_run(self, target, version, passed=None):
+        contract = interop_retest.fixture_contract()
+        passed = set(contract) if passed is None else passed
+        outcomes = [
+            {
+                "transaction": transaction,
+                "format": fmt,
+                "result": "passed" if transaction in passed else "failed",
+            }
+            for transaction, fmt in contract.items()
+        ]
+        return {
+            "package": target["package"],
+            "version": version,
+            "fixtures": len(outcomes),
+            "passed": len(passed),
+            "controls_passed": sum(
+                row["result"] == "passed" and row["format"] != "v2" for row in outcomes
+            ),
+            "v2_passed": sum(
+                row["result"] == "passed" and row["format"] == "v2" for row in outcomes
+            ),
+            "outcomes": outcomes,
+            "failures": [],
+            "complete": True,
+            "diagnostics": [],
+        }
+
     def test_targets_are_pinned_to_two_supported_sdk_families(self):
         targets = interop_retest.load_targets()
         self.assertEqual(
@@ -50,13 +79,7 @@ class RetestTests(unittest.TestCase):
 
     def test_result_keeps_baseline_preview_and_requested_exact_version(self):
         target = interop_retest.load_targets()[0]
-        good = lambda t, v, r: {
-            "version": v,
-            "passed": 4,
-            "controls_passed": 3,
-            "v2_passed": 1,
-            "outcomes": [{"transaction": "x", "result": "passed"}],
-        }
+        good = lambda t, v, r: self.complete_run(t, v)
         with (
             patch.object(
                 interop_retest,
@@ -65,7 +88,11 @@ class RetestTests(unittest.TestCase):
             ),
             patch.object(interop_retest, "run_probe", side_effect=good),
             patch.object(interop_retest, "affected_records", return_value=["a/b"]),
-            patch.object(interop_retest, "expected_passes", return_value={"x"}),
+            patch.object(
+                interop_retest,
+                "expected_passes",
+                return_value=set(interop_retest.fixture_contract()),
+            ),
         ):
             got = interop_retest.result(
                 target, ["3.2.1"], release_info={"tag": "v4", "npm_version": "3.2.1"}
@@ -78,26 +105,21 @@ class RetestTests(unittest.TestCase):
 
     def test_latest_or_pinned_preview_losing_a_fixture_is_a_regression(self):
         target = interop_retest.load_targets()[1]
+        contract = interop_retest.fixture_contract()
+        legacy = next(key for key, fmt in contract.items() if fmt == "legacy")
+        v2 = next(key for key, fmt in contract.items() if fmt == "v2")
 
         def run(_, version, __):
-            passed = {"legacy", "v2a"}
+            passed = {legacy, v2}
             if version == target["preview"]:
-                passed = {"legacy"}
+                passed = {legacy}
             if version == "9.0.0":
-                passed = {"legacy"}
-            return {
-                "version": version,
-                "passed": len(passed),
-                "controls_passed": 1,
-                "v2_passed": int("v2a" in passed),
-                "outcomes": [{"transaction": x, "result": "passed"} for x in passed],
-            }
+                passed = {legacy}
+            return self.complete_run(target, version, passed)
 
         with (
             patch.object(interop_retest, "run_probe", side_effect=run),
-            patch.object(
-                interop_retest, "expected_passes", return_value={"legacy", "v2a"}
-            ),
+            patch.object(interop_retest, "expected_passes", return_value={legacy, v2}),
             patch.object(interop_retest, "affected_records", return_value=[]),
         ):
             got = interop_retest.result(
@@ -107,6 +129,12 @@ class RetestTests(unittest.TestCase):
         self.assertEqual(
             {row["comparison"] for row in got["regressions"]}, {"stable", "preview"}
         )
+
+    def test_missing_pinned_reference_cannot_silently_remove_a_gate(self):
+        with patch.object(interop_retest, "RESULTS") as results:
+            results.read_text.return_value = '{"tests":[]}'
+            with self.assertRaisesRegex(ValueError, "reference results"):
+                interop_retest.load_targets()
 
     def test_only_exact_package_versions(self):
         for version in ("latest", "1", "^1.2.3", "file:path", "1.0.0\n"):
@@ -126,12 +154,73 @@ class RetestTests(unittest.TestCase):
         self.assertIn("9.0.0", got["incomplete"])
         self.assertFalse(got["regression"])
 
+    def test_validate_run_rejects_missing_or_substituted_fixture_output(self):
+        target = interop_retest.load_targets()[0]
+        run = self.complete_run(target, "3.2.1")
+        run["outcomes"].pop()
+        checked = interop_retest.validate_run(target, "3.2.1", run)
+        self.assertFalse(checked["complete"])
+        self.assertIn("every saved wire", " ".join(checked["diagnostics"]))
+
+        run = self.complete_run(target, "3.2.1")
+        run["outcomes"][0]["format"] = "v2"
+        checked = interop_retest.validate_run(target, "3.2.1", run)
+        self.assertFalse(checked["complete"])
+        self.assertIn("format", " ".join(checked["diagnostics"]))
+
+    def test_malformed_identity_cannot_replace_the_requested_baseline(self):
+        target = interop_retest.load_targets()[0]
+        version = target["baseline"]
+        for field, value in (
+            ("version", "0.0.0"),
+            ("package", "wrong"),
+            ("fixtures", False),
+        ):
+            checked = interop_retest.validate_run(
+                target, version, {**self.complete_run(target, version), field: value}
+            )
+            self.assertFalse(checked["complete"])
+            self.assertEqual(checked["version"], version)
+            self.assertEqual(interop_retest.passed_fixtures(checked), set())
+        bad = self.complete_run(target, version)
+        bad["outcomes"][0]["transaction"] = []
+        self.assertFalse(interop_retest.validate_run(target, version, bad)["complete"])
+
+    def test_reviewed_exact_release_passes_are_compared(self):
+        target = interop_retest.load_targets()[0]
+        transaction = next(iter(interop_retest.fixture_contract()))
+        calls = []
+
+        def reviewed(_, version):
+            calls.append(version)
+            return {transaction} if version == "3.2.1" else set()
+
+        with (
+            patch.object(interop_retest, "reviewed_passes", side_effect=reviewed),
+            patch.object(interop_retest, "expected_passes", return_value=set()),
+            patch.object(interop_retest, "affected_records", return_value=[]),
+            patch.object(
+                interop_retest,
+                "run_probe",
+                side_effect=lambda t, v, r: self.complete_run(t, v),
+            ),
+        ):
+            got = interop_retest.result(
+                target,
+                [],
+                release_info={"npm_version": "3.2.1"},
+            )
+        self.assertFalse(got["regression"])
+        self.assertIn("3.2.1", calls)
+
     def test_probe_install_is_isolated_and_disables_package_scripts(self):
         calls = []
 
         class Done:
             returncode = 0
-            stdout = '{"package":"@solana/kit","version":"1","fixtures":4,"passed":4,"failures":[]}'
+            stdout = json.dumps(
+                RetestTests().complete_run(interop_retest.load_targets()[1], "1.0.0")
+            )
             stderr = ""
 
         def runner(args, **kwargs):
@@ -141,10 +230,29 @@ class RetestTests(unittest.TestCase):
         got = interop_retest.run_probe(
             interop_retest.load_targets()[1], "1.0.0", runner
         )
-        self.assertEqual(got["passed"], 4)
+        self.assertEqual(got["passed"], len(interop_retest.fixture_contract()))
         self.assertIn("--ignore-scripts", calls[0][0])
         self.assertNotIn("GITHUB_TOKEN", calls[0][1]["env"])
         self.assertTrue(calls[0][1]["cwd"] != ROOT)
+
+    def test_probe_timeout_and_non_json_are_incomplete_with_diagnostics(self):
+        target = interop_retest.load_targets()[1]
+
+        def timeout(*_, **__):
+            raise subprocess.TimeoutExpired("npm", 120)
+
+        run = interop_retest.run_probe(target, "1.0.0", timeout)
+        self.assertFalse(run["complete"])
+        self.assertIn("unavailable", run["diagnostics"][0])
+
+        class Done:
+            returncode = 0
+            stderr = ""
+            stdout = "not-json"
+
+        run = interop_retest.run_probe(target, "1.0.0", lambda *_, **__: Done())
+        self.assertFalse(run["complete"])
+        self.assertIn("invalid probe JSON", run["diagnostics"][0])
 
 
 if __name__ == "__main__":

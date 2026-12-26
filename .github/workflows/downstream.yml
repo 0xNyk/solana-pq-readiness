@@ -1,0 +1,62 @@
+name: Downstream compatibility replay
+on:
+  schedule:
+    - cron: "48 6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [solpq-sdk-release]
+  pull_request:
+    paths:
+      - ".github/workflows/downstream.yml"
+      - "scripts/downstream.py"
+      - "compat/**"
+      - "lib/downstream.ts"
+      - "app/interop/Downstream.tsx"
+      - "app/interop.json/route.ts"
+permissions:
+  contents: read
+concurrency:
+  group: downstream-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    if: github.repository == '0xNyk/solana-pq-readiness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [node, native, rust, stream]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_BUILD_JOBS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.group == 'node'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - if: matrix.group == 'native'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: compat/go-firehose/go.mod
+          cache: false
+      - name: Install protobuf compiler and native build tools
+        if: matrix.group == 'stream'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y protobuf-compiler clang libclang-dev cmake pkg-config libssl-dev
+      - name: Compare exact fixture outcomes
+        run: |
+          python3 scripts/downstream.py --group "${{ matrix.group }}" \
+            --output "$RUNNER_TEMP/downstream.json" --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: downstream-${{ matrix.group }}
+          path: ${{ runner.temp }}/downstream.json
+          retention-days: 30
+          if-no-files-found: error

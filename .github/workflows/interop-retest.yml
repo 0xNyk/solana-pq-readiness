@@ -56,11 +56,15 @@ jobs:
           print("| Package | Version | Legacy/V0/V1 | V2 | Affected leads |")
           print("| --- | --- | ---: | ---: | ---: |")
           for target in report["runs"]:
+              if not target["runs"]:
+                  print(f'| {target["package"]} | npm latest | Incomplete | Incomplete | — |')
               for run in target["runs"]:
                   if run["version"] in target["incomplete"]:
                       print(f'| {target["package"]} | {run["version"]} | Incomplete | Incomplete | — |')
                       continue
                   print(f'| {target["package"]} | {run["version"]} | {run.get("controls_passed", 0)}/3 | {run.get("v2_passed", 0)}/4 | {len(target["affected_repositories"])} |')
+          print()
+          for target in report["runs"]:
               for regression in target.get("regressions", []):
                   print(f'- **Regression** `{target["package"]}` `{regression["transaction"]}`. {regression["message"]}.')
           PY
