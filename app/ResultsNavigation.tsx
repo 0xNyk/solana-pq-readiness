@@ -26,8 +26,8 @@ function navigationHistory() {
   return (
     window as Window & {
       navigation?: {
-        currentEntry?: { index: number };
-        entries: () => { url?: string | null }[];
+        currentEntry?: { index: number; key: string };
+        entries: () => { key: string }[];
       };
     }
   ).navigation;
@@ -41,22 +41,21 @@ export function markResult(event: MouseEvent<HTMLAnchorElement>, repo: string) {
   if (!event.currentTarget.closest("[data-short]")) marker.set("full", "1");
   url.hash = marker.toString();
   history.replaceState(history.state, "", url);
-  // Older browsers cannot inspect the preceding entry. Pass only index filters
+  // Production redacts the preceding URL. Pass only index filters
   // to the next report in this tab, without referring URLs or tracking fields.
-  if (!navigationHistory()) {
-    url.search =
-      event.currentTarget.closest<HTMLElement>("#rows")?.dataset.query ?? "";
-    try {
-      sessionStorage.setItem(
-        returnKey,
-        JSON.stringify({
-          expires: Date.now() + 60000,
-          path: url.pathname + url.search + url.hash,
-        }),
-      );
-    } catch {
-      // Browser Back still restores the marked entry when storage is disabled.
-    }
+  url.search =
+    event.currentTarget.closest<HTMLElement>("#rows")?.dataset.query ?? "";
+  try {
+    sessionStorage.setItem(
+      returnKey,
+      JSON.stringify({
+        key: navigationHistory()?.currentEntry?.key,
+        expires: Date.now() + 60000,
+        path: url.pathname + url.search + url.hash,
+      }),
+    );
+  } catch {
+    // Browser Back still restores the marked entry when storage is disabled.
   }
 }
 
@@ -109,34 +108,37 @@ export function useRestoreResult(
   }, [ready, list, full, setFull]);
 }
 
-function previousResults(repo: string) {
+function previousKey() {
   const nav = navigationHistory();
-  let previous: string | null | undefined;
-  if (nav) {
-    const index = nav.currentEntry?.index;
-    if (!index) return;
-    previous = nav.entries()[index - 1]?.url;
-  } else {
-    try {
-      const entry = sessionStorage.getItem(returnKey);
-      if (!entry) return;
-      sessionStorage.removeItem(returnKey);
-      const { expires, path } = JSON.parse(entry);
-      if (!(expires > Date.now()) || typeof path !== "string") return;
-      previous = path;
-    } catch {
+  const index = nav?.currentEntry?.index;
+  return index ? nav?.entries()[index - 1]?.key : undefined;
+}
+
+function previousResults(
+  repo: string,
+): { href: string; key?: string } | undefined {
+  try {
+    const entry = sessionStorage.getItem(returnKey);
+    if (!entry) return;
+    sessionStorage.removeItem(returnKey);
+    const { expires, path, key } = JSON.parse(entry);
+    if (
+      !(expires > Date.now()) ||
+      typeof path !== "string" ||
+      (key && key !== previousKey())
+    )
       return;
-    }
-  }
-  if (!previous) return;
-  const url = new URL(previous, location.origin);
-  if (
-    url.origin !== location.origin ||
-    !["/", "/constellation/"].includes(url.pathname) ||
-    resultFrom(url) !== repo
-  )
+    const url = new URL(path, location.origin);
+    if (
+      url.origin !== location.origin ||
+      !["/", "/constellation/"].includes(url.pathname) ||
+      resultFrom(url) !== repo
+    )
+      return;
+    return { href: url.pathname + url.search + url.hash, key };
+  } catch {
     return;
-  return url.pathname + url.search + url.hash;
+  }
 }
 
 export function ResultsBackLink({
@@ -146,19 +148,18 @@ export function ResultsBackLink({
   repo: string;
   children: ReactNode;
 }) {
-  const [results, setResults] = useState("");
+  const [results, setResults] = useState<ReturnType<typeof previousResults>>();
   useEffect(() => {
-    setResults(previousResults(repo) ?? "");
+    setResults(previousResults(repo));
   }, [repo]);
   return (
     <a
-      href={results || "/#repositories"}
+      href={results?.href || "/#repositories"}
       onClick={(event) => {
         if (
-          results &&
+          results?.key &&
           plainClick(event) &&
-          navigationHistory() &&
-          previousResults(repo) === results
+          previousKey() === results.key
         ) {
           event.preventDefault();
           history.back();
