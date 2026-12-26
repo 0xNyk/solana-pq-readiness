@@ -14,6 +14,7 @@ import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
 import Command from "../CopyCommand";
+import { workflowFiles } from "../../lib/workflow";
 
 type Projects = {
   branches: Record<string, string>;
@@ -31,7 +32,13 @@ const Selection = createContext<
       custom: boolean;
       input: string;
       con: boolean;
-      selectProject: (repo: string, con: boolean, custom: boolean) => void;
+      both: boolean;
+      selectProject: (
+        repo: string,
+        con: boolean,
+        custom: boolean,
+        dual?: boolean,
+      ) => void;
     })
   | null
 >(null);
@@ -49,6 +56,7 @@ export function ProjectSelection({
   clients,
 }: Projects & { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [both, setBoth] = useState(false);
   const [con, setCon] = useState(false);
   const [input, setInput] = useState("anza-xyz/agave");
   const [custom, setCustom] = useState(false);
@@ -82,6 +90,9 @@ export function ProjectSelection({
             requested ?? history.state?.customRepo ?? lastCustom.current,
           )
         : (match ?? "anza-xyz/agave");
+      setBoth(
+        params.get("ci") === "both" && (manual || clients.includes(next)),
+      );
       setInput(next);
       setCustom(manual);
       setCon(
@@ -111,7 +122,10 @@ export function ProjectSelection({
     value: string,
     constellation: boolean,
     manual: boolean,
+    dual = both,
   ) {
+    const nextBoth = dual && (manual || clients.includes(value));
+    setBoth(nextBoth);
     const nextCon = constellation && (manual || clients.includes(value));
     setInput(value);
     setCustom(manual);
@@ -128,6 +142,9 @@ export function ProjectSelection({
       url.searchParams.delete("custom");
       url.searchParams.set("repo", value);
     }
+    if (nextBoth) url.searchParams.set("ci", "both");
+    else if (url.searchParams.get("ci") === "both")
+      url.searchParams.delete("ci");
     if (nextCon) url.searchParams.set("index", "constellation");
     else url.searchParams.delete("index");
     history.replaceState(state, "", url);
@@ -148,6 +165,7 @@ export function ProjectSelection({
         setBaseRef: (ref) => setOverride({ project: repo, ref }),
         custom,
         con,
+        both,
         selectProject,
       }}
     >
@@ -167,9 +185,24 @@ export function ProjectTools({ children }: { children: ReactNode }) {
   );
 }
 
-function Picker({ children }: { children: ReactNode }) {
-  const { repos, clients, repo, input, custom, listed, con, selectProject } =
-    useSelection();
+function Picker({
+  children,
+  workflow = false,
+}: {
+  children: ReactNode;
+  workflow?: boolean;
+}) {
+  const {
+    repos,
+    clients,
+    repo,
+    input,
+    custom,
+    listed,
+    con,
+    both,
+    selectProject,
+  } = useSelection();
   const hint = useId();
   const field = useRef<HTMLInputElement>(null);
   const picker = useRef<HTMLDivElement>(null);
@@ -226,13 +259,20 @@ function Picker({ children }: { children: ReactNode }) {
           <label>
             Index
             <select
-              value={con ? "constellation" : "pq"}
-              onChange={(e) =>
-                selectProject(input, e.target.value === "constellation", custom)
-              }
+              value={workflow && both ? "both" : con ? "constellation" : "pq"}
+              onChange={(e) => {
+                const choice = e.target.value;
+                selectProject(
+                  input,
+                  choice === "both" ? con : choice === "constellation",
+                  custom,
+                  workflow ? choice === "both" : both,
+                );
+              }}
             >
               <option value="pq">Post-quantum</option>
               <option value="constellation">Constellation</option>
+              {workflow && <option value="both">Both indexes</option>}
             </select>
           </label>
         )}
@@ -459,22 +499,9 @@ export function AgentInstructions() {
 }
 
 export function Workflow({ template }: { template: string }) {
-  const { repo, con } = useSelection();
-  const index = con ? "constellation" : "pq";
-  const yaml = template
-    .replace(/^          REPO: .*$/m, `          REPO: '${repo}'`)
-    .replace('--repo "$REPO"', `--repo "$REPO" --index ${index}`);
-  const snippet = `- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-  with:
-    fetch-depth: 2
-    persist-credentials: false
-- uses: 0xNyk/solana-pq-readiness@${scannerCommit}
-  with:
-    repo: '${repo}'
-    index: ${index}
-    base: HEAD^1
-    fail-on-regression: "true"
-    sarif-file: solpq.sarif`;
+  const { repo, con, both } = useSelection();
+  const index = both ? "both" : con ? "constellation" : "pq";
+  const { yaml, snippet } = workflowFiles(template, repo, index);
   return (
     <>
       <h3>Generate a GitHub Actions workflow</h3>
@@ -483,7 +510,7 @@ export function Workflow({ template }: { template: string }) {
         each pull request with its base and fails if any source check loses
         points.
       </p>
-      <Picker>
+      <Picker workflow>
         <a
           className={styles.download}
           href={"data:text/yaml;charset=utf-8," + encodeURIComponent(yaml)}
@@ -494,21 +521,41 @@ export function Workflow({ template }: { template: string }) {
       </Picker>
       {repo && (
         <div key={repo + index}>
+          {both && (
+            <p role="status">
+              Post-quantum and Constellation run as separate jobs. Both finish
+              even if one finds a regression. Local checks and agent prompts
+              still use the selected single index.
+            </p>
+          )}
           <p>
             For <strong>{repo}</strong>, commit the file as{" "}
             <code>.github/workflows/solpq.yml</code>.
           </p>
           <Command text={yaml} block label="Workflow file" />
           <h3>Already have a pull request workflow?</h3>
-          <p>
-            Use these steps instead in a job with read access to repository
-            contents. The action writes <code>solpq.sarif</code> locally. Upload
-            it separately for GitHub Code Scanning annotations.
-          </p>
+          {both ? (
+            <p>
+              Paste this job under <code>jobs:</code> in a{" "}
+              <code>pull_request</code> workflow that checks out the merge
+              commit. Each job writes its own SARIF file locally. Upload it
+              separately for GitHub Code Scanning annotations.
+            </p>
+          ) : (
+            <p>
+              Use these steps instead in a job with read access to repository
+              contents. The action writes <code>solpq.sarif</code> locally.
+              Upload it separately for GitHub Code Scanning annotations.
+            </p>
+          )}
           <Command
             text={snippet}
             block
-            label="Composite GitHub Action snippet"
+            label={
+              both
+                ? "Composite GitHub Action job"
+                : "Composite GitHub Action snippet"
+            }
           />
         </div>
       )}
