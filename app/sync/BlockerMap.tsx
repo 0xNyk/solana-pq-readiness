@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { releaseOf } from "../../lib/blockerLinks";
 import type { Edge } from "../../lib/graph";
 import { reportPath, guideLink } from "../../lib/site";
 import s from "./blocker.module.css";
@@ -14,11 +15,10 @@ export type Point = {
   release: string;
   edge?: Edge;
 };
-const keyOf = (e: Edge) => e.package + "@" + e.version;
 function layout(edges: Edge[]) {
   const groups = new Map<string, Edge[]>();
   for (const e of edges) {
-    const k = keyOf(e);
+    const k = releaseOf(e);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k)!.push(e);
   }
@@ -68,15 +68,16 @@ function layout(edges: Edge[]) {
 export default function BlockerMap({
   edges,
   release,
+  downstream,
   choose,
 }: {
   edges: Edge[];
   release: string;
-  choose: (key: string) => void;
+  downstream: string;
+  choose: (key: string, repo?: string) => void;
 }) {
   const points = useMemo(() => layout(edges), [edges]);
   const [mode, setMode] = useState<"loading" | "flat" | "ready">("loading");
-  const [picked, setPicked] = useState("");
   const [hover, setHover] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<ReturnType<typeof import("./blockerScene").mount> | null>(
@@ -84,11 +85,12 @@ export default function BlockerMap({
   );
   const drag = useRef<[number, number] | null>(null);
   const current =
-    points.find((p) => p.label === picked && p.release === release) ??
+    points.find((p) => p.label === downstream && p.release === release) ??
     points.find((p) => p.release === release) ??
     points[0];
   useEffect(() => {
     let disposed = false;
+    let flat = false;
     const el = canvas.current!;
     const buttons = Array.from(
       el.parentElement!.querySelectorAll<HTMLElement>("[data-level]"),
@@ -102,6 +104,7 @@ export default function BlockerMap({
     }
     const observer = new ResizeObserver(positionFlat);
     function fallback() {
+      flat = true;
       view.current?.dispose();
       view.current = null;
       observer.observe(el);
@@ -113,7 +116,7 @@ export default function BlockerMap({
     else
       import("./blockerScene")
         .then(({ mount }) => {
-          if (disposed) return;
+          if (disposed || flat) return;
           view.current = mount(el, points, buttons);
           setMode("ready");
         })
@@ -135,6 +138,7 @@ export default function BlockerMap({
           ref={canvas}
           aria-hidden="true"
           onPointerDown={(e) => {
+            if (!view.current) return;
             drag.current = [e.clientX, e.clientY];
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
@@ -174,6 +178,7 @@ export default function BlockerMap({
             aria-label={
               ["Family", "Release", "Project"][p.level] + " " + p.label
             }
+            aria-current={p === current}
             data-current={p === current}
             data-linked={!!release && p.release === release}
             onMouseEnter={() => setHover(p.label)}
@@ -181,8 +186,7 @@ export default function BlockerMap({
             onFocus={() => setHover(p.label)}
             onBlur={() => setHover("")}
             onClick={() => {
-              setPicked(p.label);
-              choose(p.release);
+              choose(p.release, p.edge?.repo);
             }}
           />
         ))}
@@ -245,7 +249,7 @@ export default function BlockerMap({
             <small>
               {
                 edges.filter(
-                  (e) => !current.release || keyOf(e) === current.release,
+                  (e) => !current.release || releaseOf(e) === current.release,
                 ).length
               }{" "}
               downstream · Dependency test only

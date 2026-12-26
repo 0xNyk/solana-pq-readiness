@@ -1,3 +1,5 @@
+import { dependencies } from "../../../../lib/graph";
+import { blockerHref } from "../../../../lib/blockerLinks";
 import SiteFooter from "../../../SiteFooter";
 import SiteHeader from "../../../SiteHeader";
 import type { CSSProperties } from "react";
@@ -60,6 +62,7 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Report(props: Props) {
   const { repo, client, path, title, description } = await report(props);
+  const blocker = dependencies.find((e) => e.repo === repo.repo);
   const maximum = repo.max_score ?? 100;
   const percent = Math.round((repo.score / maximum) * 100);
   const tier = tiers[tierOf(repo)];
@@ -144,6 +147,7 @@ export default async function Report(props: Props) {
               >
                 Trace in Sync <span aria-hidden="true">↗</span>
               </a>
+              {blocker && <a href={blockerHref(blocker)}>View V2 blocker</a>}
               <a href={guideLink(repo.repo, "ci-check")}>
                 Generate CI workflow
               </a>

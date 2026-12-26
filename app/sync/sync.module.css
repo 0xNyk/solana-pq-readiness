@@ -342,3 +342,7 @@
 .receipt:has([data-pass="true"]) {
   border-color: #367768;
 }
+.target[data-selected="true"] {
+  border-left: 3px solid var(--accent);
+  background: var(--raised);
+}
