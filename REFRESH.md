@@ -1,3 +1,13 @@
+# Readiness refresh, December 26, 2026
+
+The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.
+
+## SIMD-0723 Agave implementation and signer review notes on December 26
+
+The protocol map now records [Agave pull request 17685](https://github.com/anza-xyz/agave/pull/17685) as the open SIMD-0723 implementation. Firedancer remains unmapped, and the feature gate stays unmapped. Scores are unchanged.
+
+Review notes now cover two offline-signer repositories. Vector keeps each signature scheme in its own verifier program; its ML-DSA-44 verifier lives in [blueshift-gg/vector-mldsa44](https://github.com/blueshift-gg/vector-mldsa44) and is in audit, while the Vector 2.0 Readme says it is not deployed and no audit of it is complete. Programmatic Signer still has only an Ed25519 verifier in the scanned repository; an ML-DSA-44 verifier is proposed in [pull request 208](https://github.com/solana-program/programmatic-signer/pull/208), which is still open.
+
 # Readiness refresh, December 25, 2026
 
 The site no longer shows the PQ pull request feed, so `#open-prs` links in these dated notes no longer resolve.

@@ -16545,7 +16545,7 @@
       },
       "kib12_points": 0,
       "pq_runtime_points": 0,
-      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only.",
+      "review_note": "The only signature verifier in this repository is Ed25519. Its interface lets other schemes add their own. Clients and the CLI are at v3. The program is on Devnet only. An ML-DSA-44 verifier is proposed in pull request 208, which is still open.",
       "untested_reason": "It decodes messages for its own v1 payloads.",
       "library_test": {
         "package": "solana-transaction",
@@ -26616,6 +26616,7 @@
       },
       "kib12_points": 0,
       "pq_runtime_points": 0,
+      "review_note": "Vector keeps each signature scheme in its own verifier program. Its ML-DSA-44 verifier lives in blueshift-gg/vector-mldsa44 and is in audit. The Vector 2.0 Readme says it is not deployed and no audit of it is complete.",
       "no_reader": {
         "commit": "07d7ca379268e9fad099725ae10c0f5ec957e1af"
       },

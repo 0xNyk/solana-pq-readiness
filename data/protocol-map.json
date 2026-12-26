@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:25:57+00:00",
+  "generatedAt": "2026-12-26T16:18:54+00:00",
   "source": {
     "kind": "GitHub pull-request state plus dated cluster observations",
-    "checkedAt": "2026-12-26T05:25:57+00:00",
+    "checkedAt": "2026-12-26T16:18:54+00:00",
     "refresh": "python3 scripts/protocol_map.py"
   },
   "proposals": [
@@ -208,8 +208,17 @@
       "implementations": [
         {
           "client": "Agave",
-          "status": "not_found",
-          "evidence": null
+          "status": "open",
+          "evidence": {
+            "repo": "anza-xyz/agave",
+            "number": 17685,
+            "url": "https://github.com/anza-xyz/agave/pull/17685",
+            "state": "open",
+            "mergedAt": null,
+            "updatedAt": "2026-12-25T15:05:12Z",
+            "draft": false,
+            "title": "SIMD-0723: Remove Durable Nonces"
+          }
         },
         {
           "client": "Firedancer",
