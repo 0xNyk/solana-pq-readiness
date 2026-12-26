@@ -77,6 +77,19 @@ def _size_probes(tested_at, items):
     }
 
 
+def _tested_at(results, rows):
+    """Legacy rows inherit the last full run. One measurement must have one date."""
+    stamps = set()
+    for row in rows:
+        stamp = row.get("tested_at", results["tested_at"])
+        if not isinstance(stamp, str) or datetime.fromisoformat(stamp).tzinfo is None:
+            raise ValueError("Missing test timezone")
+        stamps.add(stamp)
+    if len(stamps) != 1:
+        raise ValueError("Missing or mixed test timestamps for a single build")
+    return stamps.pop()
+
+
 def collect(results, wires):
     fixtures = [w for w in wires if w["format"] == "v2"]
     transactions = {w["transaction"] for w in fixtures}
@@ -129,11 +142,13 @@ def collect(results, wires):
         observed = set()
         versions = {}
         decoders = {}
+        build_rows = {}
         for row in results["wallets" if wallet else "tests"]:
             if row["sdk"] != package:
                 continue
             if wallet and not row["check"].startswith("reads signed transaction"):
                 continue
+            build_rows.setdefault(row["version"], []).append(row)
             outcomes = versions.setdefault(row["version"], {})
             key = row["subject" if wallet else "transaction"]
             if key not in known:
@@ -209,6 +224,7 @@ def collect(results, wires):
         # Never combine different builds to construct a passing test suite.
         if not ordered:
             raise ValueError(f"{package}: missing stable parser")
+        dates = {version: _tested_at(results, rows) for version, rows in build_rows.items()}
         current = versions[ordered[-1]]
         experimental = [
             {
@@ -221,7 +237,7 @@ def collect(results, wires):
             "package": package,
             "versions": ordered,
             "version": ordered[-1],
-            **_outcomes_fields(fixtures, lambda w: current[key_for(w)], results["tested_at"]),
+            **_outcomes_fields(fixtures, lambda w: current[key_for(w)], dates[ordered[-1]]),
             **({"experimental": experimental} if experimental else {}),
             **({"decoder": decoders[ordered[-1]]} if wallet else {}),
         }
@@ -275,6 +291,7 @@ def collect_projects(results, wires):
     if results["manifest"] != manifest():
         raise ValueError("compat/projects.json changed. Rerun compat/run.py")
     observed = {repo: {} for repo in PROJECTS}
+    project_rows = {repo: [] for repo in PROJECTS}
     for row in results["projects"]:
         repo, key = row["project"], row["transaction"]
         project = PROJECTS.get(repo)
@@ -293,12 +310,14 @@ def collect_projects(results, wires):
         controls = project.get("controls", ["legacy", "v0"])
         if formats[key] in controls and row["result"] not in {"ok", "read only"}:
             raise ValueError(f"{repo}: failed format control")
+        project_rows[repo].append(row)
         observed[repo][key] = row["result"]
     sizes = {repo: {} for repo in PROJECTS}
     for row in results["sizes"]:
         case = (row["bytes"], row["signers"])
         if row["sized"] not in sizes or case in sizes[row["sized"]] or type(row["ok"]) is not bool:
             raise ValueError(f"{row['sized']}: invalid size result")
+        project_rows[row["sized"]].append(row)
         sizes[row["sized"]][case] = row["ok"]
     evidence = {}
     for repo, outcomes in observed.items():
@@ -309,17 +328,18 @@ def collect_projects(results, wires):
         if repo.lower() in PACKAGES:
             raise ValueError(f"{repo}: mapped twice")
         project = PROJECTS[repo]
+        stamp = _tested_at(results, project_rows[repo])
         evidence[repo.lower()] = {
             "package": project["package"],
             "versions": [project["version"]],
             "version": project["version"],
             "entry": project["entry"],
             **({"source_built": True} if project.get("source_built") else {}),
-            **_outcomes_fields(fixtures, lambda w: outcomes[w["transaction"]], results["tested_at"]),
+            **_outcomes_fields(fixtures, lambda w: outcomes[w["transaction"]], stamp),
         }
         if sizes[repo]:
             evidence[repo.lower()]["size_probes"] = _size_probes(
-                results["tested_at"],
+                stamp,
                 ((size, ok) for (size, _), ok in sizes[repo].items()),
             )
     return evidence
@@ -329,8 +349,11 @@ def collect_libraries(results, wires):
     """Test the library behind each unscored project. No V2 read caps the score like a failed reader. A pass earns nothing."""
     formats = {w["transaction"]: w["format"] for w in wires}
     builds = {}
+    carrier_rows = {}
     for row in results["carriers"]:
-        build = builds.setdefault((row["sdk"], row["version"]), {})
+        identity = (row["sdk"], row["version"])
+        carrier_rows.setdefault(identity, []).append(row)
+        build = builds.setdefault(identity, {})
         key = row["transaction"]
         if key not in formats or key in build:
             raise ValueError(f"{row['sdk']} {row['version']}: unknown or duplicate fixture")
@@ -350,7 +373,7 @@ def collect_libraries(results, wires):
                 **library,
                 "fixtures": len(v2),
                 "passed": v2.count("ok"),
-                "tested_at": results["tested_at"],
+                "tested_at": _tested_at(results, carrier_rows[library["package"], library["version"]]),
             }
     return evidence
 

@@ -532,6 +532,16 @@
       "detail": "See how a readiness review documents transaction sizes, signer assumptions and proposed fixes.",
       "downstream": [],
       "commit": "7d9a47640facb04d62d4885aafd349479523d4af"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-818b9a500ec678ad5ab5",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Browse saved TxV2 transactions by size",
+      "at": "2026-12-26T05:09:12Z",
+      "category": "project",
+      "detail": "Choose a signer scenario and compare 20 saved transactions against the 8 KiB and 12 KiB limits.",
+      "downstream": [],
+      "commit": "3873196719aeb8fd84330a5503c7603e7cceeb05"
     }
   ]
 }

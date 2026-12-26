@@ -73,6 +73,42 @@ class ParserScoreTests(unittest.TestCase):
                         {**self.results, "projects": changed}, self.wires
                     )
 
+    def test_selective_project_retest_keeps_its_row_timestamp_only(self):
+        fresh = deepcopy(self.results)
+        tested_at = "2026-12-26T10:11+00:00"
+        for section in ("projects", "sizes"):
+            key = "project" if section == "projects" else "sized"
+            for row in fresh[section]:
+                if row[key] == "solana-foundation/explorer":
+                    row["tested_at"] = tested_at
+
+        evidence = runtime.collect_projects(fresh, self.wires)
+        self.assertEqual(evidence["solana-foundation/explorer"]["tested_at"], tested_at)
+        self.assertEqual(evidence["solana-foundation/explorer"]["size_probes"]["tested_at"], tested_at)
+        self.assertEqual(
+            evidence["apfitzge/agave"]["tested_at"], self.results["tested_at"]
+        )
+
+    def test_selective_project_retest_rejects_bad_or_mixed_timestamps(self):
+        for value in ("2026-12-26", "not-a-date"):
+            changed = deepcopy(self.results)
+            for row in changed["projects"]:
+                if row["project"] == "solana-foundation/explorer":
+                    row["tested_at"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                ValueError, "tested_at|timezone|isoformat"
+            ):
+                runtime.collect_projects(changed, self.wires)
+
+        mixed = deepcopy(self.results)
+        explorer = [
+            row for row in mixed["projects"] if row["project"] == "solana-foundation/explorer"
+        ]
+        explorer[0]["tested_at"] = "2026-12-26T10:11+00:00"
+        explorer[1]["tested_at"] = "2026-12-26T10:12+00:00"
+        with self.assertRaisesRegex(ValueError, "timestamp"):
+            runtime.collect_projects(mixed, self.wires)
+
     def test_every_project_is_pinned_and_probes_use_the_same_commits(self):
         for repo, project in runtime.PROJECTS.items():
             with self.subTest(repo=repo):
@@ -274,6 +310,28 @@ export const TransactionRaw = {
         for changed in (rows[1:], [*rows, rows[0]], [dict(rows[0], sized="a/b"), *rows[1:]]):
             with self.assertRaises(ValueError):
                 runtime.collect_projects({**self.results, "sizes": changed}, self.wires)
+
+    def test_selective_sdk_and_library_retests_keep_build_timestamps(self):
+        fresh = deepcopy(self.results)
+        kit_date = "2026-12-26T10:13+00:00"
+        kit = runtime.collect(self.results, self.wires)["anza-xyz/kit"]
+        for row in fresh["tests"]:
+            if row["sdk"] == kit["package"] and row["version"] == kit["version"]:
+                row["tested_at"] = kit_date
+        evidence = runtime.collect(fresh, self.wires)
+        self.assertEqual(evidence["anza-xyz/kit"]["tested_at"], kit_date)
+        self.assertEqual(
+            evidence["solana-foundation/solana-web3.js"]["tested_at"],
+            self.results["tested_at"],
+        )
+
+        library_date = "2026-12-26T10:14+00:00"
+        library = runtime.UNSCORED["allbridge-io/allbridge-core-js-sdk"]["library"]
+        for row in fresh["carriers"]:
+            if row["sdk"] == library["package"] and row["version"] == library["version"]:
+                row["tested_at"] = library_date
+        libraries = runtime.collect_libraries(fresh, self.wires)
+        self.assertEqual(libraries["allbridge-io/allbridge-core-js-sdk"]["tested_at"], library_date)
 
     def test_repositories_without_a_reader_keep_the_untested_score(self):
         tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)

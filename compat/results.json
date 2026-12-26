@@ -1,6 +1,6 @@
 {
  "tested_at": "2026-12-25T22:56+00:00",
- "manifest": "e637de09704a6c36b6a974cdf340346eb34773fcf0045a2ef06b12e93f308bfa",
+ "manifest": "15a9b534e08694aad81100f0c830fefde386f524b3d538567dbde0b14677661d",
  "tests": [
   {
    "sdk": "@solana/web3.js",
@@ -1309,58 +1309,65 @@
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "solana-foundation/explorer",
    "sdk": "Solana Explorer parsers",
-   "version": "0af6482b",
+   "version": "c3a7400e",
    "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
    "result": "ok",
-   "error": ""
+   "error": "",
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "project": "helius-labs/helius-sdk",
@@ -5066,31 +5073,36 @@
    "sized": "solana-foundation/explorer",
    "bytes": 8192,
    "signers": 1,
-   "ok": true
+   "ok": true,
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "sized": "solana-foundation/explorer",
    "bytes": 8192,
    "signers": 2,
-   "ok": true
+   "ok": true,
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "sized": "solana-foundation/explorer",
    "bytes": 12288,
    "signers": 1,
-   "ok": true
+   "ok": true,
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "sized": "solana-foundation/explorer",
    "bytes": 12288,
    "signers": 2,
-   "ok": true
+   "ok": true,
+   "tested_at": "2026-12-26T10:19+00:00"
   },
   {
    "sized": "solana-foundation/explorer",
    "bytes": 12288,
    "signers": 3,
-   "ok": true
+   "ok": true,
+   "tested_at": "2026-12-26T10:19+00:00"
   }
  ],
  "dependents": [

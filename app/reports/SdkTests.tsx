@@ -47,11 +47,14 @@ function complete(tests: Test[]) {
 }
 const passes = (tests: Test[]) =>
   complete(tests) && tests.every((t) => t.result === "ok");
+const testedAt = (test: { version: string; tested_at?: string }) =>
+  test.tested_at ?? results.tested_at;
 const all = [
   ...Map.groupBy(results.tests, (t) => t.sdk + "@" + t.version).values(),
 ].map((tests) => ({
   sdk: tests[0].sdk,
   version: tests[0].version,
+  testedAt: testedAt(tests[0]),
   language: languages[tests[0].sdk] ?? "TypeScript",
   experimental: !/^\d+\.\d+\.\d+$/.test(tests[0].version),
   cells: formats.map(({ key }) =>
@@ -63,6 +66,7 @@ const projects = [
 ].map(([project, tests]) => ({
   sdk: project,
   version: tests[0].version,
+  testedAt: testedAt(tests[0]),
   language: tests[0].sdk,
   experimental: false,
   cells: formats.map(({ key }) =>
@@ -136,6 +140,12 @@ function Table({ label, rows }: { label: string; rows: typeof all }) {
                 <small style={{ display: "block" }}>
                   {s.language} · <span>{s.version}</span>
                 </small>
+                <small style={{ display: "block" }}>
+                  Tested{" "}
+                  <time style={{ whiteSpace: "nowrap" }} dateTime={s.testedAt}>
+                    {s.testedAt.slice(0, 10)}
+                  </time>
+                </small>
               </td>
               {s.cells.map((tests, i) => (
                 <td
@@ -163,9 +173,7 @@ export default function SdkTests() {
     >
       <div className="replay-head">
         <div>
-          <div className="sim-eyebrow">
-            Run on {results.tested_at.slice(0, 10)} UTC · pinned versions
-          </div>
+          <div className="sim-eyebrow">Pinned versions · Test dates in UTC</div>
           <h2 id="sdk-tests-heading">Which Solana SDKs can handle V2 today?</h2>
           <p className="sim-sub">
             Each SDK reads real finalized transactions and writes them back. A

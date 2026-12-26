@@ -1,6 +1,1 @@
-[
-  {
-    "repo": "solana-foundation/explorer",
-    "reason": "packages/parsers/package.json changed since the V2 test."
-  }
-]
+[]

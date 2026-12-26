@@ -187,6 +187,17 @@ test("project tests list every result and link from the report", async ({
         .getByRole("cell")
         .nth(1),
     ).toHaveText("Works");
+  for (const repo of ["solana-foundation/explorer", "apfitzge/agave"]) {
+    const evidence = pq.repos.find(
+      (row) => row.repo === repo,
+    )!.runtime_evidence!;
+    const date = section
+      .getByRole("row")
+      .filter({ has: page.getByText(repo, { exact: true }) })
+      .locator("time");
+    await expect(date).toHaveAttribute("datetime", evidence.tested_at);
+    await expect(date).toHaveText(evidence.tested_at.slice(0, 10));
+  }
   await page.goto("/repositories/solana-foundation/explorer/");
   const proof = page.locator(".runtime-summary");
   await expect(proof).toContainText("decodeWireTransaction");

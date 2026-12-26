@@ -131,7 +131,9 @@ For an existing pull request workflow, pin the [composite GitHub Action](action.
 
 Pass `--sarif` to `solpq.py check` to emit SARIF 2.1.0 directly to stdout (mutually exclusive with `--json`, preserving `--fail-on-regression` exit code 1 semantics).
 
-When updating a single compatibility probe, run `python3 compat/run.py --list-probes` to inspect available probe names, then run `python3 compat/run.py --only <probe>` or `python3 compat/run.py --repo <owner/repo>` to re-run only the matching probe(s) and merge their updated rows into `compat/results.json`. Keep `python3 compat/run.py --check` for strict full-suite verification.
+Run `python3 compat/run.py --list-probes` to see the available probes. Use `python3 compat/run.py --repo solana-foundation/explorer` to refresh Explorer’s reader and size measurements. The shared probe runs all its readers, but only Explorer’s rows are replaced. Use `--only apps` to refresh the entire group. Package and carrier requests refresh the corresponding shared probes.
+
+In `compat/results.json`, rows from selective runs carry their own UTC `tested_at`. Other rows inherit the suite timestamp, which stays fixed until a full run. Each reader’s fixtures and size probes must agree on the date. A full `python3 compat/run.py --check` compares pinned builds and results independently of timestamps.
 
 ## Which branches and releases count?
 

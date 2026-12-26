@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T23:37:37Z",
-  "audit_date": "Dec 25, 2026",
+  "generated_at": "2026-12-26T10:20:25Z",
+  "audit_date": "Dec 26, 2026",
   "edgenet_version": "5.0.0-alpha.2",
   "total_repos": 250,
   "avg_score": 28.5,
@@ -67,17 +67,67 @@
       "repo": "solana-foundation/explorer",
       "url": "https://github.com/solana-foundation/explorer",
       "category": "Wallets, Infra & Core Baseline",
-      "stars": 901,
+      "stars": 902,
       "language": "TypeScript",
       "default_branch": "master",
-      "head_sha": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
-      "short_sha": "b60cf5c0",
-      "pushed_at": "2026-12-22",
-      "files_scanned": 1511,
+      "head_sha": "c3a7400e0a9d3929380c357063af2f53411d805e",
+      "short_sha": "c3a7400e",
+      "pushed_at": "2026-12-26",
+      "files_scanned": 1527,
       "runtime_status": "PASSED",
+      "runtime_evidence": {
+        "package": "Solana Explorer parsers",
+        "versions": [
+          "c3a7400e"
+        ],
+        "version": "c3a7400e",
+        "entry": "decodeWireTransaction",
+        "source_built": true,
+        "fixtures": 4,
+        "passed": 4,
+        "unreadable": 0,
+        "tested_at": "2026-12-26T10:19+00:00",
+        "outcomes": [
+          {
+            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+            "bytes": 3898,
+            "result": "ok"
+          },
+          {
+            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+            "bytes": 3906,
+            "result": "ok"
+          },
+          {
+            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+            "bytes": 4013,
+            "result": "ok"
+          },
+          {
+            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+            "bytes": 8192,
+            "result": "ok"
+          }
+        ],
+        "size_probes": {
+          "tested_at": "2026-12-26T10:19+00:00",
+          "exact_at_limit": {
+            "8192": {
+              "passed": 2,
+              "tested": 2
+            },
+            "12288": {
+              "passed": 3,
+              "tested": 3
+            }
+          }
+        }
+      },
       "source_score": 80,
       "source_points": 40,
       "runtime_points": 20,
+      "kib12_points": 10,
+      "pq_runtime_points": 0,
       "score": 70,
       "max_score": 100,
       "grade": "MODERATE",
@@ -104,14 +154,14 @@
           "evidence": [
             {
               "file": "packages/parsers/src/transaction/size.ts",
-              "line": 12,
-              "url": "https://github.com/solana-foundation/explorer/blob/b60cf5c04470b9ceac0bde7d04b036db7c6b59f0/packages/parsers/src/transaction/size.ts#L12",
+              "line": 22,
+              "url": "https://github.com/solana-foundation/explorer/blob/c3a7400e0a9d3929380c357063af2f53411d805e/packages/parsers/src/transaction/size.ts#L22",
               "snippet": "const SIGNATURE_BYTES = 64;"
             },
             {
               "file": "app/entities/signature-scheme/lib/signature-scheme.ts",
               "line": 2,
-              "url": "https://github.com/solana-foundation/explorer/blob/b60cf5c04470b9ceac0bde7d04b036db7c6b59f0/app/entities/signature-scheme/lib/signature-scheme.ts#L2",
+              "url": "https://github.com/solana-foundation/explorer/blob/c3a7400e0a9d3929380c357063af2f53411d805e/app/entities/signature-scheme/lib/signature-scheme.ts#L2",
               "snippet": "import { isMlDsa44Signature, SIGNATURE_SCHEME, type TypedSignature } from '@explorer/parsers/..."
             }
           ]
@@ -132,7 +182,7 @@
             {
               "file": "app/utils/verified-builds.tsx",
               "line": 325,
-              "url": "https://github.com/solana-foundation/explorer/blob/b60cf5c04470b9ceac0bde7d04b036db7c6b59f0/app/utils/verified-builds.tsx#L325",
+              "url": "https://github.com/solana-foundation/explorer/blob/c3a7400e0a9d3929380c357063af2f53411d805e/app/utils/verified-builds.tsx#L325",
               "snippet": "const [pda] = PublicKey.findProgramAddressSync("
             }
           ]
@@ -163,59 +213,9 @@
         "jsManifest": true
       },
       "source_check": {
-        "files": 1511,
+        "files": 1527,
         "manifests": 30,
-        "sha256": "793b1a2913def953be80aec70525ac7738eb26f4d719e0972e840f69cd7d3949"
-      },
-      "kib12_points": 10,
-      "pq_runtime_points": 0,
-      "runtime_evidence": {
-        "package": "Solana Explorer parsers",
-        "versions": [
-          "0af6482b"
-        ],
-        "version": "0af6482b",
-        "entry": "decodeWireTransaction",
-        "source_built": true,
-        "fixtures": 4,
-        "passed": 4,
-        "unreadable": 0,
-        "tested_at": "2026-12-25T22:56+00:00",
-        "outcomes": [
-          {
-            "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
-            "bytes": 3898,
-            "result": "ok"
-          },
-          {
-            "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
-            "bytes": 3906,
-            "result": "ok"
-          },
-          {
-            "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
-            "bytes": 4013,
-            "result": "ok"
-          },
-          {
-            "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
-            "bytes": 8192,
-            "result": "ok"
-          }
-        ],
-        "size_probes": {
-          "tested_at": "2026-12-25T22:56+00:00",
-          "exact_at_limit": {
-            "8192": {
-              "passed": 2,
-              "tested": 2
-            },
-            "12288": {
-              "passed": 3,
-              "tested": 3
-            }
-          }
-        }
+        "sha256": "19e3aad19ccb53a5e58589d71f7603fe205e131d89334bd20652845caee38848"
       }
     },
     {
