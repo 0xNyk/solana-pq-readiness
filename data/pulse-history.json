@@ -651,7 +651,7 @@
       "category": "project",
       "detail": "Follow SIMD-0723 from the custody roadmap to the Agave change, gate evidence and offline signer reports. An open PR does not establish activation.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-e7a8740c01e27d5de475",
@@ -661,7 +661,7 @@
       "category": "project",
       "detail": "Compare a local checkout with the exact commit used for a PQ or Constellation report. The two indexes can use different commits.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-eb2042d4e44fb3fb45c8",
@@ -671,7 +671,7 @@
       "category": "project",
       "detail": "Open a finding from a repository report, GitHub summary or SARIF rule for a test plan and read-only review prompt.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-db7811d518d4a3ac3d76",
@@ -681,7 +681,7 @@
       "category": "project",
       "detail": "See which checks lost points, even when the overall source score improved. Regenerate older workflows to enable job summaries.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-6cc8ade61e3cdc2158e4",
@@ -691,7 +691,7 @@
       "category": "project",
       "detail": "Generate one workflow with independent PQ and Constellation checks. A failure in one leaves the other running.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-2cb7bd63dc055f547d79",
@@ -701,7 +701,7 @@
       "category": "project",
       "detail": "Opening a project link now loads the requested repository before enabling copy and download controls.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-a1132466c0e50eba5977",
@@ -711,7 +711,7 @@
       "category": "project",
       "detail": "Choose branch changes to compare your checkout with the merge base. Local checks and agent prompts share the target ref.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-2979e06bcb891439a4f4",
@@ -721,7 +721,7 @@
       "category": "project",
       "detail": "Report navigation can restore your filtered list even when the browser hides the previous URL.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-f2bed272a24107bf11a3",
@@ -731,7 +731,7 @@
       "category": "project",
       "detail": "Copy the search, filters and sort order without unrelated URL parameters. Returning from a report restores the selected row.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-e58de8bc66abe8a7fc3f",
@@ -741,7 +741,7 @@
       "category": "project",
       "detail": "Repository rows and tables adapt to narrow screens and enlarged text.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-07515429e6c0ae5934f3",
@@ -751,7 +751,7 @@
       "category": "project",
       "detail": "Search for a section from the header or use the footer to jump to developer tools and public data.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-2912e220b2e90d1f1c53",
@@ -761,7 +761,7 @@
       "category": "project",
       "detail": "Repository reports show test outcomes and let you copy the evidence for review.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-bfd19ac1c19e8034e2c8",
@@ -771,7 +771,7 @@
       "category": "project",
       "detail": "Choose a repository from the readiness map or search and open its report or developer tools.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-73787fc1fc687407492a",
@@ -781,7 +781,7 @@
       "category": "project",
       "detail": "Shared text sizes and spacing keep labels and evidence consistent across the site.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-236c7cf4a5b387b08f1b",
@@ -791,7 +791,7 @@
       "category": "project",
       "detail": "Inspect the saved wire results for the Jupiter response reader. The replay covers the reader only.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-4ddd6ef2b2db61030064",
@@ -802,7 +802,7 @@
       "detail": "2 of 7 saved transactions returned identical bytes in a local replay. Full application untested.",
       "downstream": [],
       "evidenceFile": "allbridge-reader",
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-233e762fabb5e6d53df9",
@@ -812,7 +812,7 @@
       "category": "project",
       "detail": "Compare resolved package versions and the projects that depend on each release.",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-a1033f1e08f4a776285c",
@@ -831,7 +831,7 @@
         "WalletConnect/walletconnect-solana-adapter"
       ],
       "evidenceFile": "reviewed-retests",
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-a5c69b4963dbd7f7bbdf",
@@ -846,7 +846,7 @@
         "Squads-Protocol/public-v4-client"
       ],
       "evidenceFile": "reviewed-retests",
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-6c13f80f83c61f67ece7",
@@ -857,7 +857,7 @@
       "detail": "3/3 control passes and 0/4 V2 passes on saved transactions. Check the application separately.",
       "downstream": [],
       "evidenceFile": "reviewed-retests",
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-f12aae18b0882eaf30fc",
@@ -868,7 +868,7 @@
       "detail": "3/3 control passes and 4/4 V2 passes on saved transactions. Check the application separately.",
       "downstream": [],
       "evidenceFile": "reviewed-retests",
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     },
     {
       "id": "https://solpq.xyz/pulse/#update-4d2f273e34cf81a16136",
@@ -878,7 +878,7 @@
       "category": "protocol",
       "detail": "Remove Durable Nonces · Pull request open",
       "downstream": [],
-      "commit": "e3d6a98140c0a1b6fff9f02b7aeb6ca5282e1a63"
+      "commit": "5defcb024c1c6c2c1c62dfa266782932607d6657"
     }
   ]
 }

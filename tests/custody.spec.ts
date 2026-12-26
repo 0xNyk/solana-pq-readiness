@@ -56,7 +56,7 @@ test("offline signer reports keep their review evidence links visible", async ({
   await page.goto("/repositories/blueshift-gg/vector/#pq-evidence");
   await expect(
     page.locator('a[href="https://github.com/blueshift-gg/vector-mldsa44"]'),
-  ).toBeVisible();
+  ).toHaveText("ML-DSA-44 verifier repository ↗");
 
   await page.goto(
     "/repositories/solana-program/programmatic-signer/#pq-evidence",
@@ -65,5 +65,7 @@ test("offline signer reports keep their review evidence links visible", async ({
     page.locator(
       'a[href="https://github.com/solana-program/programmatic-signer/pull/208"]',
     ),
-  ).toBeVisible();
+  ).toHaveText("ML-DSA-44 verifier PR #208 ↗");
+  await page.getByRole("link", { name: "Compare offline signers →" }).click();
+  await expect(page.locator("#offline-signing")).toBeInViewport();
 });
