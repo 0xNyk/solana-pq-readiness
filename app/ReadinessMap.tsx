@@ -1,6 +1,11 @@
 "use client";
 
-import { type PointerEvent, useState } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  useState,
+  useMemo,
+} from "react";
 import { checksFor, tierOf, tiers, type Summary } from "../lib/audit";
 import { reportPath } from "../lib/site";
 import Icon from "./Icon";
@@ -27,35 +32,58 @@ const labels: Record<string, string> = {
   ),
 };
 
+// Each block of 250 repositories forms a ten-row Solana mark.
+// A partial block shows only the available repositories.
+function tilePosition(index: number) {
+  const row = Math.floor(index / 25) % 10;
+  return {
+    "--offset": [100, 0, -100, -150, -50, 50, 150, 100, 0, -100][row] + "%",
+    marginTop:
+      row === 3 || row === 7 || (index >= 250 && row === 0) ? "85%" : undefined,
+  } as CSSProperties;
+}
+
 export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const [layer, setLayer] = useState("overall");
   const [repo, setRepo] = useState(all[0]?.repo ?? "");
-  if (!all.length) return null;
-  const kind = all[0].kind ?? "pq";
+  const [highlight, setHighlight] = useState<string>();
+  const kind = all[0]?.kind ?? "pq";
   const isCon = kind === "constellation";
   const checks = checksFor(kind);
   const mapId = kind + "-map";
   const check = checks.findIndex(({ key }) => key === layer);
-  const overall = check === -1;
   const runtime = layer === "runtime";
-  const stateOf = (row: Summary): string =>
-    runtime
-      ? (row.runtime_status ?? "UNTESTED")
+  const overall = check === -1 && !runtime;
+  // Build once per layer. Moving the selection only changes the active tile.
+  const { rows, states, groups } = useMemo(() => {
+    const legend = runtime
+      ? ["PASSED", "PARTIAL", "LIBRARY", "FAILED", "UNTESTED", "NO_READER"]
       : overall
-        ? tierOf(row)
-        : row.statuses[check];
-  const legend: string[] = runtime
-    ? ["PASSED", "PARTIAL", "LIBRARY", "FAILED", "UNTESTED", "NO_READER"]
-    : overall
-      ? Object.keys(tiers).filter((key) =>
-          isCon ? !/SOURCE|MINIMAL/.test(key) : key !== "UNOBSERVED",
-        )
-      : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
-  // Group equal colors. Rows arrive sorted by score, and the sort is stable.
-  const rows = [...all].sort(
-    (a, b) => legend.indexOf(stateOf(a)) - legend.indexOf(stateOf(b)),
-  );
-  const states = rows.map(stateOf);
+        ? Object.keys(tiers).filter((key) =>
+            isCon ? !/SOURCE|MINIMAL/.test(key) : key !== "UNOBSERVED",
+          )
+        : ["PASS", "PARTIAL", isCon ? "UNOBSERVED" : "FAIL"];
+    const stateOf = (row: Summary): string =>
+      runtime
+        ? (row.runtime_status ?? "UNTESTED")
+        : overall
+          ? tierOf(row)
+          : row.statuses[check];
+    const byState = new Map<string, Summary[]>();
+    for (const row of all) {
+      const state = stateOf(row);
+      const group = byState.get(state);
+      if (group) group.push(row);
+      else byState.set(state, [row]);
+    }
+    const groups = legend.map((state) => ({
+      state,
+      items: byState.get(state) ?? [],
+    }));
+    const rows = groups.flatMap((group) => group.items);
+    return { rows, states: rows.map(stateOf), groups };
+  }, [all, check, runtime, overall, isCon]);
+  if (!rows.length) return null;
   const index = Math.max(
     0,
     rows.findIndex((row) => row.repo === repo),
@@ -69,13 +97,12 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
   const step = (direction: number) =>
     setRepo(rows[Math.max(0, Math.min(last, index + direction))].repo);
 
-  // Touch browsers can redirect clicks to a neighboring slanted strip.
   // Hit-test the original pointer coordinates before the synthetic click.
   function selectAt(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary) return;
-    const strip = document.elementFromPoint(event.clientX, event.clientY);
-    if (!strip || !event.currentTarget.contains(strip)) return;
-    const next = strip.getAttribute("data-repo");
+    const tile = document.elementFromPoint(event.clientX, event.clientY);
+    if (!tile || !event.currentTarget.contains(tile)) return;
+    const next = tile.getAttribute("data-repo");
     if (next) setRepo(next);
   }
 
@@ -85,87 +112,12 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
       id={mapId}
       aria-label={isCon ? "Constellation readiness map" : "PQ readiness map"}
     >
-      <div
-        className={styles.mark}
-        role="slider"
-        tabIndex={0}
-        aria-label="Repository"
-        aria-valuemin={1}
-        aria-valuemax={rows.length}
-        aria-valuenow={index + 1}
-        aria-valuetext={description}
-        aria-describedby={mapId + "-hint"}
-        onPointerDown={(event) => {
-          if (event.button === 0)
-            event.currentTarget.setPointerCapture(event.pointerId);
-        }}
-        onPointerMove={(event) => {
-          if (
-            event.buttons === 1 &&
-            event.currentTarget.hasPointerCapture(event.pointerId)
-          )
-            selectAt(event);
-        }}
-        onPointerUp={(event) => {
-          if (
-            event.button === 0 &&
-            event.currentTarget.hasPointerCapture(event.pointerId)
-          )
-            selectAt(event);
-        }}
-        onKeyDown={(event) => {
-          switch (event.key) {
-            case "Home":
-              setRepo(rows[0].repo);
-              break;
-            case "End":
-              setRepo(rows[last].repo);
-              break;
-            case "ArrowRight":
-            case "ArrowUp":
-              step(1);
-              break;
-            case "ArrowLeft":
-            case "ArrowDown":
-              step(-1);
-              break;
-            default:
-              return;
-          }
-          event.preventDefault();
-        }}
-      >
-        {[0, 1, 2].map((band) => {
-          const start = Math.round((rows.length * band) / 3);
-          const end = Math.round((rows.length * (band + 1)) / 3);
-          return (
-            <div key={band} className={styles.band}>
-              {rows.slice(start, end).map((row, offset) => {
-                const i = start + offset;
-                return (
-                  <span
-                    key={row.repo}
-                    data-repo={row.repo}
-                    data-state={states[i]}
-                    data-selected={i === index || undefined}
-                    title={
-                      row.name +
-                      " · " +
-                      labels[states[i]] +
-                      " · " +
-                      row.score +
-                      "/" +
-                      (row.max_score ?? 100)
-                    }
-                  />
-                );
-              })}
-            </div>
-          );
-        })}
-      </div>
-      <div className={styles.key}>
-        <div className={styles.mode}>
+      <div className={styles.heading}>
+        <div>
+          <strong>Repository map</strong>
+          <span>One tile per repository</span>
+        </div>
+        <label className={styles.mode}>
           <span>Color by</span>
           <select
             aria-label="Color by"
@@ -180,20 +132,117 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
               </option>
             ))}
           </select>
+        </label>
+      </div>
+      <div className={styles.plot}>
+        <div
+          className={styles.mark}
+          role="slider"
+          tabIndex={0}
+          aria-label="Repository"
+          aria-valuemin={1}
+          aria-valuemax={rows.length}
+          aria-valuenow={index + 1}
+          aria-valuetext={description}
+          aria-describedby={mapId + "-hint"}
+          onPointerDown={(event) => {
+            if (event.button === 0)
+              event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            if (
+              event.buttons === 1 &&
+              event.currentTarget.hasPointerCapture(event.pointerId)
+            )
+              selectAt(event);
+          }}
+          onPointerUp={(event) => {
+            if (
+              event.button === 0 &&
+              event.currentTarget.hasPointerCapture(event.pointerId)
+            )
+              selectAt(event);
+          }}
+          onKeyDown={(event) => {
+            switch (event.key) {
+              case "Home":
+                setRepo(rows[0].repo);
+                break;
+              case "End":
+                setRepo(rows[last].repo);
+                break;
+              case "ArrowRight":
+              case "ArrowUp":
+                step(1);
+                break;
+              case "ArrowLeft":
+              case "ArrowDown":
+                step(-1);
+                break;
+              default:
+                return;
+            }
+            event.preventDefault();
+          }}
+        >
+          {rows.map((row, i) => (
+            <span
+              key={row.repo}
+              style={tilePosition(i)}
+              data-repo={row.repo}
+              data-state={states[i]}
+              data-selected={i === index || undefined}
+              data-dim={(highlight && highlight !== states[i]) || undefined}
+              title={
+                row.name +
+                " · " +
+                labels[states[i]] +
+                " · " +
+                row.score +
+                "/" +
+                (row.max_score ?? 100)
+              }
+            />
+          ))}
         </div>
-        <dl className={overall ? styles.coverage : undefined}>
-          {legend.map((state) => (
-            <div key={state} data-state={state}>
-              <dt>{labels[state]}</dt>
-              <dd>{states.filter((s) => s === state).length}</dd>
+        <dl className={styles.key}>
+          {groups.map(({ state, items }) => (
+            <div
+              key={state}
+              data-state={state}
+              data-active={states[index] === state || undefined}
+            >
+              <dt>
+                <button
+                  type="button"
+                  disabled={!items.length}
+                  aria-label={
+                    labels[state] +
+                    ", " +
+                    items.length +
+                    (items.length === 1 ? " repository" : " repositories")
+                  }
+                  onMouseEnter={() => items.length && setHighlight(state)}
+                  onMouseLeave={() => setHighlight(undefined)}
+                  onFocus={() => setHighlight(state)}
+                  onBlur={() => setHighlight(undefined)}
+                  onClick={() => {
+                    setRepo(items[0].repo);
+                    setHighlight(undefined);
+                  }}
+                >
+                  {labels[state]}
+                </button>
+              </dt>
+              <dd>{items.length}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div className={styles.readout}>
-        <div>
+      <div className={styles.readout} data-state={states[index]}>
+        <div aria-live="polite" aria-atomic="true">
           <span id={mapId + "-hint"}>
-            Select a strip · Repo {index + 1} of {rows.length}
+            Repository {index + 1} of {rows.length}
           </span>
           <a
             href={reportPath(selected.repo) + (isCon ? "#constellation" : "")}
