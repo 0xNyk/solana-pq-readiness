@@ -162,15 +162,19 @@ export default async function Report(props: Props) {
               </a>
             </div>
           </div>
-          <div className={styles.scorePanel}>
+          <div
+            className={styles.scorePanel}
+            style={
+              {
+                "--full-rows": Math.floor(percent / 10),
+                "--remainder": percent % 10,
+                "--grade": `var(--${tier.color})`,
+              } as CSSProperties
+            }
+          >
             <div
               className={styles.gauge}
-              style={
-                {
-                  "--score": `${percent}%`,
-                  "--grade": `var(--${tier.color})`,
-                } as CSSProperties
-              }
+              role="img"
               aria-label={`${repo.score} of ${maximum} points, ${readiness}`}
             >
               <div>

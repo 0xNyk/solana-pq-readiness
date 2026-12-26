@@ -7,12 +7,13 @@
   display: block;
   width: 180px;
   max-width: 100%;
-  height: 8px;
+  height: 10px;
+  background: var(--raised);
+  mask-image: var(--tile-mask);
   margin-bottom: 4px;
 }
 .bar span {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
-  background: #e76624;
+  background: var(--orange);
 }

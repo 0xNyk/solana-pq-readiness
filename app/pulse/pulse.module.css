@@ -32,7 +32,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(265px, 28%);
   gap: clamp(24px, 5vw, 70px);
-  padding: 30px 0;
+  padding: 34px 0;
 }
 .grid aside {
   align-self: start;
@@ -43,15 +43,14 @@
 .status,
 .digest {
   border: 1px solid var(--control);
-  border-radius: 14px;
-  background: var(--panel);
-  padding: 20px;
+  border-radius: 18px;
+  background: var(--chart-panel);
+  padding: 21px;
   font-size: 14px;
 }
 .status {
-  background:
-    linear-gradient(112deg, #15283b, transparent),
-    var(--panel) url(/filaments.svg) right bottom / auto 100% no-repeat;
+  background: linear-gradient(125deg, #123036 0%, #0e1622 54%);
+  border-color: #285451;
 }
 .status strong,
 .status small {
@@ -102,6 +101,16 @@
 .count {
   justify-content: space-between;
 }
+.stream {
+  min-width: 0;
+}
+.tools {
+  margin: -10px -12px 0;
+  padding: 12px;
+  border: 1px solid var(--control);
+  border-radius: 18px;
+  background: var(--chart-panel);
+}
 .tools input,
 .page button {
   font: 500 14px var(--ui-font);
@@ -138,7 +147,9 @@
   border-color: #37716e;
 }
 .count {
-  min-height: 46px;
+  min-height: 50px;
+  margin-top: 12px;
+  padding: 0 3px;
   color: var(--muted);
   font: 12px var(--mono-font);
 }
@@ -162,7 +173,7 @@
   margin-left: 6px;
   border-left: 1px solid var(--control);
   position: relative;
-  padding: 22px 0 18px 25px;
+  padding: 22px 14px 18px 25px;
 }
 .item[data-kind="validators"] {
   --tint: var(--blue);
@@ -242,8 +253,8 @@
   position: relative;
   border: 1px solid var(--control);
   overflow: hidden;
-  background: var(--panel);
-  border-radius: 10px;
+  background: var(--chart-panel);
+  border-radius: 14px;
   padding: 16px;
   gap: 6px;
   font-size: 14px;
@@ -285,7 +296,7 @@
   padding: 13px 18px;
   background: linear-gradient(105deg, #122631, var(--panel));
   border: 1px solid var(--control);
-  border-radius: 12px;
+  border-radius: 16px;
   color: var(--soft);
   gap: 6px 16px;
   font-size: 14px;
@@ -332,6 +343,9 @@
   }
   .grid {
     padding-top: 16px;
+  }
+  .tools {
+    margin-inline: 0;
   }
   .jump {
     display: none;
@@ -383,6 +397,10 @@
   .strip svg {
     width: 24px;
   }
+  .tools {
+    padding: 10px;
+    border-radius: 14px;
+  }
 }
 
 .item {
@@ -390,7 +408,7 @@
 }
 .item:target,
 .item[data-target="true"] {
-  background: var(--panel);
+  background: linear-gradient(90deg, #132330, transparent 78%);
   box-shadow: inset 2px 0 var(--tint);
 }
 .item .timestamp {

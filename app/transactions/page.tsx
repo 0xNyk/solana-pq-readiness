@@ -11,6 +11,7 @@ import InvalidTests from "../reports/InvalidTests";
 import ProviderTests from "../reports/ProviderTests";
 import Simulator from "../Simulator";
 
+const versions = study.groups["All non-vote transactions"].versions;
 const path = "/transactions/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
@@ -21,7 +22,19 @@ const failCount = snapshot.repos.filter(
 
 export default function Page() {
   return (
-    <ReportPage path={path}>
+    <ReportPage
+      path={path}
+      summary={{
+        title: "Non-vote sample",
+        section: "replay",
+        groups: Object.entries(versions).map(
+          ([key, count]): [string, number] => [
+            key === "legacy" ? "Legacy" : "V" + key,
+            count,
+          ],
+        ),
+      }}
+    >
       <ReplayTools
         sample={study.groups["Jupiter v6"].examples.rescued.signature}
       />

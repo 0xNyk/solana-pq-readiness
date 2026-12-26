@@ -2,9 +2,9 @@
   display: grid;
   grid-template-columns: 1.55fr 1fr;
   border: 1px solid var(--control);
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
-  background: var(--panel);
+  background: var(--chart-panel);
 }
 .space {
   position: relative;
@@ -13,7 +13,7 @@
   background:
     radial-gradient(circle, #172b43 0%, transparent 68%),
     radial-gradient(#253245 1px, transparent 1px) center / 18px 18px,
-    #090f19;
+    #090e17;
   isolation: isolate;
 }
 .space canvas,
@@ -71,10 +71,18 @@
   border-color: var(--color);
   box-shadow: 0 0 16px #9aa8ff4d;
 }
+.map .space button[data-level]:focus-visible {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 3px #090e17,
+    0 0 0 5px var(--color);
+  outline: 0;
+}
 .side {
   padding: clamp(16px, 2.4vw, 36px);
   align-self: center;
   min-width: 0;
+  border-left: 1px solid var(--control);
 }
 .side h3 {
   margin: 6px 0;
@@ -110,10 +118,23 @@
 .controls button {
   min-width: 44px;
 }
+.controls {
+  margin-top: 18px;
+  padding: 8px;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  background: #111d2b;
+}
+.controls small {
+  width: 100%;
+  padding: 0 4px 2px;
+}
 .card {
   margin-top: 16px;
-  border-top: 1px solid var(--control);
-  padding-top: 10px;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  padding: 14px;
+  background: #111d2b;
   min-height: 125px;
   font-size: 14px;
 }
@@ -134,7 +155,9 @@
     aspect-ratio: 1;
   }
   .side {
-    padding-top: 0;
+    padding-top: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--control);
   }
   .card {
     min-height: 100px;
@@ -142,7 +165,7 @@
 }
 .caption {
   position: absolute;
-  inset: 5px 8px auto;
+  inset: 12px 12px auto;
   z-index: 1;
   pointer-events: none;
   color: #e5eeff;
@@ -152,6 +175,10 @@
   overflow: hidden;
   white-space: nowrap;
   text-shadow: 0 1px 3px #090f19;
+  padding: 5px 8px;
+  border: 1px solid #2d3b5070;
+  border-radius: 999px;
+  background: #090e17b8;
 }
 .space:not([data-mode="ready"]) :is(canvas, svg) {
   touch-action: auto;
