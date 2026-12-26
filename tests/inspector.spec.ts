@@ -10,6 +10,7 @@ import fees from "../replay/fees.json";
 import inclusion from "../replay/inclusion.json";
 import costs from "./fixtures/requested-costs.json";
 import saved from "../public/replay-examples.json";
+import replayRows from "../public/replay-rows.json";
 import { encodeBase58 } from "../lib/sdk/pda";
 import {
   fromBase64,
@@ -49,6 +50,9 @@ async function blockRpc(page: Page) {
 }
 
 test("rebuilds every example to the size the Python replay measured", () => {
+  expect(replayRows.map((row) => row.signature).sort()).toEqual(
+    Object.keys(saved).sort(),
+  );
   const all = examples.map(([, e]) => rebuild(fromBase64(e.transaction)));
   expect(new Set(all.map((tx) => tx.format))).toEqual(
     new Set(["legacy", "v0", "V1"]),
@@ -143,6 +147,11 @@ test("explains missing history and never sends pasted bytes", async ({
   const calls = await blockRpc(page);
   await page.goto("/transactions/");
   const box = page.getByLabel("Signature or base64 transaction");
+  const sampleRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/replay-examples.json")
+      sampleRequests.push(request.url());
+  });
   const missing = "1".repeat(64);
   await box.fill(missing);
   await box.press("Enter");
@@ -150,6 +159,7 @@ test("explains missing history and never sends pasted bytes", async ({
     "about 30 hours",
   );
   expect(calls).toHaveLength(1);
+  expect(sampleRequests).toEqual([]);
   await expect(page).not.toHaveURL(/sig=/);
 
   const [signature, example] = examples[0];

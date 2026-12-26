@@ -146,3 +146,48 @@ test("editing during sample lookup prevents a stale RPC fallback", async ({
   await expect(page.locator("#inspector [role=alert]")).toHaveCount(0);
   expect(calls).toEqual([]);
 });
+
+test("a missing saved transaction can be retried without contacting public RPC", async ({
+  page,
+}) => {
+  const calls = await blockRpc(page);
+  await page.route(
+    "**/replay-examples.json",
+    (route) => route.fulfill({ status: 503, body: "Unavailable" }),
+    { times: 1 },
+  );
+  await page.goto(`/transactions/?sig=${signature}#inspector`);
+  await expect(page.locator("#inspector [role=alert]")).toContainText(
+    "Check size to retry",
+  );
+  await page.getByRole("button", { name: "Check size" }).click();
+  await expect(page.getByTestId("inspection")).toBeVisible();
+  expect(calls).toEqual([]);
+});
+
+test("late inspection preserves a newer replay filter URL", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/replay-examples.json", async (route) => {
+    await gate;
+    await route.fulfill({ json: saved });
+  });
+  const started = page.waitForRequest("**/replay-examples.json");
+  await page.goto(`/transactions/?sig=${signature}#inspector`, {
+    waitUntil: "domcontentloaded",
+  });
+  await started;
+  await page
+    .locator("#saved-replay")
+    .getByRole("combobox", { name: "Program" })
+    .selectOption("Squads v4");
+  const filtered = page.url();
+  expect(new URL(filtered).searchParams.has("sig")).toBe(false);
+  release();
+  await expect(page.getByTestId("inspection")).toBeVisible();
+  expect(page.url()).toBe(filtered);
+});
