@@ -68,7 +68,7 @@ test("rank exact SDK locks and open the correct application on mobile", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
-  await target.getByRole("link").first().click();
+  await target.getByRole("link", { name: row.projects[0].repo }).click();
   await expect(page.locator("#retest-plan")).toContainText(
     row.projects[0].repo,
   );

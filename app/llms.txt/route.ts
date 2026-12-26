@@ -18,6 +18,10 @@ SolPQ publishes evidence about post-quantum transaction compatibility across the
 - Recorded payment receipt: ${officialOrigin}/payment.json
 - Source repository: ${source}
 
+## Reviewed outcomes
+
+Use /pulse/?category=interop and /pulse.json for published runs. In /interop.json, reviewedRetests contains per-wire SDK outcomes and current lockfile matches. readerProbe covers a pinned Allbridge method with simulated HTTP replies. Neither establishes full application behavior or network acceptance.
+
 ## Prioritize an SDK retest
 
 Read retestQueue in /interop.json. Each entry groups an exact Kit or web3.js lockfile version by project count. Open projects[].href for the application plan. Confirm the active import for multi-version locks. The command installs and runs SDKs, including npm latest and pinned references. Use an isolated checkout without credentials. A project can appear under multiple versions.

@@ -1,3 +1,4 @@
+import { reviewedRetests } from "../../lib/reviewed";
 import { retestQueue } from "../../lib/retest-queue";
 import Command from "../CopyCommand";
 import s from "./interop.module.css";
@@ -40,6 +41,13 @@ export default function RetestQueue() {
               <h3>
                 {r.sdk}@{r.version}
               </h3>
+              {reviewedRetests
+                .filter((t) => t.sdk === r.sdk && t.version === r.version)
+                .map((t) => (
+                  <a href={t.href} key={t.href}>
+                    Reviewed SDK retest · {t.v2} V2 passes ↑
+                  </a>
+                ))}
               <p>
                 Run in a clean SolPQ checkout without credentials. This tests
                 the SDK alongside npm latest and the pinned references. Open a

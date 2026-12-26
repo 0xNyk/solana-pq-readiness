@@ -562,6 +562,86 @@
       "detail": "Solana Explorer parsers 0af6482b (4/4 V2 fixtures) · 2026-12-25 22:56 → Solana Explorer parsers c3a7400e (4/4 V2 fixtures) · 2026-12-26 10:19",
       "downstream": [],
       "commit": "6292bfff62169a0ce6eec8fcdaf562d5e72a52a7"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-839e39f5f840ab72515f",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Fresh previews for shared reports",
+      "at": "2026-12-26T12:41:03Z",
+      "category": "project",
+      "detail": "Shared images now use versioned URLs. The index card shows how many readers contribute to its average.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-0ac37ef84f32a584b55b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Follow a blocker to an application retest",
+      "at": "2026-12-26T12:22:51Z",
+      "category": "project",
+      "detail": "Inspect a project’s dependency evidence, copy a retest prompt or replay a single downstream probe.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-da837f458db1950b25c8",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Start with a repository",
+      "at": "2026-12-26T12:11:42Z",
+      "category": "project",
+      "detail": "Choose a project for local checks, agent instructions or a GitHub Actions workflow. Unlisted projects can use generic rules.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-3166f1ae3e1f44adf5cb",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Compare downstream readers on the same wires",
+      "at": "2026-12-26T12:01:25Z",
+      "category": "project",
+      "detail": "Inspect individual results for wallet operations, streams, validator parsers and provider dependencies.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-c7ba693c0875bbabad1b",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Replay a recorded Edgenet payment",
+      "at": "2026-12-26T11:48:12Z",
+      "category": "project",
+      "detail": "Compare three readers on a saved transfer and inspect the release matrix and automated SDK checks.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-5dd48297841a63055092",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Updated design across SolPQ",
+      "at": "2026-12-26T11:02:23Z",
+      "category": "project",
+      "detail": "Explore the repository map and follow a project to its evidence and next steps.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-1a9ca0de977f04171ac1",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Separate timestamps for each tested build",
+      "at": "2026-12-26T10:28:40Z",
+      "category": "project",
+      "detail": "Check when each SDK build was last tested, including the refreshed Solana Explorer result.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-45c286841ebe2d35bbff",
+      "subject": "0xNyk/solana-pq-readiness",
+      "title": "Trace validator build revisions",
+      "at": "2026-12-26T10:14:05Z",
+      "category": "project",
+      "detail": "Inspect the observed validator builds and deployment evidence for the target cluster.",
+      "downstream": [],
+      "commit": "78b471932ae2313822871b3caf4e63c9a50c162c"
     }
   ]
 }

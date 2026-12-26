@@ -8,6 +8,9 @@ const git = (...args: string[]) =>
 const file = "data/pulse-history.json";
 const inputs = [
   "scoreboard",
+  "reviewed-retests",
+  "allbridge-reader",
+  "resolved-dependencies",
   "sync-base",
   "validator-releases",
   "protocol-map",

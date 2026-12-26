@@ -250,6 +250,19 @@ Both collectors accept `--check` for offline validation. The graph covers projec
 
 [Retests](.github/workflows/interop-retest.yml) run daily, manually or on a `solpq-sdk-release` repository dispatch with `package` and `version` in the client payload. The daily run checks npm latest for Kit and web3.js alongside [pinned references](data/interop-retest-targets.json). It compares individual fixture passes, flags lost passes and retains a JSON artifact for 30 days. An incomplete probe fails separately. Review the artifact before refreshing published results or scores.
 
+### Publish reviewed evidence
+
+[Reviewed retests](https://solpq.xyz/interop/#reviewed-retests) report individual SDK outcomes and exact current lockfile matches. [Pulse](https://solpq.xyz/pulse/?category=interop) and the Atom feed update on publication. Verify the workflow run, source commit, package versions and fixture set before importing the downloaded artifact. The importer validates the results offline. It cannot authenticate the supplied run ID or commit.
+
+```sh
+pnpm pulse:archive
+python3 scripts/publish_retest.py interop-retest.json --run-id "$RUN_ID" --commit "$RUN_HEAD_SHA"
+```
+
+Review the changes to `data/reviewed-retests.json` and `data/pulse-history.json` together. The import keeps the newest observation per SDK version. These results leave the scored snapshot unchanged.
+
+[Allbridge reader replay](https://solpq.xyz/interop/#allbridge-reader) fetches a single pinned TypeScript file, verifies its SHA-256 and calls its Jupiter swap response method with local quote and swap replies. It checks version and byte equality against the saved transactions. No wallet, swap service or validator is involved. Run `npm ci --ignore-scripts --prefix compat/apps` then `node compat/apps/allbridge.mjs`. Use `--record` only for an intentional evidence refresh after archiving Pulse.
+
 ### Replay downstream readers
 
 The [downstream matrix](https://solpq.xyz/interop/#downstream) separates byte forwarding, parsing, verification and serialization. Expand a row to see the outcome and date for each wire. The [daily workflow](.github/workflows/downstream.yml) also checks saved boundary and invalid cases where the probe supports them. Release dispatch runs the same pinned probes. To test a different dependency, update its pin in a reviewed change.
@@ -299,7 +312,7 @@ python3 -m unittest tests.test_infra
 
 Manifest refresh reuses unchanged commits. If the package catalog changes, regenerate the manifest snapshot from scratch. The protocol refresher checks the PRs listed in `data/protocol-map.json`. Review new links before adding them. Run `pnpm build` to regenerate the static feeds.
 
-[Pulse](https://solpq.xyz/pulse/) combines the latest reviewed repository comparison, up to two publications per validator repository and the most recent updates to selected proposal and implementation PRs, plus [SolPQ updates](https://solpq.xyz/pulse/?category=project) from merged PRs in `data/project-updates.json`. Filter with `category=readiness|validators|protocol|project` and `q`. Unchanged retests contribute one count. The [Atom feed](https://solpq.xyz/pulse.xml) and [Pulse JSON](https://solpq.xyz/pulse.json) refresh on publication. Use the [Pulse archive](https://solpq.xyz/pulse/?archive=1) or [history JSON](https://solpq.xyz/pulse-history.json) for retained revisions. A proposal or release can receive an update under the same ID. Repository comparison events expire from the feed when the baseline advances. Resolve relative links against `https://solpq.xyz`.
+[Pulse](https://solpq.xyz/pulse/) combines the latest reviewed repository comparison, up to two publications per validator repository and the most recent updates to selected proposal and implementation PRs, plus [SolPQ updates](https://solpq.xyz/pulse/?category=project) from merged PRs in `data/project-updates.json`. Filter with `category=readiness|interop|validators|protocol|project` and `q`. Unchanged retests contribute one count. The [Atom feed](https://solpq.xyz/pulse.xml) and [Pulse JSON](https://solpq.xyz/pulse.json) refresh on publication. Use the [Pulse archive](https://solpq.xyz/pulse/?archive=1) or [history JSON](https://solpq.xyz/pulse-history.json) for retained revisions. A proposal or release can receive an update under the same ID. Repository comparison events expire from the feed when the baseline advances. Resolve relative links against `https://solpq.xyz`.
 
 Before a manual refresh, run `pnpm pulse:archive` from the reviewed checkout with the locked dependencies installed. Include `data/pulse-history.json` in the same review as the refreshed inputs. The daily scan runs this step before collecting new data. The history starts with the first published Pulse snapshot. Each saved entry identifies its source commit. The ID and event timestamp together identify a revision. The current snapshot enters the archive on the next reviewed refresh.
 

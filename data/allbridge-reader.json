@@ -1,0 +1,61 @@
+{
+  "repo": "allbridge-io/allbridge-core-js-sdk",
+  "commit": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+  "path": "src/services/bridge/sol/jupiter-service.ts",
+  "sha256": "353b5a2bb7a10d86256a24d9e3c4abc37ee699c5f3d0f92feb1d47302379a75a",
+  "sdk": "@solana/web3.js",
+  "version": "1.98.4",
+  "method": "JupiterService.getJupiterSwapTx",
+  "outcomes": [
+    {
+      "transaction": "2XFZvTPjyosqjSgRVYUkTzMCKdjTY67vj54Psf9LWubPY738dA6uNmwN4uAXKC5d4ZcqZqXLtWAP7BtiZAHdiwLx",
+      "format": "legacy",
+      "bytes": 215,
+      "result": "roundtrip",
+      "wireSha256": "d168f60c51b554e2a79603d79c0c88b24adbadafea2d1f67c4038e533983b46f"
+    },
+    {
+      "transaction": "5uBdUqowr13GyA267Gt4NVzqR96V4RKoGjvucSJHWNmUsELgbiSWECvco2KgKhWSKaRnY8hvxK6jAYaiVaqAPiEC",
+      "format": "v0",
+      "bytes": 599,
+      "result": "roundtrip",
+      "wireSha256": "3ee8c6a8209c533599caa29415a017f2dd4caccf1214786cc9645e7f13ff7edd"
+    },
+    {
+      "transaction": "jFWe7XG44Q4QWRZ7UKuEU5VTefbxBiNgjzHen3mc5fCpKcDVf3xaKq4grnSvXMbKY8a1J1sxJJCvQJu48Ziw42d",
+      "format": "v1",
+      "bytes": 1019,
+      "result": "decode_failed",
+      "wireSha256": "6a115b8f6d7d60b7517f7cbcd299100fe403f704531b7fb4af35472378f10ae4"
+    },
+    {
+      "transaction": "99ab23ba80879ff36abefed53c93df5c35a02a0e2c47dcc29af8e42e5f4ab5ff",
+      "format": "v2",
+      "bytes": 3898,
+      "result": "decode_failed",
+      "wireSha256": "54c0cf76675ac9b5cff3d37688ea767d0c12b2b78d4932c29949b945e835afca"
+    },
+    {
+      "transaction": "e51c64c5e3dd62f881de91f3a747035737b66856494887147438ff4ae45f37e9",
+      "format": "v2",
+      "bytes": 3906,
+      "result": "decode_failed",
+      "wireSha256": "a31787585e4aed7c2bd198908ece254d51d64dd20354266b8012b13635db7cc8"
+    },
+    {
+      "transaction": "35f8d93e7d3206643b57de49831c61a7ca284c842232d88c46d2124d7cf4278c",
+      "format": "v2",
+      "bytes": 4013,
+      "result": "decode_failed",
+      "wireSha256": "0a9e7be17319144c80ded6165268478c6a27378d93014cf0b622b7c669c9dd9c"
+    },
+    {
+      "transaction": "c34c2b76dd24b6ebcd30e0d7bb8b4a1d0be81ee8b6d583da0ee7980ca9ff4ba3",
+      "format": "v2",
+      "bytes": 8192,
+      "result": "decode_failed",
+      "wireSha256": "0051478e97fd1b0525971c6a2321100c486dbea686aa45cb472b68acef64bbb4"
+    }
+  ],
+  "testedAt": "2026-12-26T13:02:12.515Z"
+}

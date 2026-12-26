@@ -1,3 +1,4 @@
+import Reviewed from "./Reviewed";
 import RetestQueue from "./RetestQueue";
 import { retestQueue } from "../../lib/retest-queue";
 import Downstream from "./Downstream";
@@ -169,6 +170,7 @@ export default function Page() {
           })}
         </div>
       </section>
+      <Reviewed />
       <RetestQueue />
       <Downstream />
       <Dependencies rows={resolved} />
