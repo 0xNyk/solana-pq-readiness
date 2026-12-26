@@ -172,9 +172,11 @@ test("waits for Sync controls to restore URL state before enabling edits", async
     "/sync/?simd=0742&project=anza-xyz%2Fagave#dependency-graph",
     { waitUntil: "commit" },
   );
+  const quickSearch = page.getByRole("button", { name: "Search SolPQ" });
   const filters = page.locator("#dependency-graph select");
   const search = page.locator("#protocol-map input");
   try {
+    await expect(quickSearch).toBeDisabled();
     await expect(filters.first()).toBeDisabled();
     for (const id of [
       "infrastructure",
@@ -198,6 +200,12 @@ test("waits for Sync controls to restore URL state before enabling edits", async
   } finally {
     resume();
   }
+  await expect(quickSearch).toBeEnabled();
+  await page.keyboard.press("Control+KeyK");
+  await expect(
+    page.getByRole("dialog", { name: "Search SolPQ" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(filters.last()).toBeEnabled();
   await expect(page.locator("#infrastructure h3")).toHaveText("anza-xyz/agave");
   await expect(

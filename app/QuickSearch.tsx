@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Icon from "./Icon";
 import styles from "./QuickSearch.module.css";
 
@@ -46,6 +46,7 @@ export default function QuickSearch() {
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
   const [remote, setRemote] = useState<Result[]>([]);
   const [loading, setLoading] = useState(false);
@@ -134,21 +135,25 @@ export default function QuickSearch() {
     window.location.assign(item.href);
   };
 
+  const openFromKeyboard = useEffectEvent(open);
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        open();
+        void openFromKeyboard();
       }
     };
     window.addEventListener("keydown", shortcut);
+    setReady(true);
     return () => window.removeEventListener("keydown", shortcut);
-  });
+  }, []);
 
   return (
     <>
       <button
         ref={trigger}
+        disabled={!ready}
+        aria-keyshortcuts="Control+k Meta+k"
         type="button"
         className={styles.trigger}
         aria-label="Search SolPQ"
