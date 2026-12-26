@@ -21,6 +21,7 @@ const maps = [
     overall: [
       "BROAD",
       "MODERATE",
+      "SOURCE_PQ",
       "SOURCE_STRONG",
       "SOURCE_PARTIAL",
       "LIMITED",
@@ -74,8 +75,10 @@ function stripsFor(map: (typeof maps)[number], key: string) {
   };
 }
 
-test("source strong needs 80% of 50 source points (40) and no failed check", () => {
-  const tier = (score: number) => tierOf({ grade: "SOURCE", score });
+test("source tiers separate Track 1 tx-lifecycle and Track 2 source-only thresholds", () => {
+  const tierT1 = (score: number) => tierOf({ grade: "SOURCE", score });
+  const tierT2 = (score: number) =>
+    tierOf({ grade: "SOURCE", score, source_only: true });
   expect(
     tierOf({
       grade: "SOURCE",
@@ -83,10 +86,25 @@ test("source strong needs 80% of 50 source points (40) and no failed check", () 
       statuses: ["PASS", "FAIL"],
     }),
   ).toBe("SOURCE_PARTIAL");
+  expect(
+    tierOf({
+      grade: "SOURCE",
+      score: 80,
+      source_only: true,
+      statuses: ["PASS", "FAIL"],
+    }),
+  ).toBe("SOURCE_PARTIAL");
   for (const repo of pq.repos as Repository[])
     if (support(repo).pq.answer === "BLOCKED")
       expect(tierOf(repo), repo.repo).not.toBe("SOURCE_STRONG");
-  expect([50, 40, 35, 0].map(tier)).toEqual([
+  expect([50, 40, 35, 0].map(tierT1)).toEqual([
+    "SOURCE_STRONG",
+    "SOURCE_STRONG",
+    "SOURCE_PARTIAL",
+    "SOURCE_PARTIAL",
+  ]);
+  expect([100, 90, 80, 70, 60].map(tierT2)).toEqual([
+    "SOURCE_PQ",
     "SOURCE_STRONG",
     "SOURCE_STRONG",
     "SOURCE_PARTIAL",

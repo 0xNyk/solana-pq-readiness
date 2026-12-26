@@ -166,10 +166,30 @@ test("a report shows what is left, what it is worth and how to be rescored", asy
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
 
-  const sourceFull = repos.find((r) => r.source_points === 50 && r.no_reader)!;
-  await page.goto(reportPath(sourceFull.repo));
+  const pqNative = repos.find((r) => r.source_only && r.score === 100)!;
+  expect(pathToMax(pqNative).steps).toEqual([]);
+  await page.goto(reportPath(pqNative.repo));
   await expect(
-    page.getByRole("heading", { name: "How to get from 50 to 100" }),
+    page.getByRole("heading", { name: "100/100 reached" }),
+  ).toBeVisible();
+
+  const breakageCapped = repos.find(
+    (r) => r.source_only && (r.source_score ?? 0) > r.score,
+  )!;
+  expect(pathToMax(breakageCapped).breakageCapped).toBe(true);
+  await page.goto(reportPath(breakageCapped.repo));
+  await expect(
+    page.getByRole("heading", {
+      name: `How to get from ${breakageCapped.score} to 100`,
+    }),
+  ).toBeVisible();
+
+  const txLifecycle = repos.find((r) => r.no_reader && !r.source_only)!;
+  await page.goto(reportPath(txLifecycle.repo));
+  await expect(
+    page.getByRole("heading", {
+      name: `How to get from ${txLifecycle.score} to 100`,
+    }),
   ).toBeVisible();
 
   const explorer = repos.find((r) => r.repo === "solana-foundation/explorer")!;

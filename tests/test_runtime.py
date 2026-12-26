@@ -278,15 +278,42 @@ export const TransactionRaw = {
     def test_repositories_without_a_reader_keep_the_untested_score(self):
         tested = {r.lower() for r in runtime.PROJECTS} | set(runtime.PACKAGES)
         self.assertFalse(tested & {r.lower() for r in runtime.NO_READER})
+        # Every tx-lifecycle entry must be pinned to the exact commit in compat/no-reader.json.
+        valid_roles = {"wallet", "tx_sdk", "indexer", "runtime"}
+        for repo, entry in runtime.TX_LIFECYCLE.items():
+            self.assertIn(repo, runtime.NO_READER, repo)
+            self.assertEqual(entry["commit"], runtime.NO_READER[repo], repo)
+            self.assertIn(entry["role"], valid_roles, repo)
+            self.assertTrue(isinstance(entry["reason"], str) and entry["reason"].strip(), repo)
         for repo, commit in runtime.NO_READER.items():
             self.assertRegex(commit, r"^[0-9a-f]{40}$")
-            self.assertEqual(
-                runtime.runtime_fields(repo),
-                {"runtime_status": "UNTESTED", "no_reader": {"commit": commit}},
-            )
+            expected = {"runtime_status": "UNTESTED", "no_reader": {"commit": commit}}
+            if repo in runtime.TX_LIFECYCLE:
+                expected["tx_lifecycle"] = runtime.TX_LIFECYCLE[repo]
+            else:
+                expected["source_only"] = True
+            self.assertEqual(runtime.runtime_fields(repo), expected)
             self.assertEqual(
                 runtime.runtime_fields(repo, "0" * 40), {"runtime_status": "UNTESTED"}
             )
+
+    def test_tx_lifecycle_mismatch_with_no_reader_fails_closed(self):
+        repo = "anza-xyz/wallet-adapter"
+        bumped = "f" * 40
+        stale_no_reader = {**runtime.NO_READER, repo: bumped}
+        with patch.object(runtime, "NO_READER", stale_no_reader):
+            with self.assertRaisesRegex(ValueError, "differs from compat/no-reader.json"):
+                runtime.runtime_fields(repo, bumped)
+        orphan_lifecycle = {
+            **runtime.TX_LIFECYCLE,
+            "example/orphan": {"commit": bumped, "role": "wallet", "reason": "Orphan entry."},
+        }
+        with patch.object(runtime, "TX_LIFECYCLE", orphan_lifecycle):
+            with self.assertRaisesRegex(ValueError, "missing from compat/no-reader.json"):
+                runtime.validate_tx_lifecycle()
+        # Even at an unpinned commit, a tx-lifecycle repo never silently flips to source_only.
+        unpinned = runtime.runtime_fields(repo, "0" * 40)
+        self.assertNotIn("source_only", unpinned)
 
     def test_editing_a_pin_without_retesting_is_rejected(self):
         changed = deepcopy(runtime.PROJECTS)
@@ -447,7 +474,17 @@ export const TransactionRaw = {
         for row in rows:
             expected = runtime.score_fields(row["repo"], row["checks"], row["head_sha"])
             self.assertEqual({key: row[key] for key in expected}, expected)
-            if row["runtime_status"] != "PASSED":
+            if row.get("source_only"):
+                self.assertEqual(row["grade"], "SOURCE")
+                self.assertEqual(row["runtime_points"], 0)
+                self.assertEqual(row["kib12_points"], 0)
+                self.assertEqual(row["pq_runtime_points"], 0)
+                if any(
+                    row["checks"][k]["status"] == "FAIL"
+                    for k in ("off_curve", "wire_limit", "crypto_assumptions")
+                ):
+                    self.assertLessEqual(row["score"], 60)
+            elif row["runtime_status"] != "PASSED":
                 self.assertLessEqual(row["score"], 50)
                 self.assertNotEqual(row["grade"], "BROAD")
             if row["runtime_status"] != "UNTESTED":
@@ -473,20 +510,34 @@ export const TransactionRaw = {
         self.assertEqual((fields["grade"], fields["max_score"]), ("MODERATE", 100))
 
     def test_library_and_no_reader_rows_follow_their_own_limits(self):
-        checks = {name: {"points": 20} for name in range(5)}
+        checks = {
+            k: {"status": "PASS", "points": 20}
+            for k in ("off_curve", "wire_limit", "crypto_assumptions", "txv2_config", "sdk_readiness")
+        }
         library = runtime.score_fields("LiteSVM/litesvm", checks)
         self.assertEqual(
             (library["score"], library["grade"], library["max_score"]),
             (30, "LIMITED", 100),
         )
         self.assertEqual(library["runtime_status"], "UNTESTED")
+        # Track 2 source-only repo scores out of 100 and caps at 60 on breakage FAIL.
         nothing = runtime.score_fields("codama-idl/codama", checks)
         self.assertEqual(
-            (nothing["score"], nothing["grade"], nothing["max_score"]),
-            (50, "SOURCE", 100),
+            (nothing["score"], nothing["grade"], nothing["max_score"], nothing.get("source_only")),
+            (100, "SOURCE", 100, True),
         )
-        self.assertEqual(check.average([library, nothing]), 30)
-        self.assertEqual(check.average([nothing]), 50)
+        broken = {**checks, "crypto_assumptions": {"status": "FAIL", "points": 0}}
+        capped_t2 = runtime.score_fields("codama-idl/codama", broken)
+        self.assertEqual((capped_t2["source_score"], capped_t2["score"], capped_t2["grade"]), (80, 60, "SOURCE"))
+        # Track 1 tx-lifecycle no_reader repo stays capped at 50/100.
+        lifecycle = runtime.score_fields("anza-xyz/wallet-adapter", checks)
+        self.assertEqual(
+            (lifecycle["score"], lifecycle["grade"], lifecycle["max_score"], lifecycle.get("source_only")),
+            (50, "SOURCE", 100, None),
+        )
+        self.assertIn("tx_lifecycle", lifecycle)
+        self.assertEqual(check.average([library, nothing, lifecycle]), 30)
+        self.assertEqual(check.average([nothing]), 100)
         # A library that reads V2 lifts the limit but earns nothing.
         read = {"LiteSVM/litesvm": {**runtime.libraries()["LiteSVM/litesvm"], "passed": 4}}
         with patch.object(runtime, "libraries", return_value=read):

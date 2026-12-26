@@ -29,10 +29,14 @@ CHECK_KEYS = (
     "sdk_readiness",
 )
 MAX_SOURCE_POINTS = 50
+MAX_SOURCE_ONLY_POINTS = 100
 CAP_SCORE = 30
+SOURCE_ONLY_CAP_SCORE = 60
 MIN_LIBRARY_FIXTURES = 4
 PQ_GATED_CHECK = "crypto_assumptions"
 PQ_GATED_POINTS = 5
+SOURCE_ONLY_PQ_GATED_POINTS = 10
+BREAKAGE_CHECKS = ("off_curve", "wire_limit", "crypto_assumptions")
 
 
 def load_open_prs(
@@ -118,10 +122,14 @@ def analyze_repo(
     slug = repo["repo"]
     slug_key = slug.lower()
     checks = repo.get("checks", {})
+    source_only = bool(repo.get("source_only"))
+    max_source_points = MAX_SOURCE_ONLY_POINTS if source_only else MAX_SOURCE_POINTS
+    pq_step = SOURCE_ONLY_PQ_GATED_POINTS if source_only else PQ_GATED_POINTS
 
     source_points = repo.get("source_points")
     if source_points is None:
-        source_points = int(repo.get("source_score", 0)) // 2
+        raw_src = int(repo.get("source_score", 0))
+        source_points = raw_src if source_only else raw_src // 2
     source_points = int(source_points)
     current_score = int(repo.get("score", source_points))
 
@@ -137,7 +145,7 @@ def analyze_repo(
             continue
         status = item.get("status", "PASS")
         raw_points = int(item.get("points", 20))
-        full_gain = max(0, (20 - raw_points) // 2)
+        full_gain = max(0, 20 - raw_points) if source_only else max(0, (20 - raw_points) // 2)
         if status == "FAIL":
             failing_checks.append(key)
         elif status == "PARTIAL":
@@ -145,8 +153,8 @@ def analyze_repo(
 
         if key == PQ_GATED_CHECK and full_gain > 0:
             # Scores.lean proves full credit on crypto_assumptions requires ML-DSA/PQ
-            # primitives (PARTIAL -> PASS is +5 PQ-gated; FAIL -> PARTIAL is +5 non-PQ).
-            check_pq_gated = min(PQ_GATED_POINTS, full_gain)
+            # primitives (PARTIAL -> PASS is PQ-gated; FAIL -> PARTIAL is non-PQ).
+            check_pq_gated = min(pq_step, full_gain)
             pq_gated_gain += check_pq_gated
             actionable_gain = full_gain if include_pq_crypto else max(0, full_gain - check_pq_gated)
         else:
@@ -162,19 +170,34 @@ def analyze_repo(
                 "fix": item.get("fix", ""),
             }
 
-    total_source_gap = max(0, MAX_SOURCE_POINTS - source_points)
+    total_source_gap = max(0, max_source_points - source_points)
     potential_source_gain = (
         total_source_gap if include_pq_crypto else max(0, total_source_gap - pq_gated_gain)
     )
-    blocker = blocker_description(repo)
-    capped = blocker is not None
-
-    if capped:
-        immediately_visible_gain = max(
-            0, min(CAP_SCORE, source_points + potential_source_gain) - current_score
+    if source_only:
+        blocker = None
+        capped = False
+        # Fixing actionable checks clears any breakage FAIL (off_curve, wire_limit, or
+        # crypto_assumptions FAIL -> PARTIAL), lifting the 60/100 source-only cap as well.
+        has_breakage_fail = any(
+            isinstance(checks.get(k), dict) and checks[k].get("status") == "FAIL"
+            for k in BREAKAGE_CHECKS
         )
+        projected = (
+            source_points + potential_source_gain
+            if potential_source_gain > 0 or not has_breakage_fail
+            else min(SOURCE_ONLY_CAP_SCORE, source_points)
+        )
+        immediately_visible_gain = max(0, projected - current_score)
     else:
-        immediately_visible_gain = potential_source_gain
+        blocker = blocker_description(repo)
+        capped = blocker is not None
+        if capped:
+            immediately_visible_gain = max(
+                0, min(CAP_SCORE, source_points + potential_source_gain) - current_score
+            )
+        else:
+            immediately_visible_gain = potential_source_gain
 
     if not capped:
         visibility = "immediate"
@@ -202,6 +225,8 @@ def analyze_repo(
         "stars": int(repo.get("stars", 0)),
         "score": current_score,
         "source_points": source_points,
+        "max_source_points": max_source_points,
+        "source_only": source_only,
         "runtime_status": repo.get("runtime_status", "UNTESTED"),
         "potential_source_gain": potential_source_gain,
         "pq_gated_gain": pq_gated_gain,
@@ -373,7 +398,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     if f["unblocked_only"]:
         bits.append("unblocked only")
     if f.get("include_pq_crypto"):
-        bits.append("including PQ-gated crypto +5")
+        bits.append("including PQ-gated crypto (+5 Track 1 / +10 Track 2)")
     if f["include_open_prs"]:
         bits.append("including open PRs")
     else:
@@ -510,8 +535,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--include-pq-crypto",
         action="store_true",
         help=(
-            "Include the PQ-gated +5 source points on crypto_assumptions "
-            "(requires shipping ML-DSA/PQ primitives)"
+            "Include the PQ-gated source points on crypto_assumptions "
+            "(+5 Track 1 / +10 Track 2; requires shipping ML-DSA/PQ primitives)"
         ),
     )
     parser.add_argument(

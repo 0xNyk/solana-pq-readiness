@@ -727,6 +727,21 @@ fn log() { println!("old 1232-byte cap"); }
         row = self.score_fixture({"package.json": kit, "src/a.ts": "", "tests/a.ts": "import '@solana/kit';"})
         self.assertIn("no scanned source file imports it", row["checks"]["sdk_readiness"]["summary"])
 
+    def test_pure_non_js_repos_pass_sdk_readiness(self):
+        rust_only = self.score_fixture({"Cargo.toml": '[package]\nname = "demo"\n', "src/lib.rs": "pub fn f() {}\n"})
+        self.assertEqual(rust_only["checks"]["sdk_readiness"]["status"], "PASS")
+        self.assertEqual(rust_only["checks"]["sdk_readiness"]["points"], 20)
+        self.assertEqual(rust_only["checks"]["sdk_readiness"]["fix"], "")
+        self.assertIn("non-JS", rust_only["checks"]["sdk_readiness"]["summary"])
+
+        go_only = self.score_fixture({"main.go": "package main\nfunc main() {}\n"})
+        self.assertEqual(go_only["checks"]["sdk_readiness"]["status"], "PASS")
+        self.assertEqual(go_only["checks"]["sdk_readiness"]["points"], 20)
+
+        js_manifest_without_sdk = self.score_fixture({"package.json": '{"name":"demo"}', "src/a.ts": "export const x = 1;\n"})
+        self.assertEqual(js_manifest_without_sdk["checks"]["sdk_readiness"]["status"], "PARTIAL")
+        self.assertEqual(js_manifest_without_sdk["checks"]["sdk_readiness"]["points"], 10)
+
     def test_wrapped_and_renamed_budget_calls_are_legacy(self):
         for path, code, line in (
             ("src/a.ts", "ComputeBudgetProgram\n  .setComputeUnitLimit(x);", 1),

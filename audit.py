@@ -21,7 +21,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from verification.check import average, verify_snapshot
+from verification.check import average, source_only_summary, star_weighted_average, verify_snapshot
 from verification.runtime import score_fields, verify_pins
 from verification.source import extractor, verify_sources
 
@@ -2839,6 +2839,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "fix": "",
             "evidence": [],
         }
+    elif not v1_breaking_calls and not has_js_manifest and not has_web3_v1_dep:
+        checks["sdk_readiness"] = {
+            "status": "PASS",
+            "points": 20,
+            "summary": "No legacy web3.js v1 surface (non-JS repository).",
+            "fix": "",
+            "evidence": [cargo_manifest_evidence] if cargo_manifest_evidence else [],
+        }
     elif v1_breaking_calls and (has_web3_v1_dep or has_js_manifest):
         if uses_modern_sdk:
             checks["sdk_readiness"] = {
@@ -2856,6 +2864,14 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
                 "fix": "Migrate to @solana/kit or web3.js 3.x using Uint8Array (.toBytes()) and async PDA derivation.",
                 "evidence": v1_breaking_calls[:3],
             }
+    elif v1_breaking_calls:
+        checks["sdk_readiness"] = {
+            "status": "PARTIAL",
+            "points": 10,
+            "summary": "Calls legacy @solana/web3.js v1 APIs (.toBuffer() / findProgramAddressSync()) without a JS manifest.",
+            "fix": "Replace the remaining PublicKey.prototype.toBuffer() and findProgramAddressSync() calls. web3.js 3.x no longer has them.",
+            "evidence": v1_breaking_calls[:3],
+        }
     elif has_kit_or_v2_dep and not v1_breaking_calls:
         checks["sdk_readiness"] = {
             "status": "PARTIAL",
@@ -2871,14 +2887,6 @@ def analyze_checkout(item, repo_dir: Path, meta: dict, sha: str) -> dict:
             "summary": "Depends on legacy @solana/web3.js v1, though no direct .toBuffer() or findProgramAddressSync() calls were found.",
             "fix": "Upgrade dependency from @solana/web3.js v1 to @solana/kit or web3.js 3.x. Only their experimental builds handle V2 so far.",
             "evidence": [manifest_v1_evidence] if manifest_v1_evidence else [],
-        }
-    elif has_rust_manifest:
-        checks["sdk_readiness"] = {
-            "status": "PARTIAL",
-            "points": 10,
-            "summary": f"{'Go and Rust' if has_go else 'Rust'} codebase with no web3.js v1 calls. The scanner found no ML-DSA or other PQ crate.",
-            "fix": "Add ML-DSA-44 / TxV2 support when targeting Solana Edgenet (5.0.0-alpha.2+).",
-            "evidence": [cargo_manifest_evidence] if cargo_manifest_evidence else [],
         }
     else:
         checks["sdk_readiness"] = {
@@ -2917,7 +2925,7 @@ def keep_row(row: dict, item: tuple[str, str, str, str | None]) -> dict:
     row.pop("review_note", None)
     if note := REVIEW_NOTES.get(item[1]):
         row["review_note"] = note
-    for field in ("runtime_evidence", "v2_failure", "no_reader", "untested_reason", "library_test"):
+    for field in ("runtime_evidence", "v2_failure", "no_reader", "tx_lifecycle", "source_only", "untested_reason", "library_test"):
         row.pop(field, None)
     row.update(score_fields(row["repo"], row["checks"], row["head_sha"]))
     return row
@@ -2974,10 +2982,12 @@ def retain_pr_history(snapshot: dict, previous: dict) -> None:
 
 def write_reports(results: list[dict], generated_at: datetime) -> None:
     audit_date = f"{generated_at:%b} {generated_at.day}, {generated_at.year}"
-    results.sort(key=lambda r: (-r["score"], -r["stars"], r["repo"].lower()))
+    results.sort(key=lambda r: (bool(r.get("source_only")), -r["score"], -r["stars"], r["repo"].lower()))
 
     total = len(results)
     avg_score = average(results) if total else 0.0
+    star_weighted_avg = star_weighted_average(results) if total else 0.0
+    source_only_totals = source_only_summary(results)
 
     check_keys = ["off_curve", "wire_limit", "crypto_assumptions", "txv2_config", "sdk_readiness"]
     check_stats = {}
@@ -3011,6 +3021,8 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "edgenet_version": "5.0.0-alpha.2",
         "total_repos": total,
         "avg_score": avg_score,
+        "star_weighted_avg_score": star_weighted_avg,
+        "source_only_summary": source_only_totals,
         "grade_counts": grade_counts,
         "runtime_counts": runtime_counts,
         "check_stats": check_stats,
@@ -3026,7 +3038,8 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         f"- **Audit Date:** {audit_date} (Solana Edgenet {BT}5.0.0-alpha.2{BT} baseline)",
         f"- **Repositories Audited:** {total}",
-        f"- **Average Score:** {avg_score} / 100 over {total - grade_counts['SOURCE']} repositories with something to test",
+        f"- **Transaction-Handling Average:** {avg_score} / 100 (star-weighted {star_weighted_avg} / 100) over {total - grade_counts['SOURCE']} tested reader repositories",
+        f"- **Programs & Tools (Source-Only Track):** {source_only_totals['total']} repositories, {source_only_totals['avg_score']} / 100 avg, {source_only_totals['clean_count']} source-clean, {source_only_totals['pq_native_count']} PQ-native at 100/100",
         f"- **Readiness:** BROAD ({grade_counts['BROAD']}), MODERATE ({grade_counts['MODERATE']}), LIMITED ({grade_counts['LIMITED']}), MINIMAL ({grade_counts['MINIMAL']}), SOURCE CHECKS ONLY ({grade_counts['SOURCE']})",
         "",
         "## Failure Rates Across the 5 Checks",
@@ -3051,7 +3064,7 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## V2 parser results",
         "",
-        "The five source checks contribute up to 50 points (10 for pass, 5 for partial, 0 for fail). Passing every valid V2 8 KiB fixture on the newest stable build earns 20 points. Passing 12 KiB wire probes without an 8 KiB cap earns 10 points (requires a V2 pass). Verified end-to-end post-quantum signing and verification tests earn the final 20 points. A build that reads no V2 fixtures scores at most 30 overall, and so does a project whose transaction library reads none. Every repository is scored out of 100. A repository with no transaction reader has nothing to test for runtime, receives grade SOURCE and is left out of the average.",
+        "Track 1 (transaction-handling repositories: validators, wallets, SDKs, explorers, indexers, and tx-lifecycle repos) scores 50 points from static source checks (10/5/0), 20 points for passing every valid V2 8 KiB fixture on the newest stable build, 10 points for passing 12 KiB wire probes without an 8 KiB cap (requires a V2 pass), and 20 points for verified end-to-end post-quantum signing and verification tests. A build that reads no V2 fixtures scores at most 30 overall, and so does a project whose transaction library reads none. Track 2 (on-chain programs, IDLs, and frameworks with no wire reader) scores its five applicable source checks out of 100 (20/10/0), caps at 60/100 on any breakage FAIL (off_curve, wire_limit, or crypto_assumptions), receives grade SOURCE, and is excluded from the transaction-handling average.",
         "",
         f"{runtime_counts['PASSED']} passed, {runtime_counts['PARTIAL']} partial, {runtime_counts['FAILED']} failed and {runtime_counts['UNTESTED']} without a comparable test.",
         "",
@@ -3059,14 +3072,16 @@ def write_reports(results: list[dict], generated_at: datetime) -> None:
         "",
         "## Full Scoreboard",
         "",
-        "| Protocol | Repo | Category | Stars | Score | Grade | Source /50 | V2 /20 | 12 KiB /10 | PQ RT /20 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
-        "|---|---|---|---:|---:|---|---:|---:|---:|---:|---|---|---|---|---|---|",
+        "| Protocol | Repo | Category | Track | Stars | Score | Grade | Source | V2 /20 | 12 KiB /10 | PQ RT /20 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |",
+        "|---|---|---|---|---:|---:|---|---:|---:|---:|---:|---|---|---|---|---|---|",
     ]
     for r in results:
         c = r["checks"]
+        track = "Source-only" if r.get("source_only") else "Tx-handling"
+        src_denom = 100 if r.get("source_only") else 50
         lines.append(
-            f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {r['stars']:,} | **{r['score']}/{r['max_score']}** | {r['grade']} | "
-            f"{r['source_points']} | {r['runtime_points']} | {r['kib12_points']} | {r['pq_runtime_points']} | {r['runtime_status']} | "
+            f"| {r['name']} | {BT}{r['repo']}{BT} ({BT}{r['short_sha']}{BT}) | {r['category']} | {track} | {r['stars']:,} | **{r['score']}/{r['max_score']}** | {r['grade']} | "
+            f"{r['source_points']}/{src_denom} | {r['runtime_points']} | {r['kib12_points']} | {r['pq_runtime_points']} | {r['runtime_status']} | "
             f"{c['off_curve']['status']} | {c['wire_limit']['status']} | {c['crypto_assumptions']['status']} | "
             f"{c['txv2_config']['status']} | {c['sdk_readiness']['status']} |"
         )

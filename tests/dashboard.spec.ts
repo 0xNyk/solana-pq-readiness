@@ -111,13 +111,50 @@ test.describe("readiness dashboard", () => {
       .selectOption({ label: "Core SDKs & Frameworks" });
     await expect(page.locator("#repo-count")).not.toHaveText("0");
     await page.locator("#sort").selectOption("high");
-    const best = Math.max(
-      ...snapshot.repos
-        .filter((r) => r.category === "Core SDKs & Frameworks")
+    const coreRepos = snapshot.repos.filter(
+      (r) => r.category === "Core SDKs & Frameworks",
+    );
+    const bestTrack1 = Math.max(
+      ...coreRepos
+        .filter((r) => !("source_only" in r && r.source_only))
         .map((r) => r.score),
     );
     await expect(page.locator("#rows .score").first()).toContainText(
-      new RegExp(best + "/100"),
+      new RegExp(bestTrack1 + "/100"),
+    );
+    // Verify Track 1 is sorted descending followed by Track 2 sorted descending.
+    const rendered = await page.locator("#rows button.row").evaluateAll((els) =>
+      els.map((el) => ({
+        score: Number(
+          el.querySelector(".score em")?.textContent?.split("/")[0] ?? "0",
+        ),
+        sourceOnly:
+          el.querySelector(".runtime-state")?.textContent ===
+          "Source-only track",
+      })),
+    );
+    const firstT2 = rendered.findIndex((r) => r.sourceOnly);
+    expect(firstT2).toBeGreaterThan(0);
+    const t1Scores = rendered.slice(0, firstT2).map((r) => r.score);
+    const t2Scores = rendered.slice(firstT2).map((r) => r.score);
+    expect(rendered.slice(firstT2).every((r) => r.sourceOnly)).toBe(true);
+    expect(t1Scores).toEqual([...t1Scores].sort((a, b) => b - a));
+    expect(t2Scores).toEqual([...t2Scores].sort((a, b) => b - a));
+
+    // Track filter buttons slice to Track 1 or Track 2 cleanly.
+    await page.locator('.track-tabs button[data-track="source"]').click();
+    const expectedT2 = coreRepos.filter(
+      (r) => "source_only" in r && r.source_only,
+    ).length;
+    await expect(page.locator("#repo-count")).toHaveText(String(expectedT2));
+    await expect(page.locator("#rows .score").first()).toContainText("100/100");
+    await page.locator('.track-tabs button[data-track="tx"]').click();
+    await expect(page.locator("#repo-count")).toHaveText(
+      String(coreRepos.length - expectedT2),
+    );
+    await page.locator("#reset-repositories").click();
+    await expect(page.locator("#repo-count")).toHaveText(
+      String(snapshot.repos.length),
     );
   });
 

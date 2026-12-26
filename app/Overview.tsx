@@ -18,7 +18,11 @@ export default function Overview({
   const count = (answer: Answer) =>
     rows.filter((r) => r.support?.pq === answer).length;
   const large = rows.filter((r) => r.support?.kib12 === "YES").length;
-  const unread = count("BLOCKED") + count("NOT_APPLICABLE");
+  const sourceOnlyRows = rows.filter((r) => r.source_only);
+  const pqNativeSource = sourceOnlyRows.filter((r) => r.score === 100).length;
+  const txNoReader = rows.filter(
+    (r) => r.runtime_status === "NO_READER" && !r.source_only,
+  ).length;
   return (
     <div className="hero">
       <div className={styles.intro}>
@@ -49,9 +53,11 @@ export default function Overview({
                   `, ${count("PARTIAL")} do in part`} and {count("NO")} do not.
                 {count("UNKNOWN") > 0 &&
                   ` ${count("UNKNOWN")} are unknown.`}{" "}
-                The other {unread} never read a raw transaction, though{" "}
-                {count("BLOCKED")} of them have a possible blocker in their
-                source.{" "}
+                The other {txNoReader} transaction-lifecycle repos have no
+                standalone decoder yet, and {sourceOnlyRows.length} on-chain
+                programs and tools are scored separately on source checks (
+                {pqNativeSource} PQ-native at 100/100; {count("BLOCKED")} of the
+                untested repos have a possible source blocker).{" "}
                 {large === 0
                   ? "Nothing we tested reads 12 KiB."
                   : large === 1

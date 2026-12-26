@@ -11,6 +11,7 @@ import JsonLd from "../../../JsonLd";
 import {
   runtimeLabels,
   runtimeState,
+  tierLabel,
   tierOf,
   tiers,
 } from "../../../../lib/audit";
@@ -103,16 +104,30 @@ export default async function Report(props: Props) {
         <h2 style={{ color: `var(--${tiers[tierOf(repo)].color})` }}>
           {repo.score}/{repo.max_score ?? 100} ·{" "}
           {repo.no_reader
-            ? tiers[tierOf(repo)].label.toLowerCase()
+            ? tierLabel(repo).toLowerCase()
             : repo.grade.toLowerCase() + " readiness"}
         </h2>
         <p>
-          Each source check contributes 10, 5 or 0 points (50 max). Full credit
-          on signatures requires post-quantum primitives without hardcoded
-          64-byte sizes.{" "}
-          {repo.no_reader
-            ? "This project has no transaction reader to test for the remaining 50 runtime and PQ points, so it is left out of the average."
-            : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}{" "}
+          {repo.source_only ? (
+            <>
+              Scored on the <strong>programs &amp; tools (source-only)</strong>{" "}
+              track: five applicable static checks worth 20, 10 or 0 points each
+              (100 max). Full credit on signatures requires post-quantum
+              primitives without hardcoded 64-byte sizes, so zero-breakage
+              non-crypto repositories reach 90/100 and PQ-native repositories
+              reach 100/100. Any breakage failure caps the score at 60/100. This
+              track is left out of the transaction-handling average.
+            </>
+          ) : (
+            <>
+              Each source check contributes 10, 5 or 0 points (50 max). Full
+              credit on signatures requires post-quantum primitives without
+              hardcoded 64-byte sizes.{" "}
+              {repo.no_reader
+                ? "This transaction-lifecycle repository has no standalone raw transaction decoder to test for the remaining 50 runtime and PQ points, so it caps at 50/100 and is left out of the tested reader average."
+                : "The other 50 points require a complete V2 8 KiB test pass (+20), 12 KiB wire support without an 8 KiB cap (+10), and verified end-to-end PQ signing and verification (+20)."}
+            </>
+          )}{" "}
           <a href="/#scoring">See how the 100-point score is formed</a>.
         </p>
         <div id="pq-evidence">

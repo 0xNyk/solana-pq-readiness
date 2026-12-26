@@ -70,6 +70,16 @@ class SolPQCliTests(unittest.TestCase):
         self.assertIn("Published 70/100", explorer.stdout)
         self.assertIn("Source 40/50 · V2 8 KiB 20/20 · 12 KiB 10/10 · PQ runtime 0/20", explorer.stdout)
 
+        pq_reg = self.run_cli("report", "solana-program/pq-key-registry")
+        self.assertEqual(pq_reg.returncode, 0, pq_reg.stderr)
+        self.assertIn("Published 100/100", pq_reg.stdout)
+        self.assertIn("Track 2 (source-only) · Source 100/100", pq_reg.stdout)
+
+        wallet_adapter = self.run_cli("report", "anza-xyz/wallet-adapter")
+        self.assertEqual(wallet_adapter.returncode, 0, wallet_adapter.stderr)
+        self.assertIn("Published 40/100", wallet_adapter.stdout)
+        self.assertIn("Track 1 (wallet):", wallet_adapter.stdout)
+
     def test_report_links_the_same_compatibility_table_as_the_site(self):
         # app/Evidence.tsx: an entry point links project tests, a decoder the code matrix, else SDK tests.
         for repo, anchor in (

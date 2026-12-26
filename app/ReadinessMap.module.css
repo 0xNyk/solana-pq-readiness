@@ -27,6 +27,7 @@
 }
 
 .map [data-state="BROAD"],
+.map [data-state="SOURCE_PQ"],
 .map [data-state="PASSED"],
 .map [data-state="PASS"] {
   --tone: var(--mint);

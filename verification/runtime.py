@@ -225,6 +225,28 @@ def collect(results, wires):
 # Repositories whose shipped code never decodes a raw transaction, with the commit we read.
 NO_READER = json.loads((COMPAT / "no-reader.json").read_text())
 
+# Subset of NO_READER repositories that still belong on Track 1 (wallets, tx SDKs, indexers, runtime).
+TX_LIFECYCLE = json.loads((COMPAT / "tx-lifecycle.json").read_text())
+
+
+def validate_tx_lifecycle():
+    """Ensure every tx-lifecycle entry matches an exact commit pin in compat/no-reader.json."""
+    no_reader_ci = {r.lower(): (r, c) for r, c in NO_READER.items()}
+    for repo, entry in TX_LIFECYCLE.items():
+        found = no_reader_ci.get(repo.lower())
+        if not found:
+            raise ValueError(
+                f"{repo}: listed in compat/tx-lifecycle.json but missing from compat/no-reader.json"
+            )
+        if found[1] != entry.get("commit"):
+            raise ValueError(
+                f"{repo}: compat/tx-lifecycle.json commit {entry.get('commit')!r} "
+                f"differs from compat/no-reader.json commit {found[1]!r}"
+            )
+
+
+validate_tx_lifecycle()
+
 # Why the others have no result. Keyed to a commit for the same reason.
 UNSCORED = json.loads((COMPAT / "untested.json").read_text())
 
@@ -421,9 +443,12 @@ def measurements():
 
 
 def runtime_fields(repo, head=None):
+    validate_tx_lifecycle()
     evidence = measurements().get(repo.lower())
     if not evidence:
         read_at = next((c for r, c in NO_READER.items() if r.lower() == repo.lower()), None)
+        lc_entry = next((v for r, v in TX_LIFECYCLE.items() if r.lower() == repo.lower()), None)
+        in_tx_lifecycle = lc_entry is not None
         # Both claims cover only the commit we read. A newer scan drops them.
         name, why = next(
             ((r, w) for r, w in UNSCORED.items() if r.lower() == repo.lower()),
@@ -431,11 +456,17 @@ def runtime_fields(repo, head=None):
         )
         if head and head != read_at:
             read_at = None
+        if lc_entry and head and head != lc_entry["commit"]:
+            lc_entry = None
+        if not read_at:
+            lc_entry = None
         if why and head and head != why["commit"]:
             why = None
         return {
             "runtime_status": "UNTESTED",
             **({"no_reader": {"commit": read_at}} if read_at else {}),
+            **({"tx_lifecycle": lc_entry} if lc_entry else {}),
+            **({"source_only": True} if read_at and not in_tx_lifecycle else {}),
             **({"untested_reason": why["reason"]} if why else {}),
             **({"library_test": libraries()[name]} if why and name in libraries() else {}),
         }
@@ -543,24 +574,36 @@ def score_fields(repo, checks, head=None):
     fields = runtime_fields(repo, head)
     status = fields["runtime_status"]
     evidence = fields.get("runtime_evidence")
-    source_points = subtotal // 2
-    runtime_points = 20 if status == "PASSED" else 0
-    kib12_points = 10 if status == "PASSED" and kib12_passed(repo, evidence, head) else 0
+    source_only = bool(fields.get("source_only"))
+    source_points = subtotal if source_only else subtotal // 2
+    runtime_points = 0 if source_only else (20 if status == "PASSED" else 0)
+    kib12_points = (
+        0
+        if source_only
+        else (10 if status == "PASSED" and kib12_passed(repo, evidence, head) else 0)
+    )
     pq_runtime_points = (
-        20 if status == "PASSED" and pq_runtime_passed(repo, evidence, head) else 0
+        0
+        if source_only
+        else (20 if status == "PASSED" and pq_runtime_passed(repo, evidence, head) else 0)
+    )
+    breakage_fail = any(
+        checks.get(k, {}).get("status") == "FAIL"
+        for k in ("off_curve", "wire_limit", "crypto_assumptions")
     )
     # A project whose reader or library reads no V2 transaction cannot score above 30.
     unread = status == "FAILED" or fields.get("library_test", {}).get("passed") == 0
-    score = (
-        min(30, source_points)
-        if unread
-        else source_points + runtime_points + kib12_points + pq_runtime_points
-    )
+    if source_only:
+        score = min(60, source_points) if breakage_fail else source_points
+    elif unread:
+        score = min(30, source_points)
+    else:
+        score = source_points + runtime_points + kib12_points + pq_runtime_points
     # With no reader there is nothing to test, so these rows stay out of the grades and the average.
-    source_only = "no_reader" in fields
+    no_reader = "no_reader" in fields
     grade = (
         "SOURCE"
-        if source_only
+        if no_reader
         else "BROAD"
         if score >= 80
         else "MODERATE"

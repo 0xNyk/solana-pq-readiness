@@ -224,9 +224,49 @@ function reviewNote(key: string, status: string, fix: string) {
     : " If the scanner still flags a limit that covers only legacy or v0, send us the lines for review.";
 }
 
+const BREAKAGE_KEYS = new Set([
+  "off_curve",
+  "wire_limit",
+  "crypto_assumptions",
+]);
+
 /** What is left to earn, in the order that moves the score. The gains add up to the maximum. */
 export function pathToMax(repo: Repository) {
   const max = repo.max_score ?? 100;
+  if (repo.source_only) {
+    const lift = Math.max(0, (repo.source_score ?? 0) - repo.score);
+    const steps: Step[] = checks
+      .map(({ key, label }) => ({ key, label, check: repo.checks[key] }))
+      .filter(({ check }) => check.status !== "PASS")
+      .map(({ key, label, check }) => {
+        const isBreakageFail =
+          BREAKAGE_KEYS.has(key) && check.status === "FAIL";
+        const capLift = isBreakageFail ? lift : 0;
+        const baseDetail = check.fix + reviewNote(key, check.status, check.fix);
+        return {
+          key,
+          gain: 20 - check.points + capLift,
+          title: label,
+          detail:
+            capLift > 0
+              ? `${baseDetail} Clearing this breakage failure also lifts the 60/100 source-only cap.`
+              : baseDetail,
+          isBreakageFail,
+        };
+      })
+      .sort(
+        (a, b) =>
+          Number(b.isBreakageFail) - Number(a.isBreakageFail) ||
+          b.gain - a.gain,
+      )
+      .map(({ isBreakageFail: _, ...step }) => step);
+    return {
+      max,
+      steps,
+      capped: false,
+      breakageCapped: lift > 0,
+    };
+  }
   const open = checks
     .map(({ key, label }) => ({ key, label, check: repo.checks[key] }))
     .filter(({ check }) => check.status !== "PASS")
@@ -260,6 +300,7 @@ export function pathToMax(repo: Repository) {
     steps,
     // While the limit applies, source fixes can stay hidden.
     capped: repo.runtime_status === "FAILED" || repo.library_test?.passed === 0,
+    breakageCapped: false,
   };
 }
 
@@ -292,7 +333,7 @@ export function agentPrompt(repo: Repository) {
   return `Help me get this repository ready for Solana V2 transactions and ML-DSA-44 signatures. SolPQ scores it ${repo.score}/${max} at commit ${repo.short_sha}: ${officialOrigin}${reportPath(repo.repo)}
 
 Open points:
-${lines.join("\n")}
+${lines.length ? lines.join("\n") : "None -- 100/100 reached."}
 
 How to work:
 - Each point is a lead from a scanner or a test. Read the code first and tell me which ones are real. Leave the others alone and say why.

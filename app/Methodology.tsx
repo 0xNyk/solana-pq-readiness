@@ -74,47 +74,48 @@ export default function Methodology({
           </p>
         ) : (
           <p>
-            Every repository is scored out of 100, where 100 means fully quantum
-            ready. Five static source checks contribute up to 50 points: 10 for
-            a pass, 5 for partial evidence and 0 for a failure. Full credit on
-            the signature check requires post-quantum signature support without
-            hardcoded 64-byte signature sizes; absence of Ed25519 coupling
-            without post-quantum support earns partial credit (5 points). The
-            remaining 50 points measure runtime and quantum readiness: 20 points
-            for passing every valid 8 KiB V2 fixture on the newest stable build
-            tested, 10 points for passing the{" "}
+            SolPQ uses a Lean-verified two-track 100-point model. Track 1 covers
+            transaction-handling repositories (validators, wallets, SDKs,
+            explorers, indexers, and tx-lifecycle repos), where 100 means fully
+            quantum ready: five static source checks contribute up to 50 points
+            (10 for pass, 5 for partial, 0 for fail), 20 points for passing
+            every valid 8 KiB V2 fixture on the newest stable build tested, 10
+            points for passing the{" "}
             <a href="/transactions/#wire-boundaries">12 KiB wire probes</a>{" "}
             without an 8 KiB cap (requires a V2 pass), and 20 points for
             verified end-to-end post-quantum signing and verification runtime
-            tests in a stable release (currently 0 across the index). SDK
-            decoders must reproduce the original bytes. Validator parsers must
-            read the transaction. Ledger must parse the message without blind
-            signing. Partial results and missing tests earn no runtime points.
-            If the build reads none of the V2 fixtures, the overall score cannot
-            exceed 30. The same 30-point ceiling applies when a project relies
-            on a library that reads none. A project with no transaction reader
-            has nothing to test for runtime, so it is scored out of 100 on its
-            source checks (50 max) and left out of the average. It shows as
-            source strong with at least 40 source points (80% of 50) and no
-            failed check, and as source partial otherwise. Neither says that we
-            ran its code. Experimental builds earn no points. The tested release
-            may differ from the scanned commit. Checks for missing dependencies
-            may have no source line to cite. Readiness is broad at 80-100
-            points, moderate at 50-79, limited at 25-49 and minimal below 25. A
-            pass can mean the scanner found nothing to flag, except on
-            signatures and SDKs. The wire check looks for unresolved legacy
-            limits. A V1 constant cannot clear a flagged cap. A pass does not
-            prove larger transactions work. The SDK check only shows which
-            library a repository uses. For results from running the code, see{" "}
+            tests in a stable release (currently 0 across the index). Full
+            credit on the signature check requires post-quantum signature
+            support without hardcoded 64-byte signature sizes; absence of
+            Ed25519 coupling without post-quantum support earns partial credit.
+            Pure non-JS repositories with no JS manifest or legacy web3.js calls
+            pass the SDK check without penalty. SDK decoders must reproduce the
+            original bytes. Validator parsers must read the transaction. Ledger
+            must parse the message without blind signing. Partial results and
+            missing tests earn no runtime points. If the build reads none of the
+            V2 fixtures, or relies on a library that reads none, the overall
+            score cannot exceed 30. Transaction-lifecycle repos with no
+            standalone decoder cap at 50 until runtime-tested and are left out
+            of the tested reader average. Track 2 covers on-chain programs,
+            IDLs, and frameworks with no wire transaction reader: their five
+            applicable source checks score out of 100 (20/10/0 each), reaching
+            100/100 for PQ-native programs with 5/5 passes and 90/100 for
+            zero-breakage non-crypto programs, while any breakage failure
+            (off-curve, wire limit, or Ed25519 assumptions) caps the score at
+            60/100. Track 2 is excluded from the transaction-handling average
+            and grouped after Track 1 in the default view. Experimental builds
+            earn no points. The tested release may differ from the scanned
+            commit. Checks for missing dependencies may have no source line to
+            cite. Track 1 readiness is broad at 80-100 points, moderate at
+            50-79, limited at 25-49 and minimal below 25. A pass can mean the
+            scanner found nothing to flag, except on signatures and JS SDKs. For
+            results from running the code, see{" "}
             <a href="/transactions/#sdk-tests">the SDK tests</a>. The index
             covers public repositories, so the Phantom and Backpack wallet apps
             are not scored. The scanner reads TypeScript, JavaScript, Rust, Go,
             C, C#, Java and Kotlin. ML-DSA code that signs something else, such
-            as validator votes or API requests, does not count. The SDK tests
-            cover TypeScript, Rust, Go, Python, C, C#, Java and Kotlin. In
-            repositories that cover many chains, we scan only the Solana
-            folders. A few size limits that belong to the legacy format were
-            checked by hand and do not count.{" "}
+            as validator votes or API requests, does not count. In repositories
+            that cover many chains, we scan only the Solana folders.{" "}
             <a href="/#scoring" onClick={() => dialog.current?.close()}>
               See the full 50/20/10/20 breakdown
             </a>

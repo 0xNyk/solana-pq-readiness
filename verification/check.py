@@ -39,6 +39,34 @@ def average(rows):
     return round(sum(scored) / len(scored), 1)
 
 
+def star_weighted_average(rows):
+    """Star-weighted average over the scored transaction-handling reader rows."""
+    scored = [r for r in rows if r["grade"] != "SOURCE" and "no_client" not in r] or list(rows)
+    total_stars = sum(r.get("stars", 0) for r in scored)
+    if not total_stars:
+        return average(rows)
+    return round(sum(r["score"] * r.get("stars", 0) for r in scored) / total_stars, 1)
+
+
+def source_only_summary(rows):
+    """Summary totals for Track 2 source-only programs, IDLs and frameworks."""
+    track2 = [r for r in rows if r.get("source_only")]
+    if not track2:
+        return {"total": 0, "avg_score": 0.0, "clean_count": 0, "pq_native_count": 0}
+    clean = sum(
+        1
+        for r in track2
+        if r["score"] >= 80 and all(c["status"] != "FAIL" for c in r["checks"].values())
+    )
+    pq_native = sum(1 for r in track2 if r["score"] == 100)
+    return {
+        "total": len(track2),
+        "avg_score": round(sum(r["score"] for r in track2) / len(track2), 1),
+        "clean_count": clean,
+        "pq_native_count": pq_native,
+    }
+
+
 def natural(n):
     if type(n) is not int or not 0 <= n <= 100:
         raise ValueError(f"Invalid point value {n!r}")
@@ -125,7 +153,16 @@ def propositions(index, row):
         expected = runtime_fields(row["repo"], row["head_sha"])
         actual = {
             key: row[key]
-            for key in ("runtime_status", "runtime_evidence", "v2_failure", "no_reader", "untested_reason", "library_test")
+            for key in (
+                "runtime_status",
+                "runtime_evidence",
+                "v2_failure",
+                "no_reader",
+                "tx_lifecycle",
+                "source_only",
+                "untested_reason",
+                "library_test",
+            )
             if key in row
         }
         if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
@@ -218,17 +255,19 @@ def propositions(index, row):
         pq_counts = f"{natural(pq_tested)} {natural(pq_passed)}"
         pq_runtime = f"(pqRuntimePassed {pq_counts})"
         no_reader = str("no_reader" in expected).lower()
+        source_only = str(bool(expected.get("source_only"))).lower()
+        breakage_fail = f"(hasBreakageFail {inputs[0]} {inputs[1]} {inputs[2]})"
         claims.extend(
             [
                 f"total {' '.join(inputs)} = {source}",
                 f"matchesEvidence [{', '.join(outcomes)}] {counts} = true",
                 f"matchesPqEvidence [{', '.join(pq_outcomes)}] {pq_counts} = true",
                 f"runtimeStatus {counts} = {status}",
-                f"sourcePoints {source} = {natural(row['source_points'])}",
-                f"runtimePoints {status} = {natural(row['runtime_points'])}",
-                f"kib12Points {status} {kib12} = {natural(row['kib12_points'])}",
-                f"pqRuntimePoints {status} {pq_runtime} = {natural(row['pq_runtime_points'])}",
-                f"publishedScore {status} {library} {kib12} {pq_runtime} {source} = {score}",
+                f"sourcePoints {source_only} {source} = {natural(row['source_points'])}",
+                f"runtimePoints {source_only} {status} = {natural(row['runtime_points'])}",
+                f"kib12Points {source_only} {status} {kib12} = {natural(row['kib12_points'])}",
+                f"pqRuntimePoints {source_only} {status} {pq_runtime} = {natural(row['pq_runtime_points'])}",
+                f"publishedScore {status} {library} {kib12} {pq_runtime} {source_only} {breakage_fail} {source} = {score}",
                 f"maxScore {no_reader} = {natural(row['max_score'])}",
             ]
         )
@@ -254,6 +293,10 @@ def verify_snapshot(index, data):
             raise ValueError(f"{row['repo']}: {error}") from error
     if data["avg_score"] != average(rows):
         raise ValueError(f"Wrong average in {index}")
+    if "star_weighted_avg_score" in data and data["star_weighted_avg_score"] != star_weighted_average(rows):
+        raise ValueError(f"Wrong star-weighted average in {index}")
+    if "source_only_summary" in data and data["source_only_summary"] != source_only_summary(rows):
+        raise ValueError(f"Wrong source-only summary in {index}")
     if index == "scoreboard" and "grade_counts" in data:
         runtime_counts = {
             status: sum(r["runtime_status"] == status for r in rows)
@@ -322,6 +365,8 @@ def main():
             "check_stats",
             "grade_counts",
             "runtime_counts",
+            "star_weighted_avg_score",
+            "source_only_summary",
         }.issubset(data):
             raise ValueError(f"Missing publication totals in {index}")
         if {r["repo"].lower() for r in data["repos"]} != inventory:
