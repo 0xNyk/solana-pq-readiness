@@ -30,6 +30,17 @@ cd solana-pq-readiness
 python3 solpq.py report anza-xyz/agave
 ```
 
+### Run with uvx (no clone)
+
+With [uv](https://docs.astral.sh/uv/) and Git, run `solpq` directly from GitHub without cloning this repository (zero runtime dependencies):
+
+```sh
+uvx --from git+https://github.com/0xNyk/solana-pq-readiness solpq report anza-xyz/agave
+uvx --from git+https://github.com/0xNyk/solana-pq-readiness solpq check . --repo owner/repo --base HEAD --json
+```
+
+Or install into a Python 3.11+ environment with `pip install git+https://github.com/0xNyk/solana-pq-readiness`.
+
 Look for the scanned commit, published score and V2 status. If the status is `UNTESTED`, the index has no comparable runtime result for that repository. The `no_reader` or `untested_reason` field says why.
 
 | I want to… | Start here |

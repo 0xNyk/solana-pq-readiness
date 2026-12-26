@@ -9,7 +9,7 @@ import tempfile
 
 import audit
 import constellation
-from verification.check import ROOT, verify_snapshot
+from verification.check import DATA_DIR, verify_snapshot
 from verification.source import extractor, verify_sources
 
 
@@ -94,7 +94,7 @@ def main():
     item = next((i for i in audit.REPOS if i[1].lower() == args.repo.lower()), None)
     if not item:
         parser.error("Repository is not in this index")
-    rows = json.loads((ROOT / "data" / f"{args.index}.json").read_text())["repos"]
+    rows = json.loads((DATA_DIR / f"{args.index}.json").read_text())["repos"]
     replay(
         args.index, next(r for r in rows if r["repo"].lower() == item[1].lower()), item
     )
