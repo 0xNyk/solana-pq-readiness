@@ -411,8 +411,12 @@ class EasyWinsSyntheticTests(unittest.TestCase):
                 )
             self.assertEqual(rc, 0)
             md = md_buf.getvalue()
-            self.assertIn("| # | Repository | Stars | Score | Immediate | Potential | Checks to fix | Visibility |", md)
-            self.assertIn("[org/uncapped-big](https://github.com/org/uncapped-big)", md)
+            self.assertIn(
+                "| # | Repository | Track | Stars | Score | Immediate | Potential | Checks to fix | Visibility |",
+                md,
+            )
+            self.assertIn("track: all", md)
+            self.assertIn("[org/uncapped-big](https://github.com/org/uncapped-big) | runtime |", md)
             self.assertIn("`off_curve` (+10)", md)
             self.assertIn("capped at 30: upstream library @solana/web3.js 1.98.0", md)
 
@@ -426,6 +430,7 @@ class EasyWinsSyntheticTests(unittest.TestCase):
                 ["--min-gain", "-1"],
                 ["--limit", "-1"],
                 ["--check", "not_a_check"],
+                ["--track", "invalid_track"],
                 ["--json", "--markdown"],
                 ["--scoreboard", str(missing)],
                 ["--scoreboard", str(bad_json)],
@@ -490,6 +495,100 @@ class EasyWinsSyntheticTests(unittest.TestCase):
         self.assertEqual(by_repo["org/t2-clean"]["potential_source_gain"], 10)
         self.assertEqual(by_repo["org/t2-clean"]["projected_score"], 100)
 
+    def test_track_filter_runtime_source_and_all(self) -> None:
+        mixed_sb = {
+            "audit_date": "2026-12-25",
+            "repos": [
+                _make_repo(
+                    "org/t1-wallet",
+                    statuses={"off_curve": "FAIL", "wire_limit": "FAIL"},
+                    stars=500,
+                ),
+                _make_repo(
+                    "org/t1-claimed",
+                    statuses={"off_curve": "FAIL"},
+                    stars=600,
+                ),
+                {
+                    **_make_repo("org/t2-program", statuses={"wire_limit": "FAIL", "txv2_config": "FAIL"}, stars=100),
+                    "source_only": True,
+                    "source_score": 60,
+                    "source_points": 60,
+                    "score": 60,
+                    "grade": "SOURCE",
+                },
+                {
+                    **_make_repo("org/t2-claimed", statuses={"wire_limit": "FAIL"}, stars=200),
+                    "source_only": True,
+                    "source_score": 80,
+                    "source_points": 80,
+                    "score": 60,
+                    "grade": "SOURCE",
+                },
+            ],
+            "open_prs": [
+                {"repo": "org/t1-claimed", "number": 1, "title": "PQ", "status": "OPEN", "url": ""},
+                {"repo": "org/t2-claimed", "number": 2, "title": "PQ", "status": "OPEN", "url": ""},
+            ],
+        }
+
+        all_report = easy_wins.select_easy_wins(mixed_sb, track="all")
+        self.assertEqual(all_report["filters"]["track"], "all")
+        self.assertEqual(all_report["excluded_open_prs"], 2)
+        self.assertEqual([i["repo"] for i in all_report["items"]], ["org/t2-program", "org/t1-wallet"])
+        self.assertEqual([i["track"] for i in all_report["items"]], ["source", "runtime"])
+        all_md = easy_wins.render_markdown(all_report)
+        self.assertIn("track: all", all_md)
+        self.assertIn("| # | Repository | Track | Stars |", all_md)
+        all_txt = easy_wins.render_text(all_report)
+        self.assertIn("track=all", all_txt)
+        self.assertIn("Track", all_txt)
+
+        runtime_report = easy_wins.select_easy_wins(mixed_sb, track="runtime")
+        self.assertEqual(runtime_report["filters"]["track"], "runtime")
+        self.assertEqual(runtime_report["excluded_open_prs"], 1)
+        self.assertEqual([i["repo"] for i in runtime_report["items"]], ["org/t1-wallet"])
+        self.assertEqual(runtime_report["items"][0]["track"], "runtime")
+        rt_md = easy_wins.render_markdown(runtime_report)
+        self.assertIn("track: runtime", rt_md)
+        self.assertNotIn("| Track |", rt_md)
+        rt_txt = easy_wins.render_text(runtime_report)
+        self.assertIn("track=runtime", rt_txt)
+
+        source_report = easy_wins.select_easy_wins(mixed_sb, track="source")
+        self.assertEqual(source_report["filters"]["track"], "source")
+        self.assertEqual(source_report["excluded_open_prs"], 1)
+        self.assertEqual([i["repo"] for i in source_report["items"]], ["org/t2-program"])
+        self.assertEqual(source_report["items"][0]["track"], "source")
+        src_md = easy_wins.render_markdown(source_report)
+        self.assertIn("track: source", src_md)
+        self.assertNotIn("| Track |", src_md)
+
+        with self.assertRaises(ValueError):
+            easy_wins.select_easy_wins(mixed_sb, track="unknown")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sb_path = Path(tmp) / "sb.json"
+            sb_path.write_text(json.dumps(mixed_sb), encoding="utf-8")
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = easy_wins.main(
+                    [
+                        "--scoreboard",
+                        str(sb_path),
+                        "--untested",
+                        str(Path(tmp) / "missing.json"),
+                        "--track",
+                        "runtime",
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload["filters"]["track"], "runtime")
+            self.assertEqual([i["repo"] for i in payload["items"]], ["org/t1-wallet"])
+            self.assertEqual(payload["items"][0]["track"], "runtime")
+
     def test_separate_open_prs_file_supported(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sb_copy = dict(self.sb, open_prs=[])
@@ -536,6 +635,7 @@ class EasyWinsLiveSnapshotTests(unittest.TestCase):
 
         for item in report["items"]:
             self.assertNotIn(item["repo"].lower(), open_pr_repos)
+            self.assertEqual(item["track"], "source" if item["source_only"] else "runtime")
             self.assertEqual(sum(item["check_gains"].values()), item["potential_source_gain"])
             self.assertEqual(
                 item["potential_source_gain"] + item["pq_gated_gain"],
@@ -574,6 +674,30 @@ class EasyWinsLiveSnapshotTests(unittest.TestCase):
         )
         self.assertGreater(off_curve["matched"], 0)
         self.assertTrue(all("off_curve" in item["check_gains"] for item in off_curve["items"]))
+
+        runtime_only = easy_wins.select_easy_wins(
+            self.scoreboard,
+            untested_by_repo=self.untested,
+            track="runtime",
+            limit=0,
+        )
+        source_only = easy_wins.select_easy_wins(
+            self.scoreboard,
+            untested_by_repo=self.untested,
+            track="source",
+            limit=0,
+        )
+        all_tracks = easy_wins.select_easy_wins(
+            self.scoreboard,
+            untested_by_repo=self.untested,
+            track="all",
+            limit=0,
+        )
+        self.assertGreater(runtime_only["matched"], 0)
+        self.assertGreater(source_only["matched"], 0)
+        self.assertEqual(runtime_only["matched"] + source_only["matched"], all_tracks["matched"])
+        self.assertTrue(all(item["track"] == "runtime" and not item["source_only"] for item in runtime_only["items"]))
+        self.assertTrue(all(item["track"] == "source" and item["source_only"] for item in source_only["items"]))
 
     def test_live_cli_smoke(self) -> None:
         buf = io.StringIO()

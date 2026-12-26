@@ -5,6 +5,7 @@ import snapshot from "../data/scoreboard.json";
 import { kib12CapFor, support, type Repository } from "../lib/audit";
 import {
   agentPrompt,
+  isReadOnlyParser,
   pathToMax,
   previewCliffs,
   previews,
@@ -48,6 +49,65 @@ test("offers no V2 points for a function that can only read", () => {
       : [],
   );
   expect(found.sort()).toEqual([...readOnly].sort());
+});
+
+test("distinguishes pure read-only parsers/explorers from write-capable SDKs and wallets", () => {
+  const explorer = repos.find((r) => r.repo === "solana-foundation/explorer")!;
+  const solanaParser = repos.find((r) => r.repo === "tkhq/solana-parser")!;
+  const debridgeParser = repos.find(
+    (r) => r.repo === "debridge-finance/solana-tx-parser-public",
+  )!;
+  const indexerRepo = repos.find((r) => r.tx_lifecycle?.role === "indexer")!;
+  const gemWallet = repos.find((r) => r.repo === "gemwalletcom/wallet")!;
+  const driftSdk = repos.find(
+    (r) => r.runtime_evidence?.package === "@drift-labs/sdk",
+  )!;
+  const solanaPay = repos.find(
+    (r) => r.runtime_evidence?.package === "@solana/pay",
+  )!;
+
+  expect(isReadOnlyParser(explorer)).toBe(true);
+  expect(isReadOnlyParser(solanaParser)).toBe(true);
+  expect(isReadOnlyParser(debridgeParser)).toBe(true);
+  expect(isReadOnlyParser(indexerRepo)).toBe(true);
+  expect(isReadOnlyParser(gemWallet)).toBe(false);
+  expect(isReadOnlyParser(driftSdk)).toBe(false);
+  expect(isReadOnlyParser(solanaPay)).toBe(false);
+
+  // Pure read-only parsers/explorers/indexers verify ML-DSA-44 signatures against compat/pq-vectors.json rather than wallet signing.
+  for (const parserRepo of [
+    explorer,
+    solanaParser,
+    debridgeParser,
+    indexerRepo,
+  ]) {
+    const pqStep = pathToMax(parserRepo).steps.find(
+      (s) => s.key === "pq-runtime",
+    )!;
+    expect(pqStep.gain).toBe(20);
+    expect(pqStep.title).toContain("verification");
+    expect(pqStep.title).not.toContain("signing");
+    expect(pqStep.detail).toContain("compat/pq-vectors.json");
+    expect(pqStep.detail).toContain("no wallet signing required");
+  }
+
+  // tkhq/solana-parser V2 step clarifies it is a read-only transaction parser.
+  const parserV2 = pathToMax(solanaParser).steps.find((s) => s.key === "v2")!;
+  expect(parserV2.detail).toContain("read-only transaction parser");
+
+  // Write-capable SDKs and wallets still require byte-for-byte write round-trip + signing and verification.
+  for (const writeRepo of [gemWallet, driftSdk, solanaPay]) {
+    const v2Step = pathToMax(writeRepo).steps.find((s) => s.key === "v2")!;
+    expect(v2Step.detail).toContain("wallet or write-capable SDK");
+    expect(v2Step.detail).toContain("byte-for-byte");
+
+    const pqStep = pathToMax(writeRepo).steps.find(
+      (s) => s.key === "pq-runtime",
+    )!;
+    expect(pqStep.gain).toBe(20);
+    expect(pqStep.title).toContain("signing and verification");
+    expect(pqStep.detail).toContain("byte-for-byte");
+  }
 });
 
 // The home page counts possible blockers among the projects that never read a transaction.
