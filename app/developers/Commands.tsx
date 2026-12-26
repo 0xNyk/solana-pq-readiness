@@ -6,13 +6,17 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { scannerCommit } from "../../lib/agents";
+import { agentBlock, firstPrompt, scannerCommit } from "../../lib/agents";
 import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
 import Command from "../CopyCommand";
 
-type Projects = { repos: string[]; clients: string[] };
+type Projects = {
+  branches: Record<string, string>;
+  repos: string[];
+  clients: string[];
+};
 const Selection = createContext<
   | (Projects & {
       repo: string;
@@ -30,20 +34,26 @@ function useSelection() {
 
 export function ProjectSelection({
   children,
+  branches,
   repos,
   clients,
 }: Projects & { children: ReactNode }) {
   const [con, setCon] = useState(false);
   const [repo, setRepo] = useState("anza-xyz/agave");
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const requested = params.get("repo") ?? "anza-xyz/agave";
-    if (repos.includes(requested)) {
-      setRepo(requested);
+    function restoreSelection() {
+      const params = new URLSearchParams(location.search);
+      const requested = params.get("repo")?.toLowerCase();
+      const selected =
+        repos.find((r) => r.toLowerCase() === requested) ?? "anza-xyz/agave";
+      setRepo(selected);
       setCon(
-        params.get("index") === "constellation" && clients.includes(requested),
+        params.get("index") === "constellation" && clients.includes(selected),
       );
     }
+    restoreSelection();
+    window.addEventListener("popstate", restoreSelection);
+    return () => window.removeEventListener("popstate", restoreSelection);
   }, [repos, clients]);
   function selectProject(nextRepo: string, constellation: boolean) {
     const nextCon = constellation && clients.includes(nextRepo);
@@ -57,7 +67,9 @@ export function ProjectSelection({
   }
 
   return (
-    <Selection.Provider value={{ repos, clients, repo, con, selectProject }}>
+    <Selection.Provider
+      value={{ branches, repos, clients, repo, con, selectProject }}
+    >
       {children}
     </Selection.Provider>
   );
@@ -98,29 +110,40 @@ function Picker({ children }: { children: ReactNode }) {
 }
 
 export default function Commands() {
-  const { repo, con } = useSelection();
+  const { repo, con, branches } = useSelection();
   const flag = con ? " --index constellation" : "";
+  const uvx = `uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag}`;
+  const baseRef = "origin/" + branches[repo];
+  const quotedRef = "'" + baseRef.replaceAll("'", "'\\''") + "'";
   const folder = repo.split("/")[1];
   const command =
     "python3 solpq.py check ../" + folder + " --repo " + repo + flag;
   return (
     <>
       <Picker>
-        {" "}
         <a href={reportPath(repo) + (con ? "#constellation" : "")}>
           Open report ↗
         </a>
+        <a href="#agent-setup">Agent setup ↓</a>
         <a href="#ci-check">Generate workflow ↓</a>
       </Picker>
       <div key={repo + flag}>
         <h3>Run from your project root with uvx</h3>
         <p>
-          uvx downloads the pinned scanner on first use. This compares
-          uncommitted changes with HEAD. For committed changes, replace HEAD
-          with your branch’s merge base.
+          uvx downloads the pinned scanner on first use. Compare uncommitted
+          changes with HEAD.
+        </p>
+        <Command text={uvx + " --base HEAD"} />
+        <h3>Include commits on your branch</h3>
+        <p>
+          Use a current local copy of <code>{baseRef}</code>, or substitute your
+          actual PR base ref. Run <code>git fetch origin</code> to refresh your
+          remote branches. A shallow checkout may need more history to find the
+          merge base. The check exits with 1 if any check loses points.
         </p>
         <Command
-          text={`uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag} --base HEAD`}
+          label="Branch regression check"
+          text={`BASE_SHA=$(git merge-base ${quotedRef} HEAD) && ${uvx} --base "$BASE_SHA" --fail-on-regression`}
         />
         <h3>Or use Python from a scanner checkout</h3>
         <p>Start in the directory containing your project.</p>
@@ -152,6 +175,31 @@ export default function Commands() {
         />
       </div>
     </>
+  );
+}
+
+export function AgentInstructions() {
+  const { repo, con } = useSelection();
+  return (
+    <div key={repo + con}>
+      <p>
+        Append this block to the root <code>AGENTS.md</code> in{" "}
+        <strong>{repo}</strong>. It uses the{" "}
+        {con ? "Constellation" : "post-quantum"} index.{" "}
+        <a href="#local-check">Change repository or index</a>.
+      </p>
+      <Command
+        text={agentBlock(repo, true, con).trimEnd()}
+        block
+        label="AGENTS.md block"
+      />
+      <h3>Then ask your agent</h3>
+      <Command text={firstPrompt} />
+      <p>
+        Working on an unlisted project?{" "}
+        <a href="/#add-to-your-repo">Enter a custom repository</a>.
+      </p>
+    </div>
   );
 }
 

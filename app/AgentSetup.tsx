@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { agentBlock, firstPrompt } from "../lib/agents";
+import { guideLink } from "../lib/site";
 import type { Summary } from "../lib/audit";
 import Command from "./CopyCommand";
 import styles from "./developers/guide.module.css";
@@ -67,8 +68,25 @@ export default function AgentSetup({ rows }: { rows: Summary[] }) {
           update it. Review the block like any other code.
         </li>
         <li>
-          To stop regressions in pull requests, add the{" "}
-          <a href="/developers/#ci-check">GitHub Actions workflow</a>.
+          {typed && valid && !known ? (
+            <>
+              Save the <a href="/solpq.yml">generic GitHub Actions workflow</a>{" "}
+              as <code>.github/workflows/solpq.yml</code>. In a fork, set{" "}
+              <code>REPO</code> to <code>{repo}</code>.
+            </>
+          ) : (
+            <>
+              To stop regressions in pull requests, add the{" "}
+              <a
+                href={
+                  known ? guideLink(known, "ci-check") : "/developers/#ci-check"
+                }
+              >
+                GitHub Actions workflow
+              </a>
+              .
+            </>
+          )}
         </li>
         <li>
           To see what is left and what each fix is worth, open your report or{" "}

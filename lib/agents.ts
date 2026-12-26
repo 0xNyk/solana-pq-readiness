@@ -4,14 +4,22 @@ import { officialOrigin, reportPath, source } from "./site";
 export const scannerCommit = "b2b0d56f22db0148980b3f21172c65e9a175d8fa";
 
 /** Short on purpose. Agents follow every line, so each one has to earn its place. */
-export function agentBlock(repo: string, listed: boolean) {
-  return `## Post-quantum readiness (SolPQ)
-
-SolPQ scans source code for patterns that can break with Solana V2 transactions and ML-DSA-44 signatures.${
-    listed ? `\nPublished report: ${officialOrigin}${reportPath(repo)}` : ""
-  }
-
-Run it before you commit changes to transaction size limits, signature checks, address validation, compute budgets or Solana SDK versions. It needs Git and Python 3.11+, reads local files and uploads nothing.
+export function agentBlock(
+  repo: string,
+  listed: boolean,
+  constellation = false,
+) {
+  const title = constellation
+    ? "Constellation readiness"
+    : "Post-quantum readiness";
+  const focus = constellation
+    ? "Run this check before committing changes to transaction submission, compute estimates, priority fees or bundle confirmation."
+    : "Run this check before committing changes to transaction size limits, signature checks, address validation, compute budgets or Solana SDK versions.";
+  const report =
+    officialOrigin + reportPath(repo) + (constellation ? "#constellation" : "");
+  return `## ${title} (SolPQ)
+${listed ? "\nPublished report: " + report + "\n" : ""}
+${focus} It needs Git and Python 3.11+, reads local files and uploads nothing.
 
 \`\`\`sh
 # From the root of this repository. Set up once, and again when the commit changes.
@@ -20,16 +28,16 @@ git -C ../solpq fetch -q origin && git -C ../solpq checkout -q --detach ${scanne
 
 # Stops if the scanner is modified or on another commit.
 test "$(git -C ../solpq describe --always --dirty --abbrev=40 --exclude '*')" = ${scannerCommit} &&
-  python3 ../solpq/solpq.py check . --repo ${repo} --base HEAD --json
+  python3 ../solpq/solpq.py check . --repo ${repo}${constellation ? " --index constellation" : ""} --base HEAD --json
 \`\`\`
 
 - After committing, use the output of \`git merge-base <base-branch> HEAD\` for \`--base\`.
 - Read \`regressions\` in the JSON. The command exits 0 even when a check lost points.
 - Each finding is a lead. Read the cited file and line, and confirm the problem before you change code.
 - Fix the behavior and add a test. Never rename, move or hide code to raise the score.
-- Keep the 1,232-byte limit where it applies to legacy and v0 transactions.
+- ${constellation ? "Inspect the order of compute adjustments and bundle confirmations in the actual transaction path." : "Keep the 1,232-byte limit where it applies to legacy and v0 transactions."}
 - Report each check before and after, the tests you ran, and findings you left alone and why.
-- A higher score does not prove that V2 transactions work. Do not claim that it does.
+- ${constellation ? "Source checks cannot prove delivery or ordering under multiple proposers." : "A higher score does not prove that V2 transactions work. Do not claim that it does."}
 `;
 }
 

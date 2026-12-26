@@ -174,9 +174,9 @@ export default function ScoringExplainer() {
             {sourceOnly.pq_native_count} repositories).
           </li>
           <li>
-            <strong>90/100 (Source clean)</strong> — zero breakage across all
-            checks without PQ crypto primitives ({sourceOnly.clean_count} of{" "}
-            {sourceOnly.total} repositories score 80+ with no failures).
+            <strong>80 or 90/100 (Source clean)</strong> — no failed checks (
+            {sourceOnly.clean_count} of {sourceOnly.total} repositories score
+            80+ with no failures).
           </li>
           <li>
             <strong>≤ 60/100 (Breakage-FAIL cap)</strong> — any{" "}

@@ -7,7 +7,11 @@ import snapshot from "../../data/scoreboard.json";
 import TopUnblockers from "./TopUnblockers";
 
 import { rescoreUrl } from "../../lib/path";
-import Commands, { ProjectSelection, Workflow } from "./Commands";
+import Commands, {
+  AgentInstructions,
+  ProjectSelection,
+  Workflow,
+} from "./Commands";
 import styles from "./guide.module.css";
 
 const path = "/developers/";
@@ -22,19 +26,16 @@ export default function Page() {
         <section id="raise-your-score">
           <h2>Raise your score</h2>
           <p>
-            A score of 100 means full quantum readiness: every source check
-            passes (including PQ primitives with no 64-byte assumptions), V2 8
-            KiB fixtures pass, 12 KiB wire probes pass without an 8 KiB cap, and
-            end-to-end post-quantum signing and verification runtime tests pass
-            in a stable release. Each{" "}
-            <a href="/#repositories">repository report</a> lists the steps that
-            are left and what each one is worth.
+            Start with your <a href="/#repositories">repository report</a>.
+            Track 1 covers transaction handling. Track 2 programs and tools earn
+            all their points from source checks and can skip the V2 reader
+            tests.
           </p>
           <p>
             <a href="#top-unblockers">Find a high-impact fix</a> ·{" "}
             <a href="#ci-check">Generate a GitHub Actions workflow</a>
           </p>
-          <h3>1. Read V2 first</h3>
+          <h3>1. Test V2 if your project reads transactions</h3>
           <p>
             Passing the V2 8 KiB test is worth 20 points, and passing 12 KiB
             wire probes without an 8 KiB cap adds 10 more. If your reader or its
@@ -46,12 +47,13 @@ export default function Page() {
           </p>
           <h3>2. Fix the source checks</h3>
           <p>
-            There are five, worth 10 points each (50 max). Open your report,
-            copy the steps for your coding agent and let it confirm each finding
-            before it changes anything. A partial result already counts for 5.
-            Full credit on signatures requires post-quantum primitives without
-            hardcoded 64-byte signature sizes. If a size limit is correct but
-            still flagged, send us the lines and a person reviews them.
+            Each of the five checks is worth 10 points on Track 1 or 20 on Track
+            2. Open your report, copy the steps for your coding agent and let it
+            confirm each finding before it changes anything. A partial result
+            earns half credit. Full credit on signatures requires post-quantum
+            primitives without hardcoded 64-byte signature sizes. If a size
+            limit is correct but still flagged, send us the lines and a person
+            reviews them.
           </p>
           <h3>3. Check before you merge</h3>
           <p>
@@ -66,26 +68,12 @@ export default function Page() {
             release. <a href={rescoreUrl()}>Ask for a new score</a> when yours
             is out.
           </p>
-          <p>
-            SolPQ uses a Lean-verified two-track 100-point model. On Track 1
-            (transaction-handling validators, wallets, SDKs, explorers,
-            indexers, and tx-lifecycle repos), source checks contribute up to 50
-            points and runtime/PQ checks contribute up to 50; tx-lifecycle
-            projects with no standalone wire reader stay capped at 50/100 and
-            are left out of the tested reader average. On Track 2 (on-chain
-            programs, IDLs, and frameworks with no wire reader), the five
-            applicable source checks score out of 100 (20/10/0 each, capped at
-            60/100 on any breakage failure in off-curve handling, wire limits,
-            or Ed25519 assumptions) and are kept out of the tested reader
-            average. No stable library release we tested reads V2 yet, including
-            @solana/kit and @solana/web3.js, and no Track 1 repository has
-            verified end-to-end PQ signing/verification runtime tests yet (the
-            final 20 points). Fix the source checks now so you are ready when
-            stable V2 and PQ signing releases ship.
-          </p>
         </section>
         <TopUnblockers />
         <ProjectSelection
+          branches={Object.fromEntries(
+            snapshot.repos.map((r) => [r.repo, r.default_branch]),
+          )}
           clients={clients.repos.map((r) => r.repo)}
           repos={snapshot.repos.map((r) => r.repo).sort()}
         >
@@ -101,11 +89,7 @@ export default function Page() {
           </section>
           <section id="agent-setup">
             <h2>Set up your coding agent</h2>
-            <p>
-              <a href="/#add-to-your-repo">Copy the AGENTS.md block</a> for your
-              repository. It pins the scanner, gives the exact command and tells
-              the agent to confirm each finding before changing code.
-            </p>
+            <AgentInstructions />
           </section>
           <section id="ci-check">
             <h2>Catch regressions in CI</h2>

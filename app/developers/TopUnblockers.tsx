@@ -1,4 +1,5 @@
 import { upstreamBlockers } from "../../lib/blockers";
+import { guideLink } from "../../lib/site";
 import styles from "./guide.module.css";
 
 const ranked = upstreamBlockers.sharedFamilies
@@ -43,9 +44,7 @@ export default function TopUnblockers() {
                     View all {f.totalBlocked} repos
                   </a>
                   {f.upstreamRepo && (
-                    <a
-                      href={`/developers/?repo=${encodeURIComponent(f.upstreamRepo)}#ci-check`}
-                    >
+                    <a href={guideLink(f.upstreamRepo, "ci-check")}>
                       Generate workflow →
                     </a>
                   )}

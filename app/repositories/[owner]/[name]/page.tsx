@@ -4,7 +4,13 @@ import {
   findReport,
   reportParams,
 } from "../../../../lib/reports";
-import { origin, reportPath, source, pageMetadata } from "../../../../lib/site";
+import {
+  guideLink,
+  origin,
+  reportPath,
+  source,
+  pageMetadata,
+} from "../../../../lib/site";
 import constellation from "../../../../data/constellation.json";
 import PageViews from "../../../Analytics";
 import JsonLd from "../../../JsonLd";
@@ -105,15 +111,10 @@ export default async function Report(props: Props) {
             {client && (
               <a href="#constellation">Constellation · {client.score}/100 ↓</a>
             )}
-            <a
-              href={
-                "/developers/?repo=" +
-                encodeURIComponent(repo.repo) +
-                "#local-check"
-              }
-            >
+            <a href={guideLink(repo.repo, "local-check")}>
               Check a local branch
             </a>
+            <a href={guideLink(repo.repo, "ci-check")}>Generate PQ workflow</a>
           </div>
         </nav>
         <div className="meta">
@@ -177,14 +178,12 @@ export default async function Report(props: Props) {
                 "Our scan and review found no code here that sends or prices transactions, apart from any developer tools and demos, so it is not counted in the average. "}
               <a href="/constellation/#scoring">Read the five rules</a> or{" "}
               <a href="/constellation/#repositories">compare repositories</a>.{" "}
-              <a
-                href={
-                  "/developers/?index=constellation&repo=" +
-                  encodeURIComponent(client.repo) +
-                  "#local-check"
-                }
-              >
+              <a href={guideLink(client.repo, "local-check", true)}>
                 Check a Constellation branch
+              </a>{" "}
+              or{" "}
+              <a href={guideLink(client.repo, "ci-check", true)}>
+                Generate Constellation workflow
               </a>
               .
             </p>
