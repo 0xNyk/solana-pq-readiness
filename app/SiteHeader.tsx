@@ -1,6 +1,6 @@
 import "./navigation.css";
 import type { IndexKind } from "../lib/audit";
-import { reportPages, type ReportPath } from "../lib/sections";
+import { indexSections, reportPages, type ReportPath } from "../lib/sections";
 import { siteName } from "../lib/site";
 import pq from "../data/scoreboard.json";
 import constellation from "../data/constellation.json";
@@ -11,19 +11,15 @@ import styles from "./SiteHeader.module.css";
 
 type Page = "missing" | IndexKind | "report" | "demo" | ReportPath;
 const reports = Object.entries(reportPages);
-const pages = {
-  Pages: {
-    ...Object.fromEntries(reports.map(([path, { name }]) => [name, path])),
-    "Wallet demo": "/demo/",
-  },
-};
 const everySection = (page: Page) => ({
   Index: {
     Overview: page === "pq" ? "#content" : "/",
-    Repositories: (page === "pq" ? "" : "/") + "#repositories",
-    "Scoring rules": (page === "pq" ? "" : "/") + "#scoring",
-    "Mainnet programs": (page === "pq" ? "" : "/") + "#mainnet-elf-layer",
-    "Wallet demo": "/demo/",
+    ...Object.fromEntries(
+      Object.entries(indexSections["/"]).map(([label, hash]) => [
+        label,
+        page === "pq" ? hash : "/" + hash,
+      ]),
+    ),
   },
   ...Object.fromEntries(
     reports.map(([path, { name, sections }]) => [
@@ -42,10 +38,8 @@ const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
     constellation: {
       Constellation: {
         Overview: "#content",
-        Repositories: "#repositories",
-        "Scoring rules": "#scoring",
+        ...indexSections["/constellation/"],
       },
-      ...pages,
     },
     report: {
       "Repository report": {
@@ -55,17 +49,12 @@ const sections: Partial<Record<Page, Record<string, Record<string, string>>>> =
         "PQ repositories": "/#repositories",
         "Constellation repositories": "/constellation/#repositories",
       },
-      ...pages,
     },
     demo: {
       "Wallet demo": {
-        "Generate a wallet": "#wallet",
-        "Derive an ATA": "#ata",
-        "Sign in": "#sign-in",
-        "Inspect a transaction": "#transaction",
+        ...indexSections["/demo/"],
         "SDK on GitHub": "https://github.com/0xNyk/solana-pq-sdk-stack",
       },
-      ...pages,
     },
   };
 
@@ -77,6 +66,22 @@ export default function SiteHeader({
   hasConstellation?: boolean;
 }) {
   const menu = sections[page] ?? everySection(page);
+  const local =
+    reports.find(([path]) => path === page)?.[1].name ?? Object.keys(menu)[0];
+  const current =
+    page === "pq"
+      ? "/"
+      : page === "constellation"
+        ? "/constellation/"
+        : page === "demo"
+          ? "/demo/"
+          : page;
+  const destinations = [
+    ["Post-quantum", "/"],
+    ["Constellation", "/constellation/"],
+    ...reports.map(([path, { name }]) => [name, path]),
+    ["Wallet demo", "/demo/"],
+  ];
   return (
     <header className={styles.header}>
       <a href="#content" className={styles.skip}>
@@ -92,12 +97,18 @@ export default function SiteHeader({
           <span>solpq.xyz</span>
         </a>
         <nav className={styles.indexes} aria-label="Readiness indexes">
-          <a href="/" aria-current={page === "pq" ? "page" : undefined}>
+          <a
+            href="/"
+            aria-label={`Post-quantum readiness, average score ${pq.avg_score} of 100`}
+            title="Post-quantum readiness"
+            aria-current={page === "pq" ? "page" : undefined}
+          >
             <span>Post-quantum</span>
             <span className={styles.short}>PQ</span> <b>{pq.avg_score}</b>
           </a>
           <a
             href="/constellation/"
+            aria-label={`Constellation readiness, average score ${constellation.avg_score} of 100`}
             aria-current={page === "constellation" ? "page" : undefined}
           >
             Constellation <b>{constellation.avg_score}</b>
@@ -107,6 +118,10 @@ export default function SiteHeader({
           {reports.map(([path, { name }]) => (
             <a
               key={path}
+              data-core={
+                ["/sync/", "/interop/", "/developers/"].includes(path) ||
+                undefined
+              }
               href={path}
               aria-current={page === path ? "page" : undefined}
             >
@@ -116,30 +131,43 @@ export default function SiteHeader({
         </nav>
         <QuickSearch />
         <SectionMenu>
-          {!sections[page] && (
-            <div className={styles.menuPages}>
-              <b>Pages</b>
-              {reports.map(([path, { name }]) => (
-                <a key={path} href={path}>
-                  {name}
+          <div className={styles.menuPages}>
+            <b>Explore SolPQ</b>
+            <div>
+              {destinations.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={current === href ? "page" : undefined}
+                >
+                  {label}
                 </a>
               ))}
             </div>
-          )}
-          {Object.entries(menu).map(([title, links]) => (
-            <div key={title}>
-              <b>{title}</b>
-              {Object.entries(links)
-                .filter(
-                  ([, href]) => href !== "#constellation" || hasConstellation,
-                )
-                .map(([label, href]) => (
-                  <a key={href} href={href}>
-                    {label}
-                  </a>
-                ))}
-            </div>
-          ))}
+          </div>
+          <div className={styles.directory}>
+            {Object.entries(menu)
+              .sort(([a], [b]) => Number(b === local) - Number(a === local))
+              .map(([title, links]) => (
+                <div key={title}>
+                  <b>
+                    {title === local && page !== "missing"
+                      ? "On this page"
+                      : title}
+                  </b>
+                  {Object.entries(links)
+                    .filter(
+                      ([, href]) =>
+                        href !== "#constellation" || hasConstellation,
+                    )
+                    .map(([label, href]) => (
+                      <a key={href} href={href}>
+                        {label}
+                      </a>
+                    ))}
+                </div>
+              ))}
+          </div>
         </SectionMenu>
       </div>
     </header>

@@ -982,52 +982,6 @@ footer a:hover {
   color: var(--ink);
 }
 
-.site-footer {
-  display: grid;
-  gap: var(--space-1);
-  margin-top: var(--space-8);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
-}
-.footer-brand {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-5);
-}
-.footer-brand p {
-  margin: 0;
-  line-height: 1.5;
-}
-.footer-row,
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-5);
-}
-.footer-meta {
-  gap: 0 var(--space-7);
-}
-.site-footer a {
-  min-width: 44px;
-}
-.site-footer a[aria-current="page"] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.site-footer a:hover,
-.site-footer a:focus-visible {
-  color: var(--ink);
-}
-@media (max-width: 720px) {
-  .footer-meta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
 dialog {
   background: var(--panel);
   color: var(--ink);

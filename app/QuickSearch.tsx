@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { indexSections, reportPages } from "../lib/sections";
 import Icon from "./Icon";
 import styles from "./QuickSearch.module.css";
 
@@ -8,7 +9,7 @@ type Result = {
   title: string;
   detail: string;
   href: string;
-  kind: "Page" | "Report" | "Project" | "Validator" | "Protocol";
+  kind: "Section" | "Page" | "Report" | "Project" | "Validator" | "Protocol";
 };
 
 type Infrastructure = {
@@ -57,10 +58,51 @@ const pages: Result[] = [
 const normalise = (value: string) =>
   value.toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
 
+const sectionResults: Result[] = Object.entries(reportPages).flatMap(
+  ([path, report]) =>
+    Object.entries(report.sections).map(([id, title]) => ({
+      title,
+      detail: report.name,
+      href: path + "#" + id,
+      kind: "Section" as const,
+    })),
+);
+sectionResults.push(
+  {
+    title: "Constellation",
+    detail: "Readiness index",
+    href: "/constellation/",
+    kind: "Page",
+  },
+  {
+    title: "Wallet demo",
+    detail: "Local workbench",
+    href: "/demo/",
+    kind: "Page",
+  },
+  ...Object.entries(indexSections).flatMap(([path, sections]) =>
+    Object.entries(sections).map(([label, hash]) => ({
+      title:
+        path === "/constellation/"
+          ? "Constellation " + label.toLowerCase()
+          : label,
+      detail:
+        path === "/demo/"
+          ? "Wallet demo"
+          : path === "/"
+            ? "Post-quantum readiness"
+            : "Constellation",
+      href: path + hash,
+      kind: "Section" as const,
+    })),
+  ),
+);
+
 export default function QuickSearch() {
   const dialog = useRef<HTMLDialogElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const [shortcutLabel, setShortcutLabel] = useState("⌘ K");
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
   const [remote, setRemote] = useState<Result[]>([]);
@@ -72,7 +114,7 @@ export default function QuickSearch() {
   const rank = (item: Result) =>
     Number(!normalise(item.title).startsWith(needle)) +
     Number(!normalise(item.title).includes(needle));
-  const results = [...pages, ...remote]
+  const results = [...pages, ...(needle ? sectionResults : []), ...remote]
     .filter((item) => {
       return !needle || normalise(item.title + item.detail).includes(needle);
     })
@@ -80,6 +122,7 @@ export default function QuickSearch() {
     .slice(0, 12);
 
   const open = async () => {
+    document.getElementById("sections")?.hidePopover?.();
     if (!dialog.current?.open) dialog.current?.showModal();
     setQuery("");
     setActive(0);
@@ -147,7 +190,10 @@ export default function QuickSearch() {
   const follow = (item: Result | undefined) => {
     if (!item) return;
     close();
-    window.location.assign(item.href);
+    const target = new URL(item.href, location.href);
+    const localSection =
+      item.kind === "Section" && target.pathname === location.pathname;
+    window.location.assign(localSection ? target.hash : item.href);
   };
 
   const openFromKeyboard = useEffectEvent(open);
@@ -159,6 +205,10 @@ export default function QuickSearch() {
       }
     };
     window.addEventListener("keydown", shortcut);
+    const platform =
+      (navigator as Navigator & { userAgentData?: { platform: string } })
+        .userAgentData?.platform ?? navigator.platform;
+    if (!/Mac|iPhone|iPad|iOS/i.test(platform)) setShortcutLabel("Ctrl K");
     setReady(true);
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
@@ -176,7 +226,7 @@ export default function QuickSearch() {
       >
         <Icon path="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
         <span>Search</span>
-        <kbd>⌘ K</kbd>
+        <kbd>{shortcutLabel}</kbd>
       </button>
       <dialog
         ref={dialog}
@@ -217,13 +267,13 @@ export default function QuickSearch() {
             }
             value={query}
             autoComplete="off"
-            placeholder="Project, validator or SIMD"
+            placeholder="Page, section, project or SIMD"
             onChange={(event) => {
               setQuery(event.target.value);
               setActive(0);
             }}
             onKeyDown={(event) => {
-              if (!results.length) return;
+              if (event.nativeEvent.isComposing || !results.length) return;
               if (event.key === "ArrowDown") {
                 event.preventDefault();
                 setActive((current) =>
@@ -245,7 +295,7 @@ export default function QuickSearch() {
           {loading
             ? "Loading infrastructure index…"
             : unavailable
-              ? "Index unavailable. Showing pages only."
+              ? "Infrastructure unavailable. Search pages and sections."
               : `${results.length} results · ↑ ↓ to move · Enter to open`}
         </p>
         <div
@@ -256,7 +306,7 @@ export default function QuickSearch() {
         >
           {results.map((item, index) => (
             <button
-              key={item.kind + item.title}
+              key={item.kind + item.href + item.title}
               type="button"
               id={"quick-option-" + index}
               tabIndex={-1}
@@ -276,7 +326,7 @@ export default function QuickSearch() {
           ))}
           {!loading && !results.length && (
             <p className={styles.empty}>
-              No matching projects, validators or protocol references.
+              No matches. Try a page name, project or SIMD number.
             </p>
           )}
         </div>

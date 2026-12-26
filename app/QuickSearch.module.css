@@ -7,8 +7,8 @@
   height: var(--target);
   padding: 0 var(--space-2);
   border: 1px solid var(--control);
-  border-radius: 0;
-  background: var(--canvas);
+  border-radius: var(--action-radius);
+  background: var(--panel);
   color: var(--soft);
   font: var(--text-caption) var(--mono-font);
   cursor: pointer;
@@ -151,14 +151,6 @@
   text-align: center;
 }
 @media (max-width: 720px) {
-  .trigger {
-    width: 40px;
-    padding: 0;
-  }
-  .trigger span,
-  .trigger kbd {
-    display: none;
-  }
   .dialog {
     width: calc(100vw - 20px);
     max-height: 86dvh;
@@ -186,7 +178,7 @@
 .dialog .results {
   max-height: min(480px, calc(85dvh - 156px));
 }
-@media (max-width: 1420px) {
+@container site-nav (width < 79rem) {
   .trigger span,
   .trigger kbd {
     display: none;
@@ -196,12 +188,7 @@
     width: var(--target);
   }
 }
-@media (max-width: 720px) {
-  .trigger {
-    height: 44px;
-    width: 44px;
-  }
-}
+
 .dialog .inputWrap input:focus-visible {
   outline: none;
 }
