@@ -226,7 +226,7 @@ export default function Roadmap() {
         </div>
         <div className={styles.roles}>
           {roles.map((role) => (
-            <div key={role.name} className={styles.card}>
+            <div id={role.id} key={role.name} className={styles.card}>
               <h3>{role.name}</h3>
               <p>{role.text}</p>
               <p className={styles.links}>

@@ -354,6 +354,11 @@ export function Protocol() {
                   {detail.proposal.mergedAt ? "merged" : detail.proposal.state}
                 </a>
               )}
+              {id === "0723" && (
+                <a href="/roadmap/#offline-signing">
+                  Custody and offline signing
+                </a>
+              )}
               <a href={"/sync/?simd=" + id + "#protocol-map"}>Permalink</a>
             </div>
             {detail && (
@@ -379,7 +384,12 @@ export function Protocol() {
                     </a>{" "}
                     ·{" "}
                     {i.evidence ? (
-                      <a href={i.evidence.url}>{i.status} ↗</a>
+                      <a href={i.evidence.url}>
+                        {"number" in i.evidence
+                          ? "PR #" + i.evidence.number + " · "
+                          : ""}
+                        {i.status} ↗
+                      </a>
                     ) : (
                       "No implementation linked"
                     )}
