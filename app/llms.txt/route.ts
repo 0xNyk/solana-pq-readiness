@@ -1,0 +1,40 @@
+import { scannerCommit } from "../../lib/agents";
+import { officialOrigin, source } from "../../lib/site";
+
+export const dynamic = "force-static";
+
+const text = `# SolPQ
+
+SolPQ publishes evidence about post-quantum transaction compatibility across the Solana ecosystem. Scores are leads for review. They do not establish validator acceptance, application behavior, or production readiness by themselves.
+
+## Start here
+
+- Index and repository reports: ${officialOrigin}/
+- Developer guide and CI workflow generator: ${officialOrigin}/developers/
+- Agent instructions for a reviewed checkout: ${officialOrigin}/AGENTS.md
+- Machine-readable index: ${officialOrigin}/data.json
+- Interoperability evidence: ${officialOrigin}/interop.json
+- Infrastructure, protocol and dependency evidence: ${officialOrigin}/sync.json
+- Recorded payment receipt: ${officialOrigin}/payment.json
+- Source repository: ${source}
+
+## Local review
+
+Use the upstream owner/repository name, even in a fork. The command scans local files and uploads nothing.
+
+\`\`\`sh
+uvx --from git+${source}@${scannerCommit} solpq check . --repo owner/repo --base HEAD --json
+\`\`\`
+
+For pull requests, use the actual base commit and add \`--fail-on-regression\`. Read the cited file and line before changing code. A missing match or a higher score does not prove runtime support. The developer guide contains CI, runtime and interoperability workflows: ${officialOrigin}/developers/
+
+## Evidence boundaries
+
+Interop replays saved public fixtures. Downstream and release probes identify exact reader and dependency behavior. Validator deployment records describe observed builds and feature observations. Keep those claims separate from a fresh validator execution or application test.
+`;
+
+export function GET() {
+  return new Response(text, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

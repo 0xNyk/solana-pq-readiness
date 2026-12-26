@@ -35,6 +35,7 @@ export default function SiteFooter({
       </nav>
       <div className="footer-meta">
         <nav className="footer-row" aria-label="Data and source">
+          <a href="/llms.txt">Agent guide ↗</a>
           <a href={pq ? "/data.json" : "/constellation.json"}>
             {pq ? "Audit" : "Constellation"} JSON
           </a>

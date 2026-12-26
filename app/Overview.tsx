@@ -1,3 +1,4 @@
+import { Start } from "./Start";
 import type { Answer, Summary } from "../lib/audit";
 import Methodology from "./Methodology";
 import Icon from "./Icon";
@@ -69,21 +70,22 @@ export default function Overview({
               </>
             )}
           </p>
-          <div className="hero-actions">
-            <a href="#repositories">
-              Browse repositories <Icon path="M12 4v16m-6-6 6 6 6-6" />
-            </a>
-            {!paper && (
-              <a href="/sync/">
-                <span className={styles.fullLabel}>Explore infrastructure</span>
-                <span className={styles.shortLabel}>Infrastructure</span>{" "}
-                <Icon path="M4 12h16m-6-6 6 6-6 6" />
+          {paper ? (
+            <div className="hero-actions">
+              <a href="#repositories">
+                Browse repositories <Icon path="M12 4v16m-6-6 6 6 6-6" />
               </a>
-            )}
-          </div>
+            </div>
+          ) : (
+            <Start />
+          )}
           <div className={styles.resources}>
             {!paper && (
               <>
+                <a href="/sync/">
+                  <Icon path="M5 5h14v14H5zM5 12h14M12 5v14" />
+                  Infrastructure
+                </a>
                 <a href="#add-to-your-repo">
                   <Icon path="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
                   Add to your repo

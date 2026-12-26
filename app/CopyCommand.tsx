@@ -19,7 +19,8 @@ export default function Command({
     return () => clearTimeout(timeout);
   }, [state]);
   return (
-    <div className={styles.command}>
+    <div className={styles.command} data-block={block || undefined}>
+      {block && <span className={styles.commandLabel}>{label}</span>}
       <code
         ref={code}
         className={block ? styles.block : undefined}

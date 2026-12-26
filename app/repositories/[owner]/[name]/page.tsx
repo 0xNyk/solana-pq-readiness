@@ -126,6 +126,7 @@ export default async function Report(props: Props) {
             <a href={guideLink(repo.repo, "local-check")}>
               Check a local branch
             </a>
+            <a href={guideLink(repo.repo, "agent-setup")}>Set up agent</a>
             <a href={guideLink(repo.repo, "ci-check")}>Generate PQ workflow</a>
           </div>
         </nav>

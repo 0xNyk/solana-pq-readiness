@@ -56,7 +56,9 @@ export function ProjectSelection({
     function restoreSelection() {
       const url = new URL(location.href);
       const params = url.searchParams;
-      const handoff = url.hash.startsWith("#ci-check?repo=");
+      const handoff = /^#(ci-check|agent-setup|local-check)\?repo=/.exec(
+        url.hash,
+      )?.[1];
       const requested = handoff
         ? new URLSearchParams(url.hash.split("?")[1]).get("repo")
         : params.get("repo");
@@ -80,11 +82,11 @@ export function ProjectSelection({
         lastCustom.current = next;
         params.delete("repo");
         params.set("custom", "1");
-        if (handoff) url.hash = "ci-check";
+        if (handoff) url.hash = handoff;
         history.replaceState({ ...history.state, customRepo: next }, "", url);
         if (handoff)
           requestAnimationFrame(() =>
-            document.getElementById("ci-check")?.scrollIntoView(),
+            document.getElementById(handoff)?.scrollIntoView(),
           );
       }
     }
@@ -312,11 +314,22 @@ export function AgentInstructions() {
   return (
     <div key={repo + con}>
       <p>
-        Append this block to the root <code>AGENTS.md</code> in{" "}
-        <strong>{repo}</strong>. It uses the{" "}
+        Review <strong>{repo}</strong> against the{" "}
         {con ? "Constellation" : "post-quantum"} index.{" "}
         <a href="#local-check">Change repository or index</a>.
       </p>
+      <div className={styles.oneOff}>
+        <h3>Run a one-time review</h3>
+        <p>
+          Copy this prompt into your coding agent to check the current checkout
+          without editing project files.
+        </p>
+        <Command
+          label="Review prompt"
+          text={`From the repository root, run \`uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${con ? " --index constellation" : ""} --base HEAD --json\`. Review the cited code, distinguish source findings from runtime evidence and summarize any regressions. HEAD covers uncommitted changes. For a pull request, use its actual base commit instead. Do not edit files or publish anything.`}
+        />
+      </div>
+      <h3>Keep the instructions in AGENTS.md</h3>
       <Command
         text={agentBlock(repo, listed, con).trimEnd()}
         block

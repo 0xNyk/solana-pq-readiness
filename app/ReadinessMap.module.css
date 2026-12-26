@@ -441,3 +441,18 @@
     transition: none;
   }
 }
+@media (max-width: 520px) {
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  .resources a,
+  .resources button[id] {
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+  .resources button[id] {
+    padding-inline: 0;
+  }
+}

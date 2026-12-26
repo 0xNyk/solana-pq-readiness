@@ -332,3 +332,48 @@
     min-height: 48px;
   }
 }
+.command[data-block] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.commandLabel {
+  grid-column: 1;
+  padding: 10px 16px;
+  font: 13px var(--mono-font);
+  color: var(--soft);
+}
+.command[data-block] button {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 7px;
+  min-width: 78px;
+  background: var(--ink);
+  color: var(--canvas);
+}
+.command[data-block] code.block {
+  grid-column: 1/-1;
+  grid-row: 2;
+  padding: 16px;
+  background: var(--chart-panel);
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.oneOff {
+  margin: 22px 0 30px;
+}
+.oneOff .command {
+  border-left: 2px solid var(--mint);
+  overflow-wrap: anywhere;
+}
+.oneOff code {
+  font: 13px/1.65 var(--mono-font);
+  white-space: pre-wrap;
+}
+.oneOff button {
+  color: var(--mint);
+}

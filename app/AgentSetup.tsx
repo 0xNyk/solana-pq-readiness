@@ -1,7 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { agentBlock, firstPrompt } from "../lib/agents";
-import { repositorySlug } from "../lib/repository";
+import { useProject } from "./Start";
 import { guideLink } from "../lib/site";
 import type { Summary } from "../lib/audit";
 import Command from "./CopyCommand";
@@ -9,12 +9,10 @@ import styles from "./developers/guide.module.css";
 
 export default function AgentSetup({ rows }: { rows: Summary[] }) {
   const repos = useMemo(() => rows.map((r) => r.repo).sort(), [rows]);
-  const [value, setValue] = useState("");
+  const { value, setValue, known, repo: slug } = useProject();
   const typed = value.trim();
-  const slug = repositorySlug(typed);
   const valid = !!slug;
-  const known = repos.find((r) => r.toLowerCase() === slug.toLowerCase());
-  const repo = known ?? (slug || "<owner/repo>");
+  const repo = slug || "<owner/repo>";
   return (
     <section
       id="add-to-your-repo"
