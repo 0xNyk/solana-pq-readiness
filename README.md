@@ -18,6 +18,7 @@ SolPQ helps Solana maintainers find code that may need to change for post-quantu
 | [Ecosystem](https://solpq.xyz/ecosystem/) | How far validator clients, wallets and custody providers are, and which mainnet programs are exposed |
 | [Research](https://solpq.xyz/research/) | What post-quantum signatures cost in block space, fees, storage and migration time |
 | [Constellation](https://solpq.xyz/constellation/) | How ready client code is for multiple block proposers, scored separately |
+| [Sync](https://solpq.xyz/sync/) | Which evidence changed, who should retest a dependency and how to replay a finalized V2 transfer |
 | [Developers](https://solpq.xyz/developers/) | How to raise a score and run the checks locally or in CI |
 
 ## Quick start
@@ -231,7 +232,26 @@ Seven JavaScript builds each receive 15 synthetic transactions. One and two ML-D
 
 An exact result requires V2 recognition, any available size check and a byte-for-byte round trip. [Saved outcomes](compat/boundaries.json) distinguish read errors, wrong versions, size refusals and serialization failures. Refusal above 8 KiB is consistent with the Edgenet limit. The full compatibility run checks these outcomes on each PQ refresh. Passing the 12 KiB probes earns `kib12_points` (+10) only when the stable build also passes V2 8 KiB runtime tests and no 8 KiB cap applies. For tested builds, `runtime_evidence.size_probes.exact_at_limit` reports the number of signer counts that round-trip at each exact limit. Preview builds carry their own results under `experimental` (unscored). Missing size probes mean untested. Solana Explorer’s reader gets the five transactions of exactly 8,192 and 12,288 bytes, saved in [compat/sizes.json](compat/sizes.json).
 
-### Edgenet validator compatibility
+### SolPQ Sync and Graph
+
+[Sync JSON](https://solpq.xyz/sync.json) compares the current scoreboard with a pinned snapshot. Use `baseCommit` and `generatedAt` to identify a comparison. The feed tracks new repositories, changed commits, runtime status and test evidence. A new test date alone can produce an update. Score changes are excluded. The daily rescan advances the baseline when it updates the scoreboard. For a manual refresh, run `python3 scripts/sync_baseline.py <previous-index-commit>` and review the generated file with the next snapshot.
+
+The [graph](https://solpq.xyz/sync/#dependency-graph) includes untested projects whose recorded dependency passed zero of at least four V2 fixtures. Each entry in `dependencies` names the project commit, package, tested version and evidence date. Share the filtered URL to coordinate downstream tests. Generated workflows check source regressions. Use the actual project build for runtime confirmation.
+
+### Replay the Edgenet payment
+
+The [browser replay](https://solpq.xyz/sync/#payment-replay) rebuilds the System Program transfer using the original lifetime and configuration, verifies the ML-DSA-44 signature and compares the signed wire, saved Kit result and balance changes. It trusts the captured RPC metadata for execution and finality. No funds move during replay.
+
+Run the independent reader against [the receipt](https://solpq.xyz/payment.json) with the locked experimental Kit build.
+
+```sh
+npm ci --prefix compat/js --ignore-scripts
+node compat/js/payment.mjs
+```
+
+Optional `node compat/js/payment.mjs --capture` reads the pinned transaction from Edgenet again, checks it against its finalized block and replaces the local receipt with a new observation. This requires the same genesis and retained RPC history. The offline check survives a reset.
+
+## Edgenet validator compatibility
 
 Run `pnpm -s edgenet --expect baseline` before an upgrade and save the JSON report. After the rollout, run the stricter check.
 

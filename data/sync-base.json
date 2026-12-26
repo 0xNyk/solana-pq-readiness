@@ -1,0 +1,2641 @@
+{
+  "base_at": "2026-12-25T00:16:50Z",
+  "base_commit": "a8e5c9fdc8d80b8d4acd973d039b153cef38341c",
+  "repositories": [
+    {
+      "head_sha": "b60cf5c04470b9ceac0bde7d04b036db7c6b59f0",
+      "library_test": null,
+      "repo": "solana-foundation/explorer",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "Solana Explorer parsers",
+        "passed": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "0af6482b"
+      },
+      "runtime_status": "PASSED",
+      "short_sha": "b60cf5c0"
+    },
+    {
+      "head_sha": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+      "library_test": null,
+      "repo": "apfitzge/agave",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 4,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "c166a83a"
+      },
+      "runtime_status": "PASSED",
+      "short_sha": "6f54b247"
+    },
+    {
+      "head_sha": "0ee114f669c08bbaa37a607eb596db0214bd762f",
+      "library_test": null,
+      "repo": "blueshift-gg/solana-falcon512",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "0ee114f6"
+    },
+    {
+      "head_sha": "c9fedb9979a0d928b78c2cc9db03fadb90734958",
+      "library_test": null,
+      "repo": "solana-program/pq-key-registry",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c9fedb99"
+    },
+    {
+      "head_sha": "2b8b0e4cc4f5bce442f8977853d17d12c2453e0b",
+      "library_test": null,
+      "repo": "codama-idl/codama",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2b8b0e4c"
+    },
+    {
+      "head_sha": "99fe7d181c73bb659d24002945cf4f01a6a5b216",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-token-metadata",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "99fe7d18"
+    },
+    {
+      "head_sha": "a33cf713bb4372a7fdfd530deb43d72db6c5b939",
+      "library_test": null,
+      "repo": "solana-program/token",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a33cf713"
+    },
+    {
+      "head_sha": "554715b9010eb3bf815b42acba2d11ef3e01da21",
+      "library_test": null,
+      "repo": "solana-foundation/solana-keychain",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "554715b9"
+    },
+    {
+      "head_sha": "8c9c1ecfcf0688c32a01b821588bc4bbcd7d4489",
+      "library_test": null,
+      "repo": "solana-foundation/solana-attestation-service",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8c9c1ecf"
+    },
+    {
+      "head_sha": "664c4f9ee93d12ad278c1e602e4ba4bcb369deca",
+      "library_test": null,
+      "repo": "solana-program/system",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "664c4f9e"
+    },
+    {
+      "head_sha": "7e6eeb5645a104a6dcb87aded81851d1c983297c",
+      "library_test": null,
+      "repo": "solana-program/stake",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7e6eeb56"
+    },
+    {
+      "head_sha": "e08d477014f897e3a3cbdabfb01ea26e86260262",
+      "library_test": null,
+      "repo": "solana-program/program-metadata",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "e08d4770"
+    },
+    {
+      "head_sha": "8a4fd4f6d21a758cc3e7044e425f98f3cd4f27d0",
+      "library_test": null,
+      "repo": "MeteoraAg/damm-v2-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8a4fd4f6"
+    },
+    {
+      "head_sha": "3d6bdafa6a943058987dc2a218010cc4a45eb764",
+      "library_test": null,
+      "repo": "MeteoraAg/dynamic-bonding-curve-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3d6bdafa"
+    },
+    {
+      "head_sha": "eac70cf565329e608b3d4b94458417434c0bfef7",
+      "library_test": null,
+      "repo": "solana-program/zk-elgamal-proof",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "eac70cf5"
+    },
+    {
+      "head_sha": "816425e2e3e2a47fe524e6ded661cc55a26550a7",
+      "library_test": null,
+      "repo": "rpcpool/yellowstone-shield",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "816425e2"
+    },
+    {
+      "head_sha": "2a165a9a043b27c9cc3c9b72676332959c9f1d91",
+      "library_test": null,
+      "repo": "anza-xyz/kit-plugins",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2a165a9a"
+    },
+    {
+      "head_sha": "c72a24525ceeef3bbe3eefc769e94a75a31fd9e2",
+      "library_test": null,
+      "repo": "solana-program/memo",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c72a2452"
+    },
+    {
+      "head_sha": "6f5da9e873664ff76cc158a9f65f1cd1d13404cd",
+      "library_test": null,
+      "repo": "solana-program/token-wrap",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6f5da9e8"
+    },
+    {
+      "head_sha": "ab36e9b4d07b7ccdc49f93986fa774fe9e4c5eba",
+      "library_test": null,
+      "repo": "solana-foundation/payment-channels",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ab36e9b4"
+    },
+    {
+      "head_sha": "b3af994251045828648fd32efe2ac4978e16cb9c",
+      "library_test": null,
+      "repo": "solana-program/feature-gate",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b3af9942"
+    },
+    {
+      "head_sha": "36e16b12d0b78c0ba9e7ec590642dd5068d713be",
+      "library_test": null,
+      "repo": "solana-foundation/token-acl",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "36e16b12"
+    },
+    {
+      "head_sha": "dab80b6b2a179bdc6981f4b90e163805b413f396",
+      "library_test": null,
+      "repo": "solana-program/loader-v3",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "dab80b6b"
+    },
+    {
+      "head_sha": "c1b4c3f64a71f06cf718695649ff8de671d0fa72",
+      "library_test": null,
+      "repo": "solana-program/record",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c1b4c3f6"
+    },
+    {
+      "head_sha": "b49f57575b9bb6c46a57e843c06768ab5a524da6",
+      "library_test": null,
+      "repo": "solana-program/loader-v4",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b49f5757"
+    },
+    {
+      "head_sha": "3663416165b9a1af734c451e588b40cacd7091c1",
+      "library_test": null,
+      "repo": "anza-xyz/wallet-adapter",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "36634161"
+    },
+    {
+      "head_sha": "3e2f053a23320216e1b890e6cdfe8210ad9e07cf",
+      "library_test": null,
+      "repo": "subsquid/squid-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3e2f053a"
+    },
+    {
+      "head_sha": "545b17efcbc2552e4e64127c38ef65b73de7f249",
+      "library_test": null,
+      "repo": "anza-xyz/pinocchio",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "545b17ef"
+    },
+    {
+      "head_sha": "9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+      "library_test": null,
+      "repo": "LayerZero-Labs/LayerZero-v2",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "9c741e7f"
+    },
+    {
+      "head_sha": "cd41433d93aad58ce6af8829c9676daeec840e84",
+      "library_test": null,
+      "repo": "magiclabs/magic-js",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "cd41433d"
+    },
+    {
+      "head_sha": "4287e6fc88afa10554db0e1bfe61704a131b0f10",
+      "library_test": null,
+      "repo": "raydium-io/raydium-amm",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "4287e6fc"
+    },
+    {
+      "head_sha": "6ae54af5f07f4d0ae8430b08cbe81d10432cd34c",
+      "library_test": null,
+      "repo": "Ellipsis-Labs/phoenix-v1",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6ae54af5"
+    },
+    {
+      "head_sha": "03159e546e88207b7a3f17ca368e4282f8053d74",
+      "library_test": null,
+      "repo": "regolith-labs/steel",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "03159e54"
+    },
+    {
+      "head_sha": "3d69122790e97cd6aff24e8ba95940793773f58c",
+      "library_test": null,
+      "repo": "raydium-io/raydium-cp-swap",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3d691227"
+    },
+    {
+      "head_sha": "6dbd33abfaa1f495f28ad122b3c06edf4ce28360",
+      "library_test": null,
+      "repo": "jup-ag/jupiter-quote-api-node",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6dbd33ab"
+    },
+    {
+      "head_sha": "412225a7feb01dde9eca7bb282279b21228ae595",
+      "library_test": null,
+      "repo": "Kamino-Finance/klend",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "412225a7"
+    },
+    {
+      "head_sha": "b0de7db4cd271654a2dcf78807dd865e98e0b339",
+      "library_test": null,
+      "repo": "blueshift-gg/quasar",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b0de7db4"
+    },
+    {
+      "head_sha": "ee498aa559e9def323ea87d8f84c2e7a3b5ccca2",
+      "library_test": null,
+      "repo": "marinade-finance/liquid-staking-program",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ee498aa5"
+    },
+    {
+      "head_sha": "893c0d35f1e4a8ecfffa9353647141c107413ea2",
+      "library_test": null,
+      "repo": "Blockdaemon/solana-accountsdb-plugin-kafka",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "893c0d35"
+    },
+    {
+      "head_sha": "c85a8f2749db92dba69111b79916df1cf523fded",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-core",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c85a8f27"
+    },
+    {
+      "head_sha": "ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce",
+      "library_test": null,
+      "repo": "MeteoraAg/damm-v2",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ebaab5e3"
+    },
+    {
+      "head_sha": "79b69715642e650538995ac78d5920885f1929fe",
+      "library_test": null,
+      "repo": "nosana-ci/nosana-programs",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "79b69715"
+    },
+    {
+      "head_sha": "0244d066c0e85526c4a138655160821380866a95",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-candy-machine",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "0244d066"
+    },
+    {
+      "head_sha": "4d8f638bca11ddd6e9a84bde3d8077abd4fbc127",
+      "library_test": null,
+      "repo": "MeteoraAg/dynamic-bonding-curve",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "4d8f638b"
+    },
+    {
+      "head_sha": "86fb3503e3a02c1dea2e8b6c2ed156d61a0b4a1b",
+      "library_test": null,
+      "repo": "Ellipsis-Labs/plasma",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "86fb3503"
+    },
+    {
+      "head_sha": "eff5d61b35f21246c02c263087c57f80238f52e7",
+      "library_test": null,
+      "repo": "Kamino-Finance/scope",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "eff5d61b"
+    },
+    {
+      "head_sha": "1edb139154e3dbeabd26eb8ff1835ef35cd85451",
+      "library_test": null,
+      "repo": "asymmetric-research/crucible",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "1edb1391"
+    },
+    {
+      "head_sha": "d13c1f13a76e7fb106ab62876989899b300e4727",
+      "library_test": null,
+      "repo": "staratlasmeta/star_frame",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d13c1f13"
+    },
+    {
+      "head_sha": "07d7ca379268e9fad099725ae10c0f5ec957e1af",
+      "library_test": null,
+      "repo": "blueshift-gg/vector",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "07d7ca37"
+    },
+    {
+      "head_sha": "11c03bf72c96d09017198a8eef143e774bee8174",
+      "library_test": null,
+      "repo": "relayprotocol/relay-kit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "11c03bf7"
+    },
+    {
+      "head_sha": "2a6d58da22f173fd82a63a97c77baaca3b41e015",
+      "library_test": null,
+      "repo": "helius-labs/laserstream-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2a6d58da"
+    },
+    {
+      "head_sha": "ec16e95d28ee47f7832df4203ae07b5981d146fc",
+      "library_test": null,
+      "repo": "circlefin/solana-cctp-contracts",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ec16e95d"
+    },
+    {
+      "head_sha": "42f1662cbbc1505737861de274fb793b2e8d89e4",
+      "library_test": null,
+      "repo": "anagrambuild/swig-wallet",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "42f1662c"
+    },
+    {
+      "head_sha": "8ed3cce6c50fb55fe32fc495171896d6902e2041",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-hybrid",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8ed3cce6"
+    },
+    {
+      "head_sha": "8a429680adfae32d74b4e4a3757730d0727b3a1a",
+      "library_test": null,
+      "repo": "exponent-finance/exponent-core",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8a429680"
+    },
+    {
+      "head_sha": "f3df373339a16ee647a4cbb6cf79ef6815e81283",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-core-candy-machine",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f3df3733"
+    },
+    {
+      "head_sha": "00259aa6d4048950f08afb82deccdeb5d97a2ce4",
+      "library_test": null,
+      "repo": "OneKeyHQ/hardware-js-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "00259aa6"
+    },
+    {
+      "head_sha": "8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5",
+      "library_test": null,
+      "repo": "solana-program/associated-token-account",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8f8dbd73"
+    },
+    {
+      "head_sha": "f4191331df7d3085e10183a280c00389d6e628c2",
+      "library_test": null,
+      "repo": "Kamino-Finance/kfarms",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f4191331"
+    },
+    {
+      "head_sha": "1cc5c94f71092f23bca6cbe72b5ce76cdca33b0e",
+      "library_test": null,
+      "repo": "rpcpool/yellowstone-fumarole",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "1cc5c94f"
+    },
+    {
+      "head_sha": "2f5322b969da5c4393e506f78bc3fc72c22b134c",
+      "library_test": null,
+      "repo": "magicblock-labs/delegation-program",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2f5322b9"
+    },
+    {
+      "head_sha": "8be7f2c3d60c18871e0913b5f837408eeb69047d",
+      "library_test": null,
+      "repo": "tensor-foundation/marketplace",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8be7f2c3"
+    },
+    {
+      "head_sha": "29db4857f25bb971f183efce012283eb97c45885",
+      "library_test": null,
+      "repo": "cubist-labs/CubeSigner-TypeScript-SDK",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "29db4857"
+    },
+    {
+      "head_sha": "7960a14a5a760abc41db3ed1395dc5cb56a1f8db",
+      "library_test": null,
+      "repo": "jup-ag/jupiter-lend",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7960a14a"
+    },
+    {
+      "head_sha": "f000294c8a5ae398f375554bb39290b1b3bf1cd1",
+      "library_test": null,
+      "repo": "streamingfast/substreams-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f000294c"
+    },
+    {
+      "head_sha": "3eee6b1e46c2a53fb8081d6971554eceb9b2b51a",
+      "library_test": null,
+      "repo": "solana-program/libraries",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3eee6b1e"
+    },
+    {
+      "head_sha": "6768347d682efde465055b5d67391b29e54d9ed2",
+      "library_test": null,
+      "repo": "bloXroute-Labs/solana-gateway",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6768347d"
+    },
+    {
+      "head_sha": "59d29856a6e0182a116f1733518ce9f47e84b787",
+      "library_test": null,
+      "repo": "Kamino-Finance/kvault",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "59d29856"
+    },
+    {
+      "head_sha": "b606a24752e1f5f8eb4c686cc630d08ae80da51d",
+      "library_test": null,
+      "repo": "MetaMask/connect-monorepo",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b606a247"
+    },
+    {
+      "head_sha": "39576cdc008f9f24216b306447a3c954a18c6ef8",
+      "library_test": null,
+      "repo": "solana-program/single-pool",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "39576cdc"
+    },
+    {
+      "head_sha": "3c0f6df984406ec20cb35142307385852a86eedd",
+      "library_test": null,
+      "repo": "rpcpool/yellowstone-whirligig-client",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3c0f6df9"
+    },
+    {
+      "head_sha": "27b039720c59f333b401af767043339314db746f",
+      "library_test": null,
+      "repo": "marinade-finance/validator-bonds",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "27b03972"
+    },
+    {
+      "head_sha": "31aedef13c78aa4343de8aeea15e76f2e9783943",
+      "library_test": null,
+      "repo": "solana-program/transfer-hook",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "31aedef1"
+    },
+    {
+      "head_sha": "4480c47bb5b80b8d3570d4a11b63adf9c9f7a58f",
+      "library_test": null,
+      "repo": "fireblocks/solana-web3-adapter",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "4480c47b"
+    },
+    {
+      "head_sha": "11d56df5e356e0a68ac9cef4a001346b4c9475d8",
+      "library_test": null,
+      "repo": "anza-xyz/svm",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "11d56df5"
+    },
+    {
+      "head_sha": "e442dd77f2cab1082a7140be3602314567e4b4b6",
+      "library_test": null,
+      "repo": "debridge-finance/debridge-solana-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "e442dd77"
+    },
+    {
+      "head_sha": "5afaf6f5c85700277a54584d85ef737fda0a8903",
+      "library_test": null,
+      "repo": "Mythic-Project/solana-program-library",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5afaf6f5"
+    },
+    {
+      "head_sha": "d057423a6999adf65f67710748ad5d1a3f083a80",
+      "library_test": null,
+      "repo": "igneous-labs/inf-1.5",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d057423a"
+    },
+    {
+      "head_sha": "893d2340254935fb947c95b6aa8e9e245c65ddc4",
+      "library_test": null,
+      "repo": "smartcontractkit/chainlink-data-streams-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "893d2340"
+    },
+    {
+      "head_sha": "007229e5c441c2a3ce571cdcf85011251180df0e",
+      "library_test": null,
+      "repo": "axelarnetwork/axelar-amplifier-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "007229e5"
+    },
+    {
+      "head_sha": "5307d405b2588a69b1a1064c5ab17aa87af09f51",
+      "library_test": null,
+      "repo": "MetaMask/solana-wallet-standard",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5307d405"
+    },
+    {
+      "head_sha": "86b987abc1d179210a9a6bb26158341470add27a",
+      "library_test": null,
+      "repo": "igneous-labs/sanctum-router-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "86b987ab"
+    },
+    {
+      "head_sha": "536f0cbf3c882bc3e4b22396fe8d2213eb00bf25",
+      "library_test": null,
+      "repo": "SolanaNameService/sns-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "536f0cbf"
+    },
+    {
+      "head_sha": "55f37c42d6caab17e6d281626793fe1808b7772f",
+      "library_test": null,
+      "repo": "solana-program/secp256r1",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "55f37c42"
+    },
+    {
+      "head_sha": "60a7606d20dce8235679512a974482cef71836df",
+      "library_test": null,
+      "repo": "MeteoraAg/dlmm-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "60a7606d"
+    },
+    {
+      "head_sha": "01995b1103c3d53b8a7e675afe44457ad6570baf",
+      "library_test": null,
+      "repo": "anza-xyz/mollusk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "01995b11"
+    },
+    {
+      "head_sha": "10054177ef241ceaac49831a7de86a5c2cea5ce4",
+      "library_test": null,
+      "repo": "Bonasa-Tech/manifest",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "10054177"
+    },
+    {
+      "head_sha": "5f9a94763eb2aab88d7cfdbbad326f9a24968ba0",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-bubblegum",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5f9a9476"
+    },
+    {
+      "head_sha": "6a26d6f1b5afb29953ffd139ee8c0c4ca5f26ce6",
+      "library_test": null,
+      "repo": "Kamino-Finance/klend-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6a26d6f1"
+    },
+    {
+      "head_sha": "282c0151ce2d1c9c8af85105543842268bcb63e1",
+      "library_test": null,
+      "repo": "solana-foundation/subscriptions",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "282c0151"
+    },
+    {
+      "head_sha": "5ce921dc33031948b8faa6df19440c9022e8b662",
+      "library_test": null,
+      "repo": "solana-program/address-lookup-table",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5ce921dc"
+    },
+    {
+      "head_sha": "a8f510a4bdf2936da89fe561730466c7302b6af9",
+      "library_test": null,
+      "repo": "solana-program/token-metadata",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a8f510a4"
+    },
+    {
+      "head_sha": "7f0089886d309ad9af5b7880321777fb14656592",
+      "library_test": null,
+      "repo": "Bulk-trade/bulk-client",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7f008988"
+    },
+    {
+      "head_sha": "b6fd7fb86ae850f025cd4a7a751b5e53aaec884b",
+      "library_test": null,
+      "repo": "solana-program/compute-budget",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b6fd7fb8"
+    },
+    {
+      "head_sha": "cbfc66771d39f2d3ec698eb19e0f25c7a8ee8dce",
+      "library_test": null,
+      "repo": "Kamino-Finance/farms-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "cbfc6677"
+    },
+    {
+      "head_sha": "7a36450c45ef52fd52b857df18a456cea9fa23fc",
+      "library_test": null,
+      "repo": "Mythic-Project/governance-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7a36450c"
+    },
+    {
+      "head_sha": "7509ee04ac16dae3887e2f32b01fb03c77768479",
+      "library_test": null,
+      "repo": "circlefin/solana-gateway-contracts",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7509ee04"
+    },
+    {
+      "head_sha": "0ec3c1ab22ef7146c682b906fc2547d6836ea7d7",
+      "library_test": null,
+      "repo": "orca-so/tx-sender",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "0ec3c1ab"
+    },
+    {
+      "head_sha": "86cce47afb87ce816d9bbdf776dc2942391923c9",
+      "library_test": null,
+      "repo": "solana-mobile/seeker-connect",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "86cce47a"
+    },
+    {
+      "head_sha": "389c0dcf44a5b0720788eb29d07fc73092726c3c",
+      "library_test": null,
+      "repo": "solana-program/token-group",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "389c0dcf"
+    },
+    {
+      "head_sha": "8caacdc07085c8fb4a929a255f42bedbd0678317",
+      "library_test": null,
+      "repo": "solana-program/ed25519",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8caacdc0"
+    },
+    {
+      "head_sha": "a88fb0f05262bdf51baecea105c13ec9bcb963dc",
+      "library_test": null,
+      "repo": "Kamino-Finance/limo-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a88fb0f0"
+    },
+    {
+      "head_sha": "d9c46a98cb54b20c08082ff1ab47697847576005",
+      "library_test": null,
+      "repo": "solana-program/account-compression",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d9c46a98"
+    },
+    {
+      "head_sha": "d693c29e42a9df943ea981d258c57ce993bad990",
+      "library_test": null,
+      "repo": "bloXroute-Labs/solana-trader-quic-client-rust",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d693c29e"
+    },
+    {
+      "head_sha": "dcd6d4f6ad32c9bcb4d917426acb773334ed003f",
+      "library_test": null,
+      "repo": "x402-foundation/x402",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@x402/svm",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.35.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "dcd6d4f6"
+    },
+    {
+      "head_sha": "bcc23b3d53cddae86db1a5aebe1d4ff758199cfc",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "solana-foundation/anchor",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "bcc23b3d"
+    },
+    {
+      "head_sha": "da86db1a8b152700a8b917b8fb0021504575fef7",
+      "library_test": null,
+      "repo": "solana-foundation/solana-web3.js",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "3.2.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "da86db1a"
+    },
+    {
+      "head_sha": "ef32498ad32abaf554632189d9e98bf32e0a2fa8",
+      "library_test": null,
+      "repo": "anza-xyz/agave",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "ef32498a"
+    },
+    {
+      "head_sha": "6c77a63b2cbc16b645f5a4398df3299392755b1f",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.23.0"
+      },
+      "repo": "wormhole-foundation/wormhole",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6c77a63b"
+    },
+    {
+      "head_sha": "3b00fc4cbf580d6adbd616881fcc9c048e1d3488",
+      "library_test": null,
+      "repo": "solana-foundation/pay",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@solana/pay",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.2.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "3b00fc4c"
+    },
+    {
+      "head_sha": "50dbd2ea6c4c036340a8f4c1070ff25ed7c20a65",
+      "library_test": null,
+      "repo": "firedancer-io/firedancer",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "Firedancer",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "26.12.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "50dbd2ea"
+    },
+    {
+      "head_sha": "c7e0df7a109d8c7e4c17c27cfc46505c25f6b18f",
+      "library_test": null,
+      "repo": "trezor/trezor-suite",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@trezor/network-solana",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.0.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "c7e0df7a"
+    },
+    {
+      "head_sha": "1d86633e03c6af6bc19d5d4fd8159e8bd3a6f900",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "rpcpool/yellowstone-grpc",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "1d86633e"
+    },
+    {
+      "head_sha": "0dcb5c73efff8aecffccbcdfbc04d59faafb671c",
+      "library_test": null,
+      "repo": "regolith-labs/ore",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "0dcb5c73"
+    },
+    {
+      "head_sha": "d78ce92186f27c607db3b1d8675fa458f7786560",
+      "library_test": null,
+      "repo": "jito-foundation/jito-solana",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "d78ce921"
+    },
+    {
+      "head_sha": "923db032dd2f041495efdcf16a05457286093c5e",
+      "library_test": null,
+      "repo": "samuelvanderwaal/metaboss",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "923db032"
+    },
+    {
+      "head_sha": "eebc60887f8531c53d9e4016eeb99661e5939e61",
+      "library_test": null,
+      "repo": "anza-xyz/kit",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.7.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "eebc6088"
+    },
+    {
+      "head_sha": "b91f6bdd966f86fe65aa0e0b984aa21bca7c14f6",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.3.0"
+      },
+      "repo": "LiteSVM/litesvm",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b91f6bdd"
+    },
+    {
+      "head_sha": "b16c0331bc9eb16345f4646bdd4feef9d528e46c",
+      "library_test": null,
+      "repo": "sevenlabs-hq/carbon",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-transaction (wincode)",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "5.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b16c0331"
+    },
+    {
+      "head_sha": "da7dbcd8d5d6106fcac009b4cc1c466785e5ff6b",
+      "library_test": null,
+      "repo": "solana-foundation/surfpool",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "surfpool-core",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.12.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "da7dbcd8"
+    },
+    {
+      "head_sha": "89c5153f4669b0d81658b37bae902b62d495d574",
+      "library_test": {
+        "fixtures": 4,
+        "package": "blocto/solana-go-sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.27.0"
+      },
+      "repo": "okx/go-wallet-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "89c5153f"
+    },
+    {
+      "head_sha": "96c23154f88800eea2b459f7194408e84f78753d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.6.0"
+      },
+      "repo": "Web3Auth/web3auth-web",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "96c23154"
+    },
+    {
+      "head_sha": "d16a99f1abc4c6be029825ac1a4e569d65d1a6b6",
+      "library_test": null,
+      "repo": "kevinheavey/solders",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solders",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "0.29.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "d16a99f1"
+    },
+    {
+      "head_sha": "75c073723c1740033b55359424a7733477d22960",
+      "library_test": null,
+      "repo": "gemwalletcom/wallet",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "gem_solana",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "75c07372"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "75c07372"
+    },
+    {
+      "head_sha": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+      "library_test": null,
+      "repo": "raydium-io/raydium-clmm",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6d7a0f82"
+    },
+    {
+      "head_sha": "b17bcf581a20dcfb2a7f2c3aa0efa0281542609d",
+      "library_test": null,
+      "repo": "gillsdk/gill",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "gill",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "0.14.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b17bcf58"
+    },
+    {
+      "head_sha": "50aba7c43ae9136e1dda3e71281c15f1a6d62555",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/transactions",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.5.0"
+      },
+      "repo": "raydium-io/raydium-sdk-V2",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "50aba7c4"
+    },
+    {
+      "head_sha": "6dd6f876ca97b6a7b0c56f064c0c3b85ced9c3fd",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "solana-mobile/mobile-wallet-adapter",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6dd6f876"
+    },
+    {
+      "head_sha": "a0b0805315605651c8480d43442f68a1e56f20dd",
+      "library_test": null,
+      "repo": "0dotxyz/marginfi-v2",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a0b08053"
+    },
+    {
+      "head_sha": "4163583530e913ed39f9063823bf50978cce12a2",
+      "library_test": null,
+      "repo": "helius-labs/helius-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "helius-sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "5.0.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "41635835"
+    },
+    {
+      "head_sha": "d30e1f76f1a79230482cb8c28b0e0fdb1fa8075d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "debridge-finance/solana-tx-parser-public",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d30e1f76"
+    },
+    {
+      "head_sha": "05d5c16dd241989e4b4b273e4658a971da23b680",
+      "library_test": null,
+      "repo": "anza-xyz/solana-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "05d5c16d"
+    },
+    {
+      "head_sha": "8646ee67f5132172edd02e4427e207f2fa1152d4",
+      "library_test": null,
+      "repo": "solana-rpc/shipstern",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.3.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "8646ee67"
+    },
+    {
+      "head_sha": "5c3823be2ad349f27dc52d501e05dab63f835a2f",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.6.0"
+      },
+      "repo": "lifinance/sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5c3823be"
+    },
+    {
+      "head_sha": "f3e17421e675b083b584867594bf3cf4f675d156",
+      "library_test": null,
+      "repo": "openbook-dex/openbook-v2",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f3e17421"
+    },
+    {
+      "head_sha": "b96e369f3165600c02182e3d8e1d01b6aada9fdb",
+      "library_test": null,
+      "repo": "jito-labs/shredstream-proxy",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-entry",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.2.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b96e369f"
+    },
+    {
+      "head_sha": "f442dabbe69d5e43cdb0e61e9703268b6ec227fe",
+      "library_test": null,
+      "repo": "metaplex-foundation/umi",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@metaplex-foundation/umi-bundle-defaults",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.6.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "f442dabb"
+    },
+    {
+      "head_sha": "91e48a6f775d14d0f45292583829e39b59596c21",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.6.0"
+      },
+      "repo": "coinbase/cdp-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "91e48a6f"
+    },
+    {
+      "head_sha": "9590da87a77f0f32091b6e5bf10d257d2f1d236f",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "Jac0xb/lighthouse",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "9590da87"
+    },
+    {
+      "head_sha": "0ef220b47ef460b88899a62b295a11473383f057",
+      "library_test": null,
+      "repo": "solana-foundation/kora",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "kora-lib",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "3.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "0ef220b4"
+    },
+    {
+      "head_sha": "77e94053c4293de71e100b8b42b592ad7d2e567d",
+      "library_test": null,
+      "repo": "jito-labs/jito-ts",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "jito-ts",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.2.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "77e94053"
+    },
+    {
+      "head_sha": "f3eadb5f14df105fbbaac033922816d9a73a9b65",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "helius-labs/helius-rust-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f3eadb5f"
+    },
+    {
+      "head_sha": "c2c484c9ea7b651906565fcbfa3ecd899da2193d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.23.0"
+      },
+      "repo": "rpcpool/yellowstone-faithful",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c2c484c9"
+    },
+    {
+      "head_sha": "fa6f76813817f031af61c60319f43695a9d7abcc",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.87.6"
+      },
+      "repo": "jup-ag/plugin",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "fa6f7681"
+    },
+    {
+      "head_sha": "3bf1df81e1d7b3391f485972bfa13bb41e2d70ca",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.23.0"
+      },
+      "repo": "Overclock-Validator/mithril",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3bf1df81"
+    },
+    {
+      "head_sha": "1c5f76b35703759843fcb1e147596a293842b6f2",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "solana-foundation/txtx",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "1c5f76b3"
+    },
+    {
+      "head_sha": "b0d2ab3fd8baee046c83fd8cd22408bc137d1227",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "3.1.0"
+      },
+      "repo": "OpenZeppelin/openzeppelin-relayer",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b0d2ab3f"
+    },
+    {
+      "head_sha": "45e8df4c674d14c7e81c17a30740e31271ee31a7",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.1"
+      },
+      "repo": "lamports-dev/richat",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "45e8df4c"
+    },
+    {
+      "head_sha": "c9a99618303ccbbea32989088fa3b1523b43979b",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.2"
+      },
+      "repo": "jito-foundation/geyser-grpc-plugin",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c9a99618"
+    },
+    {
+      "head_sha": "c4d06f9f2668ebec3f2747c9fcf5e2382a2fc36f",
+      "library_test": null,
+      "repo": "anza-xyz/wallet-standard",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@solana/wallet-standard-wallet-adapter-base",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.1.7"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "c4d06f9f"
+    },
+    {
+      "head_sha": "2474d84bec0c0297ebadca4da6bf6c596950208d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.6"
+      },
+      "repo": "metaplex-foundation/digital-asset-rpc-infrastructure",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2474d84b"
+    },
+    {
+      "head_sha": "fe892b040f1e81e325490eecbd82d538cf02eaa1",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.6"
+      },
+      "repo": "helius-labs/photon",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "fe892b04"
+    },
+    {
+      "head_sha": "d04ce00bbf4356c4fd32b3be38eb9760b696bb3e",
+      "library_test": null,
+      "repo": "solendprotocol/solana-program-library",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d04ce00b"
+    },
+    {
+      "head_sha": "2121341f9b4ac6afb2be9132a1db7a04d440fa22",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "switchboard-xyz/solana-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2121341f"
+    },
+    {
+      "head_sha": "2b124645504b506d349432277d2c6f2a9dcb49d4",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "tkhq/sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2b124645"
+    },
+    {
+      "head_sha": "4773928cda91885ffd4179b8276f96c25ffdd1f8",
+      "library_test": null,
+      "repo": "rpcpool/yellowstone-jet",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "yellowstone-jet",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4773928c"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "4773928c"
+    },
+    {
+      "head_sha": "d722fc16c33feadec99f7d7b01c3ac4e12e44e75",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.73.3"
+      },
+      "repo": "Ellipsis-Labs/phoenix-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d722fc16"
+    },
+    {
+      "head_sha": "71221ce5cf7c798fdccbd9cf0d62792253291d3f",
+      "library_test": null,
+      "repo": "jito-foundation/jito-programs",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "71221ce5"
+    },
+    {
+      "head_sha": "2c0591ecbbab94d5190ff6bccea9156cc3928da2",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.10.0"
+      },
+      "repo": "solana-foundation/pay-kit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2c0591ec"
+    },
+    {
+      "head_sha": "89e43c852e05d610fe0bea253e57b25de0d9a629",
+      "library_test": null,
+      "repo": "tkhq/solana-parser",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana_parser",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "89e43c85"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "89e43c85"
+    },
+    {
+      "head_sha": "67783e135833aee3a38af6a9e60a8d561bf15a37",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.7.0"
+      },
+      "repo": "jup-ag/cli",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "67783e13"
+    },
+    {
+      "head_sha": "3928c1fd3bc0458c63ecc76b7a298dd1549d38d5",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/transactions",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.2.0"
+      },
+      "repo": "solana-foundation/connectorkit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3928c1fd"
+    },
+    {
+      "head_sha": "ed3e6dcd2087e6db9d56f5d72ab6b93ecffa7b8e",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.6"
+      },
+      "repo": "solana-foundation/solana-private-channels",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ed3e6dcd"
+    },
+    {
+      "head_sha": "a7bfbdde98a1a16103b6586986fb2ce389d40981",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "solana-rpc/superbank",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a7bfbdde"
+    },
+    {
+      "head_sha": "74c89163b702f8fb5b39dada40713a7c04d9ed23",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "7.1.1"
+      },
+      "repo": "solana-foundation/solana-developer-platform",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "74c89163"
+    },
+    {
+      "head_sha": "cde1a80e99d300dd06f869332312f35864ecd5bb",
+      "library_test": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "repo": "magicblock-labs/magicblock-validator",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "cde1a80e"
+    },
+    {
+      "head_sha": "5b75fb3f62887408ce1be3be35e2b6592e526405",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.13.0"
+      },
+      "repo": "smartcontractkit/chainlink-ccip",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5b75fb3f"
+    },
+    {
+      "head_sha": "849a215ab0f50ab4d59d35eba9c4e91a67046212",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.1"
+      },
+      "repo": "Crossmint/crossmint-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "849a215a"
+    },
+    {
+      "head_sha": "66de438b9e049aacc193b5795d26ac055d86d770",
+      "library_test": null,
+      "repo": "igneous-labs/S",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "66de438b"
+    },
+    {
+      "head_sha": "075877e4cad6851417503d533c7643359ecd03cb",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.2"
+      },
+      "repo": "LedgerHQ/device-sdk-ts",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "075877e4"
+    },
+    {
+      "head_sha": "b53591062dca08c5440f59d978da44f69291a982",
+      "library_test": null,
+      "repo": "LedgerHQ/app-solana",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "Ledger Solana app",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.18.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b5359106"
+    },
+    {
+      "head_sha": "cea0383e8ab83952f4eec7cb0d750153a806cec2",
+      "library_test": null,
+      "repo": "wormhole-foundation/native-token-transfers",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "cea0383e"
+    },
+    {
+      "head_sha": "e4d8bc08f74ac576af782337a0d07f6ef573e674",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "solana-rpc/cloudbreak",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "e4d8bc08"
+    },
+    {
+      "head_sha": "339f2e281b068afd6d93cb68930f746f8b0aa192",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.70.3"
+      },
+      "repo": "Squads-Protocol/smart-account-program",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "339f2e28"
+    },
+    {
+      "head_sha": "cf34bdc4f0c4d4e4bed614f59290c47413c23c31",
+      "library_test": null,
+      "repo": "harmonic/salsa",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "cf34bdc4"
+    },
+    {
+      "head_sha": "32b2a3fbdf6c2911da66891eebaaa79576bd85d4",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.1.21"
+      },
+      "repo": "gmsol-labs/gmx-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "32b2a3fb"
+    },
+    {
+      "head_sha": "d15db477f400cc7e295837e13e50d785ea3c7965",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.1.6"
+      },
+      "repo": "helius-labs/atlas-priority-fee-estimator",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d15db477"
+    },
+    {
+      "head_sha": "e181622f568c444ada2d2db217fa0ef49baddb6c",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.4.0"
+      },
+      "repo": "Ellipsis-Labs/rise-public",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "e181622f"
+    },
+    {
+      "head_sha": "9068240c2175606f005a7ca853b908cce09a2074",
+      "library_test": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "7.0.0"
+      },
+      "repo": "Astralane/iris-rs",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "9068240c"
+    },
+    {
+      "head_sha": "02bbd7d45fa60b0d93cd0a8eefdc73c143cd5591",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "Squads-Protocol/public-v4-client",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "02bbd7d4"
+    },
+    {
+      "head_sha": "52a650b3e51ce90a501d54aeaf3b02c1b9dd30f5",
+      "library_test": null,
+      "repo": "magicblock-labs/ephemeral-rollups-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "52a650b3"
+    },
+    {
+      "head_sha": "2efdde6bc558789d73844eedd43ed8755cb786c9",
+      "library_test": null,
+      "repo": "marinade-finance/marinade-ts-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@marinade.finance/marinade-ts-sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "2efdde6b"
+    },
+    {
+      "head_sha": "6ee34f79b6593663723be30a3361f7699755256e",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/transactions",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.5.0"
+      },
+      "repo": "solana-foundation/mosaic",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6ee34f79"
+    },
+    {
+      "head_sha": "642371265bc3a2222f15591cff797ec626f567b8",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.23.1-0.20260904133908-937b5507386a"
+      },
+      "repo": "streamingfast/firehose-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "64237126"
+    },
+    {
+      "head_sha": "c390772a042edf986353df8d711bf5075350b5f7",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "6.0.0"
+      },
+      "repo": "anza-xyz/tpu-tools",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "c390772a"
+    },
+    {
+      "head_sha": "ac921585d572c74a7822be522ba2a4225d25eb39",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.0"
+      },
+      "repo": "WalletConnect/walletconnect-solana-adapter",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ac921585"
+    },
+    {
+      "head_sha": "8853c6ce5b35919442bc70c06853f4ab8f1cc053",
+      "library_test": null,
+      "repo": "metaplex-foundation/mpl-toolbox",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8853c6ce"
+    },
+    {
+      "head_sha": "b5fcfd626ae203646da588fcd312ff39e2a79d21",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "3.0.2"
+      },
+      "repo": "BitGo/BitGoWASM",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b5fcfd62"
+    },
+    {
+      "head_sha": "2a334874a44c2327e95945ad78281cb37ddf9a5a",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.3.0"
+      },
+      "repo": "solflare-wallet/solflare-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2a334874"
+    },
+    {
+      "head_sha": "8c49d3d0e6a383f83d70adaddf593c848e56ef43",
+      "library_test": null,
+      "repo": "harmonic/samba",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "Harmonic Firedancer",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "26.11.5"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "8c49d3d0"
+    },
+    {
+      "head_sha": "5ca5557244c858245f247b49ffe4a0a9b3a0943d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.3.0"
+      },
+      "repo": "anagrambuild/swig-ts",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5ca55572"
+    },
+    {
+      "head_sha": "f1ad21b4dea987dc3b5e17b615550d195d3d2934",
+      "library_test": null,
+      "repo": "Kamino-Finance/kliquidity-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f1ad21b4"
+    },
+    {
+      "head_sha": "89cdb02193c70c342968d8f61da398d9819d8052",
+      "library_test": null,
+      "repo": "rakurai-io/rakurai-validator",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "89cdb021"
+    },
+    {
+      "head_sha": "fa6de876ed81c1ec9023f7df47d2d49dd9e7e6b0",
+      "library_test": null,
+      "repo": "anza-xyz/agave-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "fa6de876"
+    },
+    {
+      "head_sha": "b9b952e8cff664772328ca22ba00a6b5d4c71316",
+      "library_test": null,
+      "repo": "firedancer-io/agave",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "10.1.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b9b952e8"
+    },
+    {
+      "head_sha": "be4bc84240791b3be2c43a02d93ad57f33d4bd02",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "5.1.0"
+      },
+      "repo": "solana-program/programmatic-signer",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "be4bc842"
+    },
+    {
+      "head_sha": "d6879384ae6d08590fae0b92acf1565136a763f2",
+      "library_test": null,
+      "repo": "jito-foundation/firebam",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "FireBAM",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "26.12.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "d6879384"
+    },
+    {
+      "head_sha": "b7392fac448b5caa1f20abff1d2b98db0d62c459",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "5.4.0"
+      },
+      "repo": "privy-io/node-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "b7392fac"
+    },
+    {
+      "head_sha": "d3c5d07937f785cc9b746888dd619f2ee78455c6",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "jup-ag/jupusd-program",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d3c5d079"
+    },
+    {
+      "head_sha": "8344bd0899652cba121d61ae949f7964fd121a7e",
+      "library_test": null,
+      "repo": "quicknode/sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8344bd08"
+    },
+    {
+      "head_sha": "f5d656640354b8fa2216f1fa625396d069f01c23",
+      "library_test": null,
+      "repo": "rpcpool/preconfs-client",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "4.3.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "f5d65664"
+    },
+    {
+      "head_sha": "cfa33f368f44170d82cc807c0fc7777f9cc5255b",
+      "library_test": null,
+      "repo": "anza-xyz/agave-block-production",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "7.0.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "cfa33f36"
+    },
+    {
+      "head_sha": "78c85f397beaccdb0b2f0d3441972ca499b4722d",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "lazor-kit/lazorkit-protocol",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "78c85f39"
+    },
+    {
+      "head_sha": "3758802056f526a5eed1ab40ac40a485fc5ff1e2",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/kit",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.3.0"
+      },
+      "repo": "MetaMask/internal-snaps",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "37588020"
+    },
+    {
+      "head_sha": "a3a8c37ec461705446f88394654089f498b75045",
+      "library_test": null,
+      "repo": "temporalxyz/nozomi-quic-client",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "a3a8c37e"
+    },
+    {
+      "head_sha": "90b4651534c6d81f64413507da7724e9d1e797c6",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/transactions",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.3.0"
+      },
+      "repo": "tetherto/wdk-wallet-solana",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "90b46515"
+    },
+    {
+      "head_sha": "5fcb664e89b17ea98942b0fdd8f8881049fc2fd2",
+      "library_test": null,
+      "repo": "temporalxyz/nozomi-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5fcb664e"
+    },
+    {
+      "head_sha": "4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+      "library_test": null,
+      "repo": "solana-foundation/solana-go",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.4.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "4f34c4da"
+    },
+    {
+      "head_sha": "fb78f3f6de5b69486dd6c4997c38135248c7fb26",
+      "library_test": null,
+      "repo": "KeystoneHQ/keystone3-firmware",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "Keystone Solana app",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "fb78f3f6"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "fb78f3f6"
+    },
+    {
+      "head_sha": "23050008d15d60009e59f751df398b20ee801fa8",
+      "library_test": null,
+      "repo": "solana-program/token-2022",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "23050008"
+    },
+    {
+      "head_sha": "52898b218059dd4ff6435a1ab8c3d2f5b081487a",
+      "library_test": null,
+      "repo": "streamflow-finance/js-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@streamflow/common",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "13.5.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "52898b21"
+    },
+    {
+      "head_sha": "5386170f55d32deed0b4a128a36fd6a34d339610",
+      "library_test": null,
+      "repo": "MeteoraAg/damm-v1-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "5386170f"
+    },
+    {
+      "head_sha": "3ca67182bc6294edf996dc13508555a80bc1fbe1",
+      "library_test": null,
+      "repo": "jito-foundation/restaking",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "3ca67182"
+    },
+    {
+      "head_sha": "e721ac0b67f6881ee237219632b384d6651b3b86",
+      "library_test": null,
+      "repo": "paulmillr/micro-sol-signer",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "micro-sol-signer",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "0.8.2"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "e721ac0b"
+    },
+    {
+      "head_sha": "fae920dda9c8086a5e1d5ae54759ac0d275e41ac",
+      "library_test": null,
+      "repo": "paladin-bladesmith/paladin-solana",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "agave-transaction-view",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "3.1.4"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "fae920dd"
+    },
+    {
+      "head_sha": "4e33b951d1a24b33856a6e1687d7dc0e199da071",
+      "library_test": null,
+      "repo": "0dotxyz/p0-ts-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "4e33b951"
+    },
+    {
+      "head_sha": "7dfab6fd35a6d69329cfbbc234346fb974274001",
+      "library_test": null,
+      "repo": "solana-program/ed25519-pokos-program",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "7dfab6fd"
+    },
+    {
+      "head_sha": "6ee9c0afd62aec79bc8122718f3ab8909a038c43",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "reown-com/appkit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "6ee9c0af"
+    },
+    {
+      "head_sha": "b18240cfbc2c0292ac02d8d311c7279356cd6ac0",
+      "library_test": null,
+      "repo": "BitGo/BitGoJS",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@bitgo/sdk-coin-sol",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "8.23.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "b18240cf"
+    },
+    {
+      "head_sha": "abf491d032c769bc94779b41d17cd9923527c479",
+      "library_test": null,
+      "repo": "helium/helium-program-library",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@helium/spl-utils",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "0.16.1"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "abf491d0"
+    },
+    {
+      "head_sha": "9736d016c3d1ee39560d8aee6a1148769f3e2e3a",
+      "library_test": null,
+      "repo": "metaDAOproject/programs",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "9736d016"
+    },
+    {
+      "head_sha": "d274a8e55e356e5148467c95009534dbb2c5bdd6",
+      "library_test": null,
+      "repo": "orao-network/solana-vrf",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "d274a8e5"
+    },
+    {
+      "head_sha": "cad5228658cd5530a6039c5b3534175613ecb7a8",
+      "library_test": null,
+      "repo": "jito-foundation/stakenet",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "cad52286"
+    },
+    {
+      "head_sha": "74fd69af7ced3d6a43770ee60a3e60c6c078117a",
+      "library_test": null,
+      "repo": "wormhole-foundation/wormhole-sdk-ts",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "74fd69af"
+    },
+    {
+      "head_sha": "bba62cc692983e6c408a48bbdaa967e72da655f3",
+      "library_test": null,
+      "repo": "hyperlane-xyz/hyperlane-monorepo",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@hyperlane-xyz/sealevel-sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "46.0.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "bba62cc6"
+    },
+    {
+      "head_sha": "8c2aa483af7a876dee901625e5a9ed1098e59e88",
+      "library_test": null,
+      "repo": "Mythic-Project/governance-ui",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8c2aa483"
+    },
+    {
+      "head_sha": "3ddf68dba6fdf2e552fd984bcec8c99645c83534",
+      "library_test": null,
+      "repo": "solayer-labs/solayer-cli",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.95.3"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "3ddf68db"
+    },
+    {
+      "head_sha": "20fd18a02bc1af3f64bafa6ec737f8b2e2a75bfd",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.99.0"
+      },
+      "repo": "lazor-kit/lazor-kit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "20fd18a0"
+    },
+    {
+      "head_sha": "845dee6372b12177a102f23553d45b1254560b23",
+      "library_test": {
+        "fixtures": 4,
+        "package": "solana-transaction",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.2.2"
+      },
+      "repo": "jup-ag/rfq-webhook-toolkit",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "845dee63"
+    },
+    {
+      "head_sha": "59b44702f3938e65cbc5f36f83ed045f2ee8bdd1",
+      "library_test": null,
+      "repo": "jito-foundation/jito-tip-router",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "59b44702"
+    },
+    {
+      "head_sha": "50b6ae4b70e75e4bf37c2bd31a6f8205b2271176",
+      "library_test": null,
+      "repo": "metaplex-foundation/cli",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "50b6ae4b"
+    },
+    {
+      "head_sha": "2a8bdb48815e8db912ade5c4de532d6ffba07391",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "solana-playground/solana-playground",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "2a8bdb48"
+    },
+    {
+      "head_sha": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "library_test": null,
+      "repo": "orca-so/whirlpools",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "044d0828"
+    },
+    {
+      "head_sha": "8d5e8089d8e7cabff732d181433dd2d6884273d7",
+      "library_test": null,
+      "repo": "okx/js-wallet-sdk",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@okxweb3/coin-solana",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.4.12"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "8d5e8089"
+    },
+    {
+      "head_sha": "8c41b259aea113d2160f2581498262e32c440dba",
+      "library_test": null,
+      "repo": "Squads-Protocol/v4",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "8c41b259"
+    },
+    {
+      "head_sha": "ee671d24bb4f9386adc2d146f5180d4760838222",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.95.2"
+      },
+      "repo": "blockworks-foundation/mango-v4",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "ee671d24"
+    },
+    {
+      "head_sha": "2b8b24ffb4a3fce4f890a8280558368283e30d23",
+      "library_test": null,
+      "repo": "smartcontractkit/chainlink-solana",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "solana-go",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.24.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "2b8b24ff"
+    },
+    {
+      "head_sha": "98889d02bcc3c59e5184fe6ec2586261f6ac109a",
+      "library_test": null,
+      "repo": "solana-program/stake-pool",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "98889d02"
+    },
+    {
+      "head_sha": "f5144e6f139ca3c0b1ae460ffc2d76bd1638bdbe",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.2"
+      },
+      "repo": "OneKeyHQ/app-monorepo",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "f5144e6f"
+    },
+    {
+      "head_sha": "bec7b830250126e1f6a2993872599f45af6e0aa0",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "Lightprotocol/light-protocol",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "bec7b830"
+    },
+    {
+      "head_sha": "75aa0e3f04511bdea5b77aacb4d76d03a10d4c21",
+      "library_test": null,
+      "repo": "pyth-network/pyth-crosschain",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "75aa0e3f"
+    },
+    {
+      "head_sha": "482e9afe08188312e8bca3dc463f4a75ce2db011",
+      "library_test": null,
+      "repo": "helium/tuktuk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "482e9afe"
+    },
+    {
+      "head_sha": "175c518afd3d03a5e0d34ca50acdcdebd2d3471d",
+      "library_test": null,
+      "repo": "mayan-finance/swap-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "175c518a"
+    },
+    {
+      "head_sha": "430762bfa18d748a9b61e2b0cf0bf04301b10c02",
+      "library_test": {
+        "fixtures": 4,
+        "package": "@solana/web3.js",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "1.98.4"
+      },
+      "repo": "allbridge-io/allbridge-core-js-sdk",
+      "runtime_evidence": null,
+      "runtime_status": "UNTESTED",
+      "short_sha": "430762bf"
+    },
+    {
+      "head_sha": "13e8e9b8d614f3b62e3a65a8c372c819e6529aeb",
+      "library_test": null,
+      "repo": "velocity-exchange/protocol-v2",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "@drift-labs/sdk",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "2.156.0"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "13e8e9b8"
+    },
+    {
+      "head_sha": "adcfdae468b784ed264976d4fe44722fb0b60903",
+      "library_test": null,
+      "repo": "mrgnlabs/mrgn-ts",
+      "runtime_evidence": {
+        "fixtures": 4,
+        "package": "marginfi-v2-ui",
+        "passed": 0,
+        "tested_at": "2026-12-24T20:16+00:00",
+        "version": "adcfdae4"
+      },
+      "runtime_status": "FAILED",
+      "short_sha": "adcfdae4"
+    }
+  ],
+  "schema": 1
+}
