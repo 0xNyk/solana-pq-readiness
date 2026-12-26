@@ -1,5 +1,69 @@
 [
   {
+    "pr": 173,
+    "mergedAt": "2026-12-26T12:41:03Z",
+    "title": "Fresh previews for shared reports",
+    "detail": "Shared images now use versioned URLs. The index card shows how many readers contribute to its average.",
+    "href": "/",
+    "action": "Open the index"
+  },
+  {
+    "pr": 172,
+    "mergedAt": "2026-12-26T12:22:51Z",
+    "title": "Follow a blocker to an application retest",
+    "detail": "Inspect a project’s dependency evidence, copy a retest prompt or replay a single downstream probe.",
+    "href": "/interop/#resolved-dependencies",
+    "action": "Trace a dependency"
+  },
+  {
+    "pr": 171,
+    "mergedAt": "2026-12-26T12:11:42Z",
+    "title": "Start with a repository",
+    "detail": "Choose a project for local checks, agent instructions or a GitHub Actions workflow. Unlisted projects can use generic rules.",
+    "href": "/#start",
+    "action": "Choose a project"
+  },
+  {
+    "pr": 170,
+    "mergedAt": "2026-12-26T12:01:25Z",
+    "title": "Compare downstream readers on the same wires",
+    "detail": "Inspect individual results for wallet operations, streams, validator parsers and provider dependencies.",
+    "href": "/interop/#downstream",
+    "action": "Compare operations"
+  },
+  {
+    "pr": 169,
+    "mergedAt": "2026-12-26T11:48:12Z",
+    "title": "Replay a recorded Edgenet payment",
+    "detail": "Compare three readers on a saved transfer and inspect the release matrix and automated SDK checks.",
+    "href": "/interop/#payment-readers",
+    "action": "Replay the payment"
+  },
+  {
+    "pr": 168,
+    "mergedAt": "2026-12-26T11:02:23Z",
+    "title": "Updated design across SolPQ",
+    "detail": "Explore the repository map and follow a project to its evidence and next steps.",
+    "href": "/",
+    "action": "Explore repositories"
+  },
+  {
+    "pr": 165,
+    "mergedAt": "2026-12-26T10:28:40Z",
+    "title": "Separate timestamps for each tested build",
+    "detail": "Check when each SDK build was last tested, including the refreshed Solana Explorer result.",
+    "href": "/transactions/#code-matrix",
+    "action": "Check test dates"
+  },
+  {
+    "pr": 164,
+    "mergedAt": "2026-12-26T10:14:05Z",
+    "title": "Trace validator build revisions",
+    "detail": "Inspect the observed validator builds and deployment evidence for the target cluster.",
+    "href": "/interop/#validators",
+    "action": "View validator evidence"
+  },
+  {
     "pr": 161,
     "mergedAt": "2026-12-26T05:09:12Z",
     "title": "Browse saved TxV2 transactions by size",

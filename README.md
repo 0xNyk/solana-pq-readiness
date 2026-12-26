@@ -244,6 +244,8 @@ python3 scripts/validator_deployments.py
 python3 scripts/interop_retest.py --package @solana/kit --version 8.7.0 --fail-on-regression --output /tmp/interop-retest.json
 ```
 
+The [retest queue](https://solpq.xyz/interop/#retest-queue) ranks exact Kit and web3.js lockfile versions by distinct project count. In [Interop JSON](https://solpq.xyz/interop.json), use `retestQueue[].projects` for project commits, lockfile status and retest links. A multi-version project can appear in more than one group. The command runs SDK code, including npm latest and the pinned references. Use an isolated environment without credentials. Check the application separately.
+
 Both collectors accept `--check` for offline validation. The graph covers projects with an indirect library failure and no direct reader test. It checks root pnpm, npm, Yarn and Cargo locks and Go requirements at the indexed commit. A matching version identifies a retest candidate. Multiple versions can belong to different workspaces. Go can select a higher version. Test the application before changing its verdict.
 
 [Retests](.github/workflows/interop-retest.yml) run daily, manually or on a `solpq-sdk-release` repository dispatch with `package` and `version` in the client payload. The daily run checks npm latest for Kit and web3.js alongside [pinned references](data/interop-retest-targets.json). It compares individual fixture passes, flags lost passes and retains a JSON artifact for 30 days. An incomplete probe fails separately. Review the artifact before refreshing published results or scores.

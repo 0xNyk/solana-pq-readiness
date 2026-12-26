@@ -303,3 +303,71 @@
 .detail {
   scroll-margin-top: 8rem;
 }
+.queue + .queue {
+  border-top: 1px solid var(--line);
+}
+.block .queue summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 1fr 1.5fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.queue summary::-webkit-details-marker {
+  display: none;
+}
+.queue summary::after {
+  content: "+";
+  color: var(--mint);
+  font-size: 20px;
+}
+.queue[open] summary::after {
+  content: "−";
+}
+.queue summary:hover,
+.queue[open] summary {
+  background: var(--chart-panel);
+}
+.queue summary span:first-of-type {
+  color: var(--mint);
+  font-family: var(--mono-font);
+}
+.queueBody {
+  padding: 10px 18px 18px;
+  scroll-margin-top: 155px;
+}
+.queueBody > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.queueBody p {
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .block .queue summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 14px;
+  }
+  .queue summary::after {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .queue summary span:nth-of-type(2) {
+    grid-column: 1/-1;
+  }
+  .queue summary small {
+    grid-column: 1/-1;
+  }
+  .queueBody {
+    padding: 8px 14px 14px;
+  }
+}

@@ -542,6 +542,26 @@
       "detail": "Choose a signer scenario and compare 20 saved transactions against the 8 KiB and 12 KiB limits.",
       "downstream": [],
       "commit": "3873196719aeb8fd84330a5503c7603e7cceeb05"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-4675bea78fd190ed3705",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · commit observed",
+      "at": "2026-12-26T10:20:25Z",
+      "category": "readiness",
+      "detail": "b60cf5c0 → c3a7400e",
+      "downstream": [],
+      "commit": "6292bfff62169a0ce6eec8fcdaf562d5e72a52a7"
+    },
+    {
+      "id": "https://solpq.xyz/pulse/#update-59d434368e434021d7be",
+      "subject": "solana-foundation/explorer",
+      "title": "solana-foundation/explorer · runtime evidence retested",
+      "at": "2026-12-26T10:20:25Z",
+      "category": "readiness",
+      "detail": "Solana Explorer parsers 0af6482b (4/4 V2 fixtures) · 2026-12-25 22:56 → Solana Explorer parsers c3a7400e (4/4 V2 fixtures) · 2026-12-26 10:19",
+      "downstream": [],
+      "commit": "6292bfff62169a0ce6eec8fcdaf562d5e72a52a7"
     }
   ]
 }

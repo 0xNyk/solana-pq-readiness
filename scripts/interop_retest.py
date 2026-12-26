@@ -18,6 +18,7 @@ VERSION = re.compile(
 )
 RESOLVED = ROOT / "data" / "resolved-dependencies.json"
 RESULTS = ROOT / "compat" / "results.json"
+SCOREBOARD = ROOT / "data" / "scoreboard.json"
 
 
 def fixture_contract():
@@ -100,7 +101,7 @@ def minimal_env(work):
 
 
 def affected_records(target):
-    """Return exact downstream leads. Package evidence is not application proof."""
+    """Return package-family context. This is not a version-exact application lead."""
     if not RESOLVED.exists():
         return []
     records = json.loads(RESOLVED.read_text()).get("records", [])
@@ -108,6 +109,52 @@ def affected_records(target):
     if target["package"] == "@solana/kit":
         packages.add("@solana/transactions")
     return [record["repo"] for record in records if record.get("package") in packages]
+
+
+def exact_retest_leads(target, version):
+    """Return current lockfile leads for one exact SDK version.
+
+    Matching evidence identifies a project that merits an application retest.
+    It does not transfer a library verdict to the application. The score row
+    and dependency evidence must agree on repository, commit, package, and
+    reviewed library version. A lockfile may contain several versions, so a
+    match records that ambiguity rather than selecting one for the application.
+    """
+    if not RESOLVED.exists() or not SCOREBOARD.exists():
+        return []
+    scoreboard = json.loads(SCOREBOARD.read_text()).get("repos", [])
+    indexed = {row.get("repo"): row for row in scoreboard}
+    records = json.loads(RESOLVED.read_text()).get("records", [])
+    leads = []
+    for record in records:
+        repo = record.get("repo")
+        row = indexed.get(repo)
+        test = row.get("library_test", {}) if isinstance(row, dict) else {}
+        if (
+            not isinstance(row, dict)
+            or not isinstance(test, dict)
+            or row.get("runtime_status") != "UNTESTED"
+            or test.get("passed") != 0
+            or test.get("fixtures", 0) < 4
+            or row.get("head_sha") != record.get("commit")
+            or test.get("package") != target["package"]
+            or record.get("package") != target["package"]
+            or test.get("version") != record.get("tested_version")
+            or record.get("status") not in ("single", "multiple")
+            or version not in record.get("versions", [])
+        ):
+            continue
+        leads.append(
+            {
+                "repo": repo,
+                "commit": record["commit"],
+                "lockfile": record["path"],
+                "status": record["status"],
+                "versions": record["versions"],
+                "tested_version": record["tested_version"],
+            }
+        )
+    return sorted(leads, key=lambda lead: lead["repo"].lower())
 
 
 def run_probe(target, version, runner=subprocess.run):
@@ -295,6 +342,8 @@ def result(target, versions, fetch=urlopen, runner=subprocess.run, release_info=
         )
     )
     runs = [run_probe(target, version, runner) for version in requested]
+    for run in runs:
+        run["exact_retest_leads"] = exact_retest_leads(target, run["version"])
     baseline = next(run for run in runs if run["version"] == target["baseline"])
     incomplete = [run["version"] for run in runs if not run.get("complete", False)]
     regressions = []

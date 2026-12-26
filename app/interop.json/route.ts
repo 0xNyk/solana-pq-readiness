@@ -1,3 +1,4 @@
+import { retestQueue } from "../../lib/retest-queue";
 import { retestPlan } from "../../lib/retest";
 import { downstream } from "../../lib/downstream";
 import { matrix, replay } from "../../lib/interop-report";
@@ -11,6 +12,7 @@ export function GET() {
     scenario: replay,
     receipt: "/payment.json",
     matrix,
+    retestQueue,
     downstream,
     dependencies: resolved.map((row) => ({ ...row, retest: retestPlan(row) })),
     deployment,

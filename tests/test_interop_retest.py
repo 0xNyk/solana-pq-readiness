@@ -103,6 +103,99 @@ class RetestTests(unittest.TestCase):
         )
         self.assertFalse(got["regression"])
 
+    def test_exact_retest_leads_require_current_score_and_lockfile_identity(self):
+        target = {"package": "@solana/kit"}
+        scoreboard = {
+            "repos": [
+                {
+                    "repo": "single/current",
+                    "head_sha": "a" * 40,
+                    "runtime_status": "UNTESTED",
+                    "library_test": {
+                        "package": "@solana/kit",
+                        "version": "8.6.0",
+                        "passed": 0,
+                        "fixtures": 4,
+                    },
+                },
+                {
+                    "repo": "multiple/current",
+                    "head_sha": "b" * 40,
+                    "runtime_status": "UNTESTED",
+                    "library_test": {
+                        "package": "@solana/kit",
+                        "version": "8.6.0",
+                        "passed": 0,
+                        "fixtures": 4,
+                    },
+                },
+                {
+                    "repo": "wrong/commit",
+                    "head_sha": "c" * 40,
+                    "runtime_status": "UNTESTED",
+                    "library_test": {
+                        "package": "@solana/kit",
+                        "version": "8.6.0",
+                        "passed": 0,
+                        "fixtures": 4,
+                    },
+                },
+            ]
+        }
+        records = {
+            "records": [
+                {
+                    "repo": "single/current", "commit": "a" * 40,
+                    "package": "@solana/kit", "tested_version": "8.6.0",
+                    "status": "single", "versions": ["8.6.0"], "path": "pnpm-lock.yaml",
+                },
+                {
+                    "repo": "multiple/current", "commit": "b" * 40,
+                    "package": "@solana/kit", "tested_version": "8.6.0",
+                    "status": "multiple", "versions": ["7.0.0", "8.6.0"], "path": "pnpm-lock.yaml",
+                },
+                {
+                    "repo": "wrong/commit", "commit": "d" * 40,
+                    "package": "@solana/kit", "tested_version": "8.6.0",
+                    "status": "single", "versions": ["8.6.0"], "path": "pnpm-lock.yaml",
+                },
+                {
+                    "repo": "removed/repository", "commit": "e" * 40,
+                    "package": "@solana/kit", "tested_version": "8.6.0",
+                    "status": "single", "versions": ["8.6.0"], "path": "pnpm-lock.yaml",
+                },
+                {
+                    "repo": "single/current", "commit": "a" * 40,
+                    "package": "@solana/kit", "tested_version": "8.6.0",
+                    "status": "unresolved", "versions": ["8.6.0"], "path": "pnpm-lock.yaml",
+                },
+            ]
+        }
+        with (
+            patch.object(interop_retest, "SCOREBOARD") as score,
+            patch.object(interop_retest, "RESOLVED") as resolved,
+        ):
+            score.exists.return_value = True
+            score.read_text.return_value = json.dumps(scoreboard)
+            resolved.exists.return_value = True
+            resolved.read_text.return_value = json.dumps(records)
+            leads = interop_retest.exact_retest_leads(target, "8.6.0")
+        self.assertEqual([lead["repo"] for lead in leads], ["multiple/current", "single/current"])
+        self.assertEqual(leads[0]["status"], "multiple")
+        self.assertEqual(leads[1]["tested_version"], "8.6.0")
+
+    def test_result_attaches_version_specific_retest_leads(self):
+        target = interop_retest.load_targets()[0]
+        with (
+            patch.object(interop_retest, "run_probe", side_effect=lambda t, v, r: self.complete_run(t, v)),
+            patch.object(interop_retest, "expected_passes", return_value=set()),
+            patch.object(interop_retest, "affected_records", return_value=["family/context"]),
+            patch.object(interop_retest, "exact_retest_leads", side_effect=lambda _, version: [{"repo": version}]),
+        ):
+            got = interop_retest.result(target, [], release_info={"npm_version": "3.2.1"})
+        self.assertEqual(got["affected_repositories"], ["family/context"])
+        self.assertEqual([run["exact_retest_leads"] for run in got["runs"]], [[{"repo": run["version"]}] for run in got["runs"]])
+
     def test_latest_or_pinned_preview_losing_a_fixture_is_a_regression(self):
         target = interop_retest.load_targets()[1]
         contract = interop_retest.fixture_contract()
