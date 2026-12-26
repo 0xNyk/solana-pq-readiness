@@ -143,7 +143,9 @@ test("downstream readers distinguish forwarding from parsing and expand on mobil
     .locator("summary")
     .filter({ hasText: "Validator parsers" })
     .click();
-  await expect(panel.getByText("Firedancer", { exact: true })).toBeVisible();
+  await expect(
+    panel.locator("summary").filter({ hasText: /^Firedancer/ }),
+  ).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
