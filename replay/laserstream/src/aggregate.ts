@@ -3,7 +3,7 @@ import { CAP_12K, CAP_8K, SCENARIOS, type Scenario, type TxRow } from "./model.t
 export interface BlockInput {
   slot: number;
   blockTime: number | null;
-  source: "rpc" | "laserstream";
+  source: "rpc" | "laserstream" | "offline";
   transactions: { input: import("./model.ts").TxInput }[];
 }
 
@@ -24,7 +24,7 @@ export interface BlockReport {
   slot: number;
   blockTime: number | null;
   blockTimeIso: string | null;
-  source: "rpc" | "laserstream";
+  source: "rpc" | "laserstream" | "offline";
   transactionsTotal: number;
   voteTransactions: number;
   nonVoteTransactions: number;

@@ -2,11 +2,12 @@
 
 This harness reads mainnet blocks from Helius, rebuilds every non-vote transaction as a TxV2 message with ML-DSA-44 signers, and reports which transactions would exceed the 8,192 B and 12,288 B caps. It lives in [replay/laserstream/](./) of [0xNyk/solana-pq-readiness](https://github.com/0xNyk/solana-pq-readiness) and uses the same byte model as [replay/blocks.py](../blocks.py).
 
-Two input modes share one decoder and one byte model:
+Three modes share one decoder and byte model.
 
-| mode | works today? | source |
+| Mode | Access | Source |
 |---|---|---|
-| `--mode rpc-sample` | yes, with a standard Helius key | Helius mainnet JSON-RPC `getBlock` (finalized), latest N produced blocks |
+| `--mode offline` | No key | 20 saved transactions from 18 slots |
+| `--mode rpc-sample` | Standard Helius key | Helius mainnet JSON-RPC `getBlock` (finalized), latest N produced blocks |
 | `--mode laserstream` | once the key is on Business or Professional (mainnet LaserStream) | Helius LaserStream gRPC block subscription (`blocks` filter, `includeTransactions: true`) |
 
 Status on Dec 26, 2026: `rpc-sample` ran on 3 live mainnet blocks (slots 486033778 through 486033780). The TypeScript rows matched the Python `measure()` reference on 864 of 864 non-vote transactions, with 0 mismatches. A `laserstream` probe against `laserstream-mainnet-fra` was refused by Helius with `Unsupported plan type`. The harness is ready for 1,000-block LaserStream runs once Helius Business is active on the key.
@@ -20,7 +21,15 @@ cd replay/laserstream
 npm ci --ignore-scripts
 ```
 
-TypeScript runs through `tsx`. Run the offline checks first.
+## Replay saved transactions offline
+
+```sh
+npm run bench:offline -- --rows
+```
+
+Open the Markdown report in `out/` to compare five signer scenarios. The JSON report and rows file contain the same run’s measurements. No network or Helius key is needed after installation. In offline reports, each entry in `blocks` groups selected examples from one slot. These examples cannot establish mainnet overflow rates.
+
+To verify every row against the Python model, install `numpy` and `requests` and run `python3 fixtures/crosscheck.py --offline`. The checker reads the newest offline rows file, verifies transaction identities and compares all five modeled sizes. Use `--out DIR` with both commands to select another output directory.
 
 ## Checks
 
@@ -92,7 +101,7 @@ Port of `replay/blocks.py` `rebuild_message` and `replay/replay.py` `decode_wire
 
 ## What is live and what is modeled
 
-The blocks, transactions, signatures, ALT resolutions and balances are live mainnet data from Helius. The PQ sizes are modeled encodings. No ML-DSA-44 transaction executed on mainnet in these samples. A few blocks are a pipeline check, not a representative mainnet rate.
+The RPC and LaserStream modes read mainnet data from Helius. Offline mode uses saved transactions. The PQ sizes are modeled encodings. No ML-DSA-44 transaction executed on mainnet in these samples. A few blocks are a pipeline check, not a representative mainnet rate.
 
 ## Attribution
 
@@ -103,6 +112,7 @@ Reports carry: "Mainnet block data streamed via Helius (LaserStream gRPC / Heliu
 ```
 src/cli.ts             argument parsing, mode dispatch, output writing
 src/rpc.ts             Helius JSON-RPC block sampling (read-only), key redaction
+src/offline.ts         saved transactions grouped by source slot
 src/laserstream.ts     LaserStream gRPC block subscriber, region endpoints
 src/grpc-convert.ts    gRPC protobuf transaction -> exact wire bytes
 src/wire.ts            legacy/v0/v1 wire decoder, TxV2 message rebuild

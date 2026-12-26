@@ -5,7 +5,7 @@ import type { TxInput } from "./model.ts";
 export interface SampledBlock {
   slot: number;
   blockTime: number | null;
-  source: "rpc" | "laserstream";
+  source: "rpc" | "laserstream" | "offline";
   txs: TxInput[];
 }
 
@@ -22,7 +22,11 @@ function rpcUrl(): string {
   return "https://mainnet.helius-rpc.com/?api-key=" + key;
 }
 
-export async function rpcCall<T>(method: string, params: unknown[], tries = 5): Promise<T> {
+export async function rpcCall<T>(
+  method: string,
+  params: unknown[],
+  tries = 5,
+): Promise<T> {
   let lastErr = "";
   for (let attempt = 0; attempt < tries; attempt++) {
     try {
@@ -37,10 +41,15 @@ export async function rpcCall<T>(method: string, params: unknown[], tries = 5): 
         await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
         continue;
       }
-      const j = (await res.json()) as { result?: T; error?: { code: number; message: string } };
+      const j = (await res.json()) as {
+        result?: T;
+        error?: { code: number; message: string };
+      };
       if (j.error) {
         // -32009 / -32007: slot skipped or missing. Surface as a typed skip.
-        const err = new Error(`RPC ${method} error ${j.error.code}: ${redact(j.error.message)}`) as Error & { code?: number };
+        const err = new Error(
+          `RPC ${method} error ${j.error.code}: ${redact(j.error.message)}`,
+        ) as Error & { code?: number };
         err.code = j.error.code;
         throw err;
       }
@@ -76,37 +85,54 @@ export async function getFinalizedSlot(): Promise<number> {
 export async function getBlock(slot: number): Promise<SampledBlock | null> {
   let b: RpcBlock | null;
   try {
-    b = await rpcCall<RpcBlock | null>("getBlock", [slot, {
-      encoding: "base64", maxSupportedTransactionVersion: 1, transactionDetails: "full", rewards: false, commitment: "finalized",
-    }]);
+    b = await rpcCall<RpcBlock | null>("getBlock", [
+      slot,
+      {
+        encoding: "base64",
+        maxSupportedTransactionVersion: 1,
+        transactionDetails: "full",
+        rewards: false,
+        commitment: "finalized",
+      },
+    ]);
   } catch (e) {
     const code = (e as { code?: number }).code;
     if (code === -32007 || code === -32009 || code === -32004) return null; // skipped slot
     throw e;
   }
   if (b === null) return null;
-  if (!Array.isArray(b?.transactions)) throw new Error("Missing block transactions");
-  const txs: TxInput[] = [];
-  for (const t of b.transactions) {
-    if (!t.meta) throw new Error("Missing transaction metadata at slot " + slot);
-    const la = t.meta.loadedAddresses ?? {};
-    txs.push({
-      raw: Uint8Array.from(Buffer.from(t.transaction[0], "base64")),
-      rpcVersion: t.version,
-      meta: {
-        err: t.meta.err,
-        preBalances: t.meta.preBalances,
-        postBalances: t.meta.postBalances,
-        loadedWritable: (la.writable ?? []).map(b58decode),
-        loadedReadonly: (la.readonly ?? []).map(b58decode),
-      },
-    });
-  }
-  return { slot, blockTime: b.blockTime, source: "rpc", txs };
+  if (!Array.isArray(b?.transactions))
+    throw new Error("Missing block transactions");
+  return {
+    slot,
+    blockTime: b.blockTime,
+    source: "rpc",
+    txs: b.transactions.map((t) => transactionInput(t, slot)),
+  };
+}
+
+export type RpcTransaction = RpcBlock["transactions"][number];
+export function transactionInput(t: RpcTransaction, slot: number): TxInput {
+  if (!t.meta) throw new Error("Missing transaction metadata at slot " + slot);
+  const la = t.meta.loadedAddresses ?? {};
+  return {
+    raw: Uint8Array.from(Buffer.from(t.transaction[0], "base64")),
+    rpcVersion: t.version,
+    meta: {
+      err: t.meta.err,
+      preBalances: t.meta.preBalances,
+      postBalances: t.meta.postBalances,
+      loadedWritable: (la.writable ?? []).map(b58decode),
+      loadedReadonly: (la.readonly ?? []).map(b58decode),
+    },
+  };
 }
 
 /** Latest N produced finalized blocks, walking back from the finalized tip (minus a small margin). */
-export async function sampleLatestBlocks(n: number, startSlot?: number): Promise<{ blocks: SampledBlock[]; skipped: number[] }> {
+export async function sampleLatestBlocks(
+  n: number,
+  startSlot?: number,
+): Promise<{ blocks: SampledBlock[]; skipped: number[] }> {
   let slot = startSlot ?? (await getFinalizedSlot()) - 5;
   const blocks: SampledBlock[] = [];
   const skipped: number[] = [];
@@ -117,6 +143,9 @@ export async function sampleLatestBlocks(n: number, startSlot?: number): Promise
     else skipped.push(slot);
     slot--;
   }
-  if (blocks.length !== n) throw new Error(`Incomplete RPC sample: got ${blocks.length} of ${n} blocks`);
+  if (blocks.length !== n)
+    throw new Error(
+      `Incomplete RPC sample: got ${blocks.length} of ${n} blocks`,
+    );
   return { blocks: blocks.reverse(), skipped };
 }

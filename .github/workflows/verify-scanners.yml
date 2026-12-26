@@ -40,6 +40,21 @@ jobs:
       - name: Test scanner rules and refresh failures
         run: python3 scripts/run_tests.py
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Type-check and test the LaserStream harness
+        run: |
+          npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
+          npm run typecheck --prefix replay/laserstream
+          npm test --prefix replay/laserstream
+      - name: Compare offline TxV2 estimates with the Python replay model
+        working-directory: replay/laserstream
+        run: |
+          npm run bench:offline -- --rows
+          python3 fixtures/crosscheck.py --offline
+
   site:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -56,11 +71,6 @@ jobs:
         run: |
           corepack enable
           pnpm install --frozen-lockfile --ignore-scripts
-      - name: Type-check and test the LaserStream harness
-        run: |
-          npm ci --ignore-scripts --prefix replay/laserstream --no-audit --no-fund
-          npm run typecheck --prefix replay/laserstream
-          npm test --prefix replay/laserstream
       # next build type-checks too, but through the TypeScript API it drops *.spec.ts diagnostics,
       # so tsc checks the whole tsconfig.json after it (next build has generated .next/types).
       - name: Build and type-check the site while installing the browser

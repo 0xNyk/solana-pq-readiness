@@ -1,3 +1,4 @@
+import Command from "../CopyCommand";
 import TableScroll from "../TableScroll";
 import Kpi from "./Kpi";
 import { source } from "../../lib/site";
@@ -466,14 +467,25 @@ export default function Replay() {
           </span>
         </div>
         <p className="sim-sub">
-          Start with the saved transactions offline, sample finalized blocks
-          over Helius RPC or stream mainnet blocks with LaserStream access.
-          Compare how often each signer scenario exceeds the two limits. These
-          estimates do not establish validator acceptance.
+          From the SolPQ repository root, run these commands with Node.js 20 or
+          newer. After installation, the replay runs offline without a Helius
+          key.
+        </p>
+        <Command
+          label="offline TxV2 replay"
+          text={
+            "cd replay/laserstream &&\nnpm ci --ignore-scripts &&\nnpm run bench:offline -- --rows"
+          }
+        />
+        <p className="sim-sub">
+          Open the Markdown report in <code>replay/laserstream/out/</code> to
+          compare five signer scenarios across 20 saved transactions. These
+          examples illustrate size limits. They cannot establish mainnet
+          overflow rates or validator acceptance.
         </p>
         <p className="replay-footnote replay-files">
           <a href={source + "/tree/main/replay/laserstream"}>
-            Benchmark setup and commands ↗
+            Sample blocks with Helius RPC or LaserStream ↗
           </a>
           <a href="/pulse/?category=project">SolPQ updates →</a>
         </p>

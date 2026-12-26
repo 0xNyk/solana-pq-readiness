@@ -12,7 +12,7 @@ for (const sig of Object.keys(src)) {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransaction", params: [sig, { encoding: "base64", maxSupportedTransactionVersion: 1, commitment: "finalized" }] }),
   });
   const j = await res.json();
-  if (!j.result) { console.log(sig.slice(0, 8), "missing", JSON.stringify(j.error ?? {}).slice(0, 200)); continue; }
+  if (!j.result) throw new Error("Missing transaction " + sig.slice(0, 8) + ". Keeping previous examples.");
   const t = j.result;
   out[sig] = { slot: t.slot, version: t.version ?? "legacy", transaction: t.transaction[0], meta: { err: t.meta.err, preBalances: t.meta.preBalances, postBalances: t.meta.postBalances, loadedAddresses: t.meta.loadedAddresses ?? { writable: [], readonly: [] } }, expected: src[sig].expected };
   await new Promise(r => setTimeout(r, 150));
