@@ -171,6 +171,10 @@ def locked_versions(target):
     })
 
 
+# 1.87.6 imports dist/lib/client, missing in newer 7.x releases.
+INSTALL_PINS = {("@solana/web3.js", "1.87.6"): "rpc-websockets@7.5.1"}
+
+
 def run_probe(target, version, runner=subprocess.run):
     adapter = {"@solana/kit": "kit.mjs", "@solana/web3.js": "web3.mjs"}[
         target["package"]
@@ -189,6 +193,7 @@ def run_probe(target, version, runner=subprocess.run):
         )
         (work / "wires.json").write_text((ROOT / "compat" / "wires.json").read_text())
         clean_env = minimal_env(work)
+        pin = INSTALL_PINS.get((target["package"], version))
         try:
             install = runner(
                 [
@@ -199,6 +204,7 @@ def run_probe(target, version, runner=subprocess.run):
                     "--no-fund",
                     "--package-lock=false",
                     "{}@{}".format(target["package"], version),
+                    *([pin] if pin else []),
                 ],
                 cwd=work,
                 text=True,
@@ -226,11 +232,12 @@ def run_probe(target, version, runner=subprocess.run):
         except (OSError, subprocess.TimeoutExpired) as error:
             return incomplete_run(target, version, f"probe unavailable: {error}")
         if done.returncode:
-            return incomplete_run(
-                target,
-                version,
-                "probe failed: " + done.stderr[-300:].strip(),
+            # The tail of a Node stack often contains only frames and a version.
+            reason = next(
+                (line for line in done.stderr.splitlines() if re.match(r"^\w*Error(?: \[.*?\])?:", line)),
+                done.stderr.strip(),
             )
+            return incomplete_run(target, version, "probe failed: " + reason[:300])
         try:
             run = json.loads(done.stdout)
         except (json.JSONDecodeError, TypeError) as error:
@@ -261,6 +268,8 @@ def validate_run(target, version, run):
         diagnostics.append("probe reported a different package")
     if run.get("version") != version:
         diagnostics.append("probe reported a different version")
+    if run.get("installPin") != INSTALL_PINS.get((target["package"], version)):
+        diagnostics.append("probe reported a different dependency pin")
     outcomes = run.get("outcomes")
     if not isinstance(outcomes, list):
         diagnostics.append("probe did not report outcomes")

@@ -1,6 +1,7 @@
 // Runs a published package only against local, public fixture bytes.
 // It opens no wallet, sends no transaction and uses no RPC endpoint.
 import { sdk } from "./reader.mjs";
+import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 
 const [pkg, version] = process.argv.slice(2);
@@ -16,6 +17,12 @@ const manifest = JSON.parse(
 );
 if (manifest.name !== pkg || manifest.version !== version)
   throw new Error("Unexpected installed release");
+let installPin;
+if (pkg === "@solana/web3.js" && version === "1.87.6") {
+  const fromSdk = createRequire(import.meta.resolve(pkg));
+  const dependency = fromSdk("rpc-websockets/package.json");
+  installPin = dependency.name + "@" + dependency.version;
+}
 const failures = [];
 const outcomes = [];
 let controls = 0;
@@ -71,6 +78,7 @@ for (const fixture of wires) {
 console.log(
   JSON.stringify({
     package: pkg,
+    installPin,
     version,
     fixtures: wires.length,
     passed: wires.length - failures.length,

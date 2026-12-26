@@ -84,6 +84,7 @@ def load_artifact(path):
                     "sdk": package,
                     "version": version,
                     "testedAt": tested_at,
+                    **({"installPin": checked["installPin"]} if checked.get("installPin") else {}),
                     "outcomes": [
                         {
                             "transaction": outcome["transaction"],

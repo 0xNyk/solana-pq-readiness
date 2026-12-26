@@ -193,6 +193,22 @@ class RetestTests(unittest.TestCase):
             self.assertEqual(interop_retest.locked_versions({"package": "@solana/kit"}),
                              ["8.1.0", "8.3.0-beta.2", "8.6.0"])
 
+    def test_locked_cli_deduplicates_baseline_latest_and_locked_versions(self):
+        target = interop_retest.load_targets()[0]
+        with (
+            patch.object(sys, "argv", ["interop_retest.py", "--package", target["package"], "--locked"]),
+            patch.object(interop_retest, "release", return_value={}),
+            patch.object(interop_retest, "npm_latest", return_value=target["baseline"]),
+            patch.object(interop_retest, "locked_versions", return_value=["1.2.3", target["baseline"]]),
+            patch.object(interop_retest, "run_probe", side_effect=lambda t, v, r: self.complete_run(t, v)),
+            patch.object(sys, "stdout", new_callable=io.StringIO) as stdout,
+        ):
+            interop_retest.main()
+        groups = json.loads(stdout.getvalue())["runs"]
+        self.assertEqual(len(groups), 1)
+        self.assertCountEqual([row["version"] for row in groups[0]["runs"]],
+                              ["1.2.3", target["baseline"], target["preview"]])
+
     def test_result_attaches_version_specific_retest_leads(self):
         target = interop_retest.load_targets()[0]
         with (
@@ -336,6 +352,26 @@ class RetestTests(unittest.TestCase):
         self.assertIn("--ignore-scripts", calls[0][0])
         self.assertNotIn("GITHUB_TOKEN", calls[0][1]["env"])
         self.assertTrue(calls[0][1]["cwd"] != ROOT)
+
+    def test_web3_legacy_pin_is_required_only_for_the_affected_build(self):
+        target = next(t for t in interop_retest.load_targets() if t["package"] == "@solana/web3.js")
+        run = self.complete_run(target, "1.87.6")
+        self.assertFalse(interop_retest.validate_run(target, "1.87.6", run)["complete"])
+        run["installPin"] = "rpc-websockets@7.5.1"
+        self.assertTrue(interop_retest.validate_run(target, "1.87.6", run)["complete"])
+        run["version"] = "1.98.4"
+        self.assertFalse(interop_retest.validate_run(target, "1.98.4", run)["complete"])
+
+    def test_missing_module_diagnosis_survives_a_long_node_stack(self):
+        install = subprocess.CompletedProcess([], 0)
+        error = "Error: Cannot find module 'reader'\n" + "    at loader\n" * 50
+        failure = subprocess.CompletedProcess([], 1, stderr=error)
+        calls = iter([install, failure])
+        run = interop_retest.run_probe(
+            interop_retest.load_targets()[0], "1.0.0", lambda *a, **kw: next(calls)
+        )
+        self.assertFalse(run["complete"])
+        self.assertIn("Cannot find module 'reader'", run["diagnostics"][0])
 
     def test_probe_timeout_and_non_json_are_incomplete_with_diagnostics(self):
         target = interop_retest.load_targets()[1]
