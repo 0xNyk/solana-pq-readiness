@@ -328,6 +328,9 @@ small {
   min-width: 0;
 }
 .repo-actions {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 .repo-actions button {
@@ -337,7 +340,24 @@ small {
   font-size: var(--text-data);
   padding: 0 var(--space-3);
 }
-#export:disabled {
+.repo-actions .results-link {
+  order: 1;
+  margin-block: var(--space-1);
+  flex: 1 0 100%;
+  min-width: 0;
+  min-height: var(--target);
+  font: var(--text-body) var(--mono-font);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--control);
+  border-radius: var(--action-radius);
+}
+.report-link:focus-visible {
+  background: var(--raised);
+  color: var(--ink);
+  outline: var(--focus-ring);
+  outline-offset: -3px;
+}
+#export:disabled, .copy-results:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -511,10 +531,10 @@ select:disabled:hover {
   }
 }
 @media (max-width: 460px) {
-  #export span {
+  #export span, .copy-results span {
     display: none;
   }
-  #export {
+  #export, .repo-actions .copy-results {
     width: 44px;
   }
   .toolbar {
@@ -528,7 +548,7 @@ select:disabled:hover {
     margin-left: 0;
   }
   .repo-actions {
-    gap: 0;
+    gap: var(--space-1);
   }
 }
 

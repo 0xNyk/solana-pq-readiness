@@ -1,3 +1,4 @@
+import { ResultsBackLink } from "../../../ResultsNavigation";
 import CopyEvidence from "./CopyEvidence";
 import { pathToMax } from "../../../../lib/path";
 import { dependencies } from "../../../../lib/graph";
@@ -120,10 +121,10 @@ export default async function Report(props: Props) {
         />
         <nav className={styles.bar} aria-label="Repository navigation">
           <div className="report-breadcrumb">
-            <a href="/#repositories">
+            <ResultsBackLink repo={repo.repo}>
               <span aria-hidden="true">←&nbsp;</span>
               <span className={styles.all}>All&nbsp;</span>repositories
-            </a>
+            </ResultsBackLink>
             <span className="report-sep" aria-hidden="true">
               /
             </span>
