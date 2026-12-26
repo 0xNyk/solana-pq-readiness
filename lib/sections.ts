@@ -98,6 +98,7 @@ export const reportPages = {
     sections: {
       "payment-readers": "Payment readers",
       "release-matrix": "Release matrix",
+      downstream: "Downstream tests",
       "resolved-dependencies": "Resolved dependencies",
       validators: "Validators",
       "release-retests": "Automated retests",

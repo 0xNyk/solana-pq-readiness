@@ -20,10 +20,29 @@ RESOLVED = ROOT / "data" / "resolved-dependencies.json"
 RESULTS = ROOT / "compat" / "results.json"
 
 
+def fixture_contract():
+    """Return the immutable set of fixture ids and formats a probe must report."""
+    wires = json.loads((ROOT / "compat" / "wires.json").read_text())
+    return {wire["transaction"]: wire["format"] for wire in wires}
+
+
 def load_targets():
     data = json.loads(TARGETS.read_text())
     if data.get("schema_version") != 1:
         raise ValueError("unsupported target schema")
+    expected = sorted(fixture_contract())
+    reviewed = json.loads(RESULTS.read_text())["tests"]
+    for target in data["targets"]:
+        for version in (target["baseline"], target["preview"]):
+            observed = sorted(
+                row["transaction"]
+                for row in reviewed
+                if row["sdk"] == target["package"] and row["version"] == version
+            )
+            if not expected or observed != expected:
+                raise ValueError(
+                    f"Missing or duplicate reference results for {target['package']} {version}"
+                )
     return data["targets"]
 
 
@@ -54,6 +73,7 @@ def npm_latest(target, runner=subprocess.run):
             text=True,
             capture_output=True,
             env=clean_env,
+            timeout=60,
         )
     if done.returncode:
         raise ValueError(
@@ -62,7 +82,7 @@ def npm_latest(target, runner=subprocess.run):
             )
         )
     version = json.loads(done.stdout)
-    if not isinstance(version, str) or not version:
+    if not isinstance(version, str) or not VERSION.fullmatch(version):
         raise ValueError("npm returned no version for {}".format(target["package"]))
     return version
 
@@ -108,50 +128,129 @@ def run_probe(target, version, runner=subprocess.run):
         )
         (work / "wires.json").write_text((ROOT / "compat" / "wires.json").read_text())
         clean_env = minimal_env(work)
-        install = runner(
-            [
-                "npm",
-                "install",
-                "--ignore-scripts",
-                "--no-audit",
-                "--no-fund",
-                "--package-lock=false",
-                "{}@{}".format(target["package"], version),
-            ],
-            cwd=work,
-            text=True,
-            capture_output=True,
-            env=clean_env,
-        )
-        if install.returncode:
-            return {
-                "package": target["package"],
-                "version": version,
-                "fixtures": 0,
-                "passed": 0,
-                "failures": [
-                    {"error": "install failed: " + install.stderr[-300:].strip()}
+        try:
+            install = runner(
+                [
+                    "npm",
+                    "install",
+                    "--ignore-scripts",
+                    "--no-audit",
+                    "--no-fund",
+                    "--package-lock=false",
+                    "{}@{}".format(target["package"], version),
                 ],
-            }
-        done = runner(
-            ["node", "probe.mjs", target["package"], version],
-            cwd=work,
-            text=True,
-            capture_output=True,
-            env=clean_env,
-        )
+                cwd=work,
+                text=True,
+                capture_output=True,
+                env=clean_env,
+                timeout=120,
+            )
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return incomplete_run(target, version, f"install unavailable: {error}")
+        if install.returncode:
+            return incomplete_run(
+                target,
+                version,
+                "install failed: " + install.stderr[-300:].strip(),
+            )
+        try:
+            done = runner(
+                ["node", "probe.mjs", target["package"], version],
+                cwd=work,
+                text=True,
+                capture_output=True,
+                env=clean_env,
+                timeout=60,
+            )
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return incomplete_run(target, version, f"probe unavailable: {error}")
         if done.returncode:
-            return {
-                "package": target["package"],
-                "version": version,
-                "fixtures": 0,
-                "passed": 0,
-                "failures": [{"error": "probe failed: " + done.stderr[-300:].strip()}],
-            }
-        return json.loads(done.stdout)
+            return incomplete_run(
+                target,
+                version,
+                "probe failed: " + done.stderr[-300:].strip(),
+            )
+        try:
+            run = json.loads(done.stdout)
+        except (json.JSONDecodeError, TypeError) as error:
+            return incomplete_run(target, version, f"invalid probe JSON: {error}")
+        return validate_run(target, version, run)
+
+
+def incomplete_run(target, version, diagnostic):
+    return {
+        "package": target["package"],
+        "version": version,
+        "fixtures": 0,
+        "passed": 0,
+        "outcomes": [],
+        "failures": [{"error": diagnostic}],
+        "complete": False,
+        "diagnostics": [diagnostic],
+    }
+
+
+def validate_run(target, version, run):
+    """Reject partial or substituted probe output before using it as evidence."""
+    expected = fixture_contract()
+    diagnostics = []
+    if not isinstance(run, dict):
+        return incomplete_run(target, version, "probe result is not an object")
+    if run.get("package") != target["package"]:
+        diagnostics.append("probe reported a different package")
+    if run.get("version") != version:
+        diagnostics.append("probe reported a different version")
+    outcomes = run.get("outcomes")
+    if not isinstance(outcomes, list):
+        diagnostics.append("probe did not report outcomes")
+        outcomes = []
+    ids = [row.get("transaction") for row in outcomes if isinstance(row, dict)]
+    if not all(isinstance(item, str) for item in ids):
+        return incomplete_run(target, version, "invalid transaction identifier")
+    if (
+        len(ids) != len(outcomes)
+        or len(set(ids)) != len(ids)
+        or set(ids) != set(expected)
+    ):
+        diagnostics.append("probe outcomes do not cover every saved wire exactly once")
+    for row in outcomes:
+        if not isinstance(row, dict) or row.get("format") != expected.get(
+            row.get("transaction")
+        ):
+            diagnostics.append("probe outcome format differs from the saved wire")
+            break
+        if row.get("result") not in ("passed", "failed"):
+            diagnostics.append("probe outcome has an invalid result")
+            break
+    passed = sum(
+        row.get("result") == "passed" for row in outcomes if isinstance(row, dict)
+    )
+    controls = sum(
+        row.get("result") == "passed" and row.get("format") != "v2"
+        for row in outcomes
+        if isinstance(row, dict)
+    )
+    v2 = sum(
+        row.get("result") == "passed" and row.get("format") == "v2"
+        for row in outcomes
+        if isinstance(row, dict)
+    )
+    for key, actual in (
+        ("fixtures", len(expected)),
+        ("passed", passed),
+        ("controls_passed", controls),
+        ("v2_passed", v2),
+    ):
+        if type(run.get(key)) is not int or run.get(key) != actual:
+            diagnostics.append(f"probe {key} total does not match outcomes")
+    if diagnostics:
+        return incomplete_run(target, version, "; ".join(diagnostics))
+    return {**run, "complete": True, "diagnostics": []}
 
 
 def passed_fixtures(run):
+    if not run.get("complete"):
+        return set()
     return {
         row["transaction"]
         for row in run.get("outcomes", [])
@@ -171,6 +270,18 @@ def expected_passes(target, channel="preview"):
     }
 
 
+def reviewed_passes(target, version):
+    """Preserve a committed positive result for the exact release under test."""
+    results = json.loads(RESULTS.read_text())
+    return {
+        row["transaction"]
+        for row in results.get("tests", [])
+        if row.get("sdk") == target["package"]
+        and row.get("version") == version
+        and row.get("result") == "ok"
+    }
+
+
 def result(target, versions, fetch=urlopen, runner=subprocess.run, release_info=None):
     latest = release_info or release(target, fetch)
     latest_version = latest.get("npm_version") or latest.get("tag", "").removeprefix(
@@ -185,17 +296,21 @@ def result(target, versions, fetch=urlopen, runner=subprocess.run, release_info=
     )
     runs = [run_probe(target, version, runner) for version in requested]
     baseline = next(run for run in runs if run["version"] == target["baseline"])
-    incomplete = [run["version"] for run in runs if not run.get("outcomes")]
+    incomplete = [run["version"] for run in runs if not run.get("complete", False)]
     regressions = []
     for run in runs:
         version = run["version"]
         if version in incomplete:
             continue
         if version == target["preview"]:
-            expected = expected_passes(target)
+            expected = expected_passes(target) | reviewed_passes(target, version)
             comparison = "preview"
         else:
-            expected = expected_passes(target, "baseline") | passed_fixtures(baseline)
+            expected = (
+                expected_passes(target, "baseline")
+                | reviewed_passes(target, version)
+                | passed_fixtures(baseline)
+            )
             comparison = (
                 "stable"
                 if version in (latest_version, target["baseline"])
@@ -253,7 +368,7 @@ def main():
             latest = {"warning": "GitHub release metadata unavailable"}
         try:
             latest["npm_version"] = npm_latest(target)
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
             report["runs"].append(
                 {
                     "package": target["package"],

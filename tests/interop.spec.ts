@@ -98,3 +98,55 @@ test.describe("SolPQ interoperability evidence", () => {
     ).toBeLessThanOrEqual(375);
   });
 });
+
+test("downstream readers distinguish forwarding from parsing and expand on mobile", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/interop.json");
+  const { downstream } = await response.json();
+  expect(downstream).toHaveLength(4);
+  const readers = downstream.flatMap(
+    (layer: { readers: unknown[] }) => layer.readers,
+  );
+  expect(new Set(readers.map((r: { probe: string }) => r.probe)).size).toBe(10);
+  for (const reader of readers) {
+    expect(reader.fixtures.map((f: { format: string }) => f.format)).toEqual([
+      "legacy",
+      "v0",
+      "v1",
+      "v2",
+      "v2",
+      "v2",
+      "v2",
+    ]);
+  }
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto("/interop/#downstream");
+  const panel = page.locator("#downstream");
+  const forward = panel
+    .locator("details details")
+    .filter({ hasText: "@phantom/parsers · forward" });
+  await forward.locator("summary").click();
+  await expect(forward.locator("time")).toHaveCount(7);
+  await expect(
+    forward.getByText("unchanged", { exact: true }).first(),
+  ).toBeVisible();
+  const parsing = panel
+    .locator("details details")
+    .filter({ hasText: "@phantom/parsers · read" });
+  await parsing.locator("summary").click();
+  await expect(
+    parsing.getByText("returns null", { exact: true }).first(),
+  ).toBeVisible();
+  await panel
+    .locator("summary")
+    .filter({ hasText: "Validator parsers" })
+    .click();
+  await expect(
+    panel.locator("summary").filter({ hasText: /^Firedancer/ }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
