@@ -116,7 +116,7 @@ Use a full target checkout. Replace `origin/main` with the actual base ref or co
 
 To let coding agents run these checks in your own repository, copy the [AGENTS.md block](https://solpq.xyz/#add-to-your-repo).
 
-To run this gate on every pull request, [generate a workflow](https://solpq.xyz/developers/#ci-check) for the upstream repository and index. Commit the downloaded file as `.github/workflows/solpq.yml`. The [generic PQ workflow](public/solpq.yml) uses the current repository name. To find shared dependencies worth fixing, see [Top unblockers](https://solpq.xyz/developers/#top-unblockers).
+To run this gate on every pull request, [generate a workflow](https://solpq.xyz/developers/#ci-check) for the upstream repository and index. For an unlisted project, select **Use an unlisted repository**, enter `owner/repo` or paste a GitHub repository URL, then choose the PQ or Constellation index. The scanner applies generic rules without adding the project to the public index. Commit the downloaded file as `.github/workflows/solpq.yml`. The [generic PQ workflow](public/solpq.yml) uses the current repository name. To find shared dependencies worth fixing, see [Top unblockers](https://solpq.xyz/developers/#top-unblockers).
 
 For an existing pull request workflow, pin the [composite GitHub Action](action.yml) to a commit SHA.
 
