@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/(data|constellation).json",
+      "source": "/(data|constellation|pulse).json",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

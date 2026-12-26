@@ -310,3 +310,12 @@
     display: none;
   }
 }
+@media (min-width: 1131px) and (max-width: 1320px) {
+  .inner {
+    width: 95%;
+    gap: 12px;
+  }
+  .pages {
+    gap: 12px;
+  }
+}

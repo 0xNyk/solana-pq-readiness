@@ -64,6 +64,17 @@ export const reportPages = {
       "edgenet-probes": "Edgenet probes",
     },
   },
+  "/pulse/": {
+    name: "Pulse",
+    title: "SolPQ Pulse",
+    description:
+      "Follow changes to Solana post-quantum readiness, validator releases and protocol proposals. Trace each update to its evidence and next test.",
+    sections: {
+      "pulse-updates": "Updates",
+      "pulse-retests": "Retest queue",
+      "pulse-sources": "Sources and feeds",
+    },
+  },
   "/sync/": {
     name: "Sync",
     title: "SolPQ Sync",

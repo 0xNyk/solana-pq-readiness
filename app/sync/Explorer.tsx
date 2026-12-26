@@ -89,6 +89,7 @@ export default function Explorer({
       <section id="sync-changes">
         <div className={s.line}>
           <h2>What changed</h2>
+          <a href="/pulse/">Browse Pulse →</a>
           <a href="/sync.json">Download Sync JSON ↓</a>
         </div>
         <h3>Recent validator releases</h3>
