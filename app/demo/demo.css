@@ -50,54 +50,6 @@ a:hover {
   font-size: var(--text-label);
 }
 
-.site-footer {
-  width: var(--page-width);
-  margin: auto;
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-5) 0 var(--space-14);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--text-data);
-}
-.footer-brand,
-.footer-row,
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-5);
-}
-.footer-brand {
-  align-items: baseline;
-  gap: var(--space-1) var(--space-5);
-}
-.footer-brand p {
-  margin: 0;
-  line-height: 1.5;
-}
-.footer-meta {
-  gap: 0 var(--space-7);
-}
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: var(--target);
-  color: var(--soft);
-  text-decoration: none;
-}
-.site-footer a[aria-current="page"] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.site-footer a:hover,
-.site-footer a:focus-visible {
-  color: var(--ink);
-  text-decoration: none;
-}
-
 .workbench-links a {
   display: inline-flex;
   align-items: center;
@@ -464,10 +416,6 @@ input[type="checkbox"] {
 @media (max-width: 640px) {
   .wrap {
     padding: var(--space-5) var(--space-4) var(--space-4);
-  }
-  .footer-meta {
-    flex-direction: column;
-    align-items: flex-start;
   }
   .grid {
     grid-template-columns: 1fr;

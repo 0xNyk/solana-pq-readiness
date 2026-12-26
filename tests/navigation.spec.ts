@@ -114,9 +114,15 @@ test.describe("dashboard navigation", () => {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
         report.title,
       );
-      await expect(
-        page.locator('header nav a[aria-current="page"]'),
-      ).toHaveText(report.name);
+      for (const region of [
+        'header nav[aria-label="Reports"]',
+        "#sections",
+        "footer.site-footer",
+      ]) {
+        const current = page.locator(region + ' a[aria-current="page"]');
+        await expect(current).toHaveText(report.name);
+        await expect(current).toHaveAttribute("href", path);
+      }
       const contents = page.getByRole("navigation", { name: "On this page" });
       for (const [id, label] of Object.entries(report.sections)) {
         await expect(page.locator("#" + id)).toHaveCount(1);

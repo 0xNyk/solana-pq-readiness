@@ -138,3 +138,23 @@ export const movedSections: Record<string, string> = {
   "wallet-recovery": "/ecosystem/",
   starkraft: "/ecosystem/",
 };
+
+/** In-page destinations shared by the section menu and keyboard search. */
+export const indexSections = {
+  "/": {
+    Repositories: "#repositories",
+    "Scoring rules": "#scoring",
+    "Mainnet programs": "#mainnet-elf-layer",
+    "Check a repository": "#start",
+  },
+  "/constellation/": {
+    Repositories: "#repositories",
+    "Scoring rules": "#scoring",
+  },
+  "/demo/": {
+    "Generate a wallet": "#wallet",
+    "Derive an ATA": "#ata",
+    "Sign in": "#sign-in",
+    "Inspect a transaction": "#transaction",
+  },
+} as const;
