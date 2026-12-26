@@ -109,7 +109,15 @@ export default function Timeline({
     (e) =>
       (!watching || follows(e, watch.prefs.subjects)) &&
       (category === "all" || category === e.category) &&
-      [e.title, e.detail, e.action, e.category, e.subject, e.related?.label]
+      [
+        e.title,
+        e.detail,
+        e.action,
+        e.category,
+        e.subject,
+        e.related?.label,
+        e.mergeUrl?.split("/").at(-1),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(term),
@@ -327,7 +335,11 @@ export default function Timeline({
                 )}
               <p>{e.detail}</p>
               <div className={s.actions}>
-                <a href={e.href}>{e.action} →</a>
+                {e.mergeUrl ? (
+                  <a href={e.mergeUrl}>View commit ↗</a>
+                ) : (
+                  <a href={e.href}>{e.action} →</a>
+                )}
                 {e.related && <a href={e.related.href}>{e.related.label}</a>}
                 {!watch.prefs.subjects.includes(e.subject) && (
                   <button

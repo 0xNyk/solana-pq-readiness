@@ -20,6 +20,7 @@ export type PulseEvent = {
   href: string;
   action: string;
   evidenceFile?: "reviewed-retests" | "allbridge-reader";
+  mergeUrl?: string;
   related?: { label: string; href: string };
 };
 
@@ -121,7 +122,9 @@ for (const p of protocol.proposals) {
     });
   }
 }
-for (const { pr, mergedAt, title, detail, href, action } of projectUpdates) {
+for (const entry of projectUpdates) {
+  const { pr, mergedAt, title, detail, href, action } = entry;
+  const { commit } = entry as { commit?: string };
   const url = source + "/pull/" + pr;
   add(url, {
     category: "project",
@@ -131,6 +134,7 @@ for (const { pr, mergedAt, title, detail, href, action } of projectUpdates) {
     detail,
     href,
     action,
+    ...(commit ? { mergeUrl: source + "/commit/" + commit } : {}),
     related: { label: "PR #" + pr + " ↗", href: url },
   });
 }

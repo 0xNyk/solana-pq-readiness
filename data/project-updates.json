@@ -1,5 +1,14 @@
 [
   {
+    "pr": 190,
+    "mergedAt": "2026-12-26T16:42:45Z",
+    "title": "Trace offline signing evidence across Roadmap and Sync and restore Pulse history",
+    "detail": "Merged into main at bf559b8.",
+    "href": "/pulse/?category=project",
+    "action": "All project updates",
+    "commit": "bf559b8247791b8cf18eba03fac2ba25d66fba24"
+  },
+  {
     "pr": 188,
     "mergedAt": "2026-12-26T16:29:17Z",
     "title": "Durable nonce removal has an Agave implementation PR",

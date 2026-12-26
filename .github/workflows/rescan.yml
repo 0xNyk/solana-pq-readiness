@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       changed: ${{ steps.result.outputs.changed }}
       incomplete: ${{ steps.result.outputs.incomplete }}
@@ -26,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 0 # Verify each merge belongs to the scanned checkout.
           persist-credentials: false
       - name: Install Elan
         run: |
@@ -54,6 +56,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/rescan.py --report "$RUNNER_TEMP/report.md"
+      - name: Collect merged SolPQ updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! python3 scripts/project_updates.py >> "$RUNNER_TEMP/report.md"; then
+            echo "### Not checked · SolPQ project updates" >> "$RUNNER_TEMP/report.md"
+          fi
       - name: Refresh infrastructure evidence
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -82,10 +91,12 @@ jobs:
         id: result
         run: |
           mkdir "$RUNNER_TEMP/rescan"
-          cp data/scoreboard.json data/constellation.json data/followups.json data/{gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history}.json AUDIT_SUMMARY.md "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/rescan/"
-          if git diff --quiet; then echo "changed=false"; else echo "changed=true"; fi >> "$GITHUB_OUTPUT"
-          if grep -q "^### Not checked" "$RUNNER_TEMP/report.md"; then echo "incomplete=true"; fi >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          cp data/scoreboard.json data/constellation.json data/followups.json data/{gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history,project-updates}.json AUDIT_SUMMARY.md "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/rescan/"
+          {
+            if git diff --quiet; then echo "changed=false"; else echo "changed=true"; fi
+            if grep -q "^### Not checked" "$RUNNER_TEMP/report.md"; then echo "incomplete=true"; fi
+            echo "sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
       - if: steps.result.outputs.changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -123,7 +134,7 @@ jobs:
             echo "Someone added commits to $BRANCH. Merge or close that pull request first."
             exit 1
           fi
-          cp "$RUNNER_TEMP/rescan/"{scoreboard,constellation,followups,gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history}.json data/
+          cp "$RUNNER_TEMP/rescan/"{scoreboard,constellation,followups,gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history,project-updates}.json data/
           cp "$RUNNER_TEMP/rescan/AUDIT_SUMMARY.md" AUDIT_SUMMARY.md
           if ! git diff --quiet -- data/scoreboard.json; then
             python3 scripts/sync_baseline.py HEAD
@@ -131,7 +142,7 @@ jobs:
           git switch --quiet --create "$BRANCH"
           git -c user.name="github-actions[bot]" -c user.email="$bot" commit --quiet \
             --message "Refresh SolPQ repositories and infrastructure evidence" \
-            -- data/scoreboard.json data/sync-base.json data/constellation.json data/followups.json data/{gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history}.json AUDIT_SUMMARY.md
+            -- data/scoreboard.json data/sync-base.json data/constellation.json data/followups.json data/{gates,infra-manifests,protocol-map,validator-releases,resolved-dependencies,validator-deployments,pulse-history,project-updates}.json AUDIT_SUMMARY.md
           git push --quiet --force origin "$BRANCH"
           number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then

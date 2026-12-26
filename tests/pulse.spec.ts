@@ -55,6 +55,7 @@ test.describe("SolPQ Pulse", () => {
   });
 
   test("publishes an Atom feed with the same event identities", async ({
+    page,
     request,
   }) => {
     const [atomResponse, jsonResponse] = await Promise.all([
@@ -67,10 +68,17 @@ test.describe("SolPQ Pulse", () => {
     expect(xml).toContain('<feed xmlns="http://www.w3.org/2005/Atom"');
     expect(xml).toContain("<title>SolPQ Pulse</title>");
     expect(xml).toContain("<entry>");
-    for (const event of pulse.events.slice(0, 5)) {
-      expect(xml).toContain(`<id>${event.id}</id>`);
-      expect(xml).toContain(event.title);
-    }
+    const entries = await page.evaluate((body) => {
+      const feed = new DOMParser().parseFromString(body, "application/xml");
+      if (feed.querySelector("parsererror")) throw Error("Invalid Atom XML");
+      return [...feed.querySelectorAll("entry")].map((entry) => ({
+        id: entry.querySelector("id")?.textContent,
+        title: entry.querySelector("title")?.textContent,
+      }));
+    }, xml);
+    expect(entries).toEqual(
+      pulse.events.map(({ id, title }) => ({ id, title })),
+    );
   });
 
   test("filters updates, preserves a deep link and restores it with Back", async ({
