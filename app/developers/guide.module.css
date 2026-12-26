@@ -282,7 +282,7 @@
 .launch {
   background: var(--panel);
   border: 1px solid var(--control);
-  border-radius: 16px;
+  border-radius: var(--panel-radius);
   padding: 8px 18px;
   position: sticky;
   top: calc(var(--header-height) + 72px);
@@ -315,7 +315,7 @@
   letter-spacing: -0.02em;
 }
 .guide .command {
-  background: #0b131e;
+  background: var(--panel);
   border-color: var(--control);
   border-radius: 12px;
 }

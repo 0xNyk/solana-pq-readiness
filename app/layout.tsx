@@ -3,20 +3,22 @@ import localFont from "next/font/local";
 import { origin } from "../lib/site";
 
 // A preloaded font that misses the first moments waits for the next page, so text doesn't move when it arrives late.
-const inter = localFont({
-  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+const geist = localFont({
+  src: "../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   weight: "100 900",
-  variable: "--inter",
+  variable: "--geist",
   display: "optional",
   adjustFontFallback: false,
 });
-const jetbrains = localFont({
-  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
-  weight: "100 800",
-  variable: "--jetbrains",
+const geistMono = localFont({
+  src: "../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--geist-mono",
   display: "optional",
   adjustFontFallback: false,
 });
+
+export const viewport = { themeColor: "#000000" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>{children}</body>
     </html>
   );

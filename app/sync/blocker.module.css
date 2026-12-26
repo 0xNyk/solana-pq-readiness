@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1.55fr 1fr;
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   overflow: hidden;
   background: var(--chart-panel);
 }
@@ -11,9 +11,9 @@
   min-width: 0;
   min-height: 450px;
   background:
-    radial-gradient(circle, #172b43 0%, transparent 68%),
-    radial-gradient(#253245 1px, transparent 1px) center / 18px 18px,
-    #090e17;
+    radial-gradient(circle, var(--raised) 0%, transparent 68%),
+    radial-gradient(var(--line) 1px, transparent 1px) center / 18px 18px,
+    var(--canvas);
   isolation: isolate;
 }
 .space canvas,
@@ -42,7 +42,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  --color: var(--accent);
+  --color: var(--graph-source);
 }
 .map .space button[data-level="1"] {
   --color: var(--violet);
@@ -74,7 +74,7 @@
 .map .space button[data-level]:focus-visible {
   border-color: var(--ink);
   box-shadow:
-    0 0 0 3px #090e17,
+    0 0 0 3px var(--canvas),
     0 0 0 5px var(--color);
   outline: 0;
 }
@@ -106,7 +106,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--graph-source);
   margin-right: 6px;
 }
 .legend span:nth-child(2)::before {
@@ -123,7 +123,7 @@
   padding: 8px;
   border: 1px solid var(--control);
   border-radius: 12px;
-  background: #111d2b;
+  background: var(--panel);
 }
 .controls small {
   width: 100%;
@@ -134,7 +134,7 @@
   border: 1px solid var(--control);
   border-radius: 12px;
   padding: 14px;
-  background: #111d2b;
+  background: var(--panel);
   min-height: 125px;
   font-size: 14px;
 }
@@ -168,17 +168,17 @@
   inset: 12px 12px auto;
   z-index: 1;
   pointer-events: none;
-  color: #e5eeff;
+  color: var(--ink);
   font: 12px/1.35 monospace;
   text-align: center;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  text-shadow: 0 1px 3px #090f19;
+  text-shadow: 0 1px 3px var(--canvas);
   padding: 5px 8px;
-  border: 1px solid #2d3b5070;
+  border: 1px solid #38383870;
   border-radius: 999px;
-  background: #090e17b8;
+  background: #000b;
 }
 .space:not([data-mode="ready"]) :is(canvas, svg) {
   touch-action: auto;

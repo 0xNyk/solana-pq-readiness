@@ -18,7 +18,6 @@ export const metadata = {
     },
   },
 };
-export const viewport = { themeColor: "#09090b" };
 const stamp = (time: string) => time.slice(0, 16).replace("T", " ") + " UTC";
 export default function Page() {
   return (

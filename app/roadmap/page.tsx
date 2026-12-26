@@ -8,7 +8,6 @@ const milestones = [...past, ...planned];
 const path = "/roadmap/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#09090b" };
 
 export default function Page() {
   return (

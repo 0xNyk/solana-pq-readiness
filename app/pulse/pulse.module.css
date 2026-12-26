@@ -43,14 +43,14 @@
 .status,
 .digest {
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   background: var(--chart-panel);
   padding: 21px;
   font-size: 14px;
 }
 .status {
-  background: linear-gradient(125deg, #123036 0%, #0e1622 54%);
-  border-color: #285451;
+  background: linear-gradient(125deg, var(--raised) 0%, var(--panel) 54%);
+  border-color: var(--lattice);
 }
 .status strong,
 .status small {
@@ -108,7 +108,7 @@
   margin: -10px -12px 0;
   padding: 12px;
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   background: var(--chart-panel);
 }
 .tools input,
@@ -143,8 +143,8 @@
 }
 .filters button[aria-pressed="true"] {
   color: var(--accent);
-  background: #10282b;
-  border-color: #37716e;
+  background: var(--raised);
+  border-color: var(--lattice);
 }
 .count {
   min-height: 50px;
@@ -254,7 +254,7 @@
   border: 1px solid var(--control);
   overflow: hidden;
   background: var(--chart-panel);
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   padding: 16px;
   gap: 6px;
   font-size: 14px;
@@ -294,9 +294,9 @@
 .strip {
   margin: 16px 0 22px;
   padding: 13px 18px;
-  background: linear-gradient(105deg, #122631, var(--panel));
+  background: linear-gradient(105deg, var(--raised), var(--panel));
   border: 1px solid var(--control);
-  border-radius: 16px;
+  border-radius: var(--panel-radius);
   color: var(--soft);
   gap: 6px 16px;
   font-size: 14px;
@@ -399,7 +399,7 @@
   }
   .tools {
     padding: 10px;
-    border-radius: 14px;
+    border-radius: var(--panel-radius);
   }
 }
 
@@ -408,7 +408,7 @@
 }
 .item:target,
 .item[data-target="true"] {
-  background: linear-gradient(90deg, #132330, transparent 78%);
+  background: linear-gradient(90deg, var(--raised), transparent 78%);
   box-shadow: inset 2px 0 var(--tint);
 }
 .item .timestamp {
@@ -447,8 +447,8 @@
 .watchbar button[aria-pressed="true"],
 .chips button {
   color: var(--accent);
-  border-color: #37716e;
-  background: #10282b;
+  border-color: var(--lattice);
+  background: var(--raised);
 }
 .watchbar b,
 .unread {

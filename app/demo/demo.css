@@ -160,7 +160,7 @@ h1 {
 .card {
   background: var(--surface);
   border: 1px solid var(--control);
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   padding: 20px;
   min-width: 0;
   overflow-wrap: anywhere;

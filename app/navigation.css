@@ -8,25 +8,28 @@ html {
   }
 }
 :root {
-  --ui-font: var(--inter), system-ui, sans-serif;
-  --mono-font: var(--jetbrains), ui-monospace, monospace;
-  --canvas: #090e17;
-  --panel: #101824;
-  --chart-panel: #0e1622;
+  --ui-font: var(--geist), system-ui, sans-serif;
+  --mono-font: var(--geist-mono), ui-monospace, monospace;
+  --canvas: #000;
+  --panel: #0b0b0b;
+  --chart-panel: #080808;
   --tile-mask: repeating-linear-gradient(
     90deg,
     black 0 9px,
     transparent 9px 11px
   );
-  --raised: #1a2636;
-  --line: #1a2636;
-  --control: #2d3b50;
-  --lattice: #52657d;
-  --ink: #f4f8ff;
-  --soft: #d1dce9;
-  --muted: #a0afc3;
+  --raised: #1c1c1c;
+  --line: #242424;
+  --control: #383838;
+  --lattice: #737373;
+  --ink: #f7f7f7;
+  --soft: #c7c7c7;
+  --muted: #a3a3a3;
   --link: var(--ink);
-  --accent: #61e6d2;
+  --accent: var(--ink);
+  --graph-source: #61e6d2;
+  --panel-radius: 8px;
+  --action-radius: 6px;
   --violet: #baabff;
   /* Status only. Never use these for decoration. */
   --mint: #34d399;
@@ -37,7 +40,7 @@ html {
   --blue: #6abafd;
   --indigo: #8e8afa;
   /* No data. */
-  --idle: #6b6b76;
+  --idle: #747474;
 }
 html:has(.long-report) {
   scroll-padding-top: calc(var(--header-height) + 70px);

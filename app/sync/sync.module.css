@@ -285,9 +285,9 @@
   height: auto;
 }
 .sync .spatial {
-  background: #152e33;
+  background: var(--raised);
   color: var(--accent);
-  border-color: #29565b;
+  border-color: var(--lattice);
   font-weight: 600;
   display: inline-flex;
 }
@@ -300,7 +300,7 @@
   box-shadow: 3px 3px #8f80e0;
 }
 .sync .spatial:hover {
-  background: #1b3f44;
+  background: var(--raised);
 }
 .sync section > p:first-of-type {
   line-height: 1.6;
@@ -322,8 +322,8 @@
   text-decoration: underline;
 }
 .sync .graph button[aria-pressed="true"] {
-  border-color: #397e79;
-  background: #152e33;
+  border-color: var(--lattice);
+  background: var(--raised);
   color: var(--accent);
 }
 .sync .graph button i {
@@ -340,7 +340,7 @@
   color: var(--mint);
 }
 .receipt:has([data-pass="true"]) {
-  border-color: #367768;
+  border-color: var(--lattice);
 }
 .target[data-selected="true"] {
   border-left: 3px solid var(--accent);

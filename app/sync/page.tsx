@@ -13,7 +13,6 @@ import styles from "./sync.module.css";
 const path = "/sync/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
-export const viewport = { themeColor: "#09090b" };
 export default function Page() {
   return (
     <ReportPage

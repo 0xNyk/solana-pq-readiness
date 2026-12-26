@@ -35,12 +35,17 @@ test("uses the site fonts on the second page", async ({ page }) => {
   await client.send("DOM.enable");
   await client.send("CSS.enable");
   const { root } = await client.send("DOM.getDocument");
-  const { nodeId } = await client.send("DOM.querySelector", {
-    nodeId: root.nodeId,
-    selector: "h1",
-  });
-  const { fonts } = await client.send("CSS.getPlatformFontsForNode", {
-    nodeId,
-  });
-  expect(fonts.map((font) => font.familyName).join()).toMatch(/Inter/);
+  for (const [selector, expected] of [
+    ["h1", /^Geist$/],
+    [".summary-row b", /^Geist Mono$/],
+  ] as const) {
+    const { nodeId } = await client.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector,
+    });
+    const { fonts } = await client.send("CSS.getPlatformFontsForNode", {
+      nodeId,
+    });
+    expect(fonts.map((font) => font.familyName).join()).toMatch(expected);
+  }
 });

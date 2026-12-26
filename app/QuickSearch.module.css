@@ -7,10 +7,10 @@
   height: 40px;
   padding: 0 10px;
   border: 1px solid var(--control);
-  border-radius: 8px;
-  background: var(--panel);
+  border-radius: 0;
+  background: var(--canvas);
   color: var(--soft);
-  font: 13px var(--ui-font);
+  font: 12px var(--mono-font);
   cursor: pointer;
 }
 .trigger:disabled {
@@ -37,8 +37,8 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--control);
-  border-radius: 14px;
-  background: #090e17;
+  border-radius: var(--panel-radius);
+  background: var(--canvas);
   color: var(--ink);
   box-shadow: 0 28px 90px #000c;
 }

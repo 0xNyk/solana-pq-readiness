@@ -115,7 +115,7 @@ export default function ReadinessMap({ rows: all }: { rows: Summary[] }) {
       <div className={styles.heading}>
         <div>
           <strong>Repository map</strong>
-          <span>One tile per repository</span>
+          <span>One dot per repository</span>
         </div>
         <label className={styles.mode}>
           <span>Color by</span>
