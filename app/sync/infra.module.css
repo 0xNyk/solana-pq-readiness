@@ -14,7 +14,7 @@
   scroll-padding: 5px;
 }
 .grid .list {
-  padding: 6px;
+  padding: var(--space-2);
   border-right: 1px solid var(--control);
   background: var(--canvas);
 }
@@ -31,55 +31,55 @@
   border-color: var(--lattice);
 }
 .panel {
-  padding: 22px;
+  padding: var(--space-6);
   min-width: 0;
 }
 .panel h3 {
-  margin: 4px 0 10px;
-  font-size: clamp(18px, 2.4vw, 25px);
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: clamp(1.125rem, 2.4vw, 1.5625rem);
   letter-spacing: -0.03em;
 }
 .panel h4 {
-  margin: 15px 0 6px;
+  margin: var(--space-4) 0 var(--space-2);
 }
 .actions,
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 14px;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-label);
   align-items: center;
-  margin: 10px 0;
+  margin: var(--space-2) 0;
 }
 .grid .tabs {
-  gap: 5px;
-  margin: 18px 0 8px;
+  gap: var(--space-1);
+  margin: var(--space-5) 0 var(--space-2);
 }
 .grid .links {
   max-height: 245px;
 }
 .row {
   border-top: 1px solid var(--control);
-  padding: 12px 0;
-  font-size: 14px;
+  padding: var(--space-3) 0;
+  font-size: var(--text-label);
 }
 .links .row button {
   background: none;
   border: 0;
   text-align: left;
-  padding: 0 6px;
+  padding: 0 var(--space-2);
   font-weight: 600;
-  min-height: 44px;
+  min-height: var(--target);
 }
 .row small {
-  margin: 4px 0;
+  margin: var(--space-1) 0;
 }
 .grid a,
 .grid button {
   overflow-wrap: anywhere;
 }
 .grid .panel p {
-  font-size: 14px;
+  font-size: var(--text-label);
   margin-bottom: 0;
 }
 @media (max-width: 720px) {
@@ -92,13 +92,13 @@
     border-bottom: 1px solid var(--control);
   }
   .panel {
-    padding: 14px;
+    padding: var(--space-4);
   }
   .grid .links {
     max-height: 232px;
   }
   .grid .tabs button {
-    padding: 6px 9px;
+    padding: var(--space-2) var(--space-2);
   }
 }
 .grid .list button[aria-pressed="true"],
@@ -120,7 +120,7 @@
 }
 .grid .panel .row > small:first-child {
   font-family: var(--mono-font);
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: var(--violet);
 }
 .grid .list button:focus-visible {
@@ -130,9 +130,9 @@
 .shortcuts {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 .shortcuts a:first-child {
   color: var(--accent);
@@ -144,6 +144,6 @@
   flex-wrap: wrap;
   min-height: 46px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
 }

@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: 1fr 24% 1fr;
   align-items: center;
-  padding: 42px 3% 30px;
-  margin: 15px 0 20px;
+  padding: var(--space-11) 3% var(--space-8);
+  margin: var(--space-4) 0 var(--space-5);
   border: 1px solid var(--control);
   border-radius: var(--panel-radius);
   isolation: isolate;
@@ -17,7 +17,7 @@
   top: 14px;
   left: clamp(14px, 3%, 32px);
   color: var(--muted);
-  font: 11px/1 var(--mono-font);
+  font: var(--text-caption)/1 var(--mono-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -50,37 +50,37 @@
   height: 52px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   grid-column: 1/-1;
   color: var(--muted);
-  font: 11px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .caption b {
-  font: 600 12px var(--mono-font);
+  font: 600 var(--text-caption) var(--mono-font);
   color: var(--tone);
 }
 .flow .caption button {
   background: transparent;
   border: 0;
-  margin-left: 4px;
+  margin-left: var(--space-1);
   padding: 0;
   color: var(--tone);
-  font: 600 12px var(--ui-font);
+  font: 600 var(--text-caption) var(--ui-font);
   letter-spacing: 0;
   text-transform: none;
 }
 .stations {
   display: grid;
   align-content: center;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 .flow .stations button {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   width: 100%;
   min-width: 0;
   height: 64px;
@@ -111,7 +111,7 @@
 .stations b {
   font-weight: 560;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 .wires {
   width: 100%;
@@ -126,12 +126,12 @@
   justify-content: flex-end;
 }
 .hub {
-  margin-top: 52px;
+  margin-top: var(--space-13);
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 9px;
-  padding: 22px 6px;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-2);
   border-radius: var(--panel-radius);
   background:
     linear-gradient(var(--raised), var(--panel)) padding-box,
@@ -148,16 +148,16 @@
   height: 34px;
 }
 .flow .hub small {
-  font: 12px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
   margin: 0;
 }
 .hub b {
-  font-size: clamp(18px, 2vw, 26px);
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
   letter-spacing: -0.03em;
 }
 .flow .hub a {
   color: var(--graph-source);
-  font-size: 13px;
+  font-size: var(--text-data);
   text-decoration: none;
 }
 .flow .hub a:hover {
@@ -180,8 +180,8 @@
 @media (max-width: 850px) {
   .flow {
     grid-template-columns: 1fr;
-    padding: 36px 14px 14px;
-    gap: 15px;
+    padding: var(--space-9) var(--space-4) var(--space-4);
+    gap: var(--space-4);
   }
   .flow .branch {
     display: block;
@@ -192,13 +192,13 @@
   }
   .stations {
     display: flex;
-    gap: 6px;
+    gap: var(--space-2);
   }
   .flow .stations button {
     display: grid;
     justify-items: center;
     gap: 3px;
-    padding: 8px 4px;
+    padding: var(--space-2) var(--space-1);
     flex: 1;
     height: auto;
     text-align: center;
@@ -212,18 +212,18 @@
     max-width: 100%;
   }
   .stations b {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .flow .stations small {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .hub {
-    margin: 12px 0 0;
+    margin: var(--space-3) 0 0;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     text-align: left;
-    padding: 12px;
-    gap: 10px;
+    padding: var(--space-3);
+    gap: var(--space-2);
   }
   .hub::before,
   .hub::after {

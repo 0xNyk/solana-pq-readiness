@@ -1,5 +1,5 @@
 .root {
-  margin-top: 40px;
+  margin-top: var(--space-10);
   padding: clamp(18px, 3vw, 32px);
   background: var(--chart-panel);
   border: 1px solid var(--control);
@@ -7,23 +7,23 @@
 }
 .heading {
   display: flex;
-  gap: 18px;
+  gap: var(--space-5);
   align-items: end;
   justify-content: space-between;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding-bottom: var(--space-5);
 }
 .heading p {
   color: var(--muted);
-  font: 11px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 .heading h2 {
   margin: 0;
-  font-size: clamp(28px, 4vw, 47px);
+  font-size: clamp(1.75rem, 4vw, 2.9375rem);
   letter-spacing: -0.055em;
   line-height: 1;
 }
@@ -45,18 +45,18 @@
 }
 .grid article {
   display: grid;
-  gap: 7px;
-  padding: 16px;
+  gap: var(--space-2);
+  padding: var(--space-4);
   background: var(--canvas);
 }
 .grid small,
 .builds small,
 .activations small {
   color: var(--muted);
-  font: 11px/1.5 var(--mono-font);
+  font: var(--text-caption)/1.5 var(--mono-font);
 }
 .grid strong {
-  font-size: 24px;
+  font-size: var(--text-heading);
   color: var(--ink);
   letter-spacing: -0.04em;
 }
@@ -66,20 +66,20 @@
 }
 .builds,
 .activations {
-  margin-top: 28px;
+  margin-top: var(--space-7);
 }
 .builds h3,
 .activations h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
   letter-spacing: -0.02em;
 }
 .builds article {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px 18px;
+  gap: var(--space-2) var(--space-5);
   align-items: baseline;
-  padding: 13px 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 .builds article div {
@@ -104,18 +104,18 @@
 .activations h3 {
   grid-column: 1/-1;
   background: var(--chart-panel);
-  padding: 14px;
+  padding: var(--space-4);
   margin: 0;
 }
 .activations article {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px 14px;
-  padding: 14px;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4);
   background: var(--canvas);
 }
 .activations article > a {
-  font: 12px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
   color: var(--ink);
 }
 .activations strong,
@@ -124,16 +124,16 @@
 }
 .activations span {
   color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
+  font-size: var(--text-data);
+  margin-top: var(--space-1);
 }
 .activations small {
   grid-column: 1/-1;
 }
 .note {
-  margin: 16px 0 0;
+  margin: var(--space-4) 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-data);
 }
 @media (max-width: 650px) {
   .grid,
@@ -147,9 +147,9 @@
     grid-column: 1/-1;
   }
   .root {
-    padding: 18px;
+    padding: var(--space-5);
   }
   .heading a {
-    font-size: 13px;
+    font-size: var(--text-data);
   }
 }

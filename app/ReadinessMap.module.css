@@ -3,42 +3,42 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   align-items: center;
   gap: clamp(32px, 5vw, 82px);
-  padding-block: 4px 14px;
+  padding-block: var(--space-1) var(--space-4);
 }
 .intro h1 {
-  font-size: clamp(42px, 5.2vw, 78px);
+  font-size: clamp(2.625rem, 5.2vw, 4.875rem);
   line-height: 0.99;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   text-wrap: balance;
 }
 .dek {
-  font-size: clamp(17px, 1.48vw, 22px);
+  font-size: clamp(1.0625rem, 1.48vw, 1.375rem);
   color: var(--soft);
   letter-spacing: -0.025em;
   font-weight: 500;
   line-height: 1.35;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
 }
 .intro p {
   max-width: 54ch;
   text-wrap: pretty;
 }
 .resources {
-  margin-top: 6px;
+  margin-top: var(--space-2);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 0 var(--space-5);
 }
 .resources a,
 .resources button[id] {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  gap: 6px;
+  min-height: var(--target);
+  gap: var(--space-2);
   text-decoration: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-data);
 }
 .resources a:hover,
 .resources button[id]:hover {
@@ -60,25 +60,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px var(--pad);
-  gap: 10px;
+  padding: var(--space-4) var(--pad);
+  gap: var(--space-2);
 }
 .heading {
   border-bottom: 1px solid var(--line);
 }
 .heading strong {
   display: block;
-  font: 500 12px/1.5 var(--mono-font);
+  font: 500 var(--text-caption)/1.5 var(--mono-font);
   letter-spacing: 0.075em;
   text-transform: uppercase;
 }
 .heading span,
 .readout > div > span {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .mode {
-  gap: 10px;
+  gap: var(--space-2);
   background: none;
   padding: 0;
   border: 0;
@@ -96,7 +96,7 @@
   align-items: center;
   gap: clamp(18px, 2vw, 34px);
   min-height: 252px;
-  padding: 14px var(--pad);
+  padding: var(--space-4) var(--pad);
 }
 .map [data-state="BROAD"],
 .map [data-state="SOURCE_PQ"],
@@ -140,7 +140,7 @@
 .mark {
   display: grid;
   grid-template-columns: repeat(25, minmax(0, 1fr));
-  padding: 8px 5%;
+  padding: var(--space-2) 5%;
   position: relative;
   row-gap: 0;
   outline-offset: 4px;
@@ -214,14 +214,14 @@
   align-items: center;
   justify-content: space-between;
   min-height: 32px;
-  gap: 4px;
+  gap: var(--space-1);
 }
 .key button {
-  font-size: 13px;
+  font-size: var(--text-data);
   background: none;
   border: 0;
   padding: 0;
-  gap: 8px;
+  gap: var(--space-2);
   height: 32px;
   color: var(--soft);
   white-space: nowrap;
@@ -249,7 +249,7 @@
 .key dd {
   pointer-events: none;
   margin: 0;
-  font: 500 13px var(--mono-font);
+  font: 500 var(--text-data) var(--mono-font);
 }
 .key [data-active] button,
 .key [data-active] dd {
@@ -259,7 +259,7 @@
   justify-content: flex-start;
   border-top: 1px solid var(--control);
   background: var(--panel);
-  gap: 6px;
+  gap: var(--space-2);
 }
 .readout > div {
   flex: 1;
@@ -271,11 +271,11 @@
 .readout a {
   display: flex;
   align-items: center;
-  gap: 5px 10px;
+  gap: var(--space-1) var(--space-2);
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   text-decoration: none;
-  font-size: 15px;
+  font-size: var(--text-body);
   color: inherit;
 }
 .readout a:hover b {
@@ -286,7 +286,7 @@
 }
 .readout a span {
   color: var(--tone);
-  font: 12px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
 }
 .readout button {
   width: 44px;
@@ -303,16 +303,16 @@
     display: none;
   }
   .intro {
-    gap: 24px;
+    gap: var(--space-6);
   }
   .resources {
-    column-gap: 13px;
+    column-gap: var(--space-3);
   }
 }
 @media (max-width: 970px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-4);
     padding: 0;
   }
   .map {
@@ -328,8 +328,8 @@
     display: inline;
   }
   .intro h1 {
-    font-size: clamp(36px, 7vw, 56px);
-    margin-bottom: 14px;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    margin-bottom: var(--space-4);
   }
 }
 @media (max-width: 560px) {
@@ -337,24 +337,24 @@
     --pad: 14px;
   }
   .heading {
-    padding-block: 12px;
+    padding-block: var(--space-3);
   }
   .heading strong {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .heading > div > span,
   .mode > span {
     display: none;
   }
   .mode select {
-    font-size: 16px;
+    font-size: var(--text-body);
     width: 154px;
-    padding-left: 9px;
+    padding-left: var(--space-2);
   }
   .plot {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 12px;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
     min-height: 0;
   }
   .mark {
@@ -363,51 +363,51 @@
   .key {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
+    column-gap: var(--space-5);
   }
   .key button,
   .key dd {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .key button {
-    gap: 5px;
+    gap: var(--space-1);
   }
   .readout {
-    padding-block: 11px;
+    padding-block: var(--space-3);
   }
   .readout a {
-    font-size: 14px;
+    font-size: var(--text-label);
   }
   .readout b {
     width: 100%;
   }
   .resources {
-    gap: 0 15px;
+    gap: 0 var(--space-4);
   }
   .resources a svg {
     display: none;
   }
   .resources a,
   .resources button[id] {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .intro h1 {
-    font-size: clamp(35px, 10.4vw, 48px);
+    font-size: clamp(2.1875rem, 10.4vw, 3.0rem);
   }
 }
 @media (max-width: 390px) {
   .resources {
-    column-gap: 10px;
+    column-gap: var(--space-2);
   }
   .resources button[id] svg {
     display: none;
   }
   .key {
-    column-gap: 10px;
+    column-gap: var(--space-2);
   }
   .key button,
   .key dd {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .key button::before {
     width: 6px;
@@ -418,7 +418,7 @@
   }
   .mode select {
     width: 140px;
-    padding-right: 25px;
+    padding-right: var(--space-6);
     background-position: right 5px center;
   }
 }
@@ -433,7 +433,7 @@
     display: inline;
   }
   .resources {
-    column-gap: 16px;
+    column-gap: var(--space-4);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -445,12 +445,12 @@
   .resources {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 6px;
+    gap: 0 var(--space-2);
   }
   .resources a,
   .resources button[id] {
     justify-content: flex-start;
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .resources button[id] {
     padding-inline: 0;

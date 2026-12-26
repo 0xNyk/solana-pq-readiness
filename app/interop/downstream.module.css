@@ -1,7 +1,7 @@
 .layer {
   border: 1px solid var(--control);
   border-radius: var(--panel-radius);
-  margin-top: 10px;
+  margin-top: var(--space-2);
   background: var(--chart-panel);
 }
 .layer summary,
@@ -10,10 +10,10 @@
 .results > div {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .layer > summary {
-  padding: 18px 22px;
+  padding: var(--space-5) var(--space-6);
   min-height: 60px;
 }
 .layer summary {
@@ -25,7 +25,7 @@
 }
 .layer summary::after {
   content: "+";
-  font: 20px var(--mono-font);
+  font: var(--text-title) var(--mono-font);
   color: var(--soft);
 }
 .layer[open] > summary:after,
@@ -35,7 +35,7 @@
 .layer > summary > span,
 .legend,
 .results time {
-  font: 12px var(--mono-font);
+  font: var(--text-caption) var(--mono-font);
   color: var(--muted);
 }
 .layer > summary > span,
@@ -44,7 +44,7 @@
 }
 .legend {
   flex-wrap: wrap;
-  gap: 9px 22px;
+  gap: var(--space-2) var(--space-6);
 }
 .legend span:first-child,
 .cells > [data-pass="true"] {
@@ -54,25 +54,25 @@
   color: var(--soft);
 }
 .body {
-  padding: 0 22px 10px;
+  padding: 0 var(--space-6) var(--space-2);
 }
 .body p {
   margin-top: 0;
 }
 .reader {
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 .reader summary {
-  padding: 12px 0;
+  padding: var(--space-3) 0;
 }
 .reader code {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-caption);
   margin: 0;
 }
 .cells {
-  gap: 4px;
+  gap: var(--space-1);
 }
 .cells > span {
   display: grid;
@@ -80,7 +80,7 @@
   background: var(--raised);
   width: 30px;
   height: 26px;
-  font: 16px var(--mono-font);
+  font: var(--text-body) var(--mono-font);
   color: var(--soft);
   border-radius: 4px;
 }
@@ -88,24 +88,24 @@
   background: color-mix(in srgb, var(--mint) 13%, transparent);
 }
 .cells > span:nth-child(4) {
-  margin-left: 10px;
+  margin-left: var(--space-2);
 }
 .results {
-  padding: 12px 16px;
-  margin-bottom: 12px;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
   background: var(--panel);
   border-radius: 6px;
 }
 .results > div {
   display: grid;
   grid-template-columns: 125px 1fr auto;
-  font: 12px/1.5 var(--mono-font);
-  margin: 7px 0;
+  font: var(--text-caption)/1.5 var(--mono-font);
+  margin: var(--space-2) 0;
   color: var(--soft);
 }
 .results a {
   display: inline-block;
-  padding: 10px 0;
+  padding: var(--space-2) 0;
 }
 .sr {
   position: absolute;
@@ -118,7 +118,7 @@
   .layer summary {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
+    gap: var(--space-2);
   }
   .layer summary:after {
     grid-column: 2;
@@ -129,10 +129,10 @@
     margin: 0;
   }
   .layer > summary {
-    padding: 14px;
+    padding: var(--space-4);
   }
   .body {
-    padding: 0 14px 6px;
+    padding: 0 var(--space-4) var(--space-2);
   }
   .cells > span {
     width: min(7vw, 28px);
@@ -140,7 +140,7 @@
   .results > div {
     grid-template-columns: 1fr auto;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
+    padding-bottom: var(--space-2);
     gap: 3px;
   }
   .results span {
@@ -156,12 +156,12 @@
 }
 .run {
   border-top: 1px solid var(--control);
-  padding-top: 16px;
-  margin-top: 16px;
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
 }
 .run p {
-  font-size: 14px;
-  margin: 6px 0 12px;
+  font-size: var(--text-label);
+  margin: var(--space-2) 0 var(--space-3);
 }
 .run code {
   overflow-wrap: anywhere;
@@ -169,9 +169,9 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
-  margin-top: 6px;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-2);
 }
 .links a {
-  min-height: 44px;
+  min-height: var(--target);
 }

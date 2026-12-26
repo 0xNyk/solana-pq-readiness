@@ -1,11 +1,11 @@
 .lead {
-  margin: 24px 0 4px;
-  font-size: 15px;
+  margin: var(--space-6) 0 var(--space-1);
+  font-size: var(--text-body);
   font-weight: 600;
 }
 .root h3 {
-  margin: 36px 0 4px;
-  font-size: 20px;
+  margin: var(--space-9) 0 var(--space-1);
+  font-size: var(--text-title);
 }
 .overfull {
   --scheme: #e76624;
@@ -16,13 +16,13 @@
 }
 .overfull .legend {
   flex-wrap: wrap;
-  gap: 6px 20px;
-  margin-bottom: 8px;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-2);
 }
 .overfull .legend span {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .overfull .legend s {
   margin-left: 0;
@@ -37,20 +37,20 @@
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  margin: 10px 0 14px;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-2) 0 var(--space-4);
 }
 .plot {
   max-width: 860px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 .row {
   display: grid;
   grid-template-columns: 160px 1fr;
-  gap: 16px;
+  gap: var(--space-4);
   align-items: center;
   min-height: 34px;
-  font-size: 13px;
+  font-size: var(--text-data);
   color: var(--soft);
 }
 .track,
@@ -97,7 +97,7 @@
   position: absolute;
   transform: translateX(-50%);
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .note {
   min-width: 340px;
@@ -105,19 +105,19 @@
 .legend {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-data);
   color: var(--soft);
 }
 .legend s {
-  margin-left: 12px;
+  margin-left: var(--space-3);
 }
 @media (max-width: 720px) {
   .row {
     grid-template-columns: 1fr;
     gap: 0;
-    margin-bottom: 6px;
+    margin-bottom: var(--space-2);
   }
   .axis span:first-child {
     transform: none;
