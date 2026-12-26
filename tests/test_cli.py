@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -235,6 +236,44 @@ class SolPQCliTests(unittest.TestCase):
             [{"file": "src/client.ts", "line": 1}],
         )
         self.assertEqual(self.git("status", "--porcelain").stdout, "")
+
+    def test_summary_is_opt_in_and_does_not_change_results_or_exit_codes(self):
+        self.write("src/private.ts", "getAssociatedTokenAddress(mint, owner);\n")
+        self.commit("baseline")
+        self.write("src/private.ts", "const packet = 1232;\n")
+        args = ["check", str(self.root), "--repo", "example/local", "--base", "HEAD",
+                "--fail-on-regression", "--json"]
+        with tempfile.TemporaryDirectory() as runner:
+            summary = Path(runner) / "summary.md"
+            with patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(summary)):
+                plain = self.run_cli(*args)
+                self.assertFalse(summary.exists())
+                gated = self.run_cli(*args, "--github-summary")
+                self.assertEqual(gated.returncode, 1, gated.stderr)
+                self.assertEqual(gated.stdout, plain.stdout)
+                text = summary.read_text()
+                self.assertIn("1 regression", text)
+                self.assertIn("(+0)", text)
+                self.assertLess(text.index("wire_limit"), text.index("off_curve"))
+                self.assertNotIn("private.ts", text)
+                con = self.run_cli(*args, "--index", "constellation", "--github-summary")
+                self.assertEqual(con.returncode, 0, con.stderr)
+                text = summary.read_text()
+                self.assertIn("Constellation", text)
+                self.assertIn("No regressions", text)
+                self.assertIn("dynamic_compute", text)
+                self.assertEqual(text.count("## SolPQ"), 2)
+            with patch.dict(os.environ):
+                os.environ.pop("GITHUB_STEP_SUMMARY", None)
+                outside_ci = self.run_cli(*args, "--github-summary")
+                self.assertEqual(outside_ci.returncode, 1)
+                self.assertEqual(outside_ci.stdout, plain.stdout)
+                self.assertIn("GITHUB_STEP_SUMMARY is unset", outside_ci.stderr)
+            with patch.dict(os.environ, GITHUB_STEP_SUMMARY=runner):
+                failed_write = self.run_cli(*args, "--github-summary")
+                self.assertEqual(failed_write.returncode, 1)
+                self.assertEqual(failed_write.stdout, plain.stdout)
+                self.assertIn("Could not write", failed_write.stderr)
 
     def test_invalid_base_is_a_cli_usage_error(self):
         self.write("src/client.ts", "export const client = true;\n")
@@ -616,10 +655,12 @@ class SolPQCliTests(unittest.TestCase):
         sgit("commit", "-q", "-m", "introduce wire limit")
 
         gh_out = self.root / ".github-output-sarif"
+        summary = self.root / ".github-step-summary"
         sarif_out = self.root / "my reports" / "solpq out.sarif"
         env = {
             **dict(os.environ),
             "GITHUB_OUTPUT": str(gh_out),
+            "GITHUB_STEP_SUMMARY": str(summary),
             "SOLPQ_ACTION_PATH": str(ROOT),
             "INPUT_PATH": str(spaced_root),
             "INPUT_REPO": "example/local",
@@ -648,6 +689,12 @@ class SolPQCliTests(unittest.TestCase):
         self.assertEqual(outputs["regressions"], "wire_limit")
         self.assertEqual(outputs["sarif-path"], str(sarif_out))
         self.assertTrue(outputs["source-score"].isdigit())
+        summary_text = summary.read_text(encoding="utf-8")
+        self.assertIn("Source score", summary_text)
+        self.assertIn("Transaction size limits", summary_text)
+        self.assertIn("wire_limit", summary_text)
+        self.assertIn("1 regression", summary_text)
+        self.assertNotIn("client.ts", summary_text)
 
         # fail-on-regression=false exits 0 on regression while still writing SARIF and outputs.
         gh_out_nofail = self.root / ".github-output-nofail"
@@ -737,6 +784,9 @@ class SolPQCliTests(unittest.TestCase):
         self.assertEqual(int(outputs2["source-score"]), parsed["source_score"])
         self.assertEqual(outputs2["regressions"], "")
         self.assertEqual(outputs2["sarif-path"], "")
+        summary_after_json = summary.read_text(encoding="utf-8")
+        self.assertIn("No base", summary_after_json)
+        self.assertGreater(len(summary_after_json), len(summary_text))
 
 
 if __name__ == "__main__":

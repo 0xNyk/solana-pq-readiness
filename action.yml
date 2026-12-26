@@ -106,6 +106,9 @@ runs:
           cmd+=(--json)
           mode="json"
         fi
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+          cmd+=(--github-summary)
+        fi
         cmd+=(-- "$INPUT_PATH")
 
         set +e

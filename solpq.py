@@ -502,6 +502,55 @@ def compatibility_link(evidence):
     return "https://solpq.xyz/transactions/#" + anchor
 
 
+def github_summary(result):
+    """Render only scanner-owned labels and metrics, never paths or source text."""
+    index = result["index"]
+    title = "Constellation" if index == "constellation" else "Post-quantum"
+    compared = "base_sha" in result
+    changes = result.get("point_changes", {})
+    losses = result.get("regressions", [])
+    score = result["source_score"]
+    lines = [f"## SolPQ · {title}", ""]
+    if compared:
+        count = len(losses)
+        verdict = f"{count} regression{'s' if count != 1 else ''}" if count else "No regressions"
+        before = result["base_source_score"]
+        lines.append(f"**{verdict}** · Source score {before} → {score}/100 ({score - before:+d})")
+        lines.append(f"\nBase `{result['base_sha'][:12]}` · Working tree at `{result['head_sha'][:12]}`")
+    else:
+        lines.append(f"**Source score {score}/100** · No base supplied. Regressions were not evaluated.")
+        lines.append(f"\nWorking tree at `{result['head_sha'][:12]}`")
+    if result.get("no_client"):
+        lines.append("\nNo transaction client was identified in the scanned source.")
+    lines.extend(["", "| Check | Status | Points | Change |", "| --- | --- | ---: | ---: |"])
+    for key, name, _ in sorted(SARIF_RULES[index], key=lambda rule: rule[0] not in losses):
+        check = result["checks"][key]
+        delta = f"{changes[key]:+d}" if compared else "—"
+        label = f"{name} (`{key}`)"
+        if key in losses:
+            label = f"**{label}**"
+            delta = f"**{delta}**"
+        lines.append(f"| {label} | {check['status']} | {check['points']}/20 | {delta} |")
+    if losses:
+        lines.append("\nReview the checks that lost points. Gains in other checks do not offset a regression.")
+    path = "constellation/" if index == "constellation" else ""
+    lines.append(f"\n[Scoring rules](https://solpq.xyz/{path}#scoring) · Source checks do not establish runtime compatibility.")
+    return "\n".join(lines) + "\n\n"
+
+
+def append_github_summary(result):
+    destination = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not destination:
+        print("Skipping job summary: GITHUB_STEP_SUMMARY is unset.", file=sys.stderr)
+        return
+    try:
+        with open(destination, "a", encoding="utf-8") as output:
+            output.write(github_summary(result))
+    except OSError:
+        # A runner reporting failure must not change the scanner's exit code.
+        print("Could not write the GitHub job summary.", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -535,6 +584,11 @@ def main():
         help="Cross-check extraction and verdicts with pinned Lean",
     )
     local.add_argument(
+        "--github-summary",
+        action="store_true",
+        help="Append a source score table to GITHUB_STEP_SUMMARY when available",
+    )
+    local.add_argument(
         "--sarif",
         action="store_true",
         help="Write one SARIF 2.1.0 document to stdout",
@@ -553,6 +607,8 @@ def main():
         result = report(args) if args.command == "report" else compare(args)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         parser.error(str(error))
+    if getattr(args, "github_summary", False):
+        append_github_summary(result)
     if args.json:
         print(json.dumps(result, indent=2))
     elif getattr(args, "sarif", False):
