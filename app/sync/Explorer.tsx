@@ -1,4 +1,5 @@
 "use client";
+import { resolutionHref } from "../../lib/retest";
 import { useSyncLocation } from "./useSyncLocation";
 import { blockerHref, releaseOf } from "../../lib/blockerLinks";
 import BlockerMap from "./BlockerMap";
@@ -356,7 +357,8 @@ export default function Explorer({
                     >
                       Show in graph
                     </a>{" "}
-                    · <a href={guideLink(e.repo, "ci-check")}>Generate CI</a> ·{" "}
+                    · <a href={resolutionHref(e.repo)}>Retest plan</a> ·{" "}
+                    <a href={guideLink(e.repo, "ci-check")}>Generate CI</a> ·{" "}
                     <a
                       href={
                         "https://github.com/" + e.repo + "/tree/" + e.commit

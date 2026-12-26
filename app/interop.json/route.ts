@@ -1,3 +1,4 @@
+import { retestPlan } from "../../lib/retest";
 import { downstream } from "../../lib/downstream";
 import { matrix, replay } from "../../lib/interop-report";
 import { resolved } from "../../lib/resolved";
@@ -11,7 +12,7 @@ export function GET() {
     receipt: "/payment.json",
     matrix,
     downstream,
-    dependencies: resolved,
+    dependencies: resolved.map((row) => ({ ...row, retest: retestPlan(row) })),
     deployment,
     retests: source + "/actions/workflows/interop-retest.yml",
   });

@@ -1,4 +1,5 @@
 "use client";
+import { resolutionHref } from "../../lib/retest";
 import { useSyncLocation } from "./useSyncLocation";
 import { useCallback, useState } from "react";
 import Flow from "./Flow";
@@ -67,10 +68,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
           "/" +
           t.fixtures +
           " V2 fixtures",
-        url:
-          "/interop/?repo=" +
-          encodeURIComponent(t.repo) +
-          "#resolved-dependencies",
+        url: resolutionHref(t.repo),
         source: "Inspect evidence",
       })),
     ...declarations.map((d) => ({

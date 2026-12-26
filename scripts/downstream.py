@@ -97,7 +97,17 @@ def compare(folder, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", choices=GROUPS)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--group",
+        choices=GROUPS,
+        help="replay every probe in one runner group",
+    )
+    selection.add_argument(
+        "--probe",
+        choices=PROBES,
+        help="replay one named probe",
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--summary", type=Path)
     parser.add_argument(
@@ -106,7 +116,9 @@ def main():
         help="Validate baseline case identities without executing third-party readers",
     )
     args = parser.parse_args()
-    probes = GROUPS[args.group] if args.group else PROBES
+    probes = (
+        GROUPS[args.group] if args.group else (args.probe,) if args.probe else PROBES
+    )
     runs = []
     digest = (
         hashlib.sha256(RESULTS.read_bytes()).hexdigest() if RESULTS.is_file() else None

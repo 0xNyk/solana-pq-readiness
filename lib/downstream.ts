@@ -1,6 +1,21 @@
 import results from "../compat/results.json";
 import wires from "../compat/wires.json";
 
+// Project links identify related source, never a deployment or application verdict.
+const projects: Record<string, string> = {
+  "Wallet Standard adapter": "anza-xyz/wallet-standard",
+  "Ledger Solana app": "LedgerHQ/app-solana",
+  "@solflare-wallet/sdk · read": "solflare-wallet/solflare-sdk",
+  "@solana/pay": "solana-foundation/pay",
+  "Helius SDK": "helius-labs/helius-sdk",
+  "yellowstone-grpc": "rpcpool/yellowstone-grpc",
+  "ShredStream · solana-entry": "jito-labs/shredstream-proxy",
+  "Firehose · solana-go": "streamingfast/firehose-solana",
+  Firedancer: "firedancer-io/firedancer",
+  "Harmonic Firedancer": "harmonic/samba",
+  FireBAM: "jito-foundation/firebam",
+  "agave-transaction-view": "anza-xyz/agave-sdk",
+};
 type Observation = {
   version: string;
   result: string;
@@ -43,7 +58,22 @@ function builds<T extends Observation>(
         testedAt: row.tested_at ?? results.tested_at,
       };
     });
-    return { name: label(first), version: first.version, probe, fixtures };
+    const name = label(first);
+    const repo = probe === "views" ? name : (projects[name] ?? null);
+    const id = ["reader", probe, name, first.version]
+      .join("-")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-");
+    return {
+      name,
+      version: first.version,
+      probe,
+      fixtures,
+      repo,
+      id,
+      href: "/interop/#" + id,
+      command: "python3 scripts/downstream.py --probe " + probe,
+    };
   });
 }
 const tests = (sdk: string, probe: string, label = sdk) =>
