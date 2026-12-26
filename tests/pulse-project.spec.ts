@@ -26,6 +26,33 @@ test.describe("SolPQ project updates", () => {
       );
     }
   });
+  test("links a collected merge to the same commit in Pulse, JSON and Atom", async ({
+    page,
+    request,
+  }) => {
+    const sha = "bf559b8247791b8cf18eba03fac2ba25d66fba24";
+    const mergeUrl = "https://github.com/" + project + "/commit/" + sha;
+    const feed = await (await request.get("/pulse.json")).json();
+    expect(feed.events).toContainEqual(
+      expect.objectContaining({
+        mergeUrl,
+        related: expect.objectContaining({
+          href: "https://github.com/" + project + "/pull/190",
+        }),
+      }),
+    );
+    expect(await (await request.get("/pulse.xml")).text()).toContain(
+      `<link rel="related" href="${mergeUrl}"/>`,
+    );
+    await page.goto("/pulse/?category=project&q=" + sha);
+    await expect(
+      page.getByRole("searchbox", { name: "Search updates" }),
+    ).toHaveValue(sha);
+    await expect(
+      page.getByRole("link", { name: "View commit ↗" }),
+    ).toHaveAttribute("href", mergeUrl);
+    await expect(page.getByRole("link", { name: "PR #190 ↗" })).toBeVisible();
+  });
   test("surfaces the Vardek report and LaserStream harness with provenance", async ({
     page,
   }) => {
