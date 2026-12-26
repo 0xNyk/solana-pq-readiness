@@ -1,0 +1,262 @@
+import {
+  measureTx,
+  SCENARIOS,
+  SCENARIO_TEXT,
+  ML_DSA_44_SLOT,
+  ED25519_SLOT,
+  type Scenario,
+  type TxRow,
+} from "./model.ts";
+import {
+  programStats,
+  summarizeRows,
+  type BlockReport,
+  type ProgramStats,
+  type ScenarioStats,
+} from "./aggregate.ts";
+import type { SampledBlock } from "./rpc.ts";
+
+export interface OverflowExample {
+  slot: number;
+  signature: string;
+  version: string;
+  signers: number;
+  messageBytes: number | null;
+  sizes: Record<Scenario, number | null>;
+  programs: string[];
+}
+
+export interface Benchmark {
+  schema: "helius-laserstream-pq/benchmark@1";
+  generatedAt: string;
+  mode: "rpc-sample" | "laserstream";
+  dataSource: string;
+  attribution: string;
+  model: Record<string, unknown>;
+  caveats: string[];
+  totals: {
+    blocks: number;
+    slots: number[];
+    transactionsTotal: number;
+    voteTransactions: number;
+    nonVoteTransactions: number;
+    decodeErrors: number;
+    unencodableAsV2: number;
+    originalWireBytes: number;
+    scenarios: Record<Scenario, ScenarioStats>;
+    expansionRatio: Record<Scenario, number>;
+  };
+  blocks: BlockReport[];
+  programs: Record<string, ProgramStats>;
+  largestOverflows: OverflowExample[];
+  skippedSlots?: number[];
+}
+
+function ratio(a: number, b: number): number {
+  return b === 0 ? 0 : Math.round((1000 * a) / b) / 1000;
+}
+
+export function createBenchmark(mode: "rpc-sample" | "laserstream") {
+  const blockReports: BlockReport[] = [];
+  const allRows: TxRow[] = [];
+  const examples: OverflowExample[] = [];
+  let txTotal = 0,
+    votes = 0,
+    decodeErrors = 0;
+
+  function addBlock(b: SampledBlock) {
+    const rows: TxRow[] = [];
+    let errs = 0;
+    b.txs.forEach((input, i) => {
+      try {
+        const row = measureTx(i, input);
+        if (row) rows.push(row);
+      } catch {
+        errs++;
+      }
+    });
+    const v = b.txs.length - rows.length - errs;
+    txTotal += b.txs.length;
+    votes += v;
+    decodeErrors += errs;
+    const scen = summarizeRows(rows);
+    const original = rows.reduce((a, r) => a + r.originalBytes, 0);
+    const versions: Record<string, number> = {};
+    for (const r of rows)
+      versions[String(r.version)] = (versions[String(r.version)] ?? 0) + 1;
+    blockReports.push({
+      slot: b.slot,
+      blockTime: b.blockTime,
+      blockTimeIso: b.blockTime
+        ? new Date(b.blockTime * 1000).toISOString()
+        : null,
+      source: b.source,
+      transactionsTotal: b.txs.length,
+      voteTransactions: v,
+      nonVoteTransactions: rows.length,
+      decodeErrors: errs,
+      unencodableAsV2: rows.filter((r) => r.messageBytes === null).length,
+      failedTransactions: rows.filter((r) => !r.succeeded).length,
+      versions,
+      transactionsUsingAlts: rows.filter((r) => r.altAddressesInlined > 0)
+        .length,
+      altAddressesInlined: rows.reduce((a, r) => a + r.altAddressesInlined, 0),
+      multiSigner: rows.filter((r) => r.signers > 1).length,
+      originalWireBytes: original,
+      scenarios: scen,
+      expansionRatio: Object.fromEntries(
+        SCENARIOS.map((s) => [s, ratio(scen[s].modeledBytes, original)]),
+      ) as Record<Scenario, number>,
+    });
+    for (const r of rows) {
+      allRows.push(r);
+      if ((r.sizes.all ?? 0) > 8192 || (r.sizes.wallets ?? 0) > 8192) {
+        examples.push({
+          slot: b.slot,
+          signature: r.signature,
+          version: String(r.version),
+          signers: r.signers,
+          messageBytes: r.messageBytes,
+          sizes: r.sizes,
+          programs: r.programs,
+        });
+      }
+    }
+  }
+  function finish(endpointLabel: string, skipped?: number[]) {
+    const scen = summarizeRows(allRows);
+    const original = allRows.reduce((a, r) => a + r.originalBytes, 0);
+    examples.sort((a, b) => (b.sizes.all ?? 0) - (a.sizes.all ?? 0));
+    const bench: Benchmark = {
+      schema: "helius-laserstream-pq/benchmark@1",
+      generatedAt: new Date().toISOString(),
+      mode,
+      dataSource: endpointLabel,
+      attribution:
+        "Mainnet block data streamed via Helius (LaserStream gRPC / Helius RPC). Benchmark by solpq.xyz.",
+      model: {
+        basis:
+          "0xNyk/solana-pq-readiness replay/blocks.py rebuild_message (same math as the Dec 25, 2026 8 KiB vs 12 KiB check)",
+        txV2Message:
+          "legacy/v0/v1 rebuilt as a TxV2 message; lookup-table addresses inlined (TxV2 has no ALTs); ComputeBudget instructions 1-4 moved into the config header",
+        mlDsa44SignerSlotBytes: ML_DSA_44_SLOT,
+        mlDsa44Breakdown:
+          "1 B scheme tag + 1 B bump + 1,312 B pubkey + 2,420 B signature",
+        ed25519SignerSlotBytes: ED25519_SLOT,
+        caps: { cap8192: 8192, cap12288: 12288 },
+        scenarios: SCENARIO_TEXT,
+        voteTransactions: "excluded, as in the study",
+      },
+      caveats: [
+        "Modeled wire sizes, not live PQ execution. No ML-DSA-44 transaction ran on mainnet for this sample; each mainnet transaction is rebuilt as it would be encoded under TxV2 with ML-DSA-44 signers.",
+        "Live part: the sampled blocks, their transactions, signatures, ALT resolutions and balances are real mainnet data from Helius.",
+        "Small samples (a few blocks) are a pipeline check, not a statistically representative mainnet rate. Compare against the 240-block study before quoting percentages.",
+      ],
+      totals: {
+        blocks: blockReports.length,
+        slots: blockReports.map((b) => b.slot),
+        transactionsTotal: txTotal,
+        voteTransactions: votes,
+        nonVoteTransactions: allRows.length,
+        decodeErrors,
+        unencodableAsV2: allRows.filter((r) => r.messageBytes === null).length,
+        originalWireBytes: original,
+        scenarios: scen,
+        expansionRatio: Object.fromEntries(
+          SCENARIOS.map((s) => [s, ratio(scen[s].modeledBytes, original)]),
+        ) as Record<Scenario, number>,
+      },
+      blocks: blockReports,
+      programs: programStats(allRows),
+      largestOverflows: examples.slice(0, 10),
+      ...(skipped && skipped.length ? { skippedSlots: skipped } : {}),
+    };
+    return { bench, rows: allRows };
+  }
+  return { addBlock, finish };
+}
+
+const f = (n: number) => n.toLocaleString("en-US");
+
+export function toMarkdown(b: Benchmark): string {
+  const L: string[] = [];
+  L.push("# Solana mainnet PQ congestion benchmark (TxV2 + ML-DSA-44)", "");
+  L.push(
+    `Generated ${b.generatedAt} · mode \`${b.mode}\` · source: ${b.dataSource}`,
+    "",
+  );
+  L.push(`> ${b.attribution}`, "");
+  L.push("## What is live and what is modeled", "");
+  for (const c of b.caveats) L.push(`- ${c}`);
+  L.push("");
+  L.push("## Sample", "");
+  L.push(
+    "| blocks | slots | txs total | vote (excluded) | non-vote measured | decode errors |",
+    "|---|---|---|---|---|---|",
+  );
+  const t = b.totals;
+  L.push(
+    `| ${t.blocks} | ${t.slots.join(", ")} | ${f(t.transactionsTotal)} | ${f(t.voteTransactions)} | ${f(t.nonVoteTransactions)} | ${t.decodeErrors} |`,
+    "",
+  );
+  L.push("## Modeled overflow by signer scenario", "");
+  L.push(
+    "| scenario | meaning | > 8,192 B | > 12,288 B | rescued by 12 KiB | median B | max B | byte expansion vs today |",
+  );
+  L.push("|---|---|---|---|---|---|---|---|");
+  for (const s of SCENARIOS) {
+    const x = t.scenarios[s];
+    L.push(
+      `| ${s} | ${SCENARIO_TEXT[s]} | ${f(x.over8192)} (${x.pctOver8192}%) | ${f(x.over12288)} (${x.pctOver12288}%) | ${f(x.rescuedBy12k)} (${x.pctRescuedBy12k}%) | ${f(x.medianBytes)} | ${f(x.maxBytes)} | ${t.expansionRatio[s]}x |`,
+    );
+  }
+  L.push("");
+  L.push("## Per block", "");
+  L.push(
+    "| slot | non-vote txs | ALT txs | original bytes | payer >8K / >12K | wallets >8K / >12K | all >8K / >12K | expansion (wallets) | expansion (all) |",
+  );
+  L.push("|---|---|---|---|---|---|---|---|---|");
+  for (const r of b.blocks) {
+    const s = r.scenarios;
+    L.push(
+      `| ${r.slot} | ${f(r.nonVoteTransactions)} | ${f(r.transactionsUsingAlts)} | ${f(r.originalWireBytes)} | ${s.payer.over8192} / ${s.payer.over12288} | ${s.wallets.over8192} / ${s.wallets.over12288} | ${s.all.over8192} / ${s.all.over12288} | ${r.expansionRatio.wallets}x | ${r.expansionRatio.all}x |`,
+    );
+  }
+  L.push("");
+  L.push("## Per program (account-key match, same groups as the study)", "");
+  L.push(
+    "| program | txs | payer >8K / >12K | wallets >8K / >12K | all >8K / >12K |",
+    "|---|---|---|---|---|",
+  );
+  for (const [p, x] of Object.entries(b.programs)) {
+    const s = x.scenarios;
+    L.push(
+      `| ${p} | ${f(x.transactions)} | ${s.payer.over8192} / ${s.payer.over12288} | ${s.wallets.over8192} / ${s.wallets.over12288} | ${s.all.over8192} / ${s.all.over12288} |`,
+    );
+  }
+  L.push("");
+  if (b.largestOverflows.length) {
+    L.push("## Largest modeled overflows (> 8,192 B in wallets or all)", "");
+    L.push(
+      "| slot | signature | version | signers | msg B | payer B | wallets B | all B | programs |",
+      "|---|---|---|---|---|---|---|---|---|",
+    );
+    for (const e of b.largestOverflows) {
+      L.push(
+        `| ${e.slot} | [${e.signature.slice(0, 12)}…](https://solscan.io/tx/${e.signature}) | ${e.version} | ${e.signers} | ${e.messageBytes} | ${e.sizes.payer} | ${e.sizes.wallets} | ${e.sizes.all} | ${e.programs.join(", ")} |`,
+      );
+    }
+    L.push("");
+  }
+  L.push("## Byte model", "");
+  L.push(
+    `- ML-DSA-44 signer slot: ${ML_DSA_44_SLOT.toLocaleString("en-US")} B (1 B tag + 1 B bump + 1,312 B pubkey + 2,420 B signature)`,
+  );
+  L.push(`- Ed25519 signer slot: ${ED25519_SLOT} B`);
+  L.push(
+    "- modeled size = TxV2 message bytes (ALT addresses inlined) + pq × 3,734 + (signers − pq) × 65",
+  );
+  L.push("- caps: 8,192 B and 12,288 B", "");
+  L.push("---", "", "Data: Helius. Analysis: solpq.xyz.");
+  return L.join("\n") + "\n";
+}
