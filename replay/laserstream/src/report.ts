@@ -29,7 +29,7 @@ export interface OverflowExample {
 export interface Benchmark {
   schema: "helius-laserstream-pq/benchmark@1";
   generatedAt: string;
-  mode: "rpc-sample" | "laserstream";
+  mode: "rpc-sample" | "laserstream" | "offline";
   dataSource: string;
   attribution: string;
   model: Record<string, unknown>;
@@ -56,7 +56,7 @@ function ratio(a: number, b: number): number {
   return b === 0 ? 0 : Math.round((1000 * a) / b) / 1000;
 }
 
-export function createBenchmark(mode: "rpc-sample" | "laserstream") {
+export function createBenchmark(mode: Benchmark["mode"]) {
   const blockReports: BlockReport[] = [];
   const allRows: TxRow[] = [];
   const examples: OverflowExample[] = [];
@@ -133,7 +133,9 @@ export function createBenchmark(mode: "rpc-sample" | "laserstream") {
       mode,
       dataSource: endpointLabel,
       attribution:
-        "Mainnet block data streamed via Helius (LaserStream gRPC / Helius RPC). Benchmark by solpq.xyz.",
+        mode === "offline"
+          ? "SolPQ saved replay examples. Grouped by source slot."
+          : "Mainnet block data streamed via Helius (LaserStream gRPC / Helius RPC). Benchmark by solpq.xyz.",
       model: {
         basis:
           "0xNyk/solana-pq-readiness replay/blocks.py rebuild_message (same math as the Dec 25, 2026 8 KiB vs 12 KiB check)",
@@ -147,11 +149,17 @@ export function createBenchmark(mode: "rpc-sample" | "laserstream") {
         scenarios: SCENARIO_TEXT,
         voteTransactions: "excluded, as in the study",
       },
-      caveats: [
-        "Modeled wire sizes, not live PQ execution. No ML-DSA-44 transaction ran on mainnet for this sample; each mainnet transaction is rebuilt as it would be encoded under TxV2 with ML-DSA-44 signers.",
-        "Live part: the sampled blocks, their transactions, signatures, ALT resolutions and balances are real mainnet data from Helius.",
-        "Small samples (a few blocks) are a pipeline check, not a statistically representative mainnet rate. Compare against the 240-block study before quoting percentages.",
-      ],
+      caveats:
+        mode === "offline"
+          ? [
+              "These selected examples cover part of each slot. Their overflow rates cannot estimate mainnet traffic.",
+              "Modeled wire sizes use the TxV2 format. No ML-DSA-44 transaction was submitted or simulated.",
+            ]
+          : [
+              "Modeled wire sizes, not live PQ execution. No ML-DSA-44 transaction ran on mainnet for this sample; each mainnet transaction is rebuilt as it would be encoded under TxV2 with ML-DSA-44 signers.",
+              "Live part: the sampled blocks, their transactions, signatures, ALT resolutions and balances are real mainnet data from Helius.",
+              "Small samples (a few blocks) are a pipeline check, not a statistically representative mainnet rate. Compare against the 240-block study before quoting percentages.",
+            ],
       totals: {
         blocks: blockReports.length,
         slots: blockReports.map((b) => b.slot),
@@ -180,18 +188,24 @@ const f = (n: number) => n.toLocaleString("en-US");
 
 export function toMarkdown(b: Benchmark): string {
   const L: string[] = [];
-  L.push("# Solana mainnet PQ congestion benchmark (TxV2 + ML-DSA-44)", "");
+  const offline = b.mode === "offline";
+  L.push(
+    offline
+      ? "# Offline TxV2 replay with ML-DSA-44"
+      : "# Solana mainnet PQ congestion benchmark (TxV2 + ML-DSA-44)",
+    "",
+  );
   L.push(
     `Generated ${b.generatedAt} · mode \`${b.mode}\` · source: ${b.dataSource}`,
     "",
   );
   L.push(`> ${b.attribution}`, "");
-  L.push("## What is live and what is modeled", "");
+  L.push(offline ? "## Scope" : "## What is live and what is modeled", "");
   for (const c of b.caveats) L.push(`- ${c}`);
   L.push("");
   L.push("## Sample", "");
   L.push(
-    "| blocks | slots | txs total | vote (excluded) | non-vote measured | decode errors |",
+    `| ${offline ? "slot groups" : "blocks"} | slots | txs total | vote (excluded) | non-vote measured | decode errors |`,
     "|---|---|---|---|---|---|",
   );
   const t = b.totals;
@@ -211,7 +225,7 @@ export function toMarkdown(b: Benchmark): string {
     );
   }
   L.push("");
-  L.push("## Per block", "");
+  L.push(offline ? "## Saved examples by slot" : "## Per block", "");
   L.push(
     "| slot | non-vote txs | ALT txs | original bytes | payer >8K / >12K | wallets >8K / >12K | all >8K / >12K | expansion (wallets) | expansion (all) |",
   );
@@ -257,6 +271,12 @@ export function toMarkdown(b: Benchmark): string {
     "- modeled size = TxV2 message bytes (ALT addresses inlined) + pq × 3,734 + (signers − pq) × 65",
   );
   L.push("- caps: 8,192 B and 12,288 B", "");
-  L.push("---", "", "Data: Helius. Analysis: solpq.xyz.");
+  L.push(
+    "---",
+    "",
+    offline
+      ? "Source: SolPQ replay fixtures."
+      : "Data: Helius. Analysis: solpq.xyz.",
+  );
   return L.join("\n") + "\n";
 }

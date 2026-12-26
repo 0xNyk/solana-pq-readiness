@@ -103,3 +103,30 @@ test("archived project updates open the retained source revision", async ({
     `https://github.com/${project}/blob/${commit}/data/project-updates.json`,
   );
 });
+
+test("copies the offline replay command on mobile", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/transactions/#laserstream");
+  const button = page.getByRole("button", {
+    name: "Copy: offline TxV2 replay",
+    exact: true,
+  });
+  await expect(button).toBeInViewport();
+  await button.click();
+  await expect(
+    page.getByRole("button", {
+      name: "Copied: offline TxV2 replay",
+      exact: true,
+    }),
+  ).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "cd replay/laserstream &&\nnpm ci --ignore-scripts &&\nnpm run bench:offline -- --rows",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+});

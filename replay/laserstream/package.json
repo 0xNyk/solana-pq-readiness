@@ -13,6 +13,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.json --noEmit",
     "bench": "tsx src/cli.ts",
+    "bench:offline": "tsx src/cli.ts --mode offline",
     "bench:rpc": "tsx src/cli.ts --mode rpc-sample",
     "bench:laserstream": "tsx src/cli.ts --mode laserstream",
     "crosscheck": "python3 fixtures/crosscheck.py"

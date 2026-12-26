@@ -7,11 +7,12 @@ import { redact, sampleLatestBlocks } from "./rpc.ts";
 const USAGE = `helius-laserstream-pq: mainnet TxV2 + ML-DSA-44 congestion benchmark
 
 Usage:
+  npm run bench:offline [-- --rows]
   npm run bench -- --mode rpc-sample --blocks 3 [--start-slot N]
   npm run bench -- --mode laserstream --blocks 100 [--region fra] [--commitment confirmed|finalized] [--timeout-s 600]
 
 Options:
-  --mode rpc-sample|laserstream   rpc-sample works today with a standard Helius key; laserstream needs Business/Professional mainnet LaserStream
+  --mode offline|rpc-sample|laserstream   offline uses saved examples. Live modes require Helius access.
   --blocks N                      number of blocks to measure (default 3 for rpc-sample, 100 for laserstream)
   --start-slot N                  rpc-sample: start walking back from this slot instead of the finalized tip
   --region R|URL                  laserstream region: ewr pitt slc lax lon ams fra tyo sgp (default fra) or its HTTPS endpoint
@@ -60,18 +61,36 @@ async function main() {
     return;
   }
   const mode = (a.mode as string) ?? "rpc-sample";
-  if (mode !== "rpc-sample" && mode !== "laserstream")
-    throw new Error(`--mode must be rpc-sample or laserstream`);
+  if (mode !== "offline" && mode !== "rpc-sample" && mode !== "laserstream")
+    throw new Error(`--mode must be offline, rpc-sample or laserstream`);
+  const allowed = [
+    "mode",
+    "out",
+    "rows",
+    ...(mode === "offline"
+      ? []
+      : mode === "rpc-sample"
+        ? ["blocks", "start-slot"]
+        : ["blocks", "region", "endpoint", "timeout-s", "commitment"]),
+  ];
+  for (const name of Object.keys(a))
+    if (!allowed.includes(name))
+      throw new Error(`--${name} is unavailable in ${mode} mode`);
   const blocks = Number(a.blocks ?? (mode === "rpc-sample" ? 3 : 100));
   if (!Number.isSafeInteger(blocks) || blocks <= 0)
     throw new Error("--blocks must be a positive integer");
-  if (!process.env.HELIUS_API_KEY) throw new Error("HELIUS_API_KEY is not set");
+  if (mode !== "offline" && !process.env.HELIUS_API_KEY)
+    throw new Error("HELIUS_API_KEY is not set");
   const outDir = path.resolve((a.out as string) ?? "out");
 
   const sample = createBenchmark(mode);
   let skipped: number[] | undefined;
   let label: string;
-  if (mode === "rpc-sample") {
+  if (mode === "offline") {
+    const { offlineSamples } = await import("./offline.ts");
+    offlineSamples().forEach(sample.addBlock);
+    label = "SolPQ saved replay examples";
+  } else if (mode === "rpc-sample") {
     const start = a["start-slot"] ? Number(a["start-slot"]) : undefined;
     if (start !== undefined && (!Number.isSafeInteger(start) || start < 0))
       throw new Error("Invalid start slot");
@@ -117,14 +136,21 @@ async function main() {
   }
 
   const { bench, rows } = sample.finish(label, skipped);
+  if (
+    mode === "offline" &&
+    (bench.totals.decodeErrors ||
+      bench.totals.voteTransactions ||
+      bench.totals.unencodableAsV2)
+  )
+    throw new Error("Could not model every saved transaction");
   fs.mkdirSync(outDir, { recursive: true });
   const stamp = bench.generatedAt.replace(/[:.]/g, "-");
   const jsonPath = path.join(outDir, `benchmark-${stamp}.json`);
   const mdPath = path.join(outDir, `benchmark-${stamp}.md`);
   const json = JSON.stringify(bench, null, 2) + "\n";
   const md = toMarkdown(bench);
-  const key = process.env.HELIUS_API_KEY!;
-  if (json.includes(key) || md.includes(key))
+  const key = mode === "offline" ? undefined : process.env.HELIUS_API_KEY;
+  if (key && (json.includes(key) || md.includes(key)))
     throw new Error("refusing to write output containing the API key");
   fs.writeFileSync(jsonPath, json);
   fs.writeFileSync(mdPath, md);
@@ -140,7 +166,7 @@ async function main() {
 
   const t = bench.totals;
   console.log(
-    `mode=${mode} blocks=${t.blocks} slots=${t.slots.join(",")} non-vote=${t.nonVoteTransactions} vote=${t.voteTransactions} decodeErrors=${t.decodeErrors}`,
+    `mode=${mode} ${mode === "offline" ? "slotGroups" : "blocks"}=${t.blocks} slots=${t.slots.join(",")} non-vote=${t.nonVoteTransactions} vote=${t.voteTransactions} decodeErrors=${t.decodeErrors}`,
   );
   for (const s of ["payer", "wallets", "all"] as const) {
     const x = t.scenarios[s];
