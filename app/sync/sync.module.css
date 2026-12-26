@@ -1,21 +1,21 @@
 .sync {
   line-height: 1.55;
   overflow-wrap: anywhere;
-  padding-bottom: 50px;
+  padding-bottom: var(--space-13);
 }
 .sync section {
-  padding: 34px 0;
+  padding: var(--space-9) 0;
   border-bottom: 1px solid var(--control);
 }
 .sync h2 {
   margin: 0;
-  font-size: clamp(23px, 3vw, 30px);
+  font-size: var(--text-report-heading);
   letter-spacing: -0.035em;
 }
 .sync p {
   color: var(--muted);
   max-width: 82ch;
-  margin: 12px 0 20px;
+  margin: var(--space-3) 0 var(--space-5);
 }
 .sync a {
   color: var(--ink);
@@ -30,14 +30,14 @@
 .run {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 .line {
   justify-content: space-between;
 }
 .line strong {
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
   letter-spacing: -0.035em;
 }
 .stats,
@@ -45,11 +45,11 @@
 .filters,
 .event {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .stats {
   grid-template-columns: repeat(3, 1fr);
-  margin: 24px 0;
+  margin: var(--space-6) 0;
   gap: 1px;
   background: var(--control);
   border: 1px solid var(--control);
@@ -58,13 +58,13 @@
 }
 .stats > * {
   background: var(--panel);
-  padding: 16px 22px;
+  padding: var(--space-4) var(--space-6);
   color: var(--soft);
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 .stats b {
   display: block;
-  font: 500 clamp(24px, 3vw, 36px) var(--mono-font);
+  font: 500 clamp(1.5rem, 3vw, 2.25rem) var(--mono-font);
   color: var(--ink);
 }
 .stats a:hover {
@@ -72,30 +72,30 @@
 }
 .filters {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 22px 0 15px;
+  margin: var(--space-6) 0 var(--space-4);
 }
 .filters label,
 .sync small {
   display: block;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-data);
 }
 .sync input,
 .sync select,
 .sync button {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-label);
   color: var(--ink);
   background: var(--panel);
   border: 1px solid var(--control);
   border-radius: 7px;
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
 }
 .sync input,
 .sync select {
   width: 100%;
-  margin-top: 5px;
+  margin-top: var(--space-1);
   color-scheme: dark;
   box-sizing: border-box;
 }
@@ -109,22 +109,22 @@
 }
 .event {
   border-top: 1px solid var(--control);
-  padding: 13px 0;
+  padding: var(--space-3) 0;
   align-items: center;
   grid-template-columns: 1fr 1.65fr auto;
-  font-size: 14px;
+  font-size: var(--text-label);
   color: var(--soft);
 }
 .event small::first-letter {
   text-transform: uppercase;
 }
 .more {
-  margin-top: 10px;
+  margin-top: var(--space-2);
 }
 .graph {
   grid-template-columns: 1fr 1.2fr 1.6fr;
-  gap: 26px;
-  margin: 22px 0;
+  gap: var(--space-7);
+  margin: var(--space-6) 0;
   align-items: start;
 }
 .graph > div {
@@ -138,18 +138,18 @@
   color: var(--muted);
 }
 .graph h3 {
-  margin: 0 0 12px;
-  font: 500 13px/24px var(--mono-font);
+  margin: 0 0 var(--space-3);
+  font: 500 var(--text-data)/var(--text-heading) var(--mono-font);
   color: var(--muted);
 }
 .graph button {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   justify-content: space-between;
   align-items: center;
   position: relative;
   width: 100%;
-  margin: 5px 0;
+  margin: var(--space-1) 0;
   text-align: left;
   overflow: hidden;
 }
@@ -165,13 +165,13 @@
   background: var(--muted);
 }
 .graph b {
-  font: 500 13px var(--mono-font);
+  font: 500 var(--text-data) var(--mono-font);
 }
 .graph > div:last-child {
   max-height: 490px;
   overflow: auto;
   scrollbar-color: var(--lattice) var(--canvas);
-  padding: 0 5px;
+  padding: 0 var(--space-1);
 }
 .graph h3 {
   position: sticky;
@@ -180,17 +180,17 @@
 }
 .target {
   border-left: 1px solid var(--lattice);
-  padding: 8px 14px;
-  font-size: 13px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-data);
   color: var(--muted);
 }
 .target a:first-child {
   display: block;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 .target small {
-  margin: 4px 0;
+  margin: var(--space-1) 0;
 }
 .target + .target {
   border-top: 1px solid var(--line);
@@ -210,13 +210,13 @@
 }
 .receipt ol {
   padding: 0;
-  margin: 20px 0;
+  margin: var(--space-5) 0;
   list-style: none;
   counter-reset: step;
 }
 .receipt li {
   position: relative;
-  padding: 14px 0 14px 44px;
+  padding: var(--space-4) 0 var(--space-4) var(--space-11);
   border-top: 1px solid var(--control);
   counter-increment: step;
 }
@@ -226,16 +226,16 @@
   left: 0;
   top: 16px;
   color: var(--muted);
-  font: 500 14px var(--mono-font);
+  font: 500 var(--text-label) var(--mono-font);
 }
 .run {
-  margin-top: 20px;
+  margin-top: var(--space-5);
 }
 .run button {
   background: var(--ink);
   color: var(--canvas);
   font-weight: 600;
-  padding-inline: 20px;
+  padding-inline: var(--space-5);
 }
 .run button:hover {
   background: var(--soft);
@@ -248,7 +248,7 @@
   .event,
   .filters {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--space-3);
   }
   .graph > div + div:before {
     display: none;
@@ -260,11 +260,11 @@
     max-height: 430px;
   }
   .stats > * {
-    padding: 10px;
-    font-size: 12px;
+    padding: var(--space-2);
+    font-size: var(--text-caption);
   }
   .event {
-    gap: 6px;
+    gap: var(--space-2);
   }
 }
 .sync .filters label {

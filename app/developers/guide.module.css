@@ -1,25 +1,25 @@
 .guide {
   max-width: 1200px;
-  padding-bottom: 36px;
+  padding-bottom: var(--space-9);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .guide section {
-  padding: 32px 0;
+  padding: var(--space-8) 0;
   border-bottom: 1px solid var(--line);
 }
 .guide h2 {
-  margin: 0 0 12px;
-  font-size: clamp(22px, 3vw, 28px);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-report-heading);
   letter-spacing: -0.03em;
 }
 .guide h3 {
-  margin: 24px 0 8px;
-  font-size: 17px;
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-lead);
 }
 .guide p {
   color: var(--muted);
-  margin: 10px 0;
+  margin: var(--space-2) 0;
   max-width: 76ch;
 }
 .guide a,
@@ -29,12 +29,12 @@
 }
 .guide code,
 .guide dt {
-  font: 14px/1.65 var(--mono-font);
+  font: var(--text-label)/1.65 var(--mono-font);
   color: var(--ink);
 }
 .guide pre,
 .command {
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--control);
   background: var(--panel);
   border-radius: 8px;
@@ -45,7 +45,7 @@
 .picker label {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 .command code.block {
@@ -62,7 +62,7 @@
   color: var(--ink);
 }
 .picker {
-  margin-top: 24px;
+  margin-top: var(--space-6);
   justify-content: space-between;
 }
 .picker label {
@@ -79,12 +79,12 @@
   cursor: pointer;
   background-color: var(--raised);
   border: 1px solid var(--control);
-  padding: 8px 12px;
-  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--target);
   border-radius: 6px;
   color: #fff;
   max-width: 100%;
-  font: 14px var(--ui-font);
+  font: var(--text-label) var(--ui-font);
 }
 .command button:hover,
 .picker select:hover {
@@ -93,7 +93,7 @@
 .guide dl {
   display: grid;
   grid-template-columns: 32px 1fr;
-  gap: 10px 12px;
+  gap: var(--space-2) var(--space-3);
 }
 .guide dd {
   margin: 0;
@@ -101,49 +101,49 @@
 }
 .picker select {
   width: auto;
-  padding-right: 36px;
+  padding-right: var(--space-9);
   min-width: 0;
 }
 .picker a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target);
 }
 @media (max-width: 720px) {
   .picker {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: var(--space-2);
   }
   .picker label {
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);
-    gap: 8px;
-    font-size: 14px;
+    gap: var(--space-2);
+    font-size: var(--text-label);
   }
   .picker select {
     width: 100%;
-    font-size: 16px;
+    font-size: var(--text-body);
     text-overflow: ellipsis;
   }
   .command {
-    padding: 12px;
-    gap: 8px;
+    padding: var(--space-3);
+    gap: var(--space-2);
     align-items: flex-start;
   }
   .command code {
-    font-size: 13px;
+    font-size: var(--text-data);
   }
 }
 .agents {
   line-height: 1.55;
 }
 .agents h2 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 .agents h3 {
-  margin: 22px 0 8px;
-  font-size: 17px;
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-lead);
 }
 .agents p,
 .agents li {
@@ -152,17 +152,17 @@
   overflow-wrap: anywhere;
 }
 .agents p {
-  margin: 8px 0 14px;
+  margin: var(--space-2) 0 var(--space-4);
 }
 .agents ul {
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--space-5);
 }
 .agents li {
-  margin: 6px 0;
+  margin: var(--space-2) 0;
 }
 .agents code {
-  font: 14px/1.65 var(--mono-font);
+  font: var(--text-label)/1.65 var(--mono-font);
 }
 .agents label {
   display: block;
@@ -170,19 +170,19 @@
   padding: 0;
   border: 0;
   background: none;
-  margin-bottom: 8px;
-  font-size: 14px;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-label);
   color: var(--soft);
 }
 .agents input {
   width: min(420px, 100%);
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--control);
   border-radius: 8px;
   background: var(--canvas);
   color: var(--ink);
-  font: 16px var(--ui-font);
+  font: var(--text-body) var(--ui-font);
 }
 
 .guide .download {
@@ -190,7 +190,7 @@
   color: var(--panel);
   font-weight: 600;
   text-decoration: none;
-  padding: 8px 14px;
+  padding: var(--space-2) var(--space-4);
   border-radius: 6px;
   justify-content: center;
 }
@@ -202,7 +202,7 @@
 }
 .ranking li {
   border-bottom: 1px solid var(--line);
-  padding: 10px 0;
+  padding: var(--space-2) 0;
 }
 .ranking li::marker {
   color: var(--muted);
@@ -213,17 +213,17 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 0 var(--space-5);
   justify-content: space-between;
 }
 .family a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target);
 }
 .counts,
 .actions {
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 .counts {
   color: var(--muted);
@@ -232,7 +232,7 @@
 .mode {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target);
   padding: 0;
   color: var(--ink);
   background: none;
@@ -243,23 +243,23 @@
   cursor: pointer;
 }
 .mode + .picker {
-  margin-top: 6px;
+  margin-top: var(--space-2);
 }
 .picker input {
   min-width: 0;
   width: min(300px, 100%);
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--control);
   border-radius: 6px;
   background: var(--raised);
   color: var(--ink);
-  font: 16px var(--ui-font);
+  font: var(--text-body) var(--ui-font);
 }
 .picker label:has(input) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: var(--space-2);
 }
 @media (min-width: 721px) {
   .picker:has(input) {
@@ -267,7 +267,7 @@
   }
   .picker:has(input) label {
     display: grid;
-    gap: 6px;
+    gap: var(--space-2);
   }
 }
 .guide section:not(.start) {
@@ -283,22 +283,22 @@
   background: var(--panel);
   border: 1px solid var(--control);
   border-radius: var(--panel-radius);
-  padding: 8px 18px;
+  padding: var(--space-2) var(--space-5);
   position: sticky;
   top: calc(var(--header-height) + 72px);
 }
 .launch h3 {
-  margin: 12px 0;
+  margin: var(--space-3) 0;
 }
 .guide .launch a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 56px;
-  padding: 8px 0;
+  padding: var(--space-2) 0;
   border-top: 1px solid var(--control);
   text-decoration: none;
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 .launch span {
   margin-left: auto;
@@ -322,7 +322,7 @@
 @media (max-width: 850px) {
   .start {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: var(--space-6);
   }
   .launch {
     position: static;
@@ -341,14 +341,14 @@
 }
 .commandLabel {
   grid-column: 1;
-  padding: 10px 16px;
-  font: 13px var(--mono-font);
+  padding: var(--space-2) var(--space-4);
+  font: var(--text-data) var(--mono-font);
   color: var(--soft);
 }
 .command[data-block] button {
   grid-column: 2;
   grid-row: 1;
-  margin: 7px;
+  margin: var(--space-2);
   min-width: 78px;
   background: var(--ink);
   color: var(--canvas);
@@ -356,7 +356,7 @@
 .command[data-block] code.block {
   grid-column: 1/-1;
   grid-row: 2;
-  padding: 16px;
+  padding: var(--space-4);
   background: var(--chart-panel);
   border-top: 1px solid var(--line);
   white-space: pre-wrap;
@@ -364,14 +364,14 @@
   line-height: 1.55;
 }
 .oneOff {
-  margin: 22px 0 30px;
+  margin: var(--space-6) 0 var(--space-8);
 }
 .oneOff .command {
   border-left: 2px solid var(--mint);
   overflow-wrap: anywhere;
 }
 .oneOff code {
-  font: 13px/1.65 var(--mono-font);
+  font: var(--text-data)/1.65 var(--mono-font);
   white-space: pre-wrap;
 }
 .oneOff button {

@@ -1,0 +1,57 @@
+/* Shared by every route. See DESIGN.md for usage and exceptions. */
+:root {
+  --page-max: 1280px;
+  --page-width: min(91%, var(--page-max));
+  --target: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-14: 56px;
+  --space-15: 60px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --text-caption: 0.75rem;
+  --text-data: 0.8125rem;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.25rem;
+  --text-heading: 1.5rem;
+  --text-subsection: 1.75rem;
+  --text-section: 2rem;
+  --text-metric: 2.25rem;
+  --text-report-heading: clamp(var(--text-heading), 2.5vw, var(--text-section));
+  --text-display: clamp(2.125rem, 4vw, 3.625rem);
+  --focus-ring: 2px solid var(--ink);
+  --gutter: clamp(var(--space-4), 2vw, var(--space-6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+  :where(button, select, input, textarea) {
+    border-color: ButtonText;
+  }
+}

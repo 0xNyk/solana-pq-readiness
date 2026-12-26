@@ -56,6 +56,8 @@ Look for the scanned commit, published score and V2 status. If the status is `UN
 
 ## Contributing
 
+For web changes, follow the [SolPQ interface guide](DESIGN.md) and reuse the shared tokens in `app/tokens.css`.
+
 To raise a score, follow the steps in the repository’s report or the [developer guide](https://solpq.xyz/developers/#raise-your-score), then [ask for a new score](https://github.com/0xNyk/solana-pq-readiness/issues/new?template=rescore.yml).
 
 For a questionable score, [open an issue](https://github.com/0xNyk/solana-pq-readiness/issues/new) with the report URL, scanned commit, check name and a link to the relevant source lines. For a runtime discrepancy, include the package version, fixture and observed result. Remove credentials and private paths from logs.

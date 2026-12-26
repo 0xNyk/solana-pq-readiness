@@ -1,13 +1,13 @@
 .start {
-  margin: 22px 0 0;
+  margin: var(--space-6) 0 0;
   max-width: 590px;
   scroll-margin-top: 100px;
 }
 .field {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 14px;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
   min-height: 52px;
   background: var(--chart-panel);
   border: 1px solid var(--control);
@@ -20,7 +20,7 @@
 }
 .field input,
 .field button {
-  font: 15px var(--ui-font);
+  font: var(--text-body) var(--ui-font);
   color: var(--ink);
   border: none;
   outline: none;
@@ -38,38 +38,38 @@
 .field button {
   cursor: pointer;
   width: 44px;
-  font-size: 21px;
+  font-size: var(--text-title);
   margin-right: -10px;
 }
 .field button:focus-visible {
   outline: 2px solid var(--mint);
 }
 .status {
-  font: 12px/1.5 var(--mono-font);
+  font: var(--text-caption)/1.5 var(--mono-font);
   color: var(--soft);
   overflow-wrap: anywhere;
 }
 .status:not(:empty) {
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 .actions {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 .actions a {
   flex: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: var(--space-2);
   min-height: 46px;
   border: 1px solid var(--control);
   border-radius: 6px;
   color: var(--ink);
-  font: 530 14px var(--ui-font);
+  font: 530 var(--text-label) var(--ui-font);
   text-decoration: none;
-  padding: 5px 8px;
+  padding: var(--space-1) var(--space-2);
   white-space: nowrap;
 }
 .actions a:first-child {
@@ -100,13 +100,13 @@
     grid-column: 1/-1;
   }
   .actions a {
-    font-size: 13px;
+    font-size: var(--text-data);
   }
   .field input {
-    font-size: 16px;
+    font-size: var(--text-body);
   }
   .field input::placeholder {
-    font-size: 13px;
+    font-size: var(--text-data);
   }
 }
 @media (max-width: 374px) {
@@ -114,15 +114,36 @@
     display: none;
   }
   .actions a {
-    gap: 4px;
+    gap: var(--space-1);
     padding-inline: 3px;
   }
 }
 .local {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font: 13px var(--ui-font);
+  min-height: var(--target);
+  font: var(--text-data) var(--ui-font);
   color: var(--mint);
   overflow-wrap: anywhere;
+}
+.start {
+  container: launcher / inline-size;
+}
+@container launcher (width < 32rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions a:first-child {
+    grid-column: 1/-1;
+  }
+  .actions a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container launcher (width < 17rem) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

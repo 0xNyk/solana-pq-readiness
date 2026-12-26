@@ -1,7 +1,7 @@
 .note {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .bar {
   display: block;
@@ -10,7 +10,7 @@
   height: 10px;
   background: var(--raised);
   mask-image: var(--tile-mask);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 .bar span {
   display: block;

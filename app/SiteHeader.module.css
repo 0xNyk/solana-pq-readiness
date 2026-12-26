@@ -5,22 +5,22 @@
   background: var(--canvas);
   color: var(--ink);
   border-bottom: 1px solid var(--control);
-  font: 500 13px var(--ui-font);
+  font: 500 var(--text-data) var(--ui-font);
 }
 .inner {
-  width: min(91%, 1280px);
+  width: var(--page-width);
   margin: auto;
   display: flex;
   align-items: center;
   height: var(--header-height);
-  gap: 24px;
+  gap: var(--space-6);
 }
 .header a,
 .header .trigger {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  gap: 8px;
+  min-height: var(--target);
+  gap: var(--space-2);
   color: var(--soft);
   text-decoration: none;
   white-space: nowrap;
@@ -47,8 +47,8 @@
 .indexes {
   display: flex;
   margin-right: auto;
-  gap: 18px;
-  padding-left: 24px;
+  gap: var(--space-5);
+  padding-left: var(--space-6);
   border-left: 1px solid var(--line);
   height: 24px;
   align-items: center;
@@ -62,11 +62,11 @@
   color: var(--ink);
 }
 .indexes b {
-  font: 600 13px var(--mono-font);
+  font: 600 var(--text-data) var(--mono-font);
 }
 .pages {
   display: flex;
-  gap: 16px;
+  gap: var(--space-4);
 }
 .pages a {
   height: var(--header-height);
@@ -84,7 +84,7 @@
   color: var(--canvas);
   border: 1px solid var(--ink);
   border-radius: 0;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   cursor: pointer;
   font: inherit;
 }
@@ -93,10 +93,10 @@
 }
 .menu {
   position: fixed;
-  inset: calc(var(--header-height) + 6px) max(4.5%, (100vw - 1280px) / 2) auto
-    auto;
+  inset: calc(var(--header-height) + 6px)
+    max(4.5%, (100vw - var(--page-max)) / 2) auto auto;
   margin: 0;
-  padding: 16px;
+  padding: var(--space-4);
   width: 240px;
   max-width: 91vw;
   max-height: calc(100dvh - var(--header-height) - 18px);
@@ -108,7 +108,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 .menu:popover-open {
   display: grid;
@@ -118,15 +118,15 @@
 }
 .menu b {
   display: block;
-  padding: 8px 10px;
-  font-size: 13px;
+  padding: var(--space-2) var(--space-2);
+  font-size: var(--text-data);
   color: var(--ink);
 }
 .menuPages {
   display: none;
 }
 .menu a {
-  padding: 0 10px;
+  padding: 0 var(--space-2);
   border-radius: 6px;
 }
 .menu a:hover,
@@ -139,7 +139,7 @@
   left: 4%;
   transform: translateY(-150%);
   background: var(--panel);
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   color: var(--ink);
 }
 .header .skip:focus {
@@ -147,7 +147,7 @@
 }
 @media (max-width: 1190px) {
   .inner {
-    gap: 16px;
+    gap: var(--space-4);
   }
   .pages {
     display: none;
@@ -156,7 +156,7 @@
     display: block;
   }
   .indexes {
-    padding-left: 16px;
+    padding-left: var(--space-4);
   }
 }
 @media (max-width: 720px) {
@@ -169,11 +169,11 @@
   .indexes {
     padding: 0;
     border: none;
-    gap: 14px;
+    gap: var(--space-4);
   }
   .inner {
-    gap: 12px;
-    font-size: 13px;
+    gap: var(--space-3);
+    font-size: var(--text-data);
   }
   .header .trigger {
     padding: 0;
@@ -184,21 +184,21 @@
     display: none;
   }
   .indexes a {
-    gap: 5px;
+    gap: var(--space-1);
   }
   .indexes b {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 510px) {
   .menu:has(> div + div) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding: 10px;
+    gap: var(--space-2);
+    padding: var(--space-2);
   }
   .menu b,
   .header .menu a {
-    padding-inline: 6px;
+    padding-inline: var(--space-2);
     white-space: normal;
     line-height: 1.4;
   }
@@ -211,10 +211,10 @@
     display: inline;
   }
   .indexes {
-    gap: 12px;
+    gap: var(--space-3);
   }
   .inner {
-    gap: 9px;
+    gap: var(--space-2);
   }
   .brand svg {
     width: 23px;
@@ -223,10 +223,10 @@
 @media (max-width: 360px) {
   .inner {
     width: 96%;
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .indexes {
-    gap: 9px;
+    gap: var(--space-2);
   }
 }
 .header {
@@ -235,7 +235,7 @@
   border-color: var(--line);
 }
 .inner {
-  gap: 16px;
+  gap: var(--space-4);
 }
 .indexes a[aria-current],
 .pages a[aria-current] {
@@ -249,7 +249,7 @@
   color: var(--accent);
 }
 .indexes b {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: var(--muted);
   font-weight: 400;
   padding: 3px 0;
@@ -260,26 +260,26 @@
 }
 @media (min-width: 1191px) and (max-width: 1280px) {
   .inner {
-    font-size: 13px;
-    gap: 12px;
+    font-size: var(--text-data);
+    gap: var(--space-3);
   }
   .pages {
-    gap: 12px;
+    gap: var(--space-3);
   }
   .indexes {
-    padding-left: 12px;
-    gap: 10px;
+    padding-left: var(--space-3);
+    gap: var(--space-2);
   }
   .header .trigger {
-    padding: 0 8px;
+    padding: 0 var(--space-2);
   }
 }
 @media (max-width: 720px) {
   .inner {
-    gap: 6px;
+    gap: var(--space-2);
   }
   .indexes {
-    gap: 12px;
+    gap: var(--space-3);
   }
   .indexes b {
     padding: 2px 3px;
@@ -298,10 +298,10 @@
 }
 @media (max-width: 380px) {
   .indexes {
-    gap: 8px;
+    gap: var(--space-2);
   }
   .inner {
-    gap: 4px;
+    gap: var(--space-1);
   }
   .indexes a {
     gap: 3px;
@@ -315,9 +315,60 @@
 @media (min-width: 1191px) and (max-width: 1320px) {
   .inner {
     width: 95%;
-    gap: 12px;
+    gap: var(--space-3);
   }
   .pages {
-    gap: 12px;
+    gap: var(--space-3);
+  }
+}
+
+/* The header can reach its max width before enlarged labels fit. */
+.inner {
+  container: site-nav / inline-size;
+}
+@container site-nav (width < 70rem) {
+  .pages {
+    display: none;
+  }
+  .menuPages {
+    display: block;
+  }
+}
+@container site-nav (width < 42rem) {
+  .brand span,
+  .trigger span {
+    display: none;
+  }
+  .header .trigger {
+    padding: 0;
+    justify-content: center;
+    min-width: var(--target);
+  }
+  .indexes {
+    padding: 0;
+    border: 0;
+    gap: var(--space-2);
+  }
+}
+@container site-nav (width < 28rem) {
+  .indexes a:first-child span:first-child {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+@container site-nav (width < 21rem) {
+  .indexes b {
+    display: none;
+  }
+  .indexes {
+    height: var(--header-height);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .indexes a:focus-visible {
+    outline-offset: -3px;
   }
 }

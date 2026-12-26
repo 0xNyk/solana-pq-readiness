@@ -1,5 +1,5 @@
 .section {
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 .head,
 .meta,
@@ -7,12 +7,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 .head h2 {
   margin: 0;
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: var(--text-report-heading);
   letter-spacing: -0.03em;
 }
 .head > div {
@@ -24,30 +24,30 @@
   background: none;
   border: none;
   display: grid;
-  gap: 6px;
+  gap: var(--space-2);
   color: var(--soft);
-  font-size: 13px;
+  font-size: var(--text-data);
 }
 .head select,
 .filters button {
   height: auto;
-  min-height: 44px;
+  min-height: var(--target);
   background-color: var(--canvas);
   color: var(--ink);
   border: 1px solid var(--control);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   font: inherit;
   cursor: pointer;
 }
 .head select {
-  padding-right: 34px;
+  padding-right: var(--space-9);
 }
 .filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 .section [data-fit="fits"] {
   --tone: var(--accent);
@@ -62,9 +62,9 @@
   display: grid;
   align-items: center;
   grid-template-columns: 1fr auto;
-  gap: 10px;
+  gap: var(--space-2);
   text-align: left;
-  padding: 14px 16px;
+  padding: var(--space-4) var(--space-4);
 }
 .filters button:is(:hover, [aria-pressed="true"]):enabled {
   border-color: var(--tone);
@@ -77,7 +77,7 @@
   cursor: default;
 }
 .filters strong {
-  font: 600 19px var(--mono-font);
+  font: 600 var(--text-title) var(--mono-font);
   color: var(--tone);
 }
 .track,
@@ -109,7 +109,7 @@
 .meta {
   min-height: 52px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-data);
 }
 .meta button,
 .links button,
@@ -119,13 +119,13 @@
   padding: 0;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target);
   font: inherit;
   color: var(--accent);
   cursor: pointer;
 }
 .links button {
-  gap: 4px;
+  gap: var(--space-1);
   font-weight: 600;
 }
 .links button:disabled {
@@ -142,8 +142,8 @@
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 100px auto;
-  gap: 24px;
-  padding: 12px 10px 12px 4px;
+  gap: var(--space-6);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-1);
   min-height: 66px;
   color: var(--ink);
   text-decoration: none;
@@ -164,12 +164,12 @@
 }
 .size,
 .list small {
-  font: 13px var(--mono-font);
+  font: var(--text-data) var(--mono-font);
 }
 .list small {
   display: block;
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: var(--space-1);
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .size {
@@ -180,41 +180,41 @@
   color: var(--tone);
 }
 .links {
-  margin-top: 6px;
+  margin-top: var(--space-2);
 }
 @media (max-width: 700px) {
   .head select {
-    font-size: 16px;
+    font-size: var(--text-body);
     width: 100%;
   }
   .head label {
     width: 100%;
   }
   .filters {
-    gap: 5px;
+    gap: var(--space-1);
   }
   .filters button {
     grid-template-columns: 1fr;
-    font-size: 12px;
+    font-size: var(--text-caption);
     text-align: center;
-    padding: 10px 2px;
-    gap: 6px;
+    padding: var(--space-2) 2px;
+    gap: var(--space-2);
   }
   .list a {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 9px;
-    padding-right: 4px;
+    gap: var(--space-2);
+    padding-right: var(--space-1);
   }
   .list a > span:last-child,
   .meter {
     display: none;
   }
   .list small {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .meta {
-    gap: 4px;
-    padding-block: 8px;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
   }
   .links {
     gap: 0;

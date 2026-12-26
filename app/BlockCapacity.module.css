@@ -4,25 +4,25 @@
   --slh: #00a888;
 }
 .lead {
-  margin: 24px 0 4px;
-  font-size: 15px;
+  margin: var(--space-6) 0 var(--space-1);
+  font-size: var(--text-body);
   font-weight: 600;
 }
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 0 0 8px;
+  gap: var(--space-2) var(--space-5);
+  margin: 0 0 var(--space-2);
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: var(--text-data);
   color: var(--soft);
 }
 .legend li,
 .tip div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .key {
   width: 24px;
@@ -32,7 +32,7 @@
 .plot {
   position: relative;
   max-width: 860px;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 .plot > svg {
   display: block;
@@ -42,7 +42,7 @@
 }
 .plot text {
   fill: var(--muted);
-  font: 12px var(--ui-font);
+  font: var(--text-caption) var(--ui-font);
 }
 .grid {
   stroke: var(--line);
@@ -54,11 +54,11 @@
   position: absolute;
   bottom: 18%;
   min-width: 170px;
-  padding: 10px 12px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--control);
   border-radius: 8px;
   background: var(--raised);
-  font-size: 13px;
+  font-size: var(--text-data);
   color: var(--soft);
   white-space: nowrap;
   pointer-events: none;
@@ -71,10 +71,10 @@
 .need {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 @media (max-width: 720px) {
   .plot text {
-    font-size: 28px;
+    font-size: var(--text-subsection);
   }
 }
