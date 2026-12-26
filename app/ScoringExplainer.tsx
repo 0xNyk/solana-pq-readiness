@@ -205,6 +205,8 @@ export default function ScoringExplainer() {
       </p>
 
       <div className="pq-scoring-links">
+        <a href="/?track=runtime#repositories">Filter Track 1 repos</a>
+        <a href="/?track=source#repositories">Filter Track 2 repos</a>
         <a href={source + "/blob/main/verification/Scores.lean"}>
           Lean formal proofs
         </a>

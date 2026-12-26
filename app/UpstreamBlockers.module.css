@@ -1,3 +1,10 @@
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .upstreamCell {
   min-width: 170px;
 }
@@ -26,6 +33,21 @@
 
 .upstreamLink:hover {
   color: var(--ink);
+}
+
+.filterLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 4px;
+  font: 600 12px var(--ui-font);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filterLink:hover {
+  color: var(--soft);
 }
 
 .countSplit {
@@ -241,5 +263,9 @@
 @media (max-width: 860px) {
   .callouts {
     grid-template-columns: 1fr;
+  }
+
+  .filterLink {
+    min-height: 44px;
   }
 }

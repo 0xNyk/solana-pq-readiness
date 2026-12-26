@@ -79,21 +79,43 @@ export default async function Report(props: Props) {
             },
           }}
         />
-        <div className="report-actions flex">
-          <a href="/#repositories">← PQ repositories</a>
-          <a
-            href={
-              "/developers/?repo=" +
-              encodeURIComponent(repo.repo) +
-              "#local-check"
-            }
-          >
-            Check a local branch
-          </a>
-          {client && (
-            <a href="#constellation">Constellation · {client.score}/100 ↓</a>
-          )}
-        </div>
+        <nav className="report-bar" aria-label="Repository navigation">
+          <div className="report-breadcrumb">
+            <a href="/#repositories">← All repositories</a>
+            <span className="report-sep" aria-hidden="true">
+              /
+            </span>
+            <a
+              className="report-track-link"
+              data-track={repo.source_only ? "source" : "runtime"}
+              href={
+                repo.source_only
+                  ? "/?track=source#repositories"
+                  : "/?track=runtime#repositories"
+              }
+            >
+              {repo.source_only
+                ? "Track 2: Programs & tools"
+                : "Track 1: Transaction-handling"}
+            </a>
+          </div>
+          <div className="report-jumps">
+            <a href="#pq-evidence">PQ evidence ↓</a>
+            <a href="#next-steps">Next steps ↓</a>
+            {client && (
+              <a href="#constellation">Constellation · {client.score}/100 ↓</a>
+            )}
+            <a
+              href={
+                "/developers/?repo=" +
+                encodeURIComponent(repo.repo) +
+                "#local-check"
+              }
+            >
+              Check a local branch
+            </a>
+          </div>
+        </nav>
         <div className="meta">
           Solana post-quantum readiness · {snapshot.audit_date}
         </div>
@@ -131,7 +153,7 @@ export default async function Report(props: Props) {
           <a href="/#scoring">See how the 100-point score is formed</a>.
         </p>
         <div id="pq-evidence">
-          <Evidence repo={repo} />
+          <Evidence repo={repo} nextStepsId="next-steps" />
         </div>
         {client && (
           <section id="constellation">

@@ -82,6 +82,8 @@ function matchesRow(data: Repository, row: Summary) {
     !(data.source_only && data.tx_lifecycle) &&
     (!data.tx_lifecycle || typeof data.tx_lifecycle.reason === "string") &&
     (kind === "constellation" || runtimeState(data) === row.runtime_status) &&
+    (kind === "constellation" ||
+      (data.library_test?.package ?? undefined) === row.library_package) &&
     matchesRuntimeEvidence(data.runtime_evidence, row.runtime_evidence) &&
     data.grade === row.grade &&
     typeof data.stars === "number" &&
@@ -162,7 +164,13 @@ function Details({ row, onRetry }: { row: Summary; onRetry: () => void }) {
     );
   return <Evidence repo={repo} kind={kind} />;
 }
-export default memo(function RepositoryRow({ row }: { row: Summary }) {
+export default memo(function RepositoryRow({
+  row,
+  extra,
+}: {
+  row: Summary;
+  extra?: boolean;
+}) {
   const kind = row.kind ?? "pq";
   const maxScore = row.max_score ?? 100;
   const trigger = useRef<HTMLButtonElement>(null);
@@ -172,7 +180,7 @@ export default memo(function RepositoryRow({ row }: { row: Summary }) {
   const grade = tierLabel(row);
   const logo = logos[row.repo];
   return (
-    <div role="listitem">
+    <div role="listitem" data-extra={extra ? "" : undefined}>
       <div className="repo-line">
         <button
           type="button"
