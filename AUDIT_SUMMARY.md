@@ -1,6 +1,6 @@
 # Solana Post-Quantum Readiness Audit Summary
 
-- **Audit Date:** Dec 25, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
+- **Audit Date:** Dec 26, 2026 (Solana Edgenet `5.0.0-alpha.2` baseline)
 - **Repositories Audited:** 250
 - **Transaction-Handling Average:** 28.5 / 100 (star-weighted 27.8 / 100) over 115 tested reader repositories
 - **Programs & Tools (Source-Only Track):** 85 repositories, 76.4 / 100 avg, 56 source-clean, 2 PQ-native at 100/100
@@ -22,7 +22,7 @@ Track 1 (transaction-handling repositories: validators, wallets, SDKs, explorers
 
 2 passed, 0 partial, 50 failed and 198 without a comparable test.
 
-- Solana Explorer (Solana Explorer parsers 0af6482b) passed 4/4 fixtures.
+- Solana Explorer (Solana Explorer parsers c3a7400e) passed 4/4 fixtures.
 - Agave Edgenet (PQ Baseline) (agave-transaction-view c166a83a) passed 4/4 fixtures.
 - x402 Solana Payments (@x402/svm 2.35.0) passed 0/4 fixtures.
 - Trust Wallet Core (Trust Wallet Core 4.11.2) passed 0/4 fixtures.
@@ -79,7 +79,7 @@ Track 1 (transaction-handling repositories: validators, wallets, SDKs, explorers
 
 | Protocol | Repo | Category | Track | Stars | Score | Grade | Source | V2 /20 | 12 KiB /10 | PQ RT /20 | Runtime | Off-Curve | Wire Cap | Crypto | TxV2 Cfg | SDK |
 |---|---|---|---|---:|---:|---|---:|---:|---:|---:|---|---|---|---|---|---|
-| Solana Explorer | `solana-foundation/explorer` (`b60cf5c0`) | Wallets, Infra & Core Baseline | Tx-handling | 901 | **70/100** | MODERATE | 40/50 | 20 | 10 | 0 | PASSED | PASS | PASS | PARTIAL | PASS | PARTIAL |
+| Solana Explorer | `solana-foundation/explorer` (`c3a7400e`) | Wallets, Infra & Core Baseline | Tx-handling | 902 | **70/100** | MODERATE | 40/50 | 20 | 10 | 0 | PASSED | PASS | PASS | PARTIAL | PASS | PARTIAL |
 | Agave Edgenet (PQ Baseline) | `apfitzge/agave` (`6f54b247`) | Validators & Runtime | Tx-handling | 4 | **65/100** | MODERATE | 45/50 | 20 | 0 | 0 | PASSED | PASS | PARTIAL | PASS | PASS | PASS |
 | Blockdaemon Kafka Plugin | `Blockdaemon/solana-accountsdb-plugin-kafka` (`893c0d35`) | Wallets, Infra & Core Baseline | Tx-handling | 130 | **45/100** | SOURCE | 45/50 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PASS |
 | Solana Keychain | `solana-foundation/solana-keychain` (`554715b9`) | Wallets, Infra & Core Baseline | Tx-handling | 80 | **45/100** | SOURCE | 45/50 | 0 | 0 | 0 | UNTESTED | PASS | PASS | PARTIAL | PASS | PASS |

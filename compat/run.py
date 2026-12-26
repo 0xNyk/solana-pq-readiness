@@ -260,6 +260,47 @@ def merge_results(existing, fresh, probe_folders):
     return merged
 
 
+def selective_results(saved, fresh, folders, only, repos, stamp):
+    """Keep the full-suite date and stamp only results actually replaced."""
+    # Direct project readers can share a probe. Explicit folder selections and
+    # package or carrier requests still refresh their entire probe.
+    whole = set(resolve_only_probes(only))
+    projects = {repo.lower(): repo for repo in PROJECT_TO_PROBE}
+    requested = set()
+    for raw in repos:
+        for name in raw.split(","):
+            repo = name.strip().lower()
+            if repo in projects:
+                requested.add(projects[repo])
+                whole.update(EXTRA_REPO_PROBES.get(repo, ()))
+            else:
+                whole.update(resolve_repo_probes([repo]))
+    scoped = set(folders) - whole
+    selected = {}
+    for section, rows in fresh.items():
+        selected[section] = [
+            {**row, "tested_at": stamp} for row in rows
+            if row_probe(section, row) not in scoped
+            or row.get("project", row.get("sized")) in requested
+        ]
+    for repo in requested | {name for name, folder in PROJECT_TO_PROBE.items() if folder in whole}:
+        if not any(row["project"] == repo for row in selected["projects"]):
+            raise ValueError(f"{repo}: missing fresh reader results")
+        if any(row["sized"] == repo for row in saved["sizes"]) and not any(
+            row["sized"] == repo for row in selected["sizes"]
+        ):
+            raise ValueError(f"{repo}: missing fresh size results")
+    return merge_results(saved, selected, whole)
+
+
+def comparable_results(report):
+    """Full replay compares measurements, independent of when they were taken."""
+    return {
+        section: [{k: v for k, v in row.items() if k != "tested_at"} for row in report[section]]
+        for section in RESULT_SECTIONS
+    }
+
+
 def resolve_only_probes(values):
     """Resolve repeatable/comma-separated --only probe names into canonical PROBES order."""
     chosen = set()
@@ -385,7 +426,7 @@ def main():
         action="append",
         default=[],
         metavar="OWNER/REPO",
-        help="Run only the probe(s) covering OWNER/REPO and merge into compat/results.json",
+        help="Run matching probes and merge the named project reader or its shared package probe",
     )
     parser.add_argument(
         "--list-probes",
@@ -440,11 +481,13 @@ def main():
         from verification.runtime import collect, collect_libraries, collect_projects, manifest
 
         digest = {"manifest": manifest()}
-        stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        run_stamp = datetime.now(timezone.utc).isoformat(timespec="minutes")
+        stamp = run_stamp
         wires = json.loads((HERE / "wires.json").read_text())
         if selective:
             saved = json.loads(path.read_text())
-            merged = merge_results(saved, out, selected_folders)
+            merged = selective_results(saved, out, selected_folders, args.only, args.repo, stamp)
+            stamp = saved["tested_at"]
             out = {k: merged[k] for k in RESULT_SECTIONS}
         check_merchants(out["merchants"], wires)
         collect({"tested_at": stamp, **out}, wires)
@@ -457,13 +500,13 @@ def main():
         if args.boundaries:
             return
         saved = json.loads(path.read_text())
-        if {k: saved.get(k) for k in [*digest, *out]} != {**digest, **out}:
+        if saved.get("manifest") != digest["manifest"] or comparable_results(saved) != out:
             raise SystemExit("results differ from results.json")
         print(f"verified {sum(map(len, out.values()))} results")
         return
     if not selective or boundaries:
         profile.write_text(
-            json.dumps({"tested_at": stamp, "tests": boundaries}, indent=1) + "\n"
+            json.dumps({"tested_at": run_stamp, "tests": boundaries}, indent=1) + "\n"
         )
     path.write_text(json.dumps({"tested_at": stamp, **digest, **out}, indent=1) + "\n")
     if selective:

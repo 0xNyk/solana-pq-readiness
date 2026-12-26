@@ -2,6 +2,8 @@ import json
 import subprocess
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,6 +248,67 @@ class CompatRunnerTests(unittest.TestCase):
         self.assertEqual(merged["carriers"][2], existing["carriers"][2])
         self.assertEqual(merged["projects"][0]["result"], "ok")
         self.assertEqual(merged["projects"][1], existing["projects"][1])
+
+    def test_selective_project_replaces_only_requested_rows_in_shared_probe(self):
+        saved = json.loads((ROOT / "compat/results.json").read_text())
+        fresh = {
+            section: [row for row in saved[section] if compat_run.row_probe(section, row) == "apps"]
+            for section in compat_run.RESULT_SECTIONS
+        }
+        stamp = "2030-01-02T03:04+00:00"
+        repo = "solana-foundation/explorer"
+        merged = compat_run.selective_results(saved, fresh, ["apps"], [], [repo.upper()], stamp)
+        self.assertEqual(merged["tested_at"], saved["tested_at"])
+        self.assertEqual(compat_run.comparable_results(merged), compat_run.comparable_results(saved))
+        for section in compat_run.RESULT_SECTIONS:
+            for before, after in zip(saved[section], merged[section]):
+                if repo in (before.get("project"), before.get("sized")):
+                    self.assertEqual(after, {**before, "tested_at": stamp})
+                else:
+                    self.assertEqual(after, before)
+        for missing in ("projects", "sizes"):
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "missing fresh"):
+                compat_run.selective_results(saved, {**fresh, missing: []}, ["apps"], [], [repo], stamp)
+
+        whole = compat_run.selective_results(saved, fresh, ["apps"], ["apps"], [repo], stamp)
+        for row in whole["projects"]:
+            if compat_run.row_probe("projects", row) == "apps":
+                self.assertEqual(row["tested_at"], stamp)
+        whole["projects"][0] = {**whole["projects"][0], "result": "different bytes"}
+        self.assertNotEqual(compat_run.comparable_results(whole), compat_run.comparable_results(saved))
+
+    def test_full_check_ignores_only_dates_and_full_refresh_resets_them(self):
+        # Replay the measured fixture outputs without requiring every SDK toolchain.
+        root = ROOT / "compat"
+        saved = json.loads((root / "results.json").read_text())
+        profile = json.loads((root / "boundaries.json").read_text())
+        outputs = compat_run.comparable_results(saved)
+        saved["projects"][0]["tested_at"] = "2026-12-26T14:00+00:00"
+        rows = [row for section in outputs.values() for row in section] + profile["tests"]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "js").mkdir()
+            for name in ("wires.json", "sizes.json", "boundaries.json", "js/package-lock.json"):
+                (folder / name).write_bytes((root / name).read_bytes())
+            path = folder / "results.json"
+            path.write_text(json.dumps(saved))
+            with (
+                patch.object(compat_run, "HERE", folder),
+                patch.object(compat_run, "PROBES", [("fixture", [])]),
+                patch.object(compat_run, "run", return_value=rows),
+                patch.object(sys, "argv", ["run.py", "--check"]),
+            ):
+                compat_run.main()
+                self.assertEqual(json.loads(path.read_text()), saved)
+                saved["projects"][0]["result"] = "wrong"
+                path.write_text(json.dumps(saved))
+                with self.assertRaisesRegex(SystemExit, "results differ"):
+                    compat_run.main()
+                sys.argv.pop()
+                compat_run.main()
+                refreshed = json.loads(path.read_text())
+                for section, measured in outputs.items():
+                    self.assertEqual(refreshed[section], measured)
 
     def test_merge_results_is_exact_identity_for_every_real_probe(self):
         saved = json.loads((ROOT / "compat" / "results.json").read_text(encoding="utf-8"))

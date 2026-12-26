@@ -140,13 +140,13 @@
  },
  "solana-foundation/explorer": {
   "package": "Solana Explorer parsers",
-  "version": "0af6482b",
+  "version": "c3a7400e",
   "entry": "decodeWireTransaction",
   "source_built": true,
-  "commit": "0af6482b7c70defde8d6a2aca190ccc4def98731",
+  "commit": "c3a7400e0a9d3929380c357063af2f53411d805e",
   "objects": {
    "packages/parsers/src/transaction": "74b740d9412530c7c1502c5b95c033d21db2def3",
-   "packages/parsers/package.json": "83d6dd94b97db43443e0ffec03d0115bec5e91da"
+   "packages/parsers/package.json": "7f776d480a0225a9cea2288ddf0d40a9d0a5e710"
   }
  },
  "okx/js-wallet-sdk": {
