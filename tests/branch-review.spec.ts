@@ -64,3 +64,37 @@ test("invalid base refs clear generated branch actions and project changes reset
   await expect(local.getByLabel("Base ref")).toHaveValue("origin/master");
   await expect(setup).not.toContainText("upstream/example");
 });
+
+test("deep links wait for the requested project before offering actions", async ({
+  page,
+}) => {
+  let resume!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route("**/*.js*", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const setup = page.locator("#agent-setup");
+  const radio = setup.locator('input[type="radio"]').last();
+  const download = page.locator("#ci-check a[download]");
+  try {
+    await page.goto(
+      "/developers/?repo=anza-xyz/kit&index=constellation#agent-setup",
+      { waitUntil: "commit" },
+    );
+    await radio.waitFor({ state: "attached" });
+    await expect(radio).toBeHidden();
+    await expect(download).toBeHidden();
+    await expect(page.locator("#local-check select").first()).toBeHidden();
+  } finally {
+    resume();
+  }
+  await radio.check();
+  await expect(setup.getByLabel("Base ref")).toHaveValue("origin/main");
+  await expect(setup).toContainText(
+    "--repo anza-xyz/kit --index constellation",
+  );
+  await expect(download).toBeVisible();
+});

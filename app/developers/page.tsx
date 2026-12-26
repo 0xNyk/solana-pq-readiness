@@ -11,6 +11,7 @@ import { rescoreUrl } from "../../lib/path";
 import Commands, {
   AgentInstructions,
   ProjectSelection,
+  ProjectTools,
   Workflow,
 } from "./Commands";
 import styles from "./guide.module.css";
@@ -128,15 +129,21 @@ export default function Page() {
               without uploading source, building your project or asking for a
               wallet.
             </p>
-            <Commands />
+            <ProjectTools>
+              <Commands />
+            </ProjectTools>
           </section>
           <section id="agent-setup">
             <h2>Set up your coding agent</h2>
-            <AgentInstructions />
+            <ProjectTools>
+              <AgentInstructions />
+            </ProjectTools>
           </section>
           <section id="ci-check">
             <h2>Catch regressions in CI</h2>
-            <Workflow template={workflow} />
+            <ProjectTools>
+              <Workflow template={workflow} />
+            </ProjectTools>
             <p>
               For SDK upgrades,{" "}
               <a href="/interop/#release-matrix">
