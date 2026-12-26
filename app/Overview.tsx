@@ -1,5 +1,6 @@
 import type { Answer, Summary } from "../lib/audit";
 import Methodology from "./Methodology";
+import Icon from "./Icon";
 import ReadinessMap from "./ReadinessMap";
 import styles from "./ReadinessMap.module.css";
 
@@ -33,7 +34,14 @@ export default function Overview({
             <span id="date">Scanned {date}</span>
           </div>
           <h1>
-            {paper ? "Constellation Readiness" : "Solana PQ Readiness Index"}
+            {paper ? (
+              "Constellation Readiness"
+            ) : (
+              <>
+                Solana PQ <br />
+                Readiness Index
+              </>
+            )}
           </h1>
           {!paper && (
             <div className={styles.dek}>
@@ -56,25 +64,34 @@ export default function Overview({
                   : large === 1
                     ? "One reads 12 KiB."
                     : large + " read 12 KiB."}{" "}
-                We score {sourceOnlyRows.length} programs and tools separately
-                on source evidence.
+                We score {sourceOnlyRows.length} programs and tools on source
+                code alone.
               </>
             )}
           </p>
-          <div className="hero-actions flex">
+          <div className="hero-actions">
             <a href="#repositories">
-              Browse repositories <span aria-hidden="true">↓</span>
+              Browse repositories <Icon path="M12 4v16m-6-6 6 6 6-6" />
             </a>
             {!paper && (
+              <a href="/sync/">
+                <span className={styles.fullLabel}>Explore infrastructure</span>
+                <span className={styles.shortLabel}>Infrastructure</span>{" "}
+                <Icon path="M4 12h16m-6-6 6 6-6 6" />
+              </a>
+            )}
+          </div>
+          <div className={styles.resources}>
+            {!paper && (
               <>
-                <a href="/sync/">
-                  Explore infrastructure <span aria-hidden="true">→</span>
-                </a>
                 <a href="#add-to-your-repo">
-                  Add to your repo <span aria-hidden="true">↓</span>
+                  <Icon path="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+                  Add to your repo
                 </a>
                 <a href="#scoring">
-                  How scoring works <span aria-hidden="true">↓</span>
+                  <Icon path="M4 19V9m8 10V4m8 15v-7" />
+                  <span className={styles.fullLabel}>How scoring works</span>
+                  <span className={styles.shortLabel}>Scoring</span>
                 </a>
               </>
             )}

@@ -51,15 +51,15 @@ const runtime = [
   "NO_READER",
 ];
 
-/** Every strip with its state, grouped in legend order. */
-function stripsFor(map: (typeof maps)[number], key: string) {
+/** Every tile with its state, grouped in legend order. */
+function tilesFor(map: (typeof maps)[number], key: string) {
   const legend: readonly string[] =
     key === "overall"
       ? map.overall
       : key === "runtime"
         ? runtime
         : map.statuses;
-  const strips = map.snapshot.repos.map((repo: Repository) => ({
+  const tiles = map.snapshot.repos.map((repo: Repository) => ({
     repo: repo.repo,
     name: repo.name,
     state:
@@ -71,7 +71,7 @@ function stripsFor(map: (typeof maps)[number], key: string) {
   }));
   return {
     legend,
-    strips: legend.flatMap((state) => strips.filter((s) => s.state === state)),
+    tiles: legend.flatMap((state) => tiles.filter((s) => s.state === state)),
   };
 }
 
@@ -114,15 +114,15 @@ test("source tiers separate Track 1 tx-lifecycle and Track 2 source-only thresho
 });
 
 for (const mapConfig of maps) {
-  test(`${mapConfig.label} groups strips by state and counts each one`, async ({
+  test(`${mapConfig.label} groups tiles by state and counts each one`, async ({
     page,
   }) => {
     await page.goto(mapConfig.path);
     const map = page.getByRole("region", { name: mapConfig.label });
-    const strips = map.locator("[data-repo]");
+    const tiles = map.locator("[data-repo]");
     const mode = map.getByRole("combobox", { name: "Color by" });
     const repos = mapConfig.snapshot.repos;
-    await expect(strips).toHaveCount(repos.length);
+    await expect(tiles).toHaveCount(repos.length);
 
     for (const key of [
       ...mapConfig.checks.map((check) => check.key),
@@ -130,10 +130,10 @@ for (const mapConfig of maps) {
       "overall",
     ]) {
       await mode.selectOption(key);
-      const { legend, strips: expected } = stripsFor(mapConfig, key);
+      const { legend, tiles: expected } = tilesFor(mapConfig, key);
       expect(expected).toHaveLength(repos.length);
       expect(
-        await strips.evaluateAll((nodes) =>
+        await tiles.evaluateAll((nodes) =>
           nodes.map((node) => [
             node.getAttribute("data-repo"),
             node.getAttribute("data-state"),
@@ -143,7 +143,7 @@ for (const mapConfig of maps) {
 
       for (const state of legend) {
         await expect(map.locator(`dl [data-state="${state}"] dd`)).toHaveText(
-          String(expected.filter((strip) => strip.state === state).length),
+          String(expected.filter((tile) => tile.state === state).length),
         );
       }
     }
@@ -154,7 +154,7 @@ for (const mapConfig of maps) {
   }) => {
     await page.goto(mapConfig.path + "#" + mapConfig.id);
     const map = page.locator("#" + mapConfig.id);
-    const repos = stripsFor(mapConfig, "overall").strips;
+    const repos = tilesFor(mapConfig, "overall").tiles;
     const slider = map.getByRole("slider", { name: "Repository" });
     const last = repos[repos.length - 1];
 
@@ -193,7 +193,7 @@ for (const mapConfig of maps) {
       last.repo,
     );
     await expect(map.getByRole("link")).toContainText(last.name);
-    // Changing the layer regroups the strips and keeps the selection.
+    // Changing the layer regroups the tiles and keeps the selection.
     await map.getByRole("combobox").selectOption("overall");
     await expect(slider).toHaveAttribute("aria-valuenow", String(repos.length));
     await slider.press("Home");
@@ -205,6 +205,87 @@ for (const mapConfig of maps) {
   });
 }
 
+test.describe("readiness map hero layout", () => {
+  for (const mapConfig of maps) {
+    test(`${mapConfig.label} keeps the hero controls separated across viewports`, async ({
+      page,
+    }) => {
+      for (const width of [320, 768, 1024, 1798]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(mapConfig.path + "#" + mapConfig.id);
+        const map = page.locator("#" + mapConfig.id);
+        const heading = page.getByRole("heading", {
+          name:
+            mapConfig.id === "pq-map"
+              ? "Solana PQ Readiness Index"
+              : "Constellation Readiness",
+          level: 1,
+        });
+        const slider = map.getByRole("slider", { name: "Repository" });
+        const legend = map.locator("dl");
+        const mode = map.getByRole("combobox", { name: "Color by" });
+        const selected = map.getByRole("link");
+
+        await page.evaluate(() => document.fonts.ready);
+        await expect(heading).toBeVisible();
+        await expect(slider).toBeVisible();
+        await expect(legend).toBeVisible();
+        await expect(mode).toBeVisible();
+        await expect(selected).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+
+        const boxes = await Promise.all(
+          [heading, slider, legend, mode, selected].map((locator) =>
+            locator.boundingBox(),
+          ),
+        );
+        expect(boxes.every(Boolean)).toBe(true);
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i]!;
+            const b = boxes[j]!;
+            expect(
+              a.x + a.width <= b.x ||
+                b.x + b.width <= a.x ||
+                a.y + a.height <= b.y ||
+                b.y + b.height <= a.y,
+            ).toBe(true);
+          }
+        }
+      }
+    });
+  }
+});
+
+test.describe("readiness map legend navigation", () => {
+  for (const mapConfig of maps) {
+    test(`${mapConfig.label} uses legend controls to select the first matching tile`, async ({
+      page,
+    }) => {
+      await page.goto(mapConfig.path + "#" + mapConfig.id);
+      const map = page.locator("#" + mapConfig.id);
+      const slider = map.getByRole("slider", { name: "Repository" });
+      await slider.press("End");
+      const { legend, tiles } = tilesFor(mapConfig, "overall");
+      for (const state of legend) {
+        const button = map.locator(`dl [data-state="${state}"] button`);
+        const first = tiles.find((tile) => tile.state === state);
+        if (!first) {
+          await expect(button).toBeDisabled();
+          continue;
+        }
+        await button.click();
+        await expect(map.locator("[data-selected]")).toHaveAttribute(
+          "data-repo",
+          first.repo,
+        );
+      }
+    });
+  }
+});
+
 test.describe("readiness map touch selection", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
 
@@ -214,7 +295,7 @@ test.describe("readiness map touch selection", () => {
     }) => {
       await page.goto(mapConfig.path + "#" + mapConfig.id);
       const map = page.locator("#" + mapConfig.id);
-      const repos = stripsFor(mapConfig, "overall").strips;
+      const repos = tilesFor(mapConfig, "overall").tiles;
       const index = Math.floor(repos.length / 2);
 
       await map.locator("[data-repo]").nth(index).tap();

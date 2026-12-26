@@ -87,7 +87,7 @@ label:focus-within {
   text-underline-offset: 4px;
 }
 .hero-actions {
-  gap: 10px 14px;
+  gap: 10px;
 }
 .hero-actions a,
 #methodology-btn {
@@ -4239,13 +4239,11 @@ dialog li a {
   }
 }
 
-/* The same paths frame the index, reports and network graph. */
-.hero,
+/* Keep the decorative paths confined to reports. */
 .report-intro {
   position: relative;
   isolation: isolate;
 }
-.hero::before,
 .report-intro::before {
   content: "";
   pointer-events: none;
@@ -4253,10 +4251,7 @@ dialog li a {
   inset: 0 calc((100% - 99vw) / 2);
   z-index: -1;
   background: url(/filaments.svg) center/100% 100% no-repeat;
-  opacity: 0.24;
   mask-image: linear-gradient(to right, transparent 11%, black 68%, black);
-}
-.report-intro::before {
   opacity: 0.17;
 }
 .report-intro h1,
@@ -4301,11 +4296,6 @@ dialog li a {
 .hero-actions a {
   border-radius: 11px;
 }
-.hero-actions a:nth-child(n + 3) {
-  border: 0;
-  padding: 0;
-  color: var(--soft);
-}
 section#kpi-strip {
   border-color: var(--control);
   background: linear-gradient(112deg, #132032, var(--panel) 45%);
@@ -4332,7 +4322,6 @@ section#kpi-strip {
   background: #142233;
 }
 @media (max-width: 720px) {
-  .hero::before,
   .report-intro::before {
     inset-inline: 0;
     opacity: 0.13;
@@ -4343,7 +4332,6 @@ section#kpi-strip {
   .hero-actions {
     gap: 3px 13px;
   }
-  .hero-actions a:nth-child(n + 3),
   #methodology-btn {
     font-size: 13px;
   }
@@ -4352,22 +4340,20 @@ section#kpi-strip {
   .hero-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 8px;
+    gap: 8px;
   }
   .hero-actions a {
     justify-content: center;
     text-align: center;
-    padding: 0 6px;
-    font-size: 12px;
+    padding: 6px;
+    font-size: 13px;
+    line-height: 1.3;
   }
-  .hero-actions a:nth-child(n + 3) {
-    justify-content: start;
+  .hero-actions a:only-child {
+    grid-column: 1/-1;
   }
-  .hero-actions a span {
+  .hero-actions a svg {
     display: none;
-  }
-  .hero-actions #methodology-btn {
-    justify-content: start;
   }
   .hero .audit-date {
     gap: 7px;
