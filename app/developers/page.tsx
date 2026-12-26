@@ -91,14 +91,10 @@ export default function Page() {
         <section id="local-check">
           <h2>Check a branch locally</h2>
           <p>
-            Start beside your project with Git and Python 3.11 or newer. The CLI
-            uses the Python standard library. It reads local files without
+            Choose the upstream repository, even for a fork. Both options use
+            Git and Python 3.11 or newer. The scanner reads local files without
             uploading source, building your project or asking for a wallet.
           </p>
-          <pre>
-            <code>{`git clone ${source}.git
-cd solana-pq-readiness`}</code>
-          </pre>
           <Commands
             clients={clients.repos.map((r) => r.repo)}
             repos={snapshot.repos.map((r) => r.repo).sort()}
