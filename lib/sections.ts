@@ -117,6 +117,7 @@ export const reportPages = {
       "local-check": "Local CLI",
       "agent-setup": "Agent setup",
       "ci-check": "CI checks",
+      "check-guidance": "Review checks",
       "runtime-tests": "Runtime tests",
     },
   },
