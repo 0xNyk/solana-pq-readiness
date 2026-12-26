@@ -437,3 +437,71 @@
     visibility: hidden;
   }
 }
+.guidance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.guidance details {
+  border-top: 1px solid var(--line);
+}
+.guidance details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.guidance summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.guidance summary::-webkit-details-marker {
+  display: none;
+}
+.guidance summary code {
+  display: block;
+  color: var(--muted);
+}
+.guidance summary::after {
+  content: "+";
+  font: var(--text-lead) var(--mono-font);
+  color: var(--mint);
+}
+.guidance details[open] summary::after {
+  content: "−";
+}
+.guidance details[open], .guidance summary:hover {
+  background: var(--panel);
+}
+.guidance details[open] summary {
+  box-shadow: inset 3px 0 var(--mint);
+}
+.guidance details > div {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+}
+.guidance h4 {
+  margin: var(--space-3) 0 var(--space-1);
+}
+.guidance a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--mint);
+}
+.guidance .command code {
+  flex-basis: 100%;
+  font-family: var(--ui-font);
+}
+.guidance .command button {
+  order: -1;
+  margin-left: auto;
+}
+@media (max-width: 800px) {
+  .guidance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

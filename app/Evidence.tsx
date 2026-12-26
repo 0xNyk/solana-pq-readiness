@@ -361,6 +361,15 @@ export function Evidence({
                 {c.fix}
               </div>
             )}
+            {c.status !== "PASS" && (
+              <a
+                className="check-guide"
+                href={"/developers/#check-" + key}
+                aria-label={"How to test " + label}
+              >
+                How to test this check →
+              </a>
+            )}
             {!!c.evidence.length && (
               <div className="evidence-list">
                 {c.evidence.map((ev, i) => (

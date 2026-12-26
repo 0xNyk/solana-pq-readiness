@@ -5,6 +5,7 @@ import { reportPages } from "../../lib/sections";
 import clients from "../../data/constellation.json";
 import snapshot from "../../data/scoreboard.json";
 import Icon from "../Icon";
+import CheckGuidance from "./CheckGuidance";
 import TopUnblockers from "./TopUnblockers";
 
 import { rescoreUrl } from "../../lib/path";
@@ -148,8 +149,10 @@ export default function Page() {
             <p>
               Open the workflow run’s <strong>Summary</strong> tab. Each index
               lists the checks that lost points first, even if the total rose.
-              Match the check key to the JSON log or SARIF file for file and
-              line evidence. The score covers source checks only.
+              Open the check name for{" "}
+              <a href="#check-guidance">review guidance</a>. Use the key to find
+              any file and line evidence in the JSON log or SARIF file. The
+              score covers source checks only.
             </p>
             <p>
               For SDK upgrades,{" "}
@@ -215,6 +218,7 @@ export default function Page() {
             </p>
           </section>
         </ProjectSelection>
+        <CheckGuidance />
         <section id="runtime-tests">
           <h2>Test the behavior you changed</h2>
           <h3>12 KiB transaction sizes</h3>

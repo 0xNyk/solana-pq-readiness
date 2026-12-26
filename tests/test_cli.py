@@ -261,7 +261,10 @@ class SolPQCliTests(unittest.TestCase):
                 text = summary.read_text()
                 self.assertIn("Constellation", text)
                 self.assertIn("No regressions", text)
-                self.assertIn("dynamic_compute", text)
+                for result in (gated, con):
+                    for key in json.loads(result.stdout)["checks"]:
+                        self.assertIn(f"](https://solpq.xyz/developers/#check-{key})", text)
+                self.assertNotIn("example/local", text)
                 self.assertEqual(text.count("## SolPQ"), 2)
             with patch.dict(os.environ):
                 os.environ.pop("GITHUB_STEP_SUMMARY", None)
@@ -351,7 +354,8 @@ class SolPQCliTests(unittest.TestCase):
         for rule in driver["rules"]:
             self.assertTrue(rule["name"])
             self.assertTrue(rule["shortDescription"]["text"])
-            self.assertEqual(rule["helpUri"], "https://solpq.xyz/#scoring")
+            key = rule["id"].split("/")[-1]
+            self.assertEqual(rule["helpUri"], f"https://solpq.xyz/developers/#check-{key}")
 
         wire_results = [r for r in run["results"] if r["ruleId"] == "solpq/pq/wire_limit"]
         self.assertEqual(len(wire_results), 1)
@@ -450,7 +454,8 @@ class SolPQCliTests(unittest.TestCase):
             ],
         )
         for rule in driver["rules"]:
-            self.assertEqual(rule["helpUri"], "https://solpq.xyz/constellation/#scoring")
+            key = rule["id"].split("/")[-1]
+            self.assertEqual(rule["helpUri"], f"https://solpq.xyz/developers/#check-{key}")
 
         props = run["properties"]
         self.assertEqual(props["index"], "constellation")

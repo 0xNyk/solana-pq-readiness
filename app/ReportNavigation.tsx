@@ -74,13 +74,17 @@ export default function ReportNavigation({
     const fragment = location.hash;
     const target = document.getElementById(fragment.slice(1));
     // Reload can restore scroll without reopening nested result disclosures.
-    if (target) {
-      let disclosure = target.closest("details");
+    function revealFragment() {
+      let disclosure = document
+        .getElementById(location.hash.slice(1))
+        ?.closest("details");
       while (disclosure) {
         disclosure.open = true;
         disclosure = disclosure.parentElement?.closest("details") ?? null;
       }
     }
+    revealFragment();
+    window.addEventListener("hashchange", revealFragment);
     const navigation = performance.getEntriesByType("navigation")[0] as
       PerformanceNavigationTiming | undefined;
     const cancel = new AbortController();
@@ -125,6 +129,7 @@ export default function ReportNavigation({
     measure();
     return () => {
       cancel.abort();
+      window.removeEventListener("hashchange", revealFragment);
       observer.disconnect();
       cancelAnimationFrame(frame);
       nav.removeEventListener("scroll", measure);
