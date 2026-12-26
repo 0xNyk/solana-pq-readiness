@@ -1,4 +1,5 @@
 .flow {
+  container: network-flow / inline-size;
   display: grid;
   grid-template-columns: 1fr 24% 1fr;
   align-items: center;
@@ -244,5 +245,30 @@
   }
   .wires {
     display: none;
+  }
+}
+
+@container network-flow (width < 18rem) {
+  .flow .stations {
+    flex-direction: column;
+  }
+  .flow .stations button {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-3);
+    text-align: left;
+    padding-inline: var(--space-3);
+  }
+  .stations b,
+  .flow .stations small {
+    white-space: normal;
+  }
+  .flow .hub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .flow .hub a {
+    max-width: none;
+    text-align: left;
   }
 }

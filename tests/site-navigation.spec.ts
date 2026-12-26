@@ -5,7 +5,7 @@ test.describe("site navigation handoff", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Sections" }).click();
+    await page.getByRole("button", { name: "Sections", exact: true }).click();
     await expect(page.locator("#sections")).toBeVisible();
 
     await page.keyboard.press("Control+KeyK");
@@ -40,7 +40,7 @@ test.describe("site navigation handoff", () => {
     page,
   }) => {
     await page.goto("/transactions/");
-    await page.getByRole("button", { name: "Sections" }).click();
+    await page.getByRole("button", { name: "Sections", exact: true }).click();
     const menu = page.locator("#sections");
     await expect(
       menu.getByRole("link", { name: "Transactions", exact: true }),

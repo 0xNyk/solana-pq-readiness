@@ -269,3 +269,11 @@
     min-height: var(--target);
   }
 }
+
+.callouts :global(.tag-gold),
+.callouts :global(.tag-neutral),
+.callouts :global(.tag-muted) {
+  white-space: normal;
+  max-width: 100%;
+  border-radius: var(--action-radius);
+}

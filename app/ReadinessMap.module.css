@@ -257,7 +257,7 @@
   border: 0;
   padding: 0;
   gap: var(--space-2);
-  height: 32px;
+  min-height: 32px;
   color: var(--soft);
   white-space: normal;
 }
@@ -581,5 +581,16 @@
   }
   .mark [data-selected]::before {
     outline-color: Highlight;
+  }
+}
+
+@container repository-map (width < 18rem) {
+  .heading {
+    flex-wrap: wrap;
+  }
+  .mode,
+  .mode select {
+    min-width: 0;
+    width: 100%;
   }
 }
