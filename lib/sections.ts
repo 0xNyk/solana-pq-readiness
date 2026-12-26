@@ -64,6 +64,16 @@ export const reportPages = {
       "edgenet-probes": "Edgenet probes",
     },
   },
+  "/sync/": {
+    name: "Sync",
+    title: "SolPQ Sync",
+    description: "See what changed across Solana, trace V2 reader failures to the projects that rely on them and replay a finalized Edgenet payment.",
+    sections: {
+      "sync-changes": "What changed",
+      "dependency-graph": "Dependency graph",
+      "payment-replay": "Payment replay",
+    },
+  },
   "/developers/": {
     name: "Developers",
     title: "Check Solana PQ readiness in your checkout",

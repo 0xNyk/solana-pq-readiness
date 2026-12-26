@@ -39,6 +39,11 @@ export default function TopUnblockers() {
                 </div>
                 <div className={styles.actions}>
                   <a
+                    href={`/sync/?family=${encodeURIComponent(f.key)}#dependency-graph`}
+                  >
+                    Trace releases
+                  </a>
+                  <a
                     href={`/?track=runtime&upstream=${encodeURIComponent(f.key)}#repositories`}
                   >
                     View all {f.totalBlocked} repos
