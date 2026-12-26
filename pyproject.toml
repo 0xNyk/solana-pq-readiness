@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "solpq"
+version = "0.1.0"
+description = "Read SolPQ readiness reports or check a local Git checkout for Solana post-quantum and Constellation readiness."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["solana", "post-quantum", "txv2", "ml-dsa", "constellation", "security", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://solpq.xyz"
+Documentation = "https://solpq.xyz/developers/"
+Repository = "https://github.com/0xNyk/solana-pq-readiness"
+Issues = "https://github.com/0xNyk/solana-pq-readiness/issues"
+
+[project.scripts]
+solpq = "solpq:main"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "LICENSE",
+  "README.md",
+  "pyproject.toml",
+  "solpq.py",
+  "audit.py",
+  "constellation.py",
+  "verification/check.py",
+  "verification/replay.py",
+  "verification/runtime.py",
+  "verification/source.py",
+  "verification/Dependencies.lean",
+  "verification/PQ.lean",
+  "verification/Scopes.lean",
+  "verification/Scores.lean",
+  "verification/Source.lean",
+  "data/scoreboard.json",
+  "data/constellation.json",
+  "compat/boundaries.json",
+  "compat/kib12-caps.json",
+  "compat/no-reader.json",
+  "compat/projects.json",
+  "compat/results.json",
+  "compat/runtime-suite.json",
+  "compat/tx-lifecycle.json",
+  "compat/untested.json",
+  "compat/wires.json",
+  "compat/js/package-lock.json",
+  "compat/wallets/package-lock.json",
+]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"solpq.py" = "solpq.py"
+"audit.py" = "audit.py"
+"constellation.py" = "constellation.py"
+"verification/check.py" = "verification/check.py"
+"verification/replay.py" = "verification/replay.py"
+"verification/runtime.py" = "verification/runtime.py"
+"verification/source.py" = "verification/source.py"
+"verification/Dependencies.lean" = "verification/Dependencies.lean"
+"verification/PQ.lean" = "verification/PQ.lean"
+"verification/Scopes.lean" = "verification/Scopes.lean"
+"verification/Scores.lean" = "verification/Scores.lean"
+"verification/Source.lean" = "verification/Source.lean"
+"data/scoreboard.json" = "solpq_data/data/scoreboard.json"
+"data/constellation.json" = "solpq_data/data/constellation.json"
+"compat/boundaries.json" = "solpq_data/compat/boundaries.json"
+"compat/kib12-caps.json" = "solpq_data/compat/kib12-caps.json"
+"compat/no-reader.json" = "solpq_data/compat/no-reader.json"
+"compat/projects.json" = "solpq_data/compat/projects.json"
+"compat/results.json" = "solpq_data/compat/results.json"
+"compat/runtime-suite.json" = "solpq_data/compat/runtime-suite.json"
+"compat/tx-lifecycle.json" = "solpq_data/compat/tx-lifecycle.json"
+"compat/untested.json" = "solpq_data/compat/untested.json"
+"compat/wires.json" = "solpq_data/compat/wires.json"
+"compat/js/package-lock.json" = "solpq_data/compat/js/package-lock.json"
+"compat/wallets/package-lock.json" = "solpq_data/compat/wallets/package-lock.json"

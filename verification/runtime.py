@@ -9,7 +9,13 @@ from functools import cache
 from hashlib import sha256
 from pathlib import Path
 
-COMPAT = Path(__file__).resolve().parents[1] / "compat"
+_ROOT = Path(__file__).resolve().parents[1]
+_BUNDLED_COMPAT = _ROOT / "solpq_data" / "compat"
+COMPAT = (
+    _BUNDLED_COMPAT
+    if not (_ROOT / "compat" / "projects.json").is_file() and _BUNDLED_COMPAT.is_dir()
+    else _ROOT / "compat"
+)
 PACKAGES = {
     "jito-labs/jito-ts": "jito-ts",
     "anza-xyz/wallet-standard": "@solana/wallet-standard-wallet-adapter-base",
@@ -390,10 +396,54 @@ def verify_pins(repo, root):
         )
 
 
+def check_boundaries(rows, compat_dir=None):
+    expected = {
+        (size, n)
+        for cap in (8192, 12288)
+        for size in range(cap - 1, cap + 2)
+        for n in ((1, 2, 3) if cap == 12288 else (1, 2))
+    }
+    builds = {}
+    for row in rows:
+        key = (row["sdk"], row["version"])
+        pair = (row["bytes"], row["signers"])
+        cases = builds.setdefault(key, set())
+        if (
+            any(type(n) is not int for n in pair)
+            or pair in cases
+            or row["boundary"]
+            not in {
+                "read",
+                "wrong format",
+                "check",
+                "write",
+                "changed",
+                "exact",
+            }
+        ):
+            raise ValueError(f"Invalid boundary outcome for {key} {pair}")
+        cases.add(pair)
+    base = COMPAT if compat_dir is None else Path(compat_dir)
+    lock = json.loads((base / "js/package-lock.json").read_text())["packages"]
+    aliases = (
+        "web3js-v1",
+        "web3js-latest",
+        "web3js-experimental",
+        "kit",
+        "kit-experimental",
+        "gill",
+        "@metaplex-foundation/umi-bundle-defaults",
+    )
+    pinned = set()
+    for alias in aliases:
+        package = lock["node_modules/" + alias]
+        pinned.add((package.get("name", alias), package["version"]))
+    if builds.keys() != pinned or any(cases != expected for cases in builds.values()):
+        raise ValueError("Incomplete SDK boundary matrix")
+
+
 def attach_boundaries(evidence, profile):
     """Match offline size tests to exact builds. 12 KiB probes only count when V2 runtime tests pass."""
-    from compat.run import check_boundaries
-
     tests = profile["tests"]
     check_boundaries(tests)
     if datetime.fromisoformat(profile["tested_at"]).tzinfo is None:

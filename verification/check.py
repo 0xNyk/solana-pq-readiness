@@ -8,6 +8,12 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+_BUNDLED_DATA = ROOT / "solpq_data" / "data"
+DATA_DIR = (
+    _BUNDLED_DATA
+    if not (ROOT / "data" / "scoreboard.json").is_file() and _BUNDLED_DATA.is_dir()
+    else ROOT / "data"
+)
 LEAN = "lean"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 KEYS = {
@@ -360,7 +366,7 @@ def main():
 
     inventory = {item[1].lower() for item in audit.REPOS}
     for index in ("scoreboard", "constellation"):
-        data = json.loads((ROOT / "data" / f"{index}.json").read_text())
+        data = json.loads((DATA_DIR / f"{index}.json").read_text())
         if index == "scoreboard" and not {
             "check_stats",
             "grade_counts",

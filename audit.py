@@ -26,7 +26,12 @@ from verification.runtime import score_fields, verify_pins
 from verification.source import extractor, verify_sources
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+_BUNDLED_DATA = BASE_DIR / "solpq_data" / "data"
+DATA_DIR = (
+    _BUNDLED_DATA
+    if not (BASE_DIR / "data" / "scoreboard.json").is_file() and _BUNDLED_DATA.is_dir()
+    else BASE_DIR / "data"
+)
 BT = chr(96)
 
 # Tuple: (category, repo_slug, display_name, branch_override_or_None)
