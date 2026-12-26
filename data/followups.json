@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "repo": "rakurai-io/rakurai-validator",
+    "reason": "Rakurai 4.5.2 is out. We read the ranking code of 4.5.1. Update data/size-rules.json."
+  },
+  {
+    "repo": "solana-foundation/explorer",
+    "reason": "packages/parsers/package.json changed since the V2 test."
+  }
+]

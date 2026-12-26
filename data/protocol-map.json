@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T03:07:08+00:00",
+  "generatedAt": "2026-12-26T05:25:57+00:00",
   "source": {
     "kind": "GitHub pull-request state plus dated cluster observations",
-    "checkedAt": "2026-12-26T03:07:08+00:00",
+    "checkedAt": "2026-12-26T05:25:57+00:00",
     "refresh": "python3 scripts/protocol_map.py"
   },
   "proposals": [

@@ -1,6 +1,6 @@
 {
   "agave": "https://github.com/anza-xyz/agave/blob/ef32498ad32abaf554632189d9e98bf32e0a2fa8/feature-set/src/lib.rs",
-  "checkedAt": "2026-12-26T03:09:00+00:00",
+  "checkedAt": "2026-12-26T05:25:49+00:00",
   "documents": "https://github.com/solana-foundation/solana-improvement-documents/blob/eeeeb966deb9169b19a81cb03368b981b8d1cb31/",
   "features": [
     {
@@ -13,7 +13,7 @@
       "line": 2030,
       "mainnet": {
         "activationSlot": 326160000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "skip_rent_rewrites",
@@ -29,7 +29,7 @@
       "line": 2121,
       "mainnet": {
         "activationSlot": 274320000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "simplify_alt_bn128_syscall_error_codes",
@@ -44,7 +44,7 @@
       },
       "line": 2149,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "enable_big_mod_exp_syscall",
@@ -60,7 +60,7 @@
       "line": 2226,
       "mainnet": {
         "activationSlot": 429840000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "syscall_parameter_address_restrictions",
@@ -76,7 +76,7 @@
       "line": 2230,
       "mainnet": {
         "activationSlot": 473472000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "virtual_address_space_adjustments",
@@ -92,7 +92,7 @@
       "line": 2238,
       "mainnet": {
         "activationSlot": 282096004,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "last_restart_slot_sysvar",
@@ -107,7 +107,7 @@
       },
       "line": 2255,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "no account"
       },
       "name": "enable_loader_v4",
@@ -123,7 +123,7 @@
       "line": 2292,
       "mainnet": {
         "activationSlot": 326592000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "disable_rent_fees_collection",
@@ -139,7 +139,7 @@
       "line": 2309,
       "mainnet": {
         "activationSlot": 320976000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "add_new_reserved_account_keys",
@@ -155,7 +155,7 @@
       "line": 2358,
       "mainnet": {
         "activationSlot": 320112000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reward_full_priority_fee",
@@ -171,7 +171,7 @@
       "line": 2362,
       "mainnet": {
         "activationSlot": 311904000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "abort_on_invalid_curve",
@@ -187,7 +187,7 @@
       "line": 2366,
       "mainnet": {
         "activationSlot": 321840000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "get_sysvar_syscall_enabled",
@@ -203,7 +203,7 @@
       "line": 2370,
       "mainnet": {
         "activationSlot": 324864000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "migrate_feature_gate_program_to_core_bpf",
@@ -219,7 +219,7 @@
       "line": 2375,
       "mainnet": {
         "activationSlot": 325296000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "migrate_config_program_to_core_bpf",
@@ -235,7 +235,7 @@
       "line": 2379,
       "mainnet": {
         "activationSlot": 330912000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_get_epoch_stake_syscall",
@@ -251,7 +251,7 @@
       "line": 2383,
       "mainnet": {
         "activationSlot": 329184000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "migrate_address_lookup_table_program_to_core_bpf",
@@ -267,7 +267,7 @@
       "line": 2387,
       "mainnet": {
         "activationSlot": 315792000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "zk_elgamal_proof_program_enabled",
@@ -283,7 +283,7 @@
       "line": 2395,
       "mainnet": {
         "activationSlot": 308448000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "ed25519_precompile_verify_strict",
@@ -299,7 +299,7 @@
       "line": 2399,
       "mainnet": {
         "activationSlot": 328320000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "move_precompile_verification_to_svm",
@@ -315,7 +315,7 @@
       "line": 2403,
       "mainnet": {
         "activationSlot": 327024000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "relax_transaction_loading_constraints",
@@ -331,7 +331,7 @@
       "line": 2407,
       "mainnet": {
         "activationSlot": 305424000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "partitioned_epoch_rewards_superfeature",
@@ -346,7 +346,7 @@
       },
       "line": 2413,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "no account"
       },
       "name": "disable_sbpf_v0_execution",
@@ -362,7 +362,7 @@
       "line": 2422,
       "mainnet": {
         "activationSlot": 349488000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_sbpf_v1_deployment_and_execution",
@@ -378,7 +378,7 @@
       "line": 2426,
       "mainnet": {
         "activationSlot": 356400000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_sbpf_v2_deployment_and_execution",
@@ -394,7 +394,7 @@
       "line": 2430,
       "mainnet": {
         "activationSlot": 428976000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_sbpf_v3_deployment_and_execution",
@@ -410,7 +410,7 @@
       "line": 2435,
       "mainnet": {
         "activationSlot": 479952000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "disable_sbpf_v0_v1_v2_deployment",
@@ -426,7 +426,7 @@
       "line": 2439,
       "mainnet": {
         "activationSlot": 350352004,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "remove_accounts_executable_flag_checks",
@@ -442,7 +442,7 @@
       "line": 2447,
       "mainnet": {
         "activationSlot": 347328000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "accounts_lt_hash",
@@ -458,7 +458,7 @@
       "line": 2451,
       "mainnet": {
         "activationSlot": 353376000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "snapshots_lt_hash",
@@ -474,7 +474,7 @@
       "line": 2455,
       "mainnet": {
         "activationSlot": 348624000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "remove_accounts_delta_hash",
@@ -490,7 +490,7 @@
       "line": 2459,
       "mainnet": {
         "activationSlot": 345600000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_secp256r1_precompile",
@@ -506,7 +506,7 @@
       "line": 2463,
       "mainnet": {
         "activationSlot": 355536000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "migrate_stake_program_to_core_bpf",
@@ -522,7 +522,7 @@
       "line": 2467,
       "mainnet": {
         "activationSlot": 327888000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "deplete_cu_meter_on_vm_failure",
@@ -538,7 +538,7 @@
       "line": 2471,
       "mainnet": {
         "activationSlot": 327456000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reserve_minimal_cus_for_builtin_instructions",
@@ -554,7 +554,7 @@
       "line": 2475,
       "mainnet": {
         "activationSlot": 332640000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "raise_block_limits_to_50m",
@@ -570,7 +570,7 @@
       "line": 2479,
       "mainnet": {
         "activationSlot": 361152000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "fix_alt_bn128_multiplication_input_length",
@@ -586,7 +586,7 @@
       "line": 2487,
       "mainnet": {
         "activationSlot": 411696000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "relax_intrabatch_account_locks",
@@ -602,7 +602,7 @@
       "line": 2491,
       "mainnet": {
         "activationSlot": 349056000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "disable_partitioned_rent_collection",
@@ -618,7 +618,7 @@
       "line": 2495,
       "mainnet": {
         "activationSlot": 363312000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_vote_address_leader_schedule",
@@ -634,7 +634,7 @@
       "line": 2499,
       "mainnet": {
         "activationSlot": 384480000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "require_static_nonce_account",
@@ -650,7 +650,7 @@
       "line": 2503,
       "mainnet": {
         "activationSlot": 355104000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "raise_block_limits_to_60m",
@@ -666,7 +666,7 @@
       "line": 2507,
       "mainnet": {
         "activationSlot": 346032000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "mask_out_rent_epoch_in_vm_serialization",
@@ -682,7 +682,7 @@
       "line": 2515,
       "mainnet": {
         "activationSlot": 381888000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "formalize_loaded_transaction_data_size",
@@ -698,7 +698,7 @@
       "line": 2519,
       "mainnet": {
         "activationSlot": 459648000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "alpenglow",
@@ -714,7 +714,7 @@
       "line": 2523,
       "mainnet": {
         "activationSlot": 440208000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reduce_slot_time_to_350ms",
@@ -730,7 +730,7 @@
       "line": 2527,
       "mainnet": {
         "activationSlot": 441936000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reduce_slot_time_to_300ms",
@@ -746,7 +746,7 @@
       "line": 2531,
       "mainnet": {
         "activationSlot": 447552000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reduce_slot_time_to_250ms",
@@ -762,7 +762,7 @@
       "line": 2535,
       "mainnet": {
         "activationSlot": 454464000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "reduce_slot_time_to_200ms",
@@ -778,7 +778,7 @@
       "line": 2547,
       "mainnet": {
         "activationSlot": 435888000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "raise_block_limits_to_100m",
@@ -794,7 +794,7 @@
       "line": 2551,
       "mainnet": {
         "activationSlot": 379296000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "raise_account_cu_limit",
@@ -809,7 +809,7 @@
       },
       "line": 2555,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_cpi_nesting_limit_to_8",
@@ -825,7 +825,7 @@
       "line": 2559,
       "mainnet": {
         "activationSlot": 403920000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enforce_fixed_fec_set",
@@ -841,7 +841,7 @@
       "line": 2563,
       "mainnet": {
         "activationSlot": 476928000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enforce_correct_proof_size",
@@ -856,7 +856,7 @@
       },
       "line": 2567,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "stricter_shred_validation",
@@ -872,7 +872,7 @@
       "line": 2571,
       "mainnet": {
         "activationSlot": 410400000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "provide_instruction_data_offset_in_vm_r2",
@@ -888,7 +888,7 @@
       "line": 2575,
       "mainnet": {
         "activationSlot": 422928004,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "create_account_allow_prefund",
@@ -904,7 +904,7 @@
       "line": 2579,
       "mainnet": {
         "activationSlot": 404352000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "static_instruction_limit",
@@ -920,7 +920,7 @@
       "line": 2583,
       "mainnet": {
         "activationSlot": 434160000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "discard_unexpected_data_complete_shreds",
@@ -936,7 +936,7 @@
       "line": 2588,
       "mainnet": {
         "activationSlot": 409968000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "vote_state_v4",
@@ -952,7 +952,7 @@
       "line": 2589,
       "mainnet": {
         "activationSlot": 408672000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "switch_to_chacha8_turbine",
@@ -968,7 +968,7 @@
       "line": 2593,
       "mainnet": {
         "activationSlot": 428112000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "delay_commission_updates",
@@ -984,7 +984,7 @@
       "line": 2597,
       "mainnet": {
         "activationSlot": 403056000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "increase_cpi_account_info_limit",
@@ -1000,7 +1000,7 @@
       "line": 2601,
       "mainnet": {
         "activationSlot": 407376000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "deprecate_rent_exemption_threshold",
@@ -1016,7 +1016,7 @@
       "line": 2605,
       "mainnet": {
         "activationSlot": 406080000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "poseidon_enforce_padding",
@@ -1032,7 +1032,7 @@
       "line": 2609,
       "mainnet": {
         "activationSlot": 406944000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "fix_alt_bn128_pairing_length_check",
@@ -1048,7 +1048,7 @@
       "line": 2617,
       "mainnet": {
         "activationSlot": 425088000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "alt_bn128_little_endian",
@@ -1064,7 +1064,7 @@
       "line": 2621,
       "mainnet": {
         "activationSlot": 431568000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "bls_pubkey_management_in_vote_account",
@@ -1080,7 +1080,7 @@
       "line": 2625,
       "mainnet": {
         "activationSlot": 412992000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "relax_programdata_account_check_migration",
@@ -1096,7 +1096,7 @@
       "line": 2629,
       "mainnet": {
         "activationSlot": 425520000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_alt_bn128_g2_syscalls",
@@ -1112,7 +1112,7 @@
       "line": 2633,
       "mainnet": {
         "activationSlot": 433296000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "commission_rate_in_basis_points",
@@ -1128,7 +1128,7 @@
       "line": 2637,
       "mainnet": {
         "activationSlot": 445392000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "custom_commission_collector",
@@ -1144,7 +1144,7 @@
       "line": 2641,
       "mainnet": {
         "activationSlot": 425952004,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_bls12_381_syscall",
@@ -1160,7 +1160,7 @@
       "line": 2645,
       "mainnet": {
         "activationSlot": 444096000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "set_lamports_per_byte_to_6333",
@@ -1176,7 +1176,7 @@
       "line": 2649,
       "mainnet": {
         "activationSlot": 446256000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "set_lamports_per_byte_to_5080",
@@ -1192,7 +1192,7 @@
       "line": 2653,
       "mainnet": {
         "activationSlot": 479520000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "set_lamports_per_byte_to_2575",
@@ -1207,7 +1207,7 @@
       },
       "line": 2657,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "set_lamports_per_byte_to_1322",
@@ -1222,7 +1222,7 @@
       },
       "line": 2661,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "set_lamports_per_byte_to_696",
@@ -1238,7 +1238,7 @@
       "line": 2665,
       "mainnet": {
         "activationSlot": 423792000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "remove_simple_vote_from_cost_model",
@@ -1254,7 +1254,7 @@
       "line": 2669,
       "mainnet": {
         "activationSlot": 432000000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "limit_instruction_accounts",
@@ -1269,7 +1269,7 @@
       },
       "line": 2673,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "block_revenue_sharing",
@@ -1284,7 +1284,7 @@
       },
       "line": 2677,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "no account"
       },
       "name": "vote_account_initialize_v2",
@@ -1300,7 +1300,7 @@
       "line": 2681,
       "mainnet": {
         "activationSlot": 428544000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "validate_chained_block_id",
@@ -1316,7 +1316,7 @@
       "line": 2685,
       "mainnet": {
         "activationSlot": 434592000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "validator_admission_ticket",
@@ -1332,7 +1332,7 @@
       "line": 2689,
       "mainnet": {
         "activationSlot": 476064000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "direct_account_pointers_in_program_input",
@@ -1348,7 +1348,7 @@
       "line": 2693,
       "mainnet": {
         "activationSlot": 427248000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "upgrade_bpf_stake_program_to_v5",
@@ -1364,7 +1364,7 @@
       "line": 2697,
       "mainnet": {
         "activationSlot": 432864000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "loader_v3_minimum_extend_program_size",
@@ -1380,7 +1380,7 @@
       "line": 2701,
       "mainnet": {
         "activationSlot": 476496000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_sha512_syscall",
@@ -1396,7 +1396,7 @@
       "line": 2702,
       "mainnet": {
         "activationSlot": 443664000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "relax_post_exec_min_balance_check",
@@ -1412,7 +1412,7 @@
       "line": 2706,
       "mainnet": {
         "activationSlot": 447120000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "enable_tx_v1",
@@ -1428,7 +1428,7 @@
       "line": 2707,
       "mainnet": {
         "activationSlot": 435456000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "define_ltds_fee_only_semantics",
@@ -1443,7 +1443,7 @@
       },
       "line": 2711,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "set_lamports_per_byte_to_6960",
@@ -1459,7 +1459,7 @@
       "line": 2715,
       "mainnet": {
         "activationSlot": 428544000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "validate_chained_block_id_2",
@@ -1475,7 +1475,7 @@
       "line": 2719,
       "mainnet": {
         "activationSlot": 443232000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "upgrade_bpf_stake_program_to_v5_1",
@@ -1490,7 +1490,7 @@
       },
       "line": 2723,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "alpenglow_fast_leader_handover",
@@ -1505,7 +1505,7 @@
       },
       "line": 2727,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "relax_fee_payer_constraint",
@@ -1520,7 +1520,7 @@
       },
       "line": 2731,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "double_disinflation_rate",
@@ -1536,7 +1536,7 @@
       "line": 2735,
       "mainnet": {
         "activationSlot": 477360000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "remove_inactive_stakes",
@@ -1552,7 +1552,7 @@
       "line": 2739,
       "mainnet": {
         "activationSlot": 480384000,
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "activated"
       },
       "name": "loader_v3_set_program_data_to_elf_length",
@@ -1567,7 +1567,7 @@
       },
       "line": 2743,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "early_instruction_trace_overflow_detection",
@@ -1582,7 +1582,7 @@
       },
       "line": 2747,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "unbound_loader_v3_instruction_data",
@@ -1597,7 +1597,7 @@
       },
       "line": 2751,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "pass_input_metadata_in_vm_r3_r5",
@@ -1612,7 +1612,7 @@
       },
       "line": 2755,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "secp256r1_syscall_enabled",
@@ -1627,7 +1627,7 @@
       },
       "line": 2759,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "single_program_runtime_environment",
@@ -1642,7 +1642,7 @@
       },
       "line": 2763,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "loader_v3_allow_prefunded_programdata",
@@ -1657,7 +1657,7 @@
       },
       "line": 2767,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "core_bpf_hash_validation",
@@ -1672,7 +1672,7 @@
       },
       "line": 2771,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "loader_v3_remove_extend_program",
@@ -1687,7 +1687,7 @@
       },
       "line": 2775,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "remove_runtime_float_ops",
@@ -1702,7 +1702,7 @@
       },
       "line": 2783,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "increase_tx_v1_account_lock_limit_96",
@@ -1712,7 +1712,7 @@
       "address": "GzNCNwQRTZdmHuhgfQ7PYFYX57Sd6Y2is1f5JeDDJTeZ",
       "line": 2787,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "invoke_signed_v2",
@@ -1727,7 +1727,7 @@
       },
       "line": 2795,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_block_limit_200ms_60m",
@@ -1742,7 +1742,7 @@
       },
       "line": 2799,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_block_limit_200ms_70m",
@@ -1757,7 +1757,7 @@
       },
       "line": 2803,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_block_limit_200ms_80m",
@@ -1772,7 +1772,7 @@
       },
       "line": 2807,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_block_limit_200ms_90m",
@@ -1787,7 +1787,7 @@
       },
       "line": 2811,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "raise_block_limit_200ms_100m",
@@ -1797,7 +1797,7 @@
       "address": "CqijsG1WUeeLRtFNE89UdY7Z1cnhJ4WLgrSS4knP4xSY",
       "line": 2815,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "increase_tx_v1_account_lock_limit_128",
@@ -1812,7 +1812,7 @@
       },
       "line": 2819,
       "mainnet": {
-        "observedSlot": 486041612,
+        "observedSlot": 486079625,
         "state": "system account"
       },
       "name": "reject_unregistered_static_syscalls",
