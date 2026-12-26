@@ -283,9 +283,14 @@ test("block capacity follows the chosen data limit", async ({ page }) => {
   const row = section.getByRole("row", { name: /^ML-DSA-44/ });
   const { kept } = capacity.schemes["ML-DSA-44"];
   const cell = (id: keyof typeof kept) => Math.round(kept[id][5]) + "%";
-  await section.getByRole("img").hover();
+  const plot = section.getByRole("img");
   const tip = section.getByText(/^\d+M compute units/);
-  expect((await tip.boundingBox())!.width).toBeLessThan(260);
+  // A fragment jump can move the plot after the first pointer event.
+  await expect(async () => {
+    await plot.hover();
+    await expect(tip).toBeVisible({ timeout: 500 });
+    expect((await tip.boundingBox())?.width).toBeLessThan(260);
+  }).toPass({ timeout: 5000 });
   for (const [i, value] of kept.agave.entries())
     await expect(row.getByRole("cell").nth(i + 1)).toContainText(
       Math.round(value) + "%",
