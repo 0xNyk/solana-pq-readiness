@@ -38,7 +38,10 @@ jobs:
       - name: Replay both indexes with Lean
         run: python3 verification/check.py
       - name: Test scanner rules and refresh failures
-        run: python3 scripts/run_tests.py
+        run: |
+          python3 scripts/run_tests.py
+          python3 scripts/resolve_dependencies.py --check
+          python3 scripts/validator_deployments.py --check
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -54,6 +57,23 @@ jobs:
         run: |
           npm run bench:offline -- --rows
           python3 fixtures/crosscheck.py --offline
+
+  payment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Reproduce the payment evidence from clean installs
+        run: |
+          npm ci --ignore-scripts --prefix compat/apps --no-audit --no-fund
+          npm ci --ignore-scripts --prefix compat/js --no-audit --no-fund
+          node compat/apps/payment.mjs
 
   site:
     runs-on: ubuntu-24.04

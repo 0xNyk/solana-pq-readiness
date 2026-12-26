@@ -4,7 +4,7 @@ import payment from "../../data/payment.json";
 import { source } from "../../lib/site";
 import s from "./sync.module.css";
 
-export default function Payment() {
+export function ReplayButton() {
   const [state, setState] = useState("Ready");
   const [error, setError] = useState("");
   async function run() {
@@ -19,6 +19,18 @@ export default function Payment() {
       setError(err instanceof Error ? err.message : "Could not load verifier");
     }
   }
+  return (
+    <div className={s.run}>
+      <button disabled={state === "Checking…"} onClick={run}>
+        Replay payment
+      </button>
+      <strong role="status" data-pass={state === "Replay passed"}>
+        {state} {error}
+      </strong>
+    </div>
+  );
+}
+export default function Payment() {
   const { transfer, kit, fee, slot } = payment;
   const num = (n: number) => n.toLocaleString("en-US");
   return (
@@ -66,14 +78,7 @@ export default function Payment() {
           </li>
         </ol>
         <small>Transaction ID · {payment.id}</small>
-        <div className={s.run}>
-          <button disabled={state === "Checking…"} onClick={run}>
-            Replay payment
-          </button>
-          <strong role="status" data-pass={state === "Replay passed"}>
-            {state} {error}
-          </strong>
-        </div>
+        <ReplayButton />
       </div>
       <p>
         <a href="/payment.json">Download receipt JSON ↓</a> ·{" "}
@@ -86,7 +91,8 @@ export default function Payment() {
         The capture matched the wire against the finalized block. Replay trusts
         that saved RPC record for finality. This example covers one experimental
         Kit build on Edgenet.{" "}
-        <a href="/transactions/#sdk-tests">Compare published SDK tests</a>
+        <a href="/transactions/#sdk-tests">Compare published SDK tests</a> ·{" "}
+        <a href="/interop/#payment-readers">Compare three payment readers</a>
       </p>
     </section>
   );

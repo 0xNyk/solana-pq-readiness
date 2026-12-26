@@ -138,6 +138,13 @@ export default function Page() {
             <h2>Catch regressions in CI</h2>
             <Workflow template={workflow} />
             <p>
+              For SDK upgrades,{" "}
+              <a href="/interop/#release-matrix">
+                compare releases and trace downstream projects
+              </a>{" "}
+              before choosing a build to retest.
+            </p>
+            <p>
               To run the gate elsewhere, set <code>BASE_SHA</code> to the PR
               base commit and make sure the checkout contains it. The exit code
               tells you the result.

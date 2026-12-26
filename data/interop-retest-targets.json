@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "package": "@solana/web3.js",
+      "repository": "solana-foundation/solana-web3.js",
+      "baseline": "1.99.0",
+      "preview": "4.0.0-experimental-20261223183733"
+    },
+    {
+      "package": "@solana/kit",
+      "repository": "anza-xyz/kit",
+      "baseline": "8.7.0",
+      "preview": "8.7.0-experimental-20261222145545"
+    }
+  ]
+}

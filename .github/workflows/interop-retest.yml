@@ -1,0 +1,75 @@
+name: Advisory interop release retest
+on:
+  repository_dispatch:
+    types: [solpq-sdk-release]
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Optional exact package, @solana/web3.js or @solana/kit"
+        required: false
+        type: string
+      version:
+        description: "Optional exact version to test alongside the pinned baseline and preview"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: interop-retest
+  cancel-in-progress: false
+jobs:
+  retest:
+    if: github.repository == '0xNyk/solana-pq-readiness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Retest released SDKs against saved V2 wires
+        id: retest
+        continue-on-error: true
+        env:
+          INPUT_PACKAGE: ${{ inputs.package || github.event.client_payload.package }}
+          INPUT_VERSION: ${{ inputs.version || github.event.client_payload.version }}
+        run: |
+          args=(--output "$RUNNER_TEMP/interop-retest.json")
+          if [ -n "$INPUT_PACKAGE" ]; then args+=("--package=$INPUT_PACKAGE"); fi
+          if [ -n "$INPUT_VERSION" ]; then args+=("--version=$INPUT_VERSION"); fi
+          python3 scripts/interop_retest.py --fail-on-regression "${args[@]}"
+      - name: Summarize advisory results
+        if: always()
+        run: |
+          python3 - "$RUNNER_TEMP/interop-retest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          report=json.load(open(sys.argv[1]))
+          print("### Advisory interop retest\n")
+          print("The probe uses only saved public V2 fixtures. It opens no wallet, sends no transaction and does not change published scores.\n")
+          print("| Package | Version | Legacy/V0/V1 | V2 | Affected leads |")
+          print("| --- | --- | ---: | ---: | ---: |")
+          for target in report["runs"]:
+              for run in target["runs"]:
+                  if run["version"] in target["incomplete"]:
+                      print(f'| {target["package"]} | {run["version"]} | Incomplete | Incomplete | — |')
+                      continue
+                  print(f'| {target["package"]} | {run["version"]} | {run.get("controls_passed", 0)}/3 | {run.get("v2_passed", 0)}/4 | {len(target["affected_repositories"])} |')
+              for regression in target.get("regressions", []):
+                  print(f'- **Regression** `{target["package"]}` `{regression["transaction"]}`. {regression["message"]}.')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: interop-retest
+          path: ${{ runner.temp }}/interop-retest.json
+          retention-days: 30
+      - name: Fail after retaining regression evidence
+        if: steps.retest.outcome == 'failure'
+        run: exit 1

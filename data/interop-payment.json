@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scenario": "edgenet.system-transfer.v1",
+  "mode": "offline-replay",
+  "receipt": {
+    "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+    "slot": 1119607,
+    "observedAt": "2026-12-26T02:54:55.932Z",
+    "transactionId": "48816401b2a0055b13662055b818e15d58beb9c420e454e0da94dedd9fa0baf7",
+    "wireSha256": "bf1bc21f778b8da3f55553fb773d5105514c3e1124988564cb5d65bef9bc2800",
+    "bytes": 3898,
+    "transfer": {
+      "source": "Fc5j2shhKs7bcFu34j6ioy9Ph9ftH3Un7FyjsSWsPXif",
+      "destination": "EfSVs3Bch1BEZZMVW5SvSfMF5YSnECMDF91W6TmahU46",
+      "lamports": 900880
+    }
+  },
+  "messageSha256": "c2050c2205be3c442eac146a74dc3cd9ab20f9ae739ee5cf9a28548f8ac9bcfe",
+  "readers": [
+    {
+      "name": "Solana Explorer",
+      "repo": "solana-foundation/explorer",
+      "revision": "c3a7400e0a9d3929380c357063af2f53411d805e",
+      "entry": "decodeWireTransaction",
+      "usesKit": "8.6.0",
+      "checks": [
+        "transfer",
+        "message",
+        "transactionId"
+      ]
+    },
+    {
+      "name": "Agave transaction view",
+      "repo": "blueshift-gg/agave-sdk",
+      "revision": "c166a83aac9916df582248527c81256b0e2aec05",
+      "entry": "TransactionView::try_new_sanitized",
+      "checks": [
+        "transfer",
+        "message"
+      ]
+    },
+    {
+      "name": "Solana Kit",
+      "repo": "anza-xyz/kit",
+      "revision": "8.7.0-experimental-20261222145545",
+      "entry": "getTransactionDecoder",
+      "checks": [
+        "transfer",
+        "transactionId",
+        "roundTrip"
+      ]
+    }
+  ],
+  "inputs": {
+    "data/payment.json": "5c691b022375f6b4b79db6d91278936a2fbffca613543f1426c231f9145d66d7",
+    "compat/apps/payment.mjs": "567f41ba774ed3ae49bc94c157cb1cf034dad1ecd1503a9314bc17651cd0dbe7",
+    "compat/apps/package-lock.json": "5a6c60bb8c5ac700a34865458f202a5cda50eafc437dd6b7028cf863fcdf4acb",
+    "compat/js/payment.mjs": "30c91402d78e3fc9eebcfbf301fdab736b28208b2a7b45f0e0a58c883a2fffe9",
+    "compat/js/package-lock.json": "5e2e8036654a4419553d7a6ff486ef4b31606e26d148f28de15f315e72d1716b",
+    "compat/edgenet/Cargo.lock": "444848b753d15f23abdc608242c3793927a4c6d3d0a29e4ed3b6f9035d0f9b99",
+    "compat/edgenet/Cargo.toml": "a5bb5df2e191a3ae8ab9aebabf4b433f082c0d3cc9f534ae5fad367e18d7120d",
+    "compat/edgenet/src/main.rs": "0091994fff816139b1887a3070ef600964ab5cbdf6a7bc5bb67810e15a194311"
+  },
+  "testedAt": "2026-12-26T11:37:24.333Z",
+  "toolchain": {
+    "node": "v22.23.4",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  }
+}

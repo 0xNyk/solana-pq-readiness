@@ -12,6 +12,7 @@ export function GET() {
       ...overview,
       releaseActivity,
     },
+    interop: "/interop.json",
     payment: "/payment.json",
   });
 }

@@ -1,0 +1,147 @@
+{
+  "deployment": {
+    "cluster": "Edgenet",
+    "source": "https://edgenet.solana.com/info.json",
+    "observed_at": "2026-12-23T15:32:04Z",
+    "genesis_hash": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+    "status": "running",
+    "node_count": 8,
+    "builds": [
+      {
+        "client": "agave",
+        "repo": "apfitzge/agave",
+        "commit": "4a6dd2f873daba301e5e67733742a0cde7295a42",
+        "commit_short": "4a6dd2f8",
+        "nodes": 8,
+        "source": "https://github.com/apfitzge/agave/commit/4a6dd2f873daba301e5e67733742a0cde7295a42",
+        "indexed_commit": "6f54b247b0a5ebcf26bf4ed6cc4bca1f69ffb5d7",
+        "indexed_commit_short": "6f54b247",
+        "release": {
+          "state": "not tracked"
+        },
+        "snapshot_relation": "different source snapshot",
+        "indexed_parser": {
+          "package": "agave-transaction-view",
+          "version": "c166a83a",
+          "fixtures": 4,
+          "passed": 4,
+          "tested_at": "2026-12-25T22:56+00:00"
+        },
+        "deployment_parser_relation": "not published by the deployment record"
+      }
+    ],
+    "limits": [
+      "Deployment counts are aggregated. Host addresses, node identities and vote accounts are deliberately omitted.",
+      "A deployment record is not a measurement of stake, load, transaction acceptance or mainnet adoption.",
+      "Proposal status, implementation evidence, feature observations and deployment records are retained as separate evidence types."
+    ],
+    "schema_version": 1,
+    "generated_at": "2026-12-26T11:34:08Z",
+    "release_registry_generated_at": "2026-12-26T05:25:49Z",
+    "source_snapshot_generated_at": "2026-12-26T10:20:25Z",
+    "activations": [
+      {
+        "id": "SIMD-0742",
+        "title": "Increase TxV1 Size Limit to 8192 Bytes",
+        "proposal_state": "closed",
+        "feature_gate": {
+          "state": "observed",
+          "activation": "observed_on_cluster",
+          "observations": [
+            {
+              "cluster": "Edgenet",
+              "value": "active",
+              "observedAt": "2026-12-24",
+              "evidenceUrl": "https://github.com/0xNyk/solana-pq-readiness/blob/47db1b1bed6f3378926d6c5b7516e397e5e74047/lib/roadmap.ts"
+            }
+          ]
+        },
+        "implementations": [
+          {
+            "client": "Agave",
+            "status": "merged",
+            "url": "https://github.com/anza-xyz/agave-block-production/pull/106"
+          },
+          {
+            "client": "Firedancer",
+            "status": "open",
+            "url": "https://github.com/firedancer-io/firedancer/pull/13199"
+          }
+        ]
+      },
+      {
+        "id": "SIMD-0759",
+        "title": "Typed Transaction Signers",
+        "proposal_state": "closed",
+        "feature_gate": {
+          "state": "observed",
+          "activation": "observed_on_cluster",
+          "observations": [
+            {
+              "cluster": "Edgenet",
+              "value": "active",
+              "observedAt": "2026-12-24",
+              "evidenceUrl": "https://github.com/0xNyk/solana-pq-readiness/blob/47db1b1bed6f3378926d6c5b7516e397e5e74047/lib/roadmap.ts"
+            }
+          ]
+        },
+        "implementations": [
+          {
+            "client": "Agave",
+            "status": "development",
+            "url": "https://solana.com/upgrades/post-quantum-transaction-signing"
+          },
+          {
+            "client": "Firedancer",
+            "status": "open",
+            "url": "https://github.com/firedancer-io/firedancer/pull/13202"
+          }
+        ]
+      },
+      {
+        "id": "SIMD-0772",
+        "title": "Post Quantum Consensus Safety",
+        "proposal_state": "closed",
+        "feature_gate": {
+          "state": "unmapped",
+          "activation": "not_measured",
+          "observations": []
+        },
+        "implementations": [
+          {
+            "client": "Agave",
+            "status": "draft",
+            "url": "https://github.com/anza-xyz/agave/pull/17677"
+          },
+          {
+            "client": "Firedancer",
+            "status": "not_found",
+            "url": null
+          }
+        ]
+      },
+      {
+        "id": "SIMD-0791",
+        "title": "Increase TxV1 and TxV2 Size Limit to 12 KiB",
+        "proposal_state": "open",
+        "feature_gate": {
+          "state": "unmapped",
+          "activation": "not_measured",
+          "observations": []
+        },
+        "implementations": [
+          {
+            "client": "Agave",
+            "status": "not_found",
+            "url": null
+          },
+          {
+            "client": "Firedancer",
+            "status": "not_found",
+            "url": null
+          }
+        ]
+      }
+    ]
+  }
+}

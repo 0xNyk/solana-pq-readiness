@@ -1,0 +1,16 @@
+import { matrix, replay } from "../../lib/interop-report";
+import { resolved } from "../../lib/resolved";
+import { deployment } from "../../data/validator-deployments.json";
+import { source } from "../../lib/site";
+export const dynamic = "force-static";
+export function GET() {
+  return Response.json({
+    schemaVersion: 1,
+    scenario: replay,
+    receipt: "/payment.json",
+    matrix,
+    dependencies: resolved,
+    deployment,
+    retests: source + "/actions/workflows/interop-retest.yml",
+  });
+}

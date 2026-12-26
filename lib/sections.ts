@@ -90,6 +90,19 @@ export const reportPages = {
       "payment-replay": "Payment replay",
     },
   },
+  "/interop/": {
+    name: "Interop",
+    title: "SolPQ Interop",
+    description:
+      "Replay an Edgenet payment across three readers, compare stable and preview builds, and trace a dependency change to the projects that need a retest.",
+    sections: {
+      "payment-readers": "Payment readers",
+      "release-matrix": "Release matrix",
+      "resolved-dependencies": "Resolved dependencies",
+      validators: "Validators",
+      "release-retests": "Automated retests",
+    },
+  },
   "/developers/": {
     name: "Developers",
     title: "Check Solana PQ readiness in your checkout",

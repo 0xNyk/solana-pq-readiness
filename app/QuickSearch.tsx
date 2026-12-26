@@ -26,6 +26,11 @@ const pages: Result[] = [
     "/sync/?view=3d#dependency-graph",
   ],
   ["SolPQ Pulse", "Updates, news, network status and subscriptions", "/pulse/"],
+  [
+    "SolPQ Interop",
+    "Payment readers, SDK versions, resolved dependencies and retests",
+    "/interop/",
+  ],
   ["SolPQ Sync", "Infrastructure, releases and protocol gates", "/sync/"],
   [
     "Developer guide",

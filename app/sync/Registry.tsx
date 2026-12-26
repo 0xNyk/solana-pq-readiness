@@ -2,6 +2,7 @@
 import { useSyncLocation } from "./useSyncLocation";
 import { useCallback, useState } from "react";
 import Flow from "./Flow";
+import { evidenceLabels } from "../../lib/evidence-labels";
 import type { Registry } from "../../lib/infrastructure";
 import { reportPath, guideLink } from "../../lib/site";
 import s from "./sync.module.css";
@@ -60,12 +61,17 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
           " " +
           t.version +
           " · " +
+          evidenceLabels[t.status] +
+          " · " +
           t.passed +
           "/" +
           t.fixtures +
           " V2 fixtures",
-        url: reportPath(t.repo),
-        source: "Test evidence",
+        url:
+          "/interop/?repo=" +
+          encodeURIComponent(t.repo) +
+          "#resolved-dependencies",
+        source: "Inspect evidence",
       })),
     ...declarations.map((d) => ({
       repo: d.repo,
@@ -89,6 +95,7 @@ export default function RegistryGraph({ graph }: { graph: Registry }) {
         <h2>Infrastructure graph</h2>
         <div className={ui.shortcuts}>
           <a href="/sync/?view=3d#dependency-graph">3D blocker graph ↗</a>
+          <a href="/interop/#resolved-dependencies">Resolved dependencies →</a>
           <a href="/infrastructure.json">Infrastructure JSON ↓</a>
         </div>
       </div>
