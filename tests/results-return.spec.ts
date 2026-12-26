@@ -134,3 +134,28 @@ test("uses a one-time return link without the Navigation API", async ({
     "/#repositories",
   );
 });
+
+test("browser Back restores a result with private history and storage blocked", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "sessionStorage", {
+      get() {
+        throw new Error("storage disabled");
+      },
+    }),
+  );
+  await page.setViewportSize({ width: 375, height: 812 });
+  const response = await page.goto("/?sort=name#repositories");
+  expect(response?.headers()["referrer-policy"]).toBe("no-referrer");
+  await page.locator(".show-all").click();
+  const selected = page.locator("#rows .report-link").nth(60);
+  await selected.click();
+  await expect(page.locator(".report-breadcrumb a").first()).toHaveAttribute(
+    "href",
+    "/#repositories",
+  );
+  await page.goBack();
+  await expect(selected).toBeFocused();
+  await expect(selected).toBeInViewport();
+});

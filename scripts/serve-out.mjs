@@ -113,6 +113,8 @@ const server = createServer(async (req, res) => {
   const headers = entry.redirectTo
     ? { location: entry.redirectTo + search }
     : entry.headers;
+  // Match production, including redaction of URLs in navigation history.
+  res.setHeader("Referrer-Policy", "no-referrer");
   res.writeHead(entry.status, headers);
   if (req.method === "HEAD") res.end();
   else res.end(entry.body);
