@@ -1,18 +1,38 @@
 "use client";
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { scannerCommit } from "../../lib/agents";
 import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
 import Command from "../CopyCommand";
 
-export default function Commands({
+type Projects = { repos: string[]; clients: string[] };
+const Selection = createContext<
+  | (Projects & {
+      repo: string;
+      con: boolean;
+      selectProject: (repo: string, con: boolean) => void;
+    })
+  | null
+>(null);
+
+function useSelection() {
+  const value = useContext(Selection);
+  if (!value) throw new Error("Missing project selection");
+  return value;
+}
+
+export function ProjectSelection({
+  children,
   repos,
   clients,
-}: {
-  repos: string[];
-  clients: string[];
-}) {
+}: Projects & { children: ReactNode }) {
   const [con, setCon] = useState(false);
   const [repo, setRepo] = useState("anza-xyz/agave");
   useEffect(() => {
@@ -36,42 +56,62 @@ export default function Commands({
     history.replaceState(history.state, "", url);
   }
 
+  return (
+    <Selection.Provider value={{ repos, clients, repo, con, selectProject }}>
+      {children}
+    </Selection.Provider>
+  );
+}
+
+function Picker({ children }: { children: ReactNode }) {
+  const { repos, clients, repo, con, selectProject } = useSelection();
+  return (
+    <div className={styles.picker}>
+      <label>
+        Repository
+        <select
+          value={repo}
+          onChange={(event) => selectProject(event.target.value, con)}
+        >
+          {repos.map((r) => (
+            <option key={r}>{r}</option>
+          ))}
+        </select>
+      </label>
+      {clients.includes(repo) && (
+        <label>
+          Index
+          <select
+            value={con ? "constellation" : "pq"}
+            onChange={(e) =>
+              selectProject(repo, e.target.value === "constellation")
+            }
+          >
+            <option value="pq">Post-quantum</option>
+            <option value="constellation">Constellation</option>
+          </select>
+        </label>
+      )}
+      {children}
+    </div>
+  );
+}
+
+export default function Commands() {
+  const { repo, con } = useSelection();
   const flag = con ? " --index constellation" : "";
   const folder = repo.split("/")[1];
   const command =
     "python3 solpq.py check ../" + folder + " --repo " + repo + flag;
   return (
     <>
-      <div className={styles.picker}>
-        <label>
-          Repository
-          <select
-            value={repo}
-            onChange={(event) => selectProject(event.target.value, con)}
-          >
-            {repos.map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-          </select>
-        </label>
-        {clients.includes(repo) && (
-          <label>
-            Index
-            <select
-              value={con ? "constellation" : "pq"}
-              onChange={(e) =>
-                selectProject(repo, e.target.value === "constellation")
-              }
-            >
-              <option value="pq">Post-quantum</option>
-              <option value="constellation">Constellation</option>
-            </select>
-          </label>
-        )}
+      <Picker>
+        {" "}
         <a href={reportPath(repo) + (con ? "#constellation" : "")}>
           Open report ↗
         </a>
-      </div>
+        <a href="#ci-check">Generate workflow ↓</a>
+      </Picker>
       <div key={repo + flag}>
         <h3>Run from your project root with uvx</h3>
         <p>
@@ -111,6 +151,62 @@ export default function Commands({
           }
         />
       </div>
+    </>
+  );
+}
+
+export function Workflow({ template }: { template: string }) {
+  const { repo, con } = useSelection();
+  const index = con ? "constellation" : "pq";
+  const yaml = template
+    .replace(/^          REPO: .*$/m, `          REPO: '${repo}'`)
+    .replace('--repo "$REPO"', `--repo "$REPO" --index ${index}`);
+  const snippet = `- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    fetch-depth: 2
+    persist-credentials: false
+- uses: 0xNyk/solana-pq-readiness@${scannerCommit}
+  with:
+    repo: '${repo}'
+    index: ${index}
+    base: HEAD^1
+    fail-on-regression: "true"
+    sarif-file: solpq.sarif`;
+  return (
+    <>
+      <h3>Generate a GitHub Actions workflow</h3>
+      <p>
+        Choose the upstream repository, even for a fork. The workflow compares
+        each pull request with its base and fails if any source check loses
+        points.
+      </p>
+      <Picker>
+        <a
+          className={styles.download}
+          href={"data:text/yaml;charset=utf-8," + encodeURIComponent(yaml)}
+          download="solpq.yml"
+        >
+          Download solpq.yml ↓
+        </a>
+      </Picker>
+      <div key={repo + index}>
+        <p>
+          For <strong>{repo}</strong>, commit the file as{" "}
+          <code>.github/workflows/solpq.yml</code>.
+        </p>
+        <Command text={yaml} block label="Workflow file" />
+        <h3>Already have a pull request workflow?</h3>
+        <p>
+          Use these steps instead in a job with read access to repository
+          contents. The action writes <code>solpq.sarif</code> locally. Upload
+          it separately for GitHub Code Scanning annotations.
+        </p>
+        <Command text={snippet} block label="Composite GitHub Action snippet" />
+      </div>
+      <p>
+        <a href="/solpq.yml">Generic PQ workflow</a> uses the current GitHub
+        repository name.
+      </p>
     </>
   );
 }

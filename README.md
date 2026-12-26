@@ -112,7 +112,9 @@ Use a full target checkout. Replace `origin/main` with the actual base ref or co
 
 To let coding agents run these checks in your own repository, copy the [AGENTS.md block](https://solpq.xyz/#add-to-your-repo).
 
-To run this gate on every pull request, copy [public/solpq.yml](public/solpq.yml) to `.github/workflows/solpq.yml`, or use the composite GitHub Action in [action.yml](action.yml) pinned to a commit SHA:
+To run this gate on every pull request, [generate a workflow](https://solpq.xyz/developers/#ci-check) for the upstream repository and index. Commit the downloaded file as `.github/workflows/solpq.yml`. The [generic PQ workflow](public/solpq.yml) uses the current repository name. To find shared dependencies worth fixing, see [Top unblockers](https://solpq.xyz/developers/#top-unblockers).
+
+For an existing pull request workflow, pin the [composite GitHub Action](action.yml) to a commit SHA.
 
 ```yaml
 # Use actions/checkout with fetch-depth: 2 when comparing against HEAD^1.
