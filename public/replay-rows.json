@@ -1,0 +1,561 @@
+[
+ {
+  "index": 0,
+  "signature": "Pp5iTFGhqFbNruK1NezwKLBLLSnTQpVdHArEpe5JS2vvFimyEtUMcwpdqY9kqfZBaYvq7TxTybD6x6fKz8RRisM",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1908,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 47,
+  "instructions": 5,
+  "messageBytes": 1780,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Jupiter v6",
+   "Meteora DLMM",
+   "Pump.fun",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5579,
+   "sponsored": 5579,
+   "funded": 9248,
+   "wallets": 9248,
+   "all": 9248
+  },
+  "seq": 0,
+  "slot": 482030728,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=Pp5iTFGhqFbNruK1NezwKLBLLSnTQpVdHArEpe5JS2vvFimyEtUMcwpdqY9kqfZBaYvq7TxTybD6x6fKz8RRisM#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "keJbvc3TN37WAfMF3EubPtQKYPXH7ZwKTsGJ2aUL7kXWHQELC3a1LbruqhQ6xEa5hhq686mtGidCHsSjKWkd7hj",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1983,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 45,
+  "instructions": 9,
+  "messageBytes": 1855,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Jupiter v6",
+   "Orca Whirlpools"
+  ],
+  "sizes": {
+   "payer": 5654,
+   "sponsored": 5654,
+   "funded": 9323,
+   "wallets": 9323,
+   "all": 9323
+  },
+  "seq": 1,
+  "slot": 482057630,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=keJbvc3TN37WAfMF3EubPtQKYPXH7ZwKTsGJ2aUL7kXWHQELC3a1LbruqhQ6xEa5hhq686mtGidCHsSjKWkd7hj#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "ZrMKqLLQeyWdvJKwognJucstdFLBkJHB36gVMsGFAAuFVqMRJSFHaxaGxFkerxbzL5aTCQz8D5cGng5W719GDiw",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1621,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 40,
+  "instructions": 6,
+  "messageBytes": 1493,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Pump.fun",
+   "Raydium",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5292,
+   "sponsored": 5292,
+   "funded": 8961,
+   "wallets": 8961,
+   "all": 8961
+  },
+  "seq": 2,
+  "slot": 482273267,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=ZrMKqLLQeyWdvJKwognJucstdFLBkJHB36gVMsGFAAuFVqMRJSFHaxaGxFkerxbzL5aTCQz8D5cGng5W719GDiw#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "23rNqRE9N4jpsFt5UuUCPCs3rk8QfXn3x43hPheY1TwrnpwCkiCrsB7Xvq2uhGP646RPT7mQSVQ2Gbqi87GHNQmj",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1803,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 1,
+  "accounts": 41,
+  "instructions": 1,
+  "messageBytes": 1611,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Jupiter v6",
+   "Meteora DLMM"
+  ],
+  "sizes": {
+   "payer": 5475,
+   "sponsored": 9144,
+   "funded": 9144,
+   "wallets": 12813,
+   "all": 12813
+  },
+  "seq": 3,
+  "slot": 482339525,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=23rNqRE9N4jpsFt5UuUCPCs3rk8QfXn3x43hPheY1TwrnpwCkiCrsB7Xvq2uhGP646RPT7mQSVQ2Gbqi87GHNQmj#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "BVG1sQGRSNCRQsWbwaSCN1WjTEqfJBz2n415UngsMsMCd12dovuDpzayurCJXvLfb5qsd7uvvdFxjGriQFG3qcR",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1704,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 42,
+  "instructions": 7,
+  "messageBytes": 1576,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Pump.fun",
+   "Raydium",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5375,
+   "sponsored": 5375,
+   "funded": 9044,
+   "wallets": 9044,
+   "all": 9044
+  },
+  "seq": 4,
+  "slot": 482385280,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=BVG1sQGRSNCRQsWbwaSCN1WjTEqfJBz2n415UngsMsMCd12dovuDpzayurCJXvLfb5qsd7uvvdFxjGriQFG3qcR#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "5N6ji525mVJR1r2ufd3Z2PisYpdPy9MPQMLC36xJeDMXh4SPNWGDZ5LnEU5y3aVBuK5GCRCJLqqaUQgtnfNocZPR",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1193,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 31,
+  "instructions": 7,
+  "messageBytes": 1192,
+  "altAddressesInlined": 8,
+  "programs": [
+   "Pump.fun",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5056,
+   "sponsored": 8725,
+   "funded": 12394,
+   "wallets": 12394,
+   "all": 12394
+  },
+  "seq": 5,
+  "slot": 482516355,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=5N6ji525mVJR1r2ufd3Z2PisYpdPy9MPQMLC36xJeDMXh4SPNWGDZ5LnEU5y3aVBuK5GCRCJLqqaUQgtnfNocZPR#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "2bmu2CxYo2xu9nw2KEQx383WVWH3wmZucCDujew8S7eMgEmhZxx3dRHQXbFXwYAgvLUs1s1GAWf8BbgSUGLjG3ak",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1195,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 2,
+  "accounts": 13,
+  "instructions": 8,
+  "messageBytes": 1098,
+  "altAddressesInlined": 5,
+  "programs": [],
+  "sizes": {
+   "payer": 4962,
+   "sponsored": 8631,
+   "funded": 4962,
+   "wallets": 12300,
+   "all": 12300
+  },
+  "seq": 6,
+  "slot": 482660422,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=2bmu2CxYo2xu9nw2KEQx383WVWH3wmZucCDujew8S7eMgEmhZxx3dRHQXbFXwYAgvLUs1s1GAWf8BbgSUGLjG3ak#inspector"
+ },
+ {
+  "index": 1,
+  "signature": "2cKcvJWt9LnVVP4riVpgiopd2v735BxhMSYkY5CnvPtA45iY8GsSvRo5Q7TH33ypECSmCamWb74KfygysrTieLx7",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1195,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 2,
+  "accounts": 13,
+  "instructions": 8,
+  "messageBytes": 1098,
+  "altAddressesInlined": 5,
+  "programs": [],
+  "sizes": {
+   "payer": 4962,
+   "sponsored": 8631,
+   "funded": 4962,
+   "wallets": 12300,
+   "all": 12300
+  },
+  "seq": 7,
+  "slot": 482660422,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=2cKcvJWt9LnVVP4riVpgiopd2v735BxhMSYkY5CnvPtA45iY8GsSvRo5Q7TH33ypECSmCamWb74KfygysrTieLx7#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "L6mNU6mLr9UVqeWeokEFPor9dVGvwd6XEmrUiRJcJoz5S7HishogNzyboAao1J7CrKjkJEhtcf5YZFPh76okMEG",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1632,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 40,
+  "instructions": 7,
+  "messageBytes": 1504,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Pump.fun",
+   "Raydium",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5303,
+   "sponsored": 5303,
+   "funded": 8972,
+   "wallets": 8972,
+   "all": 8972
+  },
+  "seq": 8,
+  "slot": 482742517,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=L6mNU6mLr9UVqeWeokEFPor9dVGvwd6XEmrUiRJcJoz5S7HishogNzyboAao1J7CrKjkJEhtcf5YZFPh76okMEG#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "4MjBjGXeLBRoDQzKZ2ATgjxncFkyWufntfqujnDPv88KPRNTGd5iaGapsofrC2TVHu6gqCytYWQVvMzrSSKbADX8",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 930,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 22,
+  "instructions": 12,
+  "messageBytes": 945,
+  "altAddressesInlined": 5,
+  "programs": [
+   "Jito tips",
+   "Pump.fun",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 4744,
+   "sponsored": 4744,
+   "funded": 8413,
+   "wallets": 8413,
+   "all": 8413
+  },
+  "seq": 9,
+  "slot": 483166073,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=4MjBjGXeLBRoDQzKZ2ATgjxncFkyWufntfqujnDPv88KPRNTGd5iaGapsofrC2TVHu6gqCytYWQVvMzrSSKbADX8#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "3wPNsoKSwVWjzkfwwvgQTZMKFduhQw5uFQ7wpv2hEFzuF13FhuP6K4tmvJdnsYVDZxCurnZyYCo1QhioFn67pgVb",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1112,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 2,
+  "accounts": 10,
+  "instructions": 5,
+  "messageBytes": 931,
+  "altAddressesInlined": 1,
+  "programs": [
+   "Squads v4"
+  ],
+  "sizes": {
+   "payer": 4795,
+   "sponsored": 8464,
+   "funded": 4795,
+   "wallets": 12133,
+   "all": 12133
+  },
+  "seq": 10,
+  "slot": 483322612,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=3wPNsoKSwVWjzkfwwvgQTZMKFduhQw5uFQ7wpv2hEFzuF13FhuP6K4tmvJdnsYVDZxCurnZyYCo1QhioFn67pgVb#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "3Q38usCZ4fVzZZayrfaPds1mghoCErAqHeTDhgZgJDwprxoY89Y4aMGhMDVnWkmF5J6ZTvzwyePBNg1c2TbMoGdP",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1726,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 38,
+  "instructions": 5,
+  "messageBytes": 1534,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Orca Whirlpools",
+   "Raydium",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5398,
+   "sponsored": 9067,
+   "funded": 12736,
+   "wallets": 12736,
+   "all": 12736
+  },
+  "seq": 11,
+  "slot": 483513154,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=3Q38usCZ4fVzZZayrfaPds1mghoCErAqHeTDhgZgJDwprxoY89Y4aMGhMDVnWkmF5J6ZTvzwyePBNg1c2TbMoGdP#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "QzeKtjEXdyb8pY1BUhZwLUuGvcuBofHQgH1EtvNNrcQLfCT2sr5H5MPZ4NewH9bKJC29H1Zz4scfJdaWNABb7uK",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1448,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 1,
+  "accounts": 34,
+  "instructions": 5,
+  "messageBytes": 1320,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Jupiter v6",
+   "Orca Whirlpools",
+   "Pump.fun",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5119,
+   "sponsored": 5119,
+   "funded": 5119,
+   "wallets": 8788,
+   "all": 8788
+  },
+  "seq": 12,
+  "slot": 483796118,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=QzeKtjEXdyb8pY1BUhZwLUuGvcuBofHQgH1EtvNNrcQLfCT2sr5H5MPZ4NewH9bKJC29H1Zz4scfJdaWNABb7uK#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "4NdXi2RGuwaoMRzuPgcp16xP2Uca1FmFVYV1r6rxShasrA5eJe9NTyQ4ZvQUw3AZMr3rikEzpbwCKyG7cN2aDTAB",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1165,
+  "signers": 4,
+  "oneOffSigners": 0,
+  "unfundedSigners": 3,
+  "accounts": 13,
+  "instructions": 8,
+  "messageBytes": 925,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Squads v4"
+  ],
+  "sizes": {
+   "payer": 4854,
+   "sponsored": 12192,
+   "funded": 4854,
+   "wallets": 15861,
+   "all": 15861
+  },
+  "seq": 13,
+  "slot": 483969958,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=4NdXi2RGuwaoMRzuPgcp16xP2Uca1FmFVYV1r6rxShasrA5eJe9NTyQ4ZvQUw3AZMr3rikEzpbwCKyG7cN2aDTAB#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "9smTuNZHw9uVcDUqTnKtZZfYgWrSLcBLWMqHw7QGcX6rEKwdqkTAHGjGshrX9wXiQ1zNnhabgPFUGhkqgKmTKS5",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1200,
+  "signers": 4,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 21,
+  "instructions": 20,
+  "messageBytes": 974,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 4903,
+   "sponsored": 12241,
+   "funded": 15910,
+   "wallets": 15910,
+   "all": 15910
+  },
+  "seq": 14,
+  "slot": 483990729,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=9smTuNZHw9uVcDUqTnKtZZfYgWrSLcBLWMqHw7QGcX6rEKwdqkTAHGjGshrX9wXiQ1zNnhabgPFUGhkqgKmTKS5#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "4NNbbyq9grkrvhrh1xhS7mG56TjmF27L7f5vuLHQRGfe5WNF2gDa5auF6tZT1XAtVjTW2a8ia66uj5sK3bm62koJ",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1721,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 40,
+  "instructions": 7,
+  "messageBytes": 1529,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Meteora DLMM",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5393,
+   "sponsored": 9062,
+   "funded": 12731,
+   "wallets": 12731,
+   "all": 12731
+  },
+  "seq": 15,
+  "slot": 484041272,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=4NNbbyq9grkrvhrh1xhS7mG56TjmF27L7f5vuLHQRGfe5WNF2gDa5auF6tZT1XAtVjTW2a8ia66uj5sK3bm62koJ#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "3Fkyaxfv24iLfhMjU6HMp3FKmZnwuuJitbnbUvmhk7VysZXPR4aWibzqSDJEGR661WT3yJfa1vJsPB9tqBTeqsLW",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 1051,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 1,
+  "accounts": 38,
+  "instructions": 4,
+  "messageBytes": 1476,
+  "altAddressesInlined": 21,
+  "programs": [
+   "Jupiter v6",
+   "Pump.fun"
+  ],
+  "sizes": {
+   "payer": 5275,
+   "sponsored": 5275,
+   "funded": 5275,
+   "wallets": 8944,
+   "all": 8944
+  },
+  "seq": 16,
+  "slot": 484111897,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=3Fkyaxfv24iLfhMjU6HMp3FKmZnwuuJitbnbUvmhk7VysZXPR4aWibzqSDJEGR661WT3yJfa1vJsPB9tqBTeqsLW#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "PqGikykXzqL8bk5NMaGcrYAmxjAtrPYDtP7b9fonoz8K8PgerFHiXLZdbmWfYm1ZSkcS4H7txSP8y8sBocMy8S1",
+  "version": 0,
+  "succeeded": true,
+  "originalBytes": 869,
+  "signers": 2,
+  "oneOffSigners": 0,
+  "unfundedSigners": 0,
+  "accounts": 42,
+  "instructions": 3,
+  "messageBytes": 1535,
+  "altAddressesInlined": 31,
+  "programs": [
+   "Jupiter v6",
+   "Orca Whirlpools",
+   "Pump.fun",
+   "Raydium",
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5334,
+   "sponsored": 5334,
+   "funded": 9003,
+   "wallets": 9003,
+   "all": 9003
+  },
+  "seq": 17,
+  "slot": 484371374,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=PqGikykXzqL8bk5NMaGcrYAmxjAtrPYDtP7b9fonoz8K8PgerFHiXLZdbmWfYm1ZSkcS4H7txSP8y8sBocMy8S1#inspector"
+ },
+ {
+  "index": 0,
+  "signature": "5zCnXeiKU4JBuAQxnFuxKzasgh9kgatD7CtcgtriKjvAWnTGAjCXxKk9C67zY15WrW66VLXANEGHMXiixny99SzZ",
+  "version": "legacy",
+  "succeeded": true,
+  "originalBytes": 441,
+  "signers": 3,
+  "oneOffSigners": 0,
+  "unfundedSigners": 2,
+  "accounts": 5,
+  "instructions": 3,
+  "messageBytes": 264,
+  "altAddressesInlined": 0,
+  "programs": [],
+  "sizes": {
+   "payer": 4128,
+   "sponsored": 7797,
+   "funded": 4128,
+   "wallets": 11466,
+   "all": 11466
+  },
+  "seq": 18,
+  "slot": 484781714,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=5zCnXeiKU4JBuAQxnFuxKzasgh9kgatD7CtcgtriKjvAWnTGAjCXxKk9C67zY15WrW66VLXANEGHMXiixny99SzZ#inspector"
+ },
+ {
+  "index": 1,
+  "signature": "5niwpBo86qJpq8whAwbvpFaTUgWqH764CRt97ypVQczct4KbqVtdjzJ11W62nsLMBRsAi9U1nxYzzmePt3VgYEBi",
+  "version": 1,
+  "succeeded": true,
+  "originalBytes": 1618,
+  "signers": 3,
+  "oneOffSigners": 2,
+  "unfundedSigners": 0,
+  "accounts": 32,
+  "instructions": 7,
+  "messageBytes": 1426,
+  "altAddressesInlined": 0,
+  "programs": [
+   "Token-2022"
+  ],
+  "sizes": {
+   "payer": 5290,
+   "sponsored": 5290,
+   "funded": 5290,
+   "wallets": 5290,
+   "all": 12628
+  },
+  "seq": 19,
+  "slot": 484781714,
+  "inspectorUrl": "https://solpq.xyz/transactions/?sig=5niwpBo86qJpq8whAwbvpFaTUgWqH764CRt97ypVQczct4KbqVtdjzJ11W62nsLMBRsAi9U1nxYzzmePt3VgYEBi#inspector"
+ }
+]

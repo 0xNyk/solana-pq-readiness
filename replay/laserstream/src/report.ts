@@ -65,10 +65,11 @@ function ratio(a: number, b: number): number {
 
 export function createBenchmark(
   mode: Benchmark["mode"],
-  options: { rows?: boolean } = {},
+  options: { rows?: boolean; onRow?: (row: OutputRow) => void } = {},
 ) {
   const blockReports: BlockReport[] = [];
   const outputRows: OutputRow[] = [];
+  let outputRowCount = 0;
   const examples: OverflowExample[] = [];
   const scenarios = Object.fromEntries(
     SCENARIOS.map((s) => [s, new ScenarioAccumulator()]),
@@ -132,14 +133,17 @@ export function createBenchmark(
       originalWireBytes += r.originalBytes;
       for (const s of SCENARIOS) scenarios[s].add(r.sizes[s], r.originalBytes);
       programs.add(r);
-      if (options.rows)
-        outputRows.push({
+      if (options.rows || options.onRow) {
+        const outputRow: OutputRow = {
           ...r,
-          seq: outputRows.length,
+          seq: outputRowCount++,
           slot: b.slot,
           inspectorUrl:
             "https://solpq.xyz/transactions/?sig=" + r.signature + "#inspector",
-        });
+        };
+        if (options.rows) outputRows.push(outputRow);
+        options.onRow?.(outputRow);
+      }
       if ((r.sizes.all ?? 0) > (examples[9]?.sizes.all ?? 8192)) {
         const example = {
           slot: b.slot,

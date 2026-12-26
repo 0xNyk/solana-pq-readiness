@@ -81,3 +81,11 @@ export function signerBalances(
   }
   return { oneOff, unfunded };
 }
+
+export const SCENARIO_LABELS: Record<Scenario, string> = {
+  payer: "Fee payer only",
+  sponsored: "Sponsored",
+  funded: "Funded signers",
+  wallets: "Wallets",
+  all: "Every signer",
+};

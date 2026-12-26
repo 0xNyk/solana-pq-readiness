@@ -1,3 +1,4 @@
+import SavedReplay from "../reports/SavedReplay";
 import { reportPages } from "../../lib/sections";
 import { pageMetadata } from "../../lib/site";
 import ReportPage from "../ReportPage";
@@ -25,6 +26,7 @@ export default function Page() {
       <Inspector
         sample={study.groups["Jupiter v6"].examples.rescued.signature}
       />
+      <SavedReplay />
       <Replay />
       <SdkTests />
       <ProviderTests />

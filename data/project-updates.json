@@ -1,5 +1,13 @@
 [
   {
+    "pr": 160,
+    "mergedAt": "2026-12-26T04:56:42Z",
+    "title": "Compare signer scenarios in the transaction inspector",
+    "detail": "Open a benchmark row to see which ML-DSA-44 signer combinations fit within 8 KiB or 12 KiB.",
+    "href": "/transactions/#saved-replay",
+    "action": "Browse saved transactions"
+  },
+  {
     "pr": 159,
     "mergedAt": "2026-12-26T04:47:22Z",
     "title": "Offline TxV2 replay without a Helius key",

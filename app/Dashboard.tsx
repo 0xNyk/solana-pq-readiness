@@ -170,7 +170,7 @@ export default function Dashboard({
       const nextUpstream =
         !isCon &&
         nextTrack !== "source" &&
-        rawUpstream in UPSTREAM_FILTER_LABELS
+        Object.hasOwn(UPSTREAM_FILTER_LABELS, rawUpstream)
           ? rawUpstream
           : "";
       const rawSearch = (params.get("search") ?? "").slice(0, 200);
@@ -178,7 +178,9 @@ export default function Dashboard({
       const nextCategory = validCategories.has(rawCategory) ? rawCategory : "";
       const rawRuntime = params.get("runtime") ?? "";
       const nextRuntime =
-        !isCon && nextTrack !== "source" && rawRuntime in runtimeLabels
+        !isCon &&
+        nextTrack !== "source" &&
+        Object.hasOwn(runtimeLabels, rawRuntime)
           ? rawRuntime
           : "";
       const rawSignal = params.get("signal") ?? "";
@@ -423,7 +425,7 @@ export default function Dashboard({
             <button
               type="button"
               id="export"
-              disabled={!visible.length}
+              disabled={!urlReady || !visible.length}
               onClick={() => download(visible, kind)}
               aria-label="Export CSV"
               title="Export visible repositories as CSV"
@@ -447,6 +449,7 @@ export default function Dashboard({
                   key={value || "all"}
                   type="button"
                   data-track={value || "all"}
+                  disabled={!urlReady}
                   aria-pressed={track === value}
                   onClick={() => selectTrack(value)}
                 >
@@ -465,6 +468,7 @@ export default function Dashboard({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               id="search-input"
+              disabled={!urlReady}
               type="search"
               placeholder="Search repositories or packages"
               aria-label="Search repositories"
@@ -473,6 +477,7 @@ export default function Dashboard({
           </label>
           <select
             id="category"
+            disabled={!urlReady}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label="Category"
@@ -484,6 +489,7 @@ export default function Dashboard({
           </select>
           <select
             id="sort"
+            disabled={!urlReady}
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort"
@@ -517,6 +523,7 @@ export default function Dashboard({
           </span>
           <select
             aria-label={isCon ? "Constellation check" : "PQ source check"}
+            disabled={!urlReady}
             value={signal}
             onChange={(e) => {
               setSignal(e.target.value);
@@ -552,7 +559,7 @@ export default function Dashboard({
             <select
               aria-label="V2 runtime status"
               value={track === "source" ? "" : runtime}
-              disabled={track === "source"}
+              disabled={!urlReady || track === "source"}
               title={
                 track === "source"
                   ? "V2 runtime tests do not apply to Track 2 source-only repositories"

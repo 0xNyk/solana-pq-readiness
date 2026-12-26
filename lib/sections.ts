@@ -19,6 +19,7 @@ export const reportPages = {
       "Check any mainnet transaction as V2, see which programs outgrow 8 and 12 KiB, and compare tests of published Solana SDKs.",
     sections: {
       inspector: "Check a transaction",
+      "saved-replay": "Saved replay",
       replay: "Mainnet transactions",
       "by-program": "Results by program",
       "sdk-tests": "SDK tests",

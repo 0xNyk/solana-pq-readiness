@@ -17,7 +17,7 @@ import {
   signerBalances,
   pqSigners,
   modeledSize,
-  type Scenario,
+  SCENARIO_LABELS,
 } from "../replay/laserstream/src/scenarios";
 import styles from "./Inspector.module.css";
 import TableScroll from "./TableScroll";
@@ -100,14 +100,6 @@ function verdict(tx: Rebuilt, bytes: number) {
   return { text: "Over 12 KiB", tone: "tag-red" };
 }
 
-const labels: Record<Scenario, string> = {
-  payer: "Fee payer only",
-  sponsored: "Sponsored",
-  funded: "Funded signers",
-  wallets: "Wallets",
-  all: "Every signer",
-};
-
 function SignerScenarios({ tx, balances }: Result) {
   const scenarios = balances ? SCENARIOS : (["payer", "all"] as const);
   return (
@@ -139,7 +131,7 @@ function SignerScenarios({ tx, balances }: Result) {
             const { text, tone } = verdict(tx, size);
             return (
               <tr key={key}>
-                <th scope="row">{labels[key]}</th>
+                <th scope="row">{SCENARIO_LABELS[key]}</th>
                 <td>
                   {count} / {tx.signers}
                 </td>

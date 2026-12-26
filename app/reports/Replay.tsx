@@ -487,6 +487,7 @@ export default function Replay() {
           <a href={source + "/tree/main/replay/laserstream"}>
             Sample blocks with Helius RPC or LaserStream ↗
           </a>
+          <a href="#saved-replay">Browse saved examples ↑</a>
           <a href="/pulse/?category=project">SolPQ updates →</a>
         </p>
       </div>
