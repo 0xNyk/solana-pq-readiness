@@ -21,6 +21,16 @@ export function reportPath(repo: string) {
   return "/repositories/" + repo.toLowerCase() + "/";
 }
 
+export function guideLink(
+  repo: string,
+  section: "local-check" | "ci-check",
+  constellation = false,
+) {
+  const params = new URLSearchParams({ repo });
+  if (constellation) params.set("index", "constellation");
+  return `/developers/?${params}#${section}`;
+}
+
 export function pageMetadata(
   path: string,
   title: string,
