@@ -57,11 +57,11 @@
     "compat/apps/package-lock.json": "5a6c60bb8c5ac700a34865458f202a5cda50eafc437dd6b7028cf863fcdf4acb",
     "compat/js/payment.mjs": "30c91402d78e3fc9eebcfbf301fdab736b28208b2a7b45f0e0a58c883a2fffe9",
     "compat/js/package-lock.json": "5e2e8036654a4419553d7a6ff486ef4b31606e26d148f28de15f315e72d1716b",
-    "compat/edgenet/Cargo.lock": "444848b753d15f23abdc608242c3793927a4c6d3d0a29e4ed3b6f9035d0f9b99",
-    "compat/edgenet/Cargo.toml": "a5bb5df2e191a3ae8ab9aebabf4b433f082c0d3cc9f534ae5fad367e18d7120d",
+    "compat/edgenet/Cargo.lock": "0237bbcc4c9a3e9a72f4699fdf55e12cd682e605965f343e3d5174fa1f962440",
+    "compat/edgenet/Cargo.toml": "dc26bae96b333e2fb911805002986cb2f82347695ca61d0e8ac4f1595b277540",
     "compat/edgenet/src/main.rs": "0091994fff816139b1887a3070ef600964ab5cbdf6a7bc5bb67810e15a194311"
   },
-  "testedAt": "2026-12-26T11:37:24.333Z",
+  "testedAt": "2026-12-26T11:44:16.161Z",
   "toolchain": {
     "node": "v22.23.4",
     "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)"

@@ -14,8 +14,6 @@ solana-transaction = { git = "https://github.com/blueshift-gg/solana-sdk", rev =
 solana-typed-signature = { git = "https://github.com/blueshift-gg/solana-sdk", rev = "68650ae75301f169e060698457594c9339b1bb4f" }
 [patch."https://github.com/blueshift-gg/solana-sdk"]
 solana-address = { version = "2.9.1", registry = "crates-io" }
-solana-frozen-abi = { version = "3.9.1", registry = "crates-io" }
-solana-frozen-abi-macro = { version = "3.7.0", registry = "crates-io" }
 solana-hash = { version = "4.7.0", registry = "crates-io" }
 solana-instruction = { version = "4.0.0", registry = "crates-io" }
 solana-instruction-error = { version = "3.1.0", registry = "crates-io" }
