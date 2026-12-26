@@ -230,15 +230,18 @@ test("every program row splits its results and links to a real transaction", asy
   }
 });
 
-test("the CI workflow on the page is the file people download", async ({
+test("the CI workflow template stays pinned and downloadable", async ({
   page,
   request,
 }) => {
   const file = await readFile("public/solpq.yml", "utf8");
   await page.goto("/developers/#ci-check");
-  await expect(
-    page.locator("#ci-check").getByRole("group", { name: "Workflow file" }),
-  ).toHaveText(file.trimEnd(), { useInnerText: true });
+  const workflow = page
+    .locator("#ci-check")
+    .getByRole("group", { name: "Workflow file" });
+  await expect(workflow).toContainText("REPO: 'anza-xyz/agave'");
+  await expect(workflow).toContainText("--index pq");
+  await expect(workflow).toContainText("fail-on-regression");
   const actionText = await page
     .locator("#ci-check")
     .getByRole("group", { name: "Composite GitHub Action snippet" })

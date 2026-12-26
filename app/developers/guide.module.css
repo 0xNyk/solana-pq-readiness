@@ -49,6 +49,8 @@
   flex-wrap: wrap;
 }
 .command code.block {
+  max-height: 42vh;
+  overflow-y: auto;
   flex-basis: 100%;
   white-space: pre;
   overflow-x: auto;
@@ -181,4 +183,48 @@
   background: var(--canvas);
   color: var(--ink);
   font: 16px var(--ui-font);
+}
+
+.guide .download {
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  justify-content: center;
+}
+.download:hover {
+  text-decoration: underline;
+}
+.ranking {
+  padding-left: 1.65rem;
+}
+.ranking li {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.ranking li::marker {
+  color: var(--muted);
+  font-family: var(--mono-font);
+}
+.family,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  justify-content: space-between;
+}
+.family a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.counts,
+.actions {
+  font-size: 14px;
+}
+.counts {
+  color: var(--muted);
 }
