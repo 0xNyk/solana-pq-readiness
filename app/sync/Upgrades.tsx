@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncLocation } from "./useSyncLocation";
+import { useCallback, useState } from "react";
 import validators from "../../data/validator-releases.json";
 import gates from "../../data/gates.json";
 import map from "../../data/protocol-map.json";
@@ -29,18 +30,44 @@ const clients = [...validators.repositories].sort((a, b) =>
   ),
 );
 const date = (v: string) => v.slice(0, 10);
-function update(key: string, value: string, hash: string) {
+function update(hash: string, values: Record<string, string>, replace = false) {
   const url = new URL(location.href);
-  url.searchParams.set(key, value);
+  for (const [key, value] of Object.entries(values)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
   url.hash = hash;
-  history.replaceState(history.state, "", url);
+  if (url.href === location.href) return;
+  if (replace) history.replaceState(history.state, "", url);
+  else history.pushState(history.state, "", url);
+}
+
+function clientHref(
+  client: string,
+  simd?: string,
+  search?: string,
+  gate?: string,
+  context = "",
+) {
+  const params = new URLSearchParams(context);
+  params.set("client", client);
+  if (simd) params.set("simd", simd);
+  if (search) params.set("simdSearch", search);
+  if (gate) params.set("gate", gate);
+  return "/sync/?" + params + "#validator-upgrades";
 }
 export function Validators({ indexed }: { indexed: string[] }) {
   const [repo, setRepo] = useState("anza-xyz/agave");
-  useEffect(() => {
-    const client = new URLSearchParams(location.search).get("client");
-    if (client && clients.some((c) => c.repo === client)) setRepo(client);
-  }, []);
+  const ready = useSyncLocation(
+    useCallback((params: URLSearchParams) => {
+      const client = params.get("client");
+      setRepo(
+        client && clients.some((c) => c.repo === client)
+          ? client
+          : "anza-xyz/agave",
+      );
+    }, []),
+  );
   const selected = clients.find((c) => c.repo === repo) ?? clients[0];
   const { latest, previous, releases_url } = selected.release;
   const names = (row: typeof selected) =>
@@ -67,11 +94,12 @@ export function Validators({ indexed }: { indexed: string[] }) {
         <VisibleList value={repo}>
           {clients.map((c) => (
             <button
+              disabled={!ready}
               key={c.repo}
               aria-pressed={selected.repo === c.repo}
               onClick={() => {
                 setRepo(c.repo);
-                update("client", c.repo, "validator-upgrades");
+                update("validator-upgrades", { client: c.repo });
               }}
             >
               {names(c)}
@@ -82,7 +110,7 @@ export function Validators({ indexed }: { indexed: string[] }) {
             </button>
           ))}
         </VisibleList>
-        <div className={ui.panel}>
+        <div inert={!ready} className={ui.panel}>
           <small>{names(selected)}</small>
           <h3>
             <a href={selected.source}>{selected.repo}</a>
@@ -115,6 +143,17 @@ export function Validators({ indexed }: { indexed: string[] }) {
               </a>
             )}
             <a href={releases_url}>Release history</a>
+            <a href={clientHref(selected.repo)}>Permalink</a>
+            {latest && (
+              <a
+                href={
+                  "/pulse/?category=validators&q=" +
+                  encodeURIComponent(selected.repo)
+                }
+              >
+                Release timeline
+              </a>
+            )}
             {indexed.includes(selected.repo) && (
               <a href={projectHref(selected.repo)}>Trace dependencies</a>
             )}
@@ -137,32 +176,100 @@ export function Validators({ indexed }: { indexed: string[] }) {
   );
 }
 
+const scopes = new Map([
+  ["", "All proposals and references"],
+  ["mapped", "Mapped gate"],
+  ["activated", "Activated"],
+  ["no account", "No account observed"],
+  ["system account", "System account only"],
+  ["unknown", "Unknown"],
+  ["pending", "Pending"],
+]);
+
+// Index the public snapshot once, outside the search input's render path.
+const featuresById = new Map<string, typeof gates.features>();
+for (const gate of gates.features) {
+  const list = featuresById.get(gate.simd) ?? [];
+  list.push(gate);
+  featuresById.set(gate.simd, list);
+}
+const index = ids.map((id) => {
+  const features = featuresById.get(id) ?? [];
+  const label = title(id);
+  const text = ["SIMD-" + id, label].join(" ").toLowerCase();
+  const gates = features.map((gate) => ({
+    gate,
+    name: gate.name.toLowerCase(),
+    words: gate.name.toLowerCase().replaceAll("_", " "),
+  }));
+  return { id, label, gates, text };
+});
+function matches(query: string, scope: string) {
+  const raw = query.trim();
+  const term = raw
+    .toLowerCase()
+    .replace(
+      /^simd[- ]?(\d{1,4})$/,
+      (_, n: string) => "simd-" + n.padStart(4, "0"),
+    );
+  return index.flatMap(({ id, label, gates, text }) => {
+    const proposalMatch = text.includes(term);
+    const features = gates
+      .filter(
+        ({ gate, name, words }) =>
+          (!scope || scope === "mapped" || gate.mainnet.state === scope) &&
+          (proposalMatch ||
+            name.includes(term) ||
+            words.includes(term) ||
+            gate.address.includes(raw)),
+      )
+      .map(({ gate }) => gate);
+    return features.length || (proposalMatch && !scope)
+      ? [{ id, label, features, total: gates.length }]
+      : [];
+  });
+}
+
 export function Protocol() {
   const [active, setActive] = useState("0759");
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState("");
-  useEffect(() => {
-    const v = new URLSearchParams(location.search)
-      .get("simd")
-      ?.replace(/^SIMD-/i, "")
-      .padStart(4, "0");
-    if (v && ids.includes(v)) setActive(v);
-  }, []);
-  const results = ids.filter((id) => {
-    const features = gates.features.filter((f) => f.simd === id);
-    return (
-      (!scope ||
-        features.some(
-          (f) => scope === "mapped" || f.mainnet.state === scope,
-        )) &&
-      ["SIMD-" + id, title(id), ...features.flatMap((f) => [f.address, f.name])]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase())
-    );
-  });
-  const id = results.includes(active) ? active : results[0];
-  const gatesForId = gates.features.filter((f) => f.simd === id);
+  const [context, setContext] = useState("");
+  const ready = useSyncLocation(
+    useCallback((params: URLSearchParams) => {
+      const v = params
+        .get("simd")
+        ?.replace(/^SIMD-/i, "")
+        .padStart(4, "0");
+      const requested = params.get("gate") ?? "";
+      const gate = scopes.has(requested) ? requested : "";
+      const search = params.get("simdSearch") ?? "";
+      const rows = matches(search, gate);
+      const simd =
+        rows.find((row) => row.id === (v || "0759"))?.id ?? rows[0]?.id ?? "";
+      setActive(simd || "0759");
+      setScope(gate);
+      setQuery(search);
+      if (params.has("simd") || requested || search) {
+        update(location.hash, { simd, gate }, true);
+      }
+      for (const key of ["simd", "simdSearch", "gate", "client"])
+        params.delete(key);
+      setContext(params.toString());
+    }, []),
+  );
+  const results = matches(query, scope);
+  const selected = results.find((row) => row.id === active) ?? results[0];
+  const id = selected?.id;
+  const gatesForId = selected?.features ?? [];
+  function filter(search: string, gate: string, replace = false) {
+    const rows = matches(search, gate);
+    const simd = rows.find((row) => row.id === active)?.id ?? rows[0]?.id ?? "";
+    setQuery(search);
+    setScope(gate);
+    if (simd) setActive(simd);
+    update("protocol-map", { simd, simdSearch: search, gate }, replace);
+  }
   const detail = map.proposals.find((p) => p.id === "SIMD-" + id);
   return (
     <section id="protocol-map">
@@ -180,47 +287,61 @@ export function Protocol() {
         <label>
           Find a SIMD or gate
           <input
+            disabled={!ready}
             type="search"
             value={query}
             placeholder="0759, Alpenglow or public key"
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => filter(e.target.value, scope, true)}
           />
         </label>
         <label>
           Mainnet gate
-          <select value={scope} onChange={(e) => setScope(e.target.value)}>
-            <option value="">All proposals and references</option>
-            <option value="mapped">Mapped gate</option>
-            <option value="activated">Activated</option>
-            <option value="no account">No account observed</option>
-            <option value="system account">System account only</option>
-            <option value="unknown">Unknown</option>
-            <option value="pending">Pending</option>
+          <select
+            disabled={!ready}
+            value={scope}
+            onChange={(e) => filter(query, e.target.value)}
+          >
+            {[...scopes].map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
           </select>
         </label>
+      </div>
+      <div className={ui.summary}>
+        <span role="status">
+          {results.length} of {ids.length} references
+        </span>
+        {id && (scope || query) && (
+          <button disabled={!ready} onClick={() => filter("", "")}>
+            Clear filters
+          </button>
+        )}
       </div>
       {id ? (
         <div className={ui.grid}>
           <VisibleList value={id} key={query + scope}>
-            {results.map((n) => (
+            {results.map(({ id: n, label }) => (
               <button
+                disabled={!ready}
                 key={n}
                 aria-pressed={id === n}
                 onClick={() => {
                   setActive(n);
-                  update("simd", n, "protocol-map");
+                  update("protocol-map", { simd: n });
                 }}
               >
                 SIMD-{n}
-                <small>{title(n)}</small>
+                <small>{label}</small>
               </button>
             ))}
           </VisibleList>
-          <div className={ui.panel}>
+          <div inert={!ready} className={ui.panel}>
             <small>
               SIMD-{id} · {metadata[id]?.status ?? "Document status unknown"}
             </small>
-            <h3>{title(id)}</h3>
+            <h3>{selected.label}</h3>
             <div className={ui.actions}>
               {proposals[id] && (
                 <a href={gates.documents + proposals[id]}>
@@ -238,18 +359,21 @@ export function Protocol() {
             {detail && (
               <>
                 <h4>Client work · {date(map.generatedAt)}</h4>
+                <a href={"/pulse/?category=protocol&q=SIMD-" + id}>
+                  Proposal timeline →
+                </a>
                 {detail.implementations.map((i) => (
                   <div key={i.client}>
                     <a
-                      href={
-                        "/sync/?client=" +
-                        encodeURIComponent(
-                          i.client === "Agave"
-                            ? "anza-xyz/agave"
-                            : "firedancer-io/firedancer",
-                        ) +
-                        "#validator-upgrades"
-                      }
+                      href={clientHref(
+                        i.client === "Agave"
+                          ? "anza-xyz/agave"
+                          : "firedancer-io/firedancer",
+                        id,
+                        query,
+                        scope,
+                        context,
+                      )}
                     >
                       {i.client}
                     </a>{" "}
@@ -274,6 +398,12 @@ export function Protocol() {
               <p>
                 No mainnet gate mapped for this reference. Activation is
                 unknown.
+              </p>
+            )}
+            {gatesForId.length < selected.total && (
+              <p>
+                Showing {gatesForId.length} of {selected.total} gates for SIMD-
+                {id}.
               </p>
             )}
             {gatesForId.map((g) => (
@@ -304,12 +434,7 @@ export function Protocol() {
           </div>
         </div>
       ) : (
-        <button
-          onClick={() => {
-            setQuery("");
-            setScope("");
-          }}
-        >
+        <button disabled={!ready} onClick={() => filter("", "")}>
           No matching proposals · Clear filters
         </button>
       )}

@@ -7,6 +7,7 @@ test.describe("visual navigation flows", () => {
     await page.goto("/sync/");
 
     const trigger = page.getByRole("button", { name: "Search SolPQ" });
+    await expect(trigger).toBeEnabled();
     await trigger.focus();
     await page.keyboard.press("Control+KeyK");
 

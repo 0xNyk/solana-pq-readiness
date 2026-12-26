@@ -1,7 +1,8 @@
 "use client";
+import { useSyncLocation } from "./useSyncLocation";
 import { blockerHref, releaseOf } from "../../lib/blockerLinks";
 import BlockerMap from "./BlockerMap";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { releaseActivity } from "../../lib/infrastructure";
 import type { Edge } from "../../lib/graph";
 import type { syncFeed } from "../../lib/sync";
@@ -43,27 +44,28 @@ export default function Explorer({
   );
   const releases = ranked(selected, releaseOf);
   const targets = selected.filter((e) => !release || releaseOf(e) === release);
-  useEffect(() => {
-    function restore() {
-      const params = new URLSearchParams(location.search);
-      const f = families.find(([name]) => name === params.get("family"))?.[0];
-      const r = params.get("release");
-      const matches = edges.filter((e) => e.family === f && releaseOf(e) === r);
-      const open = params.get("view") === "3d";
-      setFamily(f ?? families[0]?.[0] ?? "");
-      setRelease(matches.length && r ? r : "");
-      setSpatial(open);
-      setDownstream(
-        open
-          ? (matches.find((e) => e.repo === params.get("downstream"))?.repo ??
-              "")
-          : "",
-      );
-    }
-    restore();
-    window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
-  }, [edges, families]);
+  const ready = useSyncLocation(
+    useCallback(
+      (params: URLSearchParams) => {
+        const f = families.find(([name]) => name === params.get("family"))?.[0];
+        const r = params.get("release");
+        const matches = edges.filter(
+          (e) => e.family === f && releaseOf(e) === r,
+        );
+        const open = params.get("view") === "3d";
+        setFamily(f ?? families[0]?.[0] ?? "");
+        setRelease(matches.length && r ? r : "");
+        setSpatial(open);
+        setDownstream(
+          open
+            ? (matches.find((e) => e.repo === params.get("downstream"))?.repo ??
+                "")
+            : "",
+        );
+      },
+      [edges, families],
+    ),
+  );
 
   function choose(f: string, r = "", repo = "", open = spatial) {
     setFamily(f);
@@ -87,6 +89,7 @@ export default function Explorer({
       <section id="sync-changes">
         <div className={s.line}>
           <h2>What changed</h2>
+          <a href="/pulse/">Browse Pulse →</a>
           <a href="/sync.json">Download Sync JSON ↓</a>
         </div>
         <h3>Recent validator releases</h3>
@@ -126,6 +129,7 @@ export default function Explorer({
           <label>
             Repository
             <input
+              disabled={!ready}
               type="search"
               placeholder="Search owner or project"
               value={query}
@@ -138,6 +142,7 @@ export default function Explorer({
           <label>
             Change type
             <select
+              disabled={!ready}
               value={kind}
               onChange={(e) => {
                 setKind(e.target.value);
@@ -156,6 +161,7 @@ export default function Explorer({
             <p>
               No matching updates.{" "}
               <button
+                disabled={!ready}
                 onClick={() => {
                   setKind("");
                   setQuery("");
@@ -210,7 +216,11 @@ export default function Explorer({
           );
         })}
         {changes.length > 4 && (
-          <button className={s.more} onClick={() => setExpanded(!expanded)}>
+          <button
+            disabled={!ready}
+            className={s.more}
+            onClick={() => setExpanded(!expanded)}
+          >
             {expanded
               ? "Show fewer updates"
               : "Show all " + changes.length + " updates"}
@@ -221,6 +231,7 @@ export default function Explorer({
         <div className={s.line}>
           <h2>V2 blocker graph</h2>
           <button
+            disabled={!ready}
             className={s.spatial}
             aria-expanded={spatial}
             onClick={() => choose(family, release, "", !spatial)}
@@ -238,7 +249,11 @@ export default function Explorer({
             <div className={s.filters}>
               <label>
                 SDK family
-                <select value={family} onChange={(e) => choose(e.target.value)}>
+                <select
+                  disabled={!ready}
+                  value={family}
+                  onChange={(e) => choose(e.target.value)}
+                >
                   {families.map(([key, n]) => (
                     <option key={key} value={key}>
                       {key} ({n})
@@ -249,6 +264,7 @@ export default function Explorer({
               <label>
                 Package release
                 <select
+                  disabled={!ready}
                   value={release}
                   onChange={(e) => choose(family, e.target.value)}
                 >
@@ -270,11 +286,12 @@ export default function Explorer({
                 choose={(r, repo) => choose(family, r, repo)}
               />
             )}
-            <div className={s.graph}>
+            <div inert={!ready} className={s.graph}>
               <div>
                 <h3>01 · SDK family</h3>
                 {families.map(([key, n]) => (
                   <button
+                    disabled={!ready}
                     key={key}
                     aria-pressed={key === family}
                     onClick={() => choose(key)}
@@ -289,6 +306,7 @@ export default function Explorer({
                 <h3>02 · Tested release</h3>
                 {releases.map(([key, n]) => (
                   <button
+                    disabled={!ready}
                     key={key}
                     aria-pressed={key === release}
                     onClick={() => choose(family, release === key ? "" : key)}
