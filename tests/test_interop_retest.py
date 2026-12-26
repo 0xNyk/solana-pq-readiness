@@ -180,9 +180,18 @@ class RetestTests(unittest.TestCase):
             resolved.exists.return_value = True
             resolved.read_text.return_value = json.dumps(records)
             leads = interop_retest.exact_retest_leads(target, "8.6.0")
+            expected = sorted({v for lead in leads for v in lead["versions"]})
+            self.assertEqual(interop_retest.locked_versions(target), expected)
         self.assertEqual([lead["repo"] for lead in leads], ["multiple/current", "single/current"])
         self.assertEqual(leads[0]["status"], "multiple")
         self.assertEqual(leads[1]["tested_version"], "8.6.0")
+
+    def test_locked_versions_only_select_exact_builds_once(self):
+        locks = [{"versions": ["8.6.0", "latest", "^1", "", None, "8.3.0-beta.2"]},
+                 {"versions": ["8.6.0", "8.1.0;command", "8.1.0"]}]
+        with patch.object(interop_retest, "current_locks", return_value=locks):
+            self.assertEqual(interop_retest.locked_versions({"package": "@solana/kit"}),
+                             ["8.1.0", "8.3.0-beta.2", "8.6.0"])
 
     def test_result_attaches_version_specific_retest_leads(self):
         target = interop_retest.load_targets()[0]

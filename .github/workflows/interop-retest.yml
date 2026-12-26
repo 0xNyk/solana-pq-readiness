@@ -10,6 +10,11 @@ on:
         description: "Optional exact package, @solana/web3.js or @solana/kit"
         required: false
         type: string
+      locked:
+        description: "Include all exact lockfile versions for the selected SDKs. Leave version blank."
+        required: false
+        type: boolean
+        default: false
       version:
         description: "Optional exact version to test alongside the pinned baseline and preview"
         required: false
@@ -39,10 +44,12 @@ jobs:
         continue-on-error: true
         env:
           INPUT_PACKAGE: ${{ inputs.package || github.event.client_payload.package }}
+          INPUT_LOCKED: ${{ inputs.locked }}
           INPUT_VERSION: ${{ inputs.version || github.event.client_payload.version }}
         run: |
           args=(--output "$RUNNER_TEMP/interop-retest.json")
           if [ -n "$INPUT_PACKAGE" ]; then args+=("--package=$INPUT_PACKAGE"); fi
+          if [ "$INPUT_LOCKED" = "true" ]; then args+=(--locked); fi
           if [ -n "$INPUT_VERSION" ]; then args+=("--version=$INPUT_VERSION"); fi
           python3 scripts/interop_retest.py --fail-on-regression "${args[@]}"
       - name: Summarize advisory results
