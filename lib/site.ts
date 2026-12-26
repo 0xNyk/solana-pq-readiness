@@ -29,7 +29,7 @@ export function reportPath(repo: string) {
 
 export function guideLink(
   repo: string,
-  section: "local-check" | "ci-check" | "agent-setup",
+  section: "local-check" | "ci-check" | "agent-setup" | `check-${string}`,
   constellation = false,
 ) {
   const params = new URLSearchParams({ repo });

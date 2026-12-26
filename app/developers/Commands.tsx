@@ -14,10 +14,12 @@ import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
 import Command from "../CopyCommand";
+import type { IndexKind } from "../../lib/audit";
 import { workflowFiles } from "../../lib/workflow";
 
 type Projects = {
   branches: Record<string, string>;
+  revisions: Record<IndexKind, Record<string, string>>;
   repos: string[];
   clients: string[];
 };
@@ -25,6 +27,7 @@ const Selection = createContext<
   | (Projects & {
       repo: string;
       ready: boolean;
+      explicit: boolean;
       listed: boolean;
       baseRef: string;
       defaultRef: string;
@@ -52,9 +55,11 @@ function useSelection() {
 export function ProjectSelection({
   children,
   branches,
+  revisions,
   repos,
   clients,
 }: Projects & { children: ReactNode }) {
+  const [explicit, setExplicit] = useState(false);
   const [ready, setReady] = useState(false);
   const [both, setBoth] = useState(false);
   const [con, setCon] = useState(false);
@@ -93,6 +98,7 @@ export function ProjectSelection({
       setBoth(
         params.get("ci") === "both" && (manual || clients.includes(next)),
       );
+      setExplicit(!!match && !manual);
       setInput(next);
       setCustom(manual);
       setCon(
@@ -127,6 +133,7 @@ export function ProjectSelection({
     const nextBoth = dual && (manual || clients.includes(value));
     setBoth(nextBoth);
     const nextCon = constellation && (manual || clients.includes(value));
+    setExplicit(!manual);
     setInput(value);
     setCustom(manual);
     setCon(nextCon);
@@ -154,6 +161,8 @@ export function ProjectSelection({
     <Selection.Provider
       value={{
         branches,
+        revisions,
+        explicit,
         repos,
         clients,
         repo,
@@ -291,10 +300,65 @@ function Picker({
   );
 }
 
+function scannerCommand(repo: string, con: boolean) {
+  return `uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${con ? " --index constellation" : ""}`;
+}
+
+export function CheckReview({
+  check,
+  index,
+  inspect,
+  verify,
+}: {
+  check: string;
+  index: IndexKind;
+  inspect: string;
+  verify: string;
+}) {
+  const { repo, explicit, revisions } = useSelection();
+  // CI links carry only the public check key. Never substitute the picker's
+  // example repository, or use a commit supplied in the query string.
+  const base = explicit ? revisions[index][repo] : undefined;
+  const con = index === "constellation";
+  const title = con ? "Constellation" : "Post-quantum";
+  const command = base
+    ? `${scannerCommand(repo, con)} --base ${base} --json`
+    : "";
+  const comparison = command
+    ? `From the root of ${repo}, run \`${command}\`. If the published commit is unavailable, stop and report it. Read checks.${check} and point_changes.${check}.`
+    : "Compare the current code with the base from the scan. If the base is unknown, ask for it.";
+  return (
+    <ProjectTools>
+      {base && (
+        <div className={styles.recheck}>
+          <h4>Recheck {repo}</h4>
+          <p>
+            Run from the checkout root with the published {title} commit{" "}
+            <code>{base.slice(0, 12)}</code> available locally. This compares
+            all source checks. Look for <code>{check}</code> in the JSON.
+          </p>
+          <Command key={command} label={"Recheck " + check} text={command} />
+          <a
+            href={reportPath(repo) + (con ? "#constellation" : "#pq-evidence")}
+          >
+            View published evidence →
+          </a>
+        </div>
+      )}
+      <h4>Read-only agent prompt</h4>
+      <Command
+        key={"review-" + command}
+        label={"Review " + check}
+        text={`Review the SolPQ ${title} check ${check} in this checkout. ${comparison} ${inspect} Cite file and line evidence and propose a test plan. ${verify} Separate observed results from proposed tests. Do not edit files or publish anything.`}
+      />
+    </ProjectTools>
+  );
+}
+
 function useChecks() {
   const { repo, con, baseRef } = useSelection();
   const flag = con ? " --index constellation" : "";
-  const uvx = `uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag}`;
+  const uvx = scannerCommand(repo, con);
   // Accept ordinary branch names and commit IDs, never options or revision expressions.
   const valid =
     /^[a-zA-Z0-9_][a-zA-Z0-9_./-]*$/.test(baseRef) &&

@@ -505,3 +505,11 @@
     gap: 0;
   }
 }
+.guidance .recheck {
+  margin-top: var(--space-3);
+  border-block: 1px solid var(--line);
+  padding-bottom: var(--space-2);
+}
+.guidance .recheck .command code {
+  font-family: var(--mono-font);
+}

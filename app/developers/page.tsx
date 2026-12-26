@@ -23,6 +23,17 @@ const sourceOnly = snapshot.repos.filter(
 const path = "/developers/";
 const { title, description } = reportPages[path];
 export const metadata = pageMetadata(path, title, description);
+// Only ship revisions for public, available checkouts. The two snapshots
+// may have scanned different commits of the same upstream.
+function revisions(
+  rows: { repo: string; head_sha: string; source_note?: string }[],
+) {
+  return Object.fromEntries(
+    rows
+      .filter((r) => !r.source_note && /^[a-f0-9]{40}$/.test(r.head_sha))
+      .map((r) => [r.repo, r.head_sha]),
+  );
+}
 const workflow = readFileSync("public/solpq.yml", "utf8");
 export default function Page() {
   return (
@@ -120,6 +131,10 @@ export default function Page() {
             snapshot.repos.map((r) => [r.repo, r.default_branch]),
           )}
           clients={clients.repos.map((r) => r.repo)}
+          revisions={{
+            pq: revisions(snapshot.repos),
+            constellation: revisions(clients.repos),
+          }}
           repos={snapshot.repos.map((r) => r.repo).sort()}
         >
           <section id="local-check">
@@ -217,8 +232,8 @@ export default function Page() {
               review checklist.
             </p>
           </section>
+          <CheckGuidance />
         </ProjectSelection>
-        <CheckGuidance />
         <section id="runtime-tests">
           <h2>Test the behavior you changed</h2>
           <h3>12 KiB transaction sizes</h3>

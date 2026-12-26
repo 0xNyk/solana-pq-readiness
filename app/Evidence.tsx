@@ -1,4 +1,5 @@
 import CopyCommand from "./CopyCommand";
+import { guideLink } from "../lib/site";
 import {
   answers,
   checksFor,
@@ -364,7 +365,11 @@ export function Evidence({
             {c.status !== "PASS" && (
               <a
                 className="check-guide"
-                href={"/developers/#check-" + key}
+                href={guideLink(
+                  repo.repo,
+                  `check-${key}`,
+                  kind === "constellation",
+                )}
                 aria-label={"How to test " + label}
               >
                 How to test this check →

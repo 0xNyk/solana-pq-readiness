@@ -1,5 +1,5 @@
 import { checks, constellationChecks } from "../../lib/audit";
-import Command from "../CopyCommand";
+import { CheckReview } from "./Commands";
 import styles from "./guide.module.css";
 
 type Key =
@@ -94,10 +94,11 @@ export default function CheckGuidance() {
                     <a href={path + "?signal=" + key + "#repositories"}>
                       Compare repositories without a pass →
                     </a>
-                    <h4>Read-only agent prompt</h4>
-                    <Command
-                      label={"Review " + key}
-                      text={`Review the SolPQ ${title} check ${key} in this checkout. ${inspect} Compare the current code with the base from the scan. If the base is unknown, ask for it. Cite file and line evidence and propose a test plan. ${verify} Separate observed results from proposed tests. Do not edit files or publish anything.`}
+                    <CheckReview
+                      check={key}
+                      index={path === "/" ? "pq" : "constellation"}
+                      inspect={inspect}
+                      verify={verify}
                     />
                   </div>
                 </details>
