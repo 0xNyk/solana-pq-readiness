@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { reportPath } from "../../lib/site";
+import { scannerCommit } from "../../lib/agents";
+import { reportPath, source } from "../../lib/site";
 import styles from "./guide.module.css";
 
 import Command from "../CopyCommand";
@@ -24,6 +25,17 @@ export default function Commands({
       );
     }
   }, [repos, clients]);
+  function selectProject(nextRepo: string, constellation: boolean) {
+    const nextCon = constellation && clients.includes(nextRepo);
+    setRepo(nextRepo);
+    setCon(nextCon);
+    const url = new URL(location.href);
+    url.searchParams.set("repo", nextRepo);
+    if (nextCon) url.searchParams.set("index", "constellation");
+    else url.searchParams.delete("index");
+    history.replaceState(history.state, "", url);
+  }
+
   const flag = con ? " --index constellation" : "";
   const folder = repo.split("/")[1];
   const command =
@@ -35,10 +47,7 @@ export default function Commands({
           Repository
           <select
             value={repo}
-            onChange={(event) => {
-              setRepo(event.target.value);
-              if (!clients.includes(event.target.value)) setCon(false);
-            }}
+            onChange={(event) => selectProject(event.target.value, con)}
           >
             {repos.map((r) => (
               <option key={r}>{r}</option>
@@ -50,7 +59,9 @@ export default function Commands({
             Index
             <select
               value={con ? "constellation" : "pq"}
-              onChange={(e) => setCon(e.target.value === "constellation")}
+              onChange={(e) =>
+                selectProject(repo, e.target.value === "constellation")
+              }
             >
               <option value="pq">Post-quantum</option>
               <option value="constellation">Constellation</option>
@@ -62,6 +73,21 @@ export default function Commands({
         </a>
       </div>
       <div key={repo + flag}>
+        <h3>Run from your project root with uvx</h3>
+        <p>
+          uvx downloads the pinned scanner on first use. This compares
+          uncommitted changes with HEAD. For committed changes, replace HEAD
+          with your branch’s merge base.
+        </p>
+        <Command
+          text={`uvx --from git+${source}@${scannerCommit} solpq check . --repo ${repo}${flag} --base HEAD`}
+        />
+        <h3>Or use Python from a scanner checkout</h3>
+        <p>Start in the directory containing your project.</p>
+        <Command
+          label="Set up the pinned scanner"
+          text={`git clone ${source}.git && cd solana-pq-readiness && git checkout --detach ${scannerCommit}`}
+        />
         <h3>Read the bundled snapshot</h3>
         <Command text={"python3 solpq.py report " + repo + flag} />
         <h3>Compare your working tree with HEAD</h3>
