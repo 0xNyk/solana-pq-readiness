@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: 0xNyk/solana-pq-readiness
-          ref: b2b0d56f22db0148980b3f21172c65e9a175d8fa
+          ref: 04b2cd4ab2b44f6df05d7183b97879f240765f50
           path: solpq
           persist-credentials: false
       - name: Fail if a readiness check loses points
         env:
           REPO: ${{ github.repository }} # use the upstream name in a fork
-        run: python3 solpq/solpq.py check target --repo "$REPO" --base HEAD^1 --fail-on-regression --json
+        run: python3 solpq/solpq.py check target --repo "$REPO" --base HEAD^1 --fail-on-regression --json --github-summary
